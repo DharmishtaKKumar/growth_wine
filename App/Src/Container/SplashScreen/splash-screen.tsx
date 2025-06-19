@@ -4,7 +4,8 @@ import {
 	Animated,
 	StyleSheet,
 	Easing,
-	Text
+	Text,
+	Image
 } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
 
