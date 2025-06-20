@@ -3,7 +3,7 @@
  */
 
 import { AppRegistry } from 'react-native';
-import App from './App/Navigator/router';
+import SplashScreen from './App/Src/Container/SplashScreen/splash-screen';
 import { name as appName } from './app.json';
 
-AppRegistry.registerComponent(appName, () => App);
+AppRegistry.registerComponent(appName, () => SplashScreen);

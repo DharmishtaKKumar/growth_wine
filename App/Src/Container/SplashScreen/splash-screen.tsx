@@ -1,12 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import {
-	View,
-	Animated,
-	StyleSheet,
-	Easing,
-	Text,
-	Image
-} from 'react-native';
+import { View, Animated, StyleSheet, Easing } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
 
 // Manual Import
@@ -95,10 +88,7 @@ const SplashScreen: React.FC = () => {
 						style={[
 							styles.logo,
 							{
-								transform: [
-									{ scale: scaleAnim },
-									{ translateX: scaleAnim },
-								],
+								transform: [{ scale: scaleAnim }, { translateX: scaleAnim }],
 							},
 						]}
 						resizeMode='contain'
@@ -140,9 +130,9 @@ const styles = StyleSheet.create({
 		justifyContent: 'center',
 		alignItems: 'center',
 	},
-    logoWrapper: {
-        justifyContent: 'center',
+	logoWrapper: {
+		justifyContent: 'center',
 		alignItems: 'center',
-        flexDirection: 'row'
-    }
+		flexDirection: 'row',
+	},
 });
