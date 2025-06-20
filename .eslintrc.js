@@ -33,7 +33,7 @@ module.exports = {
 				strings: true,
 				identifiers: true,
 				lang: 'en_US',
-				skipWords: ['axios', 'uuid', 'props', 'redux'],
+				skipWords: ['axios', 'uuid', 'props', 'redux', 'growthvine'],
 				skipIfMatch: ['^[-\\w]+/[-\\w.]+$', '^http://[^s]*'],
 				minLength: 3,
 			},
@@ -48,7 +48,7 @@ module.exports = {
 			},
 		},
 		{
-			files: ['metro.config.js', 'babel.config.js', 'jest.config.js'],
+			files: ['metro.config.js', 'babel.config.js', 'jest.config.js', 'index.ts'],
 			rules: {
 				'@typescript-eslint/no-require-imports': 'off',
 			},

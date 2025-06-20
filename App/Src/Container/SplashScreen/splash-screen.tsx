@@ -5,24 +5,25 @@ import LinearGradient from 'react-native-linear-gradient';
 // Manual Import
 import App from '../../../Navigator/router';
 import { scaleWidth } from '../../../Helper/responsive';
+import Images from '../../../Assets/Images';
 
 const SplashScreen: React.FC = () => {
-	const scaleAnim = useRef<Animated.Value>(new Animated.Value(16)).current;
+	const scaleAnimation = useRef<Animated.Value>(new Animated.Value(16)).current;
 	const moveToLeft = useRef<Animated.Value>(new Animated.Value(50)).current;
-	const titleAnim = useRef<Animated.Value>(new Animated.Value(20)).current;
-	const titleAnimY = useRef<Animated.Value>(new Animated.Value(-10)).current;
+	const titleAnimation = useRef<Animated.Value>(new Animated.Value(20)).current;
+	const titleAnimationY = useRef<Animated.Value>(new Animated.Value(-10)).current;
 	const titleOpacity = useRef<Animated.Value>(new Animated.Value(0)).current;
 
 	const [loading, setLoading] = useState<boolean>(true);
 
 	useEffect(() => {
-		Animated.timing(scaleAnim, {
+		Animated.timing(scaleAnimation, {
 			toValue: 1,
 			duration: 2500,
 			easing: Easing.out(Easing.exp),
 			useNativeDriver: true,
 		}).start();
-	}, [scaleAnim]);
+	}, [scaleAnimation]);
 
 	useEffect(() => {
 		const timeoutId = setTimeout(() => {
@@ -33,12 +34,12 @@ const SplashScreen: React.FC = () => {
 					easing: Easing.inOut(Easing.ease),
 					useNativeDriver: true,
 				}),
-				Animated.timing(titleAnim, {
+				Animated.timing(titleAnimation, {
 					toValue: 0,
 					duration: 100,
 					useNativeDriver: true,
 				}),
-				Animated.timing(titleAnimY, {
+				Animated.timing(titleAnimationY, {
 					toValue: 0,
 					duration: 100,
 					easing: Easing.inOut(Easing.ease),
@@ -55,7 +56,7 @@ const SplashScreen: React.FC = () => {
 		}, 1000);
 
 		return () => clearTimeout(timeoutId);
-	}, [titleOpacity, titleAnim, titleAnimY, moveToLeft]);
+	}, [titleOpacity, titleAnimation, titleAnimationY, moveToLeft]);
 
 	useEffect(() => {
 		const loader = setTimeout(() => {
@@ -84,23 +85,23 @@ const SplashScreen: React.FC = () => {
 						},
 					]}>
 					<Animated.Image
-						source={require('../../../Assets/Images/growthvine_logo.png')}
+						source={Images.logo}
 						style={[
 							styles.logo,
 							{
-								transform: [{ scale: scaleAnim }, { translateX: scaleAnim }],
+								transform: [{ scale: scaleAnimation }, { translateX: scaleAnimation }],
 							},
 						]}
 						resizeMode='contain'
 					/>
 					<Animated.Image
-						source={require('../../../Assets/Images/growthvine.png')}
+						source={Images.textLogo}
 						resizeMode='contain'
 						style={[
 							styles.logoText,
 							{
 								opacity: titleOpacity,
-								transform: [{ translateX: titleAnim }, { translateY: titleAnimY }],
+								transform: [{ translateX: titleAnimation }, { translateY: titleAnimationY }],
 							},
 						]}
 					/>
