@@ -7,10 +7,11 @@
     "ios": "react-native run-ios",
     "lint": "eslint .",
     "start": "react-native start",
-    "prepare": "husky install",
+    "prepare": "husky",
     "test": "npm run lint && npm test",
     "typo": "typo"
   },
+  
   "dependencies": {
     "@react-native/new-app-screen": "0.80.0",
     "@react-navigation/bottom-tabs": "^7.3.15",
@@ -66,7 +67,7 @@
   },
   "lint-staged": {
     "*.{js,jsx,ts,tsx}": [
-      "prettier --write",
+      "prettier --check",
       "eslint --ext .js,.jsx,.ts,.tsx"
     ]
   }
