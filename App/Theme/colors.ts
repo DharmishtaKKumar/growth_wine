@@ -7,6 +7,6 @@
  */
 
 const COLOUR = {
-	PRIMARY: '#ffffff',
+  PRIMARY: '#ffffff',
 };
 export default COLOUR;

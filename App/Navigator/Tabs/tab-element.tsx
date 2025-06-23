@@ -11,15 +11,15 @@ import { View, Text } from 'react-native';
 
 // Define tab element props data object
 type TabElementProps = {
-	index: number;
-	isFocused: boolean;
+  index: number;
+  isFocused: boolean;
 };
 
 export default function TabElement(props: TabElementProps): React.JSX.Element {
-	console.log('Props', props);
-	return (
-		<View>
-			<Text>test</Text>
-		</View>
-	);
+  console.log('Props', props);
+  return (
+    <View>
+      <Text>test</Text>
+    </View>
+  );
 }

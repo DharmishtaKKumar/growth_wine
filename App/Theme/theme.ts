@@ -13,10 +13,10 @@ import { StyleSheet } from 'react-native';
 import BASE from './base';
 
 export default StyleSheet.create({
-	container: {
-		...BASE.flexOne,
-	},
-	flexOne: {
-		...BASE.flexOne,
-	},
+  container: {
+    ...BASE.flexOne,
+  },
+  flexOne: {
+    ...BASE.flexOne,
+  },
 });

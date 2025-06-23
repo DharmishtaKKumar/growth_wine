@@ -38,251 +38,252 @@ Text.defaultProps = { allowFontScaling: false };
 
 // INLINE COMPONENT - bottom tab component
 function Tabs() {
-	return (
-		<Tab.Navigator
-			initialRouteName='test1'
-			screenOptions={{
-				headerShadowVisible: true,
-				headerShown: false,
-				tabBarShowLabel: false,
-				tabBarHideOnKeyboard: true,
-				tabBarStyle: {
-					height: 80,
-				},
-			}}>
-			<Tab.Screen
-				name='test1'
-				component={TestScreen}
-				options={() => ({
-					// @ts-expect-error: third-party lib has incorrect types
-					tabBarIcon: ({ _tintColor, focused }) => <TabElement index={0} isFocused={focused} />,
-				})}
-			/>
-			<Tab.Screen
-				name='test2'
-				component={TestScreen}
-				options={() => ({
-					// @ts-expect-error: third-party lib has incorrect types
-					tabBarIcon: ({ _tintColor, focused }) => <TabElement index={1} isFocused={focused} />,
-				})}
-			/>
-		</Tab.Navigator>
-	);
+  return (
+    <Tab.Navigator
+      initialRouteName="test1"
+      screenOptions={{
+        headerShadowVisible: true,
+        headerShown: false,
+        tabBarShowLabel: false,
+        tabBarHideOnKeyboard: true,
+        tabBarStyle: {
+          height: 80,
+        },
+      }}
+    >
+      <Tab.Screen
+        name="test1"
+        component={TestScreen}
+        options={() => ({
+          // @ts-expect-error: third-party lib has incorrect types
+          tabBarIcon: ({ _tintColor, focused }) => <TabElement index={0} isFocused={focused} />,
+        })}
+      />
+      <Tab.Screen
+        name="test2"
+        component={TestScreen}
+        options={() => ({
+          // @ts-expect-error: third-party lib has incorrect types
+          tabBarIcon: ({ _tintColor, focused }) => <TabElement index={1} isFocused={focused} />,
+        })}
+      />
+    </Tab.Navigator>
+  );
 }
 
 // INLINE COMPONENT - bottom tab component
 function Introductions() {
-	return (
-		<Stack.Navigator>
-			<Stack.Screen
-				name='test'
-				component={TestScreen}
-				options={{
-					headerShown: false,
-					...TransitionPresets.SlideFromRightIOS,
-				}}
-			/>
-		</Stack.Navigator>
-	);
+  return (
+    <Stack.Navigator>
+      <Stack.Screen
+        name="test"
+        component={TestScreen}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+    </Stack.Navigator>
+  );
 }
 
 // INLINE COMPONENT - Sign up
 function SignUpStack() {
-	return (
-		<Stack.Navigator>
-			<Stack.Screen
-				name='test'
-				component={TestScreen}
-				options={{
-					headerShown: false,
-					...TransitionPresets.SlideFromRightIOS,
-				}}
-			/>
-		</Stack.Navigator>
-	);
+  return (
+    <Stack.Navigator>
+      <Stack.Screen
+        name="test"
+        component={TestScreen}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+    </Stack.Navigator>
+  );
 }
 
 // INLINE COMPONENT - Log in
 function LoginStack() {
-	return (
-		<Stack.Navigator>
-			<Stack.Screen
-				name='test'
-				component={TestScreen}
-				options={{
-					headerShown: false,
-					...TransitionPresets.SlideFromRightIOS,
-				}}
-			/>
-		</Stack.Navigator>
-	);
+  return (
+    <Stack.Navigator>
+      <Stack.Screen
+        name="test"
+        component={TestScreen}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+    </Stack.Navigator>
+  );
 }
 
 // INLINE COMPONENT - Sign In
 function SignIn() {
-	return (
-		<Stack.Navigator>
-			<Stack.Screen
-				name='tabs'
-				component={Tabs}
-				options={{
-					headerShown: false,
-					...TransitionPresets.ModalSlideFromBottomIOS,
-				}}
-			/>
-			<Stack.Screen
-				name='test'
-				component={TestScreen}
-				options={{
-					headerShown: false,
-					...TransitionPresets.SlideFromRightIOS,
-				}}
-			/>
-		</Stack.Navigator>
-	);
+  return (
+    <Stack.Navigator>
+      <Stack.Screen
+        name="tabs"
+        component={Tabs}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.ModalSlideFromBottomIOS,
+        }}
+      />
+      <Stack.Screen
+        name="test"
+        component={TestScreen}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+    </Stack.Navigator>
+  );
 }
 
 const App: React.FC = () => {
-	useEffect(() => {
-		LogBox.ignoreAllLogs(true);
-	}, []);
+  useEffect(() => {
+    LogBox.ignoreAllLogs(true);
+  }, []);
 
-	const [state, dispatch] = React.useReducer(
-		// @ts-expect-error: third-party lib has incorrect types
-		(prevState, action) => {
-			switch (action.type) {
-				case 'RESTORE_TOKEN':
-					return {
-						...prevState,
-						userToken: action.token,
-						isUpdatePending: false,
-						isLoading: false,
-						appInstallationStatus: action.appInstallationStatus,
-						unlock: false,
-						noInternet: false,
-					};
-				case 'SIGN_UP':
-					return {
-						...prevState,
-						userToken: null,
-						isUpdatePending: false,
-						isLoading: false,
-						appInstallationStatus: true,
-						unlock: false,
-						noInternet: false,
-					};
-				case 'LOGIN_IN':
-					return {
-						...prevState,
-						userToken: action.token,
-						isUpdatePending: false,
-						isLoading: false,
-						appInstallationStatus: true,
-						unlock: false,
-						noInternet: false,
-					};
-				case 'SIGN_IN':
-					return {
-						...prevState,
-						userToken: action.token,
-						isUpdatePending: false,
-						isLoading: false,
-						appInstallationStatus: true,
-						unlock: true,
-						noInternet: false,
-					};
-				case 'SIGN_OUT':
-					return {
-						...prevState,
-						userToken: null,
-						isUpdatePending: false,
-						isLoading: false,
-						appInstallationStatus: true,
-						unlock: false,
-						noInternet: false,
-					};
-			}
-		},
-		{
-			isLoading: true,
-			isUpdatePending: false,
-			userToken: null,
-			appInstallationStatus: false,
-			unlock: false,
-			noInternet: false,
-		},
-	);
+  const [state, dispatch] = React.useReducer(
+    // @ts-expect-error: third-party lib has incorrect types
+    (prevState, action) => {
+      switch (action.type) {
+        case 'RESTORE_TOKEN':
+          return {
+            ...prevState,
+            userToken: action.token,
+            isUpdatePending: false,
+            isLoading: false,
+            appInstallationStatus: action.appInstallationStatus,
+            unlock: false,
+            noInternet: false,
+          };
+        case 'SIGN_UP':
+          return {
+            ...prevState,
+            userToken: null,
+            isUpdatePending: false,
+            isLoading: false,
+            appInstallationStatus: true,
+            unlock: false,
+            noInternet: false,
+          };
+        case 'LOGIN_IN':
+          return {
+            ...prevState,
+            userToken: action.token,
+            isUpdatePending: false,
+            isLoading: false,
+            appInstallationStatus: true,
+            unlock: false,
+            noInternet: false,
+          };
+        case 'SIGN_IN':
+          return {
+            ...prevState,
+            userToken: action.token,
+            isUpdatePending: false,
+            isLoading: false,
+            appInstallationStatus: true,
+            unlock: true,
+            noInternet: false,
+          };
+        case 'SIGN_OUT':
+          return {
+            ...prevState,
+            userToken: null,
+            isUpdatePending: false,
+            isLoading: false,
+            appInstallationStatus: true,
+            unlock: false,
+            noInternet: false,
+          };
+      }
+    },
+    {
+      isLoading: true,
+      isUpdatePending: false,
+      userToken: null,
+      appInstallationStatus: false,
+      unlock: false,
+      noInternet: false,
+    },
+  );
 
-	useEffect(() => {
-		Orientation.lockToPortrait(); // device orientation lock
-		const bootstrapAsync = async () => {
-			let app_installation_status = null;
-			let token = null;
+  useEffect(() => {
+    Orientation.lockToPortrait(); // device orientation lock
+    const bootstrapAsync = async () => {
+      let app_installation_status = null;
+      let token = null;
 
-			try {
-				app_installation_status = await EncryptedStorage.getItem('@NEW_USER');
-				token = await EncryptedStorage.getItem('@REFRESH_TOKEN');
-				if (app_installation_status == null) {
-					dispatch({ type: 'RESTORE_TOKEN', appInstallationStatus: null });
-				} else if (token == null) {
-					dispatch({ type: 'SIGN_OUT', appInstallationStatus: null });
-				} else {
-					dispatch({ type: 'LOGIN_IN', appInstallationStatus: true, token: token });
-				}
-			} catch (error) {
-				console.log('Encrypted Storage Error :: ', error);
-			}
-		};
-		bootstrapAsync();
-	}, []);
+      try {
+        app_installation_status = await EncryptedStorage.getItem('@NEW_USER');
+        token = await EncryptedStorage.getItem('@REFRESH_TOKEN');
+        if (app_installation_status == null) {
+          dispatch({ type: 'RESTORE_TOKEN', appInstallationStatus: null });
+        } else if (token == null) {
+          dispatch({ type: 'SIGN_OUT', appInstallationStatus: null });
+        } else {
+          dispatch({ type: 'LOGIN_IN', appInstallationStatus: true, token: token });
+        }
+      } catch (error) {
+        console.log('Encrypted Storage Error :: ', error);
+      }
+    };
+    bootstrapAsync();
+  }, []);
 
-	const authContext = React.useMemo(
-		() => ({
-			signUp: async () => {
-				dispatch({ type: 'SIGN_UP', token: null });
-			},
-			logIn: async () => {
-				const token = await EncryptedStorage.getItem('@REFRESH_TOKEN');
-				dispatch({ type: 'LOGIN_IN', token: token });
-			},
-			SignIn: async () => {
-				dispatch({ type: 'SIGN_IN', token: 'dummy-auth-token', unlock: true });
-			},
-			signOut: async () => {
-				_clearAll();
-				dispatch({ type: 'SIGN_OUT', token: null, unlock: false });
-			},
-		}),
-		[],
-	);
+  const authContext = React.useMemo(
+    () => ({
+      signUp: async () => {
+        dispatch({ type: 'SIGN_UP', token: null });
+      },
+      logIn: async () => {
+        const token = await EncryptedStorage.getItem('@REFRESH_TOKEN');
+        dispatch({ type: 'LOGIN_IN', token: token });
+      },
+      SignIn: async () => {
+        dispatch({ type: 'SIGN_IN', token: 'dummy-auth-token', unlock: true });
+      },
+      signOut: async () => {
+        _clearAll();
+        dispatch({ type: 'SIGN_OUT', token: null, unlock: false });
+      },
+    }),
+    [],
+  );
 
-	// Function - clear all
-	async function _clearAll(): Promise<void> {
-		try {
-			// Clear Store and Async storage
-		} catch (error) {
-			console.log('error occur to clear EncryptedStorage and redux', error);
-		}
-	}
+  // Function - clear all
+  async function _clearAll(): Promise<void> {
+    try {
+      // Clear Store and Async storage
+    } catch (error) {
+      console.log('error occur to clear EncryptedStorage and redux', error);
+    }
+  }
 
-	return (
-		<SafeAreaProvider>
-			<AuthContext.Provider value={authContext}>
-				<NavigationContainer>
-					{state.isLoading == false &&
-						(state.appInstallationStatus == null ? (
-							<Introductions />
-						) : state.userToken == null ? (
-							<SignUpStack />
-						) : state.unlock == false ? (
-							<LoginStack />
-						) : (
-							<SignIn />
-						))}
-				</NavigationContainer>
-			</AuthContext.Provider>
-		</SafeAreaProvider>
-	);
+  return (
+    <SafeAreaProvider>
+      <AuthContext.Provider value={authContext}>
+        <NavigationContainer>
+          {state.isLoading == false &&
+            (state.appInstallationStatus == null ? (
+              <Introductions />
+            ) : state.userToken == null ? (
+              <SignUpStack />
+            ) : state.unlock == false ? (
+              <LoginStack />
+            ) : (
+              <SignIn />
+            ))}
+        </NavigationContainer>
+      </AuthContext.Provider>
+    </SafeAreaProvider>
+  );
 };
 
 export default App;

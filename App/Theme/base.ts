@@ -13,7 +13,7 @@ import { StyleSheet } from 'react-native';
 // import CONSTANTS from './constants';
 
 export default StyleSheet.create({
-	flexOne: {
-		flex: 1,
-	},
+  flexOne: {
+    flex: 1,
+  },
 });
