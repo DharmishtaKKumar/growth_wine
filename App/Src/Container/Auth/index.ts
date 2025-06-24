@@ -7,5 +7,7 @@
 
 // manual import
 import TestScreen from './test';
+import SignUp from './sign-up';
+import VerifyOtp from './verify-otp';
 
-export { TestScreen };
+export { TestScreen, SignUp, VerifyOtp };

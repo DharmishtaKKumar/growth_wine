@@ -20,7 +20,7 @@ module.exports = {
   rules: {
     'react/react-in-jsx-scope': 'off',
     'react/prop-types': 'off',
-    '@typescript-eslint/no-explicit-any': 'error',
+    '@typescript-eslint/no-explicit-any': 'warn',
     '@typescript-eslint/explicit-module-boundary-types': 'error',
     '@typescript-eslint/no-unused-vars': [
       'error',
@@ -33,7 +33,7 @@ module.exports = {
         strings: true,
         identifiers: true,
         lang: 'en_US',
-        skipWords: ['axios', 'uuid', 'props', 'redux', 'growthvine'],
+        skipWords: ['uri', 'otp', 'resize', 'axios', 'uuid', 'props', 'redux', 'growthvine'],
         skipIfMatch: ['^[-\\w]+/[-\\w.]+$', '^http://[^s]*'],
         minLength: 3,
       },

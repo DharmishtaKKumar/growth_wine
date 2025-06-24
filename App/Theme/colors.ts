@@ -7,6 +7,12 @@
  */
 
 const COLOUR = {
-  PRIMARY: '#ffffff',
+  PRIMARY: '#7940E7',
+  BLACK: '#1D1D1B',
+  TEXT_BLACK: '#262626',
+  ERROR_RED: '#F04438',
+  LIGHT_GREY: '#A4A4A4',
+  GREY: '#D7D7D7',
+  WHITE: '#FFFFFF',
 };
 export default COLOUR;

@@ -26,7 +26,7 @@ export const AuthContext = React.createContext();
 
 // encrypted storage
 import EncryptedStorage from 'react-native-encrypted-storage';
-import { TestScreen } from '../Src/Container/Auth';
+import { SignUp, TestScreen } from '../Src/Container/Auth';
 
 // screen import
 // navigation variable
@@ -92,8 +92,8 @@ function SignUpStack() {
   return (
     <Stack.Navigator>
       <Stack.Screen
-        name="test"
-        component={TestScreen}
+        name="sign-up"
+        component={SignUp}
         options={{
           headerShown: false,
           ...TransitionPresets.SlideFromRightIOS,
