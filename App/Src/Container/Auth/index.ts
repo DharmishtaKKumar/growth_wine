@@ -8,6 +8,7 @@
 // manual import
 import TestScreen from './test';
 import SignUp from './sign-up';
-import VerifyOtp from './verify-otp';
+import SignUpVerifyOtp from './signup-verify-otp';
+import CreatePin from './create-pin';
 
-export { TestScreen, SignUp, VerifyOtp };
+export { TestScreen, SignUp, SignUpVerifyOtp, CreatePin };

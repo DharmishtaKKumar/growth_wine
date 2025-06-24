@@ -9,6 +9,7 @@ import { Image, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'reac
 import { COLORS, CONSTANTS } from '../../../Theme';
 import { scaleHeight, scaleWidth } from '../../../Helper/responsive';
 import COUNTRY from '../../../Helper/countries-list.json';
+import Icon from '../../../Assets/icon';
 
 type PhoneInputProps = {
   id: string;
@@ -36,7 +37,7 @@ type PhoneInputProps = {
   onChangeCountryCode?: (selected: string) => void;
 };
 
-const PhoneInput: React.FC = (props: PhoneInputProps) => {
+const PhoneInput: React.FC<PhoneInputProps> = (props: PhoneInputProps) => {
   const [showModal, setShowModal] = useState<boolean>(false);
   const [selectedCountry, setSelectedCountry] = useState<any>({});
 
@@ -98,6 +99,7 @@ const PhoneInput: React.FC = (props: PhoneInputProps) => {
               <Image source={{ uri: selectedCountry?.flag_image }} style={styles.img} />
             </View>
             <Text style={styles.countryText}>{selectedCountry?.country_code ?? '+91'}</Text>
+            <Icon name={'down-arrow'} size={scaleWidth(14)} color={COLORS.PURE_BLACK} />
             <View style={styles.line} />
           </TouchableOpacity>
 
@@ -202,8 +204,7 @@ const styles = StyleSheet.create({
     lineHeight: scaleWidth(20),
     color: COLORS.TEXT_BLACK,
     paddingLeft: scaleWidth(8),
-    paddingVertical: scaleWidth(12),
-    marginTop: scaleWidth(4),
+    paddingVertical: scaleWidth(10),
   },
   errorText: {
     fontFamily: CONSTANTS.Fonts.regular,

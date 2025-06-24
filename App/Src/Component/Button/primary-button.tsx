@@ -22,7 +22,7 @@ type PrimaryButtonProp = {
   onPress: () => void;
 };
 
-const PrimaryButton: React.FC = (props: PrimaryButtonProp) => {
+const PrimaryButton: React.FC<PrimaryButtonProp> = (props: PrimaryButtonProp) => {
   return (
     <View style={[]}>
       <TouchableOpacity
@@ -82,7 +82,7 @@ const styles = StyleSheet.create({
     marginRight: scaleWidth(8),
   },
   btnLabel: {
-    fontFamily: CONSTANTS.Fonts.semiBold,
+    fontFamily: CONSTANTS.Fonts.medium,
     fontSize: scaleWidth(14),
     lineHeight: scaleWidth(20),
     color: COLORS.WHITE,

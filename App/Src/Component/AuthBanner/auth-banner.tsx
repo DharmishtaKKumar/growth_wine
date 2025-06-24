@@ -9,6 +9,7 @@ import { View, Text, StyleSheet, Image, TouchableOpacity, Keyboard } from 'react
 import { scaleHeight, scaleWidth } from '../../../Helper/responsive';
 import { COLORS, CONSTANTS } from '../../../Theme';
 import Images from '../../../Assets/Images';
+import Icon from '../../../Assets/icon';
 
 // Define auth banner props object data type
 type AuthBannerProp = {
@@ -18,7 +19,7 @@ type AuthBannerProp = {
   onBack?: () => void;
 };
 
-const AuthBanner: React.FC = (props: AuthBannerProp) => {
+const AuthBanner: React.FC<AuthBannerProp> = (props: AuthBannerProp) => {
   function _handleBack() {
     Keyboard.dismiss();
     props.onBack?.();
@@ -29,11 +30,11 @@ const AuthBanner: React.FC = (props: AuthBannerProp) => {
       {/* back button */}
       {props.backButton && (
         <TouchableOpacity style={styles.backBtn} onPress={_handleBack}>
-          {/* <Icon name={'back-arrow'} size={scaleWidth(20)} color={COLORS.PRIMARY} /> */}
+          <Icon name={'back-arrow'} size={scaleWidth(20)} color={COLORS.PURE_BLACK} />
         </TouchableOpacity>
       )}
       {/* logo */}
-      <Image source={Images.google_logo} style={styles.logoImg} />
+      <Image source={Images.logo} style={styles.logoImg} />
       {/* title and description */}
       <Text style={styles.title}>{props.title}</Text>
 
@@ -46,14 +47,16 @@ export default AuthBanner;
 
 const styles = StyleSheet.create({
   container: {
-    marginTop: scaleWidth(16),
+    // marginTop: scaleWidth(16),
   },
   backBtn: {
-    padding: scaleWidth(8),
+    paddingVertical: scaleWidth(8),
+    alignSelf: 'flex-start',
   },
   logoImg: {
     height: scaleHeight(40),
     width: scaleWidth(30.5),
+    marginTop: scaleWidth(16),
   },
   title: {
     fontFamily: CONSTANTS.Fonts.bold, // Fixed here

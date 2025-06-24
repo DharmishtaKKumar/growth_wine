@@ -19,7 +19,7 @@ type SocialLoginProp = {
   onPress: () => void;
 };
 
-const SocialLoginButton: React.FC = (props: SocialLoginProp) => {
+const SocialLoginButton: React.FC<SocialLoginProp> = (props: SocialLoginProp) => {
   return (
     <View style={styles.container}>
       <TouchableOpacity

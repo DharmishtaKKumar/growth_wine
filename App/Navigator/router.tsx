@@ -26,7 +26,7 @@ export const AuthContext = React.createContext();
 
 // encrypted storage
 import EncryptedStorage from 'react-native-encrypted-storage';
-import { SignUp, TestScreen } from '../Src/Container/Auth';
+import { CreatePin, SignUp, SignUpVerifyOtp, TestScreen } from '../Src/Container/Auth';
 
 // screen import
 // navigation variable
@@ -72,20 +72,20 @@ function Tabs() {
 }
 
 // INLINE COMPONENT - bottom tab component
-function Introductions() {
-  return (
-    <Stack.Navigator>
-      <Stack.Screen
-        name="test"
-        component={TestScreen}
-        options={{
-          headerShown: false,
-          ...TransitionPresets.SlideFromRightIOS,
-        }}
-      />
-    </Stack.Navigator>
-  );
-}
+// function Introductions() {
+//   return (
+//     <Stack.Navigator>
+//       <Stack.Screen
+//         name="test"
+//         component={TestScreen}
+//         options={{
+//           headerShown: false,
+//           ...TransitionPresets.SlideFromRightIOS,
+//         }}
+//       />
+//     </Stack.Navigator>
+//   );
+// }
 
 // INLINE COMPONENT - Sign up
 function SignUpStack() {
@@ -94,6 +94,22 @@ function SignUpStack() {
       <Stack.Screen
         name="sign-up"
         component={SignUp}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="signup-verify-otp"
+        component={SignUpVerifyOtp}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="create-pin"
+        component={CreatePin}
         options={{
           headerShown: false,
           ...TransitionPresets.SlideFromRightIOS,
@@ -271,9 +287,10 @@ const App: React.FC = () => {
       <AuthContext.Provider value={authContext}>
         <NavigationContainer>
           {state.isLoading == false &&
-            (state.appInstallationStatus == null ? (
-              <Introductions />
-            ) : state.userToken == null ? (
+            //   state.appInstallationStatus == null ? (
+            //   <Introductions />
+            // ) :
+            (state.userToken == null ? (
               <SignUpStack />
             ) : state.unlock == false ? (
               <LoginStack />
