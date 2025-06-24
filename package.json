@@ -43,6 +43,7 @@
     "@react-native/metro-config": "0.80.0",
     "@react-native/typescript-config": "0.80.0",
     "@types/jest": "^29.5.13",
+    "@types/react-native-vector-icons": "^6.4.18",
     "@types/react-test-renderer": "^19.1.0",
     "@typescript-eslint/eslint-plugin": "^8.34.1",
     "@typescript-eslint/parser": "^8.34.1",
@@ -69,6 +70,9 @@
     "App/**/*.{js,jsx,ts,tsx}": [
       "pretty-quick --check",
       "eslint --ext .js,.jsx,.ts,.tsx"
+    ],
+    "!*.json": [
+      "echo 'Skipping JSON files'"
     ]
   }
 }
