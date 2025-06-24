@@ -34,7 +34,7 @@ const AuthBanner: React.FC<AuthBannerProp> = (props: AuthBannerProp) => {
         </TouchableOpacity>
       )}
       {/* logo */}
-      <Image source={Images.logo} style={styles.logoImg} />
+      <Image source={Images.logo} style={styles.logoImg} resizeMode="contain" />
       {/* title and description */}
       <Text style={styles.title}>{props.title}</Text>
 
