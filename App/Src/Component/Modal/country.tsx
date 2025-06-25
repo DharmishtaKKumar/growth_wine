@@ -25,26 +25,20 @@ type CountryModalProps = {
   onClose?: () => void;
 };
 
-const CountryModal: React.FC<CountryModalProps> = ({
-  selectedId,
-  data,
-  show,
-  onSelect,
-  onClose,
-}) => {
-  const [filteredData, setFilteredData] = useState<Country[]>(data);
+const CountryModal: React.FC<CountryModalProps> = (props: CountryModalProps) => {
+  const [filteredData, setFilteredData] = useState<Country[]>(props.data);
 
   useEffect(() => {
-    setFilteredData(data);
-  }, [data]);
+    setFilteredData(props.data);
+  }, [props.data]);
 
   const _onClose = () => {
-    onClose?.();
+    props.onClose?.();
   };
 
   const _handleSelect = (item: Country) => {
-    onSelect?.(item);
-    onClose?.();
+    props.onSelect?.(item);
+    props.onClose?.();
   };
 
   // const _handleSearch = (query: string) => {
@@ -63,7 +57,7 @@ const CountryModal: React.FC<CountryModalProps> = ({
       statusBarTranslucent
       animationType="fade"
       transparent
-      visible={show}
+      visible={props.show}
       onRequestClose={_onClose}
     >
       <View style={styles.container}>
@@ -74,7 +68,7 @@ const CountryModal: React.FC<CountryModalProps> = ({
             showsVerticalScrollIndicator
             contentContainerStyle={styles.listContainer}
             renderItem={({ item }) => {
-              const isSelected = selectedId?.country_code === item.country_code;
+              const isSelected = props.selectedId?.country_code === item.country_code;
 
               return (
                 <TouchableOpacity
@@ -85,7 +79,7 @@ const CountryModal: React.FC<CountryModalProps> = ({
                   <View
                     style={{
                       ...styles.item,
-                      backgroundColor: isSelected ? COLORS.CYAN_BLUE : 'transparent',
+                      backgroundColor: isSelected ? COLORS.LAVENDER_MIST : 'transparent',
                     }}
                   >
                     {/* Flag */}
