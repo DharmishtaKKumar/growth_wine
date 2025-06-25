@@ -27,6 +27,7 @@ export const AuthContext = React.createContext();
 // encrypted storage
 import EncryptedStorage from 'react-native-encrypted-storage';
 import { CreatePin, SignUp, SignUpVerifyOtp, TestScreen } from '../Src/Container/Auth';
+import { RiskBuildPortfolio, RiskGrowth, RiskQuestion, StartYourRisk } from '../Src/Container/RiskProfile';
 
 // screen import
 // navigation variable
@@ -72,20 +73,44 @@ function Tabs() {
 }
 
 // INLINE COMPONENT - bottom tab component
-// function Introductions() {
-//   return (
-//     <Stack.Navigator>
-//       <Stack.Screen
-//         name="test"
-//         component={TestScreen}
-//         options={{
-//           headerShown: false,
-//           ...TransitionPresets.SlideFromRightIOS,
-//         }}
-//       />
-//     </Stack.Navigator>
-//   );
-// }
+function Introductions() {
+  return (
+    <Stack.Navigator>
+      <Stack.Screen
+        name="start-your-risk"
+        component={StartYourRisk}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+       <Stack.Screen
+        name="risk-question"
+        component={RiskQuestion}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+        <Stack.Screen
+        name="risk-build-portfolio"
+        component={RiskBuildPortfolio}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+        {/* <Stack.Screen
+        name="risk-growth"
+        component={RiskGrowth}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      /> */}
+    </Stack.Navigator>
+  );
+}
 
 // INLINE COMPONENT - Sign up
 function SignUpStack() {
@@ -291,7 +316,8 @@ const App: React.FC = () => {
             //   <Introductions />
             // ) :
             (state.userToken == null ? (
-              <SignUpStack />
+              // <SignUpStack />
+              <Introductions />
             ) : state.unlock == false ? (
               <LoginStack />
             ) : (
