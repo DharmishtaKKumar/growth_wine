@@ -199,6 +199,14 @@ export default StyleSheet.create({
   fontSize22: {
     fontSize: scaleWidth(22),
   },
+  fontSize32: {
+    fontSize: scaleWidth(32),
+  },
+
+  //line height
+  lineHeight12: {
+    lineHeight: scaleWidth(12),
+  },
   fontSize24: {
     fontSize: scaleWidth(24),
   },
@@ -209,6 +217,18 @@ export default StyleSheet.create({
   },
   lineHeight20: {
     lineHeight: scaleWidth(20),
+  },
+  lineHeight22: {
+    lineHeight: scaleWidth(22),
+  },
+  lineHeight24: {
+    lineHeight: scaleWidth(24),
+  },
+  lineHeight30: {
+    lineHeight: scaleWidth(30),
+  },
+  lineHeight40: {
+    lineHeight: scaleWidth(40),
   },
   lineHeight24: {
     lineHeight: scaleWidth(24),
@@ -235,6 +255,9 @@ export default StyleSheet.create({
   },
 
   //margin top
+  marginTopMinus23: {
+    marginTop: scaleWidth(-23),
+  },
   marginTopMinus15: {
     marginTop: scaleWidth(-15),
   },
@@ -267,6 +290,9 @@ export default StyleSheet.create({
   },
 
   //margin bottom
+  marginBottomMinus29: {
+    marginBottom: scaleWidth(-29),
+  },
   marginBottom4: {
     marginBottom: scaleWidth(4),
   },
@@ -275,6 +301,17 @@ export default StyleSheet.create({
   },
   marginBottom16: {
     marginBottom: scaleWidth(16),
+  },
+  marginBottom42: {
+    marginBottom: scaleWidth(42),
+  },
+  marginBottom220: {
+    marginBottom: scaleWidth(220),
+  },
+
+  //margin right
+  marginRightMinus6: {
+    marginTop: scaleWidth(-6),
   },
   marginBottom32: {
     marginBottom: scaleWidth(32),
@@ -296,6 +333,12 @@ export default StyleSheet.create({
   marginRight8: {
     marginRight: scaleWidth(8),
   },
+  marginRight16: {
+    marginRight: scaleWidth(16),
+  },
+  marginRight80: {
+    marginRight: scaleWidth(80),
+  },
   marginRight10: {
     marginRight: scaleWidth(10),
   },
@@ -314,6 +357,13 @@ export default StyleSheet.create({
     marginLeft: scaleWidth(16),
   },
 
+  //padding vertical
+  paddingVertical2: {
+    paddingVertical: scaleWidth(2),
+  },
+  paddingVertical4: {
+    paddingVertical: scaleWidth(4),
+  },
   // margin vertical
   marginVertical8: {
     marginVertical: scaleWidth(8),
@@ -361,10 +411,22 @@ export default StyleSheet.create({
   paddingTop12: {
     paddingTop: scaleWidth(12),
   },
+  paddingTop20: {
+    paddingTop: scaleWidth(20),
+  },
   paddingTop32: {
     paddingTop: scaleWidth(32),
   },
 
+  //padding right
+  paddingRight4: {
+    paddingRight: scaleWidth(4),
+  },
+
+  // padding horizontal
+  paddingHorizontal6: {
+    paddingHorizontal: scaleWidth(6),
+  },
   // padding left
   paddingLeft4: {
     paddingLeft: scaleWidth(4),
@@ -383,6 +445,17 @@ export default StyleSheet.create({
   paddingHorizontal16: {
     paddingHorizontal: scaleWidth(16),
   },
+  paddingHorizontal30: {
+    paddingHorizontal: scaleWidth(30),
+  },
+  paddingHorizontal40: {
+    paddingHorizontal: scaleWidth(40),
+  },
+  paddingHorizontal90: {
+    paddingHorizontal: scaleWidth(90),
+  },
+
+  //border radius
   paddingHorizontal26: {
     paddingHorizontal: scaleWidth(26),
   },
@@ -416,6 +489,9 @@ export default StyleSheet.create({
   borderRadius8: {
     borderRadius: scaleWidth(8),
   },
+  borderRadius48: {
+    borderRadius: scaleWidth(48),
+  },
   borderRadius20: {
     borderRadius: scaleWidth(20),
   },
@@ -425,6 +501,21 @@ export default StyleSheet.create({
   borderRadius56: {
     borderRadius: scaleWidth(56),
   },
+  borderTopLeftRadius4: {
+    borderTopLeftRadius: scaleWidth(4),
+  },
+  borderTopLeftRadius14: {
+    borderTopLeftRadius: scaleWidth(14),
+  },
+  borderTopLeftRadius16: {
+    borderTopLeftRadius: scaleWidth(16),
+  },
+  borderTopLeftRadius24: {
+    borderTopLeftRadius: scaleWidth(24),
+  },
+  borderBottomLeftRadius8: {
+    borderBottomLeftRadius: scaleWidth(8),
+  },
   borderTopLeftRadius24: {
     borderTopLeftRadius: scaleWidth(24),
   },
@@ -432,6 +523,16 @@ export default StyleSheet.create({
     borderTopRightRadius: scaleWidth(24),
   },
 
+  //width
+  Width20: {
+    width: scaleWidth(20),
+  },
+  Width25: {
+    width: scaleWidth(25),
+  },
+  Width75: {
+    width: scaleWidth(75),
+  },
   // border color
   borderColorPrimary: {
     borderColor: COLOUR.PRIMARY,
@@ -480,6 +581,9 @@ export default StyleSheet.create({
   Width78: {
     width: scaleWidth(78),
   },
+  Width286: {
+    width: scaleWidth(286),
+  },
   Width139: {
     width: scaleWidth(139),
   },
@@ -491,6 +595,11 @@ export default StyleSheet.create({
   },
   Width330: {
     width: scaleWidth(330),
+  },
+
+  //height
+  Height4: {
+    height: scaleWidth(4),
   },
   Width352: {
     width: scaleWidth(352),
@@ -520,6 +629,15 @@ export default StyleSheet.create({
   },
   Height22: {
     height: scaleWidth(22),
+  },
+  Height23: {
+    height: scaleWidth(23),
+  },
+  Height28: {
+    height: scaleWidth(28),
+  },
+  Height120: {
+    height: scaleWidth(120),
   },
   Height24: {
     height: scaleWidth(24),
@@ -556,6 +674,9 @@ export default StyleSheet.create({
   colorBlack: {
     color: COLOUR.BLACK,
   },
+  colorLightBlack: {
+    color: COLOUR.lIGHT_BLACK,
+  },
   colorLightGrey: {
     color: COLOUR.LIGHT_GREY,
   },
@@ -564,6 +685,18 @@ export default StyleSheet.create({
   },
   colorLightishLavender: {
     color: COLOUR.LIGHTISH_LAVENDER,
+  },
+  colorPersianRed: {
+    color: COLOUR.PERSIAN_RED,
+  },
+  colorVividMalachite: {
+    color: COLOUR.VIVID_MALACHITE,
+  },
+  colorRipeMango: {
+    color: COLOUR.RIPE_MANGO,
+  },
+  colorAlloyOrange: {
+    color: COLOUR.ALLOY_ORANGE,
   },
   colorTextGrey: {
     color: COLOUR.TEXT_GREY,
@@ -581,6 +714,18 @@ export default StyleSheet.create({
   },
   backgroundDarkPurple: {
     backgroundColor: COLOUR.DARK_PURPLE,
+  },
+  backgroundJasmineShade: {
+    backgroundColor: COLOUR.JASMINE_SHADE,
+  },
+  backgroundColorWhite: {
+    backgroundColor: COLOUR.WHITE,
+  },
+  backgroundColorYellowRed: {
+    backgroundColor: COLOUR.YELLOW_RED,
+  },
+  backgroundColorModal: {
+    backgroundColor: COLOUR.MODAL,
   },
   backgroundColorWhite: {
     backgroundColor: COLOUR.WHITE,

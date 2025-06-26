@@ -8,6 +8,11 @@ const Images = {
   onboarding_bg3: require('./onboarding-bg3.png'),
   onboarding_bg4: require('./onboarding-bg4.png'),
   logo_text: require('./logo_text.png'),
+  risk_profile_logo: require('./risk_profile_logo.png'),
+  screen_background: require('./screen_background.png'),
+  basket_icon: require('./basket_icon.png'),
+  fire: require('./fire.png'),
+  risk_portfolio_ring: require('./risk_portfolio_ring.png'),
   // Add more image imports here
 };
 

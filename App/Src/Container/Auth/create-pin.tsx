@@ -7,6 +7,7 @@ import {
   View,
 } from 'react-native';
 import React, { useEffect, useRef, useState } from 'react';
+import { useNavigation } from '@react-navigation/native';
 // import * as LocalAuthentication from 'expo-local-authentication';
 
 import { scaleWidth } from '../../../Helper/responsive';
@@ -15,16 +16,18 @@ import { AuthBanner } from '../../Component/AuthBanner';
 import OtpInput from '../../Component/FormElements/otp-input';
 import { PrimaryButton } from '../../Component/Button';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { StackNavigationProp } from '@react-navigation/stack';
 import { EnableBiometricModal, SetBiometric } from '../../Component/Modal';
 
-// type RootStackParamList = {
-//   'create-pin': undefined;
-// };
+// Define the parameter types for each screen in the stack
+type RootStackParamList = Record<string, undefined>;
 
-// type NavigationType = StackNavigationProp<RootStackParamList>;
+// Define the navigation prop type
+type NavigationType = StackNavigationProp<RootStackParamList>;
 
 const CreatePin: React.FC = () => {
-  // const navigation = useNavigation<NavigationType>();
+  // navigation declaration
+  const navigation = useNavigation<NavigationType>();
 
   // useRef variable
   const pinRef = useRef<TextInput | null>(null);
@@ -138,7 +141,7 @@ const CreatePin: React.FC = () => {
 
   // Function handle verify biometric
   const _handleVerifyBiometric = () => {
-    console.log('biometric set');
+    navigation.navigate('start-your-risk');
   };
 
   // Function - handle touch sensor

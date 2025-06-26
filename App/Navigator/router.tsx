@@ -27,6 +27,14 @@ export const AuthContext = React.createContext<AuthContextProps | null>();
 // encrypted storage
 import EncryptedStorage from 'react-native-encrypted-storage';
 import { CreatePin, SignUp, SignUpVerifyOtp, TestScreen } from '../Src/Container/Auth';
+import {
+  RiskBuildPortfolio,
+  RiskGrowth,
+  RiskQuestion,
+  StartYourRisk,
+} from '../Src/Container/RiskProfile';
+// import { Onboarding } from '../Src/Container/Introduction';
+import { Home } from '../Src/Container/Home';
 import { Onboarding } from '../Src/Container/Introduction';
 
 // screen import
@@ -111,6 +119,46 @@ function SignUpStack() {
       <Stack.Screen
         name="create-pin"
         component={CreatePin}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="start-your-risk"
+        component={StartYourRisk}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="risk-question"
+        component={RiskQuestion}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="risk-build-portfolio"
+        component={RiskBuildPortfolio}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="risk-growth"
+        component={RiskGrowth}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="home"
+        component={Home}
         options={{
           headerShown: false,
           ...TransitionPresets.SlideFromRightIOS,
