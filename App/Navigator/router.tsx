@@ -35,6 +35,7 @@ import {
 } from '../Src/Container/RiskProfile';
 // import { Onboarding } from '../Src/Container/Introduction';
 import { Home } from '../Src/Container/Home';
+import { Onboarding } from '../Src/Container/Introduction';
 
 // screen import
 // navigation variable
@@ -84,32 +85,8 @@ function Introductions() {
   return (
     <Stack.Navigator>
       <Stack.Screen
-        name="start-your-risk"
-        component={StartYourRisk}
-        options={{
-          headerShown: false,
-          ...TransitionPresets.SlideFromRightIOS,
-        }}
-      />
-      <Stack.Screen
-        name="risk-question"
-        component={RiskQuestion}
-        options={{
-          headerShown: false,
-          ...TransitionPresets.SlideFromRightIOS,
-        }}
-      />
-      <Stack.Screen
-        name="risk-build-portfolio"
-        component={RiskBuildPortfolio}
-        options={{
-          headerShown: false,
-          ...TransitionPresets.SlideFromRightIOS,
-        }}
-      />
-      <Stack.Screen
-        name="risk-growth"
-        component={RiskGrowth}
+        name="onboarding"
+        component={Onboarding}
         options={{
           headerShown: false,
           ...TransitionPresets.SlideFromRightIOS,

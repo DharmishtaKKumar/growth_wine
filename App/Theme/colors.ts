@@ -32,5 +32,6 @@ const COLOUR = {
   ALLOY_ORANGE: '#CC5612',
   JASMINE_SHADE: '#FFD77B',
   YELLOW_RED: '#EABF5C',
+  LAVENDER_LIGHT: '#9B81F599',
 };
 export default COLOUR;

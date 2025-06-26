@@ -55,7 +55,11 @@ module.exports = {
           'bg2',
           'bg3',
           'bg4',
-          'Swiper'
+          'poppins',
+          'Swiper',
+          'Biometrics',
+          'Biometric',
+          'Lightish'
         ],
         skipIfMatch: ['^[-\\w]+/[-\\w.]+$', '^http://[^s]*'],
         minLength: 3,
