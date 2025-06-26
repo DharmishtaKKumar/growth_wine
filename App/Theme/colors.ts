@@ -18,5 +18,6 @@ const COLOUR = {
   WHITE: '#FFFFFF',
   MODAL: 'rgba(0,0,0,0.5)',
   CYAN_BLUE: '#292D32',
+  LAVENDER_MIST: '#EEE7FB',
 };
 export default COLOUR;

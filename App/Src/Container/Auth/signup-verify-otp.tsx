@@ -44,7 +44,6 @@ const SignUpVerifyOtp: React.FC = () => {
   // Function - text input function for focus
   const _onFocusAnimation = (val: string) => {
     setFocusId(val);
-    console.log('val::', val);
   };
 
   // Function - text input functions for blur
@@ -70,7 +69,22 @@ const SignUpVerifyOtp: React.FC = () => {
 
   // function - handle continue
   const _handleContinue = () => {
-    navigation.navigate('create-pin');
+    const valid = _validate();
+    if (valid == true) {
+      navigation.navigate('create-pin');
+    }
+  };
+
+  // Function - validation
+  const _validate = () => {
+    if (otp.length == 0) {
+      setOtpError('OTP cannot be empty.');
+      return false;
+    } else if (otp.length < 4) {
+      setOtpError('Invalid OTP');
+      return false;
+    }
+    return true;
   };
 
   return (
@@ -109,7 +123,9 @@ const SignUpVerifyOtp: React.FC = () => {
               onSubmit={() => _handleOnOtpSubmit()}
             />
             {/* resend otp */}
-            <View style={styles.resendContainer}>
+            <View
+              style={{ ...styles.resendContainer, marginTop: otpError == '' ? scaleWidth(-15) : 0 }}
+            >
               <Text style={{ ...styles.resendText, color: COLORS.TEXT_GREY }}>
                 Didn’t get code yet?
               </Text>
@@ -174,7 +190,7 @@ const styles = StyleSheet.create({
   resendContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginTop: scaleWidth(-15),
+    // marginTop: scaleWidth(-15),
     marginBottom: scaleWidth(8),
   },
   resendButton: {

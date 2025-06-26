@@ -22,11 +22,12 @@ import TabElement from './Tabs/tab-element';
 
 // create context
 // @ts-expect-error: third-party lib has incorrect types
-export const AuthContext = React.createContext();
+export const AuthContext = React.createContext<AuthContextProps | null>();
 
 // encrypted storage
 import EncryptedStorage from 'react-native-encrypted-storage';
 import { CreatePin, SignUp, SignUpVerifyOtp, TestScreen } from '../Src/Container/Auth';
+import { Onboarding } from '../Src/Container/Introduction';
 
 // screen import
 // navigation variable
@@ -72,20 +73,20 @@ function Tabs() {
 }
 
 // INLINE COMPONENT - bottom tab component
-// function Introductions() {
-//   return (
-//     <Stack.Navigator>
-//       <Stack.Screen
-//         name="test"
-//         component={TestScreen}
-//         options={{
-//           headerShown: false,
-//           ...TransitionPresets.SlideFromRightIOS,
-//         }}
-//       />
-//     </Stack.Navigator>
-//   );
-// }
+function Introductions() {
+  return (
+    <Stack.Navigator>
+      <Stack.Screen
+        name="onboarding"
+        component={Onboarding}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+    </Stack.Navigator>
+  );
+}
 
 // INLINE COMPONENT - Sign up
 function SignUpStack() {
@@ -286,17 +287,15 @@ const App: React.FC = () => {
     <SafeAreaProvider>
       <AuthContext.Provider value={authContext}>
         <NavigationContainer>
-          {state.isLoading == false &&
-            //   state.appInstallationStatus == null ? (
-            //   <Introductions />
-            // ) :
-            (state.userToken == null ? (
-              <SignUpStack />
-            ) : state.unlock == false ? (
-              <LoginStack />
-            ) : (
-              <SignIn />
-            ))}
+          {state.isLoading == false && state.appInstallationStatus == null ? (
+            <Introductions />
+          ) : state.userToken == null ? (
+            <SignUpStack />
+          ) : state.unlock == false ? (
+            <LoginStack />
+          ) : (
+            <SignIn />
+          )}
         </NavigationContainer>
       </AuthContext.Provider>
     </SafeAreaProvider>

@@ -10,6 +10,7 @@ import { COLORS, CONSTANTS } from '../../../Theme';
 import { scaleHeight, scaleWidth } from '../../../Helper/responsive';
 import COUNTRY from '../../../Helper/countries-list.json';
 import Icon from '../../../Assets/icon';
+import { CountryModal } from '../Modal';
 
 type PhoneInputProps = {
   id: string;
@@ -102,36 +103,36 @@ const PhoneInput: React.FC<PhoneInputProps> = (props: PhoneInputProps) => {
             <Icon name={'down-arrow'} size={scaleWidth(14)} color={COLORS.PURE_BLACK} />
             <View style={styles.line} />
           </TouchableOpacity>
-
-          {/* Text Input */}
-          <TextInput
-            style={styles.textInput}
-            value={props.value}
-            ref={props.inputRef}
-            placeholder={props.placeHolder}
-            editable={props.editable}
-            autoCorrect={false}
-            spellCheck={false}
-            allowFontScaling={false}
-            returnKeyType={props.returnKeyType}
-            secureTextEntry={props.secureTextEntry}
-            keyboardType="number-pad"
-            maxLength={props.maxLength}
-            autoCapitalize={props.autoCapitalize}
-            autoFocus={props.autoFocus}
-            onChangeText={props.onChangeText}
-            onSubmitEditing={props.onSubmitEditing}
-            placeholderTextColor={COLORS.LIGHT_GREY}
-            selectionColor={COLORS.LIGHT_GREY}
-            cursorColor={COLORS.LIGHT_GREY}
-            onFocus={props.onFocus}
-            onBlur={props.onBlur}
-          />
+          <View style={{ flex: 1 }}>
+            <TextInput
+              style={styles.textInput}
+              value={props.value}
+              ref={props.inputRef}
+              placeholder={props.placeHolder}
+              editable={props.editable}
+              autoCorrect={false}
+              spellCheck={false}
+              allowFontScaling={false}
+              returnKeyType={props.returnKeyType}
+              secureTextEntry={props.secureTextEntry}
+              keyboardType="number-pad"
+              maxLength={props.maxLength}
+              autoCapitalize={props.autoCapitalize}
+              autoFocus={props.autoFocus}
+              onChangeText={props.onChangeText}
+              onSubmitEditing={props.onSubmitEditing}
+              placeholderTextColor={COLORS.LIGHT_GREY}
+              selectionColor={COLORS.LIGHT_GREY}
+              cursorColor={COLORS.LIGHT_GREY}
+              onFocus={props.onFocus}
+              onBlur={props.onBlur}
+            />
+          </View>
         </View>
       </View>
 
       {/* Error Text */}
-      <View style={{ height: scaleHeight(24) }}>
+      <View style={styles.errorContainer}>
         {!!props.error && (
           <Text style={styles.errorText} numberOfLines={1}>
             {'* '}
@@ -139,6 +140,17 @@ const PhoneInput: React.FC<PhoneInputProps> = (props: PhoneInputProps) => {
           </Text>
         )}
       </View>
+      {/* country modal */}
+      {showModal && (
+        <CountryModal
+          show={showModal}
+          type={1}
+          data={COUNTRY.COUNTRY_DATA}
+          selectedId={selectedCountry}
+          onClose={_handleCloseModal}
+          onSelect={_handleOnSelection}
+        />
+      )}
     </View>
   );
 };
@@ -205,6 +217,10 @@ const styles = StyleSheet.create({
     color: COLORS.TEXT_BLACK,
     paddingLeft: scaleWidth(8),
     paddingVertical: scaleWidth(10),
+  },
+  errorContainer: {
+    height: scaleHeight(24),
+    marginTop: scaleWidth(4),
   },
   errorText: {
     fontFamily: CONSTANTS.Fonts.regular,
