@@ -81,7 +81,7 @@ function Tabs() {
 function Introductions() {
   return (
     <Stack.Navigator>
-      {/* <Stack.Screen
+      <Stack.Screen
         name="start-your-risk"
         component={StartYourRisk}
         options={{
@@ -104,7 +104,7 @@ function Introductions() {
           headerShown: false,
           ...TransitionPresets.SlideFromRightIOS,
         }}
-      /> */}
+      />
       <Stack.Screen
         name="risk-growth"
         component={RiskGrowth}

@@ -1,9 +1,8 @@
 import React from 'react';
-import { View, Text, StatusBar, StyleSheet, ScrollView } from 'react-native';
+import { View, Text, StatusBar, ScrollView } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { scaleWidth } from '../../../Helper/responsive';
 
 //manual imports
 import { COLORS, CONSTANTS, Styles } from '../../../Theme';
@@ -90,21 +89,3 @@ const RiskGrowth: React.FC = () => {
   );
 };
 export default RiskGrowth;
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    // padding: scaleWidth(16),
-  },
-  // progressBarStyle:{
-  //   marginRight: -scaleWidth(7)
-  // },
-  subHeading: {
-    fontFamily: CONSTANTS.Fonts.regular,
-    fontSize: scaleWidth(14),
-    lineHeight: scaleWidth(22),
-    color: COLORS.WHITE,
-    paddingHorizontal: scaleWidth(40),
-    textAlign: 'center',
-  },
-});

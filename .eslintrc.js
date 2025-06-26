@@ -49,6 +49,7 @@ module.exports = {
           'ttf',
           'unselected-radio',
           'icomoon',
+          'rgb',
         ],
         skipIfMatch: ['^[-\\w]+/[-\\w.]+$', '^http://[^s]*'],
         minLength: 3,

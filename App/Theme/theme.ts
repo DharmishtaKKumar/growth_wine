@@ -187,7 +187,7 @@ export default StyleSheet.create({
   fontSize22: {
     fontSize: scaleWidth(22),
   },
-   fontSize32: {
+  fontSize32: {
     fontSize: scaleWidth(32),
   },
 
@@ -195,7 +195,7 @@ export default StyleSheet.create({
   lineHeight20: {
     lineHeight: scaleWidth(20),
   },
-    lineHeight22: {
+  lineHeight22: {
     lineHeight: scaleWidth(22),
   },
   lineHeight24: {
@@ -204,7 +204,7 @@ export default StyleSheet.create({
   lineHeight30: {
     lineHeight: scaleWidth(30),
   },
-   lineHeight40: {
+  lineHeight40: {
     lineHeight: scaleWidth(40),
   },
 
@@ -273,7 +273,7 @@ export default StyleSheet.create({
   paddingTop12: {
     paddingVertical: scaleWidth(12),
   },
-    paddingTop20: {
+  paddingTop20: {
     paddingVertical: scaleWidth(20),
   },
   paddingTop32: {
@@ -286,11 +286,11 @@ export default StyleSheet.create({
   },
   paddingHorizontal30: {
     paddingHorizontal: scaleWidth(30),
-  }, 
-   paddingHorizontal40: {
+  },
+  paddingHorizontal40: {
     paddingHorizontal: scaleWidth(40),
-  }, 
-   paddingHorizontal90: {
+  },
+  paddingHorizontal90: {
     paddingHorizontal: scaleWidth(90),
   },
 

@@ -123,7 +123,7 @@ const styles = StyleSheet.create({
     fontSize: scaleWidth(40),
     fontWeight: 'bold',
     color: 'white',
-    lineHeight:scaleWidth(56),
+    lineHeight: scaleWidth(56),
   },
   barContainer: {
     flexDirection: 'row',

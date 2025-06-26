@@ -7,4 +7,4 @@
 
 import AnimatedPyramidBarGraph from './progress-bar';
 
-export {AnimatedPyramidBarGraph}
+export { AnimatedPyramidBarGraph };
