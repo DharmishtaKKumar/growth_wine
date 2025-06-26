@@ -7,9 +7,8 @@
  */
 
 import React, { RefObject, useEffect, useState } from 'react';
-import { Keyboard, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
-import { scaleHeight, scaleWidth } from '../../../Helper/responsive';
-import { COLORS, CONSTANTS } from '../../../Theme';
+import { Keyboard, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { Styles } from '../../../Theme';
 
 // Define otp input props data object
 type OtpInputProp = {
@@ -105,99 +104,164 @@ const OtpInput: React.FC<OtpInputProp> = (props: OtpInputProp) => {
   return (
     <View style={[]}>
       {props.label && (
-        <View style={styles.labelContainer}>
-          <Text style={styles.label}>
+        <View style={[Styles.marginBottom4]}>
+          <Text
+            style={[
+              Styles.poppinsRegular,
+              Styles.fontSize14,
+              Styles.lineHeight20,
+              Styles.colorBlack,
+            ]}
+          >
             {props.label}
-            <Text style={{ color: COLORS.ERROR_RED }}>*</Text>
+            <Text style={[Styles.colorErrorRed]}>*</Text>
           </Text>
         </View>
       )}
-      <View style={styles.inputContainer}>
+      <View style={[Styles.row, Styles.justifyFlexStart, Styles.paddingTop4]}>
         {/* Input one */}
         <TouchableOpacity
           activeOpacity={0.9}
-          style={{
-            ...styles.input,
-            borderColor:
-              (focusInput === 1 && props.id == props.focusId) || value.charAt(0)
-                ? COLORS.PRIMARY
-                : COLORS.GREY,
-            // shadowColor:
-            //   (focusInput === 1 && props.id === props.focusId) || value.charAt(0)
-            //     ? COLORS.PRIMARY
-            //     : 'transparent',
-            // shadowOffset: {
-            //   width: 0,
-            //   height: 0,
-            // },
-            // shadowOpacity:
-            //   (focusInput === 1 && props.id === props.focusId) || value.charAt(0) ? 0.25 : 0,
-            // shadowRadius: 2,
-            // elevation: (focusInput === 1 && props.id === props.focusId) || value.charAt(0) ? 4 : 0,
-          }}
+          style={[
+            Styles.HeightWidth48,
+            Styles.center,
+            Styles.marginRight8,
+            Styles.borderWidth1,
+            Styles.borderRadius8,
+            (focusInput === 1 && props.id == props.focusId) || value.charAt(0)
+              ? Styles.borderColorPrimary
+              : Styles.borderColorGrey,
+          ]}
+          // style={{
+          //   // shadowColor:
+          //   //   (focusInput === 1 && props.id === props.focusId) || value.charAt(0)
+          //   //     ? COLORS.PRIMARY
+          //   //     : 'transparent',
+          //   // shadowOffset: {
+          //   //   width: 0,
+          //   //   height: 0,
+          //   // },
+          //   // shadowOpacity:
+          //   //   (focusInput === 1 && props.id === props.focusId) || value.charAt(0) ? 0.25 : 0,
+          //   // shadowRadius: 2,
+          //   // elevation: (focusInput === 1 && props.id === props.focusId) || value.charAt(0) ? 4 : 0,
+          // }}
           onPress={() => _focusFields()}
         >
           {!value.charAt(0) ? null : isPin ? (
-            <View style={styles.dot} />
+            <View
+              style={[Styles.HeightWidth6, Styles.borderRadius4, Styles.backgroundColorBlack]}
+            />
           ) : (
-            <Text style={styles.inputText}>{value.charAt(0)}</Text>
+            <Text
+              style={[
+                Styles.poppinsBold,
+                Styles.fontSize12,
+                Styles.lineHeight16,
+                Styles.colorBlack,
+              ]}
+            >
+              {value.charAt(0)}
+            </Text>
           )}
         </TouchableOpacity>
 
         {/* Input Two */}
         <TouchableOpacity
           activeOpacity={0.9}
-          style={{
-            ...styles.input,
-            borderColor:
-              (focusInput === 2 && props.id == props.focusId) || value.charAt(1)
-                ? COLORS.PRIMARY
-                : COLORS.GREY,
-          }}
+          style={[
+            Styles.HeightWidth48,
+            Styles.center,
+            Styles.marginRight8,
+            Styles.borderRadius8,
+            Styles.borderWidth1,
+            (focusInput === 2 && props.id == props.focusId) || value.charAt(2)
+              ? Styles.borderColorPrimary
+              : Styles.borderColorGrey,
+          ]}
           onPress={() => _focusFields()}
         >
           {!value.charAt(1) ? null : isPin ? (
-            <View style={styles.dot} />
+            <View
+              style={[Styles.HeightWidth6, Styles.borderRadius4, Styles.backgroundColorBlack]}
+            />
           ) : (
-            <Text style={styles.inputText}>{value.charAt(1)}</Text>
+            <Text
+              style={[
+                Styles.poppinsBold,
+                Styles.fontSize12,
+                Styles.lineHeight16,
+                Styles.colorBlack,
+              ]}
+            >
+              {value.charAt(1)}
+            </Text>
           )}
         </TouchableOpacity>
 
         {/* Input Three */}
         <TouchableOpacity
           activeOpacity={0.9}
-          style={{
-            ...styles.input,
-            borderColor:
-              (focusInput === 3 && props.id == props.focusId) || value.charAt(2)
-                ? COLORS.PRIMARY
-                : COLORS.GREY,
-          }}
+          style={[
+            Styles.HeightWidth48,
+            Styles.center,
+            Styles.marginRight8,
+            Styles.borderWidth1,
+            Styles.borderRadius8,
+            (focusInput === 3 && props.id == props.focusId) || value.charAt(2)
+              ? Styles.borderColorPrimary
+              : Styles.borderColorGrey,
+          ]}
           onPress={() => _focusFields()}
         >
           {!value.charAt(2) ? null : isPin ? (
-            <View style={styles.dot} />
+            <View
+              style={[Styles.HeightWidth6, Styles.borderRadius4, Styles.backgroundColorBlack]}
+            />
           ) : (
-            <Text style={styles.inputText}>{value.charAt(2)}</Text>
+            <Text
+              style={[
+                Styles.poppinsBold,
+                Styles.fontSize12,
+                Styles.lineHeight16,
+                Styles.colorBlack,
+              ]}
+            >
+              {value.charAt(2)}
+            </Text>
           )}
         </TouchableOpacity>
 
         {/* Input Four */}
         <TouchableOpacity
           activeOpacity={0.9}
-          style={{
-            ...styles.input,
-            borderColor:
-              (focusInput === 4 && props.id == props.focusId) || value.charAt(3)
-                ? COLORS.PRIMARY
-                : COLORS.GREY,
-          }}
+          style={[
+            Styles.HeightWidth48,
+            Styles.center,
+            Styles.marginRight8,
+            Styles.borderWidth1,
+            Styles.borderRadius8,
+            (focusInput === 4 && props.id == props.focusId) || value.charAt(3)
+              ? Styles.borderColorPrimary
+              : Styles.borderColorGrey,
+          ]}
           onPress={() => _focusFields()}
         >
           {!value.charAt(3) ? null : isPin == true ? (
-            <View style={styles.dot} />
+            <View
+              style={[Styles.HeightWidth6, Styles.borderRadius4, Styles.backgroundColorBlack]}
+            />
           ) : (
-            <Text style={styles.inputText}>{value.charAt(3)}</Text>
+            <Text
+              style={[
+                Styles.poppinsBold,
+                Styles.fontSize12,
+                Styles.lineHeight16,
+                Styles.colorBlack,
+              ]}
+            >
+              {value.charAt(3)}
+            </Text>
           )}
         </TouchableOpacity>
 
@@ -210,7 +274,7 @@ const OtpInput: React.FC<OtpInputProp> = (props: OtpInputProp) => {
           keyboardType={'number-pad'}
           returnKeyType={'done'}
           allowFontScaling={false}
-          style={styles.value}
+          style={[Styles.Height52, Styles.Width32, Styles.colorTransparent]}
           autoFocus={props.autoFocus}
           onFocus={() => _onFocus()}
           onBlur={() => _onBlur()}
@@ -220,9 +284,17 @@ const OtpInput: React.FC<OtpInputProp> = (props: OtpInputProp) => {
       </View>
 
       {/* otp input error */}
-      <View style={styles.errorContainer}>
+      <View style={[Styles.Height24]}>
         {(error && error.length) != 0 && (
-          <Text style={styles.errorText} numberOfLines={1}>
+          <Text
+            style={[
+              Styles.poppinsRegular,
+              Styles.fontSize12,
+              Styles.lineHeight16,
+              Styles.colorErrorRed,
+            ]}
+            numberOfLines={1}
+          >
             {'* '}
             {error}
           </Text>
@@ -233,55 +305,3 @@ const OtpInput: React.FC<OtpInputProp> = (props: OtpInputProp) => {
 };
 
 export default OtpInput;
-
-const styles = StyleSheet.create({
-  labelContainer: {
-    marginBottom: scaleWidth(4),
-  },
-  label: {
-    fontFamily: CONSTANTS.Fonts.regular,
-    fontSize: scaleWidth(14),
-    lineHeight: scaleWidth(20),
-    color: COLORS.BLACK,
-  },
-  inputContainer: {
-    flexDirection: 'row',
-    justifyContent: 'flex-start',
-    paddingTop: scaleWidth(4),
-  },
-  input: {
-    height: scaleHeight(48),
-    width: scaleWidth(48),
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginRight: scaleWidth(8),
-    borderWidth: scaleWidth(1),
-    borderRadius: scaleWidth(8),
-    backgroundColor: COLORS.WHITE,
-  },
-  inputText: {
-    fontFamily: CONSTANTS.Fonts.bold,
-    color: COLORS.BLACK,
-    fontSize: scaleWidth(12),
-  },
-  dot: {
-    height: scaleHeight(6),
-    width: scaleWidth(6),
-    borderRadius: scaleWidth(4),
-    backgroundColor: COLORS.BLACK,
-  },
-  value: {
-    width: scaleWidth(32),
-    height: scaleHeight(52),
-    color: 'transparent',
-  },
-  errorContainer: {
-    height: scaleHeight(24),
-  },
-  errorText: {
-    fontFamily: CONSTANTS.Fonts.regular,
-    fontSize: scaleWidth(12),
-    lineHeight: scaleWidth(16),
-    color: COLORS.ERROR_RED,
-  },
-});

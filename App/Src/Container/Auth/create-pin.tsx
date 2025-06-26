@@ -1,18 +1,21 @@
 import {
+  Keyboard,
   KeyboardAvoidingView,
   ScrollView,
   StatusBar,
-  StyleSheet,
   TextInput,
   View,
 } from 'react-native';
 import React, { useEffect, useRef, useState } from 'react';
+import * as LocalAuthentication from 'expo-local-authentication';
+
 import { scaleWidth } from '../../../Helper/responsive';
-import { COLORS } from '../../../Theme';
+import { COLORS, Styles } from '../../../Theme';
 import { AuthBanner } from '../../Component/AuthBanner';
 import OtpInput from '../../Component/FormElements/otp-input';
 import { PrimaryButton } from '../../Component/Button';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { EnableBiometricModal, SetBiometric } from '../../Component/Modal';
 
 // type RootStackParamList = {
 //   'create-pin': undefined;
@@ -35,7 +38,13 @@ const CreatePin: React.FC = () => {
   const [invalidPin, setInvalidPin] = useState<boolean>(false);
   const [focusId, setFocusId] = useState<string>('');
   const [createPin, setCreatePin] = useState<boolean>(false);
+  const [showBiometricModal, setShowBiometricModal] = useState<boolean>(false);
+  const [showSetBiometric, setShowSetBiometric] = useState<boolean>(false);
+  const [sensor, setSensor] = useState<boolean>(false);
 
+  useEffect(() => {
+    // console.log('LocalAuthentication module:', JSON.stringify(LocalAuthentication));
+  }, []);
   // reset pin error
   useEffect(() => {
     setPinError('');
@@ -83,8 +92,8 @@ const CreatePin: React.FC = () => {
   // Function - on submit otp
   const _handleOnOtpSubmit = () => {};
 
-  // function - handle continue
-  const _handleContinue = () => {
+  // function - handle confirm
+  const _handleConfirm = () => {
     if (!createPin) {
       const validPin = _validatePin();
       if (validPin == true) {
@@ -97,9 +106,44 @@ const CreatePin: React.FC = () => {
       const validConfirmPin = _validate();
       if (validConfirmPin == true) {
         console.log('Success:', { pin, confirmPin });
-        // Proceed further
+        Keyboard.dismiss();
+        setTimeout(() => {
+          setShowBiometricModal(true);
+        }, 100);
       }
     }
+  };
+
+  // Function - close biometric modal
+  const _handleCloseModal = (id: number) => {
+    if (id == 1) {
+      setShowBiometricModal(false);
+    } else {
+      setShowSetBiometric(false);
+      setSensor(false);
+    }
+  };
+
+  // Function - handle set biometrics
+  const _handleSetBiometrics = () => {
+    setShowBiometricModal(false);
+    setTimeout(() => {
+      // setShowSetBiometric(true);
+      _openBiometric();
+    }, 100);
+  };
+
+  // Function - handle continue
+  const _handleContinue = () => {};
+
+  // Function handle verify biometric
+  const _handleVerifyBiometric = () => {
+    console.log('biometric set');
+  };
+
+  // Function - handle touch sensor
+  const _handleTouchSensor = () => {
+    setSensor(true);
   };
 
   const _validatePin = () => {
@@ -133,16 +177,31 @@ const CreatePin: React.FC = () => {
     return true;
   };
 
+  // Function - open biometric
+  const _openBiometric = async () => {
+    try {
+      console.log('support_type');
+      const support_type = await LocalAuthentication.hasHardwareAsync();
+      // const is_auth_enrolled = await LocalAuthentication.isEnrolledAsync();
+      console.log('support_type', support_type);
+    } catch (err) {
+      console.log('Something went wrong', err);
+    }
+  };
+
   return (
-    <SafeAreaView style={styles.mainContainer} edges={['top']}>
+    <SafeAreaView
+      style={[Styles.flexGrowOne, Styles.padding16, Styles.backgroundColorWhite]}
+      edges={['top']}
+    >
       <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.WHITE} />
-      <KeyboardAvoidingView enabled={true} style={styles.container} keyboardVerticalOffset={0}>
+      <KeyboardAvoidingView enabled={true} style={[Styles.flexOne]} keyboardVerticalOffset={0}>
         <ScrollView
-          style={styles.container}
+          style={[Styles.flexOne]}
           keyboardShouldPersistTaps={'always'}
           bounces={false}
           showsVerticalScrollIndicator={false}
-          contentContainerStyle={styles.contentContainer}
+          contentContainerStyle={[Styles.flexGrowOne]}
         >
           <AuthBanner
             title={createPin ? 'Confirm Pin' : 'Create Pin'}
@@ -155,7 +214,7 @@ const CreatePin: React.FC = () => {
             onBack={_handleBack}
           />
 
-          <View style={styles.pinContainer}>
+          <View style={[Styles.marginTop16]}>
             <OtpInput
               id={'pin'}
               label={'PIN'}
@@ -175,34 +234,39 @@ const CreatePin: React.FC = () => {
           </View>
           <View style={{ marginTop: pinError == '' && confirmPinError == '' ? 0 : scaleWidth(10) }}>
             <PrimaryButton
+              type={1}
               label={'Confirm'}
               isDisabled={false}
               loading={false}
               card={false}
-              onPress={_handleContinue}
+              onPress={_handleConfirm}
             />
           </View>
         </ScrollView>
       </KeyboardAvoidingView>
+
+      {/* enable biometric modal */}
+      {showBiometricModal && (
+        <EnableBiometricModal
+          show={showBiometricModal}
+          onClose={() => _handleCloseModal(1)}
+          onSelect={_handleSetBiometrics}
+          onContinue={_handleContinue}
+        />
+      )}
+
+      {/* set biometric modal */}
+      {showSetBiometric && (
+        <SetBiometric
+          show={showSetBiometric}
+          sensor={sensor}
+          onClose={() => _handleCloseModal(2)}
+          onTouch={_handleTouchSensor}
+          onVerify={_handleVerifyBiometric}
+        />
+      )}
     </SafeAreaView>
   );
 };
 
 export default CreatePin;
-
-const styles = StyleSheet.create({
-  mainContainer: {
-    flexGrow: 1,
-    padding: scaleWidth(16),
-    backgroundColor: '#fff',
-  },
-  container: {
-    flex: 1,
-  },
-  contentContainer: {
-    flexGrow: 1,
-  },
-  pinContainer: {
-    marginTop: scaleWidth(16),
-  },
-});

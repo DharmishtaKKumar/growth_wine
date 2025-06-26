@@ -7,5 +7,7 @@
 */
 
 import CountryModal from './country';
+import EnableBiometricModal from './enable-biometric';
+import SetBiometric from './set-biometric';
 
-export { CountryModal };
+export { CountryModal, EnableBiometricModal, SetBiometric };

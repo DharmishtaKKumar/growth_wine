@@ -16,6 +16,8 @@
     "@react-navigation/bottom-tabs": "^7.3.15",
     "@react-navigation/native": "^7.1.11",
     "@react-navigation/stack": "^7.3.4",
+    "expo": "^53.0.12",
+    "expo-local-authentication": "^16.0.4",
     "react": "19.1.0",
     "react-native": "0.80.0",
     "react-native-config": "^1.5.5",
