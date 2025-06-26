@@ -10,6 +10,7 @@ import { COLORS, CONSTANTS, Styles } from '../../../Theme';
 import LinearGradient from 'react-native-linear-gradient';
 import { RecommendedBasketCard } from '../../Component/Cards';
 import { CustomNavBar } from '../../Component/Header';
+import { AnimatedPyramidBarGraph } from '../../Component/ProgressBar';
 
 // Define the parameter types for each screen in the stack
 type RootStackParamList = Record<string, undefined>;
@@ -36,7 +37,7 @@ const RiskGrowth: React.FC = () => {
         {/* status bar */}
         <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.PRIMARY_COLOR} />
 
-        <View style={styles.container}>
+        <View style={[Styles.flexOne]}>
           <ScrollView
             style={{ flex: 1 }}
             keyboardShouldPersistTaps={'always'}
@@ -44,18 +45,40 @@ const RiskGrowth: React.FC = () => {
             showsVerticalScrollIndicator={false}
           >
             {/* navigation bar */}
-            <View style={[Styles.paddingVertical16]}>
+            <View style={[Styles.paddingVertical16, Styles.paddingHorizontal16]}>
               <CustomNavBar navigationEnabled={true} type={2} />
             </View>
 
-            <View>
-              <Text style={styles.heading}>GO FOR GROWTH</Text>
-
-              <View style={{ paddingTop: 20 }}>
-                <Text style={styles.subHeading}>
+            <View style={[]}>
+              <Text
+                style={[
+                  Styles.fontSize32,
+                  Styles.paddingHorizontal90,
+                  Styles.lineHeight40,
+                  Styles.poppinsBold,
+                  Styles.colorWhite,
+                  Styles.textAlignCenter,
+                ]}
+              >
+                GO FOR GROWTH
+              </Text>
+              <View style={[Styles.paddingHorizontal40, Styles.paddingTop20]}>
+                <Text
+                  style={[
+                    Styles.poppinsRegular,
+                    Styles.fontSize14,
+                    Styles.lineHeight22,
+                    Styles.colorWhite,
+                    Styles.textAlignCenter,
+                  ]}
+                >
                   {`Your Very Aggressive risk profile indicates you're aiming for high growth.`}
                 </Text>
               </View>
+            </View>
+
+            <View>
+              <AnimatedPyramidBarGraph targetValue={2} />
             </View>
           </ScrollView>
         </View>
@@ -71,16 +94,11 @@ export default RiskGrowth;
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    padding: scaleWidth(16),
+    // padding: scaleWidth(16),
   },
-  heading: {
-    fontFamily: CONSTANTS.Fonts.bold,
-    fontSize: scaleWidth(32),
-    lineHeight: scaleWidth(40),
-    color: COLORS.WHITE,
-    paddingHorizontal: scaleWidth(90),
-    textAlign: 'center',
-  },
+  // progressBarStyle:{
+  //   marginRight: -scaleWidth(7)
+  // },
   subHeading: {
     fontFamily: CONSTANTS.Fonts.regular,
     fontSize: scaleWidth(14),
