@@ -94,7 +94,7 @@ const SetBiometric: React.FC<SetBiometricProp> = (props: SetBiometricProp) => {
           <PrimaryButton
             label="Verify"
             type={1}
-            isDisabled={!props.sensor}
+            isDisabled={!props.sensor && false}
             loading={false}
             card={false}
             onPress={_handleVerify}

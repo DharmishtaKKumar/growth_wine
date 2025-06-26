@@ -7,7 +7,7 @@ import {
   View,
 } from 'react-native';
 import React, { useEffect, useRef, useState } from 'react';
-import * as LocalAuthentication from 'expo-local-authentication';
+// import * as LocalAuthentication from 'expo-local-authentication';
 
 import { scaleWidth } from '../../../Helper/responsive';
 import { COLORS, Styles } from '../../../Theme';
@@ -179,14 +179,18 @@ const CreatePin: React.FC = () => {
 
   // Function - open biometric
   const _openBiometric = async () => {
-    try {
-      console.log('support_type');
-      const support_type = await LocalAuthentication.hasHardwareAsync();
-      // const is_auth_enrolled = await LocalAuthentication.isEnrolledAsync();
-      console.log('support_type', support_type);
-    } catch (err) {
-      console.log('Something went wrong', err);
-    }
+    // try {
+    //   const hasHardware = await LocalAuthentication.hasHardwareAsync();
+    //   const isEnrolled = await LocalAuthentication.isEnrolledAsync();
+
+    //   if (hasHardware && isEnrolled) {
+    setShowSetBiometric(true); // show modal now
+    //   } else {
+    //     console.log("Biometric authentication not available or not enrolled.");
+    //   }
+    // } catch (err) {
+    //   console.error('Biometric Error:', err);
+    // }
   };
 
   return (
@@ -250,7 +254,7 @@ const CreatePin: React.FC = () => {
         <EnableBiometricModal
           show={showBiometricModal}
           onClose={() => _handleCloseModal(1)}
-          onSelect={_handleSetBiometrics}
+          onSelect={() => _handleSetBiometrics()}
           onContinue={_handleContinue}
         />
       )}
