@@ -28,7 +28,7 @@ const RiskBuildPortfolio: React.FC = () => {
 
   useEffect(() => {
     const timer = setTimeout(() => {
-      navigation.navigate('home');
+      navigation.navigate('risk-growth');
     }, 5000); // 5,000 ms = 5 seconds
 
     return () => clearTimeout(timer);
