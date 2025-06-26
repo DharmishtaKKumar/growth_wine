@@ -31,29 +31,28 @@ const StartYourRisk: React.FC = () => {
         end={{ x: 0.5, y: 1 }}
         style={[Styles.flexOne]}
       >
-        <ImageBackground source={Images.screen_background}
-        style={[Styles.flexOne]}>
-        {/* status bar */}
-        <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.PRIMARY_COLOR} />
+        <ImageBackground source={Images.screen_background} style={[Styles.flexOne]}>
+          {/* status bar */}
+          <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.PRIMARY_COLOR} />
 
-        <View style={[Styles.margin16]}>
-          <Text
-            style={[
-              Styles.colorWhite,
-              Styles.poppinsMedium,
-              Styles.fontSize16,
-              Styles.lineHeight20,
-            ]}
-          >
-            Risk Profiling
-          </Text>
-          <View style={[]}>
-            <Image
-              source={Images.risk_profile_logo}
-              style={[Styles.marginTop54, Styles.Width330, Styles.Height288]}
-            />
+          <View style={[Styles.margin16]}>
+            <Text
+              style={[
+                Styles.colorWhite,
+                Styles.poppinsMedium,
+                Styles.fontSize16,
+                Styles.lineHeight20,
+              ]}
+            >
+              Risk Profiling
+            </Text>
+            <View style={[]}>
+              <Image
+                source={Images.risk_profile_logo}
+                style={[Styles.marginTop54, Styles.Width330, Styles.Height288]}
+              />
+            </View>
           </View>
-        </View>
         </ImageBackground>
       </LinearGradient>
       <View style={[Styles.justifyFlexEnd, Styles.positionAbsoluteBottom]}>

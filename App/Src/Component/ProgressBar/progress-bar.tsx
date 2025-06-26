@@ -18,7 +18,7 @@ const COLOR_GRADIENT = [
 // value between 1 and 10
 type AnimatedPyramidBarGraphProps = {
   targetValue: number;
-   title: string;
+  title: string;
   value: number;
 };
 

@@ -7,26 +7,24 @@
 
 import React, { useEffect, useState } from 'react';
 import { View, Text } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
-import { StackNavigationProp } from '@react-navigation/stack';
 
 //manual imports
-import { COLORS, CONSTANTS, Styles } from '../../../Theme';
+import { Styles } from '../../../Theme';
 import LinearGradient from 'react-native-linear-gradient';
 
 // Define the parameter types for each screen in the stack
-type RootStackParamList = {
-  data: object;
+type ChipItem = {
+  id: string | number;
+  name: string;
 };
 
-// Define the navigation prop type
-type NavigationType = StackNavigationProp<RootStackParamList>;
+// Props type
+type BasketChipProps = {
+  data: ChipItem[];
+};
 
-export default function BasketChip(props: RootStackParamList): React.JSX.Element {
-  // navigation declaration
-  const navigation = useNavigation<NavigationType>();
-
-  const [data, setData] = useState<RootStackParamList>(props.data);
+export default function BasketChip(props: BasketChipProps): React.JSX.Element {
+  const [data, setData] = useState<ChipItem[]>(props.data);
 
   useEffect(() => {
     setData(props.data);
@@ -38,7 +36,7 @@ export default function BasketChip(props: RootStackParamList): React.JSX.Element
         console.log('item ::', item);
 
         return (
-          <View>
+          <View key={item.id ?? index}>
             <LinearGradient
               colors={['#EFC937', '#9C5AFF']}
               start={{ x: 0.5, y: 0.8 }}

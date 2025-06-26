@@ -22,11 +22,9 @@ type RootStackParamList = Record<string, undefined>;
 // Define the navigation prop type
 type NavigationType = StackNavigationProp<RootStackParamList>;
 
-
 const CreatePin: React.FC = () => {
-
-   // navigation declaration
-    const navigation = useNavigation<NavigationType>();
+  // navigation declaration
+  const navigation = useNavigation<NavigationType>();
 
   // useRef variable
   const pinRef = useRef<TextInput | null>(null);

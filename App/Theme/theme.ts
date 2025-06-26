@@ -192,7 +192,7 @@ export default StyleSheet.create({
   },
 
   //line height
-   lineHeight12: {
+  lineHeight12: {
     lineHeight: scaleWidth(12),
   },
   lineHeight20: {
@@ -217,7 +217,7 @@ export default StyleSheet.create({
   },
   margin8: {
     margin: scaleWidth(8),
-  },  
+  },
   margin16: {
     margin: scaleWidth(16),
   },
@@ -227,8 +227,8 @@ export default StyleSheet.create({
 
   //margin top
   marginTopMinus23: {
-		marginTop:  scaleWidth(-23),
-	},
+    marginTop: scaleWidth(-23),
+  },
   marginTop24: {
     marginTop: scaleWidth(24),
   },
@@ -240,13 +240,13 @@ export default StyleSheet.create({
   },
 
   //margin bottom
-   marginBottomMinus29: {
-		marginBottom:  scaleWidth(-29),
-	},
+  marginBottomMinus29: {
+    marginBottom: scaleWidth(-29),
+  },
   marginBottom16: {
     marginBottom: scaleWidth(16),
   },
-    marginBottom42: {
+  marginBottom42: {
     marginBottom: scaleWidth(42),
   },
   marginBottom220: {
@@ -254,22 +254,22 @@ export default StyleSheet.create({
   },
 
   //margin right
-    marginRightMinus6: {
-		marginTop:  scaleWidth(-6),
-	},
+  marginRightMinus6: {
+    marginTop: scaleWidth(-6),
+  },
   marginRight2: {
     marginRight: scaleWidth(2),
   },
   marginRight4: {
     marginRight: scaleWidth(4),
   },
-    marginRight8: {
+  marginRight8: {
     marginRight: scaleWidth(8),
   },
   marginRight16: {
     marginRight: scaleWidth(16),
   },
-   marginRight80: {
+  marginRight80: {
     marginRight: scaleWidth(80),
   },
 
@@ -285,10 +285,10 @@ export default StyleSheet.create({
   },
 
   //padding vertical
-   paddingVertical2: {
+  paddingVertical2: {
     paddingVertical: scaleWidth(2),
   },
-    paddingVertical4: {
+  paddingVertical4: {
     paddingVertical: scaleWidth(4),
   },
   paddingVertical16: {
@@ -312,13 +312,13 @@ export default StyleSheet.create({
     paddingTop: scaleWidth(32),
   },
 
-  //padding right 
-    paddingRight4: {
+  //padding right
+  paddingRight4: {
     paddingRight: scaleWidth(4),
   },
 
   // padding horizontal
-    paddingHorizontal6: {
+  paddingHorizontal6: {
     paddingHorizontal: scaleWidth(6),
   },
   paddingHorizontal16: {
@@ -347,19 +347,19 @@ export default StyleSheet.create({
   borderRadius56: {
     borderRadius: scaleWidth(56),
   },
-    borderTopLeftRadius4: {
+  borderTopLeftRadius4: {
     borderTopLeftRadius: scaleWidth(4),
   },
-   borderTopLeftRadius14: {
+  borderTopLeftRadius14: {
     borderTopLeftRadius: scaleWidth(14),
   },
-   borderTopLeftRadius16: {
+  borderTopLeftRadius16: {
     borderTopLeftRadius: scaleWidth(16),
   },
   borderTopLeftRadius24: {
     borderTopLeftRadius: scaleWidth(24),
   },
-    borderBottomLeftRadius8: {
+  borderBottomLeftRadius8: {
     borderBottomLeftRadius: scaleWidth(8),
   },
   borderTopRightRadius24: {
@@ -367,19 +367,19 @@ export default StyleSheet.create({
   },
 
   //width
-   Width20: {
+  Width20: {
     width: scaleWidth(20),
   },
-    Width25: {
+  Width25: {
     width: scaleWidth(25),
   },
-    Width75: {
+  Width75: {
     width: scaleWidth(75),
   },
   Width78: {
     width: scaleWidth(78),
   },
-    Width286: {
+  Width286: {
     width: scaleWidth(286),
   },
   Width330: {
@@ -393,16 +393,16 @@ export default StyleSheet.create({
   Height20: {
     height: scaleWidth(20),
   },
-   Height22: {
+  Height22: {
     height: scaleWidth(22),
   },
-     Height23: {
+  Height23: {
     height: scaleWidth(23),
   },
-    Height28: {
+  Height28: {
     height: scaleWidth(28),
   },
-    Height120: {
+  Height120: {
     height: scaleWidth(120),
   },
   Height288: {
@@ -434,16 +434,15 @@ export default StyleSheet.create({
   colorPersianRed: {
     color: COLOUR.PERSIAN_RED,
   },
-   colorVividMalachite: {
+  colorVividMalachite: {
     color: COLOUR.VIVID_MALACHITE,
   },
-   colorRipeMango: {
+  colorRipeMango: {
     color: COLOUR.RIPE_MANGO,
   },
-    colorAlloyOrange: {
+  colorAlloyOrange: {
     color: COLOUR.ALLOY_ORANGE,
   },
-
 
   //background color
   backgroundPrimaryColor: {
@@ -452,13 +451,13 @@ export default StyleSheet.create({
   backgroundDarkPurple: {
     backgroundColor: COLOUR.DARK_PURPLE,
   },
-    backgroundJasmineShade: {
+  backgroundJasmineShade: {
     backgroundColor: COLOUR.JASMINE_SHADE,
   },
   backgroundColorWhite: {
     backgroundColor: COLOUR.WHITE,
   },
-   backgroundColorYellowRed: {
+  backgroundColorYellowRed: {
     backgroundColor: COLOUR.YELLOW_RED,
   },
   backgroundColorModal: {

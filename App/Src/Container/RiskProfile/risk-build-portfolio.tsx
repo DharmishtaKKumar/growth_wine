@@ -31,7 +31,7 @@ const RiskBuildPortfolio: React.FC = () => {
       navigation.navigate('home');
     }, 5000); // 5,000 ms = 5 seconds
 
-    return () => clearTimeout(timer); // Cleanup on unmount
+    return () => clearTimeout(timer);
   }, []);
 
   return (

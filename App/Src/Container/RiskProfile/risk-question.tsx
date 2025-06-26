@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { View, Text, StatusBar, ScrollView, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { COLORS, CONSTANTS, Styles } from '../../../Theme';
@@ -272,7 +272,7 @@ const RiskQuestion: React.FC = () => {
         <PrimaryButton
           label={'Continue'}
           // label={currentStep === QUESTION_DATA.length - 1 ? 'Finish' : 'Continue'}
-          isDisabled={!answers.hasOwnProperty(currentQuestion.step)}
+          isDisabled={!answers.prototype.hasOwnProperty.call(currentQuestion.step)}
           loading={false}
           card={false}
           onPress={_handleContinue}

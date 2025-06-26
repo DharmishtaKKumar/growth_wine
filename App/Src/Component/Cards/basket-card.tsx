@@ -8,8 +8,6 @@
 
 import React from 'react';
 import { View, Text, Image, StyleSheet, TouchableOpacity } from 'react-native';
-import { StackNavigationProp } from '@react-navigation/stack';
-import { useNavigation } from '@react-navigation/native';
 
 //manual import
 import { COLORS, CONSTANTS, Styles } from '../../../Theme';
@@ -33,15 +31,7 @@ const CHIP_DATA = [
   },
 ];
 
-type RootStackParamList = Record<string, undefined>;
-
-// Define the navigation prop type
-type NavigationType = StackNavigationProp<RootStackParamList>;
-
 const BasketCard: React.FC = () => {
-  // navigation declaration
-  const navigation = useNavigation<NavigationType>();
-
   return (
     <>
       <View
@@ -61,7 +51,6 @@ const BasketCard: React.FC = () => {
             style={[
               Styles.row,
               Styles.backgroundJasmineShade,
-              Styles.Widtkh75,
               Styles.paddingVertical4,
               Styles.borderBottomLeftRadius8,
               Styles.borderTopLeftRadius4,

@@ -1,7 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import { View, Text, StatusBar, ScrollView } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
-import { StackNavigationProp } from '@react-navigation/stack';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 //manual imports
@@ -12,16 +10,7 @@ import { CustomNavBar } from '../../Component/Header';
 import { AnimatedPyramidBarGraph } from '../../Component/ProgressBar';
 import COLOUR from '../../../Theme/colors';
 
-// Define the parameter types for each screen in the stack
-type RootStackParamList = Record<string, undefined>;
-
-// Define the navigation prop type
-type NavigationType = StackNavigationProp<RootStackParamList>;
-
 const RiskGrowth: React.FC = () => {
-  // navigation declaration
-  const navigation = useNavigation<NavigationType>();
-
   const getColor = (value: number): string => {
     if (value >= 1 && value <= 3) return COLOUR.VIVID_MALACHITE;
     if (value >= 4 && value <= 7) return COLOUR.RIPE_MANGO;

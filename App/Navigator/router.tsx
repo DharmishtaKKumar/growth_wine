@@ -33,7 +33,7 @@ import {
   RiskQuestion,
   StartYourRisk,
 } from '../Src/Container/RiskProfile';
-import { Onboarding } from '../Src/Container/Introduction';
+// import { Onboarding } from '../Src/Container/Introduction';
 import { Home } from '../Src/Container/Home';
 
 // screen import
@@ -147,7 +147,7 @@ function SignUpStack() {
           ...TransitionPresets.SlideFromRightIOS,
         }}
       />
-        <Stack.Screen
+      <Stack.Screen
         name="start-your-risk"
         component={StartYourRisk}
         options={{
@@ -359,8 +359,7 @@ const App: React.FC = () => {
       <AuthContext.Provider value={authContext}>
         <NavigationContainer>
           {state.isLoading == false && state.appInstallationStatus == null ? (
-            // <Introductions />
-                <SignUpStack />
+            <Introductions />
           ) : state.userToken == null ? (
             <SignUpStack />
           ) : state.unlock == false ? (
