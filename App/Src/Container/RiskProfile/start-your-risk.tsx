@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, StatusBar, SafeAreaView, Image } from 'react-native';
+import { View, Text, StatusBar, SafeAreaView, Image, ImageBackground } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
 
@@ -31,6 +31,8 @@ const StartYourRisk: React.FC = () => {
         end={{ x: 0.5, y: 1 }}
         style={[Styles.flexOne]}
       >
+        <ImageBackground source={Images.screen_background}
+        style={[Styles.flexOne]}>
         {/* status bar */}
         <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.PRIMARY_COLOR} />
 
@@ -52,6 +54,7 @@ const StartYourRisk: React.FC = () => {
             />
           </View>
         </View>
+        </ImageBackground>
       </LinearGradient>
       <View style={[Styles.justifyFlexEnd, Styles.positionAbsoluteBottom]}>
         <RiskProfileCard onSubmit={_handleContinue} />

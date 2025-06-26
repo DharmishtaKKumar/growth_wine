@@ -50,6 +50,12 @@ module.exports = {
           'unselected-radio',
           'icomoon',
           'rgb',
+          'onboarding',
+          'bg1',
+          'bg2',
+          'bg3',
+          'bg4',
+          'Swiper'
         ],
         skipIfMatch: ['^[-\\w]+/[-\\w.]+$', '^http://[^s]*'],
         minLength: 3,

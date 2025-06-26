@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { View, Text, StatusBar, ScrollView, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { COLORS, CONSTANTS, Styles } from '../../../Theme';
@@ -120,7 +120,6 @@ const RiskQuestion: React.FC = () => {
 
   const [currentStep, setCurrentStep] = useState<number>(QUESTION_DATA[0].step); // Index for QUESTION_DATA
   const [answers, setAnswers] = useState<{ [key: number]: number }>({}); // step -> option.id
-
   const currentQuestion = QUESTION_DATA[currentStep];
 
   const _handleOptionSelect = (optionId: number) => {
@@ -128,6 +127,8 @@ const RiskQuestion: React.FC = () => {
   };
 
   const _handleContinue = () => {
+    console.log('button pressed');
+
     if (currentStep < QUESTION_DATA.length - 1) {
       setCurrentStep(currentStep + 1);
     } else {
@@ -176,8 +177,6 @@ const RiskQuestion: React.FC = () => {
           </Text>
           <View style={[Styles.rowSpaceCenter, Styles.marginTop24]}>
             {QUESTION_DATA.map((item, index) => {
-              console.log('item :::', item);
-
               return (
                 <View
                   key={index}
@@ -186,7 +185,7 @@ const RiskQuestion: React.FC = () => {
                     Styles.flexOne,
                     Styles.Width78,
                     Styles.borderRadius6,
-                    index < item.step && Styles.marginRight4,
+                    index < 3 && Styles.marginRight4,
                     currentStep < item.step
                       ? Styles.backgroundColorLavenderBlue
                       : Styles.backgroundPrimaryColor,
@@ -224,7 +223,10 @@ const RiskQuestion: React.FC = () => {
                     height: scaleHeight(56),
                     borderWidth: scaleWidth(1),
                     borderRadius: scaleWidth(8),
-                    borderColor: COLORS.PRIMARY_COLOR,
+                    borderColor:
+                      answers[currentQuestion.step] === option.id
+                        ? COLORS.LIGHT_LAVENDER
+                        : COLORS.PRIMARY_COLOR,
                     marginTop: scaleWidth(8),
                     paddingHorizontal: scaleWidth(16),
                   },
@@ -270,7 +272,7 @@ const RiskQuestion: React.FC = () => {
         <PrimaryButton
           label={'Continue'}
           // label={currentStep === QUESTION_DATA.length - 1 ? 'Finish' : 'Continue'}
-          isDisabled={false}
+          isDisabled={!answers.hasOwnProperty(currentQuestion.step)}
           loading={false}
           card={false}
           onPress={_handleContinue}

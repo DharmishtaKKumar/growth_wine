@@ -6,37 +6,53 @@ import {
   TextInput,
   View,
 } from 'react-native';
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { useNavigation } from '@react-navigation/native';
 import { scaleWidth } from '../../../Helper/responsive';
 import { COLORS } from '../../../Theme';
 import { AuthBanner } from '../../Component/AuthBanner';
-import { StackNavigationProp } from '@react-navigation/stack';
-import { useNavigation } from '@react-navigation/native';
 import OtpInput from '../../Component/FormElements/otp-input';
 import { PrimaryButton } from '../../Component/Button';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { StackNavigationProp } from '@react-navigation/stack';
 
-type RootStackParamList = {
-  'create-pin': undefined;
-};
+// Define the parameter types for each screen in the stack
+type RootStackParamList = Record<string, undefined>;
 
+// Define the navigation prop type
 type NavigationType = StackNavigationProp<RootStackParamList>;
 
+
 const CreatePin: React.FC = () => {
-  const navigation = useNavigation<NavigationType>();
+
+   // navigation declaration
+    const navigation = useNavigation<NavigationType>();
 
   // useRef variable
-  const otpRef = useRef<TextInput | null>(null);
+  const pinRef = useRef<TextInput | null>(null);
+  const confirmPinRef = useRef<TextInput | null>(null);
 
   // useState variable
   const [pin, setPin] = useState<string>('');
   const [pinError, setPinError] = useState<string>('');
+  const [confirmPin, setConfirmPin] = useState<string>('');
+  const [confirmPinError, setConfirmPinError] = useState<string>('');
   const [invalidPin, setInvalidPin] = useState<boolean>(false);
   const [focusId, setFocusId] = useState<string>('');
+  const [createPin, setCreatePin] = useState<boolean>(false);
+
+  // reset pin error
+  useEffect(() => {
+    setPinError('');
+  }, [pin]);
+
+  useEffect(() => {
+    setConfirmPinError('');
+  }, [confirmPin]);
 
   // Function - handle back
   const _handleBack = () => {
-    navigation.goBack();
+    setCreatePin(false);
   };
 
   // Function - text input function for focus
@@ -51,12 +67,21 @@ const CreatePin: React.FC = () => {
   };
 
   // Function - handle email otp
-  function _handlePin(status: boolean, otp: any) {
-    setPin(otp);
-    setPinError('');
-    setInvalidPin(false);
-    if (status == true) {
-      otpRef.current?.focus();
+  function _handlePin(status: boolean, pin: any) {
+    if (!createPin) {
+      setPin(pin);
+      setPinError('');
+      setInvalidPin(false);
+      if (status == true) {
+        pinRef.current?.focus();
+      }
+    } else {
+      setConfirmPin(pin);
+      setConfirmPinError('');
+      setInvalidPin(false);
+      if (status == true) {
+        confirmPinRef.current?.focus();
+      }
     }
   }
 
@@ -65,8 +90,52 @@ const CreatePin: React.FC = () => {
 
   // function - handle continue
   const _handleContinue = () => {
-    console.log('value of otp:::', pin);
-    navigation.navigate('create-pin');
+    if (!createPin) {
+      const validPin = _validatePin();
+      if (validPin == true) {
+        setCreatePin(true);
+        setTimeout(() => {
+          confirmPinRef.current?.focus();
+        }, 100); // Wait for UI to re-render confirm PIN input
+      }
+    } else {
+      const validConfirmPin = _validate();
+      if (validConfirmPin == true) {
+        console.log('Success:', { pin, confirmPin });
+        navigation.navigate('start-your-risk');
+      }
+    }
+  };
+
+  const _validatePin = () => {
+    if (pin.length == 0) {
+      setPinError('MPIN cannot be empty');
+      pinRef.current?.focus();
+      return false;
+    } else if (pin.length != 4) {
+      setPinError('Invalid MPIN');
+      pinRef.current?.focus();
+      return false;
+    }
+    return true;
+  };
+
+  // Function - validation
+  const _validate = () => {
+    if (confirmPin.length == 0) {
+      setConfirmPinError('Confirm MPIN cannot be empty');
+      confirmPinRef.current?.focus();
+      return false;
+    } else if (confirmPin.length != 4) {
+      setConfirmPinError('Invalid confirm MPIN');
+      confirmPinRef.current?.focus();
+      return false;
+    } else if (pin != confirmPin) {
+      setConfirmPinError('PINs not matching');
+      confirmPinRef.current?.focus();
+      return false;
+    }
+    return true;
   };
 
   return (
@@ -81,8 +150,12 @@ const CreatePin: React.FC = () => {
           contentContainerStyle={styles.contentContainer}
         >
           <AuthBanner
-            title="Create PIN"
-            subTitle="Set a 4-digit PIN & enable quick access anytime."
+            title={createPin ? 'Confirm Pin' : 'Create Pin'}
+            subTitle={
+              createPin
+                ? 'Re-enter your 4-digit PIN to confirm'
+                : 'Set a 4-digit PIN & enable quick access anytime.'
+            }
             backButton={true}
             onBack={_handleBack}
           />
@@ -93,11 +166,11 @@ const CreatePin: React.FC = () => {
               label={'PIN'}
               type={1}
               isPin={true}
-              value={pin}
-              error={pinError}
+              value={createPin ? confirmPin : pin}
+              error={createPin ? confirmPinError : pinError}
               autoFocus={true}
               pinInvalid={invalidPin}
-              inputRef={otpRef}
+              inputRef={createPin ? confirmPinRef : pinRef}
               focusId={focusId}
               onFocus={() => _onFocusAnimation('pin')}
               onBlur={() => _onBlurAnimation()}
@@ -105,7 +178,7 @@ const CreatePin: React.FC = () => {
               onSubmit={() => _handleOnOtpSubmit()}
             />
           </View>
-          <View>
+          <View style={{ marginTop: pinError == '' && confirmPinError == '' ? 0 : scaleWidth(10) }}>
             <PrimaryButton
               label={'Confirm'}
               isDisabled={false}
