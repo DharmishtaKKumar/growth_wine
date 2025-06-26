@@ -6,6 +6,6 @@
  */
 
 // manual import
-import CustomNavBar from "./custom-navbar";
+import CustomNavBar from './custom-navbar';
 
 export { CustomNavBar };

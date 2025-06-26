@@ -10,37 +10,34 @@ import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 
 //manual import
-import { COLORS, CONSTANTS, Styles } from '../../../Theme';
+import { COLORS, CONSTANTS } from '../../../Theme';
 import { scaleHeight, scaleWidth } from '../../../Helper/responsive';
-import COLOUR from '../../../Theme/colors';
 import BasketCard from './basket-card';
-type RiskProfileCardProps = {
-  items: undefined;
-};
+// type RiskProfileCardProps = {
+//   items: undefined;
+// };
 
-const RecommendedBasketCard: React.FC<RiskProfileCardProps> = (props: RiskProfileCardProps) => {
-
-
+// const RecommendedBasketCard: React.FC<RiskProfileCardProps> = (props: RiskProfileCardProps) => {
+const RecommendedBasketCard: React.FC = () => {
   const _handleSkip = () => {};
 
   return (
     <View style={styles.container}>
-      <View style={{ justifyContent: 'space-between', flexDirection: 'row', }}>
-        <View style={{width:276}}>
+      <View style={{ justifyContent: 'space-between', flexDirection: 'row' }}>
+        <View style={{ width: 276 }}>
           <Text style={styles.recommendedBasketText}>Recommended Baskets</Text>
         </View>
 
         <TouchableOpacity activeOpacity={0.7} onPress={() => _handleSkip()}>
           <Text style={styles.skipForNow}>Skip for now</Text>
         </TouchableOpacity>
-        
       </View>
 
       <Text style={styles.subHeading}>
         We’ve curated an investment basket that aligns with your score.
       </Text>
 
-      <BasketCard/>
+      <BasketCard />
     </View>
   );
 };
@@ -48,7 +45,7 @@ export default RecommendedBasketCard;
 
 const styles = StyleSheet.create({
   container: {
-    width:scaleWidth(360),
+    width: scaleWidth(360),
     justifyContent: 'flex-end',
     backgroundColor: COLORS.WHITE,
     paddingVertical: scaleWidth(16),
@@ -62,18 +59,18 @@ const styles = StyleSheet.create({
     lineHeight: scaleWidth(20),
     color: COLORS.BLACK,
   },
-  skipForNow:{
-       fontFamily: CONSTANTS.Fonts.medium,
+  skipForNow: {
+    fontFamily: CONSTANTS.Fonts.medium,
     fontSize: scaleWidth(12),
     lineHeight: scaleWidth(24),
     color: COLORS.PRIMARY,
-    textDecorationLine: 'underline'
+    textDecorationLine: 'underline',
   },
-  subHeading:{
-    paddingTop:scaleHeight(4),
-         fontFamily: CONSTANTS.Fonts.regular,
+  subHeading: {
+    paddingTop: scaleHeight(4),
+    fontFamily: CONSTANTS.Fonts.regular,
     fontSize: scaleWidth(12),
     lineHeight: scaleWidth(16),
     color: COLORS.BLACK,
-  }
+  },
 });

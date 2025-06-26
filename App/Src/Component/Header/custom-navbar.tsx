@@ -31,7 +31,7 @@ type RootStackParamList = {
 // Define the navigation prop type
 type NavigationType = StackNavigationProp<RootStackParamList>;
 
-  const CustomNavBar: React.FC<CustomNavProp> = (props: CustomNavProp) => {
+const CustomNavBar: React.FC<CustomNavProp> = (props: CustomNavProp) => {
   // navigation declarations
   const navigation = useNavigation<NavigationType>();
 
@@ -45,7 +45,7 @@ type NavigationType = StackNavigationProp<RootStackParamList>;
     <View style={[Styles.rowSpaceCenter, Styles.paddingVertical16]}>
       <View style={[Styles.row, Styles.alignItemsCenter]}>
         <TouchableOpacity
-        activeOpacity={0.7}
+          activeOpacity={0.7}
           // hitSlop={}
           onPress={() => _goBack()}
         >
@@ -58,5 +58,5 @@ type NavigationType = StackNavigationProp<RootStackParamList>;
       </View>
     </View>
   );
-}
+};
 export default CustomNavBar;

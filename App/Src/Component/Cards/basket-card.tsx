@@ -7,19 +7,14 @@
  */
 
 import React from 'react';
-import { View, Text, Image, TouchableOpacity, StyleSheet } from 'react-native';
+import { View, Text, Image, StyleSheet } from 'react-native';
 
 //manual import
-import { COLORS, CONSTANTS, Styles } from '../../../Theme';
+import { COLORS, CONSTANTS } from '../../../Theme';
 import { scaleHeight, scaleWidth } from '../../../Helper/responsive';
-import COLOUR from '../../../Theme/colors';
 import Images from '../../../Assets/Images';
 
-type RiskProfileCardProps = {
-  items: undefined;
-};
-
-const BasketCard: React.FC<RiskProfileCardProps> = (props: RiskProfileCardProps) => {
+const BasketCard: React.FC = () => {
   return (
     <View style={styles.container}>
       <View style={{ flexDirection: 'row' }}>

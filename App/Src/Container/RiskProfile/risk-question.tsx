@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { View, Text, StatusBar, ScrollView, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { COLORS, CONSTANTS, Styles } from '../../../Theme';
@@ -150,8 +150,7 @@ const RiskQuestion: React.FC = () => {
         >
           {/* navigation bar */}
           <View style={[Styles.paddingVertical16]}>
-            <CustomNavBar navigationEnabled={true}
-            type={1} />
+            <CustomNavBar navigationEnabled={true} type={1} />
           </View>
 
           <Text
@@ -241,9 +240,7 @@ const RiskQuestion: React.FC = () => {
                     }
                     size={scaleWidth(14)}
                     style={[Styles.marginRight2]}
-                    color={
-                     COLORS.LIGHT_GREY
-                    }
+                    color={COLORS.LIGHT_GREY}
                   />
                   <Text
                     style={[

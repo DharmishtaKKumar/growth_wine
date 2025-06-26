@@ -20,10 +20,16 @@ const RiskBuildPortfolio: React.FC = () => {
         >
           {/* navigation bar */}
           <View style={[Styles.paddingVertical16]}>
-            <CustomNavBar navigationEnabled={true} 
-            type={2}/>
+            <CustomNavBar navigationEnabled={true} type={2} />
           </View>
-          <Text style={[Styles.fontSize16, Styles.lineHeight20, Styles.poppinsSemiBold, Styles.colorLightBlack]}>
+          <Text
+            style={[
+              Styles.fontSize16,
+              Styles.lineHeight20,
+              Styles.poppinsSemiBold,
+              Styles.colorLightBlack,
+            ]}
+          >
             Building your portfolio
           </Text>
         </ScrollView>

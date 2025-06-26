@@ -27,7 +27,12 @@ export const AuthContext = React.createContext();
 // encrypted storage
 import EncryptedStorage from 'react-native-encrypted-storage';
 import { CreatePin, SignUp, SignUpVerifyOtp, TestScreen } from '../Src/Container/Auth';
-import { RiskBuildPortfolio, RiskGrowth, RiskQuestion, StartYourRisk } from '../Src/Container/RiskProfile';
+import {
+  RiskBuildPortfolio,
+  RiskGrowth,
+  RiskQuestion,
+  StartYourRisk,
+} from '../Src/Container/RiskProfile';
 
 // screen import
 // navigation variable
@@ -84,7 +89,7 @@ function Introductions() {
           ...TransitionPresets.SlideFromRightIOS,
         }}
       />
-       <Stack.Screen
+      <Stack.Screen
         name="risk-question"
         component={RiskQuestion}
         options={{
@@ -92,7 +97,7 @@ function Introductions() {
           ...TransitionPresets.SlideFromRightIOS,
         }}
       />
-        <Stack.Screen
+      <Stack.Screen
         name="risk-build-portfolio"
         component={RiskBuildPortfolio}
         options={{
@@ -100,14 +105,14 @@ function Introductions() {
           ...TransitionPresets.SlideFromRightIOS,
         }}
       />
-        {/* <Stack.Screen
+      <Stack.Screen
         name="risk-growth"
         component={RiskGrowth}
         options={{
           headerShown: false,
           ...TransitionPresets.SlideFromRightIOS,
         }}
-      /> */}
+      />
     </Stack.Navigator>
   );
 }
@@ -311,18 +316,15 @@ const App: React.FC = () => {
     <SafeAreaProvider>
       <AuthContext.Provider value={authContext}>
         <NavigationContainer>
-          {state.isLoading == false &&
-            //   state.appInstallationStatus == null ? (
-            //   <Introductions />
-            // ) :
-            (state.userToken == null ? (
-              // <SignUpStack />
-              <Introductions />
-            ) : state.unlock == false ? (
-              <LoginStack />
-            ) : (
-              <SignIn />
-            ))}
+          {state.isLoading == false && state.appInstallationStatus == null ? (
+            <Introductions />
+          ) : state.userToken == null ? (
+            <SignUpStack />
+          ) : state.unlock == false ? (
+            <LoginStack />
+          ) : (
+            <SignIn />
+          )}
         </NavigationContainer>
       </AuthContext.Provider>
     </SafeAreaProvider>

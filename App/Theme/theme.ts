@@ -230,10 +230,10 @@ export default StyleSheet.create({
   },
 
   //margin right
-     marginRight2: {
+  marginRight2: {
     marginRight: scaleWidth(2),
   },
-   marginRight4: {
+  marginRight4: {
     marginRight: scaleWidth(4),
   },
   marginRight16: {
@@ -241,7 +241,7 @@ export default StyleSheet.create({
   },
 
   //margin left
-   marginLeft4: {
+  marginLeft4: {
     marginLeft: scaleWidth(4),
   },
 
@@ -258,7 +258,7 @@ export default StyleSheet.create({
   },
 
   //padding top
-    paddingTop8: {
+  paddingTop8: {
     paddingVertical: scaleWidth(8),
   },
   paddingTop12: {
@@ -280,7 +280,7 @@ export default StyleSheet.create({
   borderRadius6: {
     borderRadius: scaleWidth(6),
   },
-    borderRadius8: {
+  borderRadius8: {
     borderRadius: scaleWidth(8),
   },
   borderRadius56: {
@@ -292,7 +292,6 @@ export default StyleSheet.create({
   borderTopRightRadius24: {
     borderTopRightRadius: scaleWidth(24),
   },
-  
 
   //width
   Width78: {

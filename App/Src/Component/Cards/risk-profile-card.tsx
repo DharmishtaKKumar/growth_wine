@@ -68,25 +68,22 @@ const RiskProfileCard: React.FC<RiskProfileCardProps> = (props: RiskProfileCardP
         ]}
       >
         <TouchableOpacity
-            activeOpacity={[Styles.activeOpacity]}
-            onPress={() => _handleContinue()}
+          activeOpacity={[Styles.activeOpacity]}
+          onPress={() => _handleContinue()}
+          style={[Styles.backgroundPrimaryColor, Styles.borderRadius56]}
+        >
+          <Text
             style={[
-              Styles.backgroundPrimaryColor,
-              Styles.borderRadius56,
+              Styles.poppinsMedium,
+              Styles.fontSize16,
+              Styles.lineHeight24,
+              Styles.colorWhite,
+              Styles.textAlignCenter,
             ]}
           >
-            <Text
-              style={[
-                Styles.poppinsMedium,
-                Styles.fontSize16,
-                Styles.lineHeight24,
-                Styles.colorWhite,
-                Styles.textAlignCenter,
-              ]}
-            >
-              Continue
-            </Text>
-          </TouchableOpacity>
+            Continue
+          </Text>
+        </TouchableOpacity>
       </View>
     </View>
   );
