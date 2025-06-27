@@ -178,7 +178,17 @@ const SignUp: React.FC = () => {
               Already have an account?
             </Text>
             <TouchableOpacity>
-              <Text style={[Styles.colorPrimary, Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight20]}> Login</Text>
+              <Text
+                style={[
+                  Styles.colorPrimary,
+                  Styles.poppinsRegular,
+                  Styles.fontSize14,
+                  Styles.lineHeight20,
+                ]}
+              >
+                {' '}
+                Login
+              </Text>
             </TouchableOpacity>
           </View>
         </ScrollView>
