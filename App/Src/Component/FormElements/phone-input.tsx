@@ -120,7 +120,7 @@ const PhoneInput: React.FC<PhoneInputProps> = (props: PhoneInputProps) => {
                 Styles.fontSize14,
                 Styles.lineHeight20,
                 Styles.colorBlack,
-                Styles.paddingHorizontal14,
+                Styles.paddingHorizontal4,
               ]}
             >
               {selectedCountry?.country_code ?? '+91'}
@@ -164,7 +164,7 @@ const PhoneInput: React.FC<PhoneInputProps> = (props: PhoneInputProps) => {
               onSubmitEditing={props.onSubmitEditing}
               placeholderTextColor={COLORS.LIGHT_GREY}
               selectionColor={COLORS.LIGHT_GREY}
-              cursorColor={COLORS.LIGHT_GREY}
+              cursorColor={COLORS.PRIMARY_COLOR}
               onFocus={props.onFocus}
               onBlur={props.onBlur}
             />

@@ -6,20 +6,27 @@
  *   Version : v1.1
  */
 
-import React from 'react';
+import React, { useContext } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 
 //manual import
 import { COLORS, CONSTANTS } from '../../../Theme';
 import { scaleHeight, scaleWidth } from '../../../Helper/responsive';
 import BasketCard from './basket-card';
-// type RiskProfileCardProps = {
-//   items: undefined;
-// };
+import { AuthContext } from '../../../Navigator/router';
+interface AuthContextProps {
+  logIn: () => void;
+  signIn: () => void;
+}
 
 // const RecommendedBasketCard: React.FC<RiskProfileCardProps> = (props: RiskProfileCardProps) => {
 const RecommendedBasketCard: React.FC = () => {
-  const _handleSkip = () => {};
+  // navigation declaration
+  const { signIn } = useContext<AuthContextProps>(AuthContext);
+
+  const _handleSkip = () => {
+    signIn();
+  };
 
   return (
     <View style={styles.container}>
