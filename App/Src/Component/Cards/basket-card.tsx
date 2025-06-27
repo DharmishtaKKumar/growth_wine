@@ -1,12 +1,12 @@
 /*
- *   File : risk-profile-card.tsx
+ *   File : basket-card.tsx
  *   Author URI : https://evoqins.com
- *   Description : component for list of risk profile card
+ *   Description : component for list of basket card
  *   Integrations : null
  *   Version : v1.1
  */
 
-import React from 'react';
+import React, { useContext } from 'react';
 import { View, Text, Image, StyleSheet, TouchableOpacity } from 'react-native';
 
 //manual import
@@ -15,6 +15,12 @@ import { scaleHeight, scaleWidth } from '../../../Helper/responsive';
 import Images from '../../../Assets/Images';
 import { BasketChip } from '../Chips';
 import Icon from '../../../Assets/icon';
+import { AuthContext } from '../../../Navigator/router';
+
+interface AuthContextProps {
+  logIn: () => void;
+  signIn: () => void;
+}
 
 const CHIP_DATA = [
   {
@@ -32,6 +38,11 @@ const CHIP_DATA = [
 ];
 
 const BasketCard: React.FC = () => {
+  const { signIn } = useContext<AuthContextProps>(AuthContext);
+
+  const _handleViewBasket = () => {
+    signIn();
+  };
   return (
     <>
       <View
@@ -94,7 +105,11 @@ const BasketCard: React.FC = () => {
             <Text style={styles.returnPercentage}>33.71%</Text>
             <Text style={styles.returnYear}>3Y returns</Text>
           </View>
-          <TouchableOpacity activeOpacity={0.6} style={[Styles.row, Styles.rowSpaceCenter]}>
+          <TouchableOpacity
+            activeOpacity={0.6}
+            style={[Styles.row, Styles.rowSpaceCenter]}
+            onPress={() => _handleViewBasket()}
+          >
             <Text style={styles.viewBasket}>View basket</Text>
             <Icon
               name={'forward-move'}

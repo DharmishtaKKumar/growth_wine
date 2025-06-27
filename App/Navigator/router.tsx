@@ -19,6 +19,10 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import TabElement from './Tabs/tab-element';
 
 // manual import
+interface AuthContextProps {
+  logIn: () => void;
+  signIn: () => void;
+}
 
 // create context
 // @ts-expect-error: third-party lib has incorrect types
@@ -49,7 +53,7 @@ Text.defaultProps = { allowFontScaling: false };
 function Tabs() {
   return (
     <Tab.Navigator
-      initialRouteName="test1"
+      initialRouteName="Home"
       screenOptions={{
         headerShadowVisible: true,
         headerShown: false,
@@ -61,15 +65,39 @@ function Tabs() {
       }}
     >
       <Tab.Screen
-        name="test1"
+        name="Basket"
         component={TestScreen}
+        options={() => ({
+          // @ts-expect-error: third-party lib has incorrect types
+          tabBarIcon: ({ _tintColor, focused }) => <TabElement index={1} isFocused={focused} />,
+        })}
+      />
+      <Tab.Screen
+        name="Goals"
+        component={TestScreen}
+        options={() => ({
+          // @ts-expect-error: third-party lib has incorrect types
+          tabBarIcon: ({ _tintColor, focused }) => <TabElement index={1} isFocused={focused} />,
+        })}
+      />
+      <Tab.Screen
+        name="Home"
+        component={Home}
         options={() => ({
           // @ts-expect-error: third-party lib has incorrect types
           tabBarIcon: ({ _tintColor, focused }) => <TabElement index={0} isFocused={focused} />,
         })}
       />
       <Tab.Screen
-        name="test2"
+        name="Blogs"
+        component={TestScreen}
+        options={() => ({
+          // @ts-expect-error: third-party lib has incorrect types
+          tabBarIcon: ({ _tintColor, focused }) => <TabElement index={1} isFocused={focused} />,
+        })}
+      />
+      <Tab.Screen
+        name="Portfolio"
         component={TestScreen}
         options={() => ({
           // @ts-expect-error: third-party lib has incorrect types
@@ -311,7 +339,8 @@ const App: React.FC = () => {
         const token = await EncryptedStorage.getItem('@REFRESH_TOKEN');
         dispatch({ type: 'LOGIN_IN', token: token });
       },
-      SignIn: async () => {
+      signIn: async () => {
+        console.log('trigger here');
         dispatch({ type: 'SIGN_IN', token: 'dummy-auth-token', unlock: true });
       },
       signOut: async () => {
