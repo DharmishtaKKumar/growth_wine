@@ -156,7 +156,7 @@ const OtpInput: React.FC<OtpInputProp> = (props: OtpInputProp) => {
             <Text
               style={[
                 Styles.poppinsBold,
-                Styles.fontSize12,
+                Styles.fontSize16,
                 Styles.lineHeight16,
                 Styles.colorBlack,
               ]}
@@ -189,7 +189,7 @@ const OtpInput: React.FC<OtpInputProp> = (props: OtpInputProp) => {
             <Text
               style={[
                 Styles.poppinsBold,
-                Styles.fontSize12,
+                Styles.fontSize16,
                 Styles.lineHeight16,
                 Styles.colorBlack,
               ]}
@@ -222,7 +222,7 @@ const OtpInput: React.FC<OtpInputProp> = (props: OtpInputProp) => {
             <Text
               style={[
                 Styles.poppinsBold,
-                Styles.fontSize12,
+                Styles.fontSize16,
                 Styles.lineHeight16,
                 Styles.colorBlack,
               ]}
@@ -255,7 +255,7 @@ const OtpInput: React.FC<OtpInputProp> = (props: OtpInputProp) => {
             <Text
               style={[
                 Styles.poppinsBold,
-                Styles.fontSize12,
+                Styles.fontSize16,
                 Styles.lineHeight16,
                 Styles.colorBlack,
               ]}

@@ -451,6 +451,9 @@ export default StyleSheet.create({
   },
 
   // padding horizontal
+  paddingHorizontal4: {
+    paddingHorizontal: scaleWidth(4),
+  },
   paddingHorizontal8: {
     paddingHorizontal: scaleWidth(8),
   },

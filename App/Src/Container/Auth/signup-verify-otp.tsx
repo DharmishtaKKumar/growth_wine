@@ -185,9 +185,9 @@ const SignUpVerifyOtp: React.FC = () => {
                 ]}
               >
                 Join with confidence! We value transparency. By continuing, you agree to our
-                <Text style={[Styles.poppinsMedium, Styles.colorPrimary]}>Terms of services</Text>
-                and
-                <Text style={[Styles.poppinsMedium, Styles.colorPrimary]}>Privacy Policy.</Text>
+                <Text style={[Styles.poppinsMedium, Styles.colorPrimary]}>{` `}Terms of services</Text>
+                 {` `}and
+                <Text style={[Styles.poppinsMedium, Styles.colorPrimary]}>{` `}Privacy Policy.</Text>
               </Text>
             </View>
           </View>
