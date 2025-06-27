@@ -13,13 +13,24 @@ import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { COLORS, CONSTANTS } from '../../../Theme';
 import { scaleHeight, scaleWidth } from '../../../Helper/responsive';
 import BasketCard from './basket-card';
-// type RiskProfileCardProps = {
-//   items: undefined;
-// };
+import { StackNavigationProp } from '@react-navigation/stack';
+import { useNavigation } from '@react-navigation/native';
+
+// Define the parameter types for each screen in the stack
+type RootStackParamList = Record<string, undefined>;
+
+// Define the navigation prop type
+type NavigationType = StackNavigationProp<RootStackParamList>;
 
 // const RecommendedBasketCard: React.FC<RiskProfileCardProps> = (props: RiskProfileCardProps) => {
 const RecommendedBasketCard: React.FC = () => {
-  const _handleSkip = () => {};
+
+   // navigation declaration
+    const navigation = useNavigation<NavigationType>();
+  
+  const _handleSkip = () => {
+  navigation.navigate('home');
+  };
 
   return (
     <View style={styles.container}>

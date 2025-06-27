@@ -1,7 +1,7 @@
 /*
- *   File : risk-profile-card.tsx
+ *   File : basket-card.tsx
  *   Author URI : https://evoqins.com
- *   Description : component for list of risk profile card
+ *   Description : component for list of basket card
  *   Integrations : null
  *   Version : v1.1
  */

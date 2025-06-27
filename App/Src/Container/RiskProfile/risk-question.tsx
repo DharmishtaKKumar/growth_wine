@@ -273,7 +273,7 @@ const RiskQuestion: React.FC = () => {
           label={'Continue'}
           type={1}
           // label={currentStep === QUESTION_DATA.length - 1 ? 'Finish' : 'Continue'}
-          //isDisabled={!answers.prototype?.hasOwnProperty.call(currentQuestion.step)}
+          isDisabled={answers[currentStep] === undefined}
           loading={false}
           card={false}
           onPress={_handleContinue}
