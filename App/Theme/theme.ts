@@ -423,7 +423,7 @@ export default StyleSheet.create({
   paddingTop14: {
     paddingTop: scaleWidth(14),
   },
-   paddingTop16: {
+  paddingTop16: {
     paddingTop: scaleWidth(16),
   },
   paddingTop20: {
@@ -519,7 +519,7 @@ export default StyleSheet.create({
   borderRadius20: {
     borderRadius: scaleWidth(20),
   },
-   borderRadius24: {
+  borderRadius24: {
     borderRadius: scaleWidth(24),
   },
   borderRadius40: {
@@ -552,10 +552,10 @@ export default StyleSheet.create({
   borderBottomLeftRadius8: {
     borderBottomLeftRadius: scaleWidth(8),
   },
-   borderBottomLeftRadius16: {
+  borderBottomLeftRadius16: {
     borderBottomLeftRadius: scaleWidth(16),
-  },  
-   borderBottomRightRadius16: {
+  },
+  borderBottomRightRadius16: {
     borderBottomRightRadius: scaleWidth(16),
   },
   borderTopRightRadius24: {
@@ -575,7 +575,7 @@ export default StyleSheet.create({
     width: scaleWidth(6),
     height: scaleWidth(6),
   },
-   HeightWidth16: {
+  HeightWidth16: {
     width: scaleWidth(16),
     height: scaleWidth(16),
   },
@@ -711,7 +711,7 @@ export default StyleSheet.create({
   Height52: {
     height: scaleWidth(52),
   },
-   Height202: {
+  Height202: {
     height: scaleWidth(202),
   },
   Height288: {
@@ -793,7 +793,7 @@ export default StyleSheet.create({
   backgroundColorWhite: {
     backgroundColor: COLOUR.WHITE,
   },
-    backgroundColorMacaroni: {
+  backgroundColorMacaroni: {
     backgroundColor: COLOUR.MACARONI,
   },
   backgroundColorMagicMint: {

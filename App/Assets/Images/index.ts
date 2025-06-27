@@ -15,7 +15,7 @@ const Images = {
   hand: require('./hand.png'),
   hdfc_fund: require('./hdfc_fund.png'),
   ellipse: require('./ellipse.png'),
-  goal_image:require('./goal_image.png'),
+  goal_image: require('./goal_image.png'),
   risk_portfolio_ring: require('./risk_portfolio_ring.png'),
   // Add more image imports here
 };

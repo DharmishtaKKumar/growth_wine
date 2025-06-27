@@ -37,6 +37,6 @@ const COLOUR = {
   KEY_LIME: '#F1F68E',
   UNBLEACHED_SILK: '#FFDBC5',
   ORANGE: '#FD753A',
-  MACARONI:'#FFBB90',
+  MACARONI: '#FFBB90',
 };
 export default COLOUR;
