@@ -302,11 +302,6 @@ const Home: React.FC = () => {
 
             <InvestGoalCard data={GOAL_DATA} />
           </View>
-
-        <View>
-          <Text>
-            </Text>
-        </View>
         </ScrollView>
       </View>
     </SafeAreaView>
