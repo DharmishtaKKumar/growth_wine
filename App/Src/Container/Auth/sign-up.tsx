@@ -15,6 +15,7 @@ import { StackNavigationProp } from '@react-navigation/stack';
 import { PhoneInput } from '../../Component/FormElements';
 import { PrimaryButton, SocialLoginButton } from '../../Component/Button';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import CarouselComponent from '../../Component/Plugins/Carousel/carousel';
 
 type RootStackParamList = {
   'signup-verify-otp': undefined;
@@ -191,6 +192,7 @@ const SignUp: React.FC = () => {
               </Text>
             </TouchableOpacity>
           </View>
+          <CarouselComponent />
         </ScrollView>
       </KeyboardAvoidingView>
     </SafeAreaView>
