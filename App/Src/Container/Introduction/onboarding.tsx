@@ -16,16 +16,14 @@ import { COLORS, Styles } from '../../../Theme';
 import { PrimaryButton } from '../../Component/Button';
 import Images from '../../../Assets/Images';
 import { Image } from 'react-native';
-import { StackNavigationProp } from '@react-navigation/stack';
 import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
 import { AuthContext } from '../../../Navigator/router';
 
-type RootStackParamList = {
-  test: undefined;
-};
+// type RootStackParamList = {
+//   test: undefined;
+// };
 
-// type NavigationType = StackNavigationProp<RootStackParamList>;
 // Define types for context values
 interface AuthContextProps {
   signUp: () => void;
