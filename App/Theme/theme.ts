@@ -538,6 +538,9 @@ export default StyleSheet.create({
   borderRadius8: {
     borderRadius: scaleWidth(8),
   },
+  borderRadius16: {
+    borderRadius: scaleWidth(16),
+  },
   borderRadius48: {
     borderRadius: scaleWidth(48),
   },
@@ -552,6 +555,9 @@ export default StyleSheet.create({
   },
   borderRadius56: {
     borderRadius: scaleWidth(56),
+  },
+  borderRadius82: {
+    borderRadius: scaleWidth(82),
   },
   borderTopLeftRadius4: {
     borderTopLeftRadius: scaleWidth(4),
@@ -780,6 +786,9 @@ export default StyleSheet.create({
   },
   colorBlack: {
     color: COLOUR.BLACK,
+  },
+  colorPureBlack: {
+    color: COLOUR.PURE_BLACK,
   },
   colorLightGrey: {
     color: COLOUR.LIGHT_GREY,
