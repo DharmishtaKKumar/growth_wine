@@ -79,6 +79,7 @@
       "pretty-quick --check",
       "eslint --ext .js,.jsx,.ts,.tsx"
     ],
+    "!App/Src/Plugins/Carousel/out/**/*": "echo 'Skipping Pluggins folder'",
     "!*.json": [
       "echo 'Skipping JSON files'"
     ]
