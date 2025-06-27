@@ -6,29 +6,26 @@
  *   Version : v1.1
  */
 
-import React from 'react';
+import React, { useContext } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 
 //manual import
 import { COLORS, CONSTANTS } from '../../../Theme';
 import { scaleHeight, scaleWidth } from '../../../Helper/responsive';
 import BasketCard from './basket-card';
-import { StackNavigationProp } from '@react-navigation/stack';
-import { useNavigation } from '@react-navigation/native';
-
-// Define the parameter types for each screen in the stack
-type RootStackParamList = Record<string, undefined>;
-
-// Define the navigation prop type
-type NavigationType = StackNavigationProp<RootStackParamList>;
+import { AuthContext } from '../../../Navigator/router';
+interface AuthContextProps {
+  logIn: () => void;
+  signIn: () => void;
+}
 
 // const RecommendedBasketCard: React.FC<RiskProfileCardProps> = (props: RiskProfileCardProps) => {
 const RecommendedBasketCard: React.FC = () => {
   // navigation declaration
-  const navigation = useNavigation<NavigationType>();
+  const { signIn } = useContext<AuthContextProps>(AuthContext);
 
   const _handleSkip = () => {
-    navigation.navigate('home');
+    signIn();
   };
 
   return (
