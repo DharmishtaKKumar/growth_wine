@@ -59,7 +59,13 @@ module.exports = {
           'Swiper',
           'Biometrics',
           'Biometric',
-          'Lightish'
+          'Lightish',
+          'xirr',
+          'aditya',
+          'birla',
+          'parag',
+          'parikh',
+          'flexi'
         ],
         skipIfMatch: ['^[-\\w]+/[-\\w.]+$', '^http://[^s]*'],
         minLength: 3,

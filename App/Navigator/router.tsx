@@ -35,7 +35,7 @@ import {
 } from '../Src/Container/RiskProfile';
 // import { Onboarding } from '../Src/Container/Introduction';
 import { Home } from '../Src/Container/Home';
-import { Onboarding } from '../Src/Container/Introduction';
+import { Onboarding, Test } from '../Src/Container/Introduction';
 
 // screen import
 // navigation variable
@@ -87,6 +87,14 @@ function Introductions() {
       <Stack.Screen
         name="onboarding"
         component={Onboarding}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="test"
+        component={Test}
         options={{
           headerShown: false,
           ...TransitionPresets.SlideFromRightIOS,
