@@ -24,12 +24,11 @@ type NavigationType = StackNavigationProp<RootStackParamList>;
 
 // const RecommendedBasketCard: React.FC<RiskProfileCardProps> = (props: RiskProfileCardProps) => {
 const RecommendedBasketCard: React.FC = () => {
+  // navigation declaration
+  const navigation = useNavigation<NavigationType>();
 
-   // navigation declaration
-    const navigation = useNavigation<NavigationType>();
-  
   const _handleSkip = () => {
-  navigation.navigate('home');
+    navigation.navigate('home');
   };
 
   return (

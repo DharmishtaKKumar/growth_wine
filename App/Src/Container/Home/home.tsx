@@ -22,7 +22,6 @@ import RadialGradient from 'react-native-radial-gradient';
 
 //manual imports
 import { COLORS, CONSTANTS, Styles } from '../../../Theme';
-import { CustomNavBar } from '../../Component/Header';
 import Images from '../../../Assets/Images';
 import { scaleWidth } from '../../../Helper/responsive';
 import Icon from '../../../Assets/icon';
@@ -33,24 +32,21 @@ BASKET_DATA = [
   {
     id: 1,
     name: 'Tax Buster',
-    content:
-      'Lorem ipsum dolor sit amet consectetur. Neque turpis pellentesque at pharetra malesuada.',
+    content: `Lorem ipsum dolor sit amet consectetur. Neque turpis pellentesque at pharetra malesuada.`,
     returns: '33.71%',
     returns_year: '3Y returns',
   },
   {
     id: 1,
     name: 'Tax Buster',
-    content:
-      'Lorem ipsum dolor sit amet consectetur. Neque turpis pellentesque at pharetra malesuada.',
+    content: `Lorem ipsum dolor sit amet consectetur. Neque turpis pellentesque at pharetra malesuada.`,
     returns: '39.71%',
     returns_year: '2Y returns',
   },
   {
     id: 1,
     name: 'Tax Buster',
-    content:
-      'Lorem ipsum dolor sit amet consectetur. Neque turpis pellentesque at pharetra malesuada.',
+    content: `Lorem ipsum dolor sit amet consectetur. Neque turpis pellentesque at pharetra malesuada.`,
     returns: '59.71%',
     returns_year: '1Y returns',
   },
@@ -60,21 +56,20 @@ const GOAL_DATA = [
   {
     id: 1,
     name: 'Invest for your Retirement goal',
-    content:'2M people invested here',
-    highly_recommented:true,
+    content: '2M people invested here',
+    recommended: true,
   },
   {
     id: 1,
     name: 'Invest for your Home goal',
-    content:'1.5 M people invested here',
-    highly_recommented: false,
+    content: '1.5 M people invested here',
+    recommended: false,
   },
   {
     id: 1,
     name: 'Tax Buster',
-    content:
-      'Lorem ipsum dolor sit amet consectetur. Neque turpis pellentesque at pharetra malesuada.',
-      highly_recommented: false
+    content: `Lorem ipsum dolor sit amet consectetur. Neque turpis pellentesque at pharetra malesuada.`,
+    recommended: false,
   },
 ];
 
@@ -107,9 +102,9 @@ const Home: React.FC = () => {
   };
 
   //Function to handle the goal view all
-  const _handleGoalViewAll  =() => {
-    //handle navigation to goal 
-  }
+  const _handleGoalViewAll = () => {
+    //handle navigation to goal
+  };
 
   return (
     <SafeAreaView
@@ -211,7 +206,7 @@ const Home: React.FC = () => {
                     Styles.textAlignCenter,
                   ]}
                 >
-                  {`Build your wealth with the world’s`}{' '}
+                  {`Build your wealth with the world's best apps`}{' '}
                   <Text
                     style={[
                       Styles.fontSize16,
@@ -278,7 +273,7 @@ const Home: React.FC = () => {
 
           {/* invest in goal */}
           <View style={[Styles.paddingHorizontal16, Styles.paddingTop22]}>
-            <View style={[Styles.row,Styles.spaceBetween ]}>
+            <View style={[Styles.row, Styles.spaceBetween]}>
               <Text
                 style={[
                   Styles.fontSize14,
@@ -289,9 +284,8 @@ const Home: React.FC = () => {
               >
                 Invest in goals
               </Text>
-             
-              <TouchableOpacity activeOpacity={0.6}
-               onPress={() => _handleGoalViewAll()}>
+
+              <TouchableOpacity activeOpacity={0.6} onPress={() => _handleGoalViewAll()}>
                 <Text
                   style={[
                     Styles.fontSize12,
@@ -306,7 +300,7 @@ const Home: React.FC = () => {
               </TouchableOpacity>
             </View>
 
-            <InvestGoalCard data ={GOAL_DATA}/>
+            <InvestGoalCard data={GOAL_DATA} />
           </View>
         </ScrollView>
       </View>

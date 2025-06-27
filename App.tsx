@@ -1,4 +1,3 @@
-
 import 'react-native-reanimated';
 import React from 'react';
 import { NewAppScreen } from '@react-native/new-app-screen';

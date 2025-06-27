@@ -7,13 +7,11 @@
  */
 
 import React from 'react';
-import { View, Text, Image, StyleSheet, TouchableOpacity } from 'react-native';
+import { View, Text, TouchableOpacity } from 'react-native';
 
 //manual import
-import { COLORS, CONSTANTS, Styles } from '../../../Theme';
-import { scaleHeight, scaleWidth } from '../../../Helper/responsive';
-import Images from '../../../Assets/Images';
-import { BasketChip } from '../Chips';
+import { COLORS, Styles } from '../../../Theme';
+import { scaleWidth } from '../../../Helper/responsive';
 import Icon from '../../../Assets/icon';
 
 // Define Primary button props data object
@@ -22,12 +20,11 @@ type InvestGoalData = {
   icon?: string;
   name?: string;
   content: string;
-  highly_recommented: boolean;
+  recommended: boolean;
   onPress: () => void;
 };
 
-    const InvestGoalCard: React.FC<InvestGoalData> = (props: InvestGoalData) => {
-
+const InvestGoalCard: React.FC<InvestGoalData> = (props: InvestGoalData) => {
   //Function to move forward
   const _handleMoveForward = () => {
     props.onPress();
@@ -66,9 +63,7 @@ type InvestGoalData = {
       </View>
 
       <View style={[Styles.paddingTop8]}>
-        <Text style={[Styles.fontSize8, Styles.lineHeight10, Styles.poppinsMedium]}>
-            scjkdnc
-        </Text>
+        <Text style={[Styles.fontSize8, Styles.lineHeight10, Styles.poppinsMedium]}>scjkdnc</Text>
       </View>
     </View>
   );
