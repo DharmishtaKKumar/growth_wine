@@ -60,6 +60,7 @@ const CreatePin: React.FC = () => {
   // Function - handle back
   const _handleBack = () => {
     setCreatePin(false);
+    navigation.goBack();
   };
 
   // Function - text input function for focus
