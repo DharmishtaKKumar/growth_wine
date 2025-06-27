@@ -5,7 +5,7 @@
  * Version : v1.1
  */
 
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useContext } from 'react';
 import { View, Text, ScrollView, ImageBackground, TouchableOpacity } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
 import { SwiperFlatList } from 'react-native-swiper-flatlist';
@@ -16,21 +16,20 @@ import { COLORS, Styles } from '../../../Theme';
 import { PrimaryButton } from '../../Component/Button';
 import Images from '../../../Assets/Images';
 import { Image } from 'react-native';
-// import { AuthContext } from '../../../Navigator/router';
 import { StackNavigationProp } from '@react-navigation/stack';
-import { useNavigation } from '@react-navigation/native';
 import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
+import { AuthContext } from '../../../Navigator/router';
 
 type RootStackParamList = {
   test: undefined;
 };
 
-type NavigationType = StackNavigationProp<RootStackParamList>;
+// type NavigationType = StackNavigationProp<RootStackParamList>;
 // Define types for context values
-// interface AuthContextProps {
-//   signUp: () => void;
-// }
+interface AuthContextProps {
+  signUp: () => void;
+}
 
 // on board data
 const ONBOARD_DATA = [
@@ -57,9 +56,8 @@ const ONBOARD_DATA = [
 ];
 
 const Onboarding: React.FC = () => {
-  const navigation = useNavigation<NavigationType>();
   // context declaration
-  // const { signUp } = useContext<AuthContextProps>(AuthContext);
+  const { signUp } = useContext<AuthContextProps>(AuthContext);
 
   // reference variables
   const introRef = useRef<any>(null);
@@ -70,8 +68,8 @@ const Onboarding: React.FC = () => {
 
   // Function - handle get start
   function _getStart() {
-    // signUp();
-    navigation.navigate('test');
+    signUp();
+    //navigation.navigate('test');
   }
 
   // Inline component - progress indicator
