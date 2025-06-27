@@ -146,7 +146,7 @@ const Home: React.FC = () => {
                 <View style={[Styles.row]}>
                   <TouchableOpacity activeOpacity={0.7} onPress={() => _handleNotification()}>
                     <Icon
-                      name={'close'}
+                      name={'notification'}
                       size={scaleWidth(24)}
                       color={COLORS.WHITE}
                       style={[Styles.marginRight16]}

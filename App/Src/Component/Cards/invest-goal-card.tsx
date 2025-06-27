@@ -7,12 +7,13 @@
  */
 
 import React from 'react';
-import { View, Text, TouchableOpacity } from 'react-native';
+import { View, Text, TouchableOpacity, Image } from 'react-native';
 
 //manual import
 import { COLORS, Styles } from '../../../Theme';
 import { scaleWidth } from '../../../Helper/responsive';
 import Icon from '../../../Assets/icon';
+import Images from '../../../Assets/Images';
 
 // Define Primary button props data object
 type InvestGoalData = {
@@ -34,37 +35,87 @@ const InvestGoalCard: React.FC<InvestGoalData> = (props: InvestGoalData) => {
     <View
       style={[
         Styles.flexOne,
-        Styles.backgroundColorUnbleachedSilk,
+        Styles.backgroundColorMacaroni,
         Styles.borderRadius16,
-        Styles.padding16,
         Styles.Width156,
       ]}
     >
-      <View style={[Styles.row, Styles.rowSpaceCenter]}>
-        <Text
+      <View style={[Styles.backgroundColorUnbleachedSilk, Styles.borderRadius16]}>
+        <View
           style={[
-            Styles.fontSize12,
-            Styles.lineHeight16,
-            Styles.poppinsSemiBold,
-            Styles.colorBlack,
-            Styles.Width116,
+            Styles.row,
+            Styles.paddingHorizontal16,
+            Styles.paddingTop16,
+            Styles.rowSpaceCenter,
           ]}
         >
-          Invest for your Retirement goal
-        </Text>
-        <TouchableOpacity activeOpacity={0.6} onPress={() => _handleMoveForward()}>
-          <Icon
-            name={'forward-move'}
-            style={[Styles.marginLeft4]}
-            size={scaleWidth(12)}
-            color={COLORS.PRIMARY_COLOR}
-          />
-        </TouchableOpacity>
-      </View>
+          <Text
+            style={[
+              Styles.fontSize12,
+              Styles.lineHeight16,
+              Styles.poppinsSemiBold,
+              Styles.colorBlack,
+              Styles.Width116,
+            ]}
+          >
+            Invest for your Retirement goal
+          </Text>
+          <TouchableOpacity activeOpacity={0.6} onPress={() => _handleMoveForward()}>
+            <Icon
+              name={'forward-move'}
+              style={[Styles.marginLeft4]}
+              size={scaleWidth(12)}
+              color={COLORS.PRIMARY_COLOR}
+            />
+          </TouchableOpacity>
+        </View>
 
-      <View style={[Styles.paddingTop8]}>
-        <Text style={[Styles.fontSize8, Styles.lineHeight10, Styles.poppinsMedium]}>scjkdnc</Text>
+        <View style={[Styles.paddingTop8, Styles.paddingHorizontal16]}>
+          <Text
+            style={[
+              Styles.fontSize8,
+              Styles.lineHeight10,
+              Styles.poppinsMedium,
+              Styles.colorOrange,
+              Styles.paddingVertical4,
+              Styles.paddingHorizontal8,
+              Styles.backgroundColorWhite,
+              Styles.borderRadius24,
+            ]}
+          >
+            2M people invested here
+          </Text>
+        </View>
+        <Image
+          source={Images.goal_image}
+          style={[Styles.alignSelfFlexEnd, Styles.borderBottomRightRadius16]}
+        />
       </View>
+      {
+        // props.recommended == true &&
+        <View
+          style={[
+            Styles.row,
+            Styles.center,
+            Styles.paddingVertical4,
+            Styles.backgroundColorMacaroni,
+            Styles.borderBottomLeftRadius16,
+            Styles.borderBottomRightRadius16,
+          ]}
+        >
+          <Image source={Images.fire} style={[Styles.HeightWidth16]} />
+          <Text
+            style={[
+              Styles.fontSize8,
+              Styles.lineHeight10,
+              Styles.poppinsRegular,
+              Styles.colorBlack,
+            ]}
+          >
+            Highly recommended
+          </Text>
+        </View>
+      }
     </View>
   );
 };
