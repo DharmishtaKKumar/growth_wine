@@ -303,19 +303,10 @@ const Home: React.FC = () => {
             <InvestGoalCard data={GOAL_DATA} />
           </View>
 
-          {/* import now */}
-          <View style={[Styles.backgroundColorWhite]}>
-            <LinearGradient
-              colors={['#0F0F0F', '#251641', '#572FA4']}
-              start={{ x: 0.8, y: 0 }}
-              end={{ x: 0.3, y: 1.4 }}
-              style={[Styles.margin16]}
-            >
-              <View style={[Styles.paddingHorizontal16, Styles.paddingTop16]}>
-                <Text>sdbchdjscn</Text>
-              </View>
-            </LinearGradient>
-          </View>
+        <View>
+          <Text>
+            </Text>
+        </View>
         </ScrollView>
       </View>
     </SafeAreaView>
