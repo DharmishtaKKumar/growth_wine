@@ -20,10 +20,6 @@ import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
 import { AuthContext } from '../../../Navigator/router';
 
-// type RootStackParamList = {
-//   test: undefined;
-// };
-
 // Define types for context values
 interface AuthContextProps {
   signUp: () => void;
@@ -67,7 +63,7 @@ const Onboarding: React.FC = () => {
   // Function - handle get start
   function _getStart() {
     signUp();
-    //navigation.navigate('test');
+    // navigation.navigate('test');
   }
 
   // Inline component - progress indicator

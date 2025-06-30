@@ -8,6 +8,7 @@ const Images = {
   onboarding_bg3: require('./onboarding-bg3.png'),
   onboarding_bg4: require('./onboarding-bg4.png'),
   logo_text: require('./logo_text.png'),
+  logo_text_2: require('./logo_text2.png'),
   risk_profile_logo: require('./risk_profile_logo.png'),
   screen_background: require('./screen_background.png'),
   basket_icon: require('./basket_icon.png'),
@@ -23,6 +24,10 @@ const Images = {
   fund_2: require('./fund_2.png'),
   fund_3: require('./fund_3.png'),
   basket: require('./basket.png'),
+  rupee_gold: require('./rupee-gold.png'),
+  finger_print_light: require('./finger-print.png'),
+  portfolio_1: require('./portfolio_1.png'),
+  portfolio_2: require('./portfolio_2.png'),
 
   // Add more image imports here
 };

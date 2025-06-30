@@ -26,7 +26,7 @@ const PrimaryButton: React.FC<PrimaryButtonProp> = (props: PrimaryButtonProp) =>
   return (
     <View style={[]}>
       <TouchableOpacity
-        activeOpacity={0.9}
+        activeOpacity={0.8}
         style={[
           Styles.center,
           Styles.borderRadius50,
