@@ -5,15 +5,15 @@
  * Version : v1.1
  */
 
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   View,
   Text,
-  StatusBar,
   Image,
   ScrollView,
   ImageBackground,
   TouchableOpacity,
+  FlatList,
 } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -21,34 +21,58 @@ import { StackNavigationProp } from '@react-navigation/stack';
 import RadialGradient from 'react-native-radial-gradient';
 
 //manual imports
-import { COLORS, CONSTANTS, Styles } from '../../../Theme';
+import { COLORS, Styles } from '../../../Theme';
 import Images from '../../../Assets/Images';
 import { scaleWidth } from '../../../Helper/responsive';
 import Icon from '../../../Assets/icon';
 import LinearGradient from 'react-native-linear-gradient';
-import { InvestGoalCard } from '../../Component/Cards';
+import { BasketCard, InvestGoalCard } from '../../Component/Cards';
+import { HomeDashboardCard } from '../../Component/Card';
+import CarouselComponent from '../../Component/Plugins/Carousel/carousel';
+import { Tabs } from '../../Component/Tabs';
+import { Statusbar } from '../../Component/StatusBar';
+import StackCarousel from '../../Component/Plugins/Carousel/stack-carousel';
 
-BASKET_DATA = [
+// const BASKET_DATA = [
+//   {
+//     id: 1,
+//     name: 'Tax Buster',
+//     content: `Lorem ipsum dolor sit amet consectetur. Neque turpis pellentesque at pharetra malesuada.`,
+//     returns: '33.71%',
+//     returns_year: '3Y returns',
+//   },
+//   {
+//     id: 1,
+//     name: 'Tax Buster',
+//     content: `Lorem ipsum dolor sit amet consectetur. Neque turpis pellentesque at pharetra malesuada.`,
+//     returns: '39.71%',
+//     returns_year: '2Y returns',
+//   },
+//   {
+//     id: 1,
+//     name: 'Tax Buster',
+//     content: `Lorem ipsum dolor sit amet consectetur. Neque turpis pellentesque at pharetra malesuada.`,
+//     returns: '59.71%',
+//     returns_year: '1Y returns',
+//   },
+// ];
+
+const TAB_DATA = [
   {
     id: 1,
-    name: 'Tax Buster',
-    content: `Lorem ipsum dolor sit amet consectetur. Neque turpis pellentesque at pharetra malesuada.`,
-    returns: '33.71%',
-    returns_year: '3Y returns',
+    name: 'All',
   },
   {
-    id: 1,
-    name: 'Tax Buster',
-    content: `Lorem ipsum dolor sit amet consectetur. Neque turpis pellentesque at pharetra malesuada.`,
-    returns: '39.71%',
-    returns_year: '2Y returns',
+    id: 2,
+    name: 'Equity',
   },
   {
-    id: 1,
-    name: 'Tax Buster',
-    content: `Lorem ipsum dolor sit amet consectetur. Neque turpis pellentesque at pharetra malesuada.`,
-    returns: '59.71%',
-    returns_year: '1Y returns',
+    id: 3,
+    name: 'Debt',
+  },
+  {
+    id: 4,
+    name: 'Hybrid',
   },
 ];
 
@@ -73,6 +97,33 @@ const GOAL_DATA = [
   },
 ];
 
+const FUNDS = [
+  {
+    id: 1,
+    image: Images.fund_1,
+    fund_name: 'Aditya Birla Sun Life PSU Equity Fund',
+    returns_percentage: '39.32%',
+    returns_year: '3Y',
+    fund_type: 'Equity',
+  },
+  {
+    id: 2,
+    image: Images.fund_2,
+    fund_name: 'Parag Parikh Flexi Cap Fund Direct Growth',
+    returns_percentage: '13.60%',
+    returns_year: '3Y',
+    fund_type: 'Debt',
+  },
+  {
+    id: 1,
+    image: Images.fund_1,
+    fund_name: 'HDFC Flexi Cap Direct Plan Growth',
+    returns_percentage: '23.40%',
+    returns_year: '3Y',
+    fund_type: 'Hybrid',
+  },
+];
+
 // Define the parameter types for each screen in the stack
 type RootStackParamList = Record<string, undefined>;
 
@@ -83,6 +134,14 @@ const Home: React.FC = () => {
   // navigation declaration
   const navigation = useNavigation<NavigationType>();
 
+  const [xirrStatus, setXirrStatus] = useState<boolean>(true);
+  const [selectedTab, setSelectedTab] = useState<number>(1);
+  const [data, setData] = useState<any>([FUNDS]);
+
+  useEffect(() => {
+    setData(FUNDS);
+  }, []);
+
   useEffect(() => {
     const timer = setTimeout(() => {
       navigation.navigate('home');
@@ -90,6 +149,23 @@ const Home: React.FC = () => {
 
     return () => clearTimeout(timer);
   }, []);
+
+  const _handleXirr = () => {
+    setXirrStatus(!xirrStatus);
+  };
+
+  // Function - handle tab
+  function _handleTab(id: number) {
+    if (selectedTab != id) {
+      setSelectedTab(id);
+    }
+    const selectedTabName = TAB_DATA.find((tab) => tab.id === id)?.name;
+    const filteredFunds =
+      selectedTabName === 'All'
+        ? FUNDS
+        : FUNDS.filter((fund) => fund.fund_type === selectedTabName);
+    setData(filteredFunds);
+  }
 
   //Function to handle the notification
   const _handleNotification = () => {
@@ -107,12 +183,10 @@ const Home: React.FC = () => {
   };
 
   return (
-    <SafeAreaView
-      style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}
-      forceInset={CONSTANTS.forceInset}
-    >
-      <View style={[Styles.flexOne]}>
-        <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.PRIMARY_COLOR} />
+    <SafeAreaView style={[Styles.flexGrowOne, { backgroundColor: '#0F0F0F' }]} edges={['top']}>
+      <View style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}>
+        {/* status bar */}
+        <Statusbar />
 
         <ScrollView
           keyboardShouldPersistTaps={'always'}
@@ -146,7 +220,7 @@ const Home: React.FC = () => {
                 <View style={[Styles.row]}>
                   <TouchableOpacity activeOpacity={0.7} onPress={() => _handleNotification()}>
                     <Icon
-                      name={'close'}
+                      name={'notification'}
                       size={scaleWidth(24)}
                       color={COLORS.WHITE}
                       style={[Styles.marginRight16]}
@@ -154,6 +228,8 @@ const Home: React.FC = () => {
                   </TouchableOpacity>
                   <View
                     style={[
+                      { height: 28, width: 28 },
+                      Styles.center,
                       Styles.HeightWidth28,
                       Styles.backgroundColorMagicMint,
                       Styles.borderRadius48,
@@ -166,7 +242,7 @@ const Home: React.FC = () => {
                         Styles.poppinsSemiBold,
                         Styles.colorLightBlack,
                         Styles.textAlignCenter,
-                        Styles.paddingTop2,
+                        // Styles.paddingTop2,
                       ]}
                     >
                       A
@@ -228,10 +304,40 @@ const Home: React.FC = () => {
               </View>
 
               <View style={[Styles.paddingTop12, Styles.center]}>
-                <Image source={Images.ellipse} style={[Styles.Height36, Styles.Width168]} />
+                <Image source={Images.ellipse} style={[Styles.Height36, { width: 200 }]} />
+              </View>
+
+              <View style={[Styles.padding16, Styles.center, { marginTop: -30 }]}>
+                <HomeDashboardCard
+                  currentValue="₹10.32 Cr"
+                  oneDayReturn="₹5,930.50"
+                  oneDayReturnPercentage="0.6%"
+                  investedAmount="₹9.80 Cr"
+                  returnAmount="₹5.10 L"
+                  returnPercentage="1.6%"
+                  xirrStatus={xirrStatus}
+                  onClick={_handleXirr}
+                />
               </View>
             </ImageBackground>
           </RadialGradient>
+
+          <View>
+            <CarouselComponent height={scaleWidth(130)}>
+              <View style={[Styles.marginTop8]}>
+                {[1].map((_, index) => {
+                  return (
+                    <Image
+                      source={Images.carousel_1}
+                      key={`carousel-item-${index}`}
+                      resizeMode="contain"
+                      style={[{ width: scaleWidth(360), height: scaleWidth(160) }]}
+                    />
+                  );
+                })}
+              </View>
+            </CarouselComponent>
+          </View>
           <View style={[Styles.marginTop16]}>
             <LinearGradient
               colors={['#0F0F0F', '#251641', '#572FA4']}
@@ -267,6 +373,13 @@ const Home: React.FC = () => {
                   </TouchableOpacity>
                 </View>
               </View>
+              <View style={Styles.marginBottom16}>
+                <StackCarousel height={250}>
+                  <View style={[Styles.padding16, Styles.marginTop20, Styles.marginBottom16]}>
+                    <BasketCard />
+                  </View>
+                </StackCarousel>
+              </View>
               {/* add the card  */}
             </LinearGradient>
           </View>
@@ -299,9 +412,134 @@ const Home: React.FC = () => {
                 </Text>
               </TouchableOpacity>
             </View>
-
-            <InvestGoalCard data={GOAL_DATA} />
+            <View style={Styles.paddingVertical16}>
+              <ScrollView horizontal showsVerticalScrollIndicator={false}>
+                {[1, 2].map((_, index) => {
+                  return (
+                    <View style={Styles.marginRight16} key={`carousel-item-${index}`}>
+                      <InvestGoalCard data={GOAL_DATA} />
+                    </View>
+                  );
+                })}
+              </ScrollView>
+            </View>
           </View>
+
+          <LinearGradient
+            start={{ x: 0, y: 0 }}
+            end={{ x: 0, y: 0.85 }}
+            locations={[0.7, 1]}
+            colors={['#0F0F0F', '#29164F']}
+            style={[Styles.padding16]}
+          >
+            <Text
+              style={[
+                Styles.poppinsMedium,
+                Styles.fontSize14,
+                Styles.lineHeight20,
+                Styles.colorWhite,
+                Styles.marginVertical4,
+              ]}
+            >
+              Invest in Funds
+            </Text>
+            <View style={[Styles.marginVertical16]}>
+              <Tabs data={TAB_DATA} selectedId={selectedTab} onSelect={_handleTab} />
+            </View>
+            <FlatList
+              data={data ?? []}
+              bounces={false}
+              overScrollMode="never"
+              keyboardShouldPersistTaps="always"
+              showsVerticalScrollIndicator={false}
+              keyExtractor={(item, index) => `key-${index}`}
+              contentContainerStyle={[Styles.marginVertical16]}
+              renderItem={({ item, index }) => {
+                const isLastItem = index === FUNDS.length - 1;
+                return (
+                  <View>
+                    <View style={[Styles.rowSpace, Styles.alignItemsFlexStart]}>
+                      <View style={[Styles.row]}>
+                        <Image
+                          source={item.image}
+                          style={[Styles.HeightWidth40, Styles.marginRight8]}
+                        />
+                        <View style={[Styles.Width176]}>
+                          <Text
+                            style={[
+                              Styles.poppinsSemiBold,
+                              Styles.fontSize12,
+                              Styles.lineHeight18,
+                              Styles.colorWhite,
+                              Styles.marginBottom4,
+                            ]}
+                            numberOfLines={1}
+                          >
+                            {item.fund_name}
+                          </Text>
+                          <Text
+                            style={[
+                              Styles.poppinsMedium,
+                              Styles.fontSize14,
+                              Styles.lineHeight16,
+                              Styles.colorGreen,
+                            ]}
+                          >
+                            {item.returns_percentage}{' '}
+                            <Text
+                              style={[
+                                Styles.poppinsRegular,
+                                Styles.fontSize10,
+                                Styles.lineHeight14,
+                                Styles.colorDarkGrey,
+                              ]}
+                            >
+                              {item.returns_year} CAGR
+                            </Text>
+                          </Text>
+                        </View>
+                      </View>
+                      <Text
+                        style={[
+                          Styles.poppinsRegular,
+                          Styles.fontSize10,
+                          Styles.lineHeight14,
+                          Styles.colorLightPurple,
+                        ]}
+                      >
+                        {item.fund_type}
+                      </Text>
+                    </View>
+                    <View
+                      style={[
+                        Styles.Height1,
+                        Styles.Width320,
+                        Styles.backgroundColorViolet,
+                        Styles.marginTop16,
+                        !isLastItem && Styles.marginBottom16,
+                      ]}
+                    />
+                  </View>
+                );
+              }}
+            />
+            <TouchableOpacity
+              activeOpacity={0.8}
+              style={[Styles.center, Styles.Width47, Styles.alignSelfCenter]}
+            >
+              <Text
+                style={[
+                  Styles.poppinsMedium,
+                  Styles.fontSize12,
+                  Styles.lineHeight24,
+                  Styles.colorWhite,
+                  { textDecorationLine: 'underline' },
+                ]}
+              >
+                View all
+              </Text>
+            </TouchableOpacity>
+          </LinearGradient>
         </ScrollView>
       </View>
     </SafeAreaView>

@@ -40,6 +40,7 @@ import {
 // import { Onboarding } from '../Src/Container/Introduction';
 import { Home } from '../Src/Container/Home';
 import { Onboarding, Test } from '../Src/Container/Introduction';
+import { scaleWidth } from '../Helper/responsive';
 
 // screen import
 // navigation variable
@@ -60,7 +61,8 @@ function Tabs() {
         tabBarShowLabel: false,
         tabBarHideOnKeyboard: true,
         tabBarStyle: {
-          height: 80,
+          backgroundColor: '#0F0F0F',
+          height: scaleWidth(70),
         },
       }}
     >
@@ -69,7 +71,7 @@ function Tabs() {
         component={TestScreen}
         options={() => ({
           // @ts-expect-error: third-party lib has incorrect types
-          tabBarIcon: ({ _tintColor, focused }) => <TabElement index={1} isFocused={focused} />,
+          tabBarIcon: ({ _tintColor, focused }) => <TabElement index={0} isFocused={focused} />,
         })}
       />
       <Tab.Screen
@@ -85,7 +87,7 @@ function Tabs() {
         component={Home}
         options={() => ({
           // @ts-expect-error: third-party lib has incorrect types
-          tabBarIcon: ({ _tintColor, focused }) => <TabElement index={0} isFocused={focused} />,
+          tabBarIcon: ({ _tintColor, focused }) => <TabElement index={2} isFocused={focused} />,
         })}
       />
       <Tab.Screen
@@ -93,7 +95,7 @@ function Tabs() {
         component={TestScreen}
         options={() => ({
           // @ts-expect-error: third-party lib has incorrect types
-          tabBarIcon: ({ _tintColor, focused }) => <TabElement index={1} isFocused={focused} />,
+          tabBarIcon: ({ _tintColor, focused }) => <TabElement index={3} isFocused={focused} />,
         })}
       />
       <Tab.Screen
@@ -101,7 +103,7 @@ function Tabs() {
         component={TestScreen}
         options={() => ({
           // @ts-expect-error: third-party lib has incorrect types
-          tabBarIcon: ({ _tintColor, focused }) => <TabElement index={1} isFocused={focused} />,
+          tabBarIcon: ({ _tintColor, focused }) => <TabElement index={4} isFocused={focused} />,
         })}
       />
     </Tab.Navigator>

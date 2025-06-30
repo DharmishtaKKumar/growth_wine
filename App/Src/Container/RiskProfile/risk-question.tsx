@@ -245,6 +245,9 @@ const RiskQuestion: React.FC = () => {
                         backgroundColor: '#FBFAFF',
                         alignItems: 'center',
                         justifyContent: 'center',
+                        borderWidth: 1,
+                        borderColor:
+                          answers[currentQuestion.step] === option.id ? '#9B81F5' : '#888888',
                       },
                     ]}
                   >

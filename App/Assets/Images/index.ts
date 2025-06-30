@@ -15,12 +15,14 @@ const Images = {
   hand: require('./hand.png'),
   hdfc_fund: require('./hdfc_fund.png'),
   ellipse: require('./ellipse.png'),
+  goal_image: require('./goal_image.png'),
   risk_portfolio_ring: require('./risk_portfolio_ring.png'),
   carousel_1: require('./carousel1.png'),
   carousel_2: require('./carousel2.png'),
   fund_1: require('./fund_1.png'),
   fund_2: require('./fund_2.png'),
   fund_3: require('./fund_3.png'),
+  basket: require('./basket.png'),
 
   // Add more image imports here
 };

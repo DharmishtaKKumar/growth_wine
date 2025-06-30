@@ -1,12 +1,16 @@
 import * as React from 'react';
-import { Dimensions, Text, View } from 'react-native';
+import { Dimensions, View } from 'react-native';
 import { useSharedValue } from 'react-native-reanimated';
 import Carousel, { ICarouselInstance, Pagination } from 'react-native-reanimated-carousel';
 
-const data = [...new Array(6).keys()];
+const data = [...new Array(3).keys()];
 const width = Dimensions.get('window').width;
 
-const CarouselComponent: React.FC = () => {
+interface CarouselComponentProps {
+  children: React.ReactNode;
+}
+
+const CarouselComponent: React.FC<CarouselComponentProps> = (props) => {
   const ref = React.useRef<ICarouselInstance>(null);
   const progress = useSharedValue<number>(0);
 
@@ -26,27 +30,36 @@ const CarouselComponent: React.FC = () => {
       <Carousel
         ref={ref}
         width={width}
-        height={width / 2}
         data={data}
         onProgressChange={progress}
-        renderItem={({ index }) => (
+        renderItem={() => (
           <View
             style={{
-              flex: 1,
-              borderWidth: 1,
               justifyContent: 'center',
             }}
           >
-            <Text style={{ textAlign: 'center', fontSize: 30 }}>{index}</Text>
+            {props.children}
           </View>
         )}
+        {...props}
       />
 
       <Pagination.Basic
         progress={progress}
         data={data}
-        dotStyle={{ backgroundColor: 'rgba(0,0,0,0.2)', borderRadius: 50 }}
-        containerStyle={{ gap: 5, marginTop: 10 }}
+        dotStyle={{
+          width: 6,
+          height: 6,
+          borderRadius: 4,
+          backgroundColor: '#E4E4E3',
+        }}
+        activeDotStyle={{
+          width: 20,
+          height: 6,
+          borderRadius: 4,
+          backgroundColor: '#1D1D1B', // or any color for active dot
+        }}
+        containerStyle={{ gap: 8, marginTop: 10 }}
         onPress={onPressPagination}
       />
     </View>

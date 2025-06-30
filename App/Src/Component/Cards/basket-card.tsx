@@ -37,7 +37,7 @@ const CHIP_DATA = [
   },
 ];
 
-const BasketCard: React.FC = () => {
+const BasketCard: React.FC = (props) => {
   const { signIn } = useContext<AuthContextProps>(AuthContext);
 
   const _handleViewBasket = () => {
@@ -58,31 +58,33 @@ const BasketCard: React.FC = () => {
       />
       <View style={styles.container}>
         <View style={[Styles.alignItemsFlexEnd, Styles.marginTopMinus23, { marginRight: -6 }]}>
-          <View
-            style={[
-              Styles.row,
-              Styles.backgroundJasmineShade,
-              Styles.paddingVertical4,
-              Styles.borderBottomLeftRadius8,
-              Styles.borderTopLeftRadius4,
-            ]}
-          >
-            <Image
-              source={Images.fire}
-              style={[Styles.Height20, Styles.Width20, Styles.marginLeft8, Styles.marginRight2]}
-            />
-            <Text
+          {!props.isHideFireTag && (
+            <View
               style={[
-                Styles.fontSize10,
-                Styles.lineHeight20,
-                Styles.poppinsMedium,
-                Styles.colorAlloyOrange,
-                Styles.marginRight8,
+                Styles.row,
+                Styles.backgroundJasmineShade,
+                Styles.paddingVertical4,
+                Styles.borderBottomLeftRadius8,
+                Styles.borderTopLeftRadius4,
               ]}
             >
-              Trending
-            </Text>
-          </View>
+              <Image
+                source={Images.fire}
+                style={[Styles.Height20, Styles.Width20, Styles.marginLeft8, Styles.marginRight2]}
+              />
+              <Text
+                style={[
+                  Styles.fontSize10,
+                  Styles.lineHeight20,
+                  Styles.poppinsMedium,
+                  Styles.colorAlloyOrange,
+                  Styles.marginRight8,
+                ]}
+              >
+                Trending
+              </Text>
+            </View>
+          )}
           {/* </View> */}
         </View>
         <View style={{ flexDirection: 'row' }}>

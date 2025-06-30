@@ -125,7 +125,7 @@ const Onboarding: React.FC = () => {
   };
 
   return (
-    <SafeAreaView style={[Styles.flexGrowOne]} edges={['top']}>
+    <SafeAreaView style={[Styles.flexGrowOne, { backgroundColor: '#0F0F0F' }]} edges={['top']}>
       {/* status bar */}
       {/* <StatusBar barStyle={'dark-content'} backgroundColor="transparent" /> */}
       <ImageBackground
