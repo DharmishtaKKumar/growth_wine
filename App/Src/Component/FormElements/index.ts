@@ -7,5 +7,6 @@
 */
 
 import PhoneInput from './phone-input';
+import AmountInput from './amount-input';
 
-export { PhoneInput };
+export { PhoneInput, AmountInput };

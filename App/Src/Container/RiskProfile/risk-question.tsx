@@ -233,6 +233,22 @@ const RiskQuestion: React.FC = () => {
                     paddingHorizontal: scaleWidth(16),
                   },
                 ]}
+                //   style={[
+                //   Styles.flexOne,
+                //   Styles.row,
+                //   Styles.alignItemsCenter,
+                //   Styles.Height56,
+                //   Styles.borderWidth1,
+                //   Styles.borderRadius8,
+                //   Styles.marginTop8,
+                //   Styles.paddingHorizontal16,
+                //   answers[currentQuestion.step] === option.id
+                //     ? Styles.backgroundColorLavender
+                //     : Styles.backgroundColorGhostWHITE,
+                //   answers[currentQuestion.step] === option.id
+                //     ? Styles.borderColorLavender
+                //     : Styles.borderColorPrimary,
+                // ]}
                 onPress={() => _handleOptionSelect(option.id)}
               >
                 <View style={[Styles.alignItemsCenter, Styles.row]}>
@@ -250,6 +266,20 @@ const RiskQuestion: React.FC = () => {
                           answers[currentQuestion.step] === option.id ? '#9B81F5' : '#888888',
                       },
                     ]}
+
+                    //   style={[
+                    //   Styles.Width20,
+                    //   Styles.Height20,
+                    //   Styles.borderRadius20,
+                    //   Styles.backgroundColorGhostWHITE,
+                    //   Styles.alignItemsCenter,
+                    //   Styles.justifyCenter,
+                    //   Styles.borderWidth1,
+
+                    //   answers[currentQuestion.step] === option.id
+                    //     ? Styles.borderColorLavender
+                    //     : Styles.borderColorLightGreyish,
+                    // ]}
                   >
                     <View
                       style={{
@@ -288,6 +318,8 @@ const RiskQuestion: React.FC = () => {
           right: 16,
         }}
       >
+        {/* <View style={[Styles.positionAlbsolute, Styles.paddingBottom16]}> */}
+
         <PrimaryButton
           label={'Continue'}
           type={1}

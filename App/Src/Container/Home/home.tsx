@@ -1,5 +1,5 @@
-/* File : risk-build-portfolio.tsx
- * Description : risk build portfolio screen
+/* File : home.tsx
+ * Description :home screen
  * Author URI : https://evoqins.com
  * Integrations :NIL
  * Version : v1.1
@@ -81,17 +81,20 @@ const GOAL_DATA = [
     id: 1,
     name: 'Invest for your Retirement goal',
     content: '2M people invested here',
+    icon: Images.goal_image,
     recommended: true,
   },
   {
     id: 1,
     name: 'Invest for your Home goal',
     content: '1.5 M people invested here',
+    icon: Images.house,
     recommended: false,
   },
   {
     id: 1,
     name: 'Tax Buster',
+    icon: Images.goal_image,
     content: `Lorem ipsum dolor sit amet consectetur. Neque turpis pellentesque at pharetra malesuada.`,
     recommended: false,
   },
@@ -180,6 +183,8 @@ const Home: React.FC = () => {
   //Function to handle the goal view all
   const _handleGoalViewAll = () => {
     //handle navigation to goal
+    // navigation.navigate('Goals');
+    navigation.navigate('life-goal-stack');
   };
 
   return (
@@ -417,7 +422,14 @@ const Home: React.FC = () => {
                 {[1, 2].map((_, index) => {
                   return (
                     <View style={Styles.marginRight16} key={`carousel-item-${index}`}>
-                      <InvestGoalCard data={GOAL_DATA} />
+                      <InvestGoalCard
+                        id={GOAL_DATA.id}
+                        name={GOAL_DATA.name}
+                        content={GOAL_DATA.content}
+                        icon={GOAL_DATA.image}
+                        recommended={GOAL_DATA.recommended}
+                        type={2}
+                      />
                     </View>
                   );
                 })}

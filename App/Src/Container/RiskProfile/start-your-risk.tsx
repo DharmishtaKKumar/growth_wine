@@ -55,7 +55,7 @@ const StartYourRisk: React.FC = () => {
           </View>
         </ImageBackground>
       </LinearGradient>
-      <View style={[Styles.justifyFlexEnd, Styles.positionAbsoluteBottom, { width: '100%' }]}>
+      <View style={[Styles.justifyFlexEnd, Styles.positionAbsoluteBottom,Styles.FullWidth]}>
         <RiskProfileCard onSubmit={_handleContinue} />
       </View>
     </SafeAreaView>

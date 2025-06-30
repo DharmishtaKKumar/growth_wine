@@ -1,6 +1,15 @@
+/*
+ *   File : progress-bar.tsx
+ *   Author URI : https://evoqins.com
+ *   Description : component for chart - progress bar
+ *   Integrations : null
+ *   Version : v1.1
+ */
 import React, { useEffect, useRef, useState } from 'react';
-import { View, Animated, Text, StyleSheet, Easing, Dimensions } from 'react-native';
-import { scaleWidth } from '../../../Helper/responsive';
+import { View, Animated, Text, Easing, Dimensions } from 'react-native';
+
+//manual imports
+import { Styles } from '../../../Theme';
 const TOTAL_BARS = 75;
 const BAR_WIDTH = 4;
 const BAR_SPACING = 2;
@@ -91,11 +100,17 @@ const AnimatedPyramidBarGraph: React.FC<AnimatedPyramidBarGraphProps> = ({ targe
   }, []);
 
   return (
-    <View style={styles.container}>
-      <View style={styles.textWrapper}>
-        {isDone && <Text style={styles.valueText}>{targetValue}</Text>}
+    <View style={[Styles.alignItemsCenter]}>
+      <View style={[Styles.Height50]}>
+        {isDone && (
+          <Text
+            style={[Styles.fontSize40, Styles.poppinsBold, Styles.lineHeight56, Styles.colorWhite]}
+          >
+            {targetValue}
+          </Text>
+        )}
       </View>
-      <View style={styles.barContainer}>
+      <View style={[Styles.row, Styles.justifyCenter, Styles.FullWidth, Styles.alignItemsFlexEnd]}>
         {barHeights.map((height, index) => (
           <View
             key={index}
@@ -114,24 +129,4 @@ const AnimatedPyramidBarGraph: React.FC<AnimatedPyramidBarGraphProps> = ({ targe
     </View>
   );
 };
-const styles = StyleSheet.create({
-  container: {
-    alignItems: 'center',
-  },
-  textWrapper: {
-    height: scaleWidth(50),
-  },
-  valueText: {
-    fontSize: scaleWidth(40),
-    fontWeight: 'bold',
-    color: 'white',
-    lineHeight: scaleWidth(56),
-  },
-  barContainer: {
-    flexDirection: 'row',
-    justifyContent: 'center',
-    width: width,
-    alignItems: 'flex-end',
-  },
-});
 export default AnimatedPyramidBarGraph;
