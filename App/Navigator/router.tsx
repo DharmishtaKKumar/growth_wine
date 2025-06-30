@@ -125,7 +125,7 @@ function LifeGoalStack() {
           ...TransitionPresets.SlideFromRightIOS,
         }}
       />
-         <Stack.Screen
+      <Stack.Screen
         name="goal-detail"
         component={GoalDetail}
         options={{
@@ -173,13 +173,15 @@ function SignUpStack() {
           ...TransitionPresets.SlideFromRightIOS,
         }}
       />
-          <Stack.Screen name='Tabs'
-                component={Tabs}
-                options={{
-                    headerShown: false,
-                    gestureEnabled: true,
-                    ...TransitionPresets.SlideFromRightIOS
-                }} />
+      <Stack.Screen
+        name="Tabs"
+        component={Tabs}
+        options={{
+          headerShown: false,
+          gestureEnabled: true,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
       <Stack.Screen
         name="signup-verify-otp"
         component={SignUpVerifyOtp}
@@ -244,7 +246,7 @@ function SignUpStack() {
           ...TransitionPresets.SlideFromRightIOS,
         }}
       />
-         <Stack.Screen
+      <Stack.Screen
         name="goal-detail"
         component={GoalDetail}
         options={{

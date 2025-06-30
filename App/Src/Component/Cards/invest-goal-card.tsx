@@ -15,8 +15,6 @@ import { scaleWidth } from '../../../Helper/responsive';
 import Icon from '../../../Assets/icon';
 import Images from '../../../Assets/Images';
 import LinearGradient from 'react-native-linear-gradient';
-import { useNavigation } from '@react-navigation/native';
-import { StackNavigationProp } from '@react-navigation/stack';
 
 // Define Primary button props data object
 type InvestGoalData = {
@@ -31,13 +29,12 @@ type InvestGoalData = {
 };
 
 const InvestGoalCard: React.FC<InvestGoalData> = (props: InvestGoalData) => {
-
   //Function to move forward
   const _handleGoalDetail = (id: number) => {
     console.log('goal id :::', id);
     props.onPress();
-  }
- 
+  };
+
   return (
     <>
       {props.type == 1 ? (
@@ -186,8 +183,7 @@ const InvestGoalCard: React.FC<InvestGoalData> = (props: InvestGoalData) => {
               >
                 Invest for your Retirement goal
               </Text>
-              <TouchableOpacity activeOpacity={0.6}
-               onPress={() => _handleGoalDetail(props.id)}>
+              <TouchableOpacity activeOpacity={0.6} onPress={() => _handleGoalDetail(props.id)}>
                 <Icon
                   name={'forward-move'}
                   style={[Styles.marginLeft4]}

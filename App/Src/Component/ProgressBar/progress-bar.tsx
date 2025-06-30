@@ -6,7 +6,7 @@
  *   Version : v1.1
  */
 import React, { useEffect, useRef, useState } from 'react';
-import { View, Animated, Text, Easing, Dimensions } from 'react-native';
+import { View, Animated, Text, Easing } from 'react-native';
 
 //manual imports
 import { Styles } from '../../../Theme';
@@ -14,7 +14,7 @@ const TOTAL_BARS = 75;
 const BAR_WIDTH = 4;
 const BAR_SPACING = 2;
 const ANIMATION_DURATION = 1500;
-const { width } = Dimensions.get('window');
+// const { width } = Dimensions.get('window');
 const COLOR_GRADIENT = [
   '#D02F2F', // red
   '#F56200', // orange

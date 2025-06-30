@@ -29,10 +29,11 @@ const Images = {
   portfolio_1: require('./portfolio_1.png'),
   portfolio_2: require('./portfolio_2.png'),
   house:require('./house.png'),
+  house: require('./house.png'),
   car: require('./car.png'),
   custom: require('./custom.png'),
   education: require('./education.png'),
-  wedding:require('./wedding.png'),
+  wedding: require('./wedding.png'),
 
   // Add more image imports here
 };

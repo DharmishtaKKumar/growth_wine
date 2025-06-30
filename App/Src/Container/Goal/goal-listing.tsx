@@ -79,11 +79,9 @@ type RootStackParamList = {
 type NavigationType = StackNavigationProp<RootStackParamList>;
 
 const GoalListing: React.FC = () => {
-
   // navigation declaration
   const navigation = useNavigation<NavigationType>();
 
-  
   // handling goal press
   const _handleGoalDetail = async () => {
     navigation.navigate('goal-detail');
@@ -128,7 +126,7 @@ const GoalListing: React.FC = () => {
               showsVerticalScrollIndicator={false}
               keyExtractor={(item, index) => `key-${index}`}
               contentContainerStyle={[Styles.marginVertical16]}
-              renderItem={({ item, index }) => {
+              renderItem={({ item }) => {
                 return (
                   <View>
                     <InvestGoalCard

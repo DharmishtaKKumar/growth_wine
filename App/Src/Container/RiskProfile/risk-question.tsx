@@ -318,7 +318,7 @@ const RiskQuestion: React.FC = () => {
           right: 16,
         }}
       >
-        {/* <View style={[Styles.positionAlbsolute, Styles.paddingBottom16]}> */}
+        {/* <View style={[Styles.positionAbsolute, Styles.paddingBottom16]}> */}
 
         <PrimaryButton
           label={'Continue'}

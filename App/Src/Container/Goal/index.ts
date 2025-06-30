@@ -5,8 +5,8 @@
  * Version : v1.1
  */
 
-import GoalListing from "./goal-listing";
-import House from "./house";
-import GoalDetail from "./goal-detail";
+import GoalListing from './goal-listing';
+import House from './house';
+import GoalDetail from './goal-detail';
 
-export {GoalListing, House, GoalDetail}
+export { GoalListing, House, GoalDetail };

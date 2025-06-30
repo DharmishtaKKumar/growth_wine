@@ -39,7 +39,7 @@ const RecommendedBasketCard: React.FC = () => {
         Styles.borderTopRightRadius24,
       ]}
     >
-      <View style={[Styles.row,Styles.justifyCenter]}>
+      <View style={[Styles.row, Styles.justifyCenter]}>
         <View style={Styles.Width276}>
           <Text
             style={[

@@ -6,22 +6,9 @@
  *   Version : v1.1
  */
 
-import React, { useEffect, useState, useRef, useCallback } from 'react';
-import {
-  View,
-  Text,
-  ScrollView,
-  StatusBar,
-  Platform,
-  KeyboardAvoidingView,
-  Image,
-  TextInput,
-  ActivityIndicator,
-  Keyboard,
-} from 'react-native';
+import React, { useState, useRef, useEffect } from 'react';
+import { View, Text, ScrollView, StatusBar, Image, TextInput } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useNavigation, RouteProp } from '@react-navigation/native';
-import { StackNavigationProp } from '@react-navigation/stack';
 
 // manual imports
 import { COLORS, CONSTANTS, Styles } from '../../../Theme';
@@ -36,6 +23,10 @@ const GoalDetail: React.FC = () => {
   const [amount, setAmount] = useState<string>('');
   const [focusId, setFocusId] = useState<string>('');
   const [amountError, setAmountError] = useState<string>('');
+
+  useEffect(() => {
+    setAmountError('');
+  }, [amount]);
 
   // Function - focus
   const _onFocusAnimation = (val: string) => {
@@ -107,7 +98,7 @@ const GoalDetail: React.FC = () => {
             <View style={[Styles.marginTop16]}>
               <AmountInput
                 id="amount"
-                label="What’s your dream home budget?"
+                label={`What’s your dream home budget?`}
                 value={amount}
                 placeHolder="70,00,000"
                 autoCapitalize="none"

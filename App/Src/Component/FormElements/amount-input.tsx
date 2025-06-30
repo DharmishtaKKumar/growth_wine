@@ -4,13 +4,10 @@
  * Integrations : NA
  * Version : v1.1
  */
-import React, { useEffect, useState } from 'react';
-import { Image, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import React from 'react';
+import { Text, TextInput, View } from 'react-native';
 import { COLORS, Styles } from '../../../Theme';
-import { scaleWidth } from '../../../Helper/responsive';
-import COUNTRY from '../../../Helper/countries-list.json';
 import Icon from '../../../Assets/icon';
-import { CountryModal } from '../Modal';
 import COLOUR from '../../../Theme/colors';
 
 type AmountInputProps = {
