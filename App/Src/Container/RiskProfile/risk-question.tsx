@@ -4,7 +4,6 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { COLORS, CONSTANTS, Styles } from '../../../Theme';
 import { CustomNavBar } from '../../Component/Header';
 import { scaleHeight, scaleWidth } from '../../../Helper/responsive';
-import Icon from '../../../Assets/icon';
 import { PrimaryButton } from '../../Component/Button';
 import { useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
@@ -164,18 +163,19 @@ const RiskQuestion: React.FC = () => {
           >
             Risk Profiling
           </Text>
-          <View></View>
-          <Text
-            style={[
-              Styles.poppinsMedium,
-              Styles.colorPrimary,
-              Styles.fontSize14,
-              Styles.lineHeight20,
-            ]}
-          >
-            {currentStep + 1} of 4
-          </Text>
-          <View style={[Styles.rowSpaceCenter, Styles.marginTop24]}>
+          <View style={[Styles.marginTop16]}>
+            <Text
+              style={[
+                Styles.poppinsMedium,
+                Styles.colorBlack,
+                Styles.fontSize14,
+                Styles.lineHeight20,
+              ]}
+            >
+              {currentStep + 1} of 4
+            </Text>
+          </View>
+          <View style={[Styles.rowSpaceCenter, Styles.marginTop8]}>
             {QUESTION_DATA.map((item, index) => {
               return (
                 <View
@@ -211,7 +211,7 @@ const RiskQuestion: React.FC = () => {
             </View>
           </View>
 
-          <View>
+          <View style={[Styles.marginTop24]}>
             {currentQuestion.options.map((option) => (
               <TouchableOpacity
                 key={option.id}
@@ -223,9 +223,11 @@ const RiskQuestion: React.FC = () => {
                     height: scaleHeight(56),
                     borderWidth: scaleWidth(1),
                     borderRadius: scaleWidth(8),
+                    backgroundColor:
+                      answers[currentQuestion.step] === option.id ? '#9B81F5' : '#FBFAFF',
                     borderColor:
                       answers[currentQuestion.step] === option.id
-                        ? COLORS.LIGHT_LAVENDER
+                        ? '#9B81F5'
                         : COLORS.PRIMARY_COLOR,
                     marginTop: scaleWidth(8),
                     paddingHorizontal: scaleWidth(16),
@@ -234,23 +236,40 @@ const RiskQuestion: React.FC = () => {
                 onPress={() => _handleOptionSelect(option.id)}
               >
                 <View style={[Styles.alignItemsCenter, Styles.row]}>
-                  <Icon
-                    name={
-                      answers[currentQuestion.step] === option.id
-                        ? 'selected-radio'
-                        : 'unselected-radio'
-                    }
-                    size={scaleWidth(14)}
-                    style={[Styles.marginRight2]}
-                    color={COLORS.LIGHT_GREY}
-                  />
+                  <View
+                    style={[
+                      {
+                        width: 20,
+                        height: 20,
+                        borderRadius: 20,
+                        backgroundColor: '#FBFAFF',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        borderWidth: 1,
+                        borderColor:
+                          answers[currentQuestion.step] === option.id ? '#9B81F5' : '#888888',
+                      },
+                    ]}
+                  >
+                    <View
+                      style={{
+                        width: 10,
+                        height: 10,
+                        borderRadius: 10,
+                        backgroundColor:
+                          answers[currentQuestion.step] === option.id ? '#9B81F5' : '#FBFAFF',
+                      }}
+                    />
+                  </View>
                   <Text
                     style={[
                       Styles.marginLeft4,
                       Styles.fontSize14,
                       Styles.lineHeight24,
                       Styles.poppinsMedium,
-                      Styles.colorLightBlack,
+                      answers[currentQuestion.step] === option.id
+                        ? Styles.colorWhite
+                        : Styles.colorLightBlack,
                     ]}
                   >
                     {option.option}

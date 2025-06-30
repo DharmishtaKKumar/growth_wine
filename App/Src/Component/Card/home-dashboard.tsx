@@ -1,0 +1,208 @@
+import { View, Text, TouchableOpacity } from 'react-native';
+import React from 'react';
+import { COLORS, Styles } from '../../../Theme';
+import Icon from '../../../Assets/icon';
+import { scaleWidth } from '../../../Helper/responsive';
+
+type HomeDashboardProp = {
+  currentValue: string;
+  oneDayReturn: string;
+  oneDayReturnPercentage: string;
+  investedAmount: string;
+  returnAmount: string;
+  returnPercentage: string;
+  xirrStatus: boolean;
+  onClick?: () => void;
+};
+const HomeDashboardCard: React.FC<HomeDashboardProp> = (props: HomeDashboardProp) => {
+  // Function - handle xirr
+  const _handleXirr = () => {
+    props.onClick?.();
+  };
+
+  return (
+    <View
+      style={[
+        Styles.Width320,
+        Styles.backgroundColorWhite,
+        Styles.padding12,
+        Styles.borderRadius16,
+      ]}
+    >
+      <View
+        style={[
+          Styles.borderBottomWidth1,
+          Styles.paddingBottom12,
+          Styles.borderBottomColorLightPink,
+          Styles.marginBottom6,
+        ]}
+      >
+        <Text
+          style={[
+            Styles.poppinsRegular,
+            Styles.colorPureBlack,
+            Styles.fontSize10,
+            Styles.lineHeight12,
+            Styles.paddingBottom4,
+          ]}
+        >
+          Current
+        </Text>
+        <View style={[Styles.rowCenter]}>
+          <Text
+            style={[
+              Styles.poppinsSemiBold,
+              Styles.colorBlack,
+              Styles.fontSize14,
+              Styles.lineHeight20,
+            ]}
+          >
+            {props.currentValue}
+          </Text>
+          <View
+            style={[
+              Styles.rowCenter,
+              Styles.marginLeft8,
+              Styles.backgroundColorLavenderPink,
+              Styles.center,
+              Styles.paddingHorizontal8,
+              Styles.borderRadius56,
+            ]}
+          >
+            <Text
+              style={[
+                Styles.poppinsRegular,
+                Styles.colorPureBlack,
+                Styles.fontSize10,
+                Styles.lineHeight12,
+                Styles.marginRight4,
+              ]}
+            >
+              1D returns
+            </Text>
+            <View style={[Styles.rowCenter]}>
+              <Text
+                style={[
+                  Styles.poppinsMedium,
+                  Styles.colorBlack,
+                  Styles.fontSize10,
+                  Styles.lineHeight18,
+                  Styles.marginRight2,
+                ]}
+              >
+                {props.oneDayReturn}
+              </Text>
+              <Icon
+                name={'graph-up'}
+                size={scaleWidth(12)}
+                color={COLORS.GREEN}
+                style={[Styles.marginRight4]}
+              />
+              <Text
+                style={[
+                  Styles.poppinsMedium,
+                  Styles.colorGreen,
+                  Styles.fontSize10,
+                  Styles.lineHeight18,
+                  Styles.marginRight2,
+                ]}
+              >
+                {props.oneDayReturnPercentage}
+              </Text>
+            </View>
+          </View>
+        </View>
+      </View>
+
+      <View style={[Styles.rowSpaceCenter]}>
+        <View style={[Styles.alignItemsCenter]}>
+          <Text
+            style={[
+              Styles.poppinsRegular,
+              Styles.colorPureBlack,
+              Styles.fontSize10,
+              Styles.lineHeight12,
+              Styles.paddingBottom4,
+            ]}
+          >
+            Invested
+          </Text>
+          <Text
+            style={[
+              Styles.poppinsMedium,
+              Styles.colorBlack,
+              Styles.fontSize14,
+              Styles.lineHeight20,
+            ]}
+          >
+            {props.investedAmount}
+          </Text>
+        </View>
+        <View style={[Styles.alignItemsCenter]}>
+          <Text
+            style={[
+              Styles.poppinsRegular,
+              Styles.colorPureBlack,
+              Styles.fontSize10,
+              Styles.lineHeight12,
+              Styles.paddingBottom4,
+            ]}
+          >
+            Returns
+          </Text>
+          <Text
+            style={[
+              Styles.poppinsMedium,
+              Styles.colorBlack,
+              Styles.fontSize14,
+              Styles.lineHeight20,
+            ]}
+          >
+            {props.returnAmount}
+          </Text>
+        </View>
+        <View style={[Styles.alignItemsCenter]}>
+          <TouchableOpacity activeOpacity={0.8} style={[Styles.row]} onPress={_handleXirr}>
+            <Text
+              style={[
+                Styles.poppinsRegular,
+                Styles.colorPureBlack,
+                Styles.fontSize10,
+                Styles.lineHeight12,
+                Styles.paddingBottom4,
+              ]}
+            >
+              {props.xirrStatus == true ? 'XIRR ' : 'Absolute '}(%)
+            </Text>
+            <Icon
+              name={'up-down-arrow'}
+              size={scaleWidth(12)}
+              color={COLORS.PRIMARY}
+              style={[Styles.marginRight4]}
+            />
+          </TouchableOpacity>
+          <View style={[Styles.rowCenter]}>
+            <Icon
+              name={'graph-up'}
+              size={scaleWidth(14)}
+              color={COLORS.GREEN}
+              style={[Styles.marginRight4]}
+            />
+            <Text
+              style={[
+                Styles.poppinsMedium,
+                Styles.colorGreen,
+                Styles.fontSize14,
+                Styles.lineHeight20,
+              ]}
+            >
+              {props.returnPercentage}
+            </Text>
+          </View>
+        </View>
+      </View>
+    </View>
+  );
+};
+
+export default HomeDashboardCard;

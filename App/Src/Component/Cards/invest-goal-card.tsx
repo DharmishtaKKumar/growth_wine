@@ -95,6 +95,7 @@ const InvestGoalCard: React.FC<InvestGoalData> = (props: InvestGoalData) => {
         // props.recommended == true &&
         <View
           style={[
+            { height: 30 },
             Styles.row,
             Styles.center,
             Styles.paddingVertical4,

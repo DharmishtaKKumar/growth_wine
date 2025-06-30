@@ -6,17 +6,23 @@
  */
 
 import React, { useState, useRef, useContext } from 'react';
-import { View, Text, ScrollView, ImageBackground } from 'react-native';
+import { View, Text, ScrollView, ImageBackground, TouchableOpacity } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
 import { SwiperFlatList } from 'react-native-swiper-flatlist';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 // manual import
-import { Styles } from '../../../Theme';
+import { COLORS, Styles } from '../../../Theme';
 import { PrimaryButton } from '../../Component/Button';
 import Images from '../../../Assets/Images';
 import { Image } from 'react-native';
+import Icon from '../../../Assets/icon';
+import { scaleWidth } from '../../../Helper/responsive';
 import { AuthContext } from '../../../Navigator/router';
+
+// type RootStackParamList = {
+//   test: undefined;
+// };
 
 // Define types for context values
 interface AuthContextProps {
@@ -61,19 +67,40 @@ const Onboarding: React.FC = () => {
   // Function - handle get start
   function _getStart() {
     signUp();
+    //navigation.navigate('test');
   }
 
   // Inline component - progress indicator
   const ProgressIndicator = () => {
+    const _handlePrev = () => {
+      if (UIIndex > 0 && introRef.current) {
+        introRef.current.scrollToIndex({ index: UIIndex - 1 });
+      }
+    };
+
+    const _handleNext = () => {
+      if (UIIndex < ONBOARD_DATA.length - 1 && introRef.current) {
+        introRef.current.scrollToIndex({ index: UIIndex + 1 });
+      }
+    };
+
     return (
       <View
         style={[
-          Styles.paddingHorizontal26,
+          Styles.flexOne,
+          Styles.rowSpaceCenter,
           Styles.paddingVertical16,
           Styles.marginBottom32,
-          Styles.center,
         ]}
       >
+        <TouchableOpacity activeOpacity={0.8} onPress={_handlePrev}>
+          <Icon
+            name="right-arrow"
+            size={scaleWidth(18)}
+            color={COLORS.BLACK}
+            style={[Styles.transForm180]}
+          />
+        </TouchableOpacity>
         <View style={[Styles.rowCenter]}>
           {ONBOARD_DATA.map((item, index) => (
             <View
@@ -90,12 +117,15 @@ const Onboarding: React.FC = () => {
             />
           ))}
         </View>
+        <TouchableOpacity activeOpacity={0.8} onPress={_handleNext}>
+          <Icon name="right-arrow" size={scaleWidth(18)} color={COLORS.BLACK} />
+        </TouchableOpacity>
       </View>
     );
   };
 
   return (
-    <SafeAreaView style={[Styles.flexGrowOne]} edges={['top']}>
+    <SafeAreaView style={[Styles.flexGrowOne, { backgroundColor: '#0F0F0F' }]} edges={['top']}>
       {/* status bar */}
       {/* <StatusBar barStyle={'dark-content'} backgroundColor="transparent" /> */}
       <ImageBackground

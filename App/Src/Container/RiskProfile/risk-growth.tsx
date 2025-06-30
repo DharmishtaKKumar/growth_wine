@@ -1,14 +1,15 @@
 import React, { useEffect, useState } from 'react';
-import { View, Text, StatusBar, ScrollView } from 'react-native';
+import { View, Text, ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 //manual imports
-import { COLORS, CONSTANTS, Styles } from '../../../Theme';
+import { CONSTANTS, Styles } from '../../../Theme';
 import LinearGradient from 'react-native-linear-gradient';
 import { RecommendedBasketCard } from '../../Component/Cards';
 import { CustomNavBar } from '../../Component/Header';
 import { AnimatedPyramidBarGraph } from '../../Component/ProgressBar';
 import COLOUR from '../../../Theme/colors';
+import { Statusbar } from '../../Component/StatusBar';
 
 const RiskGrowth: React.FC = () => {
   const getColor = (value: number): string => {
@@ -24,7 +25,11 @@ const RiskGrowth: React.FC = () => {
   }, [selectedValue]);
 
   return (
-    <SafeAreaView style={{ flex: 1 }} forceInset={CONSTANTS.forceInset}>
+    <SafeAreaView
+      style={{ flex: 1, backgroundColor: '#0F0F0F' }}
+      forceInset={CONSTANTS.forceInset}
+      edges={['top']}
+    >
       <LinearGradient
         colors={['#0F0F0F', '#251641', '#572FA4']}
         start={{ x: 0.5, y: 0 }}
@@ -32,7 +37,7 @@ const RiskGrowth: React.FC = () => {
         style={{ flex: 1 }}
       >
         {/* status bar */}
-        <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.PRIMARY_COLOR} />
+        <Statusbar />
 
         <View style={[Styles.flexOne]}>
           <ScrollView

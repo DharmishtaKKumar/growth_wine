@@ -88,7 +88,16 @@ const SetBiometric: React.FC<SetBiometricProp> = (props: SetBiometricProp) => {
               >
                 <Icon name={'fingerprint'} size={scaleWidth(72)} color={COLORS.LAVENDER_LIGHT} />
               </TouchableOpacity>
-              <Text>Touch the fingerprint sensor</Text>
+              <Text
+                style={[
+                  Styles.poppinsRegular,
+                  Styles.fontSize12,
+                  Styles.colorBlack,
+                  { opacity: 0.5 },
+                ]}
+              >
+                Touch the fingerprint sensor
+              </Text>
             </View>
           )}
           <PrimaryButton
