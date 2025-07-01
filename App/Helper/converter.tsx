@@ -14,7 +14,7 @@ export const _formatToRupees = (val: number | string): string => {
 
   if (isNaN(num)) return ''; // avoid NaN
 
-  let amount = num.toFixed(0); // avoid decimal
+  const amount = num.toFixed(0); // avoid decimal
   let last_three = amount.slice(-3);
   const other_numbers = amount.slice(0, -3);
 

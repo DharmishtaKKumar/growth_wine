@@ -48,6 +48,7 @@ module.exports = {
           'growthvine',
           'ttf',
           'unselected-radio',
+          'Lumpsum',
           'icomoon',
           'rgb',
           'onboarding',

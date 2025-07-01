@@ -65,6 +65,10 @@ const GoalDetail: React.FC = () => {
   const [calculateModalStatus, setCalculateModalStatus] = useState<boolean>(false);
 
   useEffect(() => {
+    setTenureSlider();
+  }, []);
+
+  useEffect(() => {
     setAmountError('');
   }, [amount]);
 
@@ -112,7 +116,7 @@ const GoalDetail: React.FC = () => {
   //Function to handle continue
   const _handleContinue = () => {
     console.log('button');
-    let is_valid = _validation();
+    const is_valid = _validation();
     if (is_valid == true) {
       setCalculateModalStatus(true);
     }
@@ -283,7 +287,7 @@ const GoalDetail: React.FC = () => {
                   Styles.colorBlack,
                 ]}
               >
-                With an inflation rate of 6.5%, your bike's value will be{' '}
+                {`With an inflation rate of 6.5%, your bike's value will be`}{' '}
                 <Text
                   style={[
                     Styles.fontSize10,

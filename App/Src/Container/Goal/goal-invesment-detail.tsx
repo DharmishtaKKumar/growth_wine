@@ -6,118 +6,22 @@
  *   Version : v1.1
  */
 
-import React, { useState, useRef, useEffect } from 'react';
-import {
-  View,
-  Text,
-  ScrollView,
-  Animated,
-  StatusBar,
-  Image,
-  TextInput,
-  TouchableWithoutFeedback,
-  ImageBackground,
-  TouchableOpacity,
-} from 'react-native';
+import React from 'react';
+import { View, Text, ScrollView, StatusBar, Image, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import LinearGradient from 'react-native-linear-gradient';
 
 // manual imports
 import { COLORS, CONSTANTS, Styles } from '../../../Theme';
 import { CustomNavBar } from '../../Component/Header';
 import Images from '../../../Assets/Images';
-import { AmountInput } from '../../Component/FormElements';
 import { _formatToRupees } from '../../../Helper/converter';
-import Slider from '../../Component/FormElements/slider';
-import constants from '../../../Theme/constants';
 import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
 import { PrimaryButton } from '../../Component/Button';
-import { CalculateInvestmentModal } from '../../Component/Modal';
-import { useNavigation } from '@react-navigation/native';
-import { StackNavigationProp } from '@react-navigation/stack';
-
-// Define the parameter types for each screen in the stack
-type GoalInvestmentDetailListParamList = Record<string, undefined>;
-
-// Define the navigation prop type
-type NavigationType = StackNavigationProp<GoalInvestmentDetailListParamList>;
-
 const GoalInvestmentDetail: React.FC = () => {
-  // navigation declaration
-  const navigation = useNavigation<NavigationType>();
-
-  //useRef variables
-  const amountRef = useRef<TextInput>(null);
-
-  //animated variables
-  const translateX = useRef(new Animated.Value(0)).current;
-
-  //useState variables
-  const [amount, setAmount] = useState<string>('');
-  const [focusId, setFocusId] = useState<string>('');
-  const [amountError, setAmountError] = useState<string>('');
-  const [tenure, setTenure] = useState<number>(24);
-  const [tenureSlider, setTenureSlider] = useState<{ min: number; max: number }>({
-    min: 1,
-    max: 49,
-  });
-  const [isYes, setIsYes] = useState<boolean>(true);
-  const [calculateModalStatus, setCalculateModalStatus] = useState<boolean>(false);
-
-  useEffect(() => {
-    setAmountError('');
-  }, [amount]);
-
-  // handling tenure slider
-  const _handleSipSlider = (value: number) => {
-    setTenure(value);
-  };
-
-  // Function - focus
-  const _onFocusAnimation = (val: string) => {
-    setFocusId(val);
-  };
-
-  // Function - handle blur
-  const _onBlurAnimation = () => {
-    setFocusId('');
-  };
-
-  //Function to handle the toggle button
-  const toggle = () => {
-    setIsYes((prev) => !prev);
-    Animated.timing(translateX, {
-      toValue: isYes ? 19 : 1, // Adjust according to width
-      duration: 250,
-      useNativeDriver: true,
-    }).start();
-  };
-
-  // Function - close biometric modal
-  const _handleCloseModal = () => {
-    setCalculateModalStatus(false);
-    navigation.navigate('goal-investment-detail');
-  };
-
-  //Function to validate
-  const _validation = () => {
-    if (amount.length == 0) {
-      setAmountError('Please enter the amount');
-      amountRef.current?.focus();
-      return false;
-    }
-    return true;
-  };
-
   //Function to handle continue
   const _handleContinue = () => {
     console.log('button');
-    let is_valid = _validation();
-    if (is_valid == true) {
-      console.log('sdjcksdljc');
-      setCalculateModalStatus(true);
-    }
   };
 
   //Function to handle the edit button

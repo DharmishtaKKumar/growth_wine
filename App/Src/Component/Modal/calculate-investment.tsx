@@ -11,7 +11,6 @@ import { COLORS, Styles } from '../../../Theme';
 import Images from '../../../Assets/Images';
 import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
-import { PrimaryButton } from '../Button';
 
 // props
 type SetBiometricProp = {
