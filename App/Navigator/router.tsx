@@ -41,6 +41,7 @@ import {
 import { Home } from '../Src/Container/Home';
 import { Onboarding, Test } from '../Src/Container/Introduction';
 import { scaleWidth } from '../Helper/responsive';
+import { Portfolio } from '../Src/Container/Portfolio';
 
 // screen import
 // navigation variable
@@ -100,7 +101,7 @@ function Tabs() {
       />
       <Tab.Screen
         name="Portfolio"
-        component={TestScreen}
+        component={Portfolio}
         options={() => ({
           // @ts-expect-error: third-party lib has incorrect types
           tabBarIcon: ({ _tintColor, focused }) => <TabElement index={4} isFocused={focused} />,
