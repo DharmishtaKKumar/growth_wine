@@ -42,7 +42,7 @@ import { Home } from '../Src/Container/Home';
 import { Onboarding, Test } from '../Src/Container/Introduction';
 import { scaleWidth } from '../Helper/responsive';
 import { Portfolio } from '../Src/Container/Portfolio';
-import { GoalDetail, GoalListing, House } from '../Src/Container/Goal';
+import { GoalDetail, GoalInvestmentDetail, GoalListing, House } from '../Src/Container/Goal';
 
 // screen import
 // navigation variable
@@ -112,30 +112,6 @@ function Tabs() {
     </Tab.Navigator>
   );
 }
-
-// AboutPage stack
-// function LifeGoalStack() {
-//   return (
-//     <Stack.Navigator headerShown="none">
-//       <Stack.Screen
-//         name="goal-listing"
-//         component={GoalListing}
-//         options={{
-//           headerShown: false,
-//           ...TransitionPresets.SlideFromRightIOS,
-//         }}
-//       />
-//       <Stack.Screen
-//         name="goal-detail"
-//         component={GoalDetail}
-//         options={{
-//           headerShown: false,
-//           ...TransitionPresets.SlideFromRightIOS,
-//         }}
-//       />
-//     </Stack.Navigator>
-//   );
-// }
 
 // INLINE COMPONENT - bottom tab component
 function Introductions() {
@@ -281,6 +257,14 @@ function SignIn() {
       <Stack.Screen
         name="goal-detail"
         component={GoalDetail}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="goal-investment-detail"
+        component={GoalInvestmentDetail}
         options={{
           headerShown: false,
           ...TransitionPresets.SlideFromRightIOS,

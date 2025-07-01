@@ -8,5 +8,6 @@
 import GoalListing from './goal-listing';
 import House from './house';
 import GoalDetail from './goal-detail';
+import GoalInvestmentDetail from './goal-invesment-detail';
 
-export { GoalListing, House, GoalDetail };
+export { GoalListing, House, GoalDetail, GoalInvestmentDetail };

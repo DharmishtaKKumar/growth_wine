@@ -160,11 +160,11 @@ const InvestGoalCard: React.FC<InvestGoalData> = (props: InvestGoalData) => {
         <View
           style={[
             Styles.flexOne,
-            Styles.Height202,
             Styles.backgroundColorUnbleachedSilk,
             Styles.borderRadius16,
             Styles.Width156,
           ]}
+          // onPress={() => _handleGoalDetail(props.id)}
         >
           <View style={[Styles.backgroundColorUnbleachedSilk, Styles.borderRadius16]}>
             <View
@@ -208,6 +208,7 @@ const InvestGoalCard: React.FC<InvestGoalData> = (props: InvestGoalData) => {
                   Styles.backgroundColorWhite,
                   Styles.borderRadius24,
                 ]}
+                numberOfLines={1}
               >
                 {props.invested_number}{' '}
                 <Text
@@ -227,37 +228,36 @@ const InvestGoalCard: React.FC<InvestGoalData> = (props: InvestGoalData) => {
                 </Text>
               </Text>
             </View>
-          </View>
-          <View style={[Styles.backgroundColorLeafGreen, { bottom: 0 }]}>
-            <Image
-              source={Images.goal_image}
-              style={[Styles.alignSelfFlexEnd, Styles.borderBottomRightRadius16]}
-            />
-            {props.recommended == true && (
-              <View
-                style={[
-                  // { height: 30 },
-                  Styles.row,
-                  Styles.center,
-                  Styles.paddingVertical4,
-                  Styles.backgroundColorMacaroni,
-                  Styles.borderBottomLeftRadius16,
-                  Styles.borderBottomRightRadius16,
-                ]}
-              >
-                <Image source={Images.fire} style={[Styles.HeightWidth16]} />
-                <Text
+            <View style={[props.recommended == true ? [Styles.paddingTop24] : Styles.paddingTop46]}>
+              <Image
+                source={Images.goal_image}
+                style={[Styles.alignSelfFlexEnd, Styles.borderBottomRightRadius16]}
+              />
+              {props.recommended == true && (
+                <View
                   style={[
-                    Styles.fontSize8,
-                    Styles.lineHeight10,
-                    Styles.poppinsRegular,
-                    Styles.colorBlack,
+                    Styles.row,
+                    Styles.center,
+                    Styles.paddingVertical4,
+                    Styles.backgroundColorMacaroni,
+                    Styles.borderBottomLeftRadius16,
+                    Styles.borderBottomRightRadius16,
                   ]}
                 >
-                  Highly recommended
-                </Text>
-              </View>
-            )}
+                  <Image source={Images.fire} style={[Styles.HeightWidth16]} />
+                  <Text
+                    style={[
+                      Styles.fontSize8,
+                      Styles.lineHeight10,
+                      Styles.poppinsRegular,
+                      Styles.colorBlack,
+                    ]}
+                  >
+                    Highly recommended
+                  </Text>
+                </View>
+              )}
+            </View>
           </View>
         </View>
       )}

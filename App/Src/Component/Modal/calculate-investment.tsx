@@ -1,0 +1,101 @@
+/*
+ *   File : calculate-investment.jsx
+ *   Author URI : https://evoqins.com
+ *   Description : calculate investment modal
+ *   Integrations : react-native-toast-message
+ *   Version : v1.1
+ */
+import React from 'react';
+import { Image, Modal, Text, TouchableOpacity, View } from 'react-native';
+import { COLORS, Styles } from '../../../Theme';
+import Images from '../../../Assets/Images';
+import Icon from '../../../Assets/icon';
+import { scaleWidth } from '../../../Helper/responsive';
+import { PrimaryButton } from '../Button';
+
+// props
+type SetBiometricProp = {
+  show: boolean;
+  sensor: boolean;
+  onTouch?: () => void;
+  onVerify?: () => void;
+  onClose?: () => void;
+};
+
+const CalculateInvestmentModal: React.FC<SetBiometricProp> = (props: SetBiometricProp) => {
+  // handle onClose
+  const _onClose = () => {
+    props.onClose?.();
+  };
+
+  return (
+    <Modal statusBarTranslucent animationType="fade" transparent visible={props.show}>
+      <View
+        style={[
+          Styles.flexOne,
+          Styles.alignItemsCenter,
+          Styles.justifyFlexEnd,
+          Styles.backgroundColorModal,
+        ]}
+      >
+        <View
+          style={[
+            Styles.Width352,
+            Styles.padding16,
+            Styles.borderTopRightRadius24,
+            Styles.borderTopLeftRadius24,
+            Styles.backgroundColorWhite,
+          ]}
+        >
+          <TouchableOpacity
+            activeOpacity={0.7}
+            onPress={() => _onClose()}
+            style={[Styles.alignSelfFlexEnd]}
+          >
+            <Icon
+              name={'close'}
+              size={scaleWidth(16)}
+              color={COLORS.DAVY_GREY}
+              style={[Styles.alignSelfFlexEnd]}
+            />
+          </TouchableOpacity>
+          <Image
+            source={Images.upgrading}
+            style={[
+              Styles.Height142,
+              Styles.Width142,
+              Styles.alignSelfCenter,
+              Styles.marginTopMinus15,
+            ]}
+          />
+
+          <Text
+            style={[
+              Styles.fontSize14,
+              Styles.lineHeight28,
+              Styles.poppinsSemiBold,
+              Styles.colorBlack,
+              Styles.textAlignCenter,
+            ]}
+          >
+            Calculating your investment path…
+          </Text>
+          <Text
+            style={[
+              Styles.fontSize12,
+              Styles.lineHeight16,
+              Styles.poppinsRegular,
+              Styles.colorTextGrey,
+              Styles.textAlignCenter,
+              Styles.paddingHorizontal16,
+            ]}
+          >
+            {`Working out the best way to get you to your goal—just a sec!`}
+          </Text>
+        </View>
+      </View>
+    </Modal>
+  );
+};
+
+export default CalculateInvestmentModal;

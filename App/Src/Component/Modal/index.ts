@@ -9,5 +9,6 @@
 import CountryModal from './country';
 import EnableBiometricModal from './enable-biometric';
 import SetBiometric from './set-biometric';
+import CalculateInvestmentModal from './calculate-investment';
 
-export { CountryModal, EnableBiometricModal, SetBiometric };
+export { CountryModal, EnableBiometricModal, SetBiometric, CalculateInvestmentModal };

@@ -67,7 +67,7 @@ const GOAL_DATA = [
     invested_number: '1.5M',
     content: 'people invested here',
     icon: Images.house,
-    recommended: true,
+    recommended: false,
   },
   {
     id: 1,
