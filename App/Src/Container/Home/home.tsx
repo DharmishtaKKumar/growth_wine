@@ -420,7 +420,7 @@ const Home: React.FC = () => {
                       <InvestGoalCard
                         id={item.id}
                         name={item.name}
-                         invested_number={item.invested_number}
+                        invested_number={item.invested_number}
                         content={item.content}
                         icon={item.icon}
                         recommended={item.recommended}

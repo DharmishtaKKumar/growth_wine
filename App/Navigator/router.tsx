@@ -246,7 +246,6 @@ function SignUpStack() {
           ...TransitionPresets.SlideFromRightIOS,
         }}
       />
-    
     </Stack.Navigator>
   );
 }
@@ -279,7 +278,7 @@ function SignIn() {
           ...TransitionPresets.ModalSlideFromBottomIOS,
         }}
       />
-        <Stack.Screen
+      <Stack.Screen
         name="goal-detail"
         component={GoalDetail}
         options={{
@@ -295,7 +294,7 @@ function SignIn() {
           ...TransitionPresets.SlideFromRightIOS,
         }}
       />
-        <Stack.Screen
+      <Stack.Screen
         name="goal-listing"
         component={GoalListing}
         options={{

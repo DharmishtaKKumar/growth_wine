@@ -59,8 +59,7 @@ const AmountInput: React.FC<AmountInputProps> = (props: AmountInputProps) => {
         ]}
       >
         <View style={[Styles.flexOne, Styles.rowCenter, Styles.Height48]}>
-          <Icon name={'rupee'} color={COLOUR.BLACK}
-          style={[Styles.Height16, Styles.Width8]} />
+          <Icon name={'rupee'} color={COLOUR.BLACK} style={[Styles.Height16, Styles.Width8]} />
           {/* <Text style={[Styles.fontSize14, Styles.lineHeight16, Styles.poppinsMedium, Styles.colorBlack]}>₹</Text> */}
           <View style={{ flex: 1 }}>
             <TextInput

@@ -228,10 +228,10 @@ const InvestGoalCard: React.FC<InvestGoalData> = (props: InvestGoalData) => {
               </Text>
             </View>
           </View>
-          <View style={[Styles.backgroundColorLeafGreen,{bottom: 0 }]}>
+          <View style={[Styles.backgroundColorLeafGreen, { bottom: 0 }]}>
             <Image
               source={Images.goal_image}
-              style={[ Styles.alignSelfFlexEnd,Styles.borderBottomRightRadius16]}
+              style={[Styles.alignSelfFlexEnd, Styles.borderBottomRightRadius16]}
             />
             {props.recommended == true && (
               <View

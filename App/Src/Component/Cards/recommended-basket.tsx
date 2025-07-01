@@ -39,7 +39,7 @@ const RecommendedBasketCard: React.FC = () => {
         Styles.borderTopRightRadius24,
       ]}
     >
-      <View style={[ Styles.row, Styles.justifyCenter]}>
+      <View style={[Styles.row, Styles.justifyCenter]}>
         <View style={[Styles.Width264, Styles.paddingLeft10]}>
           <Text
             style={[
@@ -53,8 +53,11 @@ const RecommendedBasketCard: React.FC = () => {
           </Text>
         </View>
 
-        <TouchableOpacity activeOpacity={0.7} onPress={() => _handleSkip()}
-          style={[Styles.paddingRight10]}>
+        <TouchableOpacity
+          activeOpacity={0.7}
+          onPress={() => _handleSkip()}
+          style={[Styles.paddingRight10]}
+        >
           <Text
             style={[
               Styles.poppinsMedium,
