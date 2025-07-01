@@ -29,6 +29,8 @@ type InvestGoalData = {
 };
 
 const InvestGoalCard: React.FC<InvestGoalData> = (props: InvestGoalData) => {
+  console.log('props.content:', props.content);
+
   //Function to move forward
   const _handleGoalDetail = (id: number) => {
     console.log('goal id :::', id);
@@ -42,6 +44,7 @@ const InvestGoalCard: React.FC<InvestGoalData> = (props: InvestGoalData) => {
           activeOpacity={0.8}
           style={[
             Styles.flexOne,
+            Styles.Height202,
             Styles.borderRadius16,
             Styles.backgroundColorLavender,
             Styles.Width156,
@@ -154,11 +157,11 @@ const InvestGoalCard: React.FC<InvestGoalData> = (props: InvestGoalData) => {
           )}
         </TouchableOpacity>
       ) : (
-        // </View>
         <View
           style={[
             Styles.flexOne,
-            Styles.backgroundColorMacaroni,
+            Styles.Height202,
+            Styles.backgroundColorUnbleachedSilk,
             Styles.borderRadius16,
             Styles.Width156,
           ]}
@@ -181,7 +184,7 @@ const InvestGoalCard: React.FC<InvestGoalData> = (props: InvestGoalData) => {
                   Styles.Width116,
                 ]}
               >
-                Invest for your Retirement goal
+                {props.name}
               </Text>
               <TouchableOpacity activeOpacity={0.6} onPress={() => _handleGoalDetail(props.id)}>
                 <Icon
@@ -206,42 +209,56 @@ const InvestGoalCard: React.FC<InvestGoalData> = (props: InvestGoalData) => {
                   Styles.borderRadius24,
                 ]}
               >
-                {props.content}
-                {/* 2M people invested here */}
+                {props.invested_number}{' '}
+                <Text
+                  style={[
+                    Styles.fontSize8,
+                    Styles.lineHeight10,
+                    Styles.poppinsRegular,
+                    Styles.colorOrange,
+                    Styles.paddingVertical4,
+                    Styles.paddingHorizontal8,
+                    Styles.backgroundColorWhite,
+                    Styles.borderRadius24,
+                  ]}
+                >
+                  {props.content}
+                  {/* 2M people invested here */}
+                </Text>
               </Text>
             </View>
+          </View>
+          <View style={[Styles.backgroundColorLeafGreen,{bottom: 0 }]}>
             <Image
               source={Images.goal_image}
-              style={[Styles.alignSelfFlexEnd, Styles.borderBottomRightRadius16]}
+              style={[ Styles.alignSelfFlexEnd,Styles.borderBottomRightRadius16]}
             />
-          </View>
-
-          {
-            // props.recommended == true &&
-            <View
-              style={[
-                { height: 30 },
-                Styles.row,
-                Styles.center,
-                Styles.paddingVertical4,
-                Styles.backgroundColorMacaroni,
-                Styles.borderBottomLeftRadius16,
-                Styles.borderBottomRightRadius16,
-              ]}
-            >
-              <Image source={Images.fire} style={[Styles.HeightWidth16]} />
-              <Text
+            {props.recommended == true && (
+              <View
                 style={[
-                  Styles.fontSize8,
-                  Styles.lineHeight10,
-                  Styles.poppinsRegular,
-                  Styles.colorBlack,
+                  // { height: 30 },
+                  Styles.row,
+                  Styles.center,
+                  Styles.paddingVertical4,
+                  Styles.backgroundColorMacaroni,
+                  Styles.borderBottomLeftRadius16,
+                  Styles.borderBottomRightRadius16,
                 ]}
               >
-                Highly recommended
-              </Text>
-            </View>
-          }
+                <Image source={Images.fire} style={[Styles.HeightWidth16]} />
+                <Text
+                  style={[
+                    Styles.fontSize8,
+                    Styles.lineHeight10,
+                    Styles.poppinsRegular,
+                    Styles.colorBlack,
+                  ]}
+                >
+                  Highly recommended
+                </Text>
+              </View>
+            )}
+          </View>
         </View>
       )}
     </>

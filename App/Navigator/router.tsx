@@ -78,8 +78,8 @@ function Tabs() {
       />
 
       <Tab.Screen
-        name="life-goal-stack"
-        component={LifeGoalStack}
+        name="goal-listing"
+        component={GoalListing}
         options={() => ({
           // @ts-expect-error: third-party lib has incorrect types
           tabBarIcon: ({ _tintColor, focused }) => <TabElement index={1} isFocused={focused} />,
@@ -114,28 +114,28 @@ function Tabs() {
 }
 
 // AboutPage stack
-function LifeGoalStack() {
-  return (
-    <Stack.Navigator headerShown="none">
-      <Stack.Screen
-        name="goal-listing"
-        component={GoalListing}
-        options={{
-          headerShown: false,
-          ...TransitionPresets.SlideFromRightIOS,
-        }}
-      />
-      <Stack.Screen
-        name="goal-detail"
-        component={GoalDetail}
-        options={{
-          headerShown: false,
-          ...TransitionPresets.SlideFromRightIOS,
-        }}
-      />
-    </Stack.Navigator>
-  );
-}
+// function LifeGoalStack() {
+//   return (
+//     <Stack.Navigator headerShown="none">
+//       <Stack.Screen
+//         name="goal-listing"
+//         component={GoalListing}
+//         options={{
+//           headerShown: false,
+//           ...TransitionPresets.SlideFromRightIOS,
+//         }}
+//       />
+//       <Stack.Screen
+//         name="goal-detail"
+//         component={GoalDetail}
+//         options={{
+//           headerShown: false,
+//           ...TransitionPresets.SlideFromRightIOS,
+//         }}
+//       />
+//     </Stack.Navigator>
+//   );
+// }
 
 // INLINE COMPONENT - bottom tab component
 function Introductions() {
@@ -246,14 +246,7 @@ function SignUpStack() {
           ...TransitionPresets.SlideFromRightIOS,
         }}
       />
-      <Stack.Screen
-        name="goal-detail"
-        component={GoalDetail}
-        options={{
-          headerShown: false,
-          ...TransitionPresets.SlideFromRightIOS,
-        }}
-      />
+    
     </Stack.Navigator>
   );
 }
@@ -286,9 +279,25 @@ function SignIn() {
           ...TransitionPresets.ModalSlideFromBottomIOS,
         }}
       />
+        <Stack.Screen
+        name="goal-detail"
+        component={GoalDetail}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
       <Stack.Screen
         name="test"
         component={TestScreen}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+        <Stack.Screen
+        name="goal-listing"
+        component={GoalListing}
         options={{
           headerShown: false,
           ...TransitionPresets.SlideFromRightIOS,

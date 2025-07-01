@@ -33,30 +33,6 @@ import { Tabs } from '../../Component/Tabs';
 import { Statusbar } from '../../Component/StatusBar';
 import StackCarousel from '../../Component/Plugins/Carousel/stack-carousel';
 
-// const BASKET_DATA = [
-//   {
-//     id: 1,
-//     name: 'Tax Buster',
-//     content: `Lorem ipsum dolor sit amet consectetur. Neque turpis pellentesque at pharetra malesuada.`,
-//     returns: '33.71%',
-//     returns_year: '3Y returns',
-//   },
-//   {
-//     id: 1,
-//     name: 'Tax Buster',
-//     content: `Lorem ipsum dolor sit amet consectetur. Neque turpis pellentesque at pharetra malesuada.`,
-//     returns: '39.71%',
-//     returns_year: '2Y returns',
-//   },
-//   {
-//     id: 1,
-//     name: 'Tax Buster',
-//     content: `Lorem ipsum dolor sit amet consectetur. Neque turpis pellentesque at pharetra malesuada.`,
-//     returns: '59.71%',
-//     returns_year: '1Y returns',
-//   },
-// ];
-
 const TAB_DATA = [
   {
     id: 1,
@@ -80,23 +56,26 @@ const GOAL_DATA = [
   {
     id: 1,
     name: 'Invest for your Retirement goal',
-    content: '2M people invested here',
+    invested_number: '5M',
+    content: 'people invested here',
     icon: Images.goal_image,
     recommended: true,
   },
   {
     id: 1,
     name: 'Invest for your Home goal',
-    content: '1.5 M people invested here',
+    invested_number: '1.5M',
+    content: 'people invested here',
     icon: Images.house,
-    recommended: false,
+    recommended: true,
   },
   {
     id: 1,
     name: 'Tax Buster',
+    invested_number: '1.5M',
     icon: Images.goal_image,
     content: `Lorem ipsum dolor sit amet consectetur. Neque turpis pellentesque at pharetra malesuada.`,
-    recommended: false,
+    recommended: true,
   },
 ];
 
@@ -184,7 +163,7 @@ const Home: React.FC = () => {
   const _handleGoalViewAll = () => {
     //handle navigation to goal
     // navigation.navigate('Goals');
-    navigation.navigate('life-goal-stack');
+    navigation.navigate('goal-listing');
   };
 
   return (
@@ -419,7 +398,7 @@ const Home: React.FC = () => {
             </View>
             <View style={Styles.paddingVertical16}>
               <ScrollView horizontal showsVerticalScrollIndicator={false}>
-                {[1, 2].map((_, index) => {
+                {/* {[1, ].map((_, index) => {
                   return (
                     <View style={Styles.marginRight16} key={`carousel-item-${index}`}>
                       <InvestGoalCard
@@ -428,6 +407,23 @@ const Home: React.FC = () => {
                         content={GOAL_DATA.content}
                         icon={GOAL_DATA.image}
                         recommended={GOAL_DATA.recommended}
+                        type={2}
+                      />
+                    </View>
+                  );
+                })} */}
+                {GOAL_DATA.map((item, index) => {
+                  console.log('item ::', item);
+
+                  return (
+                    <View style={Styles.marginRight16} key={`carousel-item-${index}`}>
+                      <InvestGoalCard
+                        id={item.id}
+                        name={item.name}
+                         invested_number={item.invested_number}
+                        content={item.content}
+                        icon={item.icon}
+                        recommended={item.recommended}
                         type={2}
                       />
                     </View>

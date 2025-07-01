@@ -16,6 +16,7 @@ import LinearGradient from 'react-native-linear-gradient';
 import { CustomNavBar } from '../../Component/Header';
 import Images from '../../../Assets/Images';
 import { AmountInput } from '../../Component/FormElements';
+import { _formatToRupees } from '../../../Helper/converter';
 
 const GoalDetail: React.FC = () => {
   const amountRef = useRef<TextInput>(null);
@@ -99,7 +100,7 @@ const GoalDetail: React.FC = () => {
               <AmountInput
                 id="amount"
                 label={`What’s your dream home budget?`}
-                value={amount}
+                value={_formatToRupees(amount)}
                 placeHolder="70,00,000"
                 autoCapitalize="none"
                 focusId={focusId}

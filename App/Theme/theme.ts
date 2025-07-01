@@ -504,6 +504,9 @@ export default StyleSheet.create({
   paddingRight4: {
     paddingRight: scaleWidth(4),
   },
+    paddingRight10: {
+    paddingRight: scaleWidth(10),
+  },
   paddingRight16: {
     paddingRight: scaleWidth(16),
   },
@@ -518,6 +521,9 @@ export default StyleSheet.create({
   },
   paddingLeft8: {
     paddingLeft: scaleWidth(8),
+  },
+    paddingLeft10: {
+    paddingLeft: scaleWidth(10),
   },
   paddingLeft16: {
     paddingLeft: scaleWidth(16),
@@ -819,6 +825,9 @@ export default StyleSheet.create({
   Width250: {
     width: scaleWidth(250),
   },
+    Width264: {
+    width: scaleWidth(264),
+  },
   Width276: {
     width: scaleWidth(276),
   },
@@ -861,6 +870,9 @@ export default StyleSheet.create({
   },
   Height15: {
     height: scaleWidth(15),
+  },
+  Height16: {
+    height: scaleWidth(16),
   },
   Height18: {
     height: scaleWidth(18),

@@ -32,7 +32,7 @@ const GOAL_CARD = [
     invested_number: '5M',
     content: 'people invested here',
     icon: Images.house,
-    recommended: false,
+    recommended: true,
   },
   {
     id: 3,
