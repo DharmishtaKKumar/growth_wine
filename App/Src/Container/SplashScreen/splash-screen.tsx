@@ -1,11 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { View, Animated, StyleSheet, Easing } from 'react-native';
+import { View, Animated, Easing } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
 
 // Manual Import
 import App from '../../../Navigator/router';
-import { scaleWidth } from '../../../Helper/responsive';
 import Images from '../../../Assets/Images';
+import { Styles } from '../../../Theme';
 
 const SplashScreen: React.FC = () => {
   const scaleAnimation = useRef<Animated.Value>(new Animated.Value(16)).current;
@@ -75,12 +75,14 @@ const SplashScreen: React.FC = () => {
       colors={['#0F0F0F', '#41237A']}
       start={{ x: 0.5, y: 0 }}
       end={{ x: 0.5, y: 1 }}
-      style={styles.container}
+      style={[Styles.flexOne, Styles.justifyCenter, Styles.alignItemsCenter]}
     >
-      <View style={styles.center}>
+      <View style={[Styles.justifyCenter, Styles.alignItemsCenter]}>
         <Animated.View
           style={[
-            styles.logoWrapper,
+            Styles.justifyCenter,
+            Styles.alignItemsCenter,
+            Styles.row,
             {
               transform: [{ translateX: moveToLeft }],
             },
@@ -89,7 +91,8 @@ const SplashScreen: React.FC = () => {
           <Animated.Image
             source={Images.logo}
             style={[
-              styles.logo,
+              Styles.Height55,
+              Styles.Width55,
               {
                 transform: [{ scale: scaleAnimation }, { translateX: scaleAnimation }],
               },
@@ -100,7 +103,9 @@ const SplashScreen: React.FC = () => {
             source={Images.textLogo}
             resizeMode="contain"
             style={[
-              styles.logoText,
+              Styles.Width175,
+              Styles.Height33,
+              Styles.marginLeft20,
               {
                 opacity: titleOpacity,
                 transform: [{ translateX: titleAnimation }, { translateY: titleAnimationY }],
@@ -113,29 +118,3 @@ const SplashScreen: React.FC = () => {
   );
 };
 export default SplashScreen;
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  logo: {
-    width: scaleWidth(55),
-    height: scaleWidth(55),
-  },
-  logoText: {
-    width: scaleWidth(175),
-    height: scaleWidth(33),
-    marginLeft: scaleWidth(20),
-  },
-  center: {
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  logoWrapper: {
-    justifyContent: 'center',
-    alignItems: 'center',
-    flexDirection: 'row',
-  },
-});

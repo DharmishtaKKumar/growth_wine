@@ -18,6 +18,7 @@ export default {
   forceInset: { top: 'always', bottom: 'never' },
   lowHitSlop: { left: 5, right: 5, top: 5, bottom: 5 },
   normalHitSlop: { left: 10, right: 10, top: 10, bottom: 10 },
+  Width328: width * (328 / 360),
   Fonts: {
     regular: 'Poppins-Regular',
     medium: 'Poppins-Medium',

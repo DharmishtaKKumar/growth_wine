@@ -41,6 +41,7 @@ import {
 import { Home } from '../Src/Container/Home';
 import { Onboarding, Test } from '../Src/Container/Introduction';
 import { scaleWidth } from '../Helper/responsive';
+import { GoalDetail, GoalInvestmentDetail, GoalListing, House } from '../Src/Container/Goal';
 import { Portfolio, PortfolioDetail } from '../Src/Container/Portfolio';
 
 // screen import
@@ -75,9 +76,10 @@ function Tabs() {
           tabBarIcon: ({ _tintColor, focused }) => <TabElement index={0} isFocused={focused} />,
         })}
       />
+
       <Tab.Screen
-        name="Goals"
-        component={TestScreen}
+        name="goal-listing"
+        component={GoalListing}
         options={() => ({
           // @ts-expect-error: third-party lib has incorrect types
           tabBarIcon: ({ _tintColor, focused }) => <TabElement index={1} isFocused={focused} />,
@@ -148,6 +150,15 @@ function SignUpStack() {
         }}
       />
       <Stack.Screen
+        name="Tabs"
+        component={Tabs}
+        options={{
+          headerShown: false,
+          gestureEnabled: true,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
         name="signup-verify-otp"
         component={SignUpVerifyOtp}
         options={{
@@ -195,6 +206,22 @@ function SignUpStack() {
           ...TransitionPresets.SlideFromRightIOS,
         }}
       />
+      <Stack.Screen
+        name="home"
+        component={Home}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="houseGoal"
+        component={House}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
     </Stack.Navigator>
   );
 }
@@ -229,8 +256,32 @@ function SignIn() {
       />
 
       <Stack.Screen
+        name="goal-detail"
+        component={GoalDetail}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="goal-investment-detail"
+        component={GoalInvestmentDetail}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
         name="portfolio-detail"
         component={PortfolioDetail}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="goal-listing"
+        component={GoalListing}
         options={{
           headerShown: false,
           ...TransitionPresets.SlideFromRightIOS,

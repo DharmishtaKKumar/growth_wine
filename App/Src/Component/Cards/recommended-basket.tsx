@@ -7,11 +7,10 @@
  */
 
 import React, { useContext } from 'react';
-import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { View, Text, TouchableOpacity } from 'react-native';
 
 //manual import
-import { COLORS, CONSTANTS } from '../../../Theme';
-import { scaleHeight, scaleWidth } from '../../../Helper/responsive';
+import { Styles } from '../../../Theme';
 import BasketCard from './basket-card';
 import { AuthContext } from '../../../Navigator/router';
 interface AuthContextProps {
@@ -29,18 +28,61 @@ const RecommendedBasketCard: React.FC = () => {
   };
 
   return (
-    <View style={styles.container}>
-      <View style={{ justifyContent: 'space-between', flexDirection: 'row' }}>
-        <View style={{ width: 276 }}>
-          <Text style={styles.recommendedBasketText}>Recommended Baskets</Text>
+    <View
+      style={[
+        Styles.Width360,
+        Styles.justifyCenter,
+        Styles.backgroundColorWhite,
+        Styles.paddingVertical16,
+        Styles.paddingHorizontal16,
+        Styles.borderTopLeftRadius24,
+        Styles.borderTopRightRadius24,
+      ]}
+    >
+      <View style={[Styles.row, Styles.justifyCenter]}>
+        <View style={[Styles.Width264, Styles.paddingLeft10]}>
+          <Text
+            style={[
+              Styles.poppinsSemiBold,
+              Styles.fontSize14,
+              Styles.lineHeight20,
+              Styles.colorBlack,
+            ]}
+          >
+            Recommended Baskets
+          </Text>
         </View>
 
-        <TouchableOpacity activeOpacity={0.7} onPress={() => _handleSkip()}>
-          <Text style={styles.skipForNow}>Skip for now</Text>
+        <TouchableOpacity
+          activeOpacity={0.7}
+          onPress={() => _handleSkip()}
+          style={[Styles.paddingRight10]}
+        >
+          <Text
+            style={[
+              Styles.poppinsMedium,
+              Styles.fontSize12,
+              Styles.lineHeight24,
+              Styles.colorPrimary,
+              {
+                textDecorationLine: 'underline',
+              },
+            ]}
+          >
+            Skip for now
+          </Text>
         </TouchableOpacity>
       </View>
 
-      <Text style={styles.subHeading}>
+      <Text
+        style={[
+          Styles.paddingTop4,
+          Styles.poppinsRegular,
+          Styles.fontSize12,
+          Styles.lineHeight16,
+          Styles.colorBlack,
+        ]}
+      >
         We’ve curated an investment basket that aligns with your score.
       </Text>
 
@@ -49,35 +91,3 @@ const RecommendedBasketCard: React.FC = () => {
   );
 };
 export default RecommendedBasketCard;
-
-const styles = StyleSheet.create({
-  container: {
-    width: scaleWidth(360),
-    justifyContent: 'flex-end',
-    backgroundColor: COLORS.WHITE,
-    paddingVertical: scaleWidth(16),
-    paddingHorizontal: scaleWidth(16),
-    borderTopLeftRadius: scaleWidth(24),
-    borderTopRightRadius: scaleWidth(24),
-  },
-  recommendedBasketText: {
-    fontFamily: CONSTANTS.Fonts.semiBold,
-    fontSize: scaleWidth(14),
-    lineHeight: scaleWidth(20),
-    color: COLORS.BLACK,
-  },
-  skipForNow: {
-    fontFamily: CONSTANTS.Fonts.medium,
-    fontSize: scaleWidth(12),
-    lineHeight: scaleWidth(24),
-    color: COLORS.PRIMARY,
-    textDecorationLine: 'underline',
-  },
-  subHeading: {
-    paddingTop: scaleHeight(4),
-    fontFamily: CONSTANTS.Fonts.regular,
-    fontSize: scaleWidth(12),
-    lineHeight: scaleWidth(16),
-    color: COLORS.BLACK,
-  },
-});
