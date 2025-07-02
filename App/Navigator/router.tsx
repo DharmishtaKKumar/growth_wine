@@ -41,8 +41,8 @@ import {
 import { Home } from '../Src/Container/Home';
 import { Onboarding, Test } from '../Src/Container/Introduction';
 import { scaleWidth } from '../Helper/responsive';
-import { Portfolio } from '../Src/Container/Portfolio';
 import { GoalDetail, GoalInvestmentDetail, GoalListing, House } from '../Src/Container/Goal';
+import { Portfolio, PortfolioDetail } from '../Src/Container/Portfolio';
 
 // screen import
 // navigation variable
@@ -254,6 +254,7 @@ function SignIn() {
           ...TransitionPresets.ModalSlideFromBottomIOS,
         }}
       />
+
       <Stack.Screen
         name="goal-detail"
         component={GoalDetail}
@@ -271,8 +272,8 @@ function SignIn() {
         }}
       />
       <Stack.Screen
-        name="test"
-        component={TestScreen}
+        name="portfolio-detail"
+        component={PortfolioDetail}
         options={{
           headerShown: false,
           ...TransitionPresets.SlideFromRightIOS,

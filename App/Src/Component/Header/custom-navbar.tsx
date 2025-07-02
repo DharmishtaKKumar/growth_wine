@@ -6,7 +6,7 @@
  *   Version : v1.1
  */
 
-import React from 'react';
+import React, { useRef } from 'react';
 import { View, TouchableOpacity } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
@@ -14,12 +14,13 @@ import Icon from '../../../Assets/icon';
 
 //manual import
 import { COLORS, Styles } from '../../../Theme';
+import { scaleWidth } from '../../../Helper/responsive';
+import { Text } from 'react-native';
 
 // Define custom tab data object
 type CustomNavProp = {
   type: number;
-  title: string | null;
-  rightIcon?: string | null;
+  title: string;
   navigationEnabled?: boolean;
 };
 
@@ -35,6 +36,9 @@ const CustomNavBar: React.FC<CustomNavProp> = (props: CustomNavProp) => {
   // navigation declarations
   const navigation = useNavigation<NavigationType>();
 
+  // useRef variable
+  const backButtonRef = useRef(false);
+
   // handing go back
   const _goBack = () => {
     if (props.navigationEnabled == true) {
@@ -42,20 +46,39 @@ const CustomNavBar: React.FC<CustomNavProp> = (props: CustomNavProp) => {
     }
   };
   return (
-    <View style={[Styles.rowSpaceCenter, Styles.paddingVertical16]}>
-      <View style={[Styles.row, Styles.alignItemsCenter]}>
-        <TouchableOpacity
-          activeOpacity={0.7}
-          // hitSlop={}
-          onPress={() => _goBack()}
+    <View style={[Styles.rowCenter, Styles.paddingBottom16]}>
+      {props.navigationEnabled == true && (
+        <View style={[Styles.marginRight16]}>
+          <TouchableOpacity
+            activeOpacity={0.8}
+            onPress={_goBack}
+            hitSlop={{ top: 10, left: 10, right: 10, bottom: 10 }}
+            disabled={backButtonRef.current}
+            style={[]}
+          >
+            <Icon
+              name={'back-arrow'}
+              size={scaleWidth(20)}
+              color={props.type != 1 ? COLORS.WHITE : COLORS.PURE_BLACK}
+            />
+          </TouchableOpacity>
+        </View>
+      )}
+
+      {props.title && (
+        <Text
+          style={[
+            Styles.poppinsMedium,
+            Styles.fontSize16,
+            Styles.lineHeight24,
+            Styles.colorPureBlack,
+            //   Styles.textAlignCenter,
+          ]}
+          numberOfLines={1}
         >
-          <Icon
-            name="back-arrow"
-            size={20}
-            color={props.type != 1 ? COLORS.WHITE : COLORS.lIGHT_BLACK}
-          />
-        </TouchableOpacity>
-      </View>
+          {props.title}
+        </Text>
+      )}
     </View>
   );
 };

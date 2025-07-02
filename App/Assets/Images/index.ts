@@ -36,6 +36,7 @@ const Images = {
   slider_marker: require('./slider_marker.png'),
   upgrading: require('./upgrading.png'),
   upgrade_icon: require('./upgrade_icon.png'),
+  finger_print_banner: require('./fingerprint-banner.png'),
 
   // Add more image imports here
 };
