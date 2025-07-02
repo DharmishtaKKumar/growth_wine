@@ -174,10 +174,10 @@ export default StyleSheet.create({
 
   // letter spacing
   letterSpacingNormal: {
-    letterSpacing: 1
+    letterSpacing: 1,
   },
   letterSpacingHalf: {
-    letterSpacing: 0.5
+    letterSpacing: 0.5,
   },
   letterSpacing: {
     letterSpacing: 0.2,
@@ -309,7 +309,7 @@ export default StyleSheet.create({
   marginTopMinus23: {
     marginTop: scaleWidth(-23),
   },
-   marginTopMinus40: {
+  marginTopMinus40: {
     marginTop: scaleWidth(-40),
   },
   marginTopMinus15: {
@@ -321,7 +321,7 @@ export default StyleSheet.create({
   marginTop4: {
     marginTop: scaleWidth(4),
   },
-    marginTop6: {
+  marginTop6: {
     marginTop: scaleWidth(6),
   },
   marginTop8: {
@@ -356,7 +356,7 @@ export default StyleSheet.create({
   },
 
   //margin bottom
-    marginBottomMinus16: {
+  marginBottomMinus16: {
     marginBottom: scaleWidth(-16),
   },
   marginBottomMinus29: {
@@ -586,9 +586,9 @@ export default StyleSheet.create({
   },
   paddingRight16: {
     paddingRight: scaleWidth(16),
-  }, 
-   paddingRight12: {
-    paddingRight: scaleWidth(12)
+  },
+  paddingRight12: {
+    paddingRight: scaleWidth(12),
   },
 
   // padding horizontal
@@ -884,7 +884,7 @@ export default StyleSheet.create({
   Width32: {
     width: scaleWidth(32),
   },
-   Width37: {
+  Width37: {
     width: scaleWidth(37),
   },
   Width40: {
@@ -967,9 +967,9 @@ export default StyleSheet.create({
   },
   Width330: {
     width: scaleWidth(330),
-  },  
+  },
   Width340: {
-    width: scaleWidth(340)
+    width: scaleWidth(340),
   },
 
   //height
@@ -1092,7 +1092,7 @@ export default StyleSheet.create({
   Height168: {
     height: scaleWidth(168),
   },
-    Height172: {
+  Height172: {
     height: scaleWidth(172),
   },
   Height284: {
@@ -1127,7 +1127,7 @@ export default StyleSheet.create({
   colorBlack: {
     color: COLOUR.BLACK,
   },
-    colorBrown: {
+  colorBrown: {
     color: COLOUR.BROWN,
   },
   colorPureBlack: {
@@ -1300,7 +1300,7 @@ export default StyleSheet.create({
   backgroundColorLightishGrey: {
     backgroundColor: COLOUR.LIGHTISH_GREY,
   },
-    backgroundColorMistyRose: {
+  backgroundColorMistyRose: {
     backgroundColor: COLOUR.MISTY_ROSE,
   },
 
