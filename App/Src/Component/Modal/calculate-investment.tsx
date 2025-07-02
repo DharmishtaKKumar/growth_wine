@@ -44,7 +44,7 @@ const CalculateInvestmentModal: React.FC<SetBiometricProp> = (props: SetBiometri
             Styles.borderTopRightRadius24,
             Styles.borderTopLeftRadius24,
             Styles.backgroundColorWhite,
-            Styles.paddingBottom32
+            Styles.paddingBottom32,
           ]}
         >
           <TouchableOpacity

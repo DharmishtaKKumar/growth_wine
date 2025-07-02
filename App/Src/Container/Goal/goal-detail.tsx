@@ -65,6 +65,8 @@ const GoalDetail: React.FC = () => {
   const [calculateModalStatus, setCalculateModalStatus] = useState<boolean>(false);
 
   useEffect(() => {
+    console.log('tenureSlider:', tenureSlider);
+
     setTenureSlider();
   }, []);
 
