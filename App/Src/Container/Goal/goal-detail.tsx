@@ -220,8 +220,10 @@ const GoalDetail: React.FC = () => {
 
           <View style={[Styles.marginTopMinus6]}>
             <Slider
-              min={tenureSlider['min']}
-              max={tenureSlider['max']}
+              // min={tenureSlider['min']}
+              min={5}
+              // max={tenureSlider['max']}
+              max={45}
               values={[tenure]}
               title={'Tenure'}
               step={1}
