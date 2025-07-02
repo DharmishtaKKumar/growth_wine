@@ -24,7 +24,6 @@ type AmountInputProps = {
   autoCompleteType: string;
   autoFocus?: boolean;
   maxLength?: number;
-  countryCode: string;
   text?: string;
   error: string;
   editable?: boolean;
@@ -33,7 +32,6 @@ type AmountInputProps = {
   onBlur?: () => void;
   onChangeText?: (text: string) => void;
   onSubmitEditing?: () => void;
-  onChangeCountryCode?: (selected: string) => void;
 };
 
 const AmountInput: React.FC<AmountInputProps> = (props: AmountInputProps) => {
@@ -55,11 +53,15 @@ const AmountInput: React.FC<AmountInputProps> = (props: AmountInputProps) => {
           Styles.borderRadius8,
           Styles.borderColorGrey,
           Styles.marginTop8,
-          Styles.paddingHorizontal16,
+          props.type == 1 ? Styles.paddingHorizontal8 : Styles.paddingHorizontal16,
         ]}
       >
         <View style={[Styles.flexOne, Styles.rowCenter, Styles.Height48]}>
-          <Icon name={'rupee'} color={COLOUR.BLACK} style={[Styles.Height16, Styles.Width8]} />
+          <Icon
+            name={'rupee'}
+            color={COLOUR.BLACK}
+            style={[Styles.Height16, Styles.Width8, Styles.paddingTop2]}
+          />
           {/* <Text style={[Styles.fontSize14, Styles.lineHeight16, Styles.poppinsMedium, Styles.colorBlack]}>₹</Text> */}
           <View style={{ flex: 1 }}>
             <TextInput

@@ -66,7 +66,6 @@ const GoalDetail: React.FC = () => {
 
   useEffect(() => {
     console.log('tenureSlider:', tenureSlider);
-
     setTenureSlider();
   }, []);
 
@@ -154,7 +153,6 @@ const GoalDetail: React.FC = () => {
                 Styles.paddingHorizontal16,
                 Styles.row,
                 Styles.spaceBetween,
-                Styles.center,
                 Styles.paddingBottom16,
               ]}
             >
@@ -316,7 +314,11 @@ const GoalDetail: React.FC = () => {
             />
 
             <View style={[Styles.row, Styles.alignItemsCenter]}>
-              <Icon name={'selected'} size={scaleWidth(16)} style={[Styles.paddingRight8]} />
+              <Icon
+                name={'selected'}
+                size={scaleWidth(16)}
+                style={[Styles.paddingRight8, Styles.colorPrimary]}
+              />
               <Text
                 style={[
                   Styles.fontSize10,

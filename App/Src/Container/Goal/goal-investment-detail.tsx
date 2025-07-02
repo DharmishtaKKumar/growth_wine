@@ -6,7 +6,7 @@
  *   Version : v1.1
  */
 
-import React from 'react';
+import React, { useState } from 'react';
 import { View, Text, ScrollView, StatusBar, Image, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -16,9 +16,27 @@ import { CustomNavBar } from '../../Component/Header';
 import Images from '../../../Assets/Images';
 import { _formatToRupees } from '../../../Helper/converter';
 import Icon from '../../../Assets/icon';
-import { scaleWidth } from '../../../Helper/responsive';
+import { scaleHeight, scaleWidth } from '../../../Helper/responsive';
 import { PrimaryButton } from '../../Component/Button';
+import { BasketInfoModal, EditSipModal } from '../../Component/Modal';
+import { useNavigation } from '@react-navigation/native';
+import { StackNavigationProp } from '@react-navigation/stack';
+
+// Define the parameter types for each screen in the stack
+type GoalInvestmentProps = Record<string, undefined>;
+
+// Define the navigation prop type
+type NavigationType = StackNavigationProp<GoalInvestmentProps>;
+
 const GoalInvestmentDetail: React.FC = () => {
+  // navigation declaration
+  const navigation = useNavigation<NavigationType>();
+
+  const [isHighGrowthSelected, setHighGrowthSelected] = useState<boolean>(false);
+  const [isBalancedEdgeSelected, setBalancedEdgeSelected] = useState<boolean>(false);
+  const [editSipModalStatus, setEditSipModalStatus] = useState<boolean>(false);
+  const [basketInfoModalStatus, setBasketInfoModalStatus] = useState<boolean>(false);
+
   //Function to handle continue
   const _handleContinue = () => {
     console.log('button');
@@ -26,11 +44,86 @@ const GoalInvestmentDetail: React.FC = () => {
 
   //Function to handle the edit button
   const _handleLumpsumEdit = () => {
-    console.log('edit');
+    setEditSipModalStatus(true);
   };
 
   //Function to handle the sip edit
-  const _handleSipEdit = () => {};
+  const _handleSipEdit = () => {
+    setEditSipModalStatus(true);
+  };
+
+  //Function to handle the high growth detail
+  const _handleHighGrowthDetail = () => {
+    navigation.navigate('goal-basket-detail');
+  };
+
+  //Function to handle the balance edges detail
+  const _handleBalanceEdgeDetail = () => {
+    navigation.navigate('goal-basket-detail');
+  };
+
+  //Function to handle the select cards
+  const _handleSelectCard = (type: number, status: boolean) => {
+
+    if (status == true) {
+      if (type == 1) {
+        setHighGrowthSelected(true);
+      } else {
+        setBalancedEdgeSelected(true);
+      }
+    } else {
+      setHighGrowthSelected(false);
+      setBalancedEdgeSelected(false);
+    }
+
+    console.log('select card');
+  };
+
+  //Function to handle edit sip modal close
+  const _handleCloseModal = () => {
+    setEditSipModalStatus(false);
+  };
+
+  //Function to handle basket info modal close
+  const _handleCloseBasketInfoModal = () => {
+    setBasketInfoModalStatus(false);
+  };
+
+  //Function to open the basket info modal
+  const _handleBasketInfo = () => {
+    setBasketInfoModalStatus(true);
+  };
+
+  //IN-LINE Component
+  const InlineComponent: React.FC<{
+    title: string;
+    value: string;
+    icon: boolean;
+    type: number;
+  }> = ({ title, value, icon, type }) => {
+    return (
+      <View>
+        <Text
+          style={[Styles.fontSize10, Styles.lineHeight12, Styles.colorBlack, Styles.poppinsMedium]}
+        >
+          {title}
+        </Text>
+        <View style={[Styles.row, Styles.alignItemsCenter]}>
+          {icon == true && <Icon name={'rupee'} size={scaleHeight(11)} color={COLORS.BLACK} />}
+          <Text
+            style={[
+              Styles.fontSize14,
+              Styles.lineHeight20,
+              type == 1 ? Styles.colorSuccessGreen : Styles.colorBlack,
+              Styles.poppinsSemiBold,
+            ]}
+          >
+            {value}
+          </Text>
+        </View>
+      </View>
+    );
+  };
 
   return (
     <SafeAreaView
@@ -288,10 +381,16 @@ const GoalInvestmentDetail: React.FC = () => {
               {/* </View> */}
             </View>
 
-            <TouchableOpacity activeOpacity={0.7} style={[Styles.paddingHorizontal6]}>
+            <View style={[Styles.paddingHorizontal12]}>
               <View style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter]}>
                 <Image source={Images.upgrade_icon} style={[Styles.Height40, Styles.Width40]} />
-                <Icon name={'selected-circle'} size={scaleWidth(16)} color={COLORS.PRIMARY_COLOR} />
+                <TouchableOpacity activeOpacity={0.7} onPress={() => _handleSelectCard(1, true)}>
+                  <Icon
+                    name={isHighGrowthSelected == true ? 'selected-circle' : 'unselected-radio'}
+                    size={scaleWidth(16)}
+                    color={COLORS.PRIMARY_COLOR}
+                  />
+                </TouchableOpacity>
               </View>
               <Text
                 style={[
@@ -302,6 +401,103 @@ const GoalInvestmentDetail: React.FC = () => {
                 ]}
               >
                 High Growth Edge
+              </Text>
+              <TouchableOpacity
+                activeOpacity={0.7}
+                style={[Styles.row, Styles.alignItemsCenter, Styles.marginTop4]}
+                onPress={() => _handleBasketInfo()}
+              >
+                <Icon
+                  name={'note'}
+                  size={scaleWidth(16)}
+                  color={COLORS.PRIMARY}
+                  style={[Styles.marginRight4]}
+                />
+                <Text
+                  style={[
+                    Styles.fontSize10,
+                    Styles.lineHeight12,
+                    Styles.poppinsRegular,
+                    Styles.colorPrimary,
+                  ]}
+                >
+                  Why choose this basket?
+                </Text>
+              </TouchableOpacity>
+
+              <View style={[Styles.paddingTop20, Styles.row, Styles.flexThree]}>
+                <View style={[Styles.flexTwo, Styles.row]}>
+                  <View style={[Styles.flexOne]}>
+                    <InlineComponent title="5Y returns" value="47.80%" type={1} />
+                  </View>
+                  <View style={[Styles.flexOne]}>
+                    <InlineComponent title="Min. investment" icon={true} value="10,000" type={2} />
+                  </View>
+                </View>
+
+                <TouchableOpacity
+                  activeOpacity={0.7}
+                  style={[
+                    Styles.justifyFlexEnd,
+                    Styles.row,
+                    Styles.flexOne,
+                    Styles.alignItemsCenter,
+                  ]}
+                  onPress={() => _handleHighGrowthDetail()}
+                >
+                  <Text
+                    style={[
+                      Styles.fontSize12,
+                      Styles.lineHeight24,
+                      Styles.poppinsMedium,
+                      Styles.colorPrimary,
+                    ]}
+                  >
+                    View details
+                  </Text>
+                  <Icon
+                    name={'right-arrow'}
+                    size={scaleHeight(12)}
+                    color={COLORS.PRIMARY}
+                    style={[Styles.paddingLeft4]}
+                  />
+                </TouchableOpacity>
+              </View>
+            </View>
+          </View>
+
+          {/* Balanced edges */}
+          <View
+            style={[
+              Styles.paddingRight4,
+              Styles.paddingVertical12,
+              Styles.marginBottom12,
+              Styles.backgroundColorAliceBlue,
+              Styles.borderColorSoap,
+              Styles.borderRadius16,
+              Styles.borderWidth1,
+            ]}
+          >
+            <View style={[Styles.paddingHorizontal12]}>
+              <View style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter]}>
+                <Image source={Images.balanced_edges} style={[Styles.Height40, Styles.Width40]} />
+                <TouchableOpacity activeOpacity={0.7} onPress={() => _handleSelectCard(2, true)}>
+                  <Icon
+                    name={isBalancedEdgeSelected == true ? 'selected-circle' : 'unselected-radio'}
+                    size={scaleWidth(16)}
+                    color={COLORS.PRIMARY_COLOR}
+                  />
+                </TouchableOpacity>
+              </View>
+              <Text
+                style={[
+                  Styles.fontSize14,
+                  Styles.lineHeight18,
+                  Styles.poppinsSemiBold,
+                  Styles.colorBlack,
+                ]}
+              >
+                Balanced Edge
               </Text>
               <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginTop4]}>
                 <Icon
@@ -321,14 +517,53 @@ const GoalInvestmentDetail: React.FC = () => {
                   Why choose this basket?
                 </Text>
               </View>
-            </TouchableOpacity>
+
+              <View style={[Styles.paddingTop20, Styles.row, Styles.flexThree]}>
+                <View style={[Styles.flexTwo, Styles.row]}>
+                  <View style={[Styles.flexOne]}>
+                    <InlineComponent title="5Y returns" value="47.80%" type={1} />
+                  </View>
+                  <View style={[Styles.flexOne]}>
+                    <InlineComponent title="Min. investment" icon={true} value="10,000" type={2} />
+                  </View>
+                </View>
+
+                <TouchableOpacity
+                  activeOpacity={0.7}
+                  style={[
+                    Styles.justifyFlexEnd,
+                    Styles.row,
+                    Styles.flexOne,
+                    Styles.alignItemsCenter,
+                  ]}
+                  onPress={() => _handleBalanceEdgeDetail()}
+                >
+                  <Text
+                    style={[
+                      Styles.fontSize12,
+                      Styles.lineHeight24,
+                      Styles.poppinsMedium,
+                      Styles.colorPrimary,
+                    ]}
+                  >
+                    View details
+                  </Text>
+                  <Icon
+                    name={'right-arrow'}
+                    size={scaleHeight(12)}
+                    color={COLORS.PRIMARY}
+                    style={[Styles.paddingLeft4]}
+                  />
+                </TouchableOpacity>
+              </View>
+            </View>
           </View>
         </View>
       </ScrollView>
 
       <View style={[Styles.paddingHorizontal16, Styles.backgroundColorWhite]}>
         <PrimaryButton
-          label="See my investment plan"
+          label="Continue"
           type={1}
           isDisabled={false}
           loading={false}
@@ -336,6 +571,14 @@ const GoalInvestmentDetail: React.FC = () => {
           onPress={_handleContinue}
         />
       </View>
+
+      {/* set edit sip modal */}
+      {editSipModalStatus && <EditSipModal show={editSipModalStatus} onClose={_handleCloseModal} />}
+
+      {/* set basket info modal */}
+      {basketInfoModalStatus && (
+        <BasketInfoModal show={basketInfoModalStatus} onClose={_handleCloseBasketInfoModal} />
+      )}
     </SafeAreaView>
   );
 };

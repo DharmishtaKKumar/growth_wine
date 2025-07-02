@@ -37,6 +37,9 @@ const Images = {
   upgrading: require('./upgrading.png'),
   upgrade_icon: require('./upgrade_icon.png'),
   finger_print_banner: require('./fingerprint-banner.png'),
+  balanced_edges: require('./balanced_edges.png'),
+  low: require('./low.png'),
+  high: require('./high.png'),
 
   // Add more image imports here
 };
