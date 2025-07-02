@@ -41,7 +41,7 @@ import {
 import { Home } from '../Src/Container/Home';
 import { Onboarding, Test } from '../Src/Container/Introduction';
 import { scaleWidth } from '../Helper/responsive';
-import { Portfolio } from '../Src/Container/Portfolio';
+import { Portfolio, PortfolioDetail } from '../Src/Container/Portfolio';
 
 // screen import
 // navigation variable
@@ -195,14 +195,6 @@ function SignUpStack() {
           ...TransitionPresets.SlideFromRightIOS,
         }}
       />
-      <Stack.Screen
-        name="home"
-        component={Home}
-        options={{
-          headerShown: false,
-          ...TransitionPresets.SlideFromRightIOS,
-        }}
-      />
     </Stack.Navigator>
   );
 }
@@ -235,9 +227,10 @@ function SignIn() {
           ...TransitionPresets.ModalSlideFromBottomIOS,
         }}
       />
+
       <Stack.Screen
-        name="test"
-        component={TestScreen}
+        name="portfolio-detail"
+        component={PortfolioDetail}
         options={{
           headerShown: false,
           ...TransitionPresets.SlideFromRightIOS,

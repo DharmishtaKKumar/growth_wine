@@ -71,7 +71,8 @@ module.exports = {
           'pellentesque',
           'pharetra',
           'malesuada',
-          'hdfc'
+          'hdfc',
+          'Zerodha'
         ],
         skipIfMatch: ['^[-\\w]+/[-\\w.]+$', '^http://[^s]*'],
         minLength: 3,

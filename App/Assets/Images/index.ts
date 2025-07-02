@@ -28,6 +28,7 @@ const Images = {
   finger_print_light: require('./finger-print.png'),
   portfolio_1: require('./portfolio_1.png'),
   portfolio_2: require('./portfolio_2.png'),
+  finger_print_banner: require('./fingerprint-banner.png'),
 
   // Add more image imports here
 };

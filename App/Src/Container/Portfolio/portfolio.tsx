@@ -17,6 +17,16 @@ import { Image } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
 import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
+import { StackNavigationProp } from '@react-navigation/stack';
+import { useNavigation } from '@react-navigation/native';
+
+// define types
+type RootStackParamList = {
+  'portfolio-detail': { data: any };
+};
+
+// define navigation type
+type NavigationType = StackNavigationProp<RootStackParamList>;
 
 const TABS = [
   {
@@ -104,6 +114,10 @@ const PORTFOLIO_DATA = [
 ];
 
 const Portfolio: React.FC = () => {
+  // define navigation
+  const navigation = useNavigation<NavigationType>();
+
+  // useState variable
   const [xirrStatus, setXirrStatus] = useState<boolean>(true);
   const [data, setData] = useState<any>([PORTFOLIO_DATA]);
   const [selectedTab, setSelectedTab] = useState<number>(1);
@@ -136,6 +150,11 @@ const Portfolio: React.FC = () => {
       setSelectedTabId(id);
     }
   }
+
+  // Function - handle PortfolioDetail
+  const _handlePortfolioDetail = (data: any) => {
+    navigation.navigate('portfolio-detail', { data: data });
+  };
 
   return (
     <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]} edges={['top']}>
@@ -266,6 +285,7 @@ const Portfolio: React.FC = () => {
                       <TouchableOpacity
                         activeOpacity={0.8}
                         hitSlop={{ right: 10, left: 10, top: 10, bottom: 10 }}
+                        onPress={() => _handlePortfolioDetail(item)}
                       >
                         <Icon name="right-arrow" size={scaleWidth(20)} color={COLORS.WHITE} />
                       </TouchableOpacity>
