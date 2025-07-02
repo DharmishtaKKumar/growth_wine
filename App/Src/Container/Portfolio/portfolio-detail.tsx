@@ -11,15 +11,26 @@ import {
 } from 'react-native';
 import React, { useEffect, useRef, useState } from 'react';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { StackNavigationProp } from '@react-navigation/stack';
+import Accordion from 'react-native-collapsible/Accordion';
+import LinearGradient from 'react-native-linear-gradient';
+import { RouteProp, useNavigation } from '@react-navigation/native';
+
+// manual import
 import { COLORS, Styles } from '../../../Theme';
 import { CustomNavBar } from '../../Component/Header';
 import Images from '../../../Assets/Images';
-import LinearGradient from 'react-native-linear-gradient';
-import { RouteProp } from '@react-navigation/native';
 import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
-import Accordion from 'react-native-collapsible/Accordion';
 import { PrimaryButton } from '../../Component/Button';
+
+// define types
+type RootStackParamList = {
+  redeem: { data: any };
+};
+
+// define navigation type
+type NavigationType = StackNavigationProp<RootStackParamList>;
 
 const HOLDINGS_DATA = [
   {
@@ -87,6 +98,9 @@ type PortfolioDetailRouteProps = {
 };
 
 const PortfolioDetail: React.FC<PortfolioDetailRouteProps> = (props: PortfolioDetailRouteProps) => {
+  // define navigation
+  const navigation = useNavigation<NavigationType>();
+
   // useRef variable
   const scrollRef = useRef<ScrollView>(null);
 
@@ -112,7 +126,9 @@ const PortfolioDetail: React.FC<PortfolioDetailRouteProps> = (props: PortfolioDe
   };
 
   // Function - handle redeem
-  const _handleRedeem = () => {};
+  const _handleRedeem = () => {
+    navigation.navigate('redeem', { data: portfolioData });
+  };
 
   // Function - handle Invest
   const _handleInvest = () => {};
