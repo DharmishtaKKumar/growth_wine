@@ -7,12 +7,12 @@
 */
 
 import React from 'react';
-import { ActivityIndicator, Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import { scaleHeight, scaleWidth } from '../../../Helper/responsive';
-import { COLORS, CONSTANTS } from '../../../Theme';
+import { ActivityIndicator, Image, Text, TouchableOpacity, View } from 'react-native';
+import { COLORS, Styles } from '../../../Theme';
 
 // Define Primary button props data object
 type PrimaryButtonProp = {
+  type: number;
   icon?: string;
   image?: string;
   label: string;
@@ -26,34 +26,54 @@ const PrimaryButton: React.FC<PrimaryButtonProp> = (props: PrimaryButtonProp) =>
   return (
     <View style={[]}>
       <TouchableOpacity
-        activeOpacity={0.9}
-        style={styles.container}
+        activeOpacity={0.8}
+        style={[
+          Styles.center,
+          Styles.borderRadius50,
+          Styles.Height48,
+          props.isDisabled == true
+            ? Styles.backgroundColorLavenderBlue
+            : props.type == 1
+            ? Styles.backgroundPrimaryColor
+            : Styles.backgroundColorWhite,
+          props.type == 2 && Styles.borderWidth1,
+          props.type == 2 && Styles.borderColorPrimary,
+        ]}
         onPress={() => props.onPress()}
         disabled={props.isDisabled || props.loading}
       >
         {props.loading ? (
           <View>
-            <ActivityIndicator color={COLORS.WHITE} size={'small'} />
+            <ActivityIndicator
+              color={props.type == 1 ? COLORS.WHITE : COLORS.PRIMARY}
+              size={'small'}
+            />
           </View>
         ) : (
           <TouchableOpacity
             activeOpacity={0.9}
             disabled={props.isDisabled}
-            style={styles.btn}
+            style={[Styles.rowCenter]}
             onPress={() => props.onPress()}
           >
-            {/* {
-                            (props.icon) &&
-                            // <Icon name={props.icon}
-                            //     size={CONSTANTS.Width20}
-                            //     color={(props.isDisabled == true) ? COLORS.CADET_GREY : COLORS.PRIMARY}
-                            //     style={[Styles.paddingRight8]} />
-                        } */}
             {props.image && (
-              <Image source={{ uri: props.image }} style={styles.btnImg} resizeMode="contain" />
+              <Image
+                source={{ uri: props.image }}
+                style={[Styles.HeightWidth18, Styles.marginRight8]}
+                resizeMode="contain"
+              />
             )}
 
-            <Text style={styles.btnLabel}>{props.label}</Text>
+            <Text
+              style={[
+                Styles.poppinsMedium,
+                Styles.fontSize14,
+                Styles.lineHeight20,
+                props.type == 1 ? Styles.colorWhite : Styles.colorPrimary,
+              ]}
+            >
+              {props.label}
+            </Text>
           </TouchableOpacity>
         )}
       </TouchableOpacity>
@@ -62,29 +82,3 @@ const PrimaryButton: React.FC<PrimaryButtonProp> = (props: PrimaryButtonProp) =>
 };
 
 export default PrimaryButton;
-
-const styles = StyleSheet.create({
-  container: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderRadius: scaleWidth(50),
-    height: scaleHeight(48),
-    backgroundColor: COLORS.PRIMARY,
-  },
-  btn: {
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  btnIcon: {},
-  btnImg: {
-    height: scaleHeight(18),
-    width: scaleWidth(18),
-    marginRight: scaleWidth(8),
-  },
-  btnLabel: {
-    fontFamily: CONSTANTS.Fonts.medium,
-    fontSize: scaleWidth(14),
-    lineHeight: scaleWidth(20),
-    color: COLORS.WHITE,
-  },
-});

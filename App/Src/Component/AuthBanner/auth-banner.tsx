@@ -5,9 +5,9 @@
  * Version : v1.1
  */
 import React from 'react';
-import { View, Text, StyleSheet, Image, TouchableOpacity, Keyboard } from 'react-native';
-import { scaleHeight, scaleWidth } from '../../../Helper/responsive';
-import { COLORS, CONSTANTS } from '../../../Theme';
+import { View, Text, Image, TouchableOpacity, Keyboard } from 'react-native';
+import { scaleWidth } from '../../../Helper/responsive';
+import { COLORS, Styles } from '../../../Theme';
 import Images from '../../../Assets/Images';
 import Icon from '../../../Assets/icon';
 
@@ -26,50 +26,48 @@ const AuthBanner: React.FC<AuthBannerProp> = (props: AuthBannerProp) => {
   }
 
   return (
-    <View style={styles.container}>
+    <View>
       {/* back button */}
       {props.backButton && (
-        <TouchableOpacity style={styles.backBtn} onPress={_handleBack}>
+        <TouchableOpacity
+          style={[Styles.paddingVertical4, Styles.alignSelfFlexStart]}
+          onPress={_handleBack}
+        >
           <Icon name={'back-arrow'} size={scaleWidth(20)} color={COLORS.PURE_BLACK} />
         </TouchableOpacity>
       )}
       {/* logo */}
-      <Image source={Images.logo} style={styles.logoImg} resizeMode="contain" />
+      <Image
+        source={Images.logo}
+        style={[Styles.Height36, Styles.Width30, Styles.marginTop16]}
+        resizeMode="contain"
+      />
       {/* title and description */}
-      <Text style={styles.title}>{props.title}</Text>
+      <Text
+        style={[
+          Styles.poppinsBold,
+          Styles.fontSize18,
+          Styles.lineHeight28,
+          Styles.colorBlack,
+          Styles.marginTop16,
+        ]}
+      >
+        {props.title}
+      </Text>
 
-      <Text style={styles.subTitle}>{props.subTitle}</Text>
+      <Text
+        style={[
+          Styles.poppinsRegular,
+          Styles.fontSize14,
+          Styles.lineHeight20,
+          Styles.colorBlack,
+          Styles.marginTop4,
+        ]}
+      >
+        {props.subTitle}
+      </Text>
     </View>
   );
 };
 
 export default AuthBanner;
-
-const styles = StyleSheet.create({
-  container: {
-    // marginTop: scaleWidth(16),
-  },
-  backBtn: {
-    paddingVertical: scaleWidth(8),
-    alignSelf: 'flex-start',
-  },
-  logoImg: {
-    height: scaleHeight(40),
-    width: scaleWidth(30.5),
-    marginTop: scaleWidth(16),
-  },
-  title: {
-    fontFamily: CONSTANTS.Fonts.bold, // Fixed here
-    fontSize: scaleWidth(18),
-    lineHeight: scaleWidth(28),
-    marginTop: scaleWidth(16),
-    color: COLORS.BLACK,
-  },
-  subTitle: {
-    fontFamily: CONSTANTS.Fonts.regular,
-    fontSize: scaleWidth(14),
-    lineHeight: scaleWidth(20),
-    marginTop: scaleWidth(4),
-    color: COLORS.TEXT_BLACK,
-  },
-});

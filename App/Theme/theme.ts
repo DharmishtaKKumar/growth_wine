@@ -10,13 +10,1331 @@ import { StyleSheet } from 'react-native';
 
 // manual imports
 //import CONSTANTS from './constants';
-import BASE from './base';
+import COLOUR from './colors';
+import { scaleWidth } from '../Helper/responsive';
 
 export default StyleSheet.create({
-  container: {
-    ...BASE.flexOne,
+  activeOpacity: {
+    opacity: 0.8,
   },
   flexOne: {
-    ...BASE.flexOne,
+    flex: 1,
+  },
+  flexTwo: {
+    flex: 2,
+  },
+  flexThree: {
+    flex: 3,
+  },
+  flexGrowOne: {
+    flexGrow: 1,
+  },
+  flexShrink: {
+    flexShrink: 1,
+  },
+  justifyCenter: {
+    justifyContent: 'center',
+  },
+  justifyFlexStart: {
+    justifyContent: 'flex-start',
+  },
+  justifyFlexEnd: {
+    justifyContent: 'flex-end',
+  },
+  alignRightEnd: {
+    textAlign: 'right',
+  },
+  alignItemsCenter: {
+    alignItems: 'center',
+  },
+  spaceAround: {
+    justifyContent: 'space-around',
+  },
+  textAlignRight: {
+    textAlign: 'right',
+  },
+  alignItemsFlexEnd: {
+    alignItems: 'flex-end',
+  },
+  alignItemsFlexStart: {
+    alignItems: 'flex-start',
+  },
+  alignContentStart: {
+    alignContent: 'flex-start',
+  },
+  alignContentCenter: {
+    alignContent: 'center',
+  },
+  textAlignCenter: {
+    textAlign: 'center',
+  },
+  row: {
+    flexDirection: 'row',
+  },
+  column: {
+    flexDirection: 'column',
+  },
+  columnReverse: {
+    flexDirection: 'column-reverse',
+  },
+  positionAbsolute: {
+    position: 'absolute',
+  },
+  positionAbsoluteBottom: {
+    position: 'absolute',
+    bottom: 0,
+  },
+  spaceBetween: {
+    justifyContent: 'space-between',
+  },
+  overFlow: {
+    overflow: 'hidden',
+  },
+  overFlowVisible: {
+    overflow: 'visible',
+  },
+  alignSelfFlexStart: {
+    alignSelf: 'flex-start',
+  },
+  alignSelfFlexEnd: {
+    alignSelf: 'flex-end',
+  },
+  alignSelfCenter: {
+    alignSelf: 'center',
+  },
+  center: {
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  right: {
+    right: 0,
+  },
+  textAlign: {
+    textAlign: 'center',
+  },
+  textAlignLeft: {
+    textAlign: 'left',
+  },
+  underLine: {
+    textDecorationLine: 'underline',
+  },
+  lineThrough: {
+    textDecorationLine: 'line-through',
+  },
+  textUppercase: {
+    textTransform: 'uppercase',
+  },
+  activeZindex: {
+    zIndex: 1,
+  },
+  zeroZindex: {
+    zIndex: 0,
+  },
+  zeroZindex1: {
+    zIndex: 1,
+  },
+  opacityDisable: {
+    opacity: 0.4,
+  },
+  flexWrap: {
+    flexWrap: 'wrap',
+  },
+  disabled: {
+    opacity: 0.5,
+  },
+  position: {
+    position: 'absolute',
+  },
+  rowCenter: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  rowSpace: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  },
+  rowSpaceCenter: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+
+  hitSlop5: {
+    top: scaleWidth(5),
+    bottom: scaleWidth(5),
+    left: scaleWidth(5),
+    right: scaleWidth(5),
+  },
+  hitSlopVertical5: {
+    top: scaleWidth(5),
+    bottom: scaleWidth(5),
+    left: 0,
+    right: 0,
+  },
+
+  // letter spacing
+  letterSpacingNormal: {
+    letterSpacing: 1,
+  },
+  letterSpacingHalf: {
+    letterSpacing: 0.5,
+  },
+  letterSpacing: {
+    letterSpacing: 0.2,
+  },
+  letterSpacing3: {
+    letterSpacing: 0.3,
+  },
+
+  //Font
+  poppinsRegular: {
+    fontFamily: 'Poppins-Regular',
+  },
+  poppinsMedium: {
+    fontFamily: 'Poppins-Medium',
+  },
+  poppinsSemiBold: {
+    fontFamily: 'Poppins-SemiBold',
+  },
+  poppinsBold: {
+    fontFamily: 'Poppins-Bold',
+  },
+  interRegular: {
+    fontFamily: 'Inter-Regular',
+  },
+  interMedium: {
+    fontFamily: 'Inter-Medium',
+  },
+  interSemiBold: {
+    fontFamily: 'Inter-SemiBold',
+  },
+  interBold: {
+    fontFamily: 'Inter-Bold',
+  },
+
+  //font size
+  fontSize8: {
+    fontSize: scaleWidth(8),
+  },
+  fontSize9: {
+    fontSize: scaleWidth(9),
+  },
+  fontSize10: {
+    fontSize: scaleWidth(10),
+  },
+  fontSize12: {
+    fontSize: scaleWidth(12),
+  },
+  fontSize14: {
+    fontSize: scaleWidth(14),
+  },
+  fontSize16: {
+    fontSize: scaleWidth(16),
+  },
+  fontSize18: {
+    fontSize: scaleWidth(18),
+  },
+  fontSize20: {
+    fontSize: scaleWidth(20),
+  },
+  fontSize22: {
+    fontSize: scaleWidth(22),
+  },
+  fontSize24: {
+    fontSize: scaleWidth(24),
+  },
+  fontSize32: {
+    fontSize: scaleWidth(32),
+  },
+  fontSize40: {
+    fontSize: scaleWidth(40),
+  },
+
+  //line height
+  lineHeight10: {
+    lineHeight: scaleWidth(10),
+  },
+  lineHeight12: {
+    lineHeight: scaleWidth(12),
+  },
+  lineHeight14: {
+    lineHeight: scaleWidth(14),
+  },
+  lineHeight16: {
+    lineHeight: scaleWidth(16),
+  },
+  lineHeight18: {
+    lineHeight: scaleWidth(18),
+  },
+  lineHeight20: {
+    lineHeight: scaleWidth(20),
+  },
+  lineHeight22: {
+    lineHeight: scaleWidth(22),
+  },
+  lineHeight24: {
+    lineHeight: scaleWidth(24),
+  },
+  lineHeight30: {
+    lineHeight: scaleWidth(30),
+  },
+  lineHeight40: {
+    lineHeight: scaleWidth(40),
+  },
+  lineHeight56: {
+    lineHeight: scaleWidth(56),
+  },
+  lineHeight28: {
+    lineHeight: scaleWidth(28),
+  },
+
+  //complete margin
+  margin6: {
+    margin: scaleWidth(6),
+  },
+  margin8: {
+    margin: scaleWidth(8),
+  },
+  margin16: {
+    margin: scaleWidth(16),
+  },
+  margin20: {
+    margin: scaleWidth(20),
+  },
+
+  //margin top
+  marginTopMinus6: {
+    marginTop: scaleWidth(-6),
+  },
+  marginTopMinus23: {
+    marginTop: scaleWidth(-23),
+  },
+  marginTopMinus40: {
+    marginTop: scaleWidth(-40),
+  },
+  marginTopMinus15: {
+    marginTop: scaleWidth(-15),
+  },
+  marginTopMinus16: {
+    marginTop: scaleWidth(-16),
+  },
+  marginTop4: {
+    marginTop: scaleWidth(4),
+  },
+  marginTop6: {
+    marginTop: scaleWidth(6),
+  },
+  marginTop8: {
+    marginTop: scaleWidth(8),
+  },
+  marginTop12: {
+    marginTop: scaleWidth(12),
+  },
+  marginTop16: {
+    marginTop: scaleWidth(16),
+  },
+  marginTop20: {
+    marginTop: scaleWidth(20),
+  },
+  marginTop24: {
+    marginTop: scaleWidth(24),
+  },
+  marginTop26: {
+    marginTop: scaleWidth(26),
+  },
+  marginTop30: {
+    marginTop: scaleWidth(30),
+  },
+  marginTop32: {
+    marginTop: scaleWidth(32),
+  },
+  marginTop36: {
+    marginTop: scaleWidth(36),
+  },
+  marginTop54: {
+    marginTop: scaleWidth(54),
+  },
+
+  //margin bottom
+  marginBottomMinus16: {
+    marginBottom: scaleWidth(-16),
+  },
+  marginBottomMinus29: {
+    marginBottom: scaleWidth(-29),
+  },
+  marginBottom4: {
+    marginBottom: scaleWidth(4),
+  },
+  marginBottom6: {
+    marginBottom: scaleWidth(6),
+  },
+  marginBottom8: {
+    marginBottom: scaleWidth(8),
+  },
+  marginBottom12: {
+    marginBottom: scaleWidth(12),
+  },
+  marginBottom16: {
+    marginBottom: scaleWidth(16),
+  },
+  marginBottom20: {
+    marginBottom: scaleWidth(20),
+  },
+  marginBottom24: {
+    marginBottom: scaleWidth(24),
+  },
+  marginBottom42: {
+    marginBottom: scaleWidth(42),
+  },
+  marginBottom220: {
+    marginBottom: scaleWidth(220),
+  },
+
+  //margin right
+  marginRightMinus6: {
+    marginTop: scaleWidth(-6),
+  },
+  marginBottom32: {
+    marginBottom: scaleWidth(32),
+  },
+  marginBottom34: {
+    marginBottom: scaleWidth(34),
+  },
+  marginBottom36: {
+    marginBottom: scaleWidth(36),
+  },
+
+  //margin right
+  marginRight2: {
+    marginRight: scaleWidth(2),
+  },
+  marginRight4: {
+    marginRight: scaleWidth(4),
+  },
+  marginRight6: {
+    marginRight: scaleWidth(6),
+  },
+  marginRight8: {
+    marginRight: scaleWidth(8),
+  },
+  marginRight12: {
+    marginRight: scaleWidth(12),
+  },
+  marginRight16: {
+    marginRight: scaleWidth(16),
+  },
+  marginRight24: {
+    marginRight: scaleWidth(24),
+  },
+  marginRight60: {
+    marginRight: scaleWidth(60),
+  },
+  marginRight80: {
+    marginRight: scaleWidth(80),
+  },
+  marginRight10: {
+    marginRight: scaleWidth(10),
+  },
+
+  //margin left
+  marginLeft2: {
+    marginLeft: scaleWidth(2),
+  },
+  marginLeft4: {
+    marginLeft: scaleWidth(4),
+  },
+  marginLeft8: {
+    marginLeft: scaleWidth(8),
+  },
+  marginLeft10: {
+    marginLeft: scaleWidth(10),
+  },
+  marginLeft16: {
+    marginLeft: scaleWidth(16),
+  },
+  marginLeft20: {
+    marginLeft: scaleWidth(20),
+  },
+  marginLeft60: {
+    marginLeft: scaleWidth(60),
+  },
+
+  //padding vertical
+  paddingVertical1: {
+    paddingVertical: scaleWidth(1),
+  },
+  paddingVertical2: {
+    paddingVertical: scaleWidth(2),
+  },
+  paddingVertical4: {
+    paddingVertical: scaleWidth(4),
+  },
+  paddingVertical6: {
+    paddingVertical: scaleWidth(6),
+  },
+  paddingVertical8: {
+    paddingVertical: scaleWidth(8),
+  },
+  paddingVertical10: {
+    paddingVertical: scaleWidth(8),
+  },
+  paddingVertical12: {
+    paddingVertical: scaleWidth(12),
+  },
+  paddingVertical16: {
+    paddingVertical: scaleWidth(16),
+  },
+  paddingVertical24: {
+    paddingVertical: scaleWidth(24),
+  },
+
+  // margin vertical
+  marginVertical4: {
+    marginVertical: scaleWidth(4),
+  },
+  marginVertical6: {
+    marginVertical: scaleWidth(6),
+  },
+  marginVertical8: {
+    marginVertical: scaleWidth(8),
+  },
+  marginVertical12: {
+    marginVertical: scaleWidth(12),
+  },
+  marginVertical16: {
+    marginVertical: scaleWidth(16),
+  },
+
+  // margin horizontal
+  marginHorizontal8: {
+    marginHorizontal: scaleWidth(8),
+  },
+  marginHorizontal12: {
+    marginHorizontal: scaleWidth(12),
+  },
+
+  marginHorizontal16: {
+    marginHorizontal: scaleWidth(16),
+  },
+  marginHorizontal60: {
+    marginHorizontal: scaleWidth(60),
+  },
+
+  // padding
+  padding8: {
+    padding: scaleWidth(8),
+  },
+  padding12: {
+    padding: scaleWidth(12),
+  },
+  padding16: {
+    padding: scaleWidth(16),
+  },
+
+  //padding vertical
+
+  //padding top
+  paddingTop2: {
+    paddingTop: scaleWidth(2),
+  },
+  paddingTop4: {
+    paddingTop: scaleWidth(4),
+  },
+  paddingTop6: {
+    paddingTop: scaleWidth(6),
+  },
+  paddingTop8: {
+    paddingTop: scaleWidth(8),
+  },
+  paddingTop10: {
+    paddingTop: scaleWidth(10),
+  },
+  paddingTop12: {
+    paddingTop: scaleWidth(12),
+  },
+  paddingTop14: {
+    paddingTop: scaleWidth(14),
+  },
+  paddingTop16: {
+    paddingTop: scaleWidth(16),
+  },
+  paddingTop20: {
+    paddingTop: scaleWidth(20),
+  },
+  paddingTop22: {
+    paddingTop: scaleWidth(22),
+  },
+  paddingTop24: {
+    paddingTop: scaleWidth(24),
+  },
+  paddingTop32: {
+    paddingTop: scaleWidth(32),
+  },
+  paddingTop46: {
+    paddingTop: scaleWidth(46),
+  },
+
+  //padding right
+  paddingRight4: {
+    paddingRight: scaleWidth(4),
+  },
+  paddingRight8: {
+    paddingRight: scaleWidth(8),
+  },
+  paddingRight10: {
+    paddingRight: scaleWidth(10),
+  },
+  paddingRight16: {
+    paddingRight: scaleWidth(16),
+  },
+  paddingRight12: {
+    paddingRight: scaleWidth(12),
+  },
+
+  // padding horizontal
+  paddingHorizontal6: {
+    paddingHorizontal: scaleWidth(6),
+  },
+  // padding left
+  paddingLeft4: {
+    paddingLeft: scaleWidth(4),
+  },
+  paddingLeft8: {
+    paddingLeft: scaleWidth(8),
+  },
+  paddingLeft10: {
+    paddingLeft: scaleWidth(10),
+  },
+  paddingLeft16: {
+    paddingLeft: scaleWidth(16),
+  },
+
+  //padding horizontal
+  paddingHorizontal4: {
+    paddingHorizontal: scaleWidth(4),
+  },
+  paddingHorizontal8: {
+    paddingHorizontal: scaleWidth(8),
+  },
+  paddingHorizontal10: {
+    paddingHorizontal: scaleWidth(10),
+  },
+  paddingHorizontal12: {
+    paddingHorizontal: scaleWidth(12),
+  },
+  paddingHorizontal14: {
+    paddingHorizontal: scaleWidth(14),
+  },
+  paddingHorizontal16: {
+    paddingHorizontal: scaleWidth(16),
+  },
+  paddingHorizontal28: {
+    paddingHorizontal: scaleWidth(28),
+  },
+  paddingHorizontal40: {
+    paddingHorizontal: scaleWidth(40),
+  },
+  paddingHorizontal50: {
+    paddingHorizontal: scaleWidth(50),
+  },
+  paddingHorizontal90: {
+    paddingHorizontal: scaleWidth(90),
+  },
+  paddingHorizontal26: {
+    paddingHorizontal: scaleWidth(26),
+  },
+  paddingHorizontal30: {
+    paddingHorizontal: scaleWidth(30),
+  },
+
+  // padding bottom
+  paddingBottom4: {
+    paddingBottom: scaleWidth(4),
+  },
+  paddingBottom8: {
+    paddingBottom: scaleWidth(8),
+  },
+  paddingBottom12: {
+    paddingBottom: scaleWidth(12),
+  },
+  paddingBottom16: {
+    paddingBottom: scaleWidth(16),
+  },
+  paddingBottom24: {
+    paddingBottom: scaleWidth(24),
+  },
+  paddingBottom32: {
+    paddingBottom: scaleWidth(32),
+  },
+  paddingBottom50: {
+    paddingBottom: scaleWidth(50),
+  },
+
+  // border width
+  borderWidth05: {
+    borderWidth: 0.5,
+  },
+  borderWidth1: {
+    borderWidth: 1,
+  },
+  borderWidth2: {
+    borderWidth: 2,
+  },
+  // border bottom width
+  borderBottomWidth1: {
+    borderBottomWidth: 1,
+  },
+
+  //border radius
+  borderRadius1: {
+    borderRadius: scaleWidth(1),
+  },
+  borderRadius2: {
+    borderRadius: scaleWidth(2),
+  },
+  borderRadius4: {
+    borderRadius: scaleWidth(4),
+  },
+  borderRadius6: {
+    borderRadius: scaleWidth(6),
+  },
+  borderRadius8: {
+    borderRadius: scaleWidth(8),
+  },
+  borderRadius10: {
+    borderRadius: scaleWidth(10),
+  },
+  borderRadius16: {
+    borderRadius: scaleWidth(16),
+  },
+  borderRadius32: {
+    borderRadius: scaleWidth(32),
+  },
+  borderRadius36: {
+    borderRadius: scaleWidth(36),
+  },
+  borderRadius48: {
+    borderRadius: scaleWidth(48),
+  },
+  borderRadius20: {
+    borderRadius: scaleWidth(20),
+  },
+  borderRadius24: {
+    borderRadius: scaleWidth(24),
+  },
+  borderRadius40: {
+    borderRadius: scaleWidth(40),
+  },
+  borderRadius50: {
+    borderRadius: scaleWidth(50),
+  },
+  borderRadius56: {
+    borderRadius: scaleWidth(56),
+  },
+  borderRadius72: {
+    borderRadius: scaleWidth(72),
+  },
+
+  borderRadius82: {
+    borderRadius: scaleWidth(82),
+  },
+  borderTopLeftRadius2: {
+    borderTopLeftRadius: scaleWidth(2),
+  },
+  borderTopLeftRadius4: {
+    borderTopLeftRadius: scaleWidth(4),
+  },
+  borderTopLeftRadius14: {
+    borderTopLeftRadius: scaleWidth(14),
+  },
+  borderTopLeftRadius16: {
+    borderTopLeftRadius: scaleWidth(16),
+  },
+  borderTopLeftRadius24: {
+    borderTopLeftRadius: scaleWidth(24),
+  },
+  borderBottomLeftRadius8: {
+    borderBottomLeftRadius: scaleWidth(8),
+  },
+  borderBottomLeftRadius16: {
+    borderBottomLeftRadius: scaleWidth(16),
+  },
+  borderBottomLeftRadius24: {
+    borderBottomLeftRadius: scaleWidth(24),
+  },
+  borderBottomRightRadius16: {
+    borderBottomRightRadius: scaleWidth(16),
+  },
+  borderBottomRightRadius24: {
+    borderBottomRightRadius: scaleWidth(24),
+  },
+  borderTopRightRadius24: {
+    borderTopRightRadius: scaleWidth(24),
+  },
+  borderTopRightRadius16: {
+    borderTopRightRadius: scaleWidth(16),
+  },
+  borderTopRightRadius2: {
+    borderTopRightRadius: scaleWidth(2),
+  },
+
+  // border color
+  borderColorPrimary: {
+    borderColor: COLOUR.PRIMARY,
+  },
+  borderColorSoap: {
+    borderColor: COLOUR.SOAP,
+  },
+  borderColorLightPink: {
+    borderColor: '#E6D9FF',
+  },
+  borderColorGrey: {
+    borderColor: COLOUR.GREY,
+  },
+  borderColorLightishPurple: {
+    borderColor: COLOUR.LIGHTISH_PURPLE,
+  },
+  borderColorGhostWhite: {
+    borderColor: COLOUR.GHOST_WHITE,
+  },
+  borderColorLightGreyish: {
+    borderColor: COLOUR.LIGHT_GREYISH,
+  },
+  borderColorLavender: {
+    borderColor: COLOUR.LAVENDER,
+  },
+  borderColorLightLavender: {
+    borderColor: COLOUR.LIGHT_LAVENDER,
+  },
+  borderBottomColorLightPink: {
+    borderBottomColor: COLOUR.LIGHT_PINK,
+  },
+  borderBottomColorPowderPink: {
+    borderBottomColor: COLOUR.POWDER_PINK,
+  },
+  borderBottomColorWhite: {
+    borderBottomColor: COLOUR.WHITE,
+  },
+  borderColorChineseWhite: {
+    borderColor: COLOUR.CHINESE_WHITE,
+  },
+
+  // height width
+  HeightWidth6: {
+    width: scaleWidth(6),
+    height: scaleWidth(6),
+  },
+  HeightWidth16: {
+    width: scaleWidth(16),
+    height: scaleWidth(16),
+  },
+  HeightWidth4: {
+    width: scaleWidth(4),
+    height: scaleWidth(4),
+  },
+  HeightWidth18: {
+    width: scaleWidth(18),
+    height: scaleWidth(18),
+  },
+  HeightWidth20: {
+    width: scaleWidth(20),
+    height: scaleWidth(20),
+  },
+  HeightWidth28: {
+    width: scaleWidth(28),
+    height: scaleWidth(28),
+  },
+  HeightWidth40: {
+    width: scaleWidth(40),
+    height: scaleWidth(40),
+  },
+  HeightWidth48: {
+    width: scaleWidth(48),
+    height: scaleWidth(48),
+  },
+
+  //width
+  FullWidth: {
+    width: '100%',
+  },
+  Width1: {
+    width: scaleWidth(1),
+  },
+  Width8: {
+    width: scaleWidth(8),
+  },
+  Width12: {
+    width: scaleWidth(12),
+  },
+  Width14: {
+    width: scaleWidth(14),
+  },
+  Width20: {
+    width: scaleWidth(20),
+  },
+  Width25: {
+    width: scaleWidth(25),
+  },
+  Width75: {
+    width: scaleWidth(75),
+  },
+  Width30: {
+    width: scaleWidth(30),
+  },
+  Width32: {
+    width: scaleWidth(32),
+  },
+  Width37: {
+    width: scaleWidth(37),
+  },
+  Width40: {
+    width: scaleWidth(40),
+  },
+  Width47: {
+    width: scaleWidth(47),
+  },
+  Width55: {
+    width: scaleWidth(55),
+  },
+  Width60: {
+    width: scaleWidth(60),
+  },
+  Width65: {
+    width: scaleWidth(65),
+  },
+  Width78: {
+    width: scaleWidth(78),
+  },
+  Width82: {
+    width: scaleWidth(82),
+  },
+  Width100: {
+    width: scaleWidth(100),
+  },
+  Width110: {
+    width: scaleWidth(110),
+  },
+  Width114: {
+    width: scaleWidth(114),
+  },
+  Width116: {
+    width: scaleWidth(116),
+  },
+  Width156: {
+    width: scaleWidth(156),
+  },
+  Width188: {
+    width: scaleWidth(188),
+  },
+  Width286: {
+    width: scaleWidth(286),
+  },
+  Width175: {
+    width: scaleWidth(175),
+  },
+  Width176: {
+    width: scaleWidth(176),
+  },
+  Width134: {
+    width: scaleWidth(134),
+  },
+  Width139: {
+    width: scaleWidth(139),
+  },
+  Width142: {
+    width: scaleWidth(142),
+  },
+  Width148: {
+    width: scaleWidth(148),
+  },
+  Width250: {
+    width: scaleWidth(250),
+  },
+  Width264: {
+    width: scaleWidth(264),
+  },
+  Width276: {
+    width: scaleWidth(276),
+  },
+  Width320: {
+    width: scaleWidth(320),
+  },
+  Width327: {
+    width: scaleWidth(327),
+  },
+  Width328: {
+    width: scaleWidth(320),
+  },
+  Width330: {
+    width: scaleWidth(330),
+  },
+  Width340: {
+    width: scaleWidth(340),
+  },
+
+  //height
+  Height4: {
+    height: scaleWidth(4),
+  },
+  Height6: {
+    height: scaleWidth(6),
+  },
+  Width352: {
+    width: scaleWidth(352),
+  },
+  Width360: {
+    width: scaleWidth(360),
+  },
+
+  //height
+  FullHeight: {
+    height: '100%',
+  },
+  Height1: {
+    height: scaleWidth(1),
+  },
+  Height3: {
+    height: scaleWidth(3),
+  },
+  Height12: {
+    height: scaleWidth(12),
+  },
+  Height14: {
+    height: scaleWidth(14),
+  },
+  Height15: {
+    height: scaleWidth(15),
+  },
+  Height16: {
+    height: scaleWidth(16),
+  },
+  Height18: {
+    height: scaleWidth(18),
+  },
+  Height20: {
+    height: scaleWidth(20),
+  },
+  Height22: {
+    height: scaleWidth(22),
+  },
+  Height23: {
+    height: scaleWidth(23),
+  },
+  Height28: {
+    height: scaleWidth(28),
+  },
+  Height29: {
+    height: scaleWidth(29),
+  },
+  Height32: {
+    height: scaleWidth(32),
+  },
+  Height120: {
+    height: scaleWidth(120),
+  },
+  Height24: {
+    height: scaleWidth(24),
+  },
+  Height33: {
+    height: scaleWidth(33),
+  },
+  Height36: {
+    height: scaleWidth(36),
+  },
+  Height40: {
+    height: scaleWidth(40),
+  },
+  Height46: {
+    height: scaleWidth(46),
+  },
+  Height48: {
+    height: scaleWidth(48),
+  },
+  Height50: {
+    height: scaleWidth(50),
+  },
+  Height52: {
+    height: scaleWidth(52),
+  },
+  Height55: {
+    height: scaleWidth(55),
+  },
+  Height56: {
+    height: scaleWidth(56),
+  },
+  Height60: {
+    height: scaleWidth(60),
+  },
+  Height74: {
+    height: scaleWidth(74),
+  },
+  Height86: {
+    height: scaleWidth(86),
+  },
+  Height90: {
+    height: scaleWidth(90),
+  },
+  Height202: {
+    height: scaleWidth(202),
+  },
+  Height116: {
+    height: scaleWidth(116),
+  },
+  Height142: {
+    height: scaleWidth(142),
+  },
+  Height144: {
+    height: scaleWidth(144),
+  },
+  Height128: {
+    height: scaleWidth(128),
+  },
+  Height168: {
+    height: scaleWidth(168),
+  },
+  Height172: {
+    height: scaleWidth(172),
+  },
+  Height284: {
+    height: scaleWidth(284),
+  },
+  Height288: {
+    height: scaleWidth(288),
+  },
+  Height336: {
+    height: scaleWidth(336),
+  },
+
+  //color
+  colorPrimary: {
+    color: COLOUR.PRIMARY_COLOR,
+  },
+  colorGreen: {
+    color: COLOUR.GREEN,
+  },
+  colorDarkGrey: {
+    color: COLOUR.DARK_GREY,
+  },
+  colorLightPurple: {
+    color: COLOUR.LIGHT_PURPLE,
+  },
+  colorLightLavender: {
+    color: COLOUR.LIGHT_LAVENDER,
+  },
+  colorWhite: {
+    color: COLOUR.WHITE,
+  },
+  colorBlack: {
+    color: COLOUR.BLACK,
+  },
+  colorBrown: {
+    color: COLOUR.BROWN,
+  },
+  colorPureBlack: {
+    color: COLOUR.PURE_BLACK,
+  },
+  colorLightGrey: {
+    color: COLOUR.LIGHT_GREY,
+  },
+  colorLavenderBlue: {
+    color: COLOUR.LAVENDER_BLUE,
+  },
+  colorLightishLavender: {
+    color: COLOUR.LIGHTISH_LAVENDER,
+  },
+  colorPersianRed: {
+    color: COLOUR.PERSIAN_RED,
+  },
+  colorVividMalachite: {
+    color: COLOUR.VIVID_MALACHITE,
+  },
+  colorRipeMango: {
+    color: COLOUR.RIPE_MANGO,
+  },
+  colorAlloyOrange: {
+    color: COLOUR.ALLOY_ORANGE,
+  },
+  colorTextGrey: {
+    color: COLOUR.TEXT_GREY,
+  },
+  colorErrorRed: {
+    color: COLOUR.ERROR_RED,
+  },
+  colorSuccessGreen: {
+    color: COLOUR.SUCCESS_GREEN,
+  },
+  colorTransparent: {
+    color: 'transparent',
+  },
+  colorKeyLime: {
+    color: COLOUR.KEY_LIME,
+  },
+  colorOrange: {
+    color: COLOUR.ORANGE,
+  },
+  colorLightBlack: {
+    color: '#1D1D1B',
+  },
+  coloLightLavender: {
+    color: COLOUR.LIGHT_LAVENDER_TEXT,
+  },
+  colorDarkGreen: {
+    color: COLOUR.DARK_GREEN,
+  },
+  colorDarkBlue: {
+    color: COLOUR.DARK_BLUE,
+  },
+  colorDarkGray: {
+    color: COLOUR.DARK_GRAY,
+  },
+  colorDavyGray: {
+    color: COLOUR.DAVY_GREY,
+  },
+
+  //background color
+  backgroundPrimaryColor: {
+    backgroundColor: COLOUR.PRIMARY_COLOR,
+  },
+  backgroundColorWhitishBlue: {
+    backgroundColor: COLOUR.WHITISH_BLUE,
+  },
+  backgroundColorPowderPink: {
+    backgroundColor: COLOUR.LIGHTISH_BLUE,
+  },
+  backgroundDarkPurple: {
+    backgroundColor: COLOUR.DARK_PURPLE,
+  },
+  backgroundLavenderLite: {
+    backgroundColor: COLOUR.LAVENDER_LITE,
+  },
+  backgroundJasmineShade: {
+    backgroundColor: COLOUR.JASMINE_SHADE,
+  },
+  backgroundColorWhite: {
+    backgroundColor: COLOUR.WHITE,
+  },
+  backgroundColorAzure: {
+    backgroundColor: COLOUR.AZURE,
+  },
+  backgroundColorMacaroni: {
+    backgroundColor: COLOUR.MACARONI,
+  },
+  backgroundColorMagicMint: {
+    backgroundColor: COLOUR.MAGIC_MINT,
+  },
+  backgroundColorYellowRed: {
+    backgroundColor: COLOUR.YELLOW_RED,
+  },
+  backgroundColorModal: {
+    backgroundColor: COLOUR.MODAL,
+  },
+  backgroundColorLavenderMist: {
+    backgroundColor: COLOUR.LAVENDER_MIST,
+  },
+  backgroundColorSmokeWhite: {
+    backgroundColor: COLOUR.SMOKE_WHITE,
+  },
+  backgroundColorLavender: {
+    backgroundColor: COLOUR.LAVENDER,
+  },
+  backgroundColorLightPurple: {
+    backgroundColor: COLOUR.LIGHT_PURPLE,
+  },
+  backgroundColorGhostWhite: {
+    backgroundColor: COLOUR.GHOST_WHITE,
+  },
+  backgroundColorViolet: {
+    backgroundColor: COLOUR.VIOLET,
+  },
+  backgroundColorLavenderBlue: {
+    backgroundColor: COLOUR.LAVENDER_BLUE,
+  },
+  backgroundColorLightLavender: {
+    backgroundColor: COLOUR.LIGHT_LAVENDER,
+  },
+  backgroundColorLightishLavender: {
+    backgroundColor: COLOUR.LIGHTISH_LAVENDER,
+  },
+  backgroundColorGrey: {
+    backgroundColor: COLOUR.GREY,
+  },
+  backgroundColorBlack: {
+    backgroundColor: COLOUR.BLACK,
+  },
+  backgroundColorAliceBlue: {
+    backgroundColor: COLOUR.ALICE_BLUE,
+  },
+  backgroundColorLightGrey: {
+    backgroundColor: COLOUR.LIGHT_GREY,
+  },
+  backgroundColorLightCyan: {
+    backgroundColor: COLOUR.LIGHT_CYAN,
+  },
+  backgroundColorUnbleachedSilk: {
+    backgroundColor: COLOUR.UNBLEACHED_SILK,
+  },
+  backgroundColorTransparent: {
+    backgroundColor: 'transparent',
+  },
+  backgroundColorLavenderPink: {
+    backgroundColor: COLOUR.LAVENDER_PINK,
+  },
+  backgroundColorMagnolia: {
+    backgroundColor: COLOUR.MAGNOLIA,
+  },
+  backgroundColorPinkishGrey: {
+    backgroundColor: COLOUR.PINKISH_GREY,
+  },
+  backgroundColorPowderBlue: {
+    backgroundColor: COLOUR.POWDER_BLUE,
+  },
+  backgroundColorLightGreen: {
+    backgroundColor: COLOUR.LIGHT_GREEN,
+  },
+  backgroundColorLeafGreen: {
+    backgroundColor: COLOUR.LEAF_GREEN,
+  },
+  backgroundColorLightBlue: {
+    backgroundColor: COLOUR.LIGHT_BLUE,
+  },
+  backgroundColorLightishGrey: {
+    backgroundColor: COLOUR.LIGHTISH_GREY,
+  },
+  backgroundColorMistyRose: {
+    backgroundColor: COLOUR.MISTY_ROSE,
+  },
+
+  // resize mode
+  resizeModeCover: {
+    resizeMode: 'cover',
+  },
+  resizeModeContain: {
+    resizeMode: 'contain',
+  },
+
+  // transform
+  transForm180: {
+    transform: [{ rotate: '180deg' }],
+  },
+  transForm90: {
+    transform: [{ rotate: '90deg' }],
+  },
+  transForm270: {
+    transform: [{ rotate: '270deg' }],
+  },
+  transForm45: {
+    transform: [{ rotate: '45deg' }],
+  },
+
+  // card shadow
+  cardShadow: {
+    shadowColor: '#101828',
+    shadowOffset: {
+      width: scaleWidth(1),
+      height: scaleWidth(1),
+    },
+    shadowOpacity: 0.16,
+    shadowRadius: scaleWidth(4),
+    elevation: scaleWidth(5),
   },
 });

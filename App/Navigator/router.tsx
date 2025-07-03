@@ -19,14 +19,36 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import TabElement from './Tabs/tab-element';
 
 // manual import
+interface AuthContextProps {
+  logIn: () => void;
+  signIn: () => void;
+}
 
 // create context
 // @ts-expect-error: third-party lib has incorrect types
-export const AuthContext = React.createContext();
+export const AuthContext = React.createContext<AuthContextProps | null>();
 
 // encrypted storage
 import EncryptedStorage from 'react-native-encrypted-storage';
 import { CreatePin, SignUp, SignUpVerifyOtp, TestScreen } from '../Src/Container/Auth';
+import {
+  RiskBuildPortfolio,
+  RiskGrowth,
+  RiskQuestion,
+  StartYourRisk,
+} from '../Src/Container/RiskProfile';
+// import { Onboarding } from '../Src/Container/Introduction';
+import { Home } from '../Src/Container/Home';
+import { Onboarding, Test } from '../Src/Container/Introduction';
+import { scaleWidth } from '../Helper/responsive';
+import {
+  GoalBasketDetail,
+  GoalDetail,
+  GoalInvestmentDetail,
+  GoalListing,
+  House,
+} from '../Src/Container/Goal';
+import { Portfolio, PortfolioDetail } from '../Src/Container/Portfolio';
 
 // screen import
 // navigation variable
@@ -40,31 +62,57 @@ Text.defaultProps = { allowFontScaling: false };
 function Tabs() {
   return (
     <Tab.Navigator
-      initialRouteName="test1"
+      initialRouteName="Home"
       screenOptions={{
         headerShadowVisible: true,
         headerShown: false,
         tabBarShowLabel: false,
         tabBarHideOnKeyboard: true,
         tabBarStyle: {
-          height: 80,
+          backgroundColor: '#0F0F0F',
+          height: scaleWidth(70),
         },
       }}
     >
       <Tab.Screen
-        name="test1"
+        name="Basket"
         component={TestScreen}
         options={() => ({
           // @ts-expect-error: third-party lib has incorrect types
           tabBarIcon: ({ _tintColor, focused }) => <TabElement index={0} isFocused={focused} />,
         })}
       />
+
       <Tab.Screen
-        name="test2"
-        component={TestScreen}
+        name="goal-listing"
+        component={GoalListing}
         options={() => ({
           // @ts-expect-error: third-party lib has incorrect types
           tabBarIcon: ({ _tintColor, focused }) => <TabElement index={1} isFocused={focused} />,
+        })}
+      />
+      <Tab.Screen
+        name="Home"
+        component={Home}
+        options={() => ({
+          // @ts-expect-error: third-party lib has incorrect types
+          tabBarIcon: ({ _tintColor, focused }) => <TabElement index={2} isFocused={focused} />,
+        })}
+      />
+      <Tab.Screen
+        name="Blogs"
+        component={TestScreen}
+        options={() => ({
+          // @ts-expect-error: third-party lib has incorrect types
+          tabBarIcon: ({ _tintColor, focused }) => <TabElement index={3} isFocused={focused} />,
+        })}
+      />
+      <Tab.Screen
+        name="Portfolio"
+        component={Portfolio}
+        options={() => ({
+          // @ts-expect-error: third-party lib has incorrect types
+          tabBarIcon: ({ _tintColor, focused }) => <TabElement index={4} isFocused={focused} />,
         })}
       />
     </Tab.Navigator>
@@ -72,20 +120,28 @@ function Tabs() {
 }
 
 // INLINE COMPONENT - bottom tab component
-// function Introductions() {
-//   return (
-//     <Stack.Navigator>
-//       <Stack.Screen
-//         name="test"
-//         component={TestScreen}
-//         options={{
-//           headerShown: false,
-//           ...TransitionPresets.SlideFromRightIOS,
-//         }}
-//       />
-//     </Stack.Navigator>
-//   );
-// }
+function Introductions() {
+  return (
+    <Stack.Navigator>
+      <Stack.Screen
+        name="onboarding"
+        component={Onboarding}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="test"
+        component={Test}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+    </Stack.Navigator>
+  );
+}
 
 // INLINE COMPONENT - Sign up
 function SignUpStack() {
@@ -100,6 +156,15 @@ function SignUpStack() {
         }}
       />
       <Stack.Screen
+        name="Tabs"
+        component={Tabs}
+        options={{
+          headerShown: false,
+          gestureEnabled: true,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
         name="signup-verify-otp"
         component={SignUpVerifyOtp}
         options={{
@@ -110,6 +175,54 @@ function SignUpStack() {
       <Stack.Screen
         name="create-pin"
         component={CreatePin}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="start-your-risk"
+        component={StartYourRisk}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="risk-question"
+        component={RiskQuestion}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="risk-build-portfolio"
+        component={RiskBuildPortfolio}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="risk-growth"
+        component={RiskGrowth}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="home"
+        component={Home}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="houseGoal"
+        component={House}
         options={{
           headerShown: false,
           ...TransitionPresets.SlideFromRightIOS,
@@ -147,9 +260,42 @@ function SignIn() {
           ...TransitionPresets.ModalSlideFromBottomIOS,
         }}
       />
+
       <Stack.Screen
-        name="test"
-        component={TestScreen}
+        name="goal-detail"
+        component={GoalDetail}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="goal-investment-detail"
+        component={GoalInvestmentDetail}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="goal-basket-detail"
+        component={GoalBasketDetail}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="portfolio-detail"
+        component={PortfolioDetail}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="goal-listing"
+        component={GoalListing}
         options={{
           headerShown: false,
           ...TransitionPresets.SlideFromRightIOS,
@@ -262,7 +408,8 @@ const App: React.FC = () => {
         const token = await EncryptedStorage.getItem('@REFRESH_TOKEN');
         dispatch({ type: 'LOGIN_IN', token: token });
       },
-      SignIn: async () => {
+      signIn: async () => {
+        console.log('trigger here');
         dispatch({ type: 'SIGN_IN', token: 'dummy-auth-token', unlock: true });
       },
       signOut: async () => {
@@ -286,17 +433,15 @@ const App: React.FC = () => {
     <SafeAreaProvider>
       <AuthContext.Provider value={authContext}>
         <NavigationContainer>
-          {state.isLoading == false &&
-            //   state.appInstallationStatus == null ? (
-            //   <Introductions />
-            // ) :
-            (state.userToken == null ? (
-              <SignUpStack />
-            ) : state.unlock == false ? (
-              <LoginStack />
-            ) : (
-              <SignIn />
-            ))}
+          {state.isLoading == false && state.appInstallationStatus == null ? (
+            <Introductions />
+          ) : state.userToken == null ? (
+            <SignUpStack />
+          ) : state.unlock == false ? (
+            <LoginStack />
+          ) : (
+            <SignIn />
+          )}
         </NavigationContainer>
       </AuthContext.Provider>
     </SafeAreaProvider>

@@ -2,19 +2,17 @@ import {
   KeyboardAvoidingView,
   ScrollView,
   StatusBar,
-  StyleSheet,
   Text,
   TextInput,
   TouchableOpacity,
   View,
 } from 'react-native';
 import React, { useRef, useState } from 'react';
-import { scaleWidth } from '../../../Helper/responsive';
 import { AuthBanner } from '../../Component/AuthBanner';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { useNavigation } from '@react-navigation/native';
 import OtpInput from '../../Component/FormElements/otp-input';
-import { COLORS, CONSTANTS } from '../../../Theme';
+import { COLORS, Styles } from '../../../Theme';
 import { PrimaryButton } from '../../Component/Button';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -44,7 +42,6 @@ const SignUpVerifyOtp: React.FC = () => {
   // Function - text input function for focus
   const _onFocusAnimation = (val: string) => {
     setFocusId(val);
-    console.log('val::', val);
   };
 
   // Function - text input functions for blur
@@ -70,19 +67,37 @@ const SignUpVerifyOtp: React.FC = () => {
 
   // function - handle continue
   const _handleContinue = () => {
-    navigation.navigate('create-pin');
+    const valid = _validate();
+    if (valid == true) {
+      navigation.navigate('create-pin');
+    }
+  };
+
+  // Function - validation
+  const _validate = () => {
+    if (otp.length == 0) {
+      setOtpError('OTP cannot be empty.');
+      return false;
+    } else if (otp.length < 4) {
+      setOtpError('Invalid OTP');
+      return false;
+    }
+    return true;
   };
 
   return (
-    <SafeAreaView style={styles.mainContainer} edges={['top']}>
+    <SafeAreaView
+      style={[Styles.flexGrowOne, Styles.padding16, Styles.backgroundColorWhite]}
+      edges={['top']}
+    >
       <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.WHITE} />
-      <KeyboardAvoidingView enabled={true} style={styles.container} keyboardVerticalOffset={0}>
+      <KeyboardAvoidingView enabled={true} style={[Styles.flexOne]} keyboardVerticalOffset={0}>
         <ScrollView
-          style={styles.container}
+          style={[Styles.flexOne]}
           keyboardShouldPersistTaps={'always'}
           bounces={false}
           showsVerticalScrollIndicator={false}
-          contentContainerStyle={styles.contentContainer}
+          contentContainerStyle={[Styles.flexGrowOne]}
         >
           <AuthBanner
             title="OTP verification"
@@ -91,7 +106,7 @@ const SignUpVerifyOtp: React.FC = () => {
             onBack={_handleBack}
           />
 
-          <View style={styles.otpContainer}>
+          <View style={[Styles.marginTop16]}>
             <OtpInput
               id={'phone-otp'}
               label={'OTP'}
@@ -109,24 +124,49 @@ const SignUpVerifyOtp: React.FC = () => {
               onSubmit={() => _handleOnOtpSubmit()}
             />
             {/* resend otp */}
-            <View style={styles.resendContainer}>
-              <Text style={{ ...styles.resendText, color: COLORS.TEXT_GREY }}>
+            <View
+              style={[
+                Styles.rowCenter,
+                Styles.marginBottom8,
+                otpError == '' && Styles.marginTopMinus15,
+              ]}
+            >
+              <Text
+                style={[
+                  Styles.poppinsRegular,
+                  Styles.fontSize14,
+                  Styles.lineHeight20,
+                  Styles.colorTextGrey,
+                  Styles.paddingLeft4,
+                ]}
+              >
                 Didn’t get code yet?
               </Text>
               {/* resend otp button */}
               <TouchableOpacity
                 activeOpacity={0.9}
                 disabled={false}
-                style={styles.resendButton}
+                style={[Styles.rowCenter]}
                 onPress={() => _resendPhoneOtp()}
               >
-                <Text style={{ ...styles.resendText }}>Resend OTP</Text>
+                <Text
+                  style={[
+                    Styles.poppinsRegular,
+                    Styles.fontSize14,
+                    Styles.lineHeight20,
+                    Styles.colorPrimary,
+                    Styles.paddingLeft4,
+                  ]}
+                >
+                  Resend OTP
+                </Text>
               </TouchableOpacity>
             </View>
           </View>
 
-          <View style={styles.btnContainer}>
+          <View style={[Styles.marginVertical16]}>
             <PrimaryButton
+              type={1}
               label={'Verify'}
               isDisabled={false}
               loading={false}
@@ -135,15 +175,22 @@ const SignUpVerifyOtp: React.FC = () => {
             />
           </View>
           <View>
-            <View style={styles.textContainer}>
-              <Text style={styles.text}>
+            <View>
+              <Text
+                style={[
+                  Styles.poppinsRegular,
+                  Styles.fontSize10,
+                  Styles.lineHeight16,
+                  Styles.colorTextGrey,
+                ]}
+              >
                 Join with confidence! We value transparency. By continuing, you agree to our
-                <Text style={{ fontFamily: CONSTANTS.Fonts.medium, color: COLORS.PRIMARY }}>
-                  Terms of services
+                <Text style={[Styles.poppinsMedium, Styles.colorPrimary]}>
+                  {` `}Terms of services
                 </Text>
-                and
-                <Text style={{ fontFamily: CONSTANTS.Fonts.medium, color: COLORS.PRIMARY }}>
-                  Privacy Policy.
+                {` `}and
+                <Text style={[Styles.poppinsMedium, Styles.colorPrimary]}>
+                  {` `}Privacy Policy.
                 </Text>
               </Text>
             </View>
@@ -155,47 +202,3 @@ const SignUpVerifyOtp: React.FC = () => {
 };
 
 export default SignUpVerifyOtp;
-
-const styles = StyleSheet.create({
-  mainContainer: {
-    flexGrow: 1,
-    padding: scaleWidth(16),
-    backgroundColor: '#fff',
-  },
-  container: {
-    flex: 1,
-  },
-  contentContainer: {
-    flexGrow: 1,
-  },
-  otpContainer: {
-    marginTop: scaleWidth(16),
-  },
-  resendContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginTop: scaleWidth(-15),
-    marginBottom: scaleWidth(8),
-  },
-  resendButton: {
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  resendText: {
-    fontFamily: CONSTANTS.Fonts.regular,
-    fontSize: scaleWidth(14),
-    lineHeight: scaleWidth(20),
-    color: COLORS.PRIMARY,
-    paddingLeft: scaleWidth(4),
-  },
-  btnContainer: {
-    marginVertical: scaleWidth(16),
-  },
-  textContainer: {},
-  text: {
-    fontFamily: CONSTANTS.Fonts.regular,
-    fontSize: scaleWidth(10),
-    lineHeight: scaleWidth(16),
-    color: COLORS.TEXT_GREY,
-  },
-});
