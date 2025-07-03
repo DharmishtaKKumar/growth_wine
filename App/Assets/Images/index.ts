@@ -38,6 +38,10 @@ const Images = {
   upgrade_icon: require('./upgrade_icon.png'),
   finger_print_banner: require('./fingerprint-banner.png'),
   redeem_success: require('./redeem-success.png'),
+  star: require('./star.png'),
+  verify: require('./verify.png'),
+  basket_coins: require('./basket-coins.png'),
+  risk_meter_low: require('./risk-meter-low.png'),
 
   // Add more image imports here
 };

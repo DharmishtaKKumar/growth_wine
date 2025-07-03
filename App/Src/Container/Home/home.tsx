@@ -106,6 +106,21 @@ const FUNDS = [
   },
 ];
 
+const CHIP_DATA = [
+  {
+    id: 1,
+    name: 'Tax saver',
+  },
+  {
+    id: 2,
+    name: 'Steady Returns',
+  },
+  {
+    id: 3,
+    name: 'Long Term',
+  },
+];
+
 // Define the parameter types for each screen in the stack
 type RootStackParamList = Record<string, undefined>;
 
@@ -360,7 +375,22 @@ const Home: React.FC = () => {
               <View style={Styles.marginBottom16}>
                 <StackCarousel height={250}>
                   <View style={[Styles.padding16, Styles.marginTop20, Styles.marginBottom16]}>
-                    <BasketCard />
+                    <BasketCard
+                      name="Tax Buster"
+                      image={Images.basket_icon}
+                      chipData={CHIP_DATA}
+                      isHideFireTag={true}
+                      description="Designed for risk-takers aiming for higher returns with a long-term horizon."
+                      returnPercentage="33.71%"
+                      returnYear="3Y"
+                      flag="Trending"
+                      flagImage={Images.fire}
+                      bgColor="#F8F2FF"
+                      borderColor="#DAC4E9"
+                      flagColor="#FFD77B"
+                      flagShadow="#EABF5C"
+                      flagTextColor="#CC5612"
+                    />
                   </View>
                 </StackCarousel>
               </View>

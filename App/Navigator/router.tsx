@@ -43,6 +43,7 @@ import { Onboarding, Test } from '../Src/Container/Introduction';
 import { scaleWidth } from '../Helper/responsive';
 import { GoalDetail, GoalInvestmentDetail, GoalListing, House } from '../Src/Container/Goal';
 import { Portfolio, PortfolioDetail, Redeem } from '../Src/Container/Portfolio';
+import { BasketDetail, BasketList } from '../Src/Container/Baskets';
 
 // screen import
 // navigation variable
@@ -56,7 +57,7 @@ Text.defaultProps = { allowFontScaling: false };
 function Tabs() {
   return (
     <Tab.Navigator
-      initialRouteName="Home"
+      initialRouteName="home"
       screenOptions={{
         headerShadowVisible: true,
         headerShown: false,
@@ -69,8 +70,8 @@ function Tabs() {
       }}
     >
       <Tab.Screen
-        name="Basket"
-        component={TestScreen}
+        name="basket-list"
+        component={BasketList}
         options={() => ({
           // @ts-expect-error: third-party lib has incorrect types
           tabBarIcon: ({ _tintColor, focused }) => <TabElement index={0} isFocused={focused} />,
@@ -86,7 +87,7 @@ function Tabs() {
         })}
       />
       <Tab.Screen
-        name="Home"
+        name="home"
         component={Home}
         options={() => ({
           // @ts-expect-error: third-party lib has incorrect types
@@ -102,7 +103,7 @@ function Tabs() {
         })}
       />
       <Tab.Screen
-        name="Portfolio"
+        name="portfolio"
         component={Portfolio}
         options={() => ({
           // @ts-expect-error: third-party lib has incorrect types
@@ -255,6 +256,14 @@ function SignIn() {
         }}
       />
       <Stack.Screen
+        name="home"
+        component={Home}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.ModalSlideFromBottomIOS,
+        }}
+      />
+      <Stack.Screen
         name="portfolio"
         component={Portfolio}
         options={{
@@ -262,9 +271,18 @@ function SignIn() {
           ...TransitionPresets.ModalSlideFromBottomIOS,
         }}
       />
+      <Stack.Screen name="basket-list" component={BasketList} />
       <Stack.Screen
         name="goal-detail"
         component={GoalDetail}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="basket-detail"
+        component={BasketDetail}
         options={{
           headerShown: false,
           ...TransitionPresets.SlideFromRightIOS,

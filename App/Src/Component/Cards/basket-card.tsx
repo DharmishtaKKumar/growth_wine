@@ -6,117 +6,124 @@
  *   Version : v1.1
  */
 
-import React, { useContext } from 'react';
+import React, { useEffect, useState } from 'react';
 import { View, Text, Image, TouchableOpacity } from 'react-native';
 
 //manual import
 import { COLORS, Styles } from '../../../Theme';
-import Images from '../../../Assets/Images';
 import { BasketChip } from '../Chips';
 import Icon from '../../../Assets/icon';
-import { AuthContext } from '../../../Navigator/router';
 import { scaleWidth } from '../../../Helper/responsive';
 
-interface AuthContextProps {
-  logIn: () => void;
-  signIn: () => void;
-}
+type BasketCardProps = {
+  name: string;
+  image?: any;
+  flag: string;
+  flagImage: any;
+  chipData: any;
+  description: string;
+  returnYear: string;
+  isHideFireTag: boolean;
+  returnPercentage: string;
+  bgColor: string;
+  borderColor: string;
+  flagColor: string;
+  flagShadow: string;
+  flagTextColor: any;
+  onPress: () => void;
+};
 
-const CHIP_DATA = [
-  {
-    id: 1,
-    name: 'Tax saver',
-  },
-  {
-    id: 2,
-    name: 'Steady Returns',
-  },
-  {
-    id: 3,
-    name: 'Long Term',
-  },
-];
+const BasketCard: React.FC<BasketCardProps> = (props: BasketCardProps) => {
+  // useState variables
+  const [chipData, setChipData] = useState<any>([]);
 
-const BasketCard: React.FC = (props) => {
-  const { signIn } = useContext<AuthContextProps>(AuthContext);
+  useEffect(() => {
+    if (props.chipData && Array.isArray(props.chipData)) {
+      setChipData(props.chipData);
+    } else {
+      setChipData([]);
+    }
+  }, [props.chipData]);
 
   const _handleViewBasket = () => {
-    signIn();
+    // signIn();
+    props.onPress?.();
   };
   return (
-    <>
+    <View>
+      {props.isHideFireTag == true && (
+        <View
+          style={[
+            { alignSelf: 'flex-end' },
+            Styles.marginRight60,
+            Styles.Width25,
+            Styles.borderTopLeftRadius14,
+            Styles.Height22,
+            { backgroundColor: props.flagShadow },
+            Styles.marginBottomMinus29,
+          ]}
+        />
+      )}
+
       <View
         style={[
-          { alignSelf: 'flex-end' },
-          Styles.marginRight80,
-          Styles.Width25,
-          Styles.borderTopLeftRadius14,
-          Styles.Height23,
-          Styles.backgroundColorYellowRed,
-          Styles.marginBottomMinus29,
-        ]}
-      />
-      <View
-        style={[
-          Styles.paddingRight4,
-          Styles.paddingVertical12,
+          Styles.paddingTop12,
           Styles.marginVertical16,
-          Styles.backgroundColorLightishLavender,
-          Styles.borderColorLightLavender,
+          { backgroundColor: props.bgColor },
+          { borderColor: props.borderColor },
           Styles.borderRadius16,
           Styles.borderWidth1,
         ]}
       >
-        <View style={[Styles.alignItemsFlexEnd, Styles.marginTopMinus23, { marginRight: -6 }]}>
-          {!props.isHideFireTag && (
+        {props.isHideFireTag == true && (
+          <View style={[Styles.alignSelfFlexEnd, Styles.marginTopMinus23, { marginRight: -6 }]}>
             <View
               style={[
-                Styles.row,
-                Styles.backgroundJasmineShade,
+                Styles.rowCenter,
+                { backgroundColor: props.flagColor },
                 Styles.paddingVertical4,
+                Styles.paddingHorizontal8,
                 Styles.borderBottomLeftRadius8,
                 Styles.borderTopLeftRadius4,
+                Styles.cardShadow,
               ]}
             >
               <Image
-                source={Images.fire}
-                style={[Styles.Height20, Styles.Width20, Styles.marginLeft8, Styles.marginRight2]}
+                source={props.flagImage}
+                style={[Styles.Height12, Styles.Width12, Styles.marginRight2]}
               />
               <Text
                 style={[
                   Styles.fontSize10,
-                  Styles.lineHeight20,
+                  Styles.lineHeight16,
                   Styles.poppinsMedium,
-                  Styles.colorAlloyOrange,
-                  Styles.marginRight8,
+                  { color: props.flagTextColor },
                 ]}
               >
-                Trending
+                {props.flag}
               </Text>
             </View>
-          )}
-          {/* </View> */}
-        </View>
-        <View style={{ flexDirection: 'row' }}>
-          <Image source={Images.basket_icon} style={[Styles.Height46, Styles.Width65]} />
+          </View>
+        )}
+        <View style={[Styles.rowCenter, Styles.marginBottom12]}>
+          <Image source={props.image} style={[Styles.HeightWidth44]} />
           <View>
             <Text
               style={[
                 Styles.poppinsSemiBold,
                 Styles.fontSize14,
                 Styles.lineHeight18,
-                Styles.colorBlack,
+                Styles.colorPureBlack,
+                Styles.marginBottom8,
               ]}
             >
-              Tax Buster
+              {props.name}
             </Text>
-
-            <View style={[Styles.paddingTop8]}>
-              <BasketChip data={CHIP_DATA} />
+            <View style={[]}>
+              <BasketChip data={chipData} />
             </View>
           </View>
         </View>
-
         <Text
           style={[
             Styles.poppinsRegular,
@@ -126,18 +133,9 @@ const BasketCard: React.FC = (props) => {
             Styles.paddingHorizontal16,
           ]}
         >
-          Designed for risk-takers aiming for higher returns with a long-term horizon.
+          {props.description}
         </Text>
-
-        <View
-          style={[
-            Styles.row,
-            Styles.spaceBetween,
-            Styles.paddingHorizontal16,
-            Styles.paddingTop16,
-            Styles.paddingBottom16,
-          ]}
-        >
+        <View style={[Styles.rowSpaceCenter, Styles.paddingVertical16, Styles.paddingHorizontal12]}>
           <View>
             <Text
               style={[
@@ -147,23 +145,24 @@ const BasketCard: React.FC = (props) => {
                 Styles.colorSuccessGreen,
               ]}
             >
-              33.71%
+              {props.returnPercentage}
             </Text>
             <Text
               style={[
                 Styles.poppinsMedium,
                 Styles.fontSize10,
                 Styles.lineHeight12,
-                Styles.colorPureBlack,
+                Styles.colorPrimary,
+                Styles.marginTop2,
               ]}
             >
-              3Y returns
+              {props.returnYear} returns
             </Text>
           </View>
           <TouchableOpacity
-            activeOpacity={0.6}
-            style={[Styles.row, Styles.rowSpaceCenter]}
-            onPress={() => _handleViewBasket()}
+            activeOpacity={0.8}
+            style={[Styles.rowCenter]}
+            onPress={_handleViewBasket}
           >
             <Text
               style={[
@@ -171,20 +170,16 @@ const BasketCard: React.FC = (props) => {
                 Styles.fontSize12,
                 Styles.lineHeight24,
                 Styles.colorPrimary,
+                Styles.marginRight4,
               ]}
             >
               View basket
             </Text>
-            <Icon
-              name={'forward-move'}
-              style={[Styles.marginLeft4]}
-              size={scaleWidth(12)}
-              color={COLORS.PRIMARY_COLOR}
-            />
+            <Icon name="right-arrow" size={scaleWidth(12)} color={COLORS.PRIMARY} />
           </TouchableOpacity>
         </View>
       </View>
-    </>
+    </View>
   );
 };
 export default BasketCard;
