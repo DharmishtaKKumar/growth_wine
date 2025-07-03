@@ -7,8 +7,6 @@
 import React from 'react';
 import { Text, TextInput, View } from 'react-native';
 import { COLORS, Styles } from '../../../Theme';
-import Icon from '../../../Assets/icon';
-import COLOUR from '../../../Theme/colors';
 
 type AmountInputProps = {
   id: string;

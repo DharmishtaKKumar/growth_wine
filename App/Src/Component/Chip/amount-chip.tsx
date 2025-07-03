@@ -6,11 +6,11 @@
  *   Version : v1.1
  */
 
-import React, { Fragment, memo, useEffect, useState } from 'react';
+import React, { Fragment, useEffect, useState } from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
 
 // manual import
-import { CONSTANTS, Styles } from '../../../Theme';
+import { Styles } from '../../../Theme';
 import { _formatToRupees } from '../../../Helper/converter';
 
 // Define the type for the data object

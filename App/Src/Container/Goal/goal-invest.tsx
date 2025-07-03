@@ -11,13 +11,11 @@ import {
   View,
   Text,
   ScrollView,
-  Animated,
   StatusBar,
   Image,
   TextInput,
   Dimensions,
   TouchableOpacity,
-  TouchableWithoutFeedback,
   ImageBackground,
   FlatList,
 } from 'react-native';
@@ -30,23 +28,12 @@ import { CustomNavBar } from '../../Component/Header';
 import Images from '../../../Assets/Images';
 import { AmountInput } from '../../Component/FormElements';
 import { _formatToRupees } from '../../../Helper/converter';
-import Slider from '../../Component/FormElements/slider';
-import constants from '../../../Theme/constants';
-import Icon from '../../../Assets/icon';
-import { scaleHeight, scaleWidth } from '../../../Helper/responsive';
 import { PrimaryButton } from '../../Component/Button';
 import { CalculateInvestmentModal } from '../../Component/Modal';
-import { RouteProp, useNavigation } from '@react-navigation/native';
-import { StackNavigationProp } from '@react-navigation/stack';
+import { RouteProp } from '@react-navigation/native';
 import { Tabs } from '../../Component/Tabs';
 import { AmountChip } from '../../Component/Chip';
 import Accordion from 'react-native-collapsible/Accordion';
-
-// define types
-type RootStackParamList = Record<string, undefined>;
-
-// define navigation type
-type NavigationType = StackNavigationProp<RootStackParamList>;
 
 // Define the parameter types for each screen in the stack
 type GoalDetailListParamList = RouteProp<any, any>;
@@ -116,9 +103,6 @@ const HOLDINGS_DATA = [
 const GoalInvest: React.FC<GoalDetailRouteProps> = (props: GoalDetailRouteProps) => {
   // useRef variable
   const scrollRef = useRef<ScrollView>(null);
-
-  // navigation declaration
-  const navigation = useNavigation<NavigationType>();
 
   //useRef variables
   const sipAmountRef = useRef<TextInput>(null);
@@ -199,15 +183,14 @@ const GoalInvest: React.FC<GoalDetailRouteProps> = (props: GoalDetailRouteProps)
 
   //Function to handle the chip data
   const _handleChipData = (name: number) => {
-    console.log('cnkds', name);
     if (selectedTabId == 1) {
       setSIPAmount(_formatToRupees(name));
     }
   };
 
   // render header
-  const _renderHeader = (content: any, index: number, is_active: boolean, section: any) => {
-    const isLastItem = index === section.length - 1;
+  const _renderHeader = (index: number, is_active: boolean) => {
+    // const isLastItem = index === section.length - 1;
     return (
       <TouchableOpacity
         activeOpacity={0.8}
@@ -497,7 +480,6 @@ const GoalInvest: React.FC<GoalDetailRouteProps> = (props: GoalDetailRouteProps)
               onBlur={() => _onBlurAnimation()}
               onSubmitEditing={() => sipAmountRef.current?.focus()}
               onChangeText={(val: any) => {
-                console.log('value is:::', val);
                 setSIPAmount(val);
               }}
               autoCompleteType="off"
@@ -552,7 +534,7 @@ const GoalInvest: React.FC<GoalDetailRouteProps> = (props: GoalDetailRouteProps)
           Styles.borderRadius16,
         ]}
       >
-        <View style={[Styles.paddingHorizontal16, Styles.backglroundColorWhite]}>
+        <View style={[Styles.paddingHorizontal16]}>
           <PrimaryButton
             label="See my investment plan"
             type={1}

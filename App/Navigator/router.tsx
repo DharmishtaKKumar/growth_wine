@@ -459,9 +459,9 @@ const App: React.FC = () => {
         <NavigationContainer>
           {state.isLoading == false && state.appInstallationStatus == null ? (
             <Introductions />
-          ) : state.userToken == null && false ? (
+          ) : state.userToken == null ? (
             <SignUpStack />
-          ) : state.unlock == false && false ? (
+          ) : state.unlock == false ? (
             <LoginStack />
           ) : (
             <SignIn />
