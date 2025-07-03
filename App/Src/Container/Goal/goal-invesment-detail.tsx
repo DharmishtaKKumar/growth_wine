@@ -64,7 +64,6 @@ const GoalInvestmentDetail: React.FC = () => {
 
   //Function to handle the select cards
   const _handleSelectCard = (type: number, status: boolean) => {
-
     if (status == true) {
       if (type == 1) {
         setHighGrowthSelected(true);

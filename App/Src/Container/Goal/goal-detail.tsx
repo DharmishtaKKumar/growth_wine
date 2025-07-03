@@ -117,7 +117,7 @@ const GoalDetail: React.FC<GoalDetailRouteProps> = (props: GoalDetailRouteProps)
   // Function - close biometric modal
   const _handleCloseModal = () => {
     setCalculateModalStatus(false);
-    navigation.navigate('goal-investment-detail', {goal_data:goalData});
+    navigation.navigate('goal-investment-detail', { goal_data: goalData });
   };
 
   //Function to validate

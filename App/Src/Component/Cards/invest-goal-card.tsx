@@ -29,7 +29,6 @@ type InvestGoalData = {
 };
 
 const InvestGoalCard: React.FC<InvestGoalData> = (props: InvestGoalData) => {
-  
   //Function to move forward
   const _handleGoalDetail = (id: number) => {
     props.onPress(id);
@@ -121,7 +120,7 @@ const InvestGoalCard: React.FC<InvestGoalData> = (props: InvestGoalData) => {
                   Styles.alignSelfFlexEnd,
                   Styles.Height86,
                   Styles.Width156,
-props.recommended == true ? Styles.marginTop24 : Styles.marginTop44,
+                  props.recommended == true ? Styles.marginTop24 : Styles.marginTop44,
                   Styles.borderBottomRightRadius16,
                 ]}
               />
