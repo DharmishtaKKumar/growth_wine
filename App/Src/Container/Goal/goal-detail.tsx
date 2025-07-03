@@ -33,16 +33,26 @@ import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
 import { PrimaryButton } from '../../Component/Button';
 import { CalculateInvestmentModal } from '../../Component/Modal';
-import { useNavigation } from '@react-navigation/native';
+import { RouteProp, useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
 
+// define types
+type RootStackParamList = {
+  redeem: { data: any };
+};
+
+// define navigation type
+type NavigationType = StackNavigationProp<RootStackParamList>;
+
 // Define the parameter types for each screen in the stack
-type GoalDetailListParamList = Record<string, undefined>;
+type GoalDetailListParamList = RouteProp<any, any>;
 
-// Define the navigation prop type
-type NavigationType = StackNavigationProp<GoalDetailListParamList>;
+// Define the type for component props
+type GoalDetailRouteProps = {
+  route: GoalDetailListParamList;
+};
 
-const GoalDetail: React.FC = () => {
+const GoalDetail: React.FC<GoalDetailRouteProps> = (props: GoalDetailRouteProps) => {
   // navigation declaration
   const navigation = useNavigation<NavigationType>();
 
@@ -53,6 +63,7 @@ const GoalDetail: React.FC = () => {
   const translateX = useRef(new Animated.Value(0)).current;
 
   //useState variables
+  const [goalData, setGoalData] = useState<any>(props.route.params?.data[0]);
   const [amount, setAmount] = useState<string>('');
   const [focusId, setFocusId] = useState<string>('');
   const [amountError, setAmountError] = useState<string>('');
@@ -65,8 +76,12 @@ const GoalDetail: React.FC = () => {
   const [calculateModalStatus, setCalculateModalStatus] = useState<boolean>(false);
 
   useEffect(() => {
-    console.log('tenureSlider:', tenureSlider);
+    setGoalData(props.route.params?.data[0]);
+    console.log('goalData:::', goalData);
+  }, [props.route.params?.data]);
 
+  useEffect(() => {
+    console.log('tenureSlider:', tenureSlider);
     setTenureSlider();
   }, []);
 
@@ -102,7 +117,7 @@ const GoalDetail: React.FC = () => {
   // Function - close biometric modal
   const _handleCloseModal = () => {
     setCalculateModalStatus(false);
-    navigation.navigate('goal-investment-detail');
+    navigation.navigate('goal-investment-detail', {goal_data:goalData});
   };
 
   //Function to validate
@@ -154,7 +169,7 @@ const GoalDetail: React.FC = () => {
                 Styles.paddingHorizontal16,
                 Styles.row,
                 Styles.spaceBetween,
-                Styles.center,
+                Styles.alignItemsCenter,
                 Styles.paddingBottom16,
               ]}
             >
@@ -162,16 +177,26 @@ const GoalDetail: React.FC = () => {
                 <Text
                   style={[
                     Styles.colorWhite,
-                    Styles.poppinsMedium,
+                    Styles.poppinsRegular,
                     Styles.fontSize16,
                     Styles.lineHeight20,
                   ]}
                 >
-                  Invest for your Dream Home
+                  Invest for your{' '}
+                </Text>
+                <Text
+                  style={[
+                    Styles.colorWhite,
+                    Styles.poppinsMedium,
+                    Styles.fontSize16,
+                    Styles.lineHeight24,
+                  ]}
+                >
+                  {goalData.name}
                 </Text>
               </View>
               <View>
-                <Image source={Images.house} style={[Styles.Height90, Styles.Width134]} />
+                <Image source={goalData.icon} style={[Styles.Height90, Styles.Width134]} />
               </View>
             </View>
           </ImageBackground>
@@ -200,7 +225,7 @@ const GoalDetail: React.FC = () => {
           <View style={[Styles.marginTop16]}>
             <AmountInput
               id="amount"
-              label={`What’s your dream home budget?`}
+              label={`What’s your ${goalData.name} budget?`}
               value={_formatToRupees(amount)}
               placeHolder="70,00,000"
               autoCapitalize="none"

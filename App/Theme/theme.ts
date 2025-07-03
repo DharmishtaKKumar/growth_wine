@@ -328,6 +328,9 @@ export default StyleSheet.create({
   marginTop36: {
     marginTop: scaleWidth(36),
   },
+    marginTop44: {
+    marginTop: scaleWidth(44),
+  },
   marginTop54: {
     marginTop: scaleWidth(54),
   },
