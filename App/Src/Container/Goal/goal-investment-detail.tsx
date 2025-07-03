@@ -6,9 +6,11 @@
  *   Version : v1.1
  */
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { View, Text, ScrollView, StatusBar, Image, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { RouteProp, useNavigation } from '@react-navigation/native';
+import { StackNavigationProp } from '@react-navigation/stack';
 
 // manual imports
 import { COLORS, CONSTANTS, Styles } from '../../../Theme';
@@ -19,27 +21,42 @@ import Icon from '../../../Assets/icon';
 import { scaleHeight, scaleWidth } from '../../../Helper/responsive';
 import { PrimaryButton } from '../../Component/Button';
 import { BasketInfoModal, EditSipModal } from '../../Component/Modal';
-import { useNavigation } from '@react-navigation/native';
-import { StackNavigationProp } from '@react-navigation/stack';
+
+// define types
+type RootStackParamList = Record<string, undefined>;
+
+// define navigation type
+type NavigationType = StackNavigationProp<RootStackParamList>;
 
 // Define the parameter types for each screen in the stack
-type GoalInvestmentProps = Record<string, undefined>;
+type GoalInvestmentParamList = RouteProp<any, any>;
 
-// Define the navigation prop type
-type NavigationType = StackNavigationProp<GoalInvestmentProps>;
+// Define the type for component props
+type GoalInvestmentProps = {
+  route: GoalInvestmentParamList;
+};
 
-const GoalInvestmentDetail: React.FC = () => {
+const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestmentProps) => {
   // navigation declaration
   const navigation = useNavigation<NavigationType>();
 
+  const [goalData, setGoalData] = useState<any>(props.route.params?.goal_data);
   const [isHighGrowthSelected, setHighGrowthSelected] = useState<boolean>(false);
   const [isBalancedEdgeSelected, setBalancedEdgeSelected] = useState<boolean>(false);
   const [editSipModalStatus, setEditSipModalStatus] = useState<boolean>(false);
   const [basketInfoModalStatus, setBasketInfoModalStatus] = useState<boolean>(false);
 
+  useEffect(() => {
+    setGoalData(props.route.params?.goal_data);
+    console.log('goal_data', props.route.params?.goal_data);
+  }, [props.route.params?.goal_data]);
+
   //Function to handle continue
   const _handleContinue = () => {
-    console.log('button');
+    console.log('button:::', props.route.params?.goal_data);
+    navigation.navigate('goal-invest', {
+      goal_detail: goalData,
+    });
   };
 
   //Function to handle the edit button
@@ -174,7 +191,7 @@ const GoalInvestmentDetail: React.FC = () => {
                     Styles.colorBlack,
                   ]}
                 >
-                  Dream home
+                  {goalData.name}
                 </Text>
                 <Text
                   style={[
@@ -218,7 +235,7 @@ const GoalInvestmentDetail: React.FC = () => {
                 </Text>
               </View>
               <View style={[Styles.paddingBottom16]}>
-                <Image source={Images.house} style={[Styles.Height74, Styles.Width110]} />
+                <Image source={goalData.icon} style={[Styles.Height74, Styles.Width110]} />
               </View>
             </View>
 
@@ -387,7 +404,7 @@ const GoalInvestmentDetail: React.FC = () => {
                   <Icon
                     name={isHighGrowthSelected == true ? 'selected-circle' : 'unselected-radio'}
                     size={scaleWidth(16)}
-                    color={COLORS.PRIMARY_COLOR}
+                    color={isHighGrowthSelected == true ? COLORS.PRIMARY_COLOR : COLORS.BROWN}
                   />
                 </TouchableOpacity>
               </View>
@@ -484,7 +501,7 @@ const GoalInvestmentDetail: React.FC = () => {
                   <Icon
                     name={isBalancedEdgeSelected == true ? 'selected-circle' : 'unselected-radio'}
                     size={scaleWidth(16)}
-                    color={COLORS.PRIMARY_COLOR}
+                    color={isHighGrowthSelected == true ? COLORS.PRIMARY_COLOR : COLORS.BROWN}
                   />
                 </TouchableOpacity>
               </View>

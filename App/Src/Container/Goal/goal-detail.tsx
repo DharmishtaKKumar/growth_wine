@@ -37,9 +37,7 @@ import { RouteProp, useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
 
 // define types
-type RootStackParamList = {
-  redeem: { data: any };
-};
+type RootStackParamList = Record<string, undefined>;
 
 // define navigation type
 type NavigationType = StackNavigationProp<RootStackParamList>;
@@ -132,7 +130,6 @@ const GoalDetail: React.FC<GoalDetailRouteProps> = (props: GoalDetailRouteProps)
 
   //Function to handle continue
   const _handleContinue = () => {
-    console.log('button');
     const is_valid = _validation();
     if (is_valid == true) {
       setCalculateModalStatus(true);
@@ -245,7 +242,7 @@ const GoalDetail: React.FC<GoalDetailRouteProps> = (props: GoalDetailRouteProps)
             />
           </View>
 
-          <View style={[Styles.marginTopMinus6]}>
+          <View style={[Styles.marginTop16]}>
             <Slider
               // min={tenureSlider['min']}
               min={5}
@@ -341,7 +338,11 @@ const GoalDetail: React.FC<GoalDetailRouteProps> = (props: GoalDetailRouteProps)
             />
 
             <View style={[Styles.row, Styles.alignItemsCenter]}>
-              <Icon name={'selected'} size={scaleWidth(16)} style={[Styles.paddingRight8]} />
+              <Icon
+                name={'selected'}
+                size={scaleWidth(16)}
+                style={[Styles.paddingRight8, Styles.colorPrimary]}
+              />
               <Text
                 style={[
                   Styles.fontSize10,

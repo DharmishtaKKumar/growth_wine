@@ -41,6 +41,9 @@ export default StyleSheet.create({
   justifyFlexEnd: {
     justifyContent: 'flex-end',
   },
+  alignRightEnd: {
+    textAlign: 'right',
+  },
   alignItemsCenter: {
     alignItems: 'center',
   },
@@ -169,6 +172,20 @@ export default StyleSheet.create({
     right: 0,
   },
 
+  // letter spacing
+  letterSpacingNormal: {
+    letterSpacing: 1,
+  },
+  letterSpacingHalf: {
+    letterSpacing: 0.5,
+  },
+  letterSpacing: {
+    letterSpacing: 0.2,
+  },
+  letterSpacing3: {
+    letterSpacing: 0.3,
+  },
+
   //Font
   poppinsRegular: {
     fontFamily: 'Poppins-Regular',
@@ -286,11 +303,17 @@ export default StyleSheet.create({
   },
 
   //margin top
+  marginTopMinus3: {
+    marginTop: scaleWidth(-3),
+  },
   marginTopMinus6: {
     marginTop: scaleWidth(-6),
   },
   marginTopMinus23: {
     marginTop: scaleWidth(-23),
+  },
+  marginTopMinus40: {
+    marginTop: scaleWidth(-40),
   },
   marginTopMinus15: {
     marginTop: scaleWidth(-15),
@@ -298,8 +321,14 @@ export default StyleSheet.create({
   marginTopMinus16: {
     marginTop: scaleWidth(-16),
   },
+  marginTop2: {
+    marginTop: scaleWidth(2),
+  },
   marginTop4: {
     marginTop: scaleWidth(4),
+  },
+  marginTop6: {
+    marginTop: scaleWidth(6),
   },
   marginTop8: {
     marginTop: scaleWidth(8),
@@ -331,11 +360,17 @@ export default StyleSheet.create({
   marginTop44: {
     marginTop: scaleWidth(44),
   },
+  marginTop48: {
+    marginTop: scaleWidth(48),
+  },
   marginTop54: {
     marginTop: scaleWidth(54),
   },
 
   //margin bottom
+  marginBottomMinus16: {
+    marginBottom: scaleWidth(-16),
+  },
   marginBottomMinus29: {
     marginBottom: scaleWidth(-29),
   },
@@ -405,6 +440,9 @@ export default StyleSheet.create({
   },
   marginRight60: {
     marginRight: scaleWidth(60),
+  },
+  marginRight70: {
+    marginRight: scaleWidth(70),
   },
   marginRight80: {
     marginRight: scaleWidth(80),
@@ -483,6 +521,9 @@ export default StyleSheet.create({
   },
 
   // margin horizontal
+  marginHorizontalMinus16: {
+    marginHorizontal: scaleWidth(-16),
+  },
   marginHorizontal8: {
     marginHorizontal: scaleWidth(8),
   },
@@ -498,6 +539,9 @@ export default StyleSheet.create({
   },
 
   // padding
+  padding4: {
+    padding: 4,
+  },
   padding8: {
     padding: scaleWidth(8),
   },
@@ -564,6 +608,9 @@ export default StyleSheet.create({
   paddingRight16: {
     paddingRight: scaleWidth(16),
   },
+  paddingRight12: {
+    paddingRight: scaleWidth(12),
+  },
 
   // padding horizontal
   paddingHorizontal6: {
@@ -584,6 +631,9 @@ export default StyleSheet.create({
   },
 
   //padding horizontal
+  paddingHorizontalMinus16: {
+    paddingHorizontal: scaleWidth(-16),
+  },
   paddingHorizontal4: {
     paddingHorizontal: scaleWidth(4),
   },
@@ -625,6 +675,9 @@ export default StyleSheet.create({
   paddingBottom4: {
     paddingBottom: scaleWidth(4),
   },
+  paddingBottom6: {
+    paddingBottom: scaleWidth(6),
+  },
   paddingBottom8: {
     paddingBottom: scaleWidth(8),
   },
@@ -633,6 +686,9 @@ export default StyleSheet.create({
   },
   paddingBottom16: {
     paddingBottom: scaleWidth(16),
+  },
+  paddingBottom20: {
+    paddingBottom: 20,
   },
   paddingBottom24: {
     paddingBottom: scaleWidth(24),
@@ -677,6 +733,9 @@ export default StyleSheet.create({
   },
   borderRadius10: {
     borderRadius: scaleWidth(10),
+  },
+  borderRadius12: {
+    borderRadius: scaleWidth(12),
   },
   borderRadius16: {
     borderRadius: scaleWidth(16),
@@ -756,6 +815,9 @@ export default StyleSheet.create({
   borderColorPrimary: {
     borderColor: COLOUR.PRIMARY,
   },
+  borderColorSoap: {
+    borderColor: COLOUR.SOAP,
+  },
   borderColorLightPink: {
     borderColor: '#E6D9FF',
   },
@@ -779,6 +841,12 @@ export default StyleSheet.create({
   },
   borderBottomColorLightPink: {
     borderBottomColor: COLOUR.LIGHT_PINK,
+  },
+  borderBottomColorLightPurple: {
+    borderBottomColor: COLOUR.LIGHT_PURPLE,
+  },
+  borderBottomColorDarkPurple: {
+    borderBottomColor: '#493A65',
   },
   borderBottomColorPowderPink: {
     borderBottomColor: COLOUR.POWDER_PINK,
@@ -819,6 +887,10 @@ export default StyleSheet.create({
     width: scaleWidth(40),
     height: scaleWidth(40),
   },
+  HeightWidth44: {
+    width: scaleWidth(44),
+    height: scaleWidth(44),
+  },
   HeightWidth48: {
     width: scaleWidth(48),
     height: scaleWidth(48),
@@ -854,6 +926,9 @@ export default StyleSheet.create({
   },
   Width32: {
     width: scaleWidth(32),
+  },
+  Width37: {
+    width: scaleWidth(37),
   },
   Width40: {
     width: scaleWidth(40),
@@ -893,6 +968,9 @@ export default StyleSheet.create({
   },
   Width188: {
     width: scaleWidth(188),
+  },
+  Width195: {
+    width: scaleWidth(195),
   },
   Width286: {
     width: scaleWidth(286),
@@ -935,6 +1013,9 @@ export default StyleSheet.create({
   },
   Width330: {
     width: scaleWidth(330),
+  },
+  Width340: {
+    width: scaleWidth(340),
   },
 
   //height
@@ -1057,6 +1138,9 @@ export default StyleSheet.create({
   Height168: {
     height: scaleWidth(168),
   },
+  Height172: {
+    height: scaleWidth(172),
+  },
   Height284: {
     height: scaleWidth(284),
   },
@@ -1088,6 +1172,9 @@ export default StyleSheet.create({
   },
   colorBlack: {
     color: COLOUR.BLACK,
+  },
+  colorBrown: {
+    color: COLOUR.BROWN,
   },
   colorPureBlack: {
     color: COLOUR.PURE_BLACK,
@@ -1163,6 +1250,9 @@ export default StyleSheet.create({
   backgroundDarkPurple: {
     backgroundColor: COLOUR.DARK_PURPLE,
   },
+  backgroundLavenderLite: {
+    backgroundColor: COLOUR.LAVENDER_LITE,
+  },
   backgroundJasmineShade: {
     backgroundColor: COLOUR.JASMINE_SHADE,
   },
@@ -1217,6 +1307,9 @@ export default StyleSheet.create({
   backgroundColorBlack: {
     backgroundColor: COLOUR.BLACK,
   },
+  backgroundColorAliceBlue: {
+    backgroundColor: COLOUR.ALICE_BLUE,
+  },
   backgroundColorLightGrey: {
     backgroundColor: COLOUR.LIGHT_GREY,
   },
@@ -1252,6 +1345,9 @@ export default StyleSheet.create({
   },
   backgroundColorLightishGrey: {
     backgroundColor: COLOUR.LIGHTISH_GREY,
+  },
+  backgroundColorMistyRose: {
+    backgroundColor: COLOUR.MISTY_ROSE,
   },
 
   // resize mode
