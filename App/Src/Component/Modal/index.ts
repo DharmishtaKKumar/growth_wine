@@ -10,5 +10,14 @@ import CountryModal from './country';
 import EnableBiometricModal from './enable-biometric';
 import SetBiometric from './set-biometric';
 import CalculateInvestmentModal from './calculate-investment';
+import VerifyOtpModal from './verify-otp-modal';
+import RedeemSuccess from './redeem-success';
 
-export { CountryModal, EnableBiometricModal, SetBiometric, CalculateInvestmentModal };
+export {
+  CountryModal,
+  EnableBiometricModal,
+  SetBiometric,
+  CalculateInvestmentModal,
+  VerifyOtpModal,
+  RedeemSuccess,
+};

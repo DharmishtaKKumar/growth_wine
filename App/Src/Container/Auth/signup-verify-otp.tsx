@@ -124,13 +124,7 @@ const SignUpVerifyOtp: React.FC = () => {
               onSubmit={() => _handleOnOtpSubmit()}
             />
             {/* resend otp */}
-            <View
-              style={[
-                Styles.rowCenter,
-                Styles.marginBottom8,
-                otpError == '' && Styles.marginTopMinus15,
-              ]}
-            >
+            <View style={[Styles.rowCenter, Styles.marginBottom8, Styles.marginTop6]}>
               <Text
                 style={[
                   Styles.poppinsRegular,

@@ -1,0 +1,104 @@
+import { View, Text, Modal, ImageBackground, TouchableOpacity } from 'react-native';
+import React from 'react';
+import { COLORS, Styles } from '../../../Theme';
+import Images from '../../../Assets/Images';
+import Icon from '../../../Assets/icon';
+import { scaleWidth } from '../../../Helper/responsive';
+import { PrimaryButton } from '../Button';
+
+// Define the type of data object
+type RedeemSuccessProps = {
+  show: boolean;
+  errorToast: any;
+  onPress: () => void;
+  onClose: () => void;
+};
+
+const RedeemSuccess: React.FC<RedeemSuccessProps> = (props: RedeemSuccessProps) => {
+  // Function - handle close
+  const _onClose = () => {
+    props.onClose();
+  };
+
+  // Function - on press
+  const _handleOnPress = () => {
+    props.onPress?.();
+  };
+
+  return (
+    <Modal
+      statusBarTranslucent
+      animationType={'fade'}
+      transparent={true}
+      visible={props.show}
+      onRequestClose={() => _onClose()}
+    >
+      <View
+        style={[
+          Styles.flexOne,
+          Styles.alignItemsCenter,
+          Styles.justifyFlexEnd,
+          Styles.backgroundColorModal,
+        ]}
+      >
+        <View
+          style={[
+            Styles.Width352,
+            Styles.padding16,
+            Styles.borderTopLeftRadius24,
+            Styles.borderTopRightRadius24,
+            Styles.backgroundColorWhite,
+          ]}
+        >
+          <ImageBackground
+            source={Images.redeem_success}
+            style={[Styles.Height172, Styles.Width330, Styles.paddingTop16, Styles.alignSelfCenter]}
+          >
+            <TouchableOpacity
+              activeOpacity={0.8}
+              onPress={_onClose}
+              style={[Styles.alignSelfFlexEnd, Styles.marginRight10]}
+            >
+              <Icon name={'close'} size={scaleWidth(16)} color={COLORS.DAVY_GREY} />
+            </TouchableOpacity>
+          </ImageBackground>
+          <View style={[Styles.marginVertical16]}>
+            <Text
+              style={[
+                Styles.poppinsSemiBold,
+                Styles.fontSize14,
+                Styles.lineHeight28,
+                Styles.colorBlack,
+                Styles.textAlignCenter,
+              ]}
+            >
+              Redemption Successful!
+            </Text>
+            <Text
+              style={[
+                Styles.poppinsRegular,
+                Styles.fontSize12,
+                Styles.colorTextGrey,
+                Styles.textAlignCenter,
+              ]}
+            >
+              Your request has been placed. The amount will be credited to your account soon.
+            </Text>
+          </View>
+          <View>
+            <PrimaryButton
+              type={1}
+              loading={false}
+              isDisabled={false}
+              card={false}
+              label="Go back"
+              onPress={_handleOnPress}
+            />
+          </View>
+        </View>
+      </View>
+    </Modal>
+  );
+};
+
+export default RedeemSuccess;

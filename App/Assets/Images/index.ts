@@ -37,6 +37,7 @@ const Images = {
   upgrading: require('./upgrading.png'),
   upgrade_icon: require('./upgrade_icon.png'),
   finger_print_banner: require('./fingerprint-banner.png'),
+  redeem_success: require('./redeem-success.png'),
 
   // Add more image imports here
 };

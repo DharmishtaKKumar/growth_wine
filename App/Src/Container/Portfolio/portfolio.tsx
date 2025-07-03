@@ -6,19 +6,21 @@ import {
   StatusBar,
   FlatList,
   TouchableOpacity,
+  Image,
 } from 'react-native';
 import React, { useEffect, useState } from 'react';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import LinearGradient from 'react-native-linear-gradient';
+import { StackNavigationProp } from '@react-navigation/stack';
+import { useNavigation } from '@react-navigation/native';
+
+// manual import
 import Images from '../../../Assets/Images';
 import { COLORS, Styles } from '../../../Theme';
 import { HomeDashboardCard } from '../../Component/Card';
 import { Tabs } from '../../Component/Tabs';
-import { Image } from 'react-native';
-import LinearGradient from 'react-native-linear-gradient';
 import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
-import { StackNavigationProp } from '@react-navigation/stack';
-import { useNavigation } from '@react-navigation/native';
 
 // define types
 type RootStackParamList = {
@@ -74,6 +76,7 @@ const PORTFOLIO_DATA = [
     returns_amount: '₹1.35 K',
     returns_per: '2.6%',
     xirr_per: '2.67%',
+    is_external: false,
   },
   {
     id: 2,
@@ -86,6 +89,7 @@ const PORTFOLIO_DATA = [
     returns_amount: '₹5.10 L',
     returns_per: '2.6%',
     xirr_per: '1.67%',
+    is_external: false,
   },
   {
     id: 3,
@@ -98,6 +102,7 @@ const PORTFOLIO_DATA = [
     returns_amount: '₹5.10 L',
     returns_per: '2.6%',
     xirr_per: '2.67%',
+    is_external: true,
   },
   {
     id: 4,
@@ -110,6 +115,7 @@ const PORTFOLIO_DATA = [
     returns_amount: '₹14.50 L',
     returns_per: '2.6%',
     xirr_per: '2.67%',
+    is_external: false,
   },
 ];
 
@@ -124,7 +130,7 @@ const Portfolio: React.FC = () => {
   const [selectedTabId, setSelectedTabId] = useState<number>(1);
 
   useEffect(() => {
-    setData(PORTFOLIO_DATA);
+    _handleTab(selectedTab); // or call both tab handlers
   }, []);
 
   const _handleXirr = () => {
@@ -133,22 +139,52 @@ const Portfolio: React.FC = () => {
 
   // Function - handle tab
   function _handleTab(id: number) {
-    if (selectedTab != id) {
+    if (selectedTab !== id) {
       setSelectedTab(id);
     }
-    const selectedTabName = TAB_DATA.find((tab) => tab.id === id)?.name;
-    const filteredFunds =
-      selectedTabName === 'All'
-        ? PORTFOLIO_DATA
-        : PORTFOLIO_DATA.filter((portfolio) => portfolio.type === selectedTabName);
-    setData(filteredFunds);
+
+    const selectedTypeName = TAB_DATA.find((tab) => tab.id === id)?.name;
+
+    let filtered = PORTFOLIO_DATA;
+
+    // Apply internal/external filter
+    if (selectedTabId === 2) {
+      filtered = filtered.filter((item) => item.is_external === false);
+    } else if (selectedTabId === 3) {
+      filtered = filtered.filter((item) => item.is_external === true);
+    }
+
+    // Apply type filter (if not 'All')
+    if (selectedTypeName !== 'All') {
+      filtered = filtered.filter((item) => item.type === selectedTypeName);
+    }
+
+    setData(filtered);
   }
 
   // Function - handle tab
   function _handleTabs(id: number) {
-    if (selectedTabId != id) {
+    if (selectedTabId !== id) {
       setSelectedTabId(id);
     }
+
+    const selectedTypeName = TAB_DATA.find((tab) => tab.id === selectedTab)?.name;
+
+    let filtered = PORTFOLIO_DATA;
+
+    // Apply internal/external filter
+    if (id === 2) {
+      filtered = filtered.filter((item) => item.is_external === false);
+    } else if (id === 3) {
+      filtered = filtered.filter((item) => item.is_external === true);
+    }
+
+    // Apply type filter (if not 'All')
+    if (selectedTypeName !== 'All') {
+      filtered = filtered.filter((item) => item.type === selectedTypeName);
+    }
+
+    setData(filtered);
   }
 
   // Function - handle PortfolioDetail
@@ -266,7 +302,7 @@ const Portfolio: React.FC = () => {
                               Styles.center,
                               Styles.paddingVertical4,
                               Styles.paddingHorizontal12,
-                              Styles.borderRadius36,
+                              Styles.borderRadius32,
                             ]}
                           >
                             <Text
@@ -445,6 +481,22 @@ const Portfolio: React.FC = () => {
                       </Text>
                     </View>
                   </View>
+                </View>
+              );
+            }}
+            ListEmptyComponent={() => {
+              return (
+                <View style={[Styles.center]}>
+                  <Text
+                    style={[
+                      Styles.poppinsMedium,
+                      Styles.fontSize12,
+                      Styles.lineHeight20,
+                      Styles.colorBlack,
+                    ]}
+                  >
+                    No data found
+                  </Text>
                 </View>
               );
             }}

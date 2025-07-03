@@ -10,7 +10,6 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useNavigation } from '@react-navigation/native';
 // import * as LocalAuthentication from 'expo-local-authentication';
 
-import { scaleWidth } from '../../../Helper/responsive';
 import { COLORS, Styles } from '../../../Theme';
 import { AuthBanner } from '../../Component/AuthBanner';
 import OtpInput from '../../Component/FormElements/otp-input';
@@ -240,7 +239,7 @@ const CreatePin: React.FC = () => {
               onSubmit={() => _handleOnOtpSubmit()}
             />
           </View>
-          <View style={{ marginTop: pinError == '' && confirmPinError == '' ? 0 : scaleWidth(10) }}>
+          <View style={[Styles.marginTop12]}>
             <PrimaryButton
               type={1}
               label={'Confirm'}

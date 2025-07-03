@@ -7,18 +7,44 @@
  */
 
 // for converting the numbers to rupees format
-export const _formatToRupees = (val: number | string): string => {
+// export const _formatToRupees = (val: number | string): string => {
+//   if (val === null || val === undefined) return '';
+
+//   const num = Number(String(val).replace(/,/g, '')); // remove commas if present
+
+//   if (isNaN(num)) return ''; // avoid NaN
+
+//   const amount = num.toFixed(0); // avoid decimal
+//   let last_three = amount.slice(-3);
+//   const other_numbers = amount.slice(0, -3);
+
+//   if (other_numbers !== '') last_three = ',' + last_three;
+//   const res = other_numbers.replace(/\B(?=(\d{2})+(?!\d))/g, ',') + last_three;
+//   return res;
+// };
+
+export const _formatToRupees = (val: string | number): string => {
   if (val === null || val === undefined) return '';
+  if (val === '.') return '0.'; // If empty or ".", return "0."
+  console.log('value entered:: ', val);
 
-  const num = Number(String(val).replace(/,/g, '')); // remove commas if present
+  const amount = val.toString();
+  let [integer, decimal] = amount.split('.');
 
-  if (isNaN(num)) return ''; // avoid NaN
+  // Ensure integer is "0" if empty (handles cases like ".5")
+  integer = integer || '0';
 
-  const amount = num.toFixed(0); // avoid decimal
-  let last_three = amount.slice(-3);
-  const other_numbers = amount.slice(0, -3);
+  let last_three = integer.substring(integer.length - 3);
+  const other_numbers = integer.substring(0, integer.length - 3);
 
   if (other_numbers !== '') last_three = ',' + last_three;
-  const res = other_numbers.replace(/\B(?=(\d{2})+(?!\d))/g, ',') + last_three;
-  return res;
+  const formatted = other_numbers.replace(/\B(?=(\d{2})+(?!\d))/g, ',') + last_three;
+
+  // Limit decimal places to 2
+  if (decimal !== undefined) {
+    decimal = decimal.substring(0, 2); // Keep only first 2 decimal digits
+    return `${formatted}.${decimal}`;
+  }
+
+  return formatted;
 };
