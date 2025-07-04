@@ -38,7 +38,6 @@ import { scaleWidth } from '../../../Helper/responsive';
 import { PaymentMethodModal, SuccessModal } from '../../Component/Modal';
 import { StackNavigationProp } from '@react-navigation/stack';
 import Slider from '../../Component/FormElements/slider';
-import constants from '../../../Theme/constants';
 
 // define types
 type RootStackParamList = {
