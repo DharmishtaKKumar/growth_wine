@@ -77,6 +77,9 @@ module.exports = {
           'pharetra',
           'malesuada',
           'hdfc',
+          'upi',
+          'netbanking',
+          'gif',
           'Zerodha',
           'unselected'
         ],

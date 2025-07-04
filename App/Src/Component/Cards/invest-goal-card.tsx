@@ -10,9 +10,7 @@ import React from 'react';
 import { View, Text, TouchableOpacity, Image } from 'react-native';
 
 //manual import
-import { COLORS, Styles } from '../../../Theme';
-import { scaleWidth } from '../../../Helper/responsive';
-import Icon from '../../../Assets/icon';
+import { Styles } from '../../../Theme';
 import Images from '../../../Assets/Images';
 import LinearGradient from 'react-native-linear-gradient';
 

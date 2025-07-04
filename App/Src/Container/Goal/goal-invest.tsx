@@ -34,7 +34,7 @@ import { Tabs } from '../../Component/Tabs';
 import { AmountChip } from '../../Component/Chip';
 import Accordion from 'react-native-collapsible/Accordion';
 import Icon from '../../../Assets/icon';
-import { scaleHeight, scaleWidth } from '../../../Helper/responsive';
+import { scaleWidth } from '../../../Helper/responsive';
 import { PaymentMethodModal, SuccessModal } from '../../Component/Modal';
 import { StackNavigationProp } from '@react-navigation/stack';
 import Slider from '../../Component/FormElements/slider';
@@ -165,7 +165,7 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
   });
   const [paymentMethodModalStatus, setPaymentMethodModalStatus] = useState<boolean>(false);
   const [successModalStatus, setSuccessModalStatus] = useState<boolean>(false);
-  const [selectedPaymentId, setSelectedPaymentId] = useState<number>(1);
+  // const [selectedPaymentId, setSelectedPaymentId] = useState<number>(1);
   const [isSlider, setIsSlider] = useState<boolean>(false);
   const [percentageValue, setPercentageValue] = useState<number>(24);
   const [stepUpAmount, setStepUpAmount] = useState<string>('');
@@ -188,6 +188,10 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
   useEffect(() => {
     setLumpsumAmountError('');
   }, [lumpsumAmount]);
+
+  useEffect(() => {
+    setStepUpAmountError('');
+  }, [stepUpAmount]);
 
   // Function - focus
   const _onFocusAnimation = (val: string) => {
@@ -244,7 +248,7 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
     }
   };
 
-  //Function to handle the paymethod modal
+  //Function to handle the pay method modal
   const _handleCloseModal = () => {
     setPaymentMethodModalStatus(false);
   };
@@ -289,6 +293,8 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
 
   // render header
   const _renderHeader = (content: any, index: number, is_active: boolean, section: any) => {
+    console.log('content:', content);
+
     const isLastItem = index === section.length - 1;
     return (
       <TouchableOpacity
@@ -347,6 +353,8 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
   // render content
   const _renderContent = (content: any, index: number, is_active: boolean, sections: any) => {
     const isLastItem = index === sections.length - 1;
+    console.log('isLastItem:', isLastItem, content, is_active);
+
     return (
       <View>
         <View
@@ -407,7 +415,7 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
             />
           </View>
         ) : (
-          <View style={[Styles.marlginTop16]}>
+          <View>
             <Slider
               min={5}
               max={45}
@@ -711,7 +719,7 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
           <View style={[Styles.paddingTop12, Styles.marginBottom8, Styles.paddingHorizontal16]}>
             <View style={[Styles.row]}>
               <View style={[Styles.flexOne]}>
-                <SipDetail title="First instalment" value="47.80%" />
+                <SipDetail title="First installment" value="47.80%" />
               </View>
               <View style={[Styles.flexOne, Styles.row]}>
                 <SipDetail title="Today" value="03rd of every month" />
@@ -749,7 +757,7 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
         <PaymentMethodModal
           show={paymentMethodModalStatus}
           onClose={() => _handleCloseModal()}
-          onPress={() => setSelectedPaymentId(id)}
+          // onPress={() => setSelectedPaymentId(id)}
           onPrimaryButtonHandle={() => _handleModalPrimaryButton()}
         />
       )}
@@ -758,7 +766,7 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
         <SuccessModal
           show={successModalStatus}
           content={'Payment successful'}
-          message={'Lorem ipsum dolor sit amet consectetur. Euismod quisque tempor at amet quis.'}
+          message={'Payment is successfully done'}
           onClose={() => _handleSuccessModalClose()}
           onPress={() => _handleSuccessPrimary()}
         />

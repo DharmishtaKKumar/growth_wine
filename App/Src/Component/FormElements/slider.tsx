@@ -6,7 +6,7 @@
  *   Version : v1.1
  */
 
-import React, { memo, useEffect } from 'react';
+import React, { useEffect } from 'react';
 import { View, Text, Image } from 'react-native';
 import MultiSlider from '@ptomasroos/react-native-multi-slider';
 
@@ -79,7 +79,6 @@ export default function Slider(props: SliderProps): React.JSX.Element {
             Styles.borderColorGrey,
             props.type == 2 && Styles.backgroundColorWhite,
             Styles.padding8,
-            ,
           ]}
         >
           <Text
