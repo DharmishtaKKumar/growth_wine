@@ -7,10 +7,11 @@
  */
 
 import React from 'react';
-import { View, Text } from 'react-native';
+import { View, Text, Image } from 'react-native';
 import { scaleWidth } from '../../Helper/responsive';
 import Icon from '../../Assets/icon';
 import { COLORS, Styles } from '../../Theme';
+import Images from '../../Assets/Images';
 
 // Define tab element props data object
 type TabElementProps = {
@@ -32,19 +33,30 @@ export default function TabElement(props: TabElementProps): React.JSX.Element {
         marginTop: scaleWidth(26),
       }}
     >
-      {
+      {props.index == 0 ? (
+        <Image
+          source={Images.basket}
+          resizeMode={'contain'}
+          style={{
+            width: scaleWidth(20),
+            height: scaleWidth(20),
+            tintColor: props.isFocused ? COLORS.PRIMARY_COLOR : COLORS.WHITE,
+          }}
+        />
+      ) : (
         <Icon
           name={icons[props.index]}
           size={scaleWidth(20)}
-          color={props.isFocused ? COLORS.PRIMARY_COLOR : COLORS.WHITE}
+          color={props.isFocused ? COLORS.LAVENDER : COLORS.WHITE}
         />
-      }
+      )}
+
       <Text
         style={[
           Styles.poppinsRegular,
           Styles.fontSize12,
           { marginTop: 4 },
-          props.isFocused ? Styles.colorPrimary : Styles.colorWhite,
+          props.isFocused ? Styles.colorLavender : Styles.colorWhite,
         ]}
       >
         {title[props.index]}

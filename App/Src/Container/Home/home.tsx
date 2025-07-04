@@ -190,6 +190,7 @@ const Home: React.FC = () => {
         <ScrollView
           keyboardShouldPersistTaps={'always'}
           bounces={false}
+          overScrollMode="never"
           showsVerticalScrollIndicator={false}
         >
           <RadialGradient
@@ -579,7 +580,7 @@ const Home: React.FC = () => {
             </TouchableOpacity>
           </LinearGradient>
 
-          <View style={[Styles.marginHorizontal16, Styles.marginBottom20, Styles.marginTop20]}>
+          <View style={[Styles.marginHorizontal16, Styles.marginBottom36, Styles.marginTop20]}>
             <LinearGradient
               start={{ x: 0, y: 0 }}
               end={{ x: 0, y: 1 }}

@@ -1,13 +1,22 @@
-import { View, StatusBar, ScrollView } from 'react-native';
+/* File : basket-list.tsx
+ * Description :bakset list screen
+ * Author URI : https://evoqins.com
+ * Integrations :NIL
+ * Version : v1.1
+ */
+
 import React from 'react';
+import { View, StatusBar, ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { COLORS, Styles } from '../../../Theme';
-import { CustomNavBar } from '../../Component/Header';
-import { FlatList } from 'react-native';
-import { BasketCard } from '../../Component/Cards';
-import Images from '../../../Assets/Images';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { useNavigation } from '@react-navigation/native';
+import { FlatList } from 'react-native';
+
+// manual import
+import { COLORS, Styles } from '../../../Theme';
+import { CustomNavBar } from '../../Component/Header';
+import { BasketCard } from '../../Component/Cards';
+import Images from '../../../Assets/Images';
 
 // define types
 type RootStackParamList = {
