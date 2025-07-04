@@ -19,6 +19,7 @@ import { useNavigation } from '@react-navigation/native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StackNavigationProp } from '@react-navigation/stack';
 import RadialGradient from 'react-native-radial-gradient';
+import FastImage from 'react-native-fast-image';
 
 //manual imports
 import { COLORS, Styles } from '../../../Theme';
@@ -26,7 +27,7 @@ import Images from '../../../Assets/Images';
 import { scaleWidth } from '../../../Helper/responsive';
 import Icon from '../../../Assets/icon';
 import LinearGradient from 'react-native-linear-gradient';
-import { BasketCard, InvestGoalCard } from '../../Component/Cards';
+import { AnimationBubble, BasketCard, InvestGoalCard } from '../../Component/Cards';
 import { HomeDashboardCard } from '../../Component/Card';
 import CarouselComponent from '../../Component/Plugins/Carousel/carousel';
 import { Tabs } from '../../Component/Tabs';
@@ -118,6 +119,69 @@ const CHIP_DATA = [
   {
     id: 3,
     name: 'Long Term',
+  },
+];
+
+const basketData = [
+  {
+    name: 'Tax Buster',
+    image: Images.basket_icon,
+    description: 'Designed for risk-takers aiming for higher returns with a long-term horizon.',
+    returnPercentage: '33.71%',
+    returnYear: '3Y',
+    flag: 'Trending',
+    flagImage: Images.fire,
+    bgColor: '#F8F2FF',
+    borderColor: '#DAC4E9',
+    flagColor: '#FFD77B',
+    flagShadow: '#EABF5C',
+    flagTextColor: '#CC5612',
+    isHideFireTag: true,
+  },
+  {
+    name: 'Wealth Builder',
+    image: Images.basket_icon,
+    description: 'Designed for risk-takers aiming for higher returns with a long-term horizon.',
+    returnPercentage: '22.13%',
+    returnYear: '3Y',
+    flag: 'Popular',
+    flagImage: Images.fire,
+    bgColor: '#FFF7F0',
+    borderColor: '#FFDDC1',
+    flagColor: '#FFD700',
+    flagShadow: '#E5C100',
+    flagTextColor: '#B8860B',
+    isHideFireTag: false,
+  },
+  {
+    name: 'Growth Maximizer',
+    image: Images.basket_icon,
+    description: 'Designed for risk-takers aiming for higher returns with a long-term horizon.',
+    returnPercentage: '27.85%',
+    returnYear: '3Y',
+    flag: 'Top Rated',
+    flagImage: Images.fire,
+    bgColor: '#E6F7FF',
+    borderColor: '#B3E0FF',
+    flagColor: '#7FDBFF',
+    flagShadow: '#66CCFF',
+    flagTextColor: '#005580',
+    isHideFireTag: false,
+  },
+  {
+    name: 'Growth Maximizer',
+    image: Images.basket_icon,
+    description: 'Designed for risk-takers aiming for higher returns with a long-term horizon.',
+    returnPercentage: '27.85%',
+    returnYear: '3Y',
+    flag: 'Top Rated',
+    flagImage: Images.fire,
+    bgColor: '#E6F7FF',
+    borderColor: '#B3E0FF',
+    flagColor: '#7FDBFF',
+    flagShadow: '#66CCFF',
+    flagTextColor: '#005580',
+    isHideFireTag: false,
   },
 ];
 
@@ -297,10 +361,7 @@ const Home: React.FC = () => {
               </View>
 
               <View style={[Styles.center, Styles.paddingTop14]}>
-                <Image
-                  source={Images.hdfc_fund}
-                  style={[Styles.HeightWidth40, Styles.borderRadius40]}
-                />
+                <AnimationBubble />
               </View>
 
               <View style={[Styles.paddingTop12, Styles.center]}>
@@ -373,28 +434,40 @@ const Home: React.FC = () => {
                   </TouchableOpacity>
                 </View>
               </View>
-              <View style={Styles.marginBottom16}>
-                <StackCarousel height={250}>
-                  <View style={[Styles.padding16, Styles.marginTop20, Styles.marginBottom16]}>
-                    <BasketCard
-                      name="Tax Buster"
-                      image={Images.basket_icon}
-                      chipData={CHIP_DATA}
-                      isHideFireTag={true}
-                      description="Designed for risk-takers aiming for higher returns with a long-term horizon."
-                      returnPercentage="33.71%"
-                      returnYear="3Y"
-                      flag="Trending"
-                      flagImage={Images.fire}
-                      bgColor="#F8F2FF"
-                      borderColor="#DAC4E9"
-                      flagColor="#FFD77B"
-                      flagShadow="#EABF5C"
-                      flagTextColor="#CC5612"
-                    />
-                  </View>
-                </StackCarousel>
+
+              <View style={[Styles.marginBottom16, Styles.paddingHorizontal16]}>
+                <StackCarousel
+                  data={basketData}
+                  renderItem={({ item }) => (
+                    <View
+                      style={[
+                        Styles.marginTop20,
+                        Styles.marginBottom16,
+                        { width: scaleWidth(306) },
+                        Styles.row,
+                      ]}
+                    >
+                      <BasketCard
+                        name={item.name}
+                        image={item.image}
+                        chipData={CHIP_DATA}
+                        isHideFireTag={item.isHideFireTag}
+                        description={item.description}
+                        returnPercentage={item.returnPercentage}
+                        returnYear={item.returnYear}
+                        flag={item.flag}
+                        flagImage={item.flagImage}
+                        bgColor={item.bgColor}
+                        borderColor={item.borderColor}
+                        flagColor={item.flagColor}
+                        flagShadow={item.flagShadow}
+                        flagTextColor={item.flagTextColor}
+                      />
+                    </View>
+                  )}
+                />
               </View>
+
               {/* add the card  */}
             </LinearGradient>
           </View>
@@ -580,12 +653,19 @@ const Home: React.FC = () => {
             </TouchableOpacity>
           </LinearGradient>
 
-          <View style={[Styles.marginHorizontal16, Styles.marginBottom36, Styles.marginTop20]}>
+          <View
+            style={[
+              Styles.marginHorizontal16,
+              Styles.borderRadius16,
+              Styles.marginBottom20,
+              Styles.marginTop20,
+              { backgroundColor: '#1B1B1B' },
+            ]}
+          >
             <LinearGradient
               start={{ x: 0, y: 0 }}
-              end={{ x: 0, y: 1 }}
-              locations={[0, 0.45, 0.55, 1]}
-              colors={['#000000', '#3A3A38', '#3A3A38', '#000000']}
+              end={{ x: 0, y: 0.35 }}
+              colors={['#1B1B1B', '#20201f']}
               style={[Styles.borderRadius16]}
             >
               <View
@@ -594,6 +674,7 @@ const Home: React.FC = () => {
                   Styles.paddingTop16,
                   Styles.center,
                   Styles.marginTop16,
+                  { marginBottom: 10 },
                 ]}
               >
                 <Text
@@ -643,8 +724,8 @@ const Home: React.FC = () => {
                 </TouchableOpacity>
               </View>
               <View style={[Styles.center]}>
-                <Image
-                  source={Images.rupee_gold}
+                <FastImage
+                  source={Images.rupee_gif}
                   style={[Styles.Width360, Styles.Height168]}
                   resizeMode="contain"
                 />
