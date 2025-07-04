@@ -1,0 +1,204 @@
+import {
+  View,
+  Text,
+  StatusBar,
+  ScrollView,
+  ImageBackground,
+  TouchableOpacity,
+  Image,
+} from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { COLORS, Styles } from '../../../Theme';
+import Images from '../../../Assets/Images';
+import Icon from '../../../Assets/icon';
+import { scaleWidth } from '../../../Helper/responsive';
+import { RouteProp } from '@react-navigation/native';
+import { BasketChip } from '../../Component/Chips';
+import { Tabs } from '../../Component/Tabs';
+
+// Define the type for navigation props
+type BasketDetailRouteProp = RouteProp<any, any>; // Adjust according to your navigation setup
+
+// Define the type for component props
+type BasketDetailRouteProps = {
+  route: BasketDetailRouteProp;
+};
+
+const TAB_DATA = [
+  {
+    id: 1,
+    name: 'Performance',
+  },
+  {
+    id: 2,
+    name: 'Composition',
+  },
+  {
+    id: 3,
+    name: 'About',
+  },
+];
+
+const BasketDetail: React.FC<BasketDetailRouteProps> = (props: BasketDetailRouteProps) => {
+  // useState variables
+  const [data, setData] = useState<any>(props.route.params?.data);
+  const [selectedTab, setSelectedTab] = useState<number>(1);
+
+  useEffect(() => {
+    setData(props.route.params?.data);
+  }, []);
+
+  // Function - handle tab
+  const _handleTab = (id: number) => {
+    setSelectedTab(id);
+  };
+
+  return (
+    <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]} edges={['top']}>
+      <StatusBar barStyle={'light-content'} backgroundColor={COLORS.DARK_PURPLE} />
+      <ScrollView
+        style={[Styles.flexOne]}
+        keyboardShouldPersistTaps={'always'}
+        bounces={false}
+        overScrollMode="never"
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={[Styles.flexGrowOne]}
+      >
+        <ImageBackground source={Images.finger_print} style={[Styles.Width360, Styles.flexOne]}>
+          <TouchableOpacity
+            style={[Styles.alignSelfFlexStart, Styles.marginLeft16, Styles.marginTop16]}
+          >
+            <Icon name="back-arrow" size={scaleWidth(20)} color={COLORS.WHITE} />
+          </TouchableOpacity>
+          <View style={[Styles.padding16, Styles.paddingBottom20]}>
+            <View style={[Styles.marginVertical12, Styles.rowCenter]}>
+              <Image source={data.image} style={[Styles.HeightWidth44, Styles.marginRight8]} />
+              <Text
+                style={[
+                  Styles.poppinsSemiBold,
+                  Styles.fontSize16,
+                  Styles.lineHeight18,
+                  Styles.colorWhite,
+                  Styles.marginTopMinus6,
+                ]}
+              >
+                {data.name}
+              </Text>
+            </View>
+            <View style={[Styles.marginVertical8]}>
+              <View
+                style={[
+                  Styles.paddingHorizontal8,
+                  Styles.paddingVertical12,
+                  Styles.backgroundColorWhite,
+                  Styles.borderRadius12,
+                  Styles.rowSpaceCenter,
+                ]}
+              >
+                <View style={[Styles.alignItemsFlexStart]}>
+                  <Text
+                    style={[
+                      Styles.poppinsMedium,
+                      Styles.fontSize10,
+                      Styles.lineHeight12,
+                      Styles.colorBlack,
+                    ]}
+                  >
+                    Risk
+                  </Text>
+                  <View style={[Styles.rowCenter]}>
+                    <Image
+                      source={Images.risk_meter_low}
+                      style={[
+                        Styles.Height15,
+                        Styles.Width37,
+                        Styles.marginTop2,
+                        Styles.marginRight4,
+                      ]}
+                    />
+                    <Text
+                      style={[
+                        Styles.poppinsRegular,
+                        Styles.fontSize12,
+                        Styles.lineHeight16,
+                        Styles.colorBlack,
+                        Styles.paddingTop4,
+                      ]}
+                    >
+                      Low
+                    </Text>
+                  </View>
+                </View>
+
+                <View style={[Styles.alignItemsCenter]}>
+                  <Text
+                    style={[
+                      Styles.poppinsMedium,
+                      Styles.fontSize10,
+                      Styles.lineHeight12,
+                      Styles.colorBlack,
+                    ]}
+                  >
+                    3Y returns
+                  </Text>
+                  <Text
+                    style={[
+                      Styles.poppinsSemiBold,
+                      Styles.fontSize16,
+                      Styles.lineHeight20,
+                      Styles.colorGreen,
+                      Styles.marginTop2,
+                    ]}
+                  >
+                    33.71%
+                  </Text>
+                </View>
+
+                <View style={[Styles.alignItemsFlexEnd]}>
+                  <Text
+                    style={[
+                      Styles.poppinsMedium,
+                      Styles.fontSize10,
+                      Styles.lineHeight12,
+                      Styles.colorBlack,
+                    ]}
+                  >
+                    Min. investment
+                  </Text>
+                  <Text
+                    style={[
+                      Styles.poppinsSemiBold,
+                      Styles.fontSize16,
+                      Styles.lineHeight20,
+                      Styles.colorBlack,
+                      Styles.marginTop2,
+                    ]}
+                  >
+                    ₹7,800
+                  </Text>
+                </View>
+              </View>
+            </View>
+            <View style={[Styles.marginTop8]}>
+              <BasketChip data={data.properties} />
+            </View>
+          </View>
+          <View
+            style={[
+              Styles.backgroundColorWhite,
+              Styles.paddingVertical8,
+              Styles.flexOne,
+              Styles.borderTopLeftRadius16,
+              Styles.borderTopRightRadius16,
+            ]}
+          >
+            <Tabs type={3} data={TAB_DATA} selectedId={selectedTab} onSelect={_handleTab} />
+          </View>
+        </ImageBackground>
+      </ScrollView>
+    </SafeAreaView>
+  );
+};
+
+export default BasketDetail;

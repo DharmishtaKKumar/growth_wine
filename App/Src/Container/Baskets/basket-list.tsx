@@ -1,0 +1,206 @@
+import { View, StatusBar, ScrollView } from 'react-native';
+import React from 'react';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { COLORS, Styles } from '../../../Theme';
+import { CustomNavBar } from '../../Component/Header';
+import { FlatList } from 'react-native';
+import { BasketCard } from '../../Component/Cards';
+import Images from '../../../Assets/Images';
+import { StackNavigationProp } from '@react-navigation/stack';
+import { useNavigation } from '@react-navigation/native';
+
+// define types
+type RootStackParamList = {
+  'basket-detail': { data: any };
+};
+
+// define navigation type
+type NavigationType = StackNavigationProp<RootStackParamList>;
+
+const BASKET_LIST = [
+  {
+    id: 1,
+    name: 'Tax Buster',
+    image: Images.basket_icon,
+    description: 'Designed for risk-takers aiming for higher returns with a long-term horizon.',
+    returns_percentage: '33.71%',
+    return_year: '3Y',
+    is_flag: true,
+    flag: 'Trending',
+    flag_image: Images.fire,
+    background_color: '#F8F2FF',
+    border_color: '#DAC4E9',
+    flag_color: '#FFD77B',
+    flag_shadow_color: '#EABF5C',
+    flag_text_color: '#CC5612',
+    properties: [
+      {
+        id: 1,
+        name: 'Tax saver',
+      },
+      {
+        id: 2,
+        name: 'Steady Returns',
+      },
+      {
+        id: 3,
+        name: 'Long Term',
+      },
+    ],
+  },
+  {
+    id: 2,
+    name: 'Slow & Sure',
+    image: Images.portfolio_1,
+    description:
+      'Built for consistent monthly investments to help you stay on track with your goals.',
+    returns_percentage: '31.44%',
+    return_year: '3Y',
+    is_flag: true,
+    flag: 'Featured',
+    flag_image: Images.star,
+    background_color: '#F0F6FF',
+    border_color: '#CFD2ED',
+    flag_color: '#7BA2FF',
+    flag_shadow_color: '#5C82EA',
+    flag_text_color: '#E9F0FF',
+    properties: [
+      {
+        id: 1,
+        name: 'Low Risk',
+      },
+      {
+        id: 2,
+        name: 'SIP-Ready',
+      },
+      {
+        id: 3,
+        name: 'Stress Free',
+      },
+    ],
+  },
+  {
+    id: 3,
+    name: 'Smart investment',
+    image: Images.basket_icon,
+    description:
+      'Lorem ipsum dolor sit amet consectetur. Neque turpis pellentesque at pharetra malesuada.',
+    returns_percentage: '36.44%',
+    return_year: '3Y',
+    is_flag: true,
+    flag: 'Must have',
+    flag_image: Images.verify,
+    background_color: '#EEFFFA',
+    border_color: '#D1EBE1',
+    flag_color: '#13C993',
+    flag_shadow_color: '#12B181',
+    flag_text_color: '#E9F0FF',
+    properties: [
+      {
+        id: 1,
+        name: 'Growth Focused',
+      },
+      {
+        id: 2,
+        name: 'Smart Picks',
+      },
+      {
+        id: 3,
+        name: 'Wealth Builder',
+      },
+    ],
+  },
+  {
+    id: 4,
+    name: 'Easy Climb',
+    image: Images.portfolio_1,
+    description:
+      'Prioritizes safety and stable returns — ideal for cautious investors or short-term goals.',
+    returns_percentage: '23.14%',
+    return_year: '3Y',
+    is_flag: false,
+    flag: '',
+    background_color: '#FEFFF2',
+    border_color: '#E7E9C4',
+    flag_color: '',
+    flag_shadow_color: '',
+    properties: [
+      {
+        id: 1,
+        name: 'Low Risk',
+      },
+      {
+        id: 2,
+        name: 'Conservative',
+      },
+      {
+        id: 3,
+        name: 'Capital Protection',
+      },
+    ],
+  },
+];
+
+const BasketList: React.FC = () => {
+  // useNavigation
+  const navigation = useNavigation<NavigationType>();
+
+  // useState variable
+  // const [data, setData] = useState(BASKET_LIST);
+
+  // Function - handle view basket
+  const _handleViewBasket = (item: any) => {
+    navigation.navigate('basket-detail', { data: item });
+  };
+
+  return (
+    <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]} edges={['top']}>
+      <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.WHITE} />
+      <ScrollView
+        style={[Styles.flexOne, Styles.padding16]}
+        keyboardShouldPersistTaps={'always'}
+        bounces={false}
+        overScrollMode="never"
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={[Styles.flexGrowOne]}
+      >
+        <CustomNavBar navigationEnabled={false} title="Invest in basket" />
+        {/* <BasketCard /> */}
+        <FlatList
+          data={BASKET_LIST}
+          bounces={false}
+          overScrollMode="never"
+          keyboardShouldPersistTaps="always"
+          showsVerticalScrollIndicator={false}
+          keyExtractor={(item, index) => `key-${index}`}
+          contentContainerStyle={[Styles.marginBottom16]}
+          renderItem={({ item }) => {
+            return (
+              <View style={[]}>
+                <BasketCard
+                  name={item.name}
+                  image={item.image}
+                  description={item.description}
+                  isHideFireTag={item.is_flag}
+                  flag={item.flag}
+                  flagImage={item.flag_image}
+                  returnPercentage={item.returns_percentage}
+                  returnYear={item.return_year}
+                  chipData={item.properties}
+                  bgColor={item.background_color}
+                  borderColor={item.border_color}
+                  flagColor={item.flag_color}
+                  flagShadow={item.flag_shadow_color}
+                  flagTextColor={item.flag_text_color}
+                  onPress={() => _handleViewBasket(item)}
+                />
+              </View>
+            );
+          }}
+        />
+      </ScrollView>
+    </SafeAreaView>
+  );
+};
+
+export default BasketList;
