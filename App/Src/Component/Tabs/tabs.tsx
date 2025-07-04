@@ -66,6 +66,39 @@ const Tabs: React.FC<CustomTabProp> = (props: CustomTabProp) => {
           ],
         };
       case 3:
+        return {
+          container: [
+            Styles.paddingTop6,
+            // Styles.backgroundColorGrey,
+            // Styles.paddingHorizontal8,
+            Styles.alignItemsCenter,
+            !isLastItem && Styles.marginRight8,
+          ],
+          text: [
+            isSelected ? Styles.poppinsSemiBold : Styles.poppinsRegular,
+            Styles.fontSize12,
+            Styles.lineHeight24,
+            Styles.paddingHorizontal8,
+            Styles.paddingBottom4,
+            Styles.textAlignCenter,
+            Styles.colorBlack,
+          ],
+        };
+      case 4:
+        return {
+          container: [
+            Styles.paddingVertical6,
+            // Styles.backgroundColorGrey,
+            Styles.paddingHorizontal8,
+            !isLastItem && Styles.marginRight8,
+          ],
+          text: [
+            isSelected ? Styles.poppinsSemiBold : Styles.poppinsRegular,
+            Styles.fontSize12,
+            Styles.lineHeight24,
+            Styles.colorBlack,
+          ],
+        };
       case 1:
       default:
         return {
@@ -86,7 +119,13 @@ const Tabs: React.FC<CustomTabProp> = (props: CustomTabProp) => {
     }
   };
   return (
-    <View>
+    <View
+      style={[
+        (props.type == 2 || props.type == 3) && Styles.borderBottomWidth1,
+        props.type == 3 && Styles.marginHorizontal16,
+        props.type == 3 ? Styles.borderBottomColorLightPurple : Styles.borderBottomColorDarkPurple,
+      ]}
+    >
       <FlatList
         data={data ?? []}
         ref={flatListRef}
@@ -119,7 +158,7 @@ const Tabs: React.FC<CustomTabProp> = (props: CustomTabProp) => {
             >
               <View>
                 <Text style={text}>{item.name}</Text>
-                {props.type == 2 && isSelected && (
+                {(props.type == 2 || props.type == 4) && isSelected && (
                   <View
                     style={[
                       Styles.Height3,

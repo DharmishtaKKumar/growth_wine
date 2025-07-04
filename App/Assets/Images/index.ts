@@ -42,6 +42,9 @@ const Images = {
   verify: require('./verify.png'),
   basket_coins: require('./basket-coins.png'),
   risk_meter_low: require('./risk-meter-low.png'),
+  balanced_edges: require('./balanced_edges.png'),
+  low: require('./low.png'),
+  high: require('./high.png'),
 
   // Add more image imports here
 };

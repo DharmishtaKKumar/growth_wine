@@ -41,9 +41,16 @@ import {
 import { Home } from '../Src/Container/Home';
 import { Onboarding, Test } from '../Src/Container/Introduction';
 import { scaleWidth } from '../Helper/responsive';
-import { GoalDetail, GoalInvestmentDetail, GoalListing, House } from '../Src/Container/Goal';
 import { Portfolio, PortfolioDetail, Redeem } from '../Src/Container/Portfolio';
 import { BasketDetail, BasketList } from '../Src/Container/Baskets';
+import {
+  GoalBasketDetail,
+  GoalDetail,
+  GoalInvest,
+  GoalInvestmentDetail,
+  GoalListing,
+  House,
+} from '../Src/Container/Goal';
 
 // screen import
 // navigation variable
@@ -291,6 +298,22 @@ function SignIn() {
       <Stack.Screen
         name="goal-investment-detail"
         component={GoalInvestmentDetail}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="goal-invest"
+        component={GoalInvest}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="goal-basket-detail"
+        component={GoalBasketDetail}
         options={{
           headerShown: false,
           ...TransitionPresets.SlideFromRightIOS,
