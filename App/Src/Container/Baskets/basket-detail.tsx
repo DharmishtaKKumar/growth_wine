@@ -1,3 +1,10 @@
+/* File : basket-detail.tsx
+ * Description :bakset detail screen
+ * Author URI : https://evoqins.com
+ * Integrations :NIL
+ * Version : v1.1
+ */
+import React, { useEffect, useRef, useState } from 'react';
 import {
   View,
   Text,
@@ -6,9 +13,11 @@ import {
   ImageBackground,
   TouchableOpacity,
   Image,
+  Dimensions,
 } from 'react-native';
-import React, { useEffect, useState } from 'react';
 import { SafeAreaView } from 'react-native-safe-area-context';
+
+// manual import
 import { COLORS, Styles } from '../../../Theme';
 import Images from '../../../Assets/Images';
 import Icon from '../../../Assets/icon';
@@ -16,6 +25,9 @@ import { scaleWidth } from '../../../Helper/responsive';
 import { RouteProp } from '@react-navigation/native';
 import { BasketChip } from '../../Component/Chips';
 import { Tabs } from '../../Component/Tabs';
+import { PrimaryButton } from '../../Component/Button';
+import { AboutBasket, BasketComposition } from '../../Component/Others';
+import { AreaChart } from '../../Component/Chart';
 
 // Define the type for navigation props
 type BasketDetailRouteProp = RouteProp<any, any>; // Adjust according to your navigation setup
@@ -40,10 +52,71 @@ const TAB_DATA = [
   },
 ];
 
+const BASKET_COMPOSITION = [
+  {
+    id: 1,
+    label: 'Equity',
+    value: 63.5,
+    color: '#7940E7',
+    funds: [
+      {
+        id: 1,
+        image: Images.fund_2,
+        name: 'Parag Parikh Flexi Cap Fund Direct Growth',
+        amount: '₹2,500',
+      },
+      {
+        id: 2,
+        image: Images.fund_1,
+        name: 'Zerodha Nifty 1D Rate Liquid ETF',
+        amount: '₹1,200',
+      },
+    ],
+  },
+  {
+    id: 2,
+    label: 'Debt',
+    value: 24.5,
+    color: '#4A3AFF',
+    funds: [
+      {
+        id: 1,
+        image: Images.fund_1,
+        name: 'Zerodha Nifty 1D Rate Liquid ETF',
+        amount: '₹1,200',
+      },
+      {
+        id: 2,
+        image: Images.fund_2,
+        name: 'UTI Nifty200 Momentum 30 Index Fund Direct Growth',
+        amount: '₹2,500',
+      },
+    ],
+  },
+  {
+    id: 3,
+    label: 'Others',
+    value: 12.3,
+    color: '#B89CFA',
+    funds: [
+      {
+        id: 1,
+        image: Images.fund_1,
+        name: 'Zerodha Nifty 1D Rate Liquid ETF',
+        amount: '₹1,200',
+      },
+    ],
+  },
+];
+
 const BasketDetail: React.FC<BasketDetailRouteProps> = (props: BasketDetailRouteProps) => {
+  // useRef variable
+  const scrollRef = useRef<ScrollView>(null);
+
   // useState variables
   const [data, setData] = useState<any>(props.route.params?.data);
   const [selectedTab, setSelectedTab] = useState<number>(1);
+  const [activeSections, setActiveSections] = useState<any>([]);
 
   useEffect(() => {
     setData(props.route.params?.data);
@@ -54,24 +127,44 @@ const BasketDetail: React.FC<BasketDetailRouteProps> = (props: BasketDetailRoute
     setSelectedTab(id);
   };
 
+  // Function - handle accordion scroll
+  const _handleAccordion = (index: number, is_active: boolean) => {
+    if (is_active == false) {
+      setActiveSections([index]);
+      const height = Dimensions.get('window').height;
+      const scroll_height = height * 2;
+      // programmatically scrolling the scroll view to avoid flickering
+      scrollRef.current.scrollTo({ y: scroll_height, animated: true });
+    } else {
+      setActiveSections([]);
+    }
+  };
+
+  // Function - handle lumpsum
+  const _handleLumpsum = () => {};
+
+  // Function - handle sip
+  const _handleSip = () => {};
+
   return (
     <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]} edges={['top']}>
       <StatusBar barStyle={'light-content'} backgroundColor={COLORS.DARK_PURPLE} />
-      <ScrollView
-        style={[Styles.flexOne]}
-        keyboardShouldPersistTaps={'always'}
-        bounces={false}
-        overScrollMode="never"
-        showsVerticalScrollIndicator={false}
-        contentContainerStyle={[Styles.flexGrowOne]}
-      >
-        <ImageBackground source={Images.finger_print} style={[Styles.Width360, Styles.flexOne]}>
+      <ImageBackground source={Images.finger_print} style={[Styles.Width360, Styles.flexOne]}>
+        <ScrollView
+          ref={scrollRef}
+          style={[Styles.flexOne]}
+          keyboardShouldPersistTaps={'always'}
+          bounces={false}
+          overScrollMode="never"
+          showsVerticalScrollIndicator={false}
+          contentContainerStyle={[Styles.flexGrowOne]}
+        >
           <TouchableOpacity
             style={[Styles.alignSelfFlexStart, Styles.marginLeft16, Styles.marginTop16]}
           >
             <Icon name="back-arrow" size={scaleWidth(20)} color={COLORS.WHITE} />
           </TouchableOpacity>
-          <View style={[Styles.padding16, Styles.paddingBottom20]}>
+          <View style={[Styles.paddingHorizontal16, Styles.paddingBottom20]}>
             <View style={[Styles.marginVertical12, Styles.rowCenter]}>
               <Image source={data.image} style={[Styles.HeightWidth44, Styles.marginRight8]} />
               <Text
@@ -119,7 +212,7 @@ const BasketDetail: React.FC<BasketDetailRouteProps> = (props: BasketDetailRoute
                     />
                     <Text
                       style={[
-                        Styles.poppinsRegular,
+                        Styles.poppinsSemiBold,
                         Styles.fontSize12,
                         Styles.lineHeight16,
                         Styles.colorBlack,
@@ -193,10 +286,78 @@ const BasketDetail: React.FC<BasketDetailRouteProps> = (props: BasketDetailRoute
               Styles.borderTopRightRadius16,
             ]}
           >
-            <Tabs type={3} data={TAB_DATA} selectedId={selectedTab} onSelect={_handleTab} />
+            <ScrollView>
+              <Tabs type={3} data={TAB_DATA} selectedId={selectedTab} onSelect={_handleTab} />
+
+              {selectedTab == 1 ? (
+                <View>
+                  <AreaChart />
+                </View>
+              ) : selectedTab == 2 ? (
+                <>
+                  {/* Basket Composition */}
+                  <View style={[Styles.margin16]}>
+                    <Text
+                      style={[
+                        Styles.poppinsSemiBold,
+                        Styles.fontSize12,
+                        Styles.lineHeight20,
+                        Styles.colorBlack,
+                        Styles.marginBottom4,
+                      ]}
+                    >
+                      Basket composition
+                    </Text>
+                    <BasketComposition
+                      data={BASKET_COMPOSITION}
+                      activeSections={activeSections}
+                      onPress={_handleAccordion}
+                    />
+                  </View>
+                </>
+              ) : (
+                <>
+                  {/* Basket About */}
+                  <AboutBasket />
+                </>
+              )}
+            </ScrollView>
+
+            <View
+              style={[
+                Styles.rowCenter,
+                Styles.marginHorizontal12,
+                Styles.paddingVertical12,
+                Styles.paddingHorizontal16,
+                Styles.backgroundColorWhitishBlue,
+                Styles.borderRadius72,
+                Styles.marginBottom16,
+              ]}
+            >
+              <View style={[Styles.flexOne, Styles.marginRight4]}>
+                <PrimaryButton
+                  type={2}
+                  loading={false}
+                  isDisabled={false}
+                  card={false}
+                  label="Lumpsum"
+                  onPress={_handleLumpsum}
+                />
+              </View>
+              <View style={[Styles.flexOne, Styles.marginLeft4]}>
+                <PrimaryButton
+                  type={1}
+                  loading={false}
+                  isDisabled={false}
+                  card={false}
+                  label="Sip"
+                  onPress={_handleSip}
+                />
+              </View>
+            </View>
           </View>
-        </ImageBackground>
-      </ScrollView>
+        </ScrollView>
+      </ImageBackground>
     </SafeAreaView>
   );
 };

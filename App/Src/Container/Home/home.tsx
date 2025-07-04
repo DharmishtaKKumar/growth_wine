@@ -254,6 +254,7 @@ const Home: React.FC = () => {
         <ScrollView
           keyboardShouldPersistTaps={'always'}
           bounces={false}
+          overScrollMode="never"
           showsVerticalScrollIndicator={false}
         >
           <RadialGradient

@@ -48,6 +48,7 @@ const Tabs: React.FC<CustomTabProp> = (props: CustomTabProp) => {
 
   const getTabStyles = (itemId: number, index: number) => {
     const isSelected = selectedId === itemId;
+    const isFirstItem = index === 0;
     const isLastItem = index === data.length - 1;
     switch (props.type) {
       case 2:
@@ -69,18 +70,16 @@ const Tabs: React.FC<CustomTabProp> = (props: CustomTabProp) => {
         return {
           container: [
             Styles.paddingTop6,
-            // Styles.backgroundColorGrey,
-            // Styles.paddingHorizontal8,
-            Styles.alignItemsCenter,
-            !isLastItem && Styles.marginRight8,
+            isFirstItem
+              ? Styles.marginRight8
+              : isLastItem
+              ? Styles.marginLeft8
+              : Styles.marginHorizontal6,
           ],
           text: [
             isSelected ? Styles.poppinsSemiBold : Styles.poppinsRegular,
             Styles.fontSize12,
             Styles.lineHeight24,
-            Styles.paddingHorizontal8,
-            Styles.paddingBottom4,
-            Styles.textAlignCenter,
             Styles.colorBlack,
           ],
         };
@@ -158,7 +157,7 @@ const Tabs: React.FC<CustomTabProp> = (props: CustomTabProp) => {
             >
               <View>
                 <Text style={text}>{item.name}</Text>
-                {(props.type == 2 || props.type == 4) && isSelected && (
+                {(props.type == 2 || props.type == 3 || props.type == 4) && isSelected && (
                   <View
                     style={[
                       Styles.Height3,
