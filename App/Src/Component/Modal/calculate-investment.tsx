@@ -6,11 +6,12 @@
  *   Version : v1.1
  */
 import React from 'react';
-import { Image, Modal, Text, TouchableOpacity, View } from 'react-native';
+import { Modal, Text, TouchableOpacity, View } from 'react-native';
 import { COLORS, Styles } from '../../../Theme';
 import Images from '../../../Assets/Images';
 import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
+import FastImage from 'react-native-fast-image';
 
 // props
 type SetBiometricProp = {
@@ -59,7 +60,7 @@ const CalculateInvestmentModal: React.FC<SetBiometricProp> = (props: SetBiometri
               style={[Styles.alignSelfFlexEnd]}
             />
           </TouchableOpacity>
-          <Image
+          <FastImage
             source={Images.processing}
             style={[
               Styles.Height142,

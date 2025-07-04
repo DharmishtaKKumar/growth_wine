@@ -135,9 +135,11 @@ const GoalDetail: React.FC<GoalDetailRouteProps> = (props: GoalDetailRouteProps)
       return false;
     }
     if (isToggleYes == false) {
-      setOneTimeAmountError('Please enter the amount');
-      oneTimeAmountRef.current?.focus();
-      return false;
+      if (oneTimeAmount.length == 0) {
+        setOneTimeAmountError('Please enter the amount');
+        oneTimeAmountRef.current?.focus();
+        return false;
+      }
     }
     return true;
   };
