@@ -857,6 +857,9 @@ export default StyleSheet.create({
   borderColorChineseWhite: {
     borderColor: COLOUR.CHINESE_WHITE,
   },
+    borderColorErrorRed: {
+    borderColor: COLOUR.ERROR_RED,
+  },
 
   // height width
   HeightWidth6: {

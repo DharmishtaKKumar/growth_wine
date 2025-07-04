@@ -34,6 +34,8 @@ import { RouteProp } from '@react-navigation/native';
 import { Tabs } from '../../Component/Tabs';
 import { AmountChip } from '../../Component/Chip';
 import Accordion from 'react-native-collapsible/Accordion';
+import Icon from '../../../Assets/icon';
+import { scaleHeight, scaleWidth } from '../../../Helper/responsive';
 
 // Define the parameter types for each screen in the stack
 type GoalDetailListParamList = RouteProp<any, any>;
@@ -155,19 +157,6 @@ const GoalInvest: React.FC<GoalDetailRouteProps> = (props: GoalDetailRouteProps)
     return true;
   };
 
-  // Function - handle accordion scroll
-  const _handleAccordion = (index: number, is_active: boolean) => {
-    if (is_active == false) {
-      setActiveSections([index]);
-      const height = Dimensions.get('window').height;
-      const scroll_height = height * 2;
-      // programmatically scrolling the scroll view to avoid flickering
-      scrollRef.current.scrollTo({ y: scroll_height, animated: true });
-    } else {
-      setActiveSections([]);
-    }
-  };
-
   //Function to handle continue
   const _handleContinue = () => {
     const is_valid = _validation();
@@ -188,35 +177,48 @@ const GoalInvest: React.FC<GoalDetailRouteProps> = (props: GoalDetailRouteProps)
     }
   };
 
+  // Function - handle accordion scroll
+  const _handleAccordion = (index: number, is_active: boolean) => {
+    if (is_active == false) {
+      setActiveSections([index]);
+      const height = Dimensions.get('window').height;
+      const scroll_height = height * 2;
+      // programmatically scrolling the scroll view to avoid flickering
+      scrollRef.current.scrollTo({ y: scroll_height, animated: true });
+    } else {
+      setActiveSections([]);
+    }
+  };
+
   // render header
-  const _renderHeader = (index: number, is_active: boolean) => {
-    // const isLastItem = index === section.length - 1;
+  const _renderHeader = (content: any, index: number, is_active: boolean, section: any) => {
+    const isLastItem = index === section.length - 1;
     return (
       <TouchableOpacity
         activeOpacity={0.8}
-        style={[Styles.flexOne]}
+        style={[Styles.row, Styles.paddingTop16, Styles.spaceBetween, Styles.alignItemsCenter]}
         onPress={() => _handleAccordion(index, is_active)}
       >
-        <View style={[Styles.rowCenter, Styles.spaceBetween, Styles.marginTop16]}>
-          <Text
-            style={[
-              Styles.poppinsMedium,
-              Styles.fontSize14,
-              Styles.lineHeight20,
-              Styles.colorBlack,
-              Styles.marginRight2,
-            ]}
-          >
-            Step-up SIP
-          </Text>
+        <Text
+          style={[Styles.poppinsMedium, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack]}
+        >
+          Step-up SIP
+        </Text>
 
+        <View
+          style={[
+            Styles.rowSpaceCenter,
+            !isLastItem && !is_active && Styles.borderBottomWidth1,
+            !isLastItem && !is_active && Styles.borderBottomColorPowderPink,
+          ]}
+        >
           <View
             style={[
               Styles.borderRadius32,
               Styles.borderWidth1,
               Styles.paddingVertical4,
               Styles.paddingHorizontal12,
-              Styles.borderColorPrimary,
+              is_active == true ? Styles.borderColorErrorRed : Styles.borderColorPrimary,
               Styles.backgroundColorWhite,
             ]}
           >
@@ -226,10 +228,10 @@ const GoalInvest: React.FC<GoalDetailRouteProps> = (props: GoalDetailRouteProps)
                 Styles.poppinsRegular,
                 Styles.fontSize12,
                 Styles.lineHeight16,
-                Styles.colorPrimary,
+                is_active == true ? Styles.colorErrorRed : Styles.colorPrimary,
               ]}
             >
-              Add
+              {is_active == true ? 'Remove' : 'Add'}
             </Text>
           </View>
         </View>
@@ -243,69 +245,61 @@ const GoalInvest: React.FC<GoalDetailRouteProps> = (props: GoalDetailRouteProps)
     return (
       <View
         style={[
-          !isLastItem && is_active && Styles.borderBottomWidth1,
-          !isLastItem && is_active && Styles.borderBottomColorPowderPink,
+          Styles.borderRadius32,
+          Styles.borderWidth1,
+          Styles.paddingVertical4,
+          Styles.paddingHorizontal8,
+          Styles.borderColorPrimary,
+          Styles.backgroundColorWhite,
         ]}
       >
-        <FlatList
-          data={content.funds}
-          bounces={false}
-          overScrollMode={'never'}
-          keyboardShouldPersistTaps="always"
-          showsVerticalScrollIndicator={false}
-          style={[Styles.flexGrowOne]}
-          keyExtractor={(item, i) => `key-${i}`}
-          renderItem={({ item }) => {
-            return (
-              <View
-                style={[
-                  Styles.rowSpaceCenter,
-                  Styles.paddingHorizontal8,
-                  Styles.paddingVertical12,
-                  Styles.backgroundColorPowderPink,
-                  !isLastItem && Styles.marginBottom12,
-                  Styles.borderRadius8,
-                ]}
-              >
-                <View style={[Styles.rowCenter]}>
-                  <Image
-                    source={item.image}
-                    style={[
-                      Styles.Height32,
-                      Styles.Width32,
-                      Styles.borderRadius48,
-                      Styles.marginRight8,
-                    ]}
-                  />
-                  <Text
-                    style={[
-                      Styles.poppinsRegular,
-                      Styles.fontSize12,
-                      Styles.lineHeight16,
-                      Styles.colorBlack,
-                      Styles.Width188,
-                    ]}
-                  >
-                    {item.name}
-                  </Text>
-                </View>
-                <Text
-                  style={[
-                    Styles.poppinsMedium,
-                    Styles.fontSize12,
-                    Styles.lineHeight16,
-                    Styles.colorBlack,
-                  ]}
-                >
-                  {item.amount}
-                </Text>
-              </View>
-            );
-          }}
-        />
+        <Text
+          numberOfLines={1}
+          style={[
+            Styles.poppinsRegular,
+            Styles.fontSize12,
+            Styles.lineHeight16,
+            Styles.colorPrimary,
+          ]}
+        >
+          Percentage (%)
+        </Text>
       </View>
     );
   };
+
+
+  //IN-LINE Component
+  const SipDetail: React.FC<{
+    title: string;
+    value: string;
+    icon: boolean;
+    type: number;
+  }> = ({ title, value, icon, type }) => {
+    return (
+      <View>
+        <Text
+          style={[Styles.fontSize10, Styles.lineHeight12, Styles.colorBlack, Styles.poppinsMedium]}
+        >
+          {title}
+        </Text>
+        <View style={[Styles.row, Styles.alignItemsCenter]}>
+          {icon == true && <Icon name={'rupee'} size={scaleHeight(11)} color={COLORS.BLACK} />}
+          <Text
+            style={[
+              Styles.fontSize14,
+              Styles.lineHeight20,
+              type == 1 ? Styles.colorSuccessGreen : Styles.colorBlack,
+              Styles.poppinsSemiBold,
+            ]}
+          >
+            {value}
+          </Text>
+        </View>
+      </View>
+    );
+  };
+
 
   return (
     <SafeAreaView
@@ -529,11 +523,21 @@ const GoalInvest: React.FC<GoalDetailRouteProps> = (props: GoalDetailRouteProps)
 
       <View
         style={[
-          Styles.backgroundColorWhitishBlue,
+          // Styles.backgroundColorWhitishBlue,
+          Styles.backgroundColorBlack,
           Styles.marginHorizontal16,
           Styles.borderRadius16,
         ]}
       >
+        <View></View>
+        {/* <View style={[Styles.flexTlwo]}>
+              <View style={[Styles.flexOkne]}>
+                        <SipDetail title="5Y returns" value="47.80%" type={1} />
+          </View>
+          <View style={[Styles.flkexOne]}>
+            <Text>sdcjdskcn</Text>
+          </View>
+        </View> */}
         <View style={[Styles.paddingHorizontal16]}>
           <PrimaryButton
             label="See my investment plan"
