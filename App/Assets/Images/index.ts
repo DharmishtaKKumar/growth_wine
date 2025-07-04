@@ -49,6 +49,7 @@ const Images = {
   net_banking: require('./netbanking.png'),
   processing: require('./processing.gif'),
   note_icon: require('./note_icon.png'),
+  rupee_gif: require('./rupee.gif'),
 
   // Add more image imports here
 };

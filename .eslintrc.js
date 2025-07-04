@@ -81,7 +81,8 @@ module.exports = {
           'netbanking',
           'gif',
           'Zerodha',
-          'unselected'
+          'unselected',
+          'gif'
         ],
         skipIfMatch: ['^[-\\w]+/[-\\w.]+$', '^http://[^s]*'],
         minLength: 3,

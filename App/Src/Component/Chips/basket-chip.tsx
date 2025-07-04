@@ -49,11 +49,12 @@ const BasketChip: React.FC<BasketChipProps> = (props: BasketChipProps) => {
             >
               <View
                 style={[
-                  Styles.flexOne,
+                  //Styles.flexOne,
                   Styles.backgroundColorWhite,
                   Styles.borderRadius48,
                   Styles.paddingHorizontal6,
                   Styles.paddingVertical2,
+                  Styles.Height16,
                 ]}
               >
                 <Text
