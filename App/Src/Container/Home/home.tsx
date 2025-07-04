@@ -106,6 +106,21 @@ const FUNDS = [
   },
 ];
 
+const CHIP_DATA = [
+  {
+    id: 1,
+    name: 'Tax saver',
+  },
+  {
+    id: 2,
+    name: 'Steady Returns',
+  },
+  {
+    id: 3,
+    name: 'Long Term',
+  },
+];
+
 // Define the parameter types for each screen in the stack
 type RootStackParamList = Record<string, undefined>;
 
@@ -360,7 +375,22 @@ const Home: React.FC = () => {
               <View style={Styles.marginBottom16}>
                 <StackCarousel height={250}>
                   <View style={[Styles.padding16, Styles.marginTop20, Styles.marginBottom16]}>
-                    <BasketCard />
+                    <BasketCard
+                      name="Tax Buster"
+                      image={Images.basket_icon}
+                      chipData={CHIP_DATA}
+                      isHideFireTag={true}
+                      description="Designed for risk-takers aiming for higher returns with a long-term horizon."
+                      returnPercentage="33.71%"
+                      returnYear="3Y"
+                      flag="Trending"
+                      flagImage={Images.fire}
+                      bgColor="#F8F2FF"
+                      borderColor="#DAC4E9"
+                      flagColor="#FFD77B"
+                      flagShadow="#EABF5C"
+                      flagTextColor="#CC5612"
+                    />
                   </View>
                 </StackCarousel>
               </View>
@@ -548,6 +578,147 @@ const Home: React.FC = () => {
               </Text>
             </TouchableOpacity>
           </LinearGradient>
+
+          <View style={[Styles.marginHorizontal16, Styles.marginBottom20, Styles.marginTop20]}>
+            <LinearGradient
+              start={{ x: 0, y: 0 }}
+              end={{ x: 0, y: 1 }}
+              locations={[0, 0.45, 0.55, 1]}
+              colors={['#000000', '#3A3A38', '#3A3A38', '#000000']}
+              style={[Styles.borderRadius16]}
+            >
+              <View
+                style={[
+                  Styles.paddingHorizontal16,
+                  Styles.paddingTop16,
+                  Styles.center,
+                  Styles.marginTop16,
+                ]}
+              >
+                <Text
+                  style={[
+                    Styles.poppinsMedium,
+                    Styles.fontSize14,
+                    Styles.lineHeight20,
+                    Styles.colorWhite,
+                  ]}
+                >
+                  Let Experts Decode Your Portfolio
+                </Text>
+                <Text
+                  style={[
+                    Styles.poppinsRegular,
+                    Styles.fontSize12,
+                    Styles.lineHeight16,
+                    Styles.colorWhite,
+                    Styles.marginVertical6,
+                    Styles.textAlignCenter,
+                  ]}
+                >
+                  Import your external investments for an expert review & smarter alignment.
+                </Text>
+                <TouchableOpacity
+                  activeOpacity={0.8}
+                  style={[
+                    Styles.center,
+                    Styles.borderRadius36,
+                    Styles.backgroundPrimaryColor,
+                    Styles.Height32,
+                    Styles.paddingHorizontal12,
+                    Styles.paddingVertical4,
+                    Styles.marginTop8,
+                  ]}
+                >
+                  <Text
+                    style={[
+                      Styles.poppinsMedium,
+                      Styles.fontSize12,
+                      Styles.lineHeight24,
+                      Styles.colorWhite,
+                    ]}
+                  >
+                    Import Now
+                  </Text>
+                </TouchableOpacity>
+              </View>
+              <View style={[Styles.center]}>
+                <Image
+                  source={Images.rupee_gold}
+                  style={[Styles.Width360, Styles.Height168]}
+                  resizeMode="contain"
+                />
+              </View>
+            </LinearGradient>
+          </View>
+
+          <ImageBackground
+            source={Images.finger_print_light}
+            style={[
+              Styles.FullWidth,
+              Styles.Height144,
+              Styles.backgroundColorPowderBlue,
+              Styles.paddingHorizontal16,
+              Styles.paddingTop12,
+              Styles.center,
+            ]}
+          >
+            <View style={[Styles.marginBottom8]}>
+              <Image
+                source={Images.logo_text_2}
+                style={[Styles.Width100, Styles.Height28, Styles.resizeModeContain]}
+              />
+            </View>
+            <Text
+              style={[
+                Styles.poppinsSemiBold,
+                Styles.fontSize20,
+                Styles.lineHeight28,
+                Styles.colorLightLavender,
+              ]}
+            >
+              Own your financial future
+            </Text>
+            <View
+              style={[
+                Styles.marginTop8,
+                Styles.rowCenter,
+                Styles.backgroundColorWhite,
+                Styles.paddingHorizontal8,
+                Styles.paddingVertical4,
+                Styles.borderRadius56,
+                Styles.marginBottom32,
+              ]}
+            >
+              <View style={[Styles.rowCenter, Styles.marginRight12]}>
+                <Icon name="verified" size={scaleWidth(16)} color={COLORS.GREEN} />
+                <Text
+                  style={[
+                    Styles.poppinsRegular,
+                    Styles.fontSize12,
+                    Styles.lineHeight16,
+                    Styles.colorBlack,
+                    Styles.marginLeft2,
+                  ]}
+                >
+                  ARN-19902
+                </Text>
+              </View>
+              <View style={[Styles.rowCenter]}>
+                <Icon name="rupee-icon" size={scaleWidth(16)} color={COLORS.PRIMARY} />
+                <Text
+                  style={[
+                    Styles.poppinsRegular,
+                    Styles.fontSize12,
+                    Styles.lineHeight16,
+                    Styles.colorBlack,
+                    Styles.marginLeft2,
+                  ]}
+                >
+                  AUM: 13.2 Cr
+                </Text>
+              </View>
+            </View>
+          </ImageBackground>
         </ScrollView>
       </View>
     </SafeAreaView>

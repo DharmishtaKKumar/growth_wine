@@ -13,6 +13,21 @@ import { View, Text, TouchableOpacity } from 'react-native';
 import { Styles } from '../../../Theme';
 import BasketCard from './basket-card';
 import { AuthContext } from '../../../Navigator/router';
+import Images from '../../../Assets/Images';
+const CHIP_DATA = [
+  {
+    id: 1,
+    name: 'Tax saver',
+  },
+  {
+    id: 2,
+    name: 'Steady Returns',
+  },
+  {
+    id: 3,
+    name: 'Long Term',
+  },
+];
 interface AuthContextProps {
   logIn: () => void;
   signIn: () => void;
@@ -24,6 +39,9 @@ const RecommendedBasketCard: React.FC = () => {
   const { signIn } = useContext<AuthContextProps>(AuthContext);
 
   const _handleSkip = () => {
+    signIn();
+  };
+  const _handleViewBasket = () => {
     signIn();
   };
 
@@ -86,7 +104,23 @@ const RecommendedBasketCard: React.FC = () => {
         We’ve curated an investment basket that aligns with your score.
       </Text>
 
-      <BasketCard />
+      <BasketCard
+        name="Tax Buster"
+        image={Images.basket_icon}
+        chipData={CHIP_DATA}
+        isHideFireTag={true}
+        description="Designed for risk-takers aiming for higher returns with a long-term horizon."
+        returnPercentage="33.71%"
+        returnYear="3Y"
+        flag="Trending"
+        flagImage={Images.fire}
+        bgColor="#F8F2FF"
+        borderColor="#DAC4E9"
+        flagColor="#FFD77B"
+        flagShadow="#EABF5C"
+        flagTextColor="#CC5612"
+        onPress={_handleViewBasket}
+      />
     </View>
   );
 };

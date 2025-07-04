@@ -23,11 +23,11 @@ type BasketChipProps = {
   data: ChipItem[];
 };
 
-export default function BasketChip(props: BasketChipProps): React.JSX.Element {
-  const [data, setData] = useState<ChipItem[]>(props.data);
+const BasketChip: React.FC<BasketChipProps> = (props: BasketChipProps) => {
+  const [data, setData] = useState<ChipItem[]>(props.data ?? []);
 
   useEffect(() => {
-    setData(props.data);
+    setData(props.data ?? []);
   }, [props.data]);
 
   return (
@@ -73,5 +73,5 @@ export default function BasketChip(props: BasketChipProps): React.JSX.Element {
       })}
     </View>
   );
-}
+};
 export default BasketChip;
