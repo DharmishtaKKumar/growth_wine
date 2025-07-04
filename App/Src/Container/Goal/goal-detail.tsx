@@ -56,6 +56,7 @@ const GoalDetail: React.FC<GoalDetailRouteProps> = (props: GoalDetailRouteProps)
 
   //useRef variables
   const amountRef = useRef<TextInput>(null);
+  const oneTimeAmountRef = useRef<TextInput>(null);
 
   //animated variables
   const translateX = useRef(new Animated.Value(0)).current;
@@ -65,12 +66,14 @@ const GoalDetail: React.FC<GoalDetailRouteProps> = (props: GoalDetailRouteProps)
   const [amount, setAmount] = useState<string>('');
   const [focusId, setFocusId] = useState<string>('');
   const [amountError, setAmountError] = useState<string>('');
+  const [oneTimeAmount, setOneTimeAmount] = useState<string>('');
+  const [oneTimeAmountError, setOneTimeAmountError] = useState<string>('');
   const [tenure, setTenure] = useState<number>(24);
   const [tenureSlider, setTenureSlider] = useState<{ min: number; max: number }>({
     min: 1,
     max: 49,
   });
-  const [isYes, setIsYes] = useState<boolean>(true);
+  const [isToggleYes, isSetToggleYes] = useState<boolean>(true);
   const [calculateModalStatus, setCalculateModalStatus] = useState<boolean>(false);
 
   useEffect(() => {
@@ -86,6 +89,10 @@ const GoalDetail: React.FC<GoalDetailRouteProps> = (props: GoalDetailRouteProps)
   useEffect(() => {
     setAmountError('');
   }, [amount]);
+
+  useEffect(() => {
+    setOneTimeAmountError('');
+  }, [oneTimeAmount]);
 
   // handling tenure slider
   const _handleSipSlider = (value: number) => {
@@ -104,9 +111,9 @@ const GoalDetail: React.FC<GoalDetailRouteProps> = (props: GoalDetailRouteProps)
 
   //Function to handle the toggle button
   const toggle = () => {
-    setIsYes((prev) => !prev);
+    isSetToggleYes((prev) => !prev);
     Animated.timing(translateX, {
-      toValue: isYes ? 19 : 1, // Adjust according to width
+      toValue: isToggleYes ? 19 : 1, // Adjust according to width
       duration: 250,
       useNativeDriver: true,
     }).start();
@@ -120,9 +127,16 @@ const GoalDetail: React.FC<GoalDetailRouteProps> = (props: GoalDetailRouteProps)
 
   //Function to validate
   const _validation = () => {
+    console.log('isSetToggleYes:', isSetToggleYes);
+
     if (amount.length == 0) {
       setAmountError('Please enter the amount');
       amountRef.current?.focus();
+      return false;
+    }
+    if (isToggleYes == false) {
+      setOneTimeAmountError('Please enter the amount');
+      oneTimeAmountRef.current?.focus();
       return false;
     }
     return true;
@@ -251,6 +265,7 @@ const GoalDetail: React.FC<GoalDetailRouteProps> = (props: GoalDetailRouteProps)
               values={[tenure]}
               title={'Tenure'}
               step={1}
+              valueType={'year'}
               type={1}
               isMandatory={true}
               sliderLength={constants.Width328}
@@ -278,7 +293,7 @@ const GoalDetail: React.FC<GoalDetailRouteProps> = (props: GoalDetailRouteProps)
                   Styles.Height16,
                   Styles.borderRadius20,
                   Styles.paddingVertical1,
-                  Styles.backgroundColorGrey,
+                  isToggleYes == true ? Styles.backgroundColorGrey : Styles.backgroundPrimaryColor,
                 ]}
               >
                 <Animated.View
@@ -294,6 +309,30 @@ const GoalDetail: React.FC<GoalDetailRouteProps> = (props: GoalDetailRouteProps)
             </TouchableWithoutFeedback>
           </View>
 
+          {isToggleYes != true && (
+            <View style={[Styles.marginTopMinus6]}>
+              <AmountInput
+                id="one-time-investment"
+                value={_formatToRupees(oneTimeAmount)}
+                placeHolder="70,00,000"
+                autoCapitalize="none"
+                focusId={focusId}
+                // isMandatory={true}
+                editable={true}
+                inputRef={oneTimeAmountRef}
+                returnKeyType="done"
+                secureTextEntry={false}
+                maxLength={10}
+                error={oneTimeAmountError}
+                onFocus={() => _onFocusAnimation('phone')}
+                onBlur={() => _onBlurAnimation()}
+                onSubmitEditing={() => oneTimeAmountRef.current?.focus()}
+                onChangeText={(val: string) => setOneTimeAmount(val)}
+                autoCompleteType="off"
+              />
+            </View>
+          )}
+
           <View
             style={[
               Styles.marginTop20,
@@ -304,7 +343,13 @@ const GoalDetail: React.FC<GoalDetailRouteProps> = (props: GoalDetailRouteProps)
             ]}
           >
             <View style={[Styles.row]}>
-              <Icon name={'note'} size={scaleWidth(16)} style={[Styles.paddingRight8]} />
+              {/* <Icon name={'note'} size={scaleWidth(16)} style={[Styles.paddingRight8]} /> */}
+              <Image
+                source={Images.note_icon}
+                // size={scaleWidth(16)}
+                color={COLORS.PRIMARY}
+                style={[Styles.paddingRight8, Styles.Height12, Styles.Width12]}
+              />
               <Text
                 style={[
                   Styles.fontSize10,
