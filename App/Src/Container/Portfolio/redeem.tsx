@@ -331,6 +331,10 @@ const Redeem: React.FC<RedeemRouteProps> = (props: RedeemRouteProps) => {
       {successModal == true && (
         <RedeemSuccess
           show={successModal}
+          content={'Redemption Successful!'}
+          message={
+            'Your request has been placed. The amount will be credited to your account soon.'
+          }
           onClose={() => setSuccessModal(false)}
           onPress={_handleGoBack}
         />

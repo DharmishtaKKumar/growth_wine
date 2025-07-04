@@ -45,6 +45,10 @@ const Images = {
   balanced_edges: require('./balanced_edges.png'),
   low: require('./low.png'),
   high: require('./high.png'),
+  upi: require('./upi.png'),
+  net_banking: require('./netbanking.png'),
+  processing: require('./processing.gif'),
+  note_icon: require('./note_icon.png'),
 
   // Add more image imports here
 };

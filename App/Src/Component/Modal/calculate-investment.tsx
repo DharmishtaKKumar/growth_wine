@@ -60,7 +60,7 @@ const CalculateInvestmentModal: React.FC<SetBiometricProp> = (props: SetBiometri
             />
           </TouchableOpacity>
           <Image
-            source={Images.upgrading}
+            source={Images.processing}
             style={[
               Styles.Height142,
               Styles.Width142,

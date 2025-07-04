@@ -11,9 +11,10 @@ import EnableBiometricModal from './enable-biometric';
 import SetBiometric from './set-biometric';
 import CalculateInvestmentModal from './calculate-investment';
 import VerifyOtpModal from './verify-otp-modal';
-import RedeemSuccess from './redeem-success';
+import SuccessModal from './success-modal';
 import EditSipModal from './edit-sip';
 import BasketInfoModal from './basket-info';
+import PaymentMethodModal from './payment-method';
 
 export {
   CountryModal,
@@ -21,7 +22,8 @@ export {
   SetBiometric,
   CalculateInvestmentModal,
   VerifyOtpModal,
-  RedeemSuccess,
+  SuccessModal,
   EditSipModal,
   BasketInfoModal,
+  PaymentMethodModal,
 };

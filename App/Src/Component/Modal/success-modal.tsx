@@ -7,14 +7,15 @@ import { scaleWidth } from '../../../Helper/responsive';
 import { PrimaryButton } from '../Button';
 
 // Define the type of data object
-type RedeemSuccessProps = {
+type SuccessProps = {
   show: boolean;
+  content: string;
   errorToast: any;
   onPress: () => void;
   onClose: () => void;
 };
 
-const RedeemSuccess: React.FC<RedeemSuccessProps> = (props: RedeemSuccessProps) => {
+const SuccessModal: React.FC<SuccessProps> = (props: SuccessProps) => {
   // Function - handle close
   const _onClose = () => {
     props.onClose();
@@ -72,7 +73,8 @@ const RedeemSuccess: React.FC<RedeemSuccessProps> = (props: RedeemSuccessProps) 
                 Styles.textAlignCenter,
               ]}
             >
-              Redemption Successful!
+              {props.content}
+              {/* Redemption Successful! */}
             </Text>
             <Text
               style={[
@@ -82,7 +84,8 @@ const RedeemSuccess: React.FC<RedeemSuccessProps> = (props: RedeemSuccessProps) 
                 Styles.textAlignCenter,
               ]}
             >
-              Your request has been placed. The amount will be credited to your account soon.
+              {props.message}
+              {/* Your request has been placed. The amount will be credited to your account soon. */}
             </Text>
           </View>
           <View>
@@ -101,4 +104,4 @@ const RedeemSuccess: React.FC<RedeemSuccessProps> = (props: RedeemSuccessProps) 
   );
 };
 
-export default RedeemSuccess;
+export default SuccessModal;
