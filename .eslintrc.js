@@ -82,7 +82,8 @@ module.exports = {
           'gif',
           'Zerodha',
           'unselected',
-          'gif'
+          'gif',
+          'Maximizer',
         ],
         skipIfMatch: ['^[-\\w]+/[-\\w.]+$', '^http://[^s]*'],
         minLength: 3,
