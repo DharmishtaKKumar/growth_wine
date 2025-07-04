@@ -11,6 +11,7 @@ type SuccessProps = {
   show: boolean;
   content: string;
   errorToast: any;
+  message: string;
   onPress: () => void;
   onClose: () => void;
 };

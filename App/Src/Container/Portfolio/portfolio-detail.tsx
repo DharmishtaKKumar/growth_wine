@@ -23,10 +23,12 @@ import Images from '../../../Assets/Images';
 import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
 import { PrimaryButton } from '../../Component/Button';
+import { CalculateInvestmentModal } from '../../Component/Modal';
 
 // define types
 type RootStackParamList = {
   redeem: { data: any };
+  'goal-invest': { goal_detail: any };
 };
 
 // define navigation type
@@ -107,6 +109,7 @@ const PortfolioDetail: React.FC<PortfolioDetailRouteProps> = (props: PortfolioDe
   // useState variable
   const [portfolioData, setPortfolioData] = useState<any>(props.route.params?.data);
   const [activeSections, setActiveSections] = useState<any>([]);
+  const [calculateModalStatus, setCalculateModalStatus] = useState<boolean>(false);
 
   useEffect(() => {
     setPortfolioData(props.route.params?.data);
@@ -131,7 +134,15 @@ const PortfolioDetail: React.FC<PortfolioDetailRouteProps> = (props: PortfolioDe
   };
 
   // Function - handle Invest
-  const _handleInvest = () => {};
+  const _handleInvest = () => {
+    setCalculateModalStatus(true);
+  };
+
+  // Function - close biometric modal
+  const _handleCloseModal = () => {
+    setCalculateModalStatus(false);
+    navigation.navigate('goal-invest', { goal_detail: { name: 'Dream home', icon: Images.house } });
+  };
 
   // render header
   const _renderHeader = (content: any, index: number, is_active: boolean, section: any) => {
@@ -645,6 +656,9 @@ const PortfolioDetail: React.FC<PortfolioDetailRouteProps> = (props: PortfolioDe
           />
         </View>
       </View>
+      {calculateModalStatus && (
+        <CalculateInvestmentModal show={calculateModalStatus} onClose={_handleCloseModal} />
+      )}
     </SafeAreaView>
   );
 };

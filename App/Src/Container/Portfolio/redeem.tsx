@@ -23,7 +23,7 @@ import { _formatToRupees } from '../../../Helper/converter';
 import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
 import { PrimaryButton } from '../../Component/Button';
-import { RedeemSuccess, VerifyOtpModal } from '../../Component/Modal';
+import { SuccessModal, VerifyOtpModal } from '../../Component/Modal';
 import { StackNavigationProp } from '@react-navigation/stack';
 
 // define types
@@ -329,7 +329,7 @@ const Redeem: React.FC<RedeemRouteProps> = (props: RedeemRouteProps) => {
         />
       )}
       {successModal == true && (
-        <RedeemSuccess
+        <SuccessModal
           show={successModal}
           content={'Redemption Successful!'}
           message={

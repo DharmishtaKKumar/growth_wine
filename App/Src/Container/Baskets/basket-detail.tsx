@@ -27,7 +27,6 @@ import { BasketChip } from '../../Component/Chips';
 import { Tabs } from '../../Component/Tabs';
 import { PrimaryButton } from '../../Component/Button';
 import { AboutBasket, BasketComposition } from '../../Component/Others';
-import { AreaChart } from '../../Component/Chart';
 
 // Define the type for navigation props
 type BasketDetailRouteProp = RouteProp<any, any>; // Adjust according to your navigation setup
@@ -290,9 +289,7 @@ const BasketDetail: React.FC<BasketDetailRouteProps> = (props: BasketDetailRoute
               <Tabs type={3} data={TAB_DATA} selectedId={selectedTab} onSelect={_handleTab} />
 
               {selectedTab == 1 ? (
-                <View>
-                  <AreaChart />
-                </View>
+                <View>{/* <AreaChart /> */}</View>
               ) : selectedTab == 2 ? (
                 <>
                   {/* Basket Composition */}
