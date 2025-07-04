@@ -174,57 +174,54 @@ const EditSipModal: React.FC<SetEditSipProp> = (props: SetEditSipProp) => {
                 Styles.borderBottomRightRadius16,
               ]}
             >
-              <View
-                style={[Styles.row, Styles.marginTopMinus6, Styles.rowCenter, Styles.spaceBetween]}
-              >
-                <View>
-                  <Text
-                    style={[
-                      Styles.fontSize12,
-                      Styles.lineHeight16,
-                      Styles.poppinsMedium,
-                      Styles.colorBlack,
-                    ]}
-                  >
-                    Edit SIP amount
-                  </Text>
+              <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween]}>
+                {/* <View> */}
+                <Text
+                  style={[
+                    Styles.fontSize12,
+                    Styles.lineHeight16,
+                    Styles.poppinsMedium,
+                    Styles.colorBlack,
+                    Styles.paddingTop12,
+                  ]}
+                >
+                  Edit SIP amount
+                </Text>
+                {/* </View> */}
+                <View style={[Styles.Width114, Styles.marginTopMinus16]}>
+                  <AmountInput
+                    id="sip"
+                    value={_formatToRupees(sipAmount)}
+                    type={1}
+                    placeHolder="70,00,000"
+                    autoCapitalize="none"
+                    focusId={focusId}
+                    isMandatory={false}
+                    editable={true}
+                    inputRef={sipAmountRef}
+                    returnKeyType="done"
+                    secureTextEntry={false}
+                    maxLength={8}
+                    error={sipAmountError}
+                    onFocus={() => _onFocusAnimation('phone')}
+                    onBlur={() => _onBlurAnimation()}
+                    onSubmitEditing={() => lumpsumAmountRef.current?.focus()}
+                    onChangeText={(val: string) => setSipAmount(val)}
+                    autoCompleteType="off"
+                  />
                 </View>
-                <>
-                  <View style={[Styles.Width114]}>
-                    <AmountInput
-                      id="sip"
-                      value={_formatToRupees(sipAmount)}
-                      type={1}
-                      placeHolder="70,00,000"
-                      autoCapitalize="none"
-                      focusId={focusId}
-                      isMandatory={false}
-                      editable={true}
-                      inputRef={sipAmountRef}
-                      returnKeyType="done"
-                      secureTextEntry={false}
-                      maxLength={8}
-                      error={sipAmountError}
-                      onFocus={() => _onFocusAnimation('phone')}
-                      onBlur={() => _onBlurAnimation()}
-                      onSubmitEditing={() => lumpsumAmountRef.current?.focus()}
-                      onChangeText={(val: string) => setSipAmount(val)}
-                      autoCompleteType="off"
-                    />
-                  </View>
-                </>
               </View>
 
               <View
                 style={[
                   Styles.row,
-                  Styles.marginTopMinus40,
-                  Styles.marginBottomMinus16,
-                  Styles.rowCenter,
+                  Styles.marginTop12,
+                  Styles.marginBottom16,
+                  Styles.alignItemsCenter,
                   Styles.spaceBetween,
                 ]}
               >
-                <>
+                <View style={[Styles.paddingTop10]}>
                   <Text
                     style={[
                       Styles.fontSize12,
@@ -235,8 +232,8 @@ const EditSipModal: React.FC<SetEditSipProp> = (props: SetEditSipProp) => {
                   >
                     Edit Lumpsum amount
                   </Text>
-                </>
-                <View style={[Styles.Width114]}>
+                </View>
+                <View style={[Styles.Width114, Styles.marginTopMinus16]}>
                   <AmountInput
                     id="lumpsum"
                     value={_formatToRupees(lumpsumAmount)}

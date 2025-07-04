@@ -1,0 +1,342 @@
+import {
+  View,
+  Text,
+  StatusBar,
+  ScrollView,
+  ImageBackground,
+  Image,
+  TextInput,
+  TouchableOpacity,
+  Keyboard,
+} from 'react-native';
+import React, { useEffect, useRef, useState } from 'react';
+import { RouteProp, useNavigation } from '@react-navigation/native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { COLORS, Styles } from '../../../Theme';
+import { CustomNavBar } from '../../Component/Header';
+import LinearGradient from 'react-native-linear-gradient';
+
+// manual import
+import Images from '../../../Assets/Images';
+import { AmountInput } from '../../Component/FormElements';
+import { _formatToRupees } from '../../../Helper/converter';
+import Icon from '../../../Assets/icon';
+import { scaleWidth } from '../../../Helper/responsive';
+import { PrimaryButton } from '../../Component/Button';
+import { RedeemSuccess, VerifyOtpModal } from '../../Component/Modal';
+import { StackNavigationProp } from '@react-navigation/stack';
+
+// define types
+type RootStackParamList = {
+  portfolio: undefined;
+};
+
+// define navigation type
+type NavigationType = StackNavigationProp<RootStackParamList>;
+
+// Define the type for navigation props
+type RedeemRouteProp = RouteProp<any, any>; // Adjust according to your navigation setup
+
+// Define the type for component props
+type RedeemRouteProps = {
+  route: RedeemRouteProp;
+};
+
+const Redeem: React.FC<RedeemRouteProps> = (props: RedeemRouteProps) => {
+  // useNavigation
+  const navigation = useNavigation<NavigationType>();
+
+  //useRef variables
+  const amountRef = useRef<TextInput>(null);
+
+  // useState variable
+  const [data, setData] = useState<any>({});
+  const [amount, setAmount] = useState<number | null>(null);
+  const [focusId, setFocusId] = useState<string>('');
+  const [amountError, setAmountError] = useState<string>('');
+  const [isSelected, setIsSelected] = useState<boolean>(false);
+  const [showOtpModal, setShowOtpModal] = useState<boolean>(false);
+  const [successModal, setSuccessModal] = useState<boolean>(false);
+  const [invalidOtp, setInvalidOtp] = useState<boolean>(false);
+
+  useEffect(() => {
+    setData(props.route.params?.data);
+  }, [props.route.params?.data]);
+
+  // reset error
+  useEffect(() => {
+    setAmountError('');
+  }, [amount]);
+
+  // Function - focus
+  const _onFocusAnimation = (val: string) => {
+    setFocusId(val);
+  };
+
+  // Function - handle blur
+  const _onBlurAnimation = () => {
+    setFocusId('');
+  };
+
+  //  Function - handle check box
+  const _handleCheckBox = () => {
+    const newState = !isSelected;
+    setIsSelected(newState);
+    if (newState) {
+      setAmount(1093829); // Set full amount
+    } else {
+      setAmount(amount); // Reset for manual entry
+    }
+  };
+
+  //  Function - handle verify and redeem
+  const _handleVerify = () => {
+    if (amount == null || amount == 0) {
+      setAmountError('Please enter amount to withdraw.');
+    } else {
+      Keyboard.dismiss();
+      setShowOtpModal(true);
+    }
+  };
+
+  // Function - handle otp
+  const _handleOtp = () => {
+    Keyboard.dismiss();
+    setInvalidOtp(false);
+    setAmount(null);
+    _handleClose();
+  };
+
+  // Function - handle close OTP modal
+  const _handleClose = () => {
+    setShowOtpModal(false);
+    setSuccessModal(true);
+  };
+
+  // Function - handle go back
+  const _handleGoBack = () => {
+    setSuccessModal(false);
+    navigation.replace('portfolio');
+  };
+
+  return (
+    <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]} edges={['top']}>
+      <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.WHITE} />
+      <ScrollView
+        style={[Styles.flexOne, Styles.paddingVertical16]}
+        keyboardShouldPersistTaps={'always'}
+        bounces={false}
+        overScrollMode="never"
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={[
+          Styles.flexGrowOne,
+          Styles.paddingHorizontal16,
+          Styles.paddingBottom50,
+        ]}
+      >
+        <CustomNavBar type={1} navigationEnabled={true} />
+        <Text
+          style={[
+            Styles.poppinsSemiBold,
+            Styles.fontSize16,
+            Styles.lineHeight20,
+            Styles.colorBlack,
+            Styles.marginBottom4,
+          ]}
+        >
+          Redeem
+        </Text>
+
+        <LinearGradient
+          start={{ x: 0, y: 0 }}
+          end={{ x: 0, y: 0.85 }}
+          locations={[0, 1]}
+          colors={['#0F0F0F', '#29164F']}
+          style={[
+            Styles.Width328,
+            Styles.borderRadius16,
+            Styles.alignSelfCenter,
+            Styles.marginVertical16,
+          ]}
+        >
+          <ImageBackground
+            source={Images.finger_print_banner}
+            style={[Styles.Width328, Styles.padding16]}
+          >
+            <View style={[Styles.rowCenter, Styles.marginBottom20]}>
+              <View style={[Styles.marginRight8]}>
+                <Image source={data.image} style={[Styles.HeightWidth40, Styles.borderRadius56]} />
+              </View>
+              <View style={[Styles.Width176, Styles.alignItemsFlexStart]}>
+                <Text
+                  style={[
+                    Styles.poppinsMedium,
+                    Styles.fontSize12,
+                    Styles.lineHeight18,
+                    Styles.colorWhite,
+                    Styles.marginBottom4,
+                    Styles.paddingVertical1,
+                  ]}
+                  numberOfLines={1}
+                >
+                  {data.name}
+                </Text>
+                <View
+                  style={[
+                    Styles.backgroundColorLavender,
+                    Styles.center,
+                    Styles.paddingVertical4,
+                    Styles.paddingHorizontal12,
+                    Styles.borderRadius36,
+                  ]}
+                >
+                  <Text
+                    style={[
+                      Styles.poppinsRegular,
+                      Styles.fontSize10,
+                      Styles.lineHeight10,
+                      Styles.colorWhite,
+                    ]}
+                  >
+                    {data.type}
+                  </Text>
+                </View>
+              </View>
+            </View>
+
+            <View style={[Styles.rowSpaceCenter]}>
+              <View style={[Styles.alignItemsFlexStart]}>
+                <Text
+                  style={[
+                    Styles.poppinsRegular,
+                    Styles.fontSize10,
+                    Styles.lineHeight12,
+                    Styles.colorWhite,
+                    Styles.marginBottom4,
+                  ]}
+                >
+                  Invested
+                </Text>
+                <Text
+                  style={[
+                    Styles.poppinsMedium,
+                    Styles.fontSize14,
+                    Styles.lineHeight18,
+                    Styles.colorWhite,
+                  ]}
+                >
+                  ₹9,80,000
+                </Text>
+              </View>
+              <View style={[Styles.alignItemsFlexEnd]}>
+                <Text
+                  style={[
+                    Styles.poppinsRegular,
+                    Styles.fontSize10,
+                    Styles.lineHeight12,
+                    Styles.colorWhite,
+                    Styles.marginBottom4,
+                  ]}
+                >
+                  Current
+                </Text>
+                <Text
+                  style={[
+                    Styles.poppinsMedium,
+                    Styles.fontSize14,
+                    Styles.lineHeight18,
+                    Styles.colorWhite,
+                  ]}
+                >
+                  ₹10,93,829
+                </Text>
+              </View>
+            </View>
+          </ImageBackground>
+        </LinearGradient>
+        <View style={[Styles.marginBottom8]}>
+          <AmountInput
+            id="amount"
+            label={'Enter amount'}
+            value={isSelected == false ? _formatToRupees(amount) : _formatToRupees(1093829)}
+            placeHolder="0"
+            autoCapitalize="none"
+            focusId={focusId}
+            isMandatory={true}
+            editable={isSelected == false ? true : false}
+            inputRef={amountRef}
+            returnKeyType="done"
+            secureTextEntry={false}
+            maxLength={15}
+            error={amountError}
+            onFocus={() => _onFocusAnimation('phone')}
+            onBlur={() => _onBlurAnimation()}
+            onSubmitEditing={() => amountRef.current?.focus()}
+            onChangeText={(val: any) => {
+              console.log('value is:::', val);
+              setAmount(val);
+            }}
+            autoCompleteType="off"
+          />
+        </View>
+
+        <TouchableOpacity activeOpacity={0.8} style={[Styles.rowCenter]} onPress={_handleCheckBox}>
+          <Icon
+            name={isSelected == false ? 'unselected' : 'selected'}
+            size={isSelected == false ? scaleWidth(20) : scaleWidth(20)}
+            color={isSelected == false ? COLORS.PURE_BLACK : COLORS.PRIMARY_COLOR}
+          />
+          <Text
+            style={[
+              Styles.poppinsRegular,
+              Styles.fontSize14,
+              Styles.lineHeight20,
+              Styles.colorBlack,
+              Styles.marginLeft8,
+            ]}
+          >
+            Redeem all
+          </Text>
+        </TouchableOpacity>
+      </ScrollView>
+      <View
+        style={[
+          Styles.marginBottom16,
+          Styles.paddingVertical12,
+          Styles.paddingHorizontal16,
+          Styles.backgroundColorWhitishBlue,
+          Styles.marginHorizontal16,
+          Styles.borderRadius72,
+        ]}
+      >
+        <PrimaryButton
+          type={1}
+          loading={false}
+          isDisabled={false}
+          card={false}
+          label="Verify & Redeem"
+          onPress={_handleVerify}
+        />
+      </View>
+      {showOtpModal == true && (
+        <VerifyOtpModal
+          show={showOtpModal}
+          title="OTP Verification"
+          invalidOtp={invalidOtp}
+          loader={false}
+          onPress={_handleOtp}
+          onClose={() => setShowOtpModal(false)}
+        />
+      )}
+      {successModal == true && (
+        <RedeemSuccess
+          show={successModal}
+          onClose={() => setSuccessModal(false)}
+          onPress={_handleGoBack}
+        />
+      )}
+    </SafeAreaView>
+  );
+};
+
+export default Redeem;

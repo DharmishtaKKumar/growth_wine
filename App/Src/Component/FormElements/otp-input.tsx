@@ -30,7 +30,7 @@ type OtpInputProp = {
 
 const OtpInput: React.FC<OtpInputProp> = (props: OtpInputProp) => {
   // useState variables
-  const [value, setValue] = useState<string>('');
+  const [value, setValue] = useState<string>(props.value);
   const [focusInput, setFocusInput] = useState<number>(1);
   const [error, setError] = useState<string>(props.error);
   const [isKeyboardVisible, setKeyboardVisible] = useState<boolean>(false);
@@ -284,8 +284,8 @@ const OtpInput: React.FC<OtpInputProp> = (props: OtpInputProp) => {
       </View>
 
       {/* otp input error */}
-      <View style={[Styles.Height24]}>
-        {(error && error.length) != 0 && (
+      {(error && error.length) != 0 && (
+        <View style={[Styles.Height24]}>
           <Text
             style={[
               Styles.poppinsRegular,
@@ -298,8 +298,8 @@ const OtpInput: React.FC<OtpInputProp> = (props: OtpInputProp) => {
             {'* '}
             {error}
           </Text>
-        )}
-      </View>
+        </View>
+      )}
     </View>
   );
 };

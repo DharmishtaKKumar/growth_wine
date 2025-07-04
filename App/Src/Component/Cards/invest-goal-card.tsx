@@ -29,8 +29,6 @@ type InvestGoalData = {
 };
 
 const InvestGoalCard: React.FC<InvestGoalData> = (props: InvestGoalData) => {
-  console.log('props.content:', props.content);
-
   //Function to move forward
   const _handleGoalDetail = (id: number) => {
     console.log('goal id :::', id);
@@ -41,8 +39,11 @@ const InvestGoalCard: React.FC<InvestGoalData> = (props: InvestGoalData) => {
     <>
       {props.type == 1 ? (
         <TouchableOpacity
+          activeOpacity={0.8}
           style={[
             Styles.flexOne,
+            // Styles.Height202,
+            Styles.borderRadius16,
             Styles.backgroundColorLavender,
             Styles.borderRadius16,
             Styles.Width156,
@@ -57,96 +58,125 @@ const InvestGoalCard: React.FC<InvestGoalData> = (props: InvestGoalData) => {
             colors={['#0F0F0F', '#572FA4']}
             start={{ x: 0.5, y: 0 }}
             end={{ x: 0.5, y: 1 }}
-            style={[Styles.flexOne, Styles.borderRadius16, Styles.marginRight16, Styles.Width156]}
+            style={[
+              Styles.flexOne,
+              Styles.borderRadius16,
+              // Styles.marginBottom16,
+              Styles.marginRight16,
+              Styles.Width156,
+            ]}
+            // style={[Styles.flexOne, Styles.borderRadius16, Styles.marginRight16, Styles.Width156]}
           >
-            <View style={[Styles.borderColorLavender, Styles.borderRadius16]}>
-              <View
-                style={[
-                  Styles.row,
-                  Styles.paddingHorizontal16,
-                  Styles.paddingTop16,
-                  Styles.rowSpaceCenter,
-                ]}
-              >
-                <Text
+            <View style={[Styles.borderRadius16]}>
+              <View style={[Styles.borderColorLavender, Styles.borderRadius16]}>
+                <View
                   style={[
-                    Styles.fontSize12,
-                    Styles.lineHeight16,
-                    Styles.poppinsSemiBold,
-                    Styles.colorWhite,
-                    Styles.Width116,
+                    Styles.row,
+                    Styles.paddingHorizontal16,
+                    Styles.paddingTop16,
+                    Styles.rowSpaceCenter,
                   ]}
                 >
-                  {props.name}
-                </Text>
-              </View>
-
-              <View style={[Styles.paddingTop8, Styles.paddingHorizontal16]}>
-                <Text
-                  style={[
-                    Styles.fontSize8,
-                    Styles.lineHeight10,
-                    Styles.poppinsMedium,
-                    Styles.colorPrimary,
-                    Styles.paddingVertical4,
-                    Styles.paddingHorizontal8,
-                    Styles.backgroundColorMagnolia,
-                    Styles.borderRadius24,
-                  ]}
-                  numberOfLines={1}
-                >
-                  {props.invested_number}{' '}
                   <Text
                     style={[
+                      Styles.fontSize12,
+                      Styles.lineHeight20,
+                      Styles.poppinsMedium,
+                      Styles.lineHeight16,
+                      Styles.poppinsSemiBold,
+                      Styles.colorWhite,
+                      Styles.Width116,
+                    ]}
+                  >
+                    {props.name}
+                  </Text>
+                </View>
+
+                <View style={[Styles.paddingTop8, Styles.paddingHorizontal16]}>
+                  <Text
+                    style={[
+                      Styles.fontSize9,
                       Styles.fontSize8,
                       Styles.lineHeight10,
-                      Styles.poppinsRegular,
+                      Styles.poppinsMedium,
                       Styles.colorPrimary,
                       Styles.paddingVertical4,
                       Styles.paddingHorizontal8,
                       Styles.backgroundColorMagnolia,
                       Styles.borderRadius24,
                     ]}
+                    numberOfLines={1}
                   >
-                    {props.content}
-                    {/* 2M people invested here */}
-                  </Text>
-                </Text>
-              </View>
-              <View
-                style={[props.recommended == true ? [Styles.paddingTop24] : Styles.paddingTop46]}
-              >
-                <Image
-                  source={Images.goal_image}
-                  style={[Styles.alignSelfFlexEnd, Styles.borderBottomRightRadius16]}
-                />
-                {props.recommended == true && (
-                  <View
-                    style={[
-                      Styles.row,
-                      Styles.center,
-                      Styles.paddingVertical4,
-                      Styles.backgroundColorLavender,
-                      Styles.borderBottomLeftRadius16,
-                      Styles.borderBottomRightRadius16,
-                    ]}
-                  >
-                    <Image source={Images.fire} style={[Styles.HeightWidth16]} />
+                    {props.invested_number}{' '}
                     <Text
                       style={[
+                        Styles.fontSize9,
                         Styles.fontSize8,
                         Styles.lineHeight10,
                         Styles.poppinsRegular,
-                        Styles.colorBlack,
+                        Styles.colorPrimary,
+                        Styles.paddingVertical4,
+                        Styles.paddingHorizontal8,
+                        Styles.backgroundColorMagnolia,
+                        Styles.borderRadius24,
                       ]}
                     >
-                      Highly recommended
+                      {props.content}
+                      {/* 2M people invested here */}
                     </Text>
-                  </View>
-                )}
+                  </Text>
+                </View>
+                <Image
+                  source={props.icon}
+                  style={[
+                    Styles.alignSelfFlexEnd,
+                    Styles.Height86,
+                    Styles.Width156,
+                    props.recommended == true ? Styles.marginTop26 : Styles.marginTop48,
+                    Styles.borderBottomRightRadius16,
+                  ]}
+                />
               </View>
             </View>
           </LinearGradient>
+          {props.recommended == true && (
+            <View
+              style={[
+                { height: 30 },
+                Styles.row,
+                Styles.center,
+                Styles.paddingVertical4,
+                Styles.backgroundColorLavender,
+                Styles.borderBottomLeftRadius16,
+                Styles.borderBottomRightRadius16,
+              ]}
+            >
+              {props.recommended == true && (
+                <View
+                  style={[
+                    Styles.row,
+                    Styles.center,
+                    Styles.paddingVertical4,
+                    Styles.backgroundColorLavender,
+                    Styles.borderBottomLeftRadius16,
+                    Styles.borderBottomRightRadius16,
+                  ]}
+                >
+                  <Image source={Images.fire} style={[Styles.HeightWidth16]} />
+                  <Text
+                    style={[
+                      Styles.fontSize8,
+                      Styles.lineHeight10,
+                      Styles.poppinsRegular,
+                      Styles.colorBlack,
+                    ]}
+                  >
+                    Highly recommended
+                  </Text>
+                </View>
+              )}
+            </View>
+          )}
         </TouchableOpacity>
       ) : (
         <View
