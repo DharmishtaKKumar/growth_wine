@@ -78,7 +78,8 @@ module.exports = {
           'malesuada',
           'hdfc',
           'Zerodha',
-          'unselected'
+          'unselected',
+          'gif'
         ],
         skipIfMatch: ['^[-\\w]+/[-\\w.]+$', '^http://[^s]*'],
         minLength: 3,

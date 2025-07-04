@@ -45,6 +45,7 @@ const Images = {
   balanced_edges: require('./balanced_edges.png'),
   low: require('./low.png'),
   high: require('./high.png'),
+  rupee_gif: require('./rupee.gif'),
 
   // Add more image imports here
 };

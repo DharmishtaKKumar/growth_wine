@@ -47,11 +47,25 @@ const SplashScreen: React.FC = () => {
         }),
       ]).start(() => {
         Animated.timing(moveToLeft, {
-          toValue: -5,
+          toValue: -15,
           duration: 1300,
           easing: Easing.out(Easing.poly(3)),
           useNativeDriver: true,
-        }).start();
+        }).start(() => {
+          Animated.parallel([
+            Animated.timing(moveToLeft, {
+              toValue: 8,
+              duration: 500,
+              useNativeDriver: true,
+            }),
+            Animated.timing(scaleAnimation, {
+              toValue: 0.85,
+              duration: 500,
+              easing: Easing.inOut(Easing.ease),
+              useNativeDriver: true,
+            }),
+          ]).start();
+        });
       });
     }, 1000);
 
@@ -105,7 +119,7 @@ const SplashScreen: React.FC = () => {
             style={[
               Styles.Width175,
               Styles.Height33,
-              Styles.marginLeft20,
+              Styles.marginLeft8,
               {
                 opacity: titleOpacity,
                 transform: [{ translateX: titleAnimation }, { translateY: titleAnimationY }],
