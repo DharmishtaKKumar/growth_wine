@@ -29,18 +29,31 @@ import Images from '../../../Assets/Images';
 import { AmountInput } from '../../Component/FormElements';
 import { _formatToRupees } from '../../../Helper/converter';
 import { PrimaryButton } from '../../Component/Button';
-import { CalculateInvestmentModal } from '../../Component/Modal';
-import { RouteProp } from '@react-navigation/native';
+import { RouteProp, useNavigation } from '@react-navigation/native';
 import { Tabs } from '../../Component/Tabs';
 import { AmountChip } from '../../Component/Chip';
 import Accordion from 'react-native-collapsible/Accordion';
+import Icon from '../../../Assets/icon';
+import { scaleWidth } from '../../../Helper/responsive';
+import { PaymentMethodModal, SuccessModal } from '../../Component/Modal';
+import { StackNavigationProp } from '@react-navigation/stack';
+import Slider from '../../Component/FormElements/slider';
+import constants from '../../../Theme/constants';
 
-// Define the parameter types for each screen in the stack
-type GoalDetailListParamList = RouteProp<any, any>;
+// define types
+type RootStackParamList = {
+  portfolio: undefined;
+};
+
+// define navigation type
+type NavigationType = StackNavigationProp<RootStackParamList>;
+
+// Define the type for navigation props
+type GoalInvestRouteProps = RouteProp<any, any>; // Adjust according to your navigation setup
 
 // Define the type for component props
-type GoalDetailRouteProps = {
-  route: GoalDetailListParamList;
+type GoalRouteProps = {
+  route: GoalInvestRouteProps;
 };
 
 const TABS = [
@@ -77,6 +90,29 @@ const CHIP_DATA = [
   },
 ];
 
+const LUMPSUM_CHIP_DATA = [
+  {
+    id: 1,
+    name: 5000,
+  },
+  {
+    id: 2,
+    name: 10000,
+  },
+  {
+    id: 3,
+    name: 20000,
+  },
+  {
+    id: 4,
+    name: 30000,
+  },
+  {
+    id: 5,
+    name: 50000,
+  },
+];
+
 const HOLDINGS_DATA = [
   {
     id: 1,
@@ -100,12 +136,17 @@ const HOLDINGS_DATA = [
   },
 ];
 
-const GoalInvest: React.FC<GoalDetailRouteProps> = (props: GoalDetailRouteProps) => {
+const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
+  // useNavigation
+  const navigation = useNavigation<NavigationType>();
+
   // useRef variable
   const scrollRef = useRef<ScrollView>(null);
+  const stepUpAmountRef = useRef<TextInput>(null);
 
   //useRef variables
   const sipAmountRef = useRef<TextInput>(null);
+  const lumpsumAmountRef = useRef<TextInput>(null);
 
   //useState variables
   const [goalData, setGoalData] = useState<any>(props.route.params?.goal_detail);
@@ -113,13 +154,22 @@ const GoalInvest: React.FC<GoalDetailRouteProps> = (props: GoalDetailRouteProps)
   const [activeSections, setActiveSections] = useState<any>([]);
 
   const [sipAmount, setSIPAmount] = useState<string>('8990');
-  const [focusId, setFocusId] = useState<string>('');
   const [sipAmountError, setSipAmountError] = useState<string>('');
+  const [lumpsumAmount, setLumpsumAmount] = useState<string>('50000');
+  const [LumpsumError, setLumpsumAmountError] = useState<string>('');
+  const [focusId, setFocusId] = useState<string>('');
+
   const [tenureSlider, setTenureSlider] = useState<{ min: number; max: number }>({
     min: 1,
     max: 49,
   });
-  const [calculateModalStatus, setCalculateModalStatus] = useState<boolean>(false);
+  const [paymentMethodModalStatus, setPaymentMethodModalStatus] = useState<boolean>(false);
+  const [successModalStatus, setSuccessModalStatus] = useState<boolean>(false);
+  // const [selectedPaymentId, setSelectedPaymentId] = useState<number>(1);
+  const [isSlider, setIsSlider] = useState<boolean>(false);
+  const [percentageValue, setPercentageValue] = useState<number>(24);
+  const [stepUpAmount, setStepUpAmount] = useState<string>('');
+  const [stepUpAmountError, setStepUpAmountError] = useState<string>('');
 
   useEffect(() => {
     setGoalData(props.route.params?.goal_detail);
@@ -135,6 +185,14 @@ const GoalInvest: React.FC<GoalDetailRouteProps> = (props: GoalDetailRouteProps)
     setSipAmountError('');
   }, [sipAmount]);
 
+  useEffect(() => {
+    setLumpsumAmountError('');
+  }, [lumpsumAmount]);
+
+  useEffect(() => {
+    setStepUpAmountError('');
+  }, [stepUpAmount]);
+
   // Function - focus
   const _onFocusAnimation = (val: string) => {
     setFocusId(val);
@@ -145,14 +203,71 @@ const GoalInvest: React.FC<GoalDetailRouteProps> = (props: GoalDetailRouteProps)
     setFocusId('');
   };
 
+  // handling percentage slider
+  const _handleSipSlider = (value: number) => {
+    setPercentageValue(value);
+  };
+
   //Function to validate
   const _validation = () => {
-    if (sipAmount.length == 0) {
-      setAmountError('Please enter the sipAmount');
-      sipAmountRef.current?.focus();
-      return false;
+    if (selectedTabId == 1) {
+      if (sipAmount.length == 0) {
+        setSipAmountError('Please enter the SIP amount');
+        sipAmountRef.current?.focus();
+        return false;
+      }
+    } else {
+      if (lumpsumAmount.length == 0) {
+        setLumpsumAmountError('Please enter the Lumpsum amount');
+        lumpsumAmountRef.current?.focus();
+        return false;
+      }
     }
     return true;
+  };
+
+  //Function to handle continue
+  const _handleContinue = () => {
+    const is_valid = _validation();
+    if (is_valid == true) {
+      setPaymentMethodModalStatus(true);
+    }
+  };
+
+  // Function - handle tab
+  function _handleTabs(id: number) {
+    setSelectedTabId(id);
+  }
+
+  //Function to handle the chip data
+  const _handleChipData = (name: number) => {
+    if (selectedTabId == 1) {
+      setSIPAmount(name);
+    } else {
+      setLumpsumAmount(name);
+    }
+  };
+
+  //Function to handle the pay method modal
+  const _handleCloseModal = () => {
+    setPaymentMethodModalStatus(false);
+  };
+
+  //Function to handle the success modal
+  const _handleSuccessModalClose = () => {
+    setSuccessModalStatus(false);
+  };
+
+  //Function to handle the primary button of success modal
+  const _handleSuccessPrimary = () => {
+    setSuccessModalStatus(false);
+    navigation.popToTop();
+  };
+
+  //Function to handle modal primary button
+  const _handleModalPrimaryButton = () => {
+    setPaymentMethodModalStatus(false);
+    setSuccessModalStatus(true);
   };
 
   // Function - handle accordion scroll
@@ -168,55 +283,49 @@ const GoalInvest: React.FC<GoalDetailRouteProps> = (props: GoalDetailRouteProps)
     }
   };
 
-  //Function to handle continue
-  const _handleContinue = () => {
-    const is_valid = _validation();
-    if (is_valid == true) {
-      setCalculateModalStatus(true);
-    }
+  //Function to handle the upside-down arrow
+  const _handleUpsideDownArrow = () => {
+    setIsSlider((prev) => !prev);
   };
 
-  // Function - handle tab
-  function _handleTabs(id: number) {
-    setSelectedTabId(id);
-  }
-
-  //Function to handle the chip data
-  const _handleChipData = (name: number) => {
-    if (selectedTabId == 1) {
-      setSIPAmount(_formatToRupees(name));
-    }
-  };
+  //Function to handle the edit button
+  const _handleEdit = () => {};
 
   // render header
-  const _renderHeader = (index: number, is_active: boolean) => {
-    // const isLastItem = index === section.length - 1;
+  const _renderHeader = (content: any, index: number, is_active: boolean, section: any) => {
+    console.log('content:', content);
+
+    const isLastItem = index === section.length - 1;
     return (
       <TouchableOpacity
         activeOpacity={0.8}
-        style={[Styles.flexOne]}
+        style={[Styles.row, Styles.paddingTop16, Styles.spaceBetween, Styles.alignItemsCenter]}
         onPress={() => _handleAccordion(index, is_active)}
       >
-        <View style={[Styles.rowCenter, Styles.spaceBetween, Styles.marginTop16]}>
-          <Text
-            style={[
-              Styles.poppinsMedium,
-              Styles.fontSize14,
-              Styles.lineHeight20,
-              Styles.colorBlack,
-              Styles.marginRight2,
-            ]}
-          >
-            Step-up SIP
-          </Text>
+        <Text
+          style={[Styles.poppinsMedium, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack]}
+        >
+          Step-up SIP
+        </Text>
 
+        <View
+          style={[
+            Styles.rowSpaceCenter,
+            !isLastItem && !is_active && Styles.borderBottomWidth1,
+            !isLastItem && !is_active && Styles.borderBottomColorPowderPink,
+          ]}
+        >
           <View
             style={[
               Styles.borderRadius32,
               Styles.borderWidth1,
               Styles.paddingVertical4,
               Styles.paddingHorizontal12,
-              Styles.borderColorPrimary,
+              is_active == true
+                ? isSlider == true
+                  ? Styles.borderColorPrimary
+                  : Styles.borderColorErrorRed
+                : Styles.borderColorPrimary,
               Styles.backgroundColorWhite,
             ]}
           >
@@ -226,10 +335,14 @@ const GoalInvest: React.FC<GoalDetailRouteProps> = (props: GoalDetailRouteProps)
                 Styles.poppinsRegular,
                 Styles.fontSize12,
                 Styles.lineHeight16,
-                Styles.colorPrimary,
+                is_active == true
+                  ? isSlider == true
+                    ? Styles.colorPrimary
+                    : Styles.colorErrorRed
+                  : Styles.colorPrimary,
               ]}
             >
-              Add
+              {is_active == true ? 'Remove' : 'Add'}
             </Text>
           </View>
         </View>
@@ -240,69 +353,110 @@ const GoalInvest: React.FC<GoalDetailRouteProps> = (props: GoalDetailRouteProps)
   // render content
   const _renderContent = (content: any, index: number, is_active: boolean, sections: any) => {
     const isLastItem = index === sections.length - 1;
+    console.log('isLastItem:', isLastItem, content, is_active);
+
     return (
-      <View
-        style={[
-          !isLastItem && is_active && Styles.borderBottomWidth1,
-          !isLastItem && is_active && Styles.borderBottomColorPowderPink,
-        ]}
-      >
-        <FlatList
-          data={content.funds}
-          bounces={false}
-          overScrollMode={'never'}
-          keyboardShouldPersistTaps="always"
-          showsVerticalScrollIndicator={false}
-          style={[Styles.flexGrowOne]}
-          keyExtractor={(item, i) => `key-${i}`}
-          renderItem={({ item }) => {
-            return (
-              <View
-                style={[
-                  Styles.rowSpaceCenter,
-                  Styles.paddingHorizontal8,
-                  Styles.paddingVertical12,
-                  Styles.backgroundColorPowderPink,
-                  !isLastItem && Styles.marginBottom12,
-                  Styles.borderRadius8,
-                ]}
-              >
-                <View style={[Styles.rowCenter]}>
-                  <Image
-                    source={item.image}
-                    style={[
-                      Styles.Height32,
-                      Styles.Width32,
-                      Styles.borderRadius48,
-                      Styles.marginRight8,
-                    ]}
-                  />
-                  <Text
-                    style={[
-                      Styles.poppinsRegular,
-                      Styles.fontSize12,
-                      Styles.lineHeight16,
-                      Styles.colorBlack,
-                      Styles.Width188,
-                    ]}
-                  >
-                    {item.name}
-                  </Text>
-                </View>
-                <Text
-                  style={[
-                    Styles.poppinsMedium,
-                    Styles.fontSize12,
-                    Styles.lineHeight16,
-                    Styles.colorBlack,
-                  ]}
-                >
-                  {item.amount}
-                </Text>
-              </View>
-            );
-          }}
-        />
+      <View>
+        <View
+          style={[
+            Styles.row,
+            Styles.alignItemsCenter,
+            Styles.borderRadius32,
+            Styles.borderWidth1,
+            Styles.paddingVertical4,
+            Styles.paddingHorizontal8,
+            Styles.borderColorPrimary,
+            Styles.backgroundColorWhite,
+            isSlider != true ? Styles.Width134 : Styles.Width100,
+            Styles.marginTop8,
+          ]}
+        >
+          <Text
+            numberOfLines={1}
+            style={[
+              Styles.poppinsRegular,
+              Styles.fontSize12,
+              Styles.lineHeight16,
+              Styles.colorBlack,
+            ]}
+          >
+            {isSlider != true ? 'Percentage (%)' : 'Amount(₹)'}
+          </Text>
+          <TouchableOpacity activeOpacity={0.7} onPress={() => _handleUpsideDownArrow()}>
+            <Icon
+              name={'up-down-arrow'}
+              size={scaleWidth(14)}
+              color={COLORS.PRIMARY}
+              style={[Styles.marginLeft4]}
+            />
+          </TouchableOpacity>
+        </View>
+        {isSlider == true ? (
+          <View style={[Styles.marginTopMinus16]}>
+            <AmountInput
+              id="stepUpAmount"
+              // label={`What’s your budget?`}
+              value={_formatToRupees(stepUpAmount)}
+              placeHolder="70,00,000"
+              autoCapitalize="none"
+              focusId={focusId}
+              // isMandatory={true}
+              editable={true}
+              inputRef={stepUpAmountRef}
+              returnKeyType="done"
+              secureTextEntry={false}
+              maxLength={10}
+              error={stepUpAmountError}
+              onFocus={() => _onFocusAnimation('phone')}
+              onBlur={() => _onBlurAnimation()}
+              onSubmitEditing={() => stepUpAmountRef.current?.focus()}
+              onChangeText={(val: string) => setStepUpAmount(val)}
+              autoCompleteType="off"
+            />
+          </View>
+        ) : (
+          <View>
+            <Slider
+              min={5}
+              max={45}
+              values={[percentageValue]}
+              valueType={'number'}
+              step={1}
+              type={2}
+              sliderLength={constants.Width328}
+              onValuesChange={(value: number) => _handleSipSlider(value)}
+            />
+          </View>
+        )}
+      </View>
+    );
+  };
+
+  //IN-LINE Component
+  const SipDetail: React.FC<{
+    title: string;
+    value: string;
+    icon: boolean;
+    type: number;
+  }> = ({ title, value }) => {
+    return (
+      <View>
+        <Text
+          style={[Styles.fontSize12, Styles.lineHeight16, Styles.colorBlack, Styles.poppinsRegular]}
+        >
+          {title}
+        </Text>
+        <Text
+          style={[
+            Styles.fontSize12,
+            Styles.lineHeight16,
+            Styles.colorBlack,
+            Styles.poppinsMedium,
+            Styles.paddingTop8,
+          ]}
+        >
+          {value}
+        </Text>
       </View>
     );
   };
@@ -462,32 +616,56 @@ const GoalInvest: React.FC<GoalDetailRouteProps> = (props: GoalDetailRouteProps)
           </View>
 
           <View style={[Styles.marginBottom8]}>
-            <AmountInput
-              id="sipAmount"
-              label={'Investment amount'}
-              value={_formatToRupees(sipAmount)}
-              placeHolder="0"
-              autoCapitalize="none"
-              focusId={focusId}
-              isMandatory={true}
-              editable={true}
-              inputRef={sipAmountRef}
-              returnKeyType="done"
-              secureTextEntry={false}
-              maxLength={15}
-              error={sipAmountError}
-              onFocus={() => _onFocusAnimation('phone')}
-              onBlur={() => _onBlurAnimation()}
-              onSubmitEditing={() => sipAmountRef.current?.focus()}
-              onChangeText={(val: any) => {
-                setSIPAmount(val);
-              }}
-              autoCompleteType="off"
-            />
+            {selectedTabId == 1 ? (
+              <AmountInput
+                id="sipAmount"
+                label={'Investment amount'}
+                value={_formatToRupees(sipAmount)}
+                placeHolder="0"
+                autoCapitalize="none"
+                focusId={focusId}
+                isMandatory={true}
+                editable={true}
+                inputRef={sipAmountRef}
+                returnKeyType="done"
+                secureTextEntry={false}
+                maxLength={15}
+                error={sipAmountError}
+                onFocus={() => _onFocusAnimation('phone')}
+                onBlur={() => _onBlurAnimation()}
+                onSubmitEditing={() => sipAmountRef.current?.focus()}
+                onChangeText={(val: any) => {
+                  setSIPAmount(val);
+                }}
+                autoCompleteType="off"
+              />
+            ) : (
+              <AmountInput
+                id="lumpsumAmount"
+                label={'Investment amount'}
+                value={_formatToRupees(lumpsumAmount)}
+                placeHolder="0"
+                autoCapitalize="none"
+                focusId={focusId}
+                isMandatory={true}
+                editable={true}
+                inputRef={lumpsumAmountRef}
+                returnKeyType="done"
+                secureTextEntry={false}
+                maxLength={15}
+                error={LumpsumError}
+                onFocus={() => _onFocusAnimation('phone')}
+                onBlur={() => _onBlurAnimation()}
+                onSubmitEditing={() => lumpsumAmountRef.current?.focus()}
+                onChangeText={(val: any) => {
+                  setLumpsumAmount(val);
+                }}
+                autoCompleteType="off"
+              />
+            )}
           </View>
-
           <FlatList
-            data={CHIP_DATA}
+            data={selectedTabId == 1 ? CHIP_DATA : LUMPSUM_CHIP_DATA}
             bounces={false}
             horizontal={true}
             showsHorizontalScrollIndicator={false}
@@ -505,25 +683,28 @@ const GoalInvest: React.FC<GoalDetailRouteProps> = (props: GoalDetailRouteProps)
             }}
           />
 
-          <View
-            style={[
-              Styles.Height1,
-              Styles.paddingHorizontal16,
-              Styles.backgroundColorWhite,
-              Styles.borderTopLeftRadius2,
-              Styles.borderTopRightRadius2,
-              Styles.marginTop16,
-            ]}
-          />
-
-          <Accordion
-            activeSections={activeSections}
-            sections={HOLDINGS_DATA}
-            initialNumToRender={10}
-            touchableProps={{ activeOpacity: 0.8 }}
-            renderHeader={_renderHeader}
-            renderContent={_renderContent}
-          />
+          {selectedTabId == 1 && (
+            <View>
+              <View
+                style={[
+                  Styles.Height1,
+                  Styles.paddingHorizontal16,
+                  Styles.backgroundColorWhite,
+                  Styles.borderTopLeftRadius2,
+                  Styles.borderTopRightRadius2,
+                  Styles.marginTop16,
+                ]}
+              />
+              <Accordion
+                activeSections={activeSections}
+                sections={HOLDINGS_DATA}
+                initialNumToRender={10}
+                touchableProps={{ activeOpacity: 0.8 }}
+                renderHeader={_renderHeader}
+                renderContent={_renderContent}
+              />
+            </View>
+          )}
         </View>
       </ScrollView>
 
@@ -534,9 +715,34 @@ const GoalInvest: React.FC<GoalDetailRouteProps> = (props: GoalDetailRouteProps)
           Styles.borderRadius16,
         ]}
       >
-        <View style={[Styles.paddingHorizontal16]}>
+        {selectedTabId == 1 && (
+          <View style={[Styles.paddingTop12, Styles.marginBottom8, Styles.paddingHorizontal16]}>
+            <View style={[Styles.row]}>
+              <View style={[Styles.flexOne]}>
+                <SipDetail title="First installment" value="47.80%" />
+              </View>
+              <View style={[Styles.flexOne, Styles.row]}>
+                <SipDetail title="Today" value="03rd of every month" />
+                <TouchableOpacity activeOpacity={0.7} onPress={() => _handleEdit()}>
+                  <Text
+                    style={[
+                      Styles.fontSize12,
+                      Styles.lineHeight16,
+                      Styles.colorPrimary,
+                      Styles.poppinsMedium,
+                    ]}
+                  >
+                    Edit
+                  </Text>
+                </TouchableOpacity>
+              </View>
+            </View>
+          </View>
+        )}
+
+        <View style={[Styles.paddingHorizontal16, Styles.marginVertical12]}>
           <PrimaryButton
-            label="See my investment plan"
+            label={selectedTabId == 1 ? 'Create SIP' : 'Continue'}
             type={1}
             isDisabled={false}
             loading={false}
@@ -546,9 +752,24 @@ const GoalInvest: React.FC<GoalDetailRouteProps> = (props: GoalDetailRouteProps)
         </View>
       </View>
 
-      {/* set biometric modal */}
-      {calculateModalStatus && (
-        <CalculateInvestmentModal show={calculateModalStatus} onClose={_handleCloseModal} />
+      {/* payment method modal */}
+      {paymentMethodModalStatus && (
+        <PaymentMethodModal
+          show={paymentMethodModalStatus}
+          onClose={() => _handleCloseModal()}
+          // onPress={() => setSelectedPaymentId(id)}
+          onPrimaryButtonHandle={() => _handleModalPrimaryButton()}
+        />
+      )}
+
+      {successModalStatus && (
+        <SuccessModal
+          show={successModalStatus}
+          content={'Payment successful'}
+          message={'Payment is successfully done'}
+          onClose={() => _handleSuccessModalClose()}
+          onPress={() => _handleSuccessPrimary()}
+        />
       )}
     </SafeAreaView>
   );

@@ -423,11 +423,17 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
                 style={[Styles.row, Styles.alignItemsCenter, Styles.marginTop4]}
                 onPress={() => _handleBasketInfo()}
               >
-                <Icon
+                {/* <Icon
                   name={'note'}
                   size={scaleWidth(16)}
                   color={COLORS.PRIMARY}
                   style={[Styles.marginRight4]}
+                /> */}
+                <Image
+                  source={Images.note_icon}
+                  size={scaleWidth(16)}
+                  color={COLORS.PRIMARY}
+                  style={[Styles.marginRight4, Styles.Height12, Styles.Width12]}
                 />
                 <Text
                   style={[
@@ -516,11 +522,17 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
                 Balanced Edge
               </Text>
               <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginTop4]}>
-                <Icon
+                {/* <Icon
                   name={'note'}
                   size={scaleWidth(16)}
                   color={COLORS.PRIMARY}
                   style={[Styles.marginRight4]}
+                /> */}
+                <Image
+                  source={Images.note_icon}
+                  // size={scaleWidth(16)}
+                  color={COLORS.PRIMARY}
+                  style={[Styles.marginRight4, Styles.Height12, Styles.Width12]}
                 />
                 <Text
                   style={[

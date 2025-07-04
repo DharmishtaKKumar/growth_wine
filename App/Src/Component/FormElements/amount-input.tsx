@@ -130,23 +130,23 @@ const AmountInput: React.FC<AmountInputProps> = (props: AmountInputProps) => {
         </View>
 
         {/* Error Text */}
-        {!!props.error && (
-          <View style={[Styles.Height24, Styles.marginTop4]}>
-            <Text
-              style={[
-                Styles.poppinsRegular,
-                Styles.fontSize12,
-                Styles.lineHeight16,
-                Styles.colorErrorRed,
-              ]}
-              numberOfLines={1}
-            >
-              {'* '}
-              {props.error}
-            </Text>
-          </View>
-        )}
       </View>
+      {!!props.error && (
+        <View style={[Styles.Height24, Styles.marginTop4]}>
+          <Text
+            style={[
+              Styles.poppinsRegular,
+              Styles.fontSize12,
+              Styles.lineHeight16,
+              Styles.colorErrorRed,
+            ]}
+            numberOfLines={1}
+          >
+            {'* '}
+            {props.error}
+          </Text>
+        </View>
+      )}
     </View>
   );
 };

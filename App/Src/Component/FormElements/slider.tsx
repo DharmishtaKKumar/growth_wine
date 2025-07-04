@@ -6,7 +6,7 @@
  *   Version : v1.1
  */
 
-import React, { memo, useEffect } from 'react';
+import React, { useEffect } from 'react';
 import { View, Text, Image } from 'react-native';
 import MultiSlider from '@ptomasroos/react-native-multi-slider';
 
@@ -25,11 +25,11 @@ type SliderProps = {
   step: number;
   isMandatory: boolean;
   error?: string;
+  valueType?: string;
   onValuesChange: (data: any) => void;
 };
 
-export default memo(Slider);
-function Slider(props: SliderProps): React.JSX.Element {
+export default function Slider(props: SliderProps): React.JSX.Element {
   useEffect(() => {
     console.log('max value ::=>', props.max);
   }, [props.max]);
@@ -62,7 +62,7 @@ function Slider(props: SliderProps): React.JSX.Element {
 
   return (
     <>
-      <View style={[Styles.row, Styles.spaceBetween, Styles.rowCenter]}>
+      <View style={[props.type == 1 && [Styles.row, Styles.spaceBetween, Styles.rowCenter]]}>
         <Text
           style={[Styles.fontSize12, Styles.lineHeight16, Styles.poppinsRegular, Styles.colorBlack]}
         >
@@ -72,12 +72,13 @@ function Slider(props: SliderProps): React.JSX.Element {
         <View
           style={[
             Styles.row,
+            props.type == 2 ? Styles.Width294 : Styles.Width114,
             Styles.spaceBetween,
             Styles.borderWidth1,
             Styles.borderRadius8,
             Styles.borderColorGrey,
+            props.type == 2 && Styles.backgroundColorWhite,
             Styles.padding8,
-            Styles.Width114,
           ]}
         >
           <Text
@@ -98,7 +99,7 @@ function Slider(props: SliderProps): React.JSX.Element {
               Styles.colorBlack,
             ]}
           >
-            {props.type == 1 && props.values < 1 ? 'year' : 'years'}
+            {props.valueType == 'year' ? (props.values < 1 ? 'year' : 'years') : '%'}
           </Text>
         </View>
       </View>
@@ -131,7 +132,7 @@ function Slider(props: SliderProps): React.JSX.Element {
             ]}
           >
             {props.min}
-            {props.type == 1 && props.min == 1 ? 'yr' : 'yrs'}
+            {props.valueType == 'year' ? (props.min == 1 ? 'yr' : 'yrs') : '%'}
           </Text>
           <Text
             style={[
@@ -142,7 +143,7 @@ function Slider(props: SliderProps): React.JSX.Element {
             ]}
           >
             {props.max}
-            {props.type == 1 && props.max == 1 ? 'yr' : 'yrs'}
+            {props.valueType == 'year' ? (props.max == 1 ? 'yr' : 'yrs') : '%'}
           </Text>
         </View>
         {props.error && (
