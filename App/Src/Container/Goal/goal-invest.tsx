@@ -34,8 +34,6 @@ import { RouteProp } from '@react-navigation/native';
 import { Tabs } from '../../Component/Tabs';
 import { AmountChip } from '../../Component/Chip';
 import Accordion from 'react-native-collapsible/Accordion';
-import Icon from '../../../Assets/icon';
-import { scaleHeight, scaleWidth } from '../../../Helper/responsive';
 
 // Define the parameter types for each screen in the stack
 type GoalDetailListParamList = RouteProp<any, any>;
@@ -191,7 +189,7 @@ const GoalInvest: React.FC<GoalDetailRouteProps> = (props: GoalDetailRouteProps)
   };
 
   // render header
-  const _renderHeader = (content: any, index: number, is_active: boolean, section: any) => {
+  const _renderHeader = (index: number, is_active: boolean, section: any) => {
     const isLastItem = index === section.length - 1;
     return (
       <TouchableOpacity
@@ -240,8 +238,8 @@ const GoalInvest: React.FC<GoalDetailRouteProps> = (props: GoalDetailRouteProps)
   };
 
   // render content
-  const _renderContent = (content: any, index: number, is_active: boolean, sections: any) => {
-    const isLastItem = index === sections.length - 1;
+  const _renderContent = () => {
+    // const isLastItem = index === sections.length - 1;
     return (
       <View
         style={[
@@ -268,38 +266,36 @@ const GoalInvest: React.FC<GoalDetailRouteProps> = (props: GoalDetailRouteProps)
     );
   };
 
-
   //IN-LINE Component
-  const SipDetail: React.FC<{
-    title: string;
-    value: string;
-    icon: boolean;
-    type: number;
-  }> = ({ title, value, icon, type }) => {
-    return (
-      <View>
-        <Text
-          style={[Styles.fontSize10, Styles.lineHeight12, Styles.colorBlack, Styles.poppinsMedium]}
-        >
-          {title}
-        </Text>
-        <View style={[Styles.row, Styles.alignItemsCenter]}>
-          {icon == true && <Icon name={'rupee'} size={scaleHeight(11)} color={COLORS.BLACK} />}
-          <Text
-            style={[
-              Styles.fontSize14,
-              Styles.lineHeight20,
-              type == 1 ? Styles.colorSuccessGreen : Styles.colorBlack,
-              Styles.poppinsSemiBold,
-            ]}
-          >
-            {value}
-          </Text>
-        </View>
-      </View>
-    );
-  };
-
+  // const SipDetail: React.FC<{
+  //   title: string;
+  //   value: string;
+  //   icon: boolean;
+  //   type: number;
+  // }> = ({ title, value, icon, type }) => {
+  //   return (
+  //     <View>
+  //       <Text
+  //         style={[Styles.fontSize10, Styles.lineHeight12, Styles.colorBlack, Styles.poppinsMedium]}
+  //       >
+  //         {title}
+  //       </Text>
+  //       <View style={[Styles.row, Styles.alignItemsCenter]}>
+  //         {icon == true && <Icon name={'rupee'} size={scaleHeight(11)} color={COLORS.BLACK} />}
+  //         <Text
+  //           style={[
+  //             Styles.fontSize14,
+  //             Styles.lineHeight20,
+  //             type == 1 ? Styles.colorSuccessGreen : Styles.colorBlack,
+  //             Styles.poppinsSemiBold,
+  //           ]}
+  //         >
+  //           {value}
+  //         </Text>
+  //       </View>
+  //     </View>
+  //   );
+  // };
 
   return (
     <SafeAreaView
