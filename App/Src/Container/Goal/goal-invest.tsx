@@ -152,10 +152,9 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
   const [goalData, setGoalData] = useState<any>(props.route.params?.goal_detail);
   const [selectedTabId, setSelectedTabId] = useState<number>(1);
   const [activeSections, setActiveSections] = useState<any>([]);
-
-  const [sipAmount, setSIPAmount] = useState<string>('8990');
+  const [sipAmount, setSIPAmount] = useState<number>(8990);
   const [sipAmountError, setSipAmountError] = useState<string>('');
-  const [lumpsumAmount, setLumpsumAmount] = useState<string>('50000');
+  const [lumpsumAmount, setLumpsumAmount] = useState<number>(50000);
   const [LumpsumError, setLumpsumAmountError] = useState<string>('');
   const [focusId, setFocusId] = useState<string>('');
 
@@ -242,9 +241,11 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
   //Function to handle the chip data
   const _handleChipData = (name: number) => {
     if (selectedTabId == 1) {
-      setSIPAmount(name);
+      const total_sip = sipAmount + name;
+      setSIPAmount(total_sip);
     } else {
-      setLumpsumAmount(name);
+      const total_lumpsum = lumpsumAmount + name;
+      setLumpsumAmount(total_lumpsum);
     }
   };
 
@@ -372,7 +373,6 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
           ]}
         >
           <Text
-            numberOfLines={1}
             style={[
               Styles.poppinsRegular,
               Styles.fontSize12,
@@ -380,7 +380,18 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
               Styles.colorBlack,
             ]}
           >
-            {isSlider != true ? 'Percentage (%)' : 'Amount(₹)'}
+            {isSlider != true ? 'Percentage' : 'Amount'}
+            <Text
+              style={[
+                Styles.interMedium,
+                Styles.fontSize12,
+                Styles.lineHeight16,
+                Styles.colorBlack,
+              ]}
+            >
+              {' '}
+              {isSlider != true ? '(%)' : '(₹)'}
+            </Text>
           </Text>
           <TouchableOpacity activeOpacity={0.7} onPress={() => _handleUpsideDownArrow()}>
             <Icon
@@ -423,7 +434,7 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
               valueType={'number'}
               step={1}
               type={2}
-              sliderLength={constants.Width328}
+              sliderLength={scaleWidth(292)}
               onValuesChange={(value: number) => _handleSipSlider(value)}
             />
           </View>
@@ -713,6 +724,7 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
           Styles.backgroundColorWhitishBlue,
           Styles.marginHorizontal16,
           Styles.borderRadius16,
+          Styles.marginTop24,
         ]}
       >
         {selectedTabId == 1 && (

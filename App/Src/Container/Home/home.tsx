@@ -501,21 +501,11 @@ const Home: React.FC = () => {
               </TouchableOpacity>
             </View>
             <View style={Styles.paddingVertical16}>
-              <ScrollView horizontal showsVerticalScrollIndicator={false}>
-                {/* {[1, ].map((_, index) => {
-                  return (
-                    <View style={Styles.marginRight16} key={`carousel-item-${index}`}>
-                      <InvestGoalCard
-                        id={GOAL_DATA.id}
-                        name={GOAL_DATA.name}
-                        content={GOAL_DATA.content}
-                        icon={GOAL_DATA.image}
-                        recommended={GOAL_DATA.recommended}
-                        type={2}
-                      />
-                    </View>
-                  );
-                })} */}
+              <ScrollView
+                horizontal
+                showsVerticalScrollIndicator={false}
+                showsHorizontalScrollIndicator={false}
+              >
                 {GOAL_DATA.map((item, index) => {
                   console.log('item ::', item);
 

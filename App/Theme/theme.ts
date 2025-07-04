@@ -383,6 +383,9 @@ export default StyleSheet.create({
   marginBottom8: {
     marginBottom: scaleWidth(8),
   },
+  marginBottom10: {
+    marginBottom: scaleWidth(10),
+  },
   marginBottom12: {
     marginBottom: scaleWidth(12),
   },
@@ -432,6 +435,9 @@ export default StyleSheet.create({
   marginRight12: {
     marginRight: scaleWidth(12),
   },
+  marginRight14: {
+    marginRight: scaleWidth(14),
+  },
   marginRight16: {
     marginRight: scaleWidth(16),
   },
@@ -463,6 +469,9 @@ export default StyleSheet.create({
   },
   marginLeft10: {
     marginLeft: scaleWidth(10),
+  },
+  marginLeft14: {
+    marginLeft: scaleWidth(14),
   },
   marginLeft16: {
     marginLeft: scaleWidth(16),
@@ -523,6 +532,9 @@ export default StyleSheet.create({
   // margin horizontal
   marginHorizontalMinus16: {
     marginHorizontal: scaleWidth(-16),
+  },
+  marginHorizontal6: {
+    marginHorizontal: scaleWidth(6),
   },
   marginHorizontal8: {
     marginHorizontal: scaleWidth(8),
@@ -616,6 +628,9 @@ export default StyleSheet.create({
   paddingHorizontal6: {
     paddingHorizontal: scaleWidth(6),
   },
+  paddingHorizontal2: {
+    paddingHorizontal: scaleWidth(2),
+  },
   // padding left
   paddingLeft4: {
     paddingLeft: scaleWidth(4),
@@ -625,6 +640,9 @@ export default StyleSheet.create({
   },
   paddingLeft10: {
     paddingLeft: scaleWidth(10),
+  },
+  paddingLeft12: {
+    paddingLeft: scaleWidth(12),
   },
   paddingLeft16: {
     paddingLeft: scaleWidth(16),
@@ -680,6 +698,9 @@ export default StyleSheet.create({
   },
   paddingBottom8: {
     paddingBottom: scaleWidth(8),
+  },
+  paddingBottom10: {
+    paddingBottom: scaleWidth(10),
   },
   paddingBottom12: {
     paddingBottom: scaleWidth(12),
@@ -954,6 +975,9 @@ export default StyleSheet.create({
   Width82: {
     width: scaleWidth(82),
   },
+  Width90: {
+    width: scaleWidth(90),
+  },
   Width100: {
     width: scaleWidth(100),
   },
@@ -977,6 +1001,9 @@ export default StyleSheet.create({
   },
   Width286: {
     width: scaleWidth(286),
+  },
+  Width172: {
+    width: scaleWidth(172),
   },
   Width175: {
     width: scaleWidth(175),
@@ -1126,6 +1153,9 @@ export default StyleSheet.create({
   Height90: {
     height: scaleWidth(90),
   },
+  Height114: {
+    height: scaleWidth(114),
+  },
   Height202: {
     height: scaleWidth(202),
   },
@@ -1241,6 +1271,12 @@ export default StyleSheet.create({
   },
   colorDavyGray: {
     color: COLOUR.DAVY_GREY,
+  },
+  colorTextBlack: {
+    color: COLOUR.TEXT_BLACK,
+  },
+  colorLavender: {
+    color: COLOUR.LAVENDER,
   },
 
   //background color
