@@ -17,7 +17,7 @@ import { useNavigation } from '@react-navigation/native';
 // manual import
 import Images from '../../../Assets/Images';
 import { COLORS, Styles } from '../../../Theme';
-import { HomeDashboardCard } from '../../Component/Card';
+import { HomeDashboardCard } from '../../Component/Cards';
 import { Tabs } from '../../Component/Tabs';
 import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';

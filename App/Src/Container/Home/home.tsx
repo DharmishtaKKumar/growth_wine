@@ -19,7 +19,6 @@ import { useNavigation } from '@react-navigation/native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StackNavigationProp } from '@react-navigation/stack';
 // import RadialGradient from 'react-native-radial-gradient';
-import FastImage from 'react-native-fast-image';
 
 //manual imports
 import { COLORS, Styles } from '../../../Theme';
@@ -27,8 +26,14 @@ import Images from '../../../Assets/Images';
 import { scaleWidth } from '../../../Helper/responsive';
 import Icon from '../../../Assets/icon';
 import LinearGradient from 'react-native-linear-gradient';
-import { AnimationBubble, BasketCard, InvestGoalCard } from '../../Component/Cards';
-import { HomeDashboardCard } from '../../Component/Card';
+import {
+  AnimationBubble,
+  BasketCard,
+  FinanceCard,
+  ImportCard,
+  InvestGoalCard,
+} from '../../Component/Cards';
+import { HomeDashboardCard } from '../../Component/Cards';
 import CarouselComponent from '../../Component/Plugins/Carousel/carousel';
 import { Tabs } from '../../Component/Tabs';
 import { Statusbar } from '../../Component/StatusBar';
@@ -641,154 +646,9 @@ const Home: React.FC = () => {
             </TouchableOpacity>
           </LinearGradient>
 
-          <View
-            style={[
-              Styles.marginHorizontal16,
-              Styles.borderRadius16,
-              Styles.marginBottom20,
-              Styles.marginTop20,
-              { backgroundColor: '#1B1B1B' },
-            ]}
-          >
-            <LinearGradient
-              start={{ x: 0, y: 0 }}
-              end={{ x: 0, y: 0.35 }}
-              colors={['#1B1B1B', '#20201f']}
-              style={[Styles.borderRadius16]}
-            >
-              <View
-                style={[
-                  Styles.paddingHorizontal16,
-                  Styles.paddingTop16,
-                  Styles.center,
-                  Styles.marginTop16,
-                  { marginBottom: 10 },
-                ]}
-              >
-                <Text
-                  style={[
-                    Styles.poppinsMedium,
-                    Styles.fontSize14,
-                    Styles.lineHeight20,
-                    Styles.colorWhite,
-                  ]}
-                >
-                  Let Experts Decode Your Portfolio
-                </Text>
-                <Text
-                  style={[
-                    Styles.poppinsRegular,
-                    Styles.fontSize12,
-                    Styles.lineHeight16,
-                    Styles.colorWhite,
-                    Styles.marginVertical6,
-                    Styles.textAlignCenter,
-                  ]}
-                >
-                  Import your external investments for an expert review & smarter alignment.
-                </Text>
-                <TouchableOpacity
-                  activeOpacity={0.8}
-                  style={[
-                    Styles.center,
-                    Styles.borderRadius36,
-                    Styles.backgroundPrimaryColor,
-                    Styles.Height32,
-                    Styles.paddingHorizontal12,
-                    Styles.paddingVertical4,
-                    Styles.marginTop8,
-                  ]}
-                >
-                  <Text
-                    style={[
-                      Styles.poppinsMedium,
-                      Styles.fontSize12,
-                      Styles.lineHeight24,
-                      Styles.colorWhite,
-                    ]}
-                  >
-                    Import now
-                  </Text>
-                </TouchableOpacity>
-              </View>
-              <View style={[Styles.center]}>
-                <FastImage
-                  source={Images.rupee_gif}
-                  style={[Styles.Width360, Styles.Height168]}
-                  resizeMode="contain"
-                />
-              </View>
-            </LinearGradient>
-          </View>
+          <ImportCard />
 
-          <ImageBackground
-            source={Images.finger_print_light}
-            style={[
-              Styles.FullWidth,
-              Styles.Height144,
-              Styles.backgroundColorPowderBlue,
-              Styles.paddingHorizontal16,
-              Styles.paddingTop12,
-              Styles.center,
-            ]}
-          >
-            <View style={[Styles.marginBottom8]}>
-              <Image
-                source={Images.logo_text_2}
-                style={[Styles.Width100, Styles.Height28, Styles.resizeModeContain]}
-              />
-            </View>
-            <Text
-              style={[
-                Styles.poppinsSemiBold,
-                Styles.fontSize20,
-                Styles.lineHeight28,
-                Styles.colorLightLavender,
-              ]}
-            >
-              Own your financial future
-            </Text>
-            <View
-              style={[
-                Styles.marginTop8,
-                Styles.rowCenter,
-                Styles.backgroundColorWhite,
-                Styles.paddingHorizontal8,
-                Styles.paddingVertical4,
-                Styles.borderRadius56,
-                Styles.marginBottom32,
-              ]}
-            >
-              <View style={[Styles.rowCenter, Styles.marginRight12]}>
-                <Icon name="verified" size={scaleWidth(16)} color={COLORS.GREEN} />
-                <Text
-                  style={[
-                    Styles.poppinsRegular,
-                    Styles.fontSize12,
-                    Styles.lineHeight16,
-                    Styles.colorBlack,
-                    Styles.marginLeft2,
-                  ]}
-                >
-                  ARN-19902
-                </Text>
-              </View>
-              <View style={[Styles.rowCenter]}>
-                <Icon name="rupee-icon" size={scaleWidth(16)} color={COLORS.PRIMARY} />
-                <Text
-                  style={[
-                    Styles.poppinsRegular,
-                    Styles.fontSize12,
-                    Styles.lineHeight16,
-                    Styles.colorBlack,
-                    Styles.marginLeft2,
-                  ]}
-                >
-                  AUM: 13.2 Cr
-                </Text>
-              </View>
-            </View>
-          </ImageBackground>
+          <FinanceCard />
         </ScrollView>
       </View>
     </SafeAreaView>

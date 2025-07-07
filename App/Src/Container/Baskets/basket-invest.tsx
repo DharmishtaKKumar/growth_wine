@@ -1,0 +1,640 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { RouteProp, useNavigation } from '@react-navigation/native';
+import { StackNavigationProp } from '@react-navigation/stack';
+import {
+  View,
+  Text,
+  TextInput,
+  StatusBar,
+  ScrollView,
+  TouchableOpacity,
+  ImageBackground,
+  Image,
+  Dimensions,
+  FlatList,
+} from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import LinearGradient from 'react-native-linear-gradient';
+import Accordion from 'react-native-collapsible/Accordion';
+import { COLORS, Styles } from '../../../Theme';
+import Icon from '../../../Assets/icon';
+import { scaleWidth } from '../../../Helper/responsive';
+import Images from '../../../Assets/Images';
+import { AmountChip } from '../../Component/Chip';
+import { AmountInput, Slider } from '../../Component/FormElements';
+import { _formatToRupees } from '../../../Helper/converter';
+import { Tabs } from '../../Component/Tabs';
+import { PrimaryButton } from '../../Component/Button';
+
+// define types
+type RootStackParamList = {
+  'baskets-breakdown': { data: any };
+};
+
+// define navigation type
+type NavigationType = StackNavigationProp<RootStackParamList>;
+
+// Define the type for navigation props
+type BasketInvestRouteProps = RouteProp<any, any>; // Adjust according to your navigation setup
+
+// Define the type for component props
+type BasketRouteProps = {
+  route: BasketInvestRouteProps;
+};
+
+const TABS = [
+  {
+    id: 1,
+    name: 'Monthly SIP',
+  },
+  {
+    id: 2,
+    name: 'Lumpsum',
+  },
+];
+
+const CHIP_DATA = [
+  {
+    id: 1,
+    name: 500,
+  },
+  {
+    id: 2,
+    name: 1000,
+  },
+  {
+    id: 3,
+    name: 2000,
+  },
+  {
+    id: 4,
+    name: 5000,
+  },
+  {
+    id: 5,
+    name: 10000,
+  },
+];
+
+const LUMPSUM_CHIP_DATA = [
+  {
+    id: 1,
+    name: 5000,
+  },
+  {
+    id: 2,
+    name: 10000,
+  },
+  {
+    id: 3,
+    name: 20000,
+  },
+  {
+    id: 4,
+    name: 30000,
+  },
+  {
+    id: 5,
+    name: 50000,
+  },
+];
+
+const HOLDINGS_DATA = [
+  {
+    id: 1,
+    label: 'Equity',
+    value: 63.5,
+    color: '#7940E7',
+    funds: [
+      {
+        id: 1,
+        image: Images.fund_2,
+        name: 'Parag Parikh Flexi Cap Fund Direct Growth',
+        amount: '₹2,500',
+      },
+      {
+        id: 2,
+        image: Images.fund_1,
+        name: 'Zerodha Nifty 1D Rate Liquid ETF',
+        amount: '₹1,200',
+      },
+    ],
+  },
+];
+
+const BasketInvest: React.FC<BasketRouteProps> = (props: BasketRouteProps) => {
+  // useNavigation
+  const navigation = useNavigation<NavigationType>();
+
+  //useRef variables
+  const scrollRef = useRef<ScrollView>(null);
+  const sipAmountRef = useRef<TextInput>(null);
+  const lumpsumAmountRef = useRef<TextInput>(null);
+  const stepUpAmountRef = useRef<TextInput>(null);
+
+  // useState variables
+  const [selectedTabId, setSelectedTabId] = useState<number>(1);
+  const [sipAmount, setSIPAmount] = useState<number>(500);
+  const [sipAmountError, setSipAmountError] = useState<string>('');
+  const [lumpsumAmount, setLumpsumAmount] = useState<number>(50000);
+  const [LumpsumError, setLumpsumAmountError] = useState<string>('');
+  const [focusId, setFocusId] = useState<string>('');
+  const [data, setData] = useState<any>(props.route.params?.data);
+  const [activeSections, setActiveSections] = useState<any>([]);
+  const [isSlider, setIsSlider] = useState<boolean>(true);
+  const [percentageValue, setPercentageValue] = useState<number>(24);
+  const [stepUpAmount, setStepUpAmount] = useState<number>(0);
+  const [stepUpAmountError, setStepUpAmountError] = useState<string>('');
+
+  useEffect(() => {
+    setData(props.route.params?.data);
+  }, []);
+
+  useEffect(() => {
+    setSipAmountError('');
+  }, [sipAmount]);
+
+  useEffect(() => {
+    setLumpsumAmountError('');
+  }, [lumpsumAmount]);
+
+  useEffect(() => {
+    setStepUpAmountError('');
+  }, [stepUpAmount]);
+
+  // Function - focus
+  const _onFocusAnimation = (val: string) => {
+    setFocusId(val);
+  };
+
+  // Function - handle blur
+  const _onBlurAnimation = () => {
+    setFocusId('');
+  };
+
+  // Function - handle tab
+  function _handleTabs(id: number) {
+    setSelectedTabId(id);
+  }
+
+  //Function to handle the chip data
+  const _handleChipData = (name: number) => {
+    console.log('name::::', name);
+    if (selectedTabId == 1) {
+      const total_sip = sipAmount + name;
+      setSIPAmount(total_sip);
+    } else {
+      const total_lumpsum = lumpsumAmount + name;
+      setLumpsumAmount(total_lumpsum);
+    }
+  };
+
+  //Function to handle the upside-down arrow
+  const _handleUpsideDownArrow = () => {
+    setIsSlider((prev) => !prev);
+  };
+
+  // handling percentage slider
+  const _handleSipSlider = (value: number) => {
+    setPercentageValue(value);
+  };
+
+  // Function - handle accordion scroll
+  const _handleAccordion = (index: number, is_active: boolean) => {
+    if (is_active == false) {
+      setActiveSections([index]);
+      const height = Dimensions.get('window').height;
+      const scroll_height = height * 2;
+      // programmatically scrolling the scroll view to avoid flickering
+      scrollRef.current.scrollTo({ y: scroll_height, animated: true });
+    } else {
+      setActiveSections([]);
+    }
+  };
+
+  //Function to handle the edit button
+  const _handleEdit = () => {};
+
+  //Function to validate
+  const _validation = () => {
+    if (selectedTabId == 1) {
+      if (sipAmount == 0 || sipAmount == null) {
+        setSipAmountError('Please enter the SIP amount');
+        sipAmountRef.current?.focus();
+        return false;
+      }
+    } else {
+      if (lumpsumAmount == 0 || lumpsumAmount == null) {
+        setLumpsumAmountError('Please enter the Lumpsum amount');
+        lumpsumAmountRef.current?.focus();
+        return false;
+      }
+    }
+    return true;
+  };
+
+  //Function to handle continue
+  const _handleContinue = () => {
+    const is_valid = _validation();
+    if (is_valid == true) {
+      navigation.navigate('baskets-breakdown', { data: data });
+    }
+  };
+
+  // Function - handle back
+  const _handleBack = () => {
+    navigation.goBack();
+  };
+
+  // render header
+  const _renderHeader = (index: number, is_active: boolean) => {
+    return (
+      <TouchableOpacity
+        activeOpacity={0.8}
+        style={[Styles.row, Styles.paddingTop16, Styles.spaceBetween, Styles.alignItemsCenter]}
+        onPress={() => _handleAccordion(index, is_active)}
+      >
+        <Text
+          style={[Styles.poppinsMedium, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack]}
+        >
+          Step-up SIP
+        </Text>
+
+        <View
+          style={[
+            Styles.rowSpaceCenter,
+            !is_active && Styles.borderBottomWidth1,
+            !is_active && Styles.borderBottomColorPowderPink,
+          ]}
+        >
+          <View
+            style={[
+              Styles.borderRadius32,
+              Styles.borderWidth1,
+              Styles.paddingVertical4,
+              Styles.paddingHorizontal12,
+              is_active == true
+                ? isSlider != true
+                  ? Styles.borderColorPrimary
+                  : Styles.borderColorErrorRed
+                : Styles.borderColorPrimary,
+              Styles.backgroundColorWhite,
+            ]}
+          >
+            <Text
+              numberOfLines={1}
+              style={[
+                Styles.poppinsRegular,
+                Styles.fontSize12,
+                Styles.lineHeight16,
+                is_active == true
+                  ? isSlider != true
+                    ? Styles.colorPrimary
+                    : Styles.colorErrorRed
+                  : Styles.colorPrimary,
+              ]}
+            >
+              {is_active == true ? 'Remove' : 'Add'}
+            </Text>
+          </View>
+        </View>
+      </TouchableOpacity>
+    );
+  };
+
+  // render content
+  const _renderContent = () => {
+    return (
+      <View>
+        <View
+          style={[
+            Styles.rowCenter,
+            Styles.borderRadius32,
+            Styles.borderWidth1,
+            Styles.paddingVertical4,
+            Styles.paddingHorizontal8,
+            Styles.borderColorPrimary,
+            Styles.backgroundColorWhite,
+            Styles.alignSelfFlexStart,
+            // Styles.marginTop8,
+          ]}
+        >
+          <Text
+            style={[
+              Styles.poppinsRegular,
+              Styles.fontSize12,
+              Styles.lineHeight16,
+              Styles.colorBlack,
+            ]}
+          >
+            {isSlider == true ? 'Percentage' : 'Amount'}
+            <Text
+              style={[
+                Styles.interMedium,
+                Styles.fontSize12,
+                Styles.lineHeight16,
+                Styles.colorBlack,
+              ]}
+            >
+              {' '}
+              {isSlider != true ? '(%)' : '(₹)'}
+            </Text>
+          </Text>
+          <TouchableOpacity activeOpacity={0.7} onPress={() => _handleUpsideDownArrow()}>
+            <Icon
+              name={'up-down-arrow'}
+              size={scaleWidth(14)}
+              color={COLORS.PRIMARY}
+              style={[Styles.marginLeft4]}
+            />
+          </TouchableOpacity>
+        </View>
+        {isSlider == true ? (
+          <Slider
+            min={5}
+            max={45}
+            values={[percentageValue]}
+            valueType={'number'}
+            step={1}
+            type={2}
+            sliderLength={scaleWidth(292)}
+            onValuesChange={(value: number) => _handleSipSlider(value)}
+          />
+        ) : (
+          <AmountInput
+            id="stepUpAmount"
+            // label={`What’s your budget?`}
+            value={_formatToRupees(stepUpAmount)}
+            placeHolder="70,00,000"
+            autoCapitalize="none"
+            focusId={focusId}
+            isMandatory={false}
+            editable={true}
+            inputRef={stepUpAmountRef}
+            returnKeyType="done"
+            secureTextEntry={false}
+            maxLength={10}
+            error={stepUpAmountError}
+            onFocus={() => _onFocusAnimation('phone')}
+            onBlur={() => _onBlurAnimation()}
+            onSubmitEditing={() => stepUpAmountRef.current?.focus()}
+            onChangeText={(val: string) => setStepUpAmount(Number(val))}
+            autoCompleteType="off"
+          />
+        )}
+      </View>
+    );
+  };
+
+  //IN-LINE Component
+  const SipDetail: React.FC<{
+    title: string;
+    value: string;
+  }> = ({ title, value }) => {
+    return (
+      <View>
+        <Text
+          style={[Styles.fontSize12, Styles.lineHeight16, Styles.colorBlack, Styles.poppinsRegular]}
+        >
+          {title}
+        </Text>
+        <Text
+          style={[
+            Styles.fontSize12,
+            Styles.lineHeight16,
+            Styles.colorBlack,
+            Styles.poppinsMedium,
+            Styles.paddingTop8,
+          ]}
+        >
+          {value}
+        </Text>
+      </View>
+    );
+  };
+  return (
+    <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]} edges={['top']}>
+      <View style={[Styles.flexOne]}>
+        <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.WHITE} />
+        <ScrollView
+          ref={scrollRef}
+          keyboardShouldPersistTaps={'always'}
+          bounces={false}
+          style={[Styles.backgroundColorWhite, Styles.paddingHorizontal16]}
+          showsVerticalScrollIndicator={false}
+          overScrollMode="never"
+        >
+          <TouchableOpacity
+            activeOpacity={0.8}
+            style={[Styles.alignSelfFlexStart, Styles.marginTop16, Styles.marginBottom12]}
+            onPress={_handleBack}
+          >
+            <Icon name="back-arrow" size={scaleWidth(20)} color={COLORS.PURE_BLACK} />
+          </TouchableOpacity>
+          <Text
+            style={[
+              Styles.poppinsSemiBold,
+              Styles.fontSize16,
+              Styles.lineHeight20,
+              Styles.colorBlack,
+            ]}
+          >
+            Invest
+          </Text>
+
+          <LinearGradient
+            start={{ x: 0, y: 0 }}
+            end={{ x: 0, y: 0.85 }}
+            locations={[0, 1]}
+            colors={['#0F0F0F', '#29164F']}
+            style={[
+              Styles.Width328,
+              Styles.borderRadius16,
+              Styles.alignSelfCenter,
+              Styles.marginTop16,
+              Styles.marginBottom8,
+            ]}
+          >
+            <ImageBackground
+              source={Images.finger_print_1}
+              style={[Styles.Width328, Styles.padding12]}
+            >
+              <View style={[Styles.rowCenter]}>
+                <Image source={data.image} style={[Styles.HeightWidth44, Styles.marginRight8]} />
+                <Text
+                  style={[
+                    Styles.poppinsSemiBold,
+                    Styles.fontSize16,
+                    Styles.lineHeight18,
+                    Styles.colorWhite,
+                  ]}
+                >
+                  {data.name}
+                </Text>
+              </View>
+            </ImageBackground>
+          </LinearGradient>
+
+          <View style={[Styles.backgroundLavenderLite, Styles.borderRadius16, Styles.padding16]}>
+            <View style={[Styles.marginBottom20]}>
+              <Tabs type={4} data={TABS} selectedId={selectedTabId} onSelect={_handleTabs} />
+
+              <View
+                style={[
+                  Styles.Height1,
+                  Styles.marginHorizontalMinus16,
+                  Styles.backgroundColorWhite,
+                  Styles.borderTopLeftRadius2,
+                  Styles.borderTopRightRadius2,
+                  Styles.marginTopMinus3,
+                ]}
+              />
+            </View>
+
+            <View style={[Styles.marginBottom8]}>
+              {selectedTabId == 1 ? (
+                <AmountInput
+                  // type={1}
+                  id="sipAmount"
+                  label={'Investment amount'}
+                  value={_formatToRupees(sipAmount)}
+                  placeHolder="0"
+                  autoCapitalize="none"
+                  focusId={focusId}
+                  isMandatory={true}
+                  editable={true}
+                  inputRef={sipAmountRef}
+                  returnKeyType="done"
+                  secureTextEntry={false}
+                  maxLength={15}
+                  error={sipAmountError}
+                  onFocus={() => _onFocusAnimation('phone')}
+                  onBlur={() => _onBlurAnimation()}
+                  onSubmitEditing={() => sipAmountRef.current?.focus()}
+                  onChangeText={(val: string) => {
+                    setSIPAmount(Number(val));
+                  }}
+                  autoCompleteType="off"
+                />
+              ) : (
+                <AmountInput
+                  // type={1}
+                  id="lumpsumAmount"
+                  label={'Investment amount'}
+                  value={_formatToRupees(lumpsumAmount)}
+                  placeHolder="0"
+                  autoCapitalize="none"
+                  focusId={focusId}
+                  isMandatory={true}
+                  editable={true}
+                  inputRef={lumpsumAmountRef}
+                  returnKeyType="done"
+                  secureTextEntry={false}
+                  maxLength={15}
+                  error={LumpsumError}
+                  onFocus={() => _onFocusAnimation('phone')}
+                  onBlur={() => _onBlurAnimation()}
+                  onSubmitEditing={() => lumpsumAmountRef.current?.focus()}
+                  onChangeText={(val: string) => {
+                    setLumpsumAmount(Number(val));
+                  }}
+                  autoCompleteType="off"
+                />
+              )}
+            </View>
+            <FlatList
+              data={selectedTabId == 1 ? CHIP_DATA : LUMPSUM_CHIP_DATA}
+              bounces={false}
+              horizontal={true}
+              showsHorizontalScrollIndicator={false}
+              overScrollMode={'never'}
+              keyboardShouldPersistTaps="always"
+              // showsVerticalScrollIndicator={false}
+              style={[Styles.flexGrowOne]}
+              keyExtractor={(item, i) => `key-${i}`}
+              renderItem={({ item }) => {
+                return (
+                  <View style={[Styles.marginRight4, Styles.marginTop8]}>
+                    <AmountChip data={item} onPress={() => _handleChipData(item.name)} />
+                  </View>
+                );
+              }}
+            />
+
+            {selectedTabId == 1 && (
+              <View>
+                <View
+                  style={[
+                    Styles.Height1,
+                    Styles.paddingHorizontal16,
+                    Styles.backgroundColorWhite,
+                    Styles.borderTopLeftRadius2,
+                    Styles.borderTopRightRadius2,
+                    Styles.marginTop16,
+                  ]}
+                />
+
+                <Accordion
+                  activeSections={activeSections}
+                  sections={HOLDINGS_DATA}
+                  initialNumToRender={10}
+                  touchableProps={{ activeOpacity: 0.8 }}
+                  renderHeader={_renderHeader}
+                  renderContent={_renderContent}
+                />
+              </View>
+            )}
+          </View>
+        </ScrollView>
+
+        <View
+          style={[
+            Styles.backgroundColorWhitishBlue,
+            Styles.marginHorizontal16,
+            Styles.borderRadius16,
+            Styles.marginTop24,
+            Styles.marginBottom16,
+          ]}
+        >
+          {selectedTabId == 1 && (
+            <View style={[Styles.paddingTop12, Styles.marginBottom8, Styles.paddingHorizontal16]}>
+              <View style={[Styles.row]}>
+                <View style={[Styles.flexOne]}>
+                  <SipDetail title="First installment" value="Today" />
+                </View>
+                <View style={[Styles.flexOne, Styles.row]}>
+                  <SipDetail title="Sip date" value="03rd of every month" />
+                  <TouchableOpacity activeOpacity={0.7} onPress={() => _handleEdit()}>
+                    <Text
+                      style={[
+                        Styles.fontSize12,
+                        Styles.lineHeight16,
+                        Styles.colorPrimary,
+                        Styles.poppinsMedium,
+                      ]}
+                    >
+                      Edit
+                    </Text>
+                  </TouchableOpacity>
+                </View>
+              </View>
+            </View>
+          )}
+
+          <View style={[Styles.paddingHorizontal16, Styles.marginVertical12]}>
+            <PrimaryButton
+              label={selectedTabId == 1 ? 'Create SIP' : 'Continue'}
+              type={1}
+              isDisabled={false}
+              loading={false}
+              card={false}
+              onPress={_handleContinue}
+            />
+          </View>
+        </View>
+      </View>
+    </SafeAreaView>
+  );
+};
+
+export default BasketInvest;

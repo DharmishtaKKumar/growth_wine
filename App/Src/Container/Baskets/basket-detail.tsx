@@ -21,12 +21,21 @@ import { COLORS, Styles } from '../../../Theme';
 import Images from '../../../Assets/Images';
 import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
-import { RouteProp } from '@react-navigation/native';
+import { RouteProp, useNavigation } from '@react-navigation/native';
 import { BasketChip } from '../../Component/Chips';
 import { Tabs } from '../../Component/Tabs';
 import { PrimaryButton } from '../../Component/Button';
 import { AboutBasket, BasketComposition } from '../../Component/Others';
 import { Statusbar } from '../../Component/StatusBar';
+import { StackNavigationProp } from '@react-navigation/stack';
+
+// define types
+type RootStackParamList = {
+  'basket-invest': { type: number; data: any };
+};
+
+// define navigation type
+type NavigationType = StackNavigationProp<RootStackParamList>;
 
 // Define the type for navigation props
 type BasketDetailRouteProp = RouteProp<any, any>; // Adjust according to your navigation setup
@@ -109,6 +118,9 @@ const BASKET_COMPOSITION = [
 ];
 
 const BasketDetail: React.FC<BasketDetailRouteProps> = (props: BasketDetailRouteProps) => {
+  // useNavigation
+  const navigation = useNavigation<NavigationType>();
+
   // useRef variable
   const scrollRef = useRef<ScrollView>(null);
 
@@ -140,10 +152,14 @@ const BasketDetail: React.FC<BasketDetailRouteProps> = (props: BasketDetailRoute
   };
 
   // Function - handle lumpsum
-  const _handleLumpsum = () => {};
+  const _handleLumpsum = () => {
+    navigation.navigate('basket-invest', { type: 2, data: { name: data.name, image: data.image } });
+  };
 
   // Function - handle sip
-  const _handleSip = () => {};
+  const _handleSip = () => {
+    navigation.navigate('basket-invest', { type: 1 });
+  };
 
   return (
     <SafeAreaView style={[Styles.flexGrowOne, { backgroundColor: '#0F0F0F' }]} edges={['top']}>

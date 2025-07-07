@@ -1425,4 +1425,7 @@ export default StyleSheet.create({
     shadowRadius: scaleWidth(4),
     elevation: scaleWidth(5),
   },
+  Width226: {
+    width: scaleWidth(226),
+  },
 });

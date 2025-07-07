@@ -103,7 +103,7 @@ export default function Slider(props: SliderProps): React.JSX.Element {
           </Text>
         </View>
       </View>
-      <View style={[Styles.marginBottom16]}>
+      <View style={[]}>
         <MultiSlider
           min={props.min}
           max={props.max}

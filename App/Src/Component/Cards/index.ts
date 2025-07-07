@@ -3,5 +3,17 @@ import RecommendedBasketCard from './recommended-basket';
 import BasketCard from './basket-card';
 import InvestGoalCard from './invest-goal-card';
 import AnimationBubble from './dashboard-animation-card';
+import HomeDashboardCard from './home-dashboard';
+import FinanceCard from './finance-card';
+import ImportCard from './import-card';
 
-export { RiskProfileCard, AnimationBubble, RecommendedBasketCard, BasketCard, InvestGoalCard };
+export {
+  RiskProfileCard,
+  AnimationBubble,
+  RecommendedBasketCard,
+  BasketCard,
+  InvestGoalCard,
+  HomeDashboardCard,
+  FinanceCard,
+  ImportCard,
+};

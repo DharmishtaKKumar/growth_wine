@@ -1,0 +1,320 @@
+import React, { useEffect, useState } from 'react';
+import { RouteProp, useNavigation } from '@react-navigation/native';
+import { StackNavigationProp } from '@react-navigation/stack';
+import {
+  View,
+  Text,
+  StatusBar,
+  ScrollView,
+  TouchableOpacity,
+  ImageBackground,
+  Image,
+  FlatList,
+} from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import LinearGradient from 'react-native-linear-gradient';
+import { COLORS, Styles } from '../../../Theme';
+import Icon from '../../../Assets/icon';
+import { scaleWidth } from '../../../Helper/responsive';
+import Images from '../../../Assets/Images';
+import { PrimaryButton } from '../../Component/Button';
+import { PaymentMethodModal, SuccessModal } from '../../Component/Modal';
+
+const BASKETS = [
+  {
+    id: 1,
+    name: 'Parag Parikh Flexi Cap Fund Direct Growth',
+    image: Images.fund_2,
+    amount: '₹4,500',
+    quantity: '2',
+  },
+  {
+    id: 2,
+    name: 'UTI Nifty200 Momentum 30 Index Fund Direct Growth',
+    image: Images.portfolio_2,
+    amount: '₹500',
+    quantity: '4',
+  },
+  {
+    id: 3,
+    name: 'Zerodha Nifty 1D Rate Liquid ETF',
+    image: Images.fund_3,
+    amount: '₹500',
+    quantity: '1',
+  },
+];
+
+// define types
+type RootStackParamList = {
+  'baskets-breakdown': { data: any };
+};
+
+// define navigation type
+type NavigationType = StackNavigationProp<RootStackParamList>;
+
+// Define the type for navigation props
+type BasketBreakdownRouteProps = RouteProp<any, any>; // Adjust according to your navigation setup
+
+// Define the type for component props
+type BasketBreakdownRouteProp = {
+  route: BasketBreakdownRouteProps;
+};
+
+const BasketsBreakdown: React.FC<BasketBreakdownRouteProp> = (props: BasketBreakdownRouteProp) => {
+  // useNavigation
+  const navigation = useNavigation<NavigationType>();
+
+  // useState variables
+  const [data, setData] = useState<any>(props.route.params?.data);
+  const [paymentMethodModalStatus, setPaymentMethodModalStatus] = useState<boolean>(false);
+  const [successModalStatus, setSuccessModalStatus] = useState<boolean>(false);
+
+  useEffect(() => {
+    setData(props.route.params?.data);
+  }, []);
+
+  // Function - handle back
+  const _handleBack = () => {
+    navigation.goBack();
+  };
+
+  // Function - handle pay now
+  const _handlePayNow = () => {
+    setPaymentMethodModalStatus(true);
+  };
+
+  //Function to handle the pay method modal
+  const _handleCloseModal = () => {
+    setPaymentMethodModalStatus(false);
+  };
+
+  //Function to handle modal primary button
+  const _handleModalPrimaryButton = () => {
+    setPaymentMethodModalStatus(false);
+    setSuccessModalStatus(true);
+  };
+
+  //Function to handle the success modal
+  const _handleSuccessModalClose = () => {
+    setSuccessModalStatus(false);
+  };
+
+  //Function to handle the primary button of success modal
+  const _handleSuccessPrimary = () => {
+    setSuccessModalStatus(false);
+    navigation.popToTop();
+  };
+
+  return (
+    <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]} edges={['top']}>
+      <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.WHITE} />
+      <ScrollView
+        keyboardShouldPersistTaps={'always'}
+        bounces={false}
+        style={[Styles.backgroundColorWhite, Styles.paddingHorizontal16]}
+        showsVerticalScrollIndicator={false}
+        overScrollMode="never"
+      >
+        <TouchableOpacity
+          activeOpacity={0.8}
+          style={[Styles.alignSelfFlexStart, Styles.marginTop16, Styles.marginBottom12]}
+          onPress={_handleBack}
+        >
+          <Icon name="back-arrow" size={scaleWidth(20)} color={COLORS.PURE_BLACK} />
+        </TouchableOpacity>
+        <Text
+          style={[
+            Styles.poppinsSemiBold,
+            Styles.fontSize16,
+            Styles.lineHeight20,
+            Styles.colorBlack,
+            Styles.alignSelfFlexStart,
+          ]}
+        >
+          Invest
+        </Text>
+        <LinearGradient
+          start={{ x: 0, y: 0 }}
+          end={{ x: 0, y: 0.85 }}
+          locations={[0, 1]}
+          colors={['#0F0F0F', '#29164F']}
+          style={[
+            Styles.borderRadius16,
+            Styles.alignSelfCenter,
+            Styles.marginTop16,
+            Styles.marginBottom12,
+          ]}
+        >
+          <ImageBackground
+            source={Images.finger_print_1}
+            style={[Styles.padding12, Styles.Width328]}
+          >
+            <View style={[Styles.rowCenter]}>
+              <Image source={data.image} style={[Styles.HeightWidth44, Styles.marginRight8]} />
+
+              <View>
+                <Text
+                  style={[
+                    Styles.poppinsSemiBold,
+                    Styles.fontSize16,
+                    Styles.lineHeight18,
+                    Styles.colorWhite,
+                  ]}
+                >
+                  {data.name}
+                </Text>
+                <Text
+                  style={[
+                    Styles.poppinsRegular,
+                    Styles.fontSize10,
+                    Styles.lineHeight12,
+                    Styles.colorWhite,
+                    Styles.marginTop6,
+                  ]}
+                >
+                  Investment amount{' '}
+                  <Text
+                    style={[
+                      Styles.poppinsMedium,
+                      Styles.fontSize14,
+                      Styles.lineHeight18,
+                      Styles.marginLeft4,
+                    ]}
+                  >
+                    ₹9,000
+                  </Text>
+                </Text>
+              </View>
+            </View>
+          </ImageBackground>
+        </LinearGradient>
+
+        <Text
+          style={[
+            Styles.poppinsSemiBold,
+            Styles.fontSize12,
+            Styles.lineHeight20,
+            Styles.colorBlack,
+            Styles.paddingVertical2,
+          ]}
+        >
+          Basket Breadown
+        </Text>
+
+        <View style={[Styles.alignSelfCenter, Styles.marginTop8]}>
+          <FlatList
+            data={BASKETS}
+            bounces={false}
+            overScrollMode={'never'}
+            keyboardShouldPersistTaps="always"
+            showsVerticalScrollIndicator={false}
+            style={[Styles.flexGrowOne]}
+            keyExtractor={(item, i) => `key-${i}`}
+            renderItem={({ item, index }) => {
+              const isLastItem = index === BASKETS.length - 1;
+              return (
+                <View
+                  style={[
+                    Styles.Width328,
+                    Styles.row,
+                    Styles.paddingHorizontal8,
+                    Styles.paddingVertical12,
+                    Styles.backgroundColorPowderPink,
+                    !isLastItem && Styles.marginBottom8,
+                    Styles.borderRadius8,
+                  ]}
+                >
+                  <Image
+                    source={item.image}
+                    style={[
+                      Styles.Height32,
+                      Styles.Width32,
+                      Styles.borderRadius48,
+                      Styles.marginRight8,
+                    ]}
+                  />
+                  <View style={[Styles.flexOne]}>
+                    <View
+                      style={[
+                        Styles.rowSpace,
+                        Styles.paddingBottom4,
+                        Styles.borderBottomWidth1,
+                        Styles.borderBottomColorWhite,
+                      ]}
+                    >
+                      <Text
+                        style={[
+                          Styles.poppinsRegular,
+                          Styles.fontSize12,
+                          Styles.lineHeight16,
+                          Styles.colorBlack,
+                          Styles.Width226,
+                        ]}
+                      >
+                        {item.name}
+                      </Text>
+
+                      <Text
+                        style={[
+                          Styles.poppinsSemiBold,
+                          Styles.fontSize12,
+                          Styles.lineHeight16,
+                          Styles.colorBlack,
+                          Styles.paddingVertical2,
+                        ]}
+                      >
+                        {item.amount}
+                      </Text>
+                    </View>
+                    <Text
+                      style={[
+                        Styles.poppinsRegular,
+                        Styles.fontSize12,
+                        Styles.lineHeight16,
+                        Styles.colorBlack,
+                        Styles.Width226,
+                        Styles.marginTop4,
+                      ]}
+                    >
+                      Qty: <Text style={[Styles.poppinsMedium]}>{item.quantity}</Text>
+                    </Text>
+                  </View>
+                </View>
+              );
+            }}
+          />
+        </View>
+      </ScrollView>
+      <View style={[Styles.margin16]}>
+        <PrimaryButton
+          type={1}
+          label="Pay Now"
+          loading={false}
+          isDisabled={false}
+          card={false}
+          onPress={_handlePayNow}
+        />
+      </View>
+      {/* payment method modal */}
+      {paymentMethodModalStatus && (
+        <PaymentMethodModal
+          show={paymentMethodModalStatus}
+          onClose={_handleCloseModal}
+          onPrimaryButtonHandle={_handleModalPrimaryButton}
+        />
+      )}
+
+      {successModalStatus && (
+        <SuccessModal
+          show={successModalStatus}
+          content={'Payment successful'}
+          message={'Payment is successfully done'}
+          onClose={_handleSuccessModalClose}
+          onPress={_handleSuccessPrimary}
+        />
+      )}
+    </SafeAreaView>
+  );
+};
+
+export default BasketsBreakdown;
