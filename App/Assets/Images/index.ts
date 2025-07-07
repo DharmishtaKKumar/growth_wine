@@ -50,6 +50,7 @@ const Images = {
   processing: require('./processing.gif'),
   note_icon: require('./note_icon.png'),
   rupee_gif: require('./rupee.gif'),
+  home_background: require('./home_background.png'),
 
   // Add more image imports here
 };

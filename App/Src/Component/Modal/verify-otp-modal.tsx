@@ -83,8 +83,8 @@ const VerifyOtpModal: React.FC<VerifyOTPModalProps> = (props: VerifyOTPModalProp
   function _handleVerifyOtp() {
     Keyboard.dismiss();
     const valid = _validateFields();
-    if (valid == true) {
-      props.onPress?.(otp);
+    if (valid == true && props?.onPress) {
+      props?.onPress(otp);
       setOtp('');
     }
   }
