@@ -89,7 +89,7 @@ const GoalListing: React.FC = () => {
   };
 
   return (
-    <SafeAreaView style={[Styles.flexGrowOne]} edges={['top']}>
+    <SafeAreaView style={[Styles.flexGrowOne, { backgroundColor: '#0F0F0F' }]} edges={['top']}>
       <View
         style={[
           Styles.flexGrowOne,
@@ -99,7 +99,7 @@ const GoalListing: React.FC = () => {
         ]}
       >
         {/* status bar */}
-        <Statusbar />
+        <Statusbar type={1} />
         <ScrollView
           keyboardShouldPersistTaps={'always'}
           bounces={false}

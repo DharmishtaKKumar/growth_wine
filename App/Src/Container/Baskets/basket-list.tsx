@@ -6,17 +6,18 @@
  */
 
 import React from 'react';
-import { View, StatusBar, ScrollView } from 'react-native';
+import { View, ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { useNavigation } from '@react-navigation/native';
 import { FlatList } from 'react-native';
 
 // manual import
-import { COLORS, Styles } from '../../../Theme';
+import { Styles } from '../../../Theme';
 import { CustomNavBar } from '../../Component/Header';
 import { BasketCard } from '../../Component/Cards';
 import Images from '../../../Assets/Images';
+import { Statusbar } from '../../Component/StatusBar';
 
 // define types
 type RootStackParamList = {
@@ -163,51 +164,53 @@ const BasketList: React.FC = () => {
   };
 
   return (
-    <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]} edges={['top']}>
-      <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.WHITE} />
-      <ScrollView
-        style={[Styles.flexOne, Styles.padding16]}
-        keyboardShouldPersistTaps={'always'}
-        bounces={false}
-        overScrollMode="never"
-        showsVerticalScrollIndicator={false}
-        contentContainerStyle={[Styles.flexGrowOne]}
-      >
-        <CustomNavBar navigationEnabled={false} title="Invest in basket" />
-        {/* <BasketCard /> */}
-        <FlatList
-          data={BASKET_LIST}
+    <SafeAreaView style={[Styles.flexGrowOne, { backgroundColor: '#0F0F0F' }]} edges={['top']}>
+      <View style={[Styles.backgroundColorWhite, Styles.flexOne]}>
+        <Statusbar />
+        <ScrollView
+          style={[Styles.flexOne, Styles.padding16]}
+          keyboardShouldPersistTaps={'always'}
           bounces={false}
           overScrollMode="never"
-          keyboardShouldPersistTaps="always"
           showsVerticalScrollIndicator={false}
-          keyExtractor={(item, index) => `key-${index}`}
-          contentContainerStyle={[Styles.marginBottom16]}
-          renderItem={({ item }) => {
-            return (
-              <View style={[]}>
-                <BasketCard
-                  name={item.name}
-                  image={item.image}
-                  description={item.description}
-                  isHideFireTag={item.is_flag}
-                  flag={item.flag}
-                  flagImage={item.flag_image}
-                  returnPercentage={item.returns_percentage}
-                  returnYear={item.return_year}
-                  chipData={item.properties}
-                  bgColor={item.background_color}
-                  borderColor={item.border_color}
-                  flagColor={item.flag_color}
-                  flagShadow={item.flag_shadow_color}
-                  flagTextColor={item.flag_text_color}
-                  onPress={() => _handleViewBasket(item)}
-                />
-              </View>
-            );
-          }}
-        />
-      </ScrollView>
+          contentContainerStyle={[Styles.flexGrowOne]}
+        >
+          <CustomNavBar navigationEnabled={false} title="Invest in basket" />
+          {/* <BasketCard /> */}
+          <FlatList
+            data={BASKET_LIST}
+            bounces={false}
+            overScrollMode="never"
+            keyboardShouldPersistTaps="always"
+            showsVerticalScrollIndicator={false}
+            keyExtractor={(item, index) => `key-${index}`}
+            contentContainerStyle={[Styles.marginBottom16]}
+            renderItem={({ item }) => {
+              return (
+                <View style={[]}>
+                  <BasketCard
+                    name={item.name}
+                    image={item.image}
+                    description={item.description}
+                    isHideFireTag={item.is_flag}
+                    flag={item.flag}
+                    flagImage={item.flag_image}
+                    returnPercentage={item.returns_percentage}
+                    returnYear={item.return_year}
+                    chipData={item.properties}
+                    bgColor={item.background_color}
+                    borderColor={item.border_color}
+                    flagColor={item.flag_color}
+                    flagShadow={item.flag_shadow_color}
+                    flagTextColor={item.flag_text_color}
+                    onPress={() => _handleViewBasket(item)}
+                  />
+                </View>
+              );
+            }}
+          />
+        </ScrollView>
+      </View>
     </SafeAreaView>
   );
 };

@@ -19,10 +19,17 @@ const RiskGrowth: React.FC = () => {
   };
 
   const [selectedValue, setSelectedValue] = useState<number | null>(null);
+  const [showContent, setShowContent] = useState(false);
 
   useEffect(() => {
     setSelectedValue(2);
   }, [selectedValue]);
+
+  useEffect(() => {
+    setTimeout(() => {
+      setShowContent(true);
+    }, 1500);
+  }, []);
 
   return (
     <SafeAreaView
@@ -51,41 +58,21 @@ const RiskGrowth: React.FC = () => {
               <CustomNavBar navigationEnabled={true} type={2} />
             </View>
 
-            <View style={[]}>
-              <Text
-                style={[
-                  Styles.fontSize32,
-                  Styles.paddingHorizontal90,
-                  Styles.lineHeight40,
-                  Styles.poppinsBold,
-                  Styles.colorWhite,
-                  Styles.textAlignCenter,
-                ]}
-              >
-                GO FOR GROWTH
-              </Text>
-              <View style={[Styles.paddingHorizontal40, Styles.paddingTop20]}>
+            {showContent && (
+              <View style={[]}>
                 <Text
                   style={[
-                    Styles.poppinsRegular,
-                    Styles.fontSize14,
-                    Styles.lineHeight22,
+                    Styles.fontSize32,
+                    Styles.paddingHorizontal90,
+                    Styles.lineHeight40,
+                    Styles.poppinsBold,
                     Styles.colorWhite,
                     Styles.textAlignCenter,
                   ]}
                 >
-                  Your{' '}
-                  <Text
-                    style={[
-                      Styles.poppinsMedium,
-                      Styles.fontSize14,
-                      Styles.lineHeight22,
-                      Styles.textAlignCenter,
-                      { color: getColor(selectedValue) },
-                    ]}
-                  >
-                    Very Aggressive{' '}
-                  </Text>
+                  GO FOR GROWTH
+                </Text>
+                <View style={[Styles.paddingHorizontal40, Styles.paddingTop20]}>
                   <Text
                     style={[
                       Styles.poppinsRegular,
@@ -95,21 +82,45 @@ const RiskGrowth: React.FC = () => {
                       Styles.textAlignCenter,
                     ]}
                   >
-                    {`risk profile indicates you're aiming for high growth.`}
+                    Your{' '}
+                    <Text
+                      style={[
+                        Styles.poppinsMedium,
+                        Styles.fontSize14,
+                        Styles.lineHeight22,
+                        Styles.textAlignCenter,
+                        { color: getColor(selectedValue) },
+                      ]}
+                    >
+                      Very Aggressive{' '}
+                    </Text>
+                    <Text
+                      style={[
+                        Styles.poppinsRegular,
+                        Styles.fontSize14,
+                        Styles.lineHeight22,
+                        Styles.colorWhite,
+                        Styles.textAlignCenter,
+                      ]}
+                    >
+                      {`risk profile indicates you're aiming for high growth.`}
+                    </Text>
                   </Text>
-                </Text>
+                </View>
               </View>
-            </View>
+            )}
 
-            <View>
+            <View style={{ position: 'absolute', top: CONSTANTS.Height / 3 }}>
               <AnimatedPyramidBarGraph targetValue={2} />
             </View>
           </ScrollView>
         </View>
       </LinearGradient>
-      <View style={[Styles.justifyFlexEnd, Styles.positionAbsoluteBottom]}>
-        <RecommendedBasketCard />
-      </View>
+      {showContent && (
+        <View style={[Styles.justifyFlexEnd, Styles.positionAbsoluteBottom]}>
+          <RecommendedBasketCard />
+        </View>
+      )}
     </SafeAreaView>
   );
 };

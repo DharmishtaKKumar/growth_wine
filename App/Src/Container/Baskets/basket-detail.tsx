@@ -8,7 +8,6 @@ import React, { useEffect, useRef, useState } from 'react';
 import {
   View,
   Text,
-  StatusBar,
   ScrollView,
   ImageBackground,
   TouchableOpacity,
@@ -27,6 +26,7 @@ import { BasketChip } from '../../Component/Chips';
 import { Tabs } from '../../Component/Tabs';
 import { PrimaryButton } from '../../Component/Button';
 import { AboutBasket, BasketComposition } from '../../Component/Others';
+import { Statusbar } from '../../Component/StatusBar';
 
 // Define the type for navigation props
 type BasketDetailRouteProp = RouteProp<any, any>; // Adjust according to your navigation setup
@@ -146,215 +146,217 @@ const BasketDetail: React.FC<BasketDetailRouteProps> = (props: BasketDetailRoute
   const _handleSip = () => {};
 
   return (
-    <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]} edges={['top']}>
-      <StatusBar barStyle={'light-content'} backgroundColor={COLORS.DARK_PURPLE} />
-      <ImageBackground source={Images.finger_print} style={[Styles.Width360, Styles.flexOne]}>
-        <ScrollView
-          ref={scrollRef}
-          style={[Styles.flexOne]}
-          keyboardShouldPersistTaps={'always'}
-          bounces={false}
-          overScrollMode="never"
-          showsVerticalScrollIndicator={false}
-          contentContainerStyle={[Styles.flexGrowOne]}
-        >
-          <TouchableOpacity
-            style={[Styles.alignSelfFlexStart, Styles.marginLeft16, Styles.marginTop16]}
+    <SafeAreaView style={[Styles.flexGrowOne, { backgroundColor: '#0F0F0F' }]} edges={['top']}>
+      <View style={[Styles.flexOne]}>
+        <Statusbar />
+        <ImageBackground source={Images.finger_print} style={[Styles.Width360, Styles.flexOne]}>
+          <ScrollView
+            ref={scrollRef}
+            style={[Styles.flexOne]}
+            keyboardShouldPersistTaps={'always'}
+            bounces={false}
+            overScrollMode="never"
+            showsVerticalScrollIndicator={false}
+            contentContainerStyle={[Styles.flexGrowOne]}
           >
-            <Icon name="back-arrow" size={scaleWidth(20)} color={COLORS.WHITE} />
-          </TouchableOpacity>
-          <View style={[Styles.paddingHorizontal16, Styles.paddingBottom20]}>
-            <View style={[Styles.marginVertical12, Styles.rowCenter]}>
-              <Image source={data.image} style={[Styles.HeightWidth44, Styles.marginRight8]} />
-              <Text
-                style={[
-                  Styles.poppinsSemiBold,
-                  Styles.fontSize16,
-                  Styles.lineHeight18,
-                  Styles.colorWhite,
-                  Styles.marginTopMinus6,
-                ]}
-              >
-                {data.name}
-              </Text>
-            </View>
-            <View style={[Styles.marginVertical8]}>
-              <View
-                style={[
-                  Styles.paddingHorizontal8,
-                  Styles.paddingVertical12,
-                  Styles.backgroundColorWhite,
-                  Styles.borderRadius12,
-                  Styles.rowSpaceCenter,
-                ]}
-              >
-                <View style={[Styles.alignItemsFlexStart]}>
-                  <Text
-                    style={[
-                      Styles.poppinsMedium,
-                      Styles.fontSize10,
-                      Styles.lineHeight12,
-                      Styles.colorBlack,
-                    ]}
-                  >
-                    Risk
-                  </Text>
-                  <View style={[Styles.rowCenter]}>
-                    <Image
-                      source={Images.risk_meter_low}
-                      style={[
-                        Styles.Height15,
-                        Styles.Width37,
-                        Styles.marginTop2,
-                        Styles.marginRight4,
-                      ]}
-                    />
+            <TouchableOpacity
+              style={[Styles.alignSelfFlexStart, Styles.marginLeft16, Styles.marginTop16]}
+            >
+              <Icon name="back-arrow" size={scaleWidth(20)} color={COLORS.WHITE} />
+            </TouchableOpacity>
+            <View style={[Styles.paddingHorizontal16, Styles.paddingBottom20]}>
+              <View style={[Styles.marginVertical12, Styles.rowCenter]}>
+                <Image source={data.image} style={[Styles.HeightWidth44, Styles.marginRight8]} />
+                <Text
+                  style={[
+                    Styles.poppinsSemiBold,
+                    Styles.fontSize16,
+                    Styles.lineHeight18,
+                    Styles.colorWhite,
+                    Styles.marginTopMinus6,
+                  ]}
+                >
+                  {data.name}
+                </Text>
+              </View>
+              <View style={[Styles.marginVertical8]}>
+                <View
+                  style={[
+                    Styles.paddingHorizontal8,
+                    Styles.paddingVertical12,
+                    Styles.backgroundColorWhite,
+                    Styles.borderRadius12,
+                    Styles.rowSpaceCenter,
+                  ]}
+                >
+                  <View style={[Styles.alignItemsFlexStart]}>
                     <Text
                       style={[
-                        Styles.poppinsSemiBold,
-                        Styles.fontSize12,
-                        Styles.lineHeight16,
+                        Styles.poppinsMedium,
+                        Styles.fontSize10,
+                        Styles.lineHeight12,
                         Styles.colorBlack,
-                        Styles.paddingTop4,
                       ]}
                     >
-                      Low
+                      Risk
                     </Text>
+                    <View style={[Styles.rowCenter]}>
+                      <Image
+                        source={Images.risk_meter_low}
+                        style={[
+                          Styles.Height15,
+                          Styles.Width37,
+                          Styles.marginTop2,
+                          Styles.marginRight4,
+                        ]}
+                      />
+                      <Text
+                        style={[
+                          Styles.poppinsSemiBold,
+                          Styles.fontSize12,
+                          Styles.lineHeight16,
+                          Styles.colorBlack,
+                          Styles.paddingTop4,
+                        ]}
+                      >
+                        Low
+                      </Text>
+                    </View>
                   </View>
-                </View>
 
-                <View style={[Styles.alignItemsCenter]}>
-                  <Text
-                    style={[
-                      Styles.poppinsMedium,
-                      Styles.fontSize10,
-                      Styles.lineHeight12,
-                      Styles.colorBlack,
-                    ]}
-                  >
-                    3Y returns
-                  </Text>
-                  <Text
-                    style={[
-                      Styles.poppinsSemiBold,
-                      Styles.fontSize16,
-                      Styles.lineHeight20,
-                      Styles.colorGreen,
-                      Styles.marginTop2,
-                    ]}
-                  >
-                    33.71%
-                  </Text>
-                </View>
-
-                <View style={[Styles.alignItemsFlexEnd]}>
-                  <Text
-                    style={[
-                      Styles.poppinsMedium,
-                      Styles.fontSize10,
-                      Styles.lineHeight12,
-                      Styles.colorBlack,
-                    ]}
-                  >
-                    Min. investment
-                  </Text>
-                  <Text
-                    style={[
-                      Styles.poppinsSemiBold,
-                      Styles.fontSize16,
-                      Styles.lineHeight20,
-                      Styles.colorBlack,
-                      Styles.marginTop2,
-                    ]}
-                  >
-                    ₹7,800
-                  </Text>
-                </View>
-              </View>
-            </View>
-            <View style={[Styles.marginTop8]}>
-              <BasketChip data={data.properties} />
-            </View>
-          </View>
-          <View
-            style={[
-              Styles.backgroundColorWhite,
-              Styles.paddingVertical8,
-              Styles.flexOne,
-              Styles.borderTopLeftRadius16,
-              Styles.borderTopRightRadius16,
-            ]}
-          >
-            <ScrollView>
-              <Tabs type={3} data={TAB_DATA} selectedId={selectedTab} onSelect={_handleTab} />
-
-              {selectedTab == 1 ? (
-                <View>{/* <AreaChart /> */}</View>
-              ) : selectedTab == 2 ? (
-                <>
-                  {/* Basket Composition */}
-                  <View style={[Styles.margin16]}>
+                  <View style={[Styles.alignItemsCenter]}>
+                    <Text
+                      style={[
+                        Styles.poppinsMedium,
+                        Styles.fontSize10,
+                        Styles.lineHeight12,
+                        Styles.colorBlack,
+                      ]}
+                    >
+                      3Y returns
+                    </Text>
                     <Text
                       style={[
                         Styles.poppinsSemiBold,
-                        Styles.fontSize12,
+                        Styles.fontSize16,
+                        Styles.lineHeight20,
+                        Styles.colorGreen,
+                        Styles.marginTop2,
+                      ]}
+                    >
+                      33.71%
+                    </Text>
+                  </View>
+
+                  <View style={[Styles.alignItemsFlexEnd]}>
+                    <Text
+                      style={[
+                        Styles.poppinsMedium,
+                        Styles.fontSize10,
+                        Styles.lineHeight12,
+                        Styles.colorBlack,
+                      ]}
+                    >
+                      Min. investment
+                    </Text>
+                    <Text
+                      style={[
+                        Styles.poppinsSemiBold,
+                        Styles.fontSize16,
                         Styles.lineHeight20,
                         Styles.colorBlack,
-                        Styles.marginBottom4,
+                        Styles.marginTop2,
                       ]}
                     >
-                      Basket composition
+                      ₹7,800
                     </Text>
-                    <BasketComposition
-                      data={BASKET_COMPOSITION}
-                      activeSections={activeSections}
-                      onPress={_handleAccordion}
-                    />
                   </View>
-                </>
-              ) : (
-                <>
-                  {/* Basket About */}
-                  <AboutBasket />
-                </>
-              )}
-            </ScrollView>
-
-            <View
-              style={[
-                Styles.rowCenter,
-                Styles.marginHorizontal12,
-                Styles.paddingVertical12,
-                Styles.paddingHorizontal16,
-                Styles.backgroundColorWhitishBlue,
-                Styles.borderRadius72,
-                Styles.marginBottom16,
-              ]}
-            >
-              <View style={[Styles.flexOne, Styles.marginRight4]}>
-                <PrimaryButton
-                  type={2}
-                  loading={false}
-                  isDisabled={false}
-                  card={false}
-                  label="Lumpsum"
-                  onPress={_handleLumpsum}
-                />
+                </View>
               </View>
-              <View style={[Styles.flexOne, Styles.marginLeft4]}>
-                <PrimaryButton
-                  type={1}
-                  loading={false}
-                  isDisabled={false}
-                  card={false}
-                  label="Sip"
-                  onPress={_handleSip}
-                />
+              <View style={[Styles.marginTop8]}>
+                <BasketChip data={data.properties} />
               </View>
             </View>
-          </View>
-        </ScrollView>
-      </ImageBackground>
+            <View
+              style={[
+                Styles.backgroundColorWhite,
+                Styles.paddingVertical8,
+                Styles.flexOne,
+                Styles.borderTopLeftRadius16,
+                Styles.borderTopRightRadius16,
+              ]}
+            >
+              <ScrollView>
+                <Tabs type={3} data={TAB_DATA} selectedId={selectedTab} onSelect={_handleTab} />
+
+                {selectedTab == 1 ? (
+                  <View>{/* <AreaChart /> */}</View>
+                ) : selectedTab == 2 ? (
+                  <>
+                    {/* Basket Composition */}
+                    <View style={[Styles.margin16]}>
+                      <Text
+                        style={[
+                          Styles.poppinsSemiBold,
+                          Styles.fontSize12,
+                          Styles.lineHeight20,
+                          Styles.colorBlack,
+                          Styles.marginBottom4,
+                        ]}
+                      >
+                        Basket composition
+                      </Text>
+                      <BasketComposition
+                        data={BASKET_COMPOSITION}
+                        activeSections={activeSections}
+                        onPress={_handleAccordion}
+                      />
+                    </View>
+                  </>
+                ) : (
+                  <>
+                    {/* Basket About */}
+                    <AboutBasket />
+                  </>
+                )}
+              </ScrollView>
+
+              <View
+                style={[
+                  Styles.rowCenter,
+                  Styles.marginHorizontal12,
+                  Styles.paddingVertical12,
+                  Styles.paddingHorizontal16,
+                  Styles.backgroundColorWhitishBlue,
+                  Styles.borderRadius72,
+                  Styles.marginBottom16,
+                ]}
+              >
+                <View style={[Styles.flexOne, Styles.marginRight4]}>
+                  <PrimaryButton
+                    type={2}
+                    loading={false}
+                    isDisabled={false}
+                    card={false}
+                    label="Lumpsum"
+                    onPress={_handleLumpsum}
+                  />
+                </View>
+                <View style={[Styles.flexOne, Styles.marginLeft4]}>
+                  <PrimaryButton
+                    type={1}
+                    loading={false}
+                    isDisabled={false}
+                    card={false}
+                    label="Sip"
+                    onPress={_handleSip}
+                  />
+                </View>
+              </View>
+            </View>
+          </ScrollView>
+        </ImageBackground>
+      </View>
     </SafeAreaView>
   );
 };

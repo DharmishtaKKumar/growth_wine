@@ -18,7 +18,7 @@ import {
 import { useNavigation } from '@react-navigation/native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StackNavigationProp } from '@react-navigation/stack';
-import RadialGradient from 'react-native-radial-gradient';
+// import RadialGradient from 'react-native-radial-gradient';
 import FastImage from 'react-native-fast-image';
 
 //manual imports
@@ -136,7 +136,7 @@ const basketData = [
     flagColor: '#FFD77B',
     flagShadow: '#EABF5C',
     flagTextColor: '#CC5612',
-    isHideFireTag: true,
+    isHideFireTag: false,
   },
   {
     name: 'Wealth Builder',
@@ -257,131 +257,129 @@ const Home: React.FC = () => {
           overScrollMode="never"
           showsVerticalScrollIndicator={false}
         >
-          <RadialGradient
-            style={[Styles.flexOne]}
-            colors={['#29164F', '#0F0F0F']}
-            stops={[0.1, 0.85]}
-            center={[200, 200]}
-            radius={200}
+          <ImageBackground
+            source={Images.home_background}
+            style={[
+              Styles.flexOne,
+              { borderBottomEndRadius: 24, borderBottomStartRadius: 24, overflow: 'hidden' },
+            ]}
           >
-            <ImageBackground source={Images.screen_background} style={[Styles.flexOne]}>
-              <View
-                style={[
-                  Styles.paddingTop12,
-                  Styles.paddingHorizontal16,
-                  Styles.row,
-                  Styles.spaceBetween,
-                ]}
-              >
-                <View style={[Styles.row, Styles.alignItemsCenter]}>
-                  <Image
-                    source={Images.logo}
-                    style={[Styles.Height29, Styles.Width25, Styles.marginRight4]}
-                  />
-                  <Image source={Images.textLogo} style={[Styles.Height12, Styles.Width82]} />
-                </View>
-
-                <View style={[Styles.row]}>
-                  <TouchableOpacity activeOpacity={0.7} onPress={() => _handleNotification()}>
-                    <Icon
-                      name={'notification'}
-                      size={scaleWidth(24)}
-                      color={COLORS.WHITE}
-                      style={[Styles.marginRight16]}
-                    />
-                  </TouchableOpacity>
-                  <View
-                    style={[
-                      { height: 28, width: 28 },
-                      Styles.center,
-                      Styles.HeightWidth28,
-                      Styles.backgroundColorMagicMint,
-                      Styles.borderRadius48,
-                    ]}
-                  >
-                    <Text
-                      style={[
-                        Styles.fontSize16,
-                        Styles.lineHeight24,
-                        Styles.poppinsSemiBold,
-                        Styles.colorLightBlack,
-                        Styles.textAlignCenter,
-                        // Styles.paddingTop2,
-                      ]}
-                    >
-                      A
-                    </Text>
-                  </View>
-                </View>
+            <View
+              style={[
+                Styles.paddingTop12,
+                Styles.paddingHorizontal16,
+                Styles.row,
+                Styles.spaceBetween,
+              ]}
+            >
+              <View style={[Styles.row, Styles.alignItemsCenter]}>
+                <Image
+                  source={Images.logo}
+                  style={[Styles.Height29, Styles.Width25, Styles.marginRight4]}
+                />
+                <Image source={Images.textLogo} style={[Styles.Height12, Styles.Width82]} />
               </View>
 
-              <View style={[Styles.paddingTop12]}>
-                <View style={[Styles.row, Styles.paddingHorizontal16, Styles.alignSelfCenter]}>
+              <View style={[Styles.row]}>
+                <TouchableOpacity activeOpacity={0.7} onPress={() => _handleNotification()}>
+                  <Icon
+                    name={'notification'}
+                    size={scaleWidth(24)}
+                    color={COLORS.WHITE}
+                    style={[Styles.marginRight16]}
+                  />
+                </TouchableOpacity>
+                <View
+                  style={[
+                    { height: 28, width: 28 },
+                    Styles.center,
+                    Styles.HeightWidth28,
+                    Styles.backgroundColorMagicMint,
+                    Styles.borderRadius48,
+                  ]}
+                >
                   <Text
                     style={[
-                      Styles.fontSize14,
-                      Styles.lineHeight20,
-                      Styles.poppinsRegular,
-                      Styles.colorWhite,
+                      Styles.fontSize16,
+                      Styles.lineHeight24,
+                      Styles.poppinsSemiBold,
+                      Styles.colorLightBlack,
                       Styles.textAlignCenter,
+                      // Styles.paddingTop2,
                     ]}
                   >
-                    Hi, Aman!
+                    A
                   </Text>
-
-                  <Image
-                    source={Images.hand}
-                    style={[Styles.Height18, Styles.Width20, { resizeMode: 'cover' }]}
-                  />
                 </View>
               </View>
+            </View>
 
-              <View style={[Styles.paddingTop10, Styles.paddingHorizontal50]}>
+            <View style={[Styles.paddingTop12]}>
+              <View style={[Styles.row, Styles.paddingHorizontal16, Styles.alignSelfCenter]}>
                 <Text
                   style={[
-                    Styles.fontSize16,
+                    Styles.fontSize14,
                     Styles.lineHeight20,
                     Styles.poppinsRegular,
                     Styles.colorWhite,
                     Styles.textAlignCenter,
                   ]}
                 >
-                  {`Build your wealth with the world's best apps`}{' '}
-                  <Text
-                    style={[
-                      Styles.fontSize16,
-                      Styles.lineHeight20,
-                      Styles.poppinsRegular,
-                      Styles.colorKeyLime,
-                    ]}
-                  >
-                    best funds
-                  </Text>
+                  Hi, Aman!
                 </Text>
-              </View>
 
-              <View style={[Styles.center, Styles.paddingTop14]}>
-                <AnimationBubble />
-              </View>
-
-              <View style={[Styles.paddingTop12, Styles.center]}>
-                <Image source={Images.ellipse} style={[Styles.Height36, { width: 200 }]} />
-              </View>
-
-              <View style={[Styles.padding16, Styles.center, { marginTop: -30 }]}>
-                <HomeDashboardCard
-                  currentValue="₹10.32 Cr"
-                  oneDayReturn="₹5,930.50"
-                  oneDayReturnPercentage="0.6%"
-                  investedAmount="₹9.80 Cr"
-                  returnAmount="₹5.10 L"
-                  returnPercentage="1.6%"
-                  xirrStatus={xirrStatus}
-                  onClick={_handleXirr}
+                <Image
+                  source={Images.hand}
+                  style={[Styles.Height18, Styles.Width20, { resizeMode: 'cover' }]}
                 />
               </View>
-            </ImageBackground>
-          </RadialGradient>
+            </View>
+
+            <View style={[Styles.paddingTop10, Styles.paddingHorizontal50]}>
+              <Text
+                style={[
+                  Styles.fontSize16,
+                  Styles.lineHeight20,
+                  Styles.poppinsMedium,
+                  Styles.colorWhite,
+                  Styles.textAlignCenter,
+                ]}
+              >
+                {`Build your wealth with the world's`}{' '}
+                <Text
+                  style={[
+                    Styles.fontSize16,
+                    Styles.lineHeight20,
+                    Styles.poppinsMedium,
+                    Styles.colorKeyLime,
+                  ]}
+                >
+                  best funds
+                </Text>
+              </Text>
+            </View>
+
+            <View style={[Styles.center, Styles.paddingTop14]}>
+              <AnimationBubble />
+            </View>
+
+            <View style={[Styles.paddingTop12, Styles.center]}>
+              <Image source={Images.ellipse} style={[Styles.Height36, { width: 200 }]} />
+            </View>
+
+            <View style={[Styles.padding16, Styles.center, { marginTop: -30 }]}>
+              <HomeDashboardCard
+                currentValue="₹10.32 Cr"
+                oneDayReturn="₹5,930.50"
+                oneDayReturnPercentage="0.6%"
+                investedAmount="₹9.80 Cr"
+                returnAmount="₹5.10 L"
+                returnPercentage="1.6%"
+                xirrStatus={xirrStatus}
+                onClick={_handleXirr}
+              />
+            </View>
+          </ImageBackground>
 
           <View>
             <CarouselComponent height={scaleWidth(130)}>
@@ -709,7 +707,7 @@ const Home: React.FC = () => {
                       Styles.colorWhite,
                     ]}
                   >
-                    Import Now
+                    Import now
                   </Text>
                 </TouchableOpacity>
               </View>

@@ -193,57 +193,59 @@ const Portfolio: React.FC = () => {
   };
 
   return (
-    <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]} edges={['top']}>
-      <StatusBar barStyle={'light-content'} backgroundColor={COLORS.DARK_PURPLE} />
-      <ScrollView
-        style={[Styles.flexOne]}
-        keyboardShouldPersistTaps={'always'}
-        bounces={false}
-        overScrollMode="never"
-        showsVerticalScrollIndicator={false}
-        contentContainerStyle={[Styles.flexGrowOne]}
-      >
-        <ImageBackground
-          source={Images.screen_background}
-          style={[
-            Styles.Width360,
-            Styles.borderBottomRightRadius24,
-            Styles.borderBottomLeftRadius24,
-            Styles.padding16,
-          ]}
+    <SafeAreaView style={[Styles.flexGrowOne, { backgroundColor: '#0F0F0F' }]} edges={['top']}>
+      <View style={[Styles.backgroundColorWhite, Styles.flexOne]}>
+        <StatusBar />
+        <ScrollView
+          style={[Styles.flexOne]}
+          keyboardShouldPersistTaps={'always'}
+          bounces={false}
+          overScrollMode="never"
+          showsVerticalScrollIndicator={false}
+          contentContainerStyle={[Styles.flexGrowOne]}
         >
-          <View style={[Styles.marginVertical16, Styles.marginTop8]}>
-            <Text
-              style={[
-                Styles.poppinsSemiBold,
-                Styles.fontSize16,
-                Styles.lineHeight20,
-                Styles.colorWhite,
-              ]}
-            >
-              Portfolio
-            </Text>
-          </View>
-          <View style={[Styles.marginBottom20]}>
-            <Tabs type={2} data={TABS} selectedId={selectedTabId} onSelect={_handleTabs} />
-          </View>
-
-          <HomeDashboardCard
-            currentValue="₹10.32 Cr"
-            oneDayReturn="₹5,930.50"
-            oneDayReturnPercentage="0.6%"
-            investedAmount="₹9.80 Cr"
-            returnAmount="₹5.10 L"
-            returnPercentage="1.6%"
-            xirrStatus={xirrStatus}
-            onClick={_handleXirr}
-          />
-        </ImageBackground>
-        <View style={[Styles.padding16]}>
-          <View style={[]}>
-            <Tabs type={1} data={TAB_DATA} selectedId={selectedTab} onSelect={_handleTab} />
-          </View>
-          <View style={[Styles.alignItemsCenter]}>
+          <ImageBackground
+            source={Images.screen_background}
+            style={[
+              Styles.Width360,
+              Styles.borderBottomRightRadius24,
+              Styles.borderBottomLeftRadius24,
+              Styles.padding16,
+              { overflow: 'hidden' },
+            ]}
+          >
+            <View style={[Styles.marginVertical16, Styles.marginTop8]}>
+              <Text
+                style={[
+                  Styles.poppinsSemiBold,
+                  Styles.fontSize16,
+                  Styles.lineHeight20,
+                  Styles.colorWhite,
+                ]}
+              >
+                Portfolio
+              </Text>
+            </View>
+            <View style={[Styles.marginBottom20]}>
+              <Tabs type={2} data={TABS} selectedId={selectedTabId} onSelect={_handleTabs} />
+            </View>
+            <View style={Styles.center}>
+              <HomeDashboardCard
+                currentValue="₹10.32 Cr"
+                oneDayReturn="₹5,930.50"
+                oneDayReturnPercentage="0.6%"
+                investedAmount="₹9.80 Cr"
+                returnAmount="₹5.10 L"
+                returnPercentage="1.6%"
+                xirrStatus={xirrStatus}
+                onClick={_handleXirr}
+              />
+            </View>
+          </ImageBackground>
+          <View style={[Styles.padding16]}>
+            <View style={[]}>
+              <Tabs type={1} data={TAB_DATA} selectedId={selectedTab} onSelect={_handleTab} />
+            </View>
             <FlatList
               data={data ?? []}
               bounces={false}
@@ -251,7 +253,7 @@ const Portfolio: React.FC = () => {
               keyboardShouldPersistTaps="always"
               showsVerticalScrollIndicator={false}
               keyExtractor={(item, index) => `key-${index}`}
-              contentContainerStyle={[Styles.marginVertical16]}
+              contentContainerStyle={[Styles.marginVertical16, Styles.center]}
               renderItem={({ item, index }) => {
                 const isLastItem = index === PORTFOLIO_DATA.length - 1;
                 return (
@@ -503,8 +505,8 @@ const Portfolio: React.FC = () => {
               }}
             />
           </View>
-        </View>
-      </ScrollView>
+        </ScrollView>
+      </View>
     </SafeAreaView>
   );
 };
