@@ -164,7 +164,7 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
   });
   const [paymentMethodModalStatus, setPaymentMethodModalStatus] = useState<boolean>(false);
   const [successModalStatus, setSuccessModalStatus] = useState<boolean>(false);
-  // const [selectedPaymentId, setSelectedPaymentId] = useState<number>(1);
+  const [selectedPaymentId, setSelectedPaymentId] = useState<number>(1);
   const [isSlider, setIsSlider] = useState<boolean>(false);
   const [percentageValue, setPercentageValue] = useState<number>(24);
   const [stepUpAmount, setStepUpAmount] = useState<string>('');
@@ -253,7 +253,11 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
   const _handleContinue = () => {
     const is_valid = _validation();
     if (is_valid == true) {
-      setPaymentMethodModalStatus(true);
+      if (selectedTabId == 1) {
+        navigation.navigate('web-view');
+      } else {
+        setPaymentMethodModalStatus(true);
+      }
     }
   };
 
@@ -298,6 +302,7 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
 
   //Function to handle modal primary button
   const _handleModalPrimaryButton = () => {
+    console.log('payment id ::', selectedPaymentId);
     setPaymentMethodModalStatus(false);
     setSuccessModalStatus(true);
   };
@@ -677,8 +682,8 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
                 onFocus={() => _onFocusAnimation('phone')}
                 onBlur={() => _onBlurAnimation()}
                 onSubmitEditing={() => sipAmountRef.current?.focus()}
-                onChangeText={(val: any) => {
-                  setSIPAmount(val);
+                onChangeText={(val: number) => {
+                  setSIPAmount(Number(val));
                 }}
                 autoCompleteType="off"
               />
@@ -700,8 +705,8 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
                 onFocus={() => _onFocusAnimation('phone')}
                 onBlur={() => _onBlurAnimation()}
                 onSubmitEditing={() => lumpsumAmountRef.current?.focus()}
-                onChangeText={(val: any) => {
-                  setLumpsumAmount(val);
+                onChangeText={(val: number) => {
+                  setLumpsumAmount(Number(val));
                 }}
                 autoCompleteType="off"
               />
@@ -802,7 +807,7 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
         <PaymentMethodModal
           show={paymentMethodModalStatus}
           onClose={() => _handleCloseModal()}
-          // onPress={() => setSelectedPaymentId(id)}
+          onPress={(id) => setSelectedPaymentId(id)}
           onPrimaryButtonHandle={() => _handleModalPrimaryButton()}
         />
       )}
