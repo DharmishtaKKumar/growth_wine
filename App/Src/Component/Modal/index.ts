@@ -15,6 +15,8 @@ import SuccessModal from './success-modal';
 import EditSipModal from './edit-sip';
 import BasketInfoModal from './basket-info';
 import PaymentMethodModal from './payment-method';
+import CalendarModal from './calendar-input';
+import SIPDateModal from './sip-date';
 
 export {
   CountryModal,
@@ -26,4 +28,6 @@ export {
   EditSipModal,
   BasketInfoModal,
   PaymentMethodModal,
+  CalendarModal,
+  SIPDateModal
 };
