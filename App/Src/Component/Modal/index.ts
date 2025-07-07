@@ -29,5 +29,5 @@ export {
   BasketInfoModal,
   PaymentMethodModal,
   CalendarModal,
-  SIPDateModal
+  SIPDateModal,
 };

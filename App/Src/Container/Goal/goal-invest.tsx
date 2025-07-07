@@ -35,12 +35,7 @@ import { AmountChip } from '../../Component/Chip';
 import Accordion from 'react-native-collapsible/Accordion';
 import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
-import {
-  CalendarModal,
-  PaymentMethodModal,
-  SIPDateModal,
-  SuccessModal,
-} from '../../Component/Modal';
+import { PaymentMethodModal, SIPDateModal, SuccessModal } from '../../Component/Modal';
 import { StackNavigationProp } from '@react-navigation/stack';
 import Slider from '../../Component/FormElements/slider';
 import moment from 'moment';

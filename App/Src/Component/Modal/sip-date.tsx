@@ -6,7 +6,7 @@
  *   Version : v1.1
  */
 
-import React, {useState } from 'react';
+import React, { useState } from 'react';
 import { View, Text, Modal, TouchableOpacity } from 'react-native';
 
 //manual imports
@@ -30,7 +30,6 @@ const SIP_DATES = [
 ];
 
 const SIPDateModal: React.FC<SIPDateProp> = (props: SIPDateProp) => {
-
   //useState variables
   const [dateSelected, setDateSelected] = useState(props.selected_date);
 
@@ -91,9 +90,10 @@ const SIPDateModal: React.FC<SIPDateProp> = (props: SIPDateProp) => {
           </View>
 
           <View style={[Styles.row, Styles.flexWrap, Styles.overFlow]}>
-            {SIP_DATES.map((item, index) => {
+            {SIP_DATES.map((item) => {
               return (
                 <TouchableOpacity
+                  key={item}
                   style={[
                     Styles.HeightWidth44,
                     Styles.center,

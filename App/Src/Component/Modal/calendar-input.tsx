@@ -36,15 +36,15 @@ const CalendarModal: React.FC<CalendarProps> = (props: CalendarProps) => {
   useEffect(() => {
     console.log('props.selected_date', props.selected_date);
 
-    var date = props.selected_date;
+    const date = props.selected_date;
     console.log('date:', date);
 
     if (date != null && date?.length != 0) {
-      var parts = date.split('-');
-      var hours = new Date().getHours();
-      var min = new Date().getMinutes();
-      var sec = new Date().getSeconds();
-      var calendarDate = new Date(parts[2], parts[1] - 1, parts[0], hours - 6, min - 30, sec);
+      const parts = date.split('-');
+      const hours = new Date().getHours();
+      const min = new Date().getMinutes();
+      const sec = new Date().getSeconds();
+      const calendarDate = new Date(parts[2], parts[1] - 1, parts[0], hours - 6, min - 30, sec);
       setDateSelected(calendarDate);
       calendarRef.current.handleOnPressDay(calendarDate);
     } else {
@@ -59,8 +59,8 @@ const CalendarModal: React.FC<CalendarProps> = (props: CalendarProps) => {
 
   // Function to convert date return in (y/m/d) format
   function _getJsDate(dt) {
-    let formatDate = new Date(dt);
-    let responseDate = moment(formatDate).format('DD-MM-YYYY');
+    const formatDate = new Date(dt);
+    const responseDate = moment(formatDate).format('DD-MM-YYYY');
     return responseDate;
   }
 
