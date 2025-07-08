@@ -6,15 +6,11 @@
  *   Version : v1.1
  */
 
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { View, Text, Image, TouchableOpacity } from 'react-native';
 
 //manual import
-import { COLORS, Styles } from '../../../Theme';
-import { BasketChip } from '../Chips';
-import Icon from '../../../Assets/icon';
-import { scaleWidth } from '../../../Helper/responsive';
-import Images from '../../../Assets/Images';
+import { Styles } from '../../../Theme';
 
 type BlogCardProps = {
   id: number;

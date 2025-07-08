@@ -21,7 +21,7 @@ import { Statusbar } from '../../Component/StatusBar';
 
 //manual imports
 import Images from '../../../Assets/Images';
-import { BlogCard, InvestGoalCard } from '../../Component/Cards';
+import { BlogCard } from '../../Component/Cards';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { useNavigation } from '@react-navigation/native';
 import Icon from '../../../Assets/icon';
@@ -180,7 +180,7 @@ const Blogs: React.FC = () => {
     date: string;
     image: string;
     recommended: boolean;
-  }> = ({ id, name, date, content, image, recommended }) => {
+  }> = ({ name, date, content, image, recommended }) => {
     return (
       <View style={[Styles.borderRadius16]}>
         {recommended == true && (
