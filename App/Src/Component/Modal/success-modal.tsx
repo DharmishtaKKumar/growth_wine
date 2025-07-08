@@ -10,7 +10,7 @@ import { PrimaryButton } from '../Button';
 type SuccessProps = {
   show: boolean;
   content: string;
-  errorToast: any;
+  // errorToast: any;
   message: string;
   onPress: () => void;
   onClose: () => void;

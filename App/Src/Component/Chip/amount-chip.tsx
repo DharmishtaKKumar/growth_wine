@@ -15,13 +15,12 @@ import { _formatToRupees } from '../../../Helper/converter';
 
 // Define the type for the data object
 type ChipProps = {
-  id: number;
-  name: number;
-  _handlePress?: () => void;
+  data: any;
+  onPress?: (id: number) => void;
 };
 
 const AmountChip: React.FC<ChipProps> = (props: ChipProps) => {
-  const [chipData, setChipData] = useState(props.data);
+  const [chipData, setChipData] = useState<any>(props.data);
 
   useEffect(() => {
     setChipData(props.data);
@@ -29,7 +28,7 @@ const AmountChip: React.FC<ChipProps> = (props: ChipProps) => {
 
   // Function - handling pressing of chip
   const _handlePress = (id: number) => {
-    props.onPress(id);
+    props.onPress?.(id);
   };
 
   return (

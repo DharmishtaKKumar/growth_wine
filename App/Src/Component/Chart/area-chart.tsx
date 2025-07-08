@@ -10,15 +10,6 @@ import { View } from 'react-native';
 import { Chart, VerticalAxis, HorizontalAxis, Line } from 'react-native-responsive-linechart';
 
 const AreaChart: React.FC = () => {
-  const data2 = [
-    { x: -2, y: 15 },
-    { x: -1, y: 10 },
-    { x: 0, y: 12 },
-    { x: 1, y: 7 },
-    { x: 8, y: 12 },
-    { x: 9, y: 13.5 },
-    { x: 10, y: 18 },
-  ];
   return (
     <View>
       <Chart
@@ -39,11 +30,6 @@ const AreaChart: React.FC = () => {
           ]}
           smoothing="none"
           theme={{ stroke: { color: 'red', width: 1 } }}
-        />
-        <Line
-          data={data2}
-          smoothing="cubic-spline"
-          theme={{ stroke: { color: 'blue', width: 1 } }}
         />
       </Chart>
     </View>

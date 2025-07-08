@@ -17,13 +17,12 @@ import { PrimaryButton } from '../Button';
 // props
 type SetPaymentProp = {
   show: boolean;
-  sensor: boolean;
-  onTouch?: () => void;
-  onVerify?: () => void;
+  onPrimaryButtonHandle?: () => void;
+  onPress?: (id: any) => void;
   onClose?: () => void;
 };
 
-PAYMENT_METHOD = [
+const PAYMENT_METHOD = [
   {
     id: 1,
     name: 'UPI',
@@ -47,7 +46,7 @@ const PaymentMethodModal: React.FC<SetPaymentProp> = (props: SetPaymentProp) => 
   //Function to select the payment type
   const _handleSelectPayment = (id: number) => {
     setSelectedPaymentId(id);
-    props.onPress(id);
+    props.onPress?.(id);
   };
 
   const _handlePrimary = () => {

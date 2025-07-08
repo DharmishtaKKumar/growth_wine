@@ -56,17 +56,19 @@ const AmountInput: React.FC<AmountInputProps> = (props: AmountInputProps) => {
   return (
     <View>
       {/* Label */}
-      <Text
-        style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack]}
-      >
-        {props.label}
-        {props.isMandatory && <Text style={[Styles.colorErrorRed]}> *</Text>}
-      </Text>
+      {props.label && (
+        <Text
+          style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack]}
+        >
+          {props.label}
+          {props.isMandatory && <Text style={[Styles.colorErrorRed]}> *</Text>}
+        </Text>
+      )}
 
       <View
         style={[
           Styles.rowCenter,
-          // Styles.Height48,
+          Styles.Height48,
           Styles.borderWidth1,
           Styles.borderRadius8,
           Styles.borderColorGrey,
@@ -103,7 +105,8 @@ const AmountInput: React.FC<AmountInputProps> = (props: AmountInputProps) => {
                 ? [Styles.fontSize12, Styles.lineHeight16, Styles.colorBlack]
                 : [Styles.fontSize14, Styles.lineHeight16, Styles.colorBlack],
               Styles.paddingLeft8,
-              (!props.value || props.value == 0) && Styles.marginTop4,
+              // (!props.value || props.value == 0) && Styles.marginTop4,
+              // Styles.backgroundColorUnbleachedSilk,
               Styles.paddingVertical10,
             ]}
             value={props.value}

@@ -2,7 +2,7 @@ import { View, TouchableOpacity, Image, FlatList, ScrollView, ImageBackground } 
 import React, { useEffect, useState } from 'react';
 import Images from '../../../Assets/Images';
 import { COLORS, Styles } from '../../../Theme';
-import { HomeDashboardCard } from '../../Component/Card';
+import { HomeDashboardCard } from '../../Component/Cards';
 // import Carousel from '../../Plugins/Carousel/out';
 import { scaleWidth } from '../../../Helper/responsive';
 import { Text } from 'react-native';

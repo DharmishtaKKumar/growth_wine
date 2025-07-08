@@ -42,7 +42,7 @@ import { Home } from '../Src/Container/Home';
 import { Onboarding, Test } from '../Src/Container/Introduction';
 import { scaleWidth } from '../Helper/responsive';
 import { Portfolio, PortfolioDetail, Redeem } from '../Src/Container/Portfolio';
-import { BasketDetail, BasketList } from '../Src/Container/Baskets';
+import { BasketDetail, BasketInvest, BasketList, BasketsBreakdown } from '../Src/Container/Baskets';
 import {
   GoalBasketDetail,
   GoalDetail,
@@ -291,6 +291,22 @@ function SignIn() {
       <Stack.Screen
         name="basket-detail"
         component={BasketDetail}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="basket-invest"
+        component={BasketInvest}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="baskets-breakdown"
+        component={BasketsBreakdown}
         options={{
           headerShown: false,
           ...TransitionPresets.SlideFromRightIOS,
