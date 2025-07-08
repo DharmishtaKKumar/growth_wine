@@ -71,7 +71,7 @@ const CustomNavBar: React.FC<CustomNavProp> = (props: CustomNavProp) => {
             Styles.poppinsMedium,
             Styles.fontSize16,
             Styles.lineHeight24,
-            Styles.colorPureBlack,
+            props.type != 1 ? Styles.colorWhite : Styles.colorPureBlack,
             //   Styles.textAlignCenter,
           ]}
           numberOfLines={1}

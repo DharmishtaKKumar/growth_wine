@@ -930,6 +930,9 @@ export default StyleSheet.create({
   Width8: {
     width: scaleWidth(8),
   },
+  Width9: {
+    width: scaleWidth(9),
+  },
   Width12: {
     width: scaleWidth(12),
   },

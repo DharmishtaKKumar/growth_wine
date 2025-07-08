@@ -35,9 +35,10 @@ import { AmountChip } from '../../Component/Chip';
 import Accordion from 'react-native-collapsible/Accordion';
 import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
-import { PaymentMethodModal, SuccessModal } from '../../Component/Modal';
+import { PaymentMethodModal, SIPDateModal, SuccessModal } from '../../Component/Modal';
 import { StackNavigationProp } from '@react-navigation/stack';
 import Slider from '../../Component/FormElements/slider';
+import moment from 'moment';
 
 // define types
 type RootStackParamList = {
@@ -163,20 +164,31 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
   });
   const [paymentMethodModalStatus, setPaymentMethodModalStatus] = useState<boolean>(false);
   const [successModalStatus, setSuccessModalStatus] = useState<boolean>(false);
-  // const [selectedPaymentId, setSelectedPaymentId] = useState<number>(1);
+  const [selectedPaymentId, setSelectedPaymentId] = useState<number>(1);
   const [isSlider, setIsSlider] = useState<boolean>(false);
   const [percentageValue, setPercentageValue] = useState<number>(24);
   const [stepUpAmount, setStepUpAmount] = useState<string>('');
   const [stepUpAmountError, setStepUpAmountError] = useState<string>('');
+  const [sipDateModal, setSipDateModal] = useState<boolean>(false);
+  const [editSipDate, setEditSipDate] = useState<string>('');
+  const [sipDay, setSipDay] = useState<number>(null);
+  const [suffixes, setSuffixes] = useState<string>('');
 
   useEffect(() => {
     setGoalData(props.route.params?.goal_detail);
-    console.log('props.route.params?.data:', props.route.params?.goal_detail);
+    _setSuffixesDate();
   }, [props.route.params?.goal_detail]);
 
   useEffect(() => {
     console.log('tenureSlider:', tenureSlider);
     setTenureSlider();
+  }, []);
+
+  useEffect(() => {
+    const today = moment().format('DD-MM-YYYY'); // or 'YYYY-MM-DD' or 'dddd, MMMM Do YYYY'
+    console.log('today:', today);
+    const day_only = moment().format('DD');
+    setSipDay(day_only);
   }, []);
 
   useEffect(() => {
@@ -190,6 +202,19 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
   useEffect(() => {
     setStepUpAmountError('');
   }, [stepUpAmount]);
+
+  // function to set the suffixes after the date
+  const _setSuffixesDate = () => {
+    if (sipDay == 1 || sipDay == 21) {
+      setSuffixes('st');
+    } else if (sipDay == 2 || sipDay == 22) {
+      setSuffixes('nd');
+    } else if (sipDay == 3 || sipDay == 23) {
+      setSuffixes('rd');
+    } else {
+      setSuffixes('th');
+    }
+  };
 
   // Function - focus
   const _onFocusAnimation = (val: string) => {
@@ -228,7 +253,11 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
   const _handleContinue = () => {
     const is_valid = _validation();
     if (is_valid == true) {
-      setPaymentMethodModalStatus(true);
+      if (selectedTabId == 1) {
+        navigation.navigate('web-view');
+      } else {
+        setPaymentMethodModalStatus(true);
+      }
     }
   };
 
@@ -264,8 +293,16 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
     navigation.popToTop();
   };
 
+  //Function to handle the selected Date
+  const _handleCalendarDate = (selected_date: any) => {
+    setSipDay(selected_date);
+    setEditSipDate(selected_date);
+    setSipDateModal(false);
+  };
+
   //Function to handle modal primary button
   const _handleModalPrimaryButton = () => {
+    console.log('payment id ::', selectedPaymentId);
     setPaymentMethodModalStatus(false);
     setSuccessModalStatus(true);
   };
@@ -289,7 +326,9 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
   };
 
   //Function to handle the edit button
-  const _handleEdit = () => {};
+  const _handleEdit = () => {
+    setSipDateModal(true);
+  };
 
   // render header
   const _renderHeader = (content: any, index: number, is_active: boolean, section: any) => {
@@ -483,7 +522,6 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
         style={[Styles.backgroundColorWhite, Styles.paddingHorizontal16]}
         showsVerticalScrollIndicator={false}
       >
-        {/* <ImageBackground source={Images.screen_background} style={[Styles.flexOne]}> */}
         {/* status bar */}
         <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.PRIMARY_COLOR} />
 
@@ -644,8 +682,8 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
                 onFocus={() => _onFocusAnimation('phone')}
                 onBlur={() => _onBlurAnimation()}
                 onSubmitEditing={() => sipAmountRef.current?.focus()}
-                onChangeText={(val: any) => {
-                  setSIPAmount(val);
+                onChangeText={(val: number) => {
+                  setSIPAmount(Number(val));
                 }}
                 autoCompleteType="off"
               />
@@ -667,8 +705,8 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
                 onFocus={() => _onFocusAnimation('phone')}
                 onBlur={() => _onBlurAnimation()}
                 onSubmitEditing={() => lumpsumAmountRef.current?.focus()}
-                onChangeText={(val: any) => {
-                  setLumpsumAmount(val);
+                onChangeText={(val: number) => {
+                  setLumpsumAmount(Number(val));
                 }}
                 autoCompleteType="off"
               />
@@ -733,7 +771,8 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
                 <SipDetail title="First installment" value="47.80%" />
               </View>
               <View style={[Styles.flexOne, Styles.row]}>
-                <SipDetail title="Today" value="03rd of every month" />
+                {/* <SipDetail title="Today" value="03rd of every month" /> */}
+                <SipDetail title="Today" value={`${sipDay}${suffixes} of every month`} />
                 <TouchableOpacity activeOpacity={0.7} onPress={() => _handleEdit()}>
                   <Text
                     style={[
@@ -768,7 +807,7 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
         <PaymentMethodModal
           show={paymentMethodModalStatus}
           onClose={() => _handleCloseModal()}
-          // onPress={() => setSelectedPaymentId(id)}
+          onPress={(id) => setSelectedPaymentId(id)}
           onPrimaryButtonHandle={() => _handleModalPrimaryButton()}
         />
       )}
@@ -780,6 +819,15 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
           message={'Payment is successfully done'}
           onClose={() => _handleSuccessModalClose()}
           onPress={() => _handleSuccessPrimary()}
+        />
+      )}
+
+      {sipDateModal && (
+        <SIPDateModal
+          show={sipDateModal}
+          selected_date={editSipDate}
+          onClose={() => setSipDateModal(false)}
+          onSelectDate={_handleCalendarDate}
         />
       )}
     </SafeAreaView>

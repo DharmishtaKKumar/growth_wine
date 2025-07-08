@@ -84,6 +84,8 @@ module.exports = {
           'unselected',
           'gif',
           'Maximizer',
+          'Webview',
+          'Autopay',
         ],
         skipIfMatch: ['^[-\\w]+/[-\\w.]+$', '^http://[^s]*'],
         minLength: 3,
