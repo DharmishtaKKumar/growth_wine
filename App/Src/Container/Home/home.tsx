@@ -18,7 +18,6 @@ import {
 import { useNavigation } from '@react-navigation/native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StackNavigationProp } from '@react-navigation/stack';
-// import RadialGradient from 'react-native-radial-gradient';
 
 //manual imports
 import { COLORS, Styles } from '../../../Theme';
@@ -241,6 +240,7 @@ const Home: React.FC = () => {
   //Function to view all the baskets
   const _handleBasketViewAll = () => {
     //handle baskets
+    navigation.navigate('basket-list');
   };
 
   //Function to handle the goal view all
@@ -250,11 +250,16 @@ const Home: React.FC = () => {
     navigation.navigate('goal-listing');
   };
 
+  // Function - view all funds
+  const _handleFundsViewAll = () => {
+    navigation.navigate('fund-list');
+  };
+
   return (
     <SafeAreaView style={[Styles.flexGrowOne, { backgroundColor: '#0F0F0F' }]} edges={['top']}>
       <View style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}>
         {/* status bar */}
-        <Statusbar />
+        <Statusbar type={2} />
 
         <ScrollView
           keyboardShouldPersistTaps={'always'}
@@ -631,6 +636,7 @@ const Home: React.FC = () => {
             <TouchableOpacity
               activeOpacity={0.8}
               style={[Styles.center, Styles.Width47, Styles.alignSelfCenter]}
+              onPress={_handleFundsViewAll}
             >
               <Text
                 style={[

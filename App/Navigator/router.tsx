@@ -52,6 +52,7 @@ import {
   House,
 } from '../Src/Container/Goal';
 import { Webview } from '../Src/Container/Web-view';
+import { FundList } from '../Src/Container/Funds';
 
 // screen import
 // navigation variable
@@ -355,6 +356,14 @@ function SignIn() {
       <Stack.Screen
         name="goal-listing"
         component={GoalListing}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="fund-list"
+        component={FundList}
         options={{
           headerShown: false,
           ...TransitionPresets.SlideFromRightIOS,

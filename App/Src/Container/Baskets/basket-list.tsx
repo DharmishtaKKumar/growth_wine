@@ -166,7 +166,7 @@ const BasketList: React.FC = () => {
   return (
     <SafeAreaView style={[Styles.flexGrowOne, { backgroundColor: '#0F0F0F' }]} edges={['top']}>
       <View style={[Styles.backgroundColorWhite, Styles.flexOne]}>
-        <Statusbar />
+        <Statusbar type={1} />
         <ScrollView
           style={[Styles.flexOne, Styles.padding16]}
           keyboardShouldPersistTaps={'always'}
@@ -175,7 +175,7 @@ const BasketList: React.FC = () => {
           showsVerticalScrollIndicator={false}
           contentContainerStyle={[Styles.flexGrowOne]}
         >
-          <CustomNavBar navigationEnabled={false} title="Invest in basket" />
+          <CustomNavBar type={1} navigationEnabled={false} title="Invest in basket" />
           {/* <BasketCard /> */}
           <FlatList
             data={BASKET_LIST}
