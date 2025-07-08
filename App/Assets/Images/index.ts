@@ -52,7 +52,12 @@ const Images = {
   rupee_gif: require('./rupee.gif'),
   home_background: require('./home_background.png'),
   finger_print_1: require('./fingerprint-1.png'),
-
+  blog1: require('./blog1.png'),
+  blog_icon_image: require('./blog_icon_image.png'),
+  whatsapp: require('./whatsapp.png'),
+  twitter: require('./twitter.png'),
+  instagram: require('./instagram.png'),
+  facebook: require('./facebook.png'),
   // Add more image imports here
 };
 
