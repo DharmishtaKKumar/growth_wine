@@ -53,6 +53,7 @@ import {
 } from '../Src/Container/Goal';
 import { Webview } from '../Src/Container/Web-view';
 import { FundList } from '../Src/Container/Funds';
+import { BlogDetail, Blogs } from '../Src/Container/Blogs';
 
 // screen import
 // navigation variable
@@ -104,8 +105,8 @@ function Tabs() {
         })}
       />
       <Tab.Screen
-        name="Blogs"
-        component={TestScreen}
+        name="blog"
+        component={Blogs}
         options={() => ({
           // @ts-expect-error: third-party lib has incorrect types
           tabBarIcon: ({ _tintColor, focused }) => <TabElement index={3} isFocused={focused} />,
@@ -290,6 +291,14 @@ function SignIn() {
         }}
       />
       <Stack.Screen
+        name="blog-detail"
+        component={BlogDetail}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
         name="basket-detail"
         component={BasketDetail}
         options={{
@@ -364,6 +373,14 @@ function SignIn() {
       <Stack.Screen
         name="fund-list"
         component={FundList}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="blog"
+        component={Blogs}
         options={{
           headerShown: false,
           ...TransitionPresets.SlideFromRightIOS,

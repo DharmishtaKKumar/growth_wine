@@ -7,6 +7,7 @@ import HomeDashboardCard from './home-dashboard';
 import FinanceCard from './finance-card';
 import ImportCard from './import-card';
 import FundCard from './fund-card';
+import BlogCard from './blog-card';
 
 export {
   RiskProfileCard,
@@ -18,4 +19,5 @@ export {
   FinanceCard,
   ImportCard,
   FundCard,
+  BlogCard,
 };
