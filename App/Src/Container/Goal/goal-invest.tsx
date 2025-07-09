@@ -256,7 +256,8 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
     const is_valid = _validation();
     if (is_valid == true) {
       if (selectedTabId == 1) {
-        navigation.navigate('web-view');
+        setPaymentMethodModalStatus(true);
+        // navigation.navigate('web-view');
       } else {
         setPaymentMethodModalStatus(true);
       }
