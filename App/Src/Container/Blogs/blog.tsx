@@ -26,6 +26,7 @@ import { StackNavigationProp } from '@react-navigation/stack';
 import { useNavigation } from '@react-navigation/native';
 import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
+import COLOUR from '../../../Theme/colors';
 
 const BLOG_DATA = [
   {
@@ -330,8 +331,9 @@ const Blogs: React.FC = () => {
               >
                 Growthvine Stories
               </Text>
-              <TouchableOpacity activeOpacity={0.7} onPress={() => _handleBookMark()}>
-                <Icon name={isBookMark ? 'coloured-bookmark' : 'bookmark'} size={scaleWidth(16)} />
+                <TouchableOpacity activeOpacity={0.7} onPress={() => _handleBookMark()}>
+                <Icon name={  'bookmark'} size={scaleWidth(16)}
+                color={COLOUR.BLACK} />
               </TouchableOpacity>
             </View>
             <ScrollView
@@ -340,8 +342,6 @@ const Blogs: React.FC = () => {
               showsHorizontalScrollIndicator={false}
             >
               {BLOG_DATA.map((item, index) => {
-                console.log('item ::', item);
-
                 return (
                   <View
                     style={[Styles.marginRight16, Styles.marginTop24]}
@@ -431,6 +431,7 @@ const Blogs: React.FC = () => {
                     <BlogCard
                       border_radius={true}
                       id={item.id}
+                      book_mark_icon={false}
                       category={item.category}
                       date={item.date}
                       user_name={item.user_name}

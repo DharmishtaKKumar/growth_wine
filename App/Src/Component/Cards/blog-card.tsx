@@ -68,8 +68,9 @@ const BlogCard: React.FC<BlogCardProps> = (props: BlogCardProps) => {
             >
               {props.category}
             </Text>
-
-            <Icon name={'coloured-bookmark'} size={scaleWidth(16)} color={COLOUR.PRIMARY} />
+            {props.book_mark_icon == true && (
+              <Icon name={'colored_bookmark'} size={scaleWidth(16)} color={COLOUR.PRIMARY} />
+            )}
           </View>
 
           {props.border_radius == true ? (
