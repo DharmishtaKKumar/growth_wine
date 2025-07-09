@@ -16,9 +16,9 @@ type StatusBarProps = {
 const Statusbar: FC<StatusBarProps> = ({ type }) => {
   return (
     <StatusBar
-      barStyle="light-content"
+      barStyle={type == 1 ? 'dark-content' : 'light-content'}
       translucent
-      backgroundColor={type === 1 ? COLORS.PRIMARY : 'transparent'}
+      backgroundColor={type === 1 ? COLORS.WHITE : COLORS.PRIMARY}
     />
   );
 };

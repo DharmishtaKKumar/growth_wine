@@ -100,6 +100,8 @@ module.exports = {
           'Webview',
           'Autopay',
           'checkbox',
+          'Bajaj',
+          'Finserv',
         ],
         skipIfMatch: ['^[-\\w]+/[-\\w.]+$', '^http://[^s]*'],
         minLength: 3,

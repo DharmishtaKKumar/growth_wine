@@ -17,6 +17,7 @@ import BasketInfoModal from './basket-info';
 import PaymentMethodModal from './payment-method';
 import CalendarModal from './calendar-input';
 import SIPDateModal from './sip-date';
+import FundFilterModal from './fund-filter';
 
 export {
   CountryModal,
@@ -30,4 +31,5 @@ export {
   PaymentMethodModal,
   CalendarModal,
   SIPDateModal,
+  FundFilterModal,
 };

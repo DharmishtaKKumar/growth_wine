@@ -19,19 +19,47 @@ import { PrimaryButton } from '../Button';
 type SIPDateProp = {
   show: boolean;
   selected_date: string;
-  onPress: () => void;
   onClose: () => void;
+  onSelectDate: (selectedDate: any) => void;
 };
 
 // sip dates
 const SIP_DATES = [
-  1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27,
-  28, 29, 30,
+  '1',
+  '2',
+  '3',
+  '4',
+  '5',
+  '6',
+  '7',
+  '8',
+  '9',
+  '10',
+  '11',
+  '12',
+  '13',
+  '14',
+  '15',
+  '16',
+  '17',
+  '18',
+  '19',
+  '20',
+  '21',
+  '22',
+  '23',
+  '24',
+  '25',
+  '26',
+  '27',
+  '28',
+  '29',
+  '30',
 ];
 
 const SIPDateModal: React.FC<SIPDateProp> = (props: SIPDateProp) => {
   //useState variables
-  const [dateSelected, setDateSelected] = useState(props.selected_date);
+  const [dateSelected, setDateSelected] = useState<string>(props.selected_date);
 
   // handle onClose
   const _onClose = () => {
@@ -44,7 +72,7 @@ const SIPDateModal: React.FC<SIPDateProp> = (props: SIPDateProp) => {
   };
 
   //handle select item
-  function _onSelect(item) {
+  function _onSelect(item: any) {
     setDateSelected(item);
   }
 
