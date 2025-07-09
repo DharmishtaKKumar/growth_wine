@@ -1,0 +1,233 @@
+import React, { useEffect, useState } from 'react';
+import { View, Text, Image, TouchableOpacity } from 'react-native';
+import { COLORS, Styles } from '../../../Theme';
+import Images from '../../../Assets/Images';
+import Icon from '../../../Assets/icon';
+import { scaleWidth } from '../../../Helper/responsive';
+
+type FundCardProps = {
+  data: any;
+  onPress: () => void;
+};
+
+const FundCard: React.FC<FundCardProps> = (props: FundCardProps) => {
+  // useState variable
+  const [data, setData] = useState<any>(props.data);
+
+  useEffect(() => {
+    setData(props.data);
+  }, []);
+
+  return (
+    <View>
+      {data.recommended == true && (
+        <View
+          style={[
+            { alignSelf: 'flex-end' },
+            Styles.marginRight60,
+            Styles.Width116,
+            Styles.borderTopLeftRadius4,
+            Styles.Height20,
+            { backgroundColor: '#12B181' },
+            Styles.marginBottomMinus29,
+          ]}
+        />
+      )}
+
+      <View
+        style={[
+          Styles.paddingVertical16,
+          data.recommended == true ? Styles.marginVertical16 : Styles.marginBottom16,
+          Styles.borderColorLightishGrey,
+          Styles.backgroundColorWhite,
+          Styles.borderRadius16,
+          Styles.borderWidth1,
+        ]}
+      >
+        {data.recommended == true && (
+          <View
+            style={[
+              Styles.alignSelfFlexEnd,
+              Styles.marginTopMinus23,
+              { marginRight: -6, marginTop: scaleWidth(-24) },
+            ]}
+          >
+            <View
+              style={[
+                Styles.rowCenter,
+                { backgroundColor: '#13C993' },
+                Styles.paddingVertical4,
+                Styles.paddingHorizontal8,
+                Styles.borderBottomLeftRadius8,
+                Styles.borderTopLeftRadius4,
+                Styles.cardShadow,
+              ]}
+            >
+              <Image
+                source={Images.verify}
+                style={[Styles.Height12, Styles.Width12, Styles.marginRight2]}
+              />
+              <Text
+                style={[
+                  Styles.fontSize10,
+                  Styles.lineHeight16,
+                  Styles.poppinsMedium,
+                  { color: '#E9F0FF' },
+                ]}
+              >
+                Growthwine Recommended
+              </Text>
+            </View>
+          </View>
+        )}
+        <View style={[Styles.marginHorizontal16]}>
+          <View style={[Styles.rowSpaceCenter]}>
+            <View style={[Styles.rowCenter]}>
+              <Image source={data.image} style={[Styles.HeightWidth38, Styles.marginRight8]} />
+              <Text
+                style={[
+                  Styles.poppinsMedium,
+                  Styles.fontSize14,
+                  Styles.lineHeight20,
+                  Styles.colorBlack,
+                  Styles.Width188,
+                ]}
+                numberOfLines={2}
+              >
+                {data.name}
+              </Text>
+            </View>
+            <View style={[Styles.alignItemsFlexEnd]}>
+              <Text
+                style={[
+                  Styles.poppinsMedium,
+                  Styles.fontSize14,
+                  Styles.lineHeight20,
+                  Styles.colorGreen,
+                ]}
+              >
+                {data.returns_percentage}
+              </Text>
+              <Text
+                style={[
+                  Styles.poppinsMedium,
+                  Styles.fontSize10,
+                  Styles.lineHeight12,
+                  Styles.colorBlack,
+                ]}
+              >
+                3Y returns
+              </Text>
+            </View>
+          </View>
+          {data.properties.length > 0 && (
+            <View style={[Styles.rowCenter, Styles.marginTop12]}>
+              {data.properties.map((item: any, index: number) => (
+                <View
+                  key={index}
+                  style={[Styles.rowCenter, Styles.marginRight12, Styles.marginBottom8]}
+                >
+                  <View
+                    style={[
+                      Styles.HeightWidth4,
+                      Styles.backgroundColorSmokeGrey,
+                      Styles.borderRadius20,
+                      Styles.marginRight4,
+                    ]}
+                  />
+                  <Text
+                    style={[
+                      Styles.poppinsRegular,
+                      Styles.fontSize12,
+                      Styles.lineHeight16,
+                      Styles.colorSmokeGrey,
+                    ]}
+                  >
+                    {item.name}
+                  </Text>
+                </View>
+              ))}
+            </View>
+          )}
+          <View
+            style={[
+              Styles.backgroundColorGreyLight,
+              Styles.Height1,
+              Styles.Width294,
+              Styles.marginVertical16,
+            ]}
+          />
+          <View style={[Styles.rowSpaceCenter]}>
+            <View style={[Styles.alignItemsFlexStart]}>
+              <Text
+                style={[
+                  Styles.poppinsMedium,
+                  Styles.fontSize14,
+                  Styles.lineHeight20,
+                  Styles.colorBlack,
+                ]}
+              >
+                {data.min_sip}
+              </Text>
+              <Text
+                style={[
+                  Styles.poppinsMedium,
+                  Styles.fontSize10,
+                  Styles.lineHeight12,
+                  Styles.colorSmokeGrey,
+                ]}
+              >
+                Min. sip
+              </Text>
+            </View>
+            <View style={[Styles.alignItemsCenter]}>
+              <View style={[Styles.rowCenter]}>
+                <Text
+                  style={[
+                    Styles.poppinsMedium,
+                    Styles.fontSize14,
+                    Styles.lineHeight20,
+                    Styles.colorBlack,
+                    Styles.marginRight4,
+                  ]}
+                >
+                  {data.rating}
+                </Text>
+                <Icon name="rating" size={scaleWidth(10)} color={COLORS.GOLD} />
+              </View>
+              <Text
+                style={[
+                  Styles.poppinsMedium,
+                  Styles.fontSize10,
+                  Styles.lineHeight12,
+                  Styles.colorSmokeGrey,
+                ]}
+              >
+                Rating
+              </Text>
+            </View>
+            <View>
+              <TouchableOpacity activeOpacity={0.8} style={[Styles.rowCenter]}>
+                <Text
+                  style={[
+                    Styles.poppinsMedium,
+                    Styles.fontSize12,
+                    Styles.lineHeight24,
+                    Styles.colorPrimary,
+                    Styles.marginRight4,
+                    Styles.paddingVertical6,
+                  ]}
+                >
+                  View details
+                </Text>
+                <Icon name="right-arrow" size={scaleWidth(12)} color={COLORS.PRIMARY} />
+              </TouchableOpacity>
+            </View>
+          </View>
+        </View>
+      </View>
+    </View>
+  );
+};
+
+export default FundCard;

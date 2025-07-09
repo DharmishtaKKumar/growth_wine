@@ -25,6 +25,8 @@ import { AmountInput, Slider } from '../../Component/FormElements';
 import { _formatToRupees } from '../../../Helper/converter';
 import { Tabs } from '../../Component/Tabs';
 import { PrimaryButton } from '../../Component/Button';
+import { SIPDateModal } from '../../Component/Modal';
+import moment from 'moment';
 
 // define types
 type RootStackParamList = {
@@ -145,6 +147,19 @@ const BasketInvest: React.FC<BasketRouteProps> = (props: BasketRouteProps) => {
   const [percentageValue, setPercentageValue] = useState<number>(24);
   const [stepUpAmount, setStepUpAmount] = useState<number>(0);
   const [stepUpAmountError, setStepUpAmountError] = useState<string>('');
+  const [sipDateModal, setSipDateModal] = useState<boolean>(false);
+  const [editSipDate, setEditSipDate] = useState<string>('');
+  const [sipDay, setSipDay] = useState<string>('');
+  const [suffixes, setSuffixes] = useState<string>('');
+
+  useEffect(() => {
+    const today = moment().format('DD-MM-YYYY'); // or 'YYYY-MM-DD' or 'dddd, MMMM Do YYYY'
+    console.log('today:', today);
+    const day_only = moment().format('DD');
+    console.log('day_only', day_only);
+    setSipDay(day_only);
+    _setSuffixesDate(day_only);
+  }, []);
 
   useEffect(() => {
     setData(props.route.params?.data);
@@ -213,7 +228,9 @@ const BasketInvest: React.FC<BasketRouteProps> = (props: BasketRouteProps) => {
   };
 
   //Function to handle the edit button
-  const _handleEdit = () => {};
+  const _handleEdit = () => {
+    setSipDateModal(true);
+  };
 
   //Function to validate
   const _validation = () => {
@@ -231,6 +248,29 @@ const BasketInvest: React.FC<BasketRouteProps> = (props: BasketRouteProps) => {
       }
     }
     return true;
+  };
+
+  //Function to handle the selected Date
+  const _handleCalendarDate = (selected_date: any) => {
+    console.log('selected_date', selected_date);
+    setSipDay(selected_date);
+    setEditSipDate(selected_date);
+    _setSuffixesDate(selected_date);
+    setSipDateModal(false);
+  };
+
+  // function to set the suffixes after the date
+  const _setSuffixesDate = (date: string) => {
+    console.log('entered sip day:::', sipDay);
+    if (date == '1' || date == '21') {
+      setSuffixes('st');
+    } else if (date == '2' || date == '22') {
+      setSuffixes('nd');
+    } else if (date == '3' || date == '23') {
+      setSuffixes('rd');
+    } else {
+      setSuffixes('th');
+    }
   };
 
   //Function to handle continue
@@ -603,7 +643,7 @@ const BasketInvest: React.FC<BasketRouteProps> = (props: BasketRouteProps) => {
                   <SipDetail title="First installment" value="Today" />
                 </View>
                 <View style={[Styles.flexOne, Styles.row]}>
-                  <SipDetail title="Sip date" value="03rd of every month" />
+                  <SipDetail title="Sip date" value={`${sipDay}${suffixes} of every month`} />
                   <TouchableOpacity activeOpacity={0.7} onPress={() => _handleEdit()}>
                     <Text
                       style={[
@@ -633,6 +673,14 @@ const BasketInvest: React.FC<BasketRouteProps> = (props: BasketRouteProps) => {
           </View>
         </View>
       </View>
+      {sipDateModal && (
+        <SIPDateModal
+          show={sipDateModal}
+          selected_date={editSipDate}
+          onClose={() => setSipDateModal(false)}
+          onSelectDate={_handleCalendarDate}
+        />
+      )}
     </SafeAreaView>
   );
 };

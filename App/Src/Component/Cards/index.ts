@@ -6,6 +6,7 @@ import AnimationBubble from './dashboard-animation-card';
 import HomeDashboardCard from './home-dashboard';
 import FinanceCard from './finance-card';
 import ImportCard from './import-card';
+import FundCard from './fund-card';
 import BlogCard from './blog-card';
 
 export {
@@ -17,5 +18,6 @@ export {
   HomeDashboardCard,
   FinanceCard,
   ImportCard,
+  FundCard,
   BlogCard,
 };
