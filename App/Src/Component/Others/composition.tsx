@@ -8,13 +8,13 @@ import { scaleWidth } from '../../../Helper/responsive';
 import Icon from '../../../Assets/icon';
 
 // props
-type BasketCompositionProps = {
+type CompositionProps = {
   data: any;
   activeSections: any;
   onPress?: (index: number, isActive: boolean) => void;
 };
 
-const BasketComposition: React.FC<BasketCompositionProps> = (props: BasketCompositionProps) => {
+const Composition: React.FC<CompositionProps> = (props: CompositionProps) => {
   // Function - _handleAccordion
   const _handleAccordion = (index: number, is_active: boolean) => {
     props.onPress?.(index, is_active); // Pass values back to parent
@@ -27,7 +27,7 @@ const BasketComposition: React.FC<BasketCompositionProps> = (props: BasketCompos
       <TouchableOpacity
         activeOpacity={0.8}
         style={[Styles.flexOne]}
-        onPress={() => props.onPress?.(index, is_active)}
+        onPress={() => _handleAccordion(index, is_active)}
       >
         <View
           style={[
@@ -168,7 +168,7 @@ const BasketComposition: React.FC<BasketCompositionProps> = (props: BasketCompos
           Styles.marginVertical8,
         ]}
       >
-        {props.data?.map((item, index) => {
+        {props.data?.map((item: any, index: number) => {
           return (
             <View
               style={[Styles.Height32, { width: `${item.value}%`, backgroundColor: item.color }]}
@@ -189,4 +189,4 @@ const BasketComposition: React.FC<BasketCompositionProps> = (props: BasketCompos
   );
 };
 
-export default BasketComposition;
+export default Composition;

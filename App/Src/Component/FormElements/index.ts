@@ -9,5 +9,6 @@
 import PhoneInput from './phone-input';
 import AmountInput from './amount-input';
 import Slider from './slider';
+import SearchInput from './search-input';
 
-export { PhoneInput, AmountInput, Slider };
+export { PhoneInput, AmountInput, Slider, SearchInput };

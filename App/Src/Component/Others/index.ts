@@ -1,4 +1,4 @@
-import BasketComposition from './basket-composition';
+import Composition from './composition';
 import AboutBasket from './about-basket';
 
-export { BasketComposition, AboutBasket };
+export { Composition, AboutBasket };

@@ -52,7 +52,7 @@ import {
   House,
 } from '../Src/Container/Goal';
 import { Webview } from '../Src/Container/Web-view';
-import { FundList } from '../Src/Container/Funds';
+import { FundDetail, FundList } from '../Src/Container/Funds';
 import { BlogDetail, Blogs } from '../Src/Container/Blogs';
 
 // screen import
@@ -373,6 +373,14 @@ function SignIn() {
       <Stack.Screen
         name="fund-list"
         component={FundList}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="fund-detail"
+        component={FundDetail}
         options={{
           headerShown: false,
           ...TransitionPresets.SlideFromRightIOS,

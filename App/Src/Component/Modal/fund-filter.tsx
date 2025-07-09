@@ -1,115 +1,132 @@
 import React, { useEffect, useState } from 'react';
-import { Modal, View, Text, TouchableOpacity, FlatList } from 'react-native';
+import { Modal, View, Text, TouchableOpacity, FlatList, Keyboard } from 'react-native';
 import Icon from '../../../Assets/icon';
 import { COLORS, Styles } from '../../../Theme';
 import { scaleWidth } from '../../../Helper/responsive';
+import { PrimaryButton } from '../Button';
+import { SearchInput } from '../FormElements';
+import { TouchableWithoutFeedback } from 'react-native';
 
 type FundFilterProps = {
   show: boolean;
+  data: any;
   onClose: () => void;
+  onPress: () => void;
 };
 
-const FILTER_DATA = [
-  {
-    id: 1,
-    name: 'AMC',
-    filterType: 'checkbox',
-    filters: [
-      { id: 1, name: 'Axis Mutual fund' },
-      { id: 2, name: 'Bajaj Finserv Mutual Fund' },
-      { id: 3, name: 'Baroda Mutual Fund' },
-      { id: 4, name: 'HDFC Mutual Fund' },
-      { id: 5, name: 'Bank of India Mutual Fund' },
-    ],
-  },
-  {
-    id: 2,
-    name: 'Sub category',
-    filterType: 'radio',
-    filters: [
-      { id: 1, name: 'Index funds' },
-      { id: 2, name: 'Large cap' },
-      { id: 3, name: 'Mid cap' },
-      { id: 4, name: 'Small cap' },
-      { id: 5, name: 'Flexi cap' },
-    ],
-  },
-  {
-    id: 3,
-    name: 'Risk',
-    filterType: 'radio',
-    filters: [
-      { id: 1, name: 'Low' },
-      { id: 2, name: 'Balanced' },
-      { id: 3, name: 'Moderate' },
-      { id: 4, name: 'Aggressive' },
-      { id: 5, name: 'Very Aggressive' },
-    ],
-  },
-  {
-    id: 4,
-    name: 'Sort by',
-    filterType: 'radio',
-    filters: [
-      { id: 1, name: 'Popularity' },
-      { id: 2, name: 'Ratings - Low to High' },
-      { id: 3, name: '3Y Returns - High to Low' },
-      { id: 4, name: '3Y Returns - Low to High' },
-    ],
-  },
-  {
-    id: 5,
-    name: 'Ratings',
-    filterType: 'radio',
-    filters: [
-      { id: 1, name: '4' },
-      { id: 2, name: '4' },
-      { id: 3, name: '3' },
-      { id: 4, name: '2' },
-      { id: 5, name: '1' },
-    ],
-  },
-];
+const FundFilterModal: React.FC<FundFilterProps> = (props: FundFilterProps) => {
+  const [activeTab, setActiveTab] = useState<any>(props.data[0]);
+  const [data, setData] = useState<any>(props.data);
+  const [selectedAmc, setSelectedAmc] = useState<any>([]);
+  const [selectedSubCategory, setSelectedSubCategory] = useState<number | null>(null);
+  const [selectedRisk, setSelectedRisk] = useState<number | null>(null);
+  const [selectedSort, setSelectedSort] = useState<number | null>(null);
+  const [selectedRatings, setSelectedRatings] = useState<number | null>(null);
+  const [filteredList, setFilteredList] = useState<any[]>([]);
 
-const FundFilterModal: React.FC<FundFilterProps> = ({ show, onClose }) => {
-  const [activeTab, setActiveTab] = useState(FILTER_DATA[0].name);
-  const [selectedValues, setSelectedValues] = useState<{ [key: string]: any }>({});
-  const [filteredData, seFilteredData] = useState<any>([]);
+  // Set initial tab
+  useEffect(() => {
+    setData(props.data);
+    setActiveTab(props.data[0]);
+  }, [props.data]);
 
   useEffect(() => {
-    seFilteredData(FILTER_DATA.find((item) => item.name === activeTab));
-  }, []);
+    setFilteredList(activeTab?.filters || []);
+  }, [activeTab]);
 
-  const _handleSelectTab = (name: string) => {
-    setActiveTab(name);
-    const currentFilter = FILTER_DATA.find((item) => item.name === name);
-    seFilteredData(currentFilter);
+  // Function - handle select filter tab
+  const _handleSelectTab = (tab: (typeof data)[0]) => {
+    setActiveTab(tab);
   };
 
-  const handleToggle = (group: string, value: string, type: string) => {
-    setSelectedValues((prev) => {
-      const current = prev[group] ?? (type === 'checkbox' ? [] : '');
-
-      if (type === 'checkbox') {
-        const updated = current.includes(value)
-          ? current.filter((v: string) => v !== value)
-          : [...current, value];
-        return { ...prev, [group]: updated };
-      } else {
-        return { ...prev, [group]: value };
-      }
-    });
+  // Function - handle select filter
+  const _handleToggle = (groupId: number, id: number) => {
+    switch (groupId) {
+      case 1: // AMC
+        setSelectedAmc((prev: any) =>
+          prev.includes(id) ? prev.filter((v: any) => v !== id) : [...prev, id],
+        );
+        break;
+      case 2:
+        setSelectedSubCategory(id);
+        break;
+      case 3:
+        setSelectedRisk(id);
+        break;
+      case 4:
+        setSelectedSort(id);
+        break;
+      case 5:
+        setSelectedRatings(id);
+        break;
+    }
   };
 
-  const renderFilterItem = ({ item }: { item: any }) => {
-    if (!filteredData) return null;
+  // Function - handle clear all
+  const _handleClearAll = () => {
+    setSelectedAmc([]);
+    setSelectedSubCategory(null);
+    setSelectedRisk(null);
+    setSelectedSort(null);
+    setSelectedRatings(null);
+  };
 
-    const filterType = filteredData.filterType || 'checkbox';
-    const group = filteredData.name;
-    const selected = selectedValues[group] ?? (filterType === 'checkbox' ? [] : '');
+  // Function - handle search
+  const _handleSearch = (text: string) => {
+    if (!text.trim()) {
+      setFilteredList(activeTab?.filters || []);
+      return;
+    }
+
+    const filtered = (activeTab?.filters || []).filter((item: any) =>
+      item.name.toLowerCase().includes(text.toLowerCase()),
+    );
+
+    setFilteredList(filtered);
+  };
+
+  // Function - handle Cancel
+  const _handleCancel = () => {
+    props.onClose();
+  };
+
+  // Function - handle apply
+  const _handleApply = () => {
+    console.log('Selected AMC:', selectedAmc);
+    console.log('Sub Category:', selectedSubCategory);
+    console.log('Risk:', selectedRisk);
+    console.log('Sort By:', selectedSort);
+    console.log('Ratings:', selectedRatings);
+    props.onPress();
+  };
+
+  const _renderFilterItem = ({ item }: { item: any }) => {
+    const groupId = activeTab.id;
+    const filterType = activeTab.filterType || 'checkbox';
+
+    let selected: any;
+    switch (groupId) {
+      case 1:
+        selected = selectedAmc;
+        break;
+      case 2:
+        selected = selectedSubCategory;
+        break;
+      case 3:
+        selected = selectedRisk;
+        break;
+      case 4:
+        selected = selectedSort;
+        break;
+      case 5:
+        selected = selectedRatings;
+        break;
+      default:
+        selected = null;
+    }
 
     const isSelected =
-      filterType === 'checkbox' ? selected.includes(item.name) : selected === item.name;
+      filterType === 'checkbox' ? (selected as number[]).includes(item.id) : selected === item.id;
 
     const iconName =
       filterType === 'checkbox'
@@ -122,8 +139,9 @@ const FundFilterModal: React.FC<FundFilterProps> = ({ show, onClose }) => {
 
     return (
       <TouchableOpacity
+        activeOpacity={0.8}
         style={[Styles.rowCenter, Styles.marginBottom16]}
-        onPress={() => handleToggle(group, item.name, filterType)}
+        onPress={() => _handleToggle(groupId, item.id, filterType)}
       >
         <Icon
           name={iconName}
@@ -141,95 +159,146 @@ const FundFilterModal: React.FC<FundFilterProps> = ({ show, onClose }) => {
   return (
     <Modal
       statusBarTranslucent
-      animationType={'fade'}
+      animationType="fade"
       transparent
-      visible={show}
-      onRequestClose={onClose}
+      visible={props.show}
+      onRequestClose={props.onClose}
     >
-      <View
-        style={[
-          Styles.flexOne,
-          Styles.alignItemsCenter,
-          Styles.justifyFlexEnd,
-          Styles.backgroundColorModal,
-        ]}
-      >
+      <TouchableWithoutFeedback onPress={Keyboard.dismiss} accessible={false}>
         <View
           style={[
-            Styles.Width352,
-            Styles.padding16,
-            Styles.borderTopLeftRadius24,
-            Styles.borderTopRightRadius24,
-            Styles.backgroundColorWhite,
-            Styles.Height545,
+            Styles.flexOne,
+            Styles.alignItemsCenter,
+            Styles.justifyFlexEnd,
+            Styles.backgroundColorModal,
           ]}
         >
-          <View style={[Styles.rowSpaceCenter, Styles.marginBottom16]}>
-            <Text
-              style={[
-                Styles.poppinsMedium,
-                Styles.fontSize14,
-                Styles.lineHeight20,
-                Styles.colorBlack,
-              ]}
-            >
-              Filters
-            </Text>
-            <TouchableOpacity activeOpacity={0.8}>
+          <View
+            style={[
+              Styles.Width352,
+              Styles.padding16,
+              Styles.borderTopLeftRadius24,
+              Styles.borderTopRightRadius24,
+              Styles.backgroundColorWhite,
+              Styles.maxHeight70,
+            ]}
+          >
+            {/* Header */}
+            <View style={[Styles.rowSpaceCenter, Styles.marginBottom16]}>
               <Text
                 style={[
                   Styles.poppinsMedium,
                   Styles.fontSize14,
                   Styles.lineHeight20,
-                  Styles.colorLavender,
+                  Styles.colorBlack,
                 ]}
               >
-                Clear all
+                Filters
               </Text>
-            </TouchableOpacity>
-          </View>
-          <View style={[Styles.Height1, Styles.Width328, Styles.backgroundColorGreyLight]} />
-
-          <View style={[Styles.rowCenter]}>
-            <View
-              style={[
-                Styles.Width116,
-                { borderRightWidth: 1 },
-                Styles.borderColorGrey,
-                Styles.FullHeight,
-              ]}
-            >
-              {FILTER_DATA.map((tab) => (
-                <TouchableOpacity
-                  key={tab.id}
-                  onPress={() => _handleSelectTab(tab.name)}
-                  style={[Styles.marginVertical8]}
+              <TouchableOpacity activeOpacity={0.8} onPress={_handleClearAll}>
+                <Text
+                  style={[
+                    Styles.poppinsMedium,
+                    Styles.fontSize14,
+                    Styles.lineHeight20,
+                    Styles.colorLavender,
+                  ]}
                 >
-                  <Text
-                    style={[
-                      Styles.poppinsMedium,
-                      Styles.fontSize14,
-                      Styles.lineHeight20,
-                      activeTab === tab.name ? Styles.colorLavender : Styles.colorBlack,
-                    ]}
-                  >
-                    {tab.name}
-                  </Text>
-                </TouchableOpacity>
-              ))}
+                  Clear all
+                </Text>
+              </TouchableOpacity>
             </View>
 
-            <View style={[Styles.Width226, Styles.padding16]}>
-              <FlatList
-                data={filteredData?.filters || []}
-                keyExtractor={(item) => item.id.toString()}
-                renderItem={renderFilterItem}
-                scrollEnabled={false}
-              />
+            <View style={[Styles.Height1, Styles.Width328, Styles.backgroundColorGreyLight]} />
+
+            {/* Tab + Filters */}
+            <View style={[Styles.rowCenter, { maxHeight: '80%', minHeight: '80%' }]}>
+              {/* Tabs */}
+              <View
+                style={[
+                  Styles.Width116,
+                  { borderRightWidth: 1 },
+                  Styles.borderColorGrey,
+                  Styles.FullHeight,
+                ]}
+              >
+                {data.map((tab: any) => (
+                  <TouchableOpacity
+                    activeOpacity={0.8}
+                    key={tab.id}
+                    onPress={() => _handleSelectTab(tab)}
+                    style={[Styles.marginVertical8]}
+                  >
+                    <Text
+                      style={[
+                        Styles.poppinsMedium,
+                        Styles.fontSize14,
+                        Styles.lineHeight20,
+                        activeTab.id === tab.id ? Styles.colorLavender : Styles.colorBlack,
+                      ]}
+                    >
+                      {tab.name}
+                    </Text>
+                  </TouchableOpacity>
+                ))}
+              </View>
+
+              {/* Filter Items */}
+              <View style={[Styles.Width226]}>
+                {activeTab.filterType === 'checkbox' && (
+                  <View style={[Styles.paddingHorizontal16, Styles.marginTop8, Styles.Height46]}>
+                    <SearchInput
+                      type={1}
+                      editable={true}
+                      sortFilterStatus={false}
+                      autoFocus={false}
+                      onPressItem={_handleSearch}
+                      onPressSort={() => {}}
+                    />
+                  </View>
+                )}
+
+                <FlatList
+                  data={activeTab?.filterType == 'radio' ? activeTab?.filters || [] : filteredList}
+                  bounces={false}
+                  overScrollMode="never"
+                  keyboardShouldPersistTaps="always"
+                  showsVerticalScrollIndicator={false}
+                  keyExtractor={(item) => item.id.toString()}
+                  contentContainerStyle={[Styles.paddingHorizontal16, Styles.paddingTop16]}
+                  renderItem={_renderFilterItem}
+                />
+              </View>
+            </View>
+
+            <View style={[Styles.Height1, Styles.Width328, Styles.backgroundColorGreyLight]} />
+
+            {/* Footer Buttons */}
+            <View style={[Styles.rowCenter, Styles.paddingVertical12, Styles.marginBottom16]}>
+              <View style={[Styles.flexOne, Styles.marginRight4]}>
+                <PrimaryButton
+                  type={2}
+                  loading={false}
+                  isDisabled={false}
+                  card={false}
+                  label="Cancel"
+                  onPress={_handleCancel}
+                />
+              </View>
+              <View style={[Styles.flexOne, Styles.marginLeft4]}>
+                <PrimaryButton
+                  type={1}
+                  loading={false}
+                  isDisabled={false}
+                  card={false}
+                  label="Apply"
+                  onPress={_handleApply}
+                />
+              </View>
             </View>
           </View>
         </View>
-      </View>
+      </TouchableWithoutFeedback>
     </Modal>
   );
 };

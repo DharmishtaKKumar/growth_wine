@@ -18,6 +18,11 @@ const FundCard: React.FC<FundCardProps> = (props: FundCardProps) => {
     setData(props.data);
   }, []);
 
+  // Function - handle view detail
+  const _handleViewDetail = () => {
+    props.onPress();
+  };
+
   return (
     <View>
       {data.recommended == true && (
@@ -207,7 +212,11 @@ const FundCard: React.FC<FundCardProps> = (props: FundCardProps) => {
               </Text>
             </View>
             <View>
-              <TouchableOpacity activeOpacity={0.8} style={[Styles.rowCenter]}>
+              <TouchableOpacity
+                activeOpacity={0.8}
+                style={[Styles.rowCenter]}
+                onPress={_handleViewDetail}
+              >
                 <Text
                   style={[
                     Styles.poppinsMedium,

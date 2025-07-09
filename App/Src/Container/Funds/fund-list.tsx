@@ -11,6 +11,16 @@ import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
 import { FundCard } from '../../Component/Cards';
 import { FundFilterModal } from '../../Component/Modal';
+import { StackNavigationProp } from '@react-navigation/stack';
+import { useNavigation } from '@react-navigation/native';
+
+// define types
+type RootStackParamList = {
+  'fund-detail': { data: any };
+};
+
+// define navigation type
+type NavigationType = StackNavigationProp<RootStackParamList>;
 
 const TABS = [
   {
@@ -126,7 +136,80 @@ const FUND_LIST = [
   },
 ];
 
+const FILTER_DATA = [
+  {
+    id: 1,
+    name: 'AMC',
+    filterType: 'checkbox',
+    filters: [
+      { id: 1, name: 'Axis Mutual fund' },
+      { id: 2, name: 'Bajaj Finserv Mutual Fund' },
+      { id: 3, name: 'Baroda Mutual Fund' },
+      { id: 4, name: 'HDFC Mutual Fund' },
+      { id: 5, name: 'Bank of India Mutual Fund' },
+      { id: 6, name: 'Axis Mutual fund' },
+      { id: 7, name: 'Bajaj Finserv Mutual Fund' },
+      { id: 8, name: 'Baroda Mutual Fund' },
+      { id: 9, name: 'HDFC Mutual Fund' },
+      { id: 10, name: 'Bank of India Mutual Fund' },
+      { id: 11, name: 'Axis Mutual fund' },
+      { id: 12, name: 'Bajaj Finserv Mutual Fund' },
+      { id: 13, name: 'Baroda Mutual Fund' },
+      { id: 14, name: 'HDFC Mutual Fund' },
+      { id: 15, name: 'Bank of India Mutual Fund' },
+    ],
+  },
+  {
+    id: 2,
+    name: 'Sub category',
+    filterType: 'radio',
+    filters: [
+      { id: 1, name: 'Index funds' },
+      { id: 2, name: 'Large cap' },
+      { id: 3, name: 'Mid cap' },
+      { id: 4, name: 'Small cap' },
+      { id: 5, name: 'Flexi cap' },
+    ],
+  },
+  {
+    id: 3,
+    name: 'Risk',
+    filterType: 'radio',
+    filters: [
+      { id: 1, name: 'Low' },
+      { id: 2, name: 'Balanced' },
+      { id: 3, name: 'Moderate' },
+      { id: 4, name: 'Aggressive' },
+      { id: 5, name: 'Very Aggressive' },
+    ],
+  },
+  {
+    id: 4,
+    name: 'Sort by',
+    filterType: 'radio',
+    filters: [
+      { id: 1, name: 'Popularity' },
+      { id: 2, name: 'Ratings - Low to High' },
+      { id: 3, name: '3Y Returns - High to Low' },
+      { id: 4, name: '3Y Returns - Low to High' },
+    ],
+  },
+  {
+    id: 5,
+    name: 'Ratings',
+    filterType: 'radio',
+    filters: [
+      { id: 1, name: '4' },
+      { id: 2, name: '4' },
+      { id: 3, name: '3' },
+      { id: 4, name: '2' },
+      { id: 5, name: '1' },
+    ],
+  },
+];
+
 const FundList: React.FC = () => {
+  const navigation = useNavigation<NavigationType>();
   // useState variables
   const [selectedTab, setSelectedTab] = useState<number>(1);
   const [filterModal, setFilterModal] = useState<boolean>(false);
@@ -141,7 +224,9 @@ const FundList: React.FC = () => {
     setFilterModal(true);
   };
   // Function - handle view detail
-  const _handleViewDetail = () => {};
+  const _handleViewDetail = (data: any) => {
+    navigation.navigate('fund-detail', { data: data });
+  };
 
   return (
     <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]} edges={['top']}>
@@ -232,7 +317,7 @@ const FundList: React.FC = () => {
             renderItem={({ item }) => {
               return (
                 <View>
-                  <FundCard data={item} onPress={_handleViewDetail} />
+                  <FundCard data={item} onPress={() => _handleViewDetail(item)} />
                 </View>
               );
             }}
@@ -241,6 +326,7 @@ const FundList: React.FC = () => {
       </ScrollView>
       <FundFilterModal
         show={filterModal}
+        data={FILTER_DATA}
         onClose={() => setFilterModal(false)}
         onPress={() => setFilterModal(false)}
       />

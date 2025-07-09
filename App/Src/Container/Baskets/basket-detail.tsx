@@ -25,7 +25,7 @@ import { RouteProp, useNavigation } from '@react-navigation/native';
 import { BasketChip } from '../../Component/Chips';
 import { Tabs } from '../../Component/Tabs';
 import { PrimaryButton } from '../../Component/Button';
-import { AboutBasket, BasketComposition } from '../../Component/Others';
+import { AboutBasket, Composition } from '../../Component/Others';
 import { Statusbar } from '../../Component/StatusBar';
 import { StackNavigationProp } from '@react-navigation/stack';
 
@@ -322,7 +322,7 @@ const BasketDetail: React.FC<BasketDetailRouteProps> = (props: BasketDetailRoute
                       >
                         Basket composition
                       </Text>
-                      <BasketComposition
+                      <Composition
                         data={BASKET_COMPOSITION}
                         activeSections={activeSections}
                         onPress={_handleAccordion}
