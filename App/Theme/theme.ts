@@ -306,6 +306,16 @@ export default StyleSheet.create({
   marginTopMinus3: {
     marginTop: scaleWidth(-3),
   },
+
+  marginTopMinus15: {
+    marginTop: scaleWidth(-15),
+  },
+  marginTopMinus16: {
+    marginTop: scaleWidth(-16),
+  },
+  marginTopMinus260: {
+    marginTop: scaleWidth(-260),
+  },
   marginTopMinus6: {
     marginTop: scaleWidth(-6),
   },
@@ -318,12 +328,7 @@ export default StyleSheet.create({
   marginTopMinus40: {
     marginTop: scaleWidth(-40),
   },
-  marginTopMinus15: {
-    marginTop: scaleWidth(-15),
-  },
-  marginTopMinus16: {
-    marginTop: scaleWidth(-16),
-  },
+
   marginTop2: {
     marginTop: scaleWidth(2),
   },
@@ -1380,6 +1385,9 @@ export default StyleSheet.create({
   },
   colorDarkGray: {
     color: COLOUR.DARK_GRAY,
+  },
+  colorGray: {
+    color: COLOUR.GRAY,
   },
   colorDavyGray: {
     color: COLOUR.DAVY_GREY,

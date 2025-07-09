@@ -157,7 +157,6 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
   const [lumpsumAmount, setLumpsumAmount] = useState<number>(50000);
   const [LumpsumError, setLumpsumAmountError] = useState<string>('');
   const [focusId, setFocusId] = useState<string>('');
-
   const [tenureSlider, setTenureSlider] = useState<{ min: number; max: number }>({
     min: 1,
     max: 49,
@@ -170,7 +169,6 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
   const [stepUpAmount, setStepUpAmount] = useState<string>('');
   const [stepUpAmountError, setStepUpAmountError] = useState<string>('');
   const [sipDateModal, setSipDateModal] = useState<boolean>(false);
-  const [editSipDate, setEditSipDate] = useState<string>('');
   const [sipDay, setSipDay] = useState<number>(null);
   const [suffixes, setSuffixes] = useState<string>('');
 
@@ -188,7 +186,11 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
     const today = moment().format('DD-MM-YYYY'); // or 'YYYY-MM-DD' or 'dddd, MMMM Do YYYY'
     console.log('today:', today);
     const day_only = moment().format('DD');
-    setSipDay(day_only);
+    if (day_only > 30) {
+      setSipDay('1');
+    } else {
+      setSipDay(day_only);
+    }
   }, []);
 
   useEffect(() => {
@@ -293,13 +295,6 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
     navigation.popToTop();
   };
 
-  //Function to handle the selected Date
-  const _handleCalendarDate = (selected_date: any) => {
-    setSipDay(selected_date);
-    setEditSipDate(selected_date);
-    setSipDateModal(false);
-  };
-
   //Function to handle modal primary button
   const _handleModalPrimaryButton = () => {
     console.log('payment id ::', selectedPaymentId);
@@ -392,8 +387,6 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
   // render content
   const _renderContent = (content: any, index: number, is_active: boolean, sections: any) => {
     const isLastItem = index === sections.length - 1;
-    console.log('isLastItem:', isLastItem, content, is_active);
-
     return (
       <View>
         <View
@@ -441,7 +434,7 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
           </TouchableOpacity>
         </View>
         {isSlider == true ? (
-          <View style={[Styles.marginTopMinus16]}>
+          <View>
             <AmountInput
               id="stepUpAmount"
               // label={`What’s your budget?`}
@@ -825,7 +818,7 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
       {sipDateModal && (
         <SIPDateModal
           show={sipDateModal}
-          selected_date={editSipDate}
+          selected_date={sipDay}
           onClose={() => setSipDateModal(false)}
           onSelectDate={_handleCalendarDate}
         />

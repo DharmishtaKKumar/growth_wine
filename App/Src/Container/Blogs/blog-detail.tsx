@@ -500,6 +500,7 @@ const BlogDetail: React.FC<BlogDetailRouteProps> = () => {
                 return (
                   <View>
                     <BlogCard
+                      border_radius={false}
                       id={item.id}
                       category={item.category}
                       date={item.date}

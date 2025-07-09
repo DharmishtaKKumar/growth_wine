@@ -11,12 +11,16 @@ import { View, Text, Image, TouchableOpacity } from 'react-native';
 
 //manual import
 import { Styles } from '../../../Theme';
+import Icon from '../../../Assets/icon';
+import COLOUR from '../../../Theme/colors';
+import { scaleWidth } from '../../../Helper/responsive';
 
 type BlogCardProps = {
   id: number;
   category?: string;
-  //   blog_title: string;
   date: string;
+  book_mark_icon: boolean;
+  border_radius: boolean;
   user_name: string;
   user_image: string;
   blog_image: string;
@@ -34,12 +38,14 @@ const BlogCard: React.FC<BlogCardProps> = (props: BlogCardProps) => {
     <TouchableOpacity
       activeOpacity={0.6}
       style={[
-        Styles.borderWidth1,
-        Styles.borderColorLightPurple,
         Styles.paddingVertical10,
         Styles.paddingHorizontal8,
         Styles.backgroundColorWhite,
-        Styles.borderRadius16,
+        props.border_radius == true && [
+          Styles.borderRadius16,
+          Styles.borderWidth1,
+          Styles.borderColorLightPurple,
+        ],
         Styles.marginBottom8,
       ]}
       onPress={() => _handlePress(props.id)}
@@ -50,22 +56,8 @@ const BlogCard: React.FC<BlogCardProps> = (props: BlogCardProps) => {
           style={[Styles.Height80, Styles.Width80, Styles.borderRadius8]}
         />
 
-        <View style={[Styles.marginLeft8, Styles.marginRight70]}>
-          <Text
-            style={[
-              Styles.fontSize10,
-              Styles.lineHeight14,
-              Styles.poppinsRegular,
-              Styles.colorGraniteGray,
-            ]}
-          >
-            {props.category}
-          </Text>
-          <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginVertical8]}>
-            <Image
-              source={props.user_image}
-              style={[Styles.Height14, Styles.Width14, Styles.marginRight2]}
-            />
+        <View style={[Styles.flexOne, Styles.marginLeft8]}>
+          <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween]}>
             <Text
               style={[
                 Styles.fontSize10,
@@ -74,39 +66,113 @@ const BlogCard: React.FC<BlogCardProps> = (props: BlogCardProps) => {
                 Styles.colorGraniteGray,
               ]}
             >
-              {props.user_name}
+              {props.category}
             </Text>
-            <View
-              style={[
-                Styles.Height4,
-                Styles.Width4,
-                Styles.backgroundColorGraniteGray,
-                Styles.borderRadius16,
-                Styles.marginHorizontal4,
-              ]}
-            />
-            <Text
-              style={[
-                Styles.fontSize10,
-                Styles.lineHeight14,
-                Styles.poppinsRegular,
-                Styles.colorGraniteGray,
-              ]}
-            >
-              {props.date}
-            </Text>
+
+            <Icon name={'coloured-bookmark'} size={scaleWidth(16)} color={COLOUR.PRIMARY} />
           </View>
 
-          <Text
-            style={[
-              Styles.fontSize12,
-              Styles.lineHeight18,
-              Styles.colorBlack,
-              Styles.poppinsMedium,
-            ]}
-          >
-            {props.content}
-          </Text>
+          {props.border_radius == true ? (
+            <>
+              <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginVertical8]}>
+                <Image
+                  source={props.user_image}
+                  style={[Styles.Height14, Styles.Width14, Styles.marginRight2]}
+                />
+                <Text
+                  style={[
+                    Styles.fontSize10,
+                    Styles.lineHeight14,
+                    Styles.poppinsRegular,
+                    Styles.colorGraniteGray,
+                  ]}
+                >
+                  {props.user_name}
+                </Text>
+                <View
+                  style={[
+                    Styles.Height4,
+                    Styles.Width4,
+                    Styles.backgroundColorGraniteGray,
+                    Styles.borderRadius16,
+                    Styles.marginHorizontal4,
+                  ]}
+                />
+                <Text
+                  style={[
+                    Styles.fontSize10,
+                    Styles.lineHeight14,
+                    Styles.poppinsRegular,
+                    Styles.colorGraniteGray,
+                  ]}
+                >
+                  {props.date}
+                </Text>
+              </View>
+
+              <Text
+                style={[
+                  Styles.fontSize12,
+                  Styles.lineHeight18,
+                  Styles.colorBlack,
+                  Styles.poppinsMedium,
+                ]}
+              >
+                {props.content}
+              </Text>
+            </>
+          ) : (
+            <>
+              <View style={[Styles.paddingTop8]}>
+                <Text
+                  style={[
+                    Styles.fontSize12,
+                    Styles.lineHeight18,
+                    Styles.colorBlack,
+                    Styles.poppinsMedium,
+                  ]}
+                >
+                  {props.content}
+                </Text>
+              </View>
+
+              <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginVertical8]}>
+                <Image
+                  source={props.user_image}
+                  style={[Styles.Height14, Styles.Width14, Styles.marginRight2]}
+                />
+                <Text
+                  style={[
+                    Styles.fontSize10,
+                    Styles.lineHeight14,
+                    Styles.poppinsRegular,
+                    Styles.colorGraniteGray,
+                  ]}
+                >
+                  {props.user_name}
+                </Text>
+                <View
+                  style={[
+                    Styles.Height4,
+                    Styles.Width4,
+                    Styles.backgroundColorGraniteGray,
+                    Styles.borderRadius16,
+                    Styles.marginHorizontal4,
+                  ]}
+                />
+                <Text
+                  style={[
+                    Styles.fontSize10,
+                    Styles.lineHeight14,
+                    Styles.poppinsRegular,
+                    Styles.colorGraniteGray,
+                  ]}
+                >
+                  {props.date}
+                </Text>
+              </View>
+            </>
+          )}
         </View>
       </View>
     </TouchableOpacity>

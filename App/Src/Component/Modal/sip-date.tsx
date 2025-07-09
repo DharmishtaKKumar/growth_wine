@@ -95,10 +95,11 @@ const SIPDateModal: React.FC<SIPDateProp> = (props: SIPDateProp) => {
                 <TouchableOpacity
                   key={item}
                   style={[
-                    Styles.HeightWidth44,
                     Styles.center,
                     Styles.borderRadius32,
-                    dateSelected == item ? Styles.backgroundPrimaryColor : null,
+                    dateSelected == item
+                      ? [Styles.HeightWidth40, Styles.backgroundPrimaryColor]
+                      : [Styles.HeightWidth44],
                   ]}
                   activeOpacity={0.7}
                   // disabled={!datesAllowed.includes(item)}
