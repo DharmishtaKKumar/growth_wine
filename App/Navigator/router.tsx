@@ -537,11 +537,9 @@ const App: React.FC = () => {
           {state.isLoading == false && state.appInstallationStatus == null ? (
             <Introductions />
           ) : state.userToken == null ? (
-            // <SignUpStack />
-              <SignIn />
+            <SignUpStack />
           ) : state.unlock == false ? (
-            // <LoginStack />
-              <SignIn />
+            <LoginStack />
           ) : (
             <SignIn />
           )}

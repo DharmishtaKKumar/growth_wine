@@ -836,7 +836,7 @@ export default StyleSheet.create({
   borderTopLeftRadius14: {
     borderTopLeftRadius: scaleWidth(14),
   },
-    borderTopLeftRadius5: {
+  borderTopLeftRadius5: {
     borderTopLeftRadius: scaleWidth(5),
   },
   borderTopLeftRadius16: {
@@ -845,7 +845,7 @@ export default StyleSheet.create({
   borderTopLeftRadius24: {
     borderTopLeftRadius: scaleWidth(24),
   },
-    borderBottomLeftRadius5: {
+  borderBottomLeftRadius5: {
     borderBottomLeftRadius: scaleWidth(5),
   },
   borderBottomLeftRadius8: {
@@ -857,7 +857,7 @@ export default StyleSheet.create({
   borderBottomLeftRadius24: {
     borderBottomLeftRadius: scaleWidth(24),
   },
-    borderBottomRightRadius5: {
+  borderBottomRightRadius5: {
     borderBottomRightRadius: scaleWidth(5),
   },
   borderBottomRightRadius16: {
@@ -869,7 +869,7 @@ export default StyleSheet.create({
   borderTopRightRadius24: {
     borderTopRightRadius: scaleWidth(24),
   },
-   borderTopRightRadius5: {
+  borderTopRightRadius5: {
     borderTopRightRadius: scaleWidth(5),
   },
   borderTopRightRadius16: {

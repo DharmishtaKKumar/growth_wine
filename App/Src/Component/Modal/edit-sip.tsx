@@ -274,7 +274,7 @@ const EditSipModal: React.FC<SetEditSipProp> = (props: SetEditSipProp) => {
               color={COLOUR.BROWN}
               style={[Styles.marginRight8]}
             />
-                  
+
             <Text
               style={[
                 Styles.fontSize12,

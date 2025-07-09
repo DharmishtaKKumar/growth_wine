@@ -675,7 +675,8 @@ const BlogDetail: React.FC<BlogDetailRouteProps> = () => {
                 placeholder={'Your email'}
                 placeholderTextColor={COLORS.LIGHT_GREY}
                 caretHidden={true}
-                // maxLength={}
+                maxLength={50}
+                focusId={focusId}
                 autoCorrect={false}
                 spellCheck={false}
                 keyboardType={'default'}

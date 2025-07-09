@@ -139,7 +139,7 @@ const Blogs: React.FC = () => {
   const navigation = useNavigation<NavigationType>();
 
   //useState variables
-  const [isBookMark, setIsBookMark] = useState<boolean>(false);
+  // const [isBookMark, setIsBookMark] = useState<boolean>(false);
   const [filterId, setFilterId] = useState<number>(1);
   const [blogListData, setBlogListData] = useState<any>();
 
@@ -155,10 +155,10 @@ const Blogs: React.FC = () => {
   }, [filterId]);
 
   //Function to handle the bookmark
-  const _handleBookMark = () => {
-    setIsBookMark((prev) => !prev);
-    navigation.navigate('blog-book-mark');
-  };
+  // const _handleBookMark = () => {
+  //   setIsBookMark((prev) => !prev);
+  //   navigation.navigate('blog-book-mark');
+  // };
 
   //Function to select the filter
   const _handleFilterOption = (id: number) => {
@@ -331,9 +331,8 @@ const Blogs: React.FC = () => {
               >
                 Growthvine Stories
               </Text>
-                <TouchableOpacity activeOpacity={0.7} onPress={() => _handleBookMark()}>
-                <Icon name={  'bookmark'} size={scaleWidth(16)}
-                color={COLOUR.BLACK} />
+              <TouchableOpacity activeOpacity={0.7} onPress={() => _handleBookMark()}>
+                <Icon name={'bookmark'} size={scaleWidth(16)} color={COLOUR.BLACK} />
               </TouchableOpacity>
             </View>
             <ScrollView
