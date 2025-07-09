@@ -22,7 +22,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import LinearGradient from 'react-native-linear-gradient';
 
 // manual imports
-import { COLORS, CONSTANTS, Styles } from '../../../Theme';
+import { COLORS, Styles } from '../../../Theme';
 import { CustomNavBar } from '../../Component/Header';
 import Images from '../../../Assets/Images';
 import { AmountInput } from '../../Component/FormElements';
@@ -159,10 +159,6 @@ const GoalDetail: React.FC<GoalDetailRouteProps> = (props: GoalDetailRouteProps)
   };
 
   return (
-    // <SafeAreaView
-    //   style={[Styles.flexOne, Styles.backgroundlColorWhite]}
-    //   forceInset={CONSTANTS.forceInset}
-    // >
     <SafeAreaView style={[Styles.flexGrowOne, { backgroundColor: '#0F0F0F' }]} edges={['top']}>
       <ScrollView
         keyboardShouldPersistTaps={'always'}

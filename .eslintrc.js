@@ -99,6 +99,7 @@ module.exports = {
           'Maximizer',
           'Webview',
           'Autopay',
+          'checkbox',
         ],
         skipIfMatch: ['^[-\\w]+/[-\\w.]+$', '^http://[^s]*'],
         minLength: 3,

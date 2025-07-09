@@ -183,7 +183,7 @@ const Blogs: React.FC = () => {
     recommended: boolean;
   }> = ({ name, date, content, image, recommended }) => {
     return (
-      <View style={[Styles.borderRadlius16]}>
+      <View>
         <ImageBackground
           source={image}
           style={[
@@ -277,9 +277,6 @@ const Blogs: React.FC = () => {
                 Styles.marginTopMinus8,
               ]}
             >
-              {/* {recommended == true && ( */}
-              {/* // <View style={[Styles.alignItemsFklexEnd, Styles.marginTokpMinus8]}> */}
-
               <Image
                 source={Images.fire}
                 style={[Styles.Height12, Styles.Width12, Styles.marginLeft8, Styles.marginRight2]}

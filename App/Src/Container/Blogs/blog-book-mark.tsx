@@ -94,7 +94,7 @@ const BlogBookMark: React.FC<BlogBookMarkRouteProps> = () => {
         showsVerticalScrollIndicator={false}
       >
         {/* navigation bar */}
-        <View style={[Styles.paddingTop12, Styles.paddingBottom4, Styles.paddilngHorizontal16]}>
+        <View style={[Styles.paddingTop12, Styles.paddingBottom4]}>
           <CustomNavBar navigationEnabled={true} type={1} title={'Bookmarks'} />
         </View>
 

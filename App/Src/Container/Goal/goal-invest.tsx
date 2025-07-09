@@ -387,6 +387,8 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
   // render content
   const _renderContent = (content: any, index: number, is_active: boolean, sections: any) => {
     const isLastItem = index === sections.length - 1;
+    console.log('isLastItem:', isLastItem, content, is_active);
+
     return (
       <View>
         <View
