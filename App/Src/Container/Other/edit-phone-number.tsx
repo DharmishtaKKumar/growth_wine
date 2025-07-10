@@ -7,42 +7,15 @@
  */
 
 import React from 'react';
-import { View, Text, TouchableOpacity, StatusBar } from 'react-native';
+import { View, Text, StatusBar } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 // manual imports
 import { COLORS, Styles } from '../../../Theme';
-import { scaleWidth } from '../../../Helper/responsive';
-import Icon from '../../../Assets/icon';
-import LinearGradient from 'react-native-linear-gradient';
 import { ScrollView } from 'react-native';
-import { ImageBackground } from 'react-native';
-import Images from '../../../Assets/Images';
-import { Statusbar } from '../../../Src/Component/StatusBar';
-import COLOUR from '../../../Theme/colors';
 import { CustomNavBar } from '../../Component/Header';
 
-// Define drawer content props object type
-type EditPhoneNumberProps = {
-  navigation: any; // Consider replacing 'any' with the correct type for navigation
-};
-
-export default function EditPhoneNumber({ navigation }: EditPhoneNumberProps): React.JSX.Element {
-  // Function - handling closing the drawer
-  const _goBack = () => {
-    navigation.goBack();
-  };
-
-  //Function to edit the photo
-  const _handlePhotoEdit = () => {
-    console.log('photo');
-  };
-
-  // Function - handling navigation
-  const _handleAddEmail = () => {
-    console.log('add email');
-  };
-
+const EditPhoneNumber: React.FC = () => {
   return (
     <SafeAreaView style={[Styles.flexGrowOne, { backgroundColor: '#0F0F0F' }]} edges={['top']}>
       <ScrollView
@@ -60,11 +33,11 @@ export default function EditPhoneNumber({ navigation }: EditPhoneNumberProps): R
           <CustomNavBar navigationEnabled={true} type={1} title={'Update Mobile number'} />
         </View>
         <View>
-          <Text>sdcnksdcn</Text>
+          <Text>Edit phone number</Text>
         </View>
       </ScrollView>
     </SafeAreaView>
   );
-}
+};
 
 export default EditPhoneNumber;

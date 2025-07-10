@@ -45,8 +45,7 @@ export default function Profile({ navigation }: ProfileContentProps): React.JSX.
   //Function to handle the edit button
   const _handleEditButton = () => {
     console.log('edit button');
-    
-  }
+  };
 
   // Define drawer item props object type
   type ProfileItemProps = {

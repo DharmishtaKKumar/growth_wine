@@ -56,7 +56,7 @@ import { Webview } from '../Src/Container/Web-view';
 import { FundDetail, FundList } from '../Src/Container/Funds';
 import { BlogBookMark, BlogDetail, Blogs } from '../Src/Container/Blogs';
 import DrawerContent from './Drawer/drawer-content';
-import {  EditPhoneNumber, Profile } from '../Src/Container/Other';
+import { EditPhoneNumber, Profile } from '../Src/Container/Other';
 
 // screen import
 // navigation variable
@@ -457,7 +457,7 @@ function SignIn() {
           ...TransitionPresets.SlideFromRightIOS,
         }}
       />
-       <Stack.Screen
+      <Stack.Screen
         name="edit-phone-number"
         component={EditPhoneNumber}
         options={{

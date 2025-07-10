@@ -531,7 +531,7 @@ export default StyleSheet.create({
   paddingVertical16: {
     paddingVertical: scaleWidth(16),
   },
-    paddingVertical18: {
+  paddingVertical18: {
     paddingVertical: scaleWidth(18),
   },
   paddingVertical24: {
@@ -635,13 +635,13 @@ export default StyleSheet.create({
   paddingTop32: {
     paddingTop: scaleWidth(32),
   },
-   paddingTop36: {
+  paddingTop36: {
     paddingTop: scaleWidth(36),
   },
   paddingTop46: {
     paddingTop: scaleWidth(46),
   },
-    paddingTop48: {
+  paddingTop48: {
     paddingTop: scaleWidth(48),
   },
   paddingTop72: {
@@ -723,7 +723,7 @@ export default StyleSheet.create({
   paddingHorizontal90: {
     paddingHorizontal: scaleWidth(90),
   },
-   paddingHorizontal131: {
+  paddingHorizontal131: {
     paddingHorizontal: scaleWidth(131),
   },
   paddingHorizontal26: {
@@ -977,7 +977,7 @@ export default StyleSheet.create({
     width: scaleWidth(20),
     height: scaleWidth(20),
   },
-    HeightWidth22: {
+  HeightWidth22: {
     width: scaleWidth(22),
     height: scaleWidth(22),
   },
@@ -1001,7 +1001,7 @@ export default StyleSheet.create({
     width: scaleWidth(48),
     height: scaleWidth(48),
   },
-   HeightWidth56: {
+  HeightWidth56: {
     width: scaleWidth(56),
     height: scaleWidth(56),
   },
@@ -1239,7 +1239,7 @@ export default StyleSheet.create({
   Height24: {
     height: scaleWidth(24),
   },
-    Height26: {
+  Height26: {
     height: scaleWidth(26),
   },
   Height33: {
@@ -1358,7 +1358,7 @@ export default StyleSheet.create({
   colorWhite: {
     color: COLOUR.WHITE,
   },
-    colorSilverFoil: {
+  colorSilverFoil: {
     color: COLOUR.SILVER_FOIL,
   },
   colorBlack: {
@@ -1519,7 +1519,7 @@ export default StyleSheet.create({
   backgroundColorGrey: {
     backgroundColor: COLOUR.GREY,
   },
-    backgroundAmercianSilver: {
+  backgroundAmercianSilver: {
     backgroundColor: COLOUR.AMERCIAN_SILVER,
   },
   backgroundColorBlack: {

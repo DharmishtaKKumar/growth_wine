@@ -264,11 +264,7 @@ const Home: React.FC = () => {
 
   //Function to handle the drawer
   const _handleDrawer = () => {
-    console.log('navigation hiome');
-
     navigation.dispatch(DrawerActions.openDrawer());
-    // navigation.navigate('drawer-content');
-    // navigation.openDrawer();
   };
 
   return (
