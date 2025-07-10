@@ -80,7 +80,7 @@ const BasketInfoModal: React.FC<SetBasketInfoProp> = (props: SetBasketInfoProp) 
               home, planning a wedding, or saving for the future.
             </Text>
 
-            <View style={[Styles.row, Styles.alignItemsCenter]}>
+            <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginTop10]}>
               <Icon
                 name={'selected'}
                 size={scaleWidth(16)}

@@ -26,6 +26,7 @@ import { StackNavigationProp } from '@react-navigation/stack';
 import { useNavigation } from '@react-navigation/native';
 import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
+import COLOUR from '../../../Theme/colors';
 
 const BLOG_DATA = [
   {
@@ -138,7 +139,7 @@ const Blogs: React.FC = () => {
   const navigation = useNavigation<NavigationType>();
 
   //useState variables
-  const [isBookMark, setIsBookMark] = useState<boolean>(false);
+  // const [isBookMark, setIsBookMark] = useState<boolean>(false);
   const [filterId, setFilterId] = useState<number>(1);
   const [blogListData, setBlogListData] = useState<any>();
 
@@ -154,9 +155,10 @@ const Blogs: React.FC = () => {
   }, [filterId]);
 
   //Function to handle the bookmark
-  const _handleBookMark = () => {
-    setIsBookMark((prev) => !prev);
-  };
+  // const _handleBookMark = () => {
+  //   setIsBookMark((prev) => !prev);
+  //   navigation.navigate('blog-book-mark');
+  // };
 
   //Function to select the filter
   const _handleFilterOption = (id: number) => {
@@ -182,54 +184,18 @@ const Blogs: React.FC = () => {
     recommended: boolean;
   }> = ({ name, date, content, image, recommended }) => {
     return (
-      <View style={[Styles.borderRadius16]}>
-        {recommended == true && (
-          <View
-            style={[
-              { alignSelf: 'flex-end' },
-              Styles.marginRight70,
-              Styles.Width30,
-              Styles.borderTopLeftRadius14,
-              Styles.Height8,
-              Styles.backgroundColorYellowRed,
-            ]}
-          />
-        )}
-
+      <View>
         <ImageBackground
           source={image}
-          style={[Styles.Height254, Styles.Width254, Styles.flexOne, Styles.borderRadius16]}
+          style={[
+            Styles.Height254,
+            Styles.Width254,
+            Styles.flexOne,
+            Styles.borderRadius16,
+            Styles.marginTopMinus15,
+            { overflow: 'hidden' },
+          ]}
         >
-          {recommended == true && (
-            <View style={[Styles.alignItemsFlexEnd, Styles.marginTopMinus8]}>
-              <View
-                style={[
-                  Styles.row,
-                  Styles.backgroundJasmineShade,
-                  Styles.paddingVertical4,
-                  Styles.borderBottomLeftRadius8,
-                  Styles.borderTopLeftRadius4,
-                ]}
-              >
-                <Image
-                  source={Images.fire}
-                  style={[Styles.Height20, Styles.Width20, Styles.marginLeft8, Styles.marginRight2]}
-                />
-                <Text
-                  style={[
-                    Styles.fontSize10,
-                    Styles.lineHeight20,
-                    Styles.poppinsMedium,
-                    Styles.colorAlloyOrange,
-                    Styles.marginRight8,
-                  ]}
-                >
-                  Trending
-                </Text>
-              </View>
-            </View>
-          )}
-
           <View
             style={[
               Styles.positionAbsoluteBottom,
@@ -285,6 +251,53 @@ const Blogs: React.FC = () => {
             </Text>
           </View>
         </ImageBackground>
+        {recommended == true && (
+          <View>
+            <View
+              style={[
+                { alignSelf: 'flex-end' },
+                Styles.marginRight70,
+                Styles.Width30,
+                Styles.marginTopMinus260,
+                Styles.borderTopLeftRadius14,
+                Styles.Height8,
+                Styles.backgroundColorYellowRed,
+              ]}
+            />
+
+            <View
+              style={[
+                Styles.row,
+                Styles.alignItemsCenter,
+                Styles.Width75,
+                Styles.Height20,
+                Styles.alignSelfFlexEnd,
+                Styles.backgroundJasmineShade,
+                Styles.borderBottomLeftRadius8,
+                Styles.borderTopLeftRadius4,
+                Styles.marginTopMinus8,
+              ]}
+            >
+              <Image
+                source={Images.fire}
+                style={[Styles.Height12, Styles.Width12, Styles.marginLeft8, Styles.marginRight2]}
+              />
+              <Text
+                style={[
+                  Styles.fontSize10,
+                  Styles.lineHeight20,
+                  Styles.poppinsMedium,
+                  Styles.colorAlloyOrange,
+                  Styles.marginRight8,
+                ]}
+              >
+                Trending
+              </Text>
+              {/* // </View> */}
+              {/* )} */}
+            </View>
+          </View>
+        )}
       </View>
     );
   };
@@ -307,7 +320,7 @@ const Blogs: React.FC = () => {
           showsVerticalScrollIndicator={false}
         >
           <>
-            <View style={[Styles.row, Styles.spaceBetween]}>
+            <View style={[Styles.row, Styles.spaceBetween, Styles.paddingBottom16]}>
               <Text
                 style={[
                   Styles.fontSize16,
@@ -319,7 +332,7 @@ const Blogs: React.FC = () => {
                 Growthvine Stories
               </Text>
               <TouchableOpacity activeOpacity={0.7} onPress={() => _handleBookMark()}>
-                <Icon name={isBookMark ? 'coloured-bookmark' : 'bookmark'} size={scaleWidth(16)} />
+                <Icon name={'bookmark'} size={scaleWidth(16)} color={COLOUR.BLACK} />
               </TouchableOpacity>
             </View>
             <ScrollView
@@ -328,8 +341,6 @@ const Blogs: React.FC = () => {
               showsHorizontalScrollIndicator={false}
             >
               {BLOG_DATA.map((item, index) => {
-                console.log('item ::', item);
-
                 return (
                   <View
                     style={[Styles.marginRight16, Styles.marginTop24]}
@@ -417,7 +428,9 @@ const Blogs: React.FC = () => {
                 return (
                   <View>
                     <BlogCard
+                      border_radius={true}
                       id={item.id}
+                      book_mark_icon={false}
                       category={item.category}
                       date={item.date}
                       user_name={item.user_name}

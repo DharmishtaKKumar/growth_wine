@@ -41,13 +41,13 @@ const HOLDINGS_DATA = [
         id: 1,
         image: Images.fund_2,
         name: 'Parag Parikh Flexi Cap Fund Direct Growth',
-        amount: '₹2,500',
+        amount: '40%',
       },
       {
         id: 2,
         image: Images.fund_1,
         name: 'Zerodha Nifty 1D Rate Liquid ETF',
-        amount: '₹1,200',
+        amount: '13.5%',
       },
     ],
   },
@@ -55,19 +55,19 @@ const HOLDINGS_DATA = [
     id: 2,
     label: 'Debt',
     value: 24.5,
-    color: '#BD7CFF',
+    color: '#4A3AFF',
     funds: [
       {
         id: 1,
         image: Images.fund_1,
         name: 'Zerodha Nifty 1D Rate Liquid ETF',
-        amount: '₹1,200',
+        amount: '13.5%',
       },
       {
         id: 2,
         image: Images.fund_2,
         name: 'UTI Nifty200 Momentum 30 Index Fund Direct Growth',
-        amount: '₹2,500',
+        amount: '20%',
       },
     ],
   },
@@ -75,13 +75,13 @@ const HOLDINGS_DATA = [
     id: 3,
     label: 'Others',
     value: 12.3,
-    color: '#64BAAA',
+    color: '#B89CFA',
     funds: [
       {
         id: 1,
         image: Images.fund_1,
         name: 'Zerodha Nifty 1D Rate Liquid ETF',
-        amount: '₹1,200',
+        amount: '10%',
       },
     ],
   },
@@ -275,13 +275,13 @@ const GoalBasketDetail: React.FC = () => {
             </Text>
           </View>
         ) : (
-          <View style={[Styles.row, Styles.alignItemsCenter]}>
+          <View style={[Styles.row, Styles.alignItemsCenter, Styles.paddingTop4]}>
             {rupeeIcon == true && (
               <Icon name={'rupee'} size={scaleHeight(11)} color={COLORS.BLACK} />
             )}
             <Text
               style={[
-                Styles.fontSize14,
+                Styles.fontSize16,
                 Styles.lineHeight20,
                 type == 1 ? Styles.colorSuccessGreen : Styles.colorBlack,
                 Styles.poppinsSemiBold,

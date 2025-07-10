@@ -521,30 +521,34 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
               >
                 Balanced Edge
               </Text>
-              <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginTop4]}>
-                {/* <Icon
+              <TouchableOpacity activeOpacity={0.7} onPress={() => _handleBasketInfo()}>
+                <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginTop4]}>
+                  {/* <Icon
                   name={'note'}
                   size={scaleWidth(16)}
                   color={COLORS.PRIMARY}
                   style={[Styles.marginRight4]}
                 /> */}
-                <Image
-                  source={Images.note_icon}
-                  // size={scaleWidth(16)}
-                  color={COLORS.PRIMARY}
-                  style={[Styles.marginRight4, Styles.Height12, Styles.Width12]}
-                />
-                <Text
-                  style={[
-                    Styles.fontSize10,
-                    Styles.lineHeight12,
-                    Styles.poppinsRegular,
-                    Styles.colorPrimary,
-                  ]}
-                >
-                  Why choose this basket?
-                </Text>
-              </View>
+
+                  <Image
+                    source={Images.note_icon}
+                    // size={scaleWidth(16)}
+                    color={COLORS.PRIMARY}
+                    style={[Styles.marginRight4, Styles.Height12, Styles.Width12]}
+                  />
+
+                  <Text
+                    style={[
+                      Styles.fontSize10,
+                      Styles.lineHeight12,
+                      Styles.poppinsRegular,
+                      Styles.colorPrimary,
+                    ]}
+                  >
+                    Why choose this basket?
+                  </Text>
+                </View>
+              </TouchableOpacity>
 
               <View style={[Styles.paddingTop20, Styles.row, Styles.flexThree]}>
                 <View style={[Styles.flexTwo, Styles.row]}>

@@ -12,17 +12,17 @@ import {
   Text,
   ScrollView,
   Animated,
-  StatusBar,
   Image,
   TextInput,
   TouchableWithoutFeedback,
   ImageBackground,
+  TouchableOpacity,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import LinearGradient from 'react-native-linear-gradient';
 
 // manual imports
-import { COLORS, CONSTANTS, Styles } from '../../../Theme';
+import { COLORS, Styles } from '../../../Theme';
 import { CustomNavBar } from '../../Component/Header';
 import Images from '../../../Assets/Images';
 import { AmountInput } from '../../Component/FormElements';
@@ -35,6 +35,7 @@ import { PrimaryButton } from '../../Component/Button';
 import { CalculateInvestmentModal } from '../../Component/Modal';
 import { RouteProp, useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
+import { Statusbar } from '../../Component/StatusBar';
 
 // define types
 type RootStackParamList = Record<string, undefined>;
@@ -74,6 +75,7 @@ const GoalDetail: React.FC<GoalDetailRouteProps> = (props: GoalDetailRouteProps)
     max: 49,
   });
   const [isToggleYes, isSetToggleYes] = useState<boolean>(true);
+  const [isCheckBox, setIsCheckBox] = useState<boolean>(true);
   const [calculateModalStatus, setCalculateModalStatus] = useState<boolean>(false);
 
   useEffect(() => {
@@ -119,6 +121,10 @@ const GoalDetail: React.FC<GoalDetailRouteProps> = (props: GoalDetailRouteProps)
     }).start();
   };
 
+  const _handleCheckBox = () => {
+    setIsCheckBox((prev) => !prev);
+  };
+
   // Function - close biometric modal
   const _handleCloseModal = () => {
     setCalculateModalStatus(false);
@@ -153,14 +159,11 @@ const GoalDetail: React.FC<GoalDetailRouteProps> = (props: GoalDetailRouteProps)
   };
 
   return (
-    <SafeAreaView
-      style={[Styles.flexOne, Styles.backgroundColorWhite]}
-      forceInset={CONSTANTS.forceInset}
-    >
+    <SafeAreaView style={[Styles.flexGrowOne, { backgroundColor: '#0F0F0F' }]} edges={['top']}>
       <ScrollView
         keyboardShouldPersistTaps={'always'}
         bounces={false}
-        style={[Styles.backgroundColorWhite]}
+        style={[Styles.backgroundColorWhite, Styles.flexOne]}
         showsVerticalScrollIndicator={false}
       >
         <LinearGradient
@@ -171,7 +174,7 @@ const GoalDetail: React.FC<GoalDetailRouteProps> = (props: GoalDetailRouteProps)
         >
           <ImageBackground source={Images.screen_background} style={[Styles.flexOne]}>
             {/* status bar */}
-            <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.PRIMARY_COLOR} />
+            <Statusbar type={1} />
 
             {/* navigation bar */}
             <View style={[Styles.paddingTop12, Styles.paddingBottom4, Styles.paddingHorizontal16]}>
@@ -275,7 +278,7 @@ const GoalDetail: React.FC<GoalDetailRouteProps> = (props: GoalDetailRouteProps)
             />
           </View>
 
-          <View style={[Styles.row, Styles.flexThree]}>
+          <View style={[Styles.row, Styles.flexThree, Styles.marginTop20]}>
             <Text
               style={[
                 Styles.flexTwo,
@@ -312,7 +315,7 @@ const GoalDetail: React.FC<GoalDetailRouteProps> = (props: GoalDetailRouteProps)
           </View>
 
           {isToggleYes != true && (
-            <View style={[Styles.marginTopMinus6]}>
+            <View style={[Styles.marginTop6]}>
               <AmountInput
                 id="one-time-investment"
                 value={_formatToRupees(oneTimeAmount)}
@@ -385,11 +388,16 @@ const GoalDetail: React.FC<GoalDetailRouteProps> = (props: GoalDetailRouteProps)
             />
 
             <View style={[Styles.row, Styles.alignItemsCenter]}>
-              <Icon
-                name={'selected'}
-                size={scaleWidth(16)}
-                style={[Styles.paddingRight8, Styles.colorPrimary]}
-              />
+              <TouchableOpacity activeOpacity={0.7} onPress={() => _handleCheckBox()}>
+                <Icon
+                  name={isCheckBox ? 'selected' : 'un-checkbox'}
+                  size={scaleWidth(16)}
+                  style={[
+                    Styles.paddingRight8,
+                    isCheckBox ? Styles.colorPrimary : Styles.colorGray,
+                  ]}
+                />
+              </TouchableOpacity>
               <Text
                 style={[
                   Styles.fontSize10,
@@ -405,7 +413,9 @@ const GoalDetail: React.FC<GoalDetailRouteProps> = (props: GoalDetailRouteProps)
         </View>
       </ScrollView>
 
-      <View style={[Styles.paddingHorizontal16, Styles.backgroundColorWhite]}>
+      <View
+        style={[Styles.paddingHorizontal16, Styles.paddingVertical16, Styles.backgroundColorWhite]}
+      >
         <PrimaryButton
           label="See my investment plan"
           type={1}

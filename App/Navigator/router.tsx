@@ -52,8 +52,8 @@ import {
   House,
 } from '../Src/Container/Goal';
 import { Webview } from '../Src/Container/Web-view';
+import { BlogBookMark, BlogDetail, Blogs } from '../Src/Container/Blogs';
 import { FundList } from '../Src/Container/Funds';
-import { BlogDetail, Blogs } from '../Src/Container/Blogs';
 
 // screen import
 // navigation variable
@@ -381,6 +381,14 @@ function SignIn() {
       <Stack.Screen
         name="blog"
         component={Blogs}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="blog-book-mark"
+        component={BlogBookMark}
         options={{
           headerShown: false,
           ...TransitionPresets.SlideFromRightIOS,
