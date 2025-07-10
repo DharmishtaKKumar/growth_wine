@@ -18,6 +18,7 @@ import Images from '../../../Assets/Images';
 // Define slider props data object
 type SliderProps = {
   type: number;
+  title: string;
   min: number;
   max: number;
   values: any;
@@ -85,8 +86,8 @@ export default function Slider(props: SliderProps): React.JSX.Element {
             style={[
               Styles.fontSize12,
               Styles.lineHeight16,
-              Styles.poppinsRegular,
-              Styles.colorLightGrey,
+              props.type == 1 ? Styles.poppinsSemiBold : Styles.poppinsRegular,
+              props.type == 1 ? Styles.colorBlack : Styles.colorLightGrey,
             ]}
           >
             {props.values}
@@ -99,7 +100,7 @@ export default function Slider(props: SliderProps): React.JSX.Element {
               Styles.colorBlack,
             ]}
           >
-            {props.valueType == 'year' ? (props.values < 1 ? 'year' : 'years') : '%'}
+            {props.valueType == 'year' ? (props.values <= 1 ? 'year' : 'years') : '%'}
           </Text>
         </View>
       </View>
@@ -132,7 +133,7 @@ export default function Slider(props: SliderProps): React.JSX.Element {
             ]}
           >
             {props.min}
-            {props.valueType == 'year' ? (props.min == 1 ? 'yr' : 'yrs') : '%'}
+            {props.valueType == 'year' ? (props.min == 1 ? ' yr' : ' yrs') : '%'}
           </Text>
           <Text
             style={[

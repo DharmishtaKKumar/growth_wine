@@ -80,5 +80,6 @@ const COLOUR = {
   ANTI_FLASH_WHITE: '#F0F0F0',
   BRIGHT_GRAY: '#EDEDED',
   GRAY: '#BBBBBB',
+  SMOKE_LAVENDER: '#EAD9FF',
 };
 export default COLOUR;

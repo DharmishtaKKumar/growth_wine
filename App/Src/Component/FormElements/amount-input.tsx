@@ -13,6 +13,7 @@ type AmountInputProps = {
   type: number;
   label: string;
   placeHolder: string;
+  frequency: string;
   isMandatory: boolean;
   value: any;
   focusId: string;
@@ -58,7 +59,12 @@ const AmountInput: React.FC<AmountInputProps> = (props: AmountInputProps) => {
       {/* Label */}
       {props.label && (
         <Text
-          style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack]}
+          style={[
+            Styles.poppinsRegular,
+            props.type == 2 ? Styles.fontSize12 : Styles.fontSize14,
+            Styles.lineHeight20,
+            Styles.colorBlack,
+          ]}
         >
           {props.label}
           {props.isMandatory && <Text style={[Styles.colorErrorRed]}> *</Text>}
@@ -68,7 +74,7 @@ const AmountInput: React.FC<AmountInputProps> = (props: AmountInputProps) => {
       <View
         style={[
           Styles.rowCenter,
-          Styles.Height48,
+          props.type == 2 ? Styles.Height40 : Styles.Height48,
           Styles.borderWidth1,
           Styles.borderRadius8,
           Styles.borderColorGrey,
@@ -88,7 +94,9 @@ const AmountInput: React.FC<AmountInputProps> = (props: AmountInputProps) => {
         >
           ₹
         </Text>
-        <View style={[Styles.flexOne, Styles.justifyCenter]}>
+        <View
+          style={[Styles.flexOne, Styles.justifyCenter, props.type == 2 && Styles.rowSpaceCenter]}
+        >
           {/* <Icon
               name={'rupee'}
               color={COLOUR.BLACK}
@@ -130,6 +138,20 @@ const AmountInput: React.FC<AmountInputProps> = (props: AmountInputProps) => {
             onFocus={props.onFocus}
             onBlur={props.onBlur}
           />
+          {props.type == 2 && (
+            <View>
+              <Text
+                style={[
+                  Styles.poppinsMedium,
+                  Styles.fontSize12,
+                  Styles.lineHeight16,
+                  Styles.colorBlack,
+                ]}
+              >
+                {props.frequency}
+              </Text>
+            </View>
+          )}
         </View>
 
         {/* Error Text */}

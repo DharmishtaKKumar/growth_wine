@@ -280,7 +280,12 @@ const Portfolio: React.FC = () => {
                         Styles.borderTopRightRadius16,
                       ]}
                     >
-                      <View style={[Styles.rowSpaceCenter]}>
+                      <TouchableOpacity
+                        style={[Styles.rowSpaceCenter]}
+                        activeOpacity={0.9}
+                        hitSlop={{ right: 10, left: 10, top: 10, bottom: 10 }}
+                        onPress={() => _handlePortfolioDetail(item)}
+                      >
                         <View style={[Styles.row]}>
                           <Image
                             source={item.image}
@@ -321,14 +326,9 @@ const Portfolio: React.FC = () => {
                             </View>
                           </View>
                         </View>
-                        <TouchableOpacity
-                          activeOpacity={0.8}
-                          hitSlop={{ right: 10, left: 10, top: 10, bottom: 10 }}
-                          onPress={() => _handlePortfolioDetail(item)}
-                        >
-                          <Icon name="right-arrow" size={scaleWidth(20)} color={COLORS.WHITE} />
-                        </TouchableOpacity>
-                      </View>
+
+                        <Icon name="right-arrow" size={scaleWidth(20)} color={COLORS.WHITE} />
+                      </TouchableOpacity>
                     </LinearGradient>
                     <View style={[Styles.paddingHorizontal16]}>
                       <View style={[Styles.rowSpaceCenter, Styles.marginVertical8]}>

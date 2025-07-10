@@ -1581,4 +1581,11 @@ export default StyleSheet.create({
   minHeight40: {
     minHeight: '40%',
   },
+  HeightWidth7: {
+    height: scaleWidth(7),
+    width: scaleWidth(7),
+  },
+  backgroundColorSmokeLavender: {
+    backgroundColor: COLOUR.SMOKE_LAVENDER,
+  },
 });

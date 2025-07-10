@@ -1,4 +1,4 @@
-import { View, Text, FlatList, TouchableOpacity } from 'react-native';
+import { View, Text, FlatList, TouchableOpacity, ViewStyle } from 'react-native';
 import React, { useEffect, useRef, useState } from 'react';
 import { Styles } from '../../../Theme';
 
@@ -50,13 +50,17 @@ const Tabs: React.FC<CustomTabProp> = (props: CustomTabProp) => {
     const isSelected = selectedId === itemId;
     const isFirstItem = index === 0;
     const isLastItem = index === data.length - 1;
+
+    let mainContainer: ViewStyle[] = [];
+
     switch (props.type) {
       case 2:
+        mainContainer = [Styles.borderBottomWidth1, Styles.borderBottomColorDarkPurple];
         return {
+          mainContainer,
           container: [
-            Styles.paddingVertical6,
-            // Styles.backgroundColorGrey,
-            Styles.paddingHorizontal8,
+            Styles.paddingTop6,
+            !isFirstItem && Styles.paddingHorizontal8,
             !isLastItem && Styles.marginRight8,
           ],
           text: [
@@ -67,7 +71,13 @@ const Tabs: React.FC<CustomTabProp> = (props: CustomTabProp) => {
           ],
         };
       case 3:
+        mainContainer = [
+          Styles.borderBottomWidth1,
+          Styles.borderBottomColorLightPurple,
+          Styles.paddingHorizontal16,
+        ];
         return {
+          mainContainer,
           container: [
             Styles.paddingTop6,
             isFirstItem
@@ -84,10 +94,11 @@ const Tabs: React.FC<CustomTabProp> = (props: CustomTabProp) => {
           ],
         };
       case 4:
+        mainContainer = [Styles.borderBottomWidth1, Styles.borderBottomColorDarkPurple];
         return {
+          mainContainer,
           container: [
             Styles.paddingVertical6,
-            // Styles.backgroundColorGrey,
             Styles.paddingHorizontal8,
             !isLastItem && Styles.marginRight8,
           ],
@@ -98,9 +109,41 @@ const Tabs: React.FC<CustomTabProp> = (props: CustomTabProp) => {
             Styles.colorBlack,
           ],
         };
+      case 5:
+        mainContainer = [
+          Styles.backgroundColorWhite,
+          Styles.flexOne,
+          Styles.Width330,
+          Styles.center,
+          Styles.padding4,
+          Styles.alignSelfCenter,
+          Styles.borderRadius8,
+          Styles.borderWidth1,
+          Styles.borderColorLightishGrey,
+        ];
+        return {
+          mainContainer,
+          container: [
+            Styles.flexOne,
+            isSelected ? Styles.backgroundColorLavender : Styles.backgroundColorWhite,
+            Styles.Height24,
+            Styles.Width156,
+            Styles.center,
+            !isLastItem && Styles.marginRight8,
+            Styles.borderRadius4,
+          ],
+          text: [
+            Styles.poppinsRegular,
+            Styles.fontSize12,
+            Styles.lineHeight16,
+            isSelected ? Styles.colorWhite : Styles.colorBlack,
+          ],
+        };
       case 1:
       default:
+        mainContainer = [];
         return {
+          mainContainer,
           container: [
             isSelected ? Styles.backgroundColorLavender : Styles.backgroundColorPinkishGrey,
             !isLastItem && Styles.marginRight8,
@@ -117,14 +160,9 @@ const Tabs: React.FC<CustomTabProp> = (props: CustomTabProp) => {
         };
     }
   };
+  const firstTabStyles = getTabStyles(data?.[0]?.id, 0);
   return (
-    <View
-      style={[
-        (props.type == 2 || props.type == 3) && Styles.borderBottomWidth1,
-        props.type == 3 && Styles.marginHorizontal16,
-        props.type == 3 ? Styles.borderBottomColorLightPurple : Styles.borderBottomColorDarkPurple,
-      ]}
-    >
+    <View style={firstTabStyles.mainContainer}>
       <FlatList
         data={data ?? []}
         ref={flatListRef}
