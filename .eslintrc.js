@@ -102,6 +102,7 @@ module.exports = {
           'checkbox',
           'Bajaj',
           'Finserv',
+          'amc'
         ],
         skipIfMatch: ['^[-\\w]+/[-\\w.]+$', '^http://[^s]*'],
         minLength: 3,

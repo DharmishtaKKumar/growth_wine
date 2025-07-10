@@ -1,0 +1,895 @@
+/* File : basket-detail.tsx
+ * Description :bakset detail screen
+ * Author URI : https://evoqins.com
+ * Integrations :NIL
+ * Version : v1.1
+ */
+import React, { useEffect, useRef, useState } from 'react';
+import {
+  View,
+  Text,
+  ScrollView,
+  ImageBackground,
+  TouchableOpacity,
+  Image,
+  Dimensions,
+} from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+
+// manual import
+import { COLORS, Styles } from '../../../Theme';
+import Images from '../../../Assets/Images';
+import Icon from '../../../Assets/icon';
+import { scaleWidth } from '../../../Helper/responsive';
+import { RouteProp } from '@react-navigation/native';
+import { Tabs } from '../../Component/Tabs';
+import { PrimaryButton } from '../../Component/Button';
+import { Composition } from '../../Component/Others';
+import { Statusbar } from '../../Component/StatusBar';
+import Accordion from 'react-native-collapsible/Accordion';
+
+const TAB_DATA = [
+  {
+    id: 1,
+    name: 'Performance',
+  },
+  {
+    id: 2,
+    name: 'Holdings',
+  },
+  {
+    id: 3,
+    name: 'Calculators',
+  },
+  {
+    id: 4,
+    name: 'Fund Overview',
+  },
+];
+
+const HOLDINGS_DATA = [
+  {
+    id: 1,
+    label: 'Equity',
+    value: 63.5,
+    color: '#7940E7',
+    funds: [
+      {
+        id: 1,
+        image: Images.fund_2,
+        name: 'Parag Parikh Flexi Cap Fund Direct Growth',
+        amount: '₹2,500',
+      },
+      {
+        id: 2,
+        image: Images.fund_1,
+        name: 'Zerodha Nifty 1D Rate Liquid ETF',
+        amount: '₹1,200',
+      },
+    ],
+  },
+  {
+    id: 2,
+    label: 'Debt',
+    value: 24.5,
+    color: '#4A3AFF',
+    funds: [
+      {
+        id: 1,
+        image: Images.fund_1,
+        name: 'Zerodha Nifty 1D Rate Liquid ETF',
+        amount: '₹1,200',
+      },
+      {
+        id: 2,
+        image: Images.fund_2,
+        name: 'UTI Nifty200 Momentum 30 Index Fund Direct Growth',
+        amount: '₹2,500',
+      },
+    ],
+  },
+  {
+    id: 3,
+    label: 'Others',
+    value: 12.3,
+    color: '#B89CFA',
+    funds: [
+      {
+        id: 1,
+        image: Images.fund_1,
+        name: 'Zerodha Nifty 1D Rate Liquid ETF',
+        amount: '₹1,200',
+      },
+    ],
+  },
+];
+
+// section data
+const SECTIONS = [
+  {
+    index: 0,
+    title: 'About Fund',
+  },
+  {
+    index: 1,
+    title: 'Fund management',
+  },
+  {
+    index: 2,
+    title: 'Fund house',
+  },
+];
+
+// Define the type for navigation props
+type FundDetailRouteProp = RouteProp<any, any>; // Adjust according to your navigation setup
+
+// Define the type for component props
+type FundDetailRouteProps = {
+  route: FundDetailRouteProp;
+};
+
+const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps) => {
+  // useRef variable
+  const scrollRef = useRef<ScrollView>(null);
+
+  // useState variables
+  const [data, setData] = useState<any>(props.route.params?.data);
+  const [selectedTab, setSelectedTab] = useState<number>(1);
+  const [activeSections, setActiveSections] = useState<any>([]);
+  const [active, setActive] = useState<any>([]);
+
+  useEffect(() => {
+    console.log('data::', props.route.params?.data);
+    setData(props.route.params?.data);
+  }, [props.route.params?.data]);
+
+  // Function - handle tab
+  const _handleTab = (id: number) => {
+    setSelectedTab(id);
+  };
+
+  // Function - handle accordion scroll
+  const _handleAccordion = (index: number, is_active: boolean) => {
+    if (is_active == false) {
+      setActiveSections([index]);
+
+      const height = Dimensions.get('window').height;
+      const scroll_height = height * 2;
+      // programmatically scrolling the scroll view to avoid flickering
+      scrollRef.current.scrollTo({ y: scroll_height, animated: true });
+    } else {
+      setActiveSections([]);
+    }
+  };
+
+  // Function - handle section accordion
+  const _handleSectionAccordion = (index: number, is_active: boolean) => {
+    if (is_active == false) {
+      setActive([index]);
+      const height = Dimensions.get('window').height;
+      const scroll_height = height * 2;
+      // programmatically scrolling the scroll view to avoid flickering
+      scrollRef.current.scrollTo({ y: scroll_height, animated: true });
+    } else {
+      setActive([]);
+    }
+  };
+
+  // Function - handle lumpsum
+  const _handleLumpsum = () => {};
+
+  // Function - handle sip
+  const _handleSip = () => {};
+
+  // Function - render section header
+  const _renderHeader = (content: any, index: number, is_active: boolean, section: any) => {
+    const isLastItem = index === section.length - 1;
+    return (
+      <TouchableOpacity
+        activeOpacity={0.8}
+        style={[Styles.flexOne]}
+        onPress={() => _handleSectionAccordion(index, is_active)}
+      >
+        <View
+          style={[
+            Styles.rowSpaceCenter,
+            !isLastItem && !is_active && Styles.borderBottomWidth1,
+            !isLastItem && !is_active && Styles.borderBottomColorPowderPink,
+          ]}
+        >
+          <View
+            style={[Styles.rowCenter, !isLastItem ? Styles.marginVertical12 : Styles.marginTop12]}
+          >
+            <Text
+              style={[
+                Styles.poppinsRegular,
+                Styles.fontSize14,
+                Styles.lineHeight18,
+                Styles.colorBlack,
+                Styles.marginRight2,
+              ]}
+            >
+              {content.title}
+            </Text>
+          </View>
+          <Icon
+            name="down-arrow"
+            size={scaleWidth(16)}
+            color={COLORS.PURE_BLACK}
+            style={is_active ? Styles.transForm180 : null}
+          />
+        </View>
+      </TouchableOpacity>
+    );
+  };
+
+  // Function - render section content
+  const _renderContent = (content: any, index: number, is_active: boolean, sections: any) => {
+    const isLastItem = index === sections.length - 1;
+    return (
+      <View
+        style={[
+          !isLastItem && is_active && Styles.borderBottomWidth1,
+          !isLastItem && is_active && Styles.borderBottomColorPowderPink,
+        ]}
+      >
+        {index == 0 ? (
+          <View>
+            <View style={[Styles.rowSpaceCenter, Styles.marginBottom16]}>
+              <View>
+                <Text
+                  style={[
+                    Styles.poppinsRegular,
+                    Styles.fontSize12,
+                    Styles.lineHeight14,
+                    Styles.colorGraniteGray,
+                  ]}
+                >
+                  NAV
+                </Text>
+                <Text
+                  style={[
+                    Styles.poppinsSemiBold,
+                    Styles.fontSize12,
+                    Styles.lineHeight14,
+                    Styles.colorBlack,
+                    Styles.marginTop8,
+                  ]}
+                >
+                  ₹50,000 <Text style={[Styles.colorGreen]}>+1.12% </Text>{' '}
+                  <Text style={[Styles.poppinsRegular]}>(1 day)</Text>
+                </Text>
+              </View>
+              <View style={[Styles.alignItemsFlexEnd]}>
+                <Text
+                  style={[
+                    Styles.poppinsRegular,
+                    Styles.fontSize12,
+                    Styles.lineHeight14,
+                    Styles.colorGraniteGray,
+                  ]}
+                >
+                  Fund Size
+                </Text>
+                <Text
+                  style={[
+                    Styles.poppinsSemiBold,
+                    Styles.fontSize12,
+                    Styles.lineHeight14,
+                    Styles.colorBlack,
+                    Styles.marginTop8,
+                  ]}
+                >
+                  ₹1200 Cr
+                </Text>
+              </View>
+            </View>
+            <View style={[Styles.rowSpaceCenter, Styles.marginBottom16]}>
+              <View style={[Styles.alignItemsFlexStart]}>
+                <Text
+                  style={[
+                    Styles.poppinsRegular,
+                    Styles.fontSize12,
+                    Styles.lineHeight14,
+                    Styles.colorGraniteGray,
+                  ]}
+                >
+                  Min. SIP
+                </Text>
+                <Text
+                  style={[
+                    Styles.poppinsSemiBold,
+                    Styles.fontSize12,
+                    Styles.lineHeight14,
+                    Styles.colorBlack,
+                    Styles.marginTop8,
+                  ]}
+                >
+                  ₹500
+                </Text>
+              </View>
+              <View style={[Styles.alignItemsFlexEnd]}>
+                <Text
+                  style={[
+                    Styles.poppinsRegular,
+                    Styles.fontSize12,
+                    Styles.lineHeight14,
+                    Styles.colorGraniteGray,
+                  ]}
+                >
+                  Min. Lumpsum
+                </Text>
+                <Text
+                  style={[
+                    Styles.poppinsSemiBold,
+                    Styles.fontSize12,
+                    Styles.lineHeight14,
+                    Styles.colorBlack,
+                    Styles.marginTop8,
+                  ]}
+                >
+                  ₹5000
+                </Text>
+              </View>
+            </View>
+            <View style={[Styles.rowSpaceCenter, Styles.marginBottom16]}>
+              <View style={[Styles.alignItemsFlexStart]}>
+                <Text
+                  style={[
+                    Styles.poppinsRegular,
+                    Styles.fontSize12,
+                    Styles.lineHeight14,
+                    Styles.colorGraniteGray,
+                  ]}
+                >
+                  Lock-in Period
+                </Text>
+                <Text
+                  style={[
+                    Styles.poppinsSemiBold,
+                    Styles.fontSize12,
+                    Styles.lineHeight14,
+                    Styles.colorBlack,
+                    Styles.marginTop8,
+                  ]}
+                >
+                  No lock-in
+                </Text>
+              </View>
+              <View style={[Styles.alignItemsFlexEnd]}>
+                <Text
+                  style={[
+                    Styles.poppinsRegular,
+                    Styles.fontSize12,
+                    Styles.lineHeight14,
+                    Styles.colorGraniteGray,
+                  ]}
+                >
+                  Expense ratio
+                </Text>
+                <Text
+                  style={[
+                    Styles.poppinsSemiBold,
+                    Styles.fontSize12,
+                    Styles.lineHeight14,
+                    Styles.colorBlack,
+                    Styles.marginTop8,
+                  ]}
+                >
+                  0.07%
+                </Text>
+              </View>
+            </View>
+            <View style={[Styles.rowSpaceCenter, Styles.marginBottom16]}>
+              <View style={[Styles.alignItemsFlexStart]}>
+                <Text
+                  style={[
+                    Styles.poppinsRegular,
+                    Styles.fontSize12,
+                    Styles.lineHeight14,
+                    Styles.colorGraniteGray,
+                  ]}
+                >
+                  Risk
+                </Text>
+                <Text
+                  style={[
+                    Styles.poppinsSemiBold,
+                    Styles.fontSize12,
+                    Styles.lineHeight14,
+                    Styles.colorBlack,
+                    Styles.marginTop8,
+                  ]}
+                >
+                  High risk
+                </Text>
+              </View>
+              <View style={[Styles.alignItemsFlexEnd]}>
+                <Text
+                  style={[
+                    Styles.poppinsRegular,
+                    Styles.fontSize12,
+                    Styles.lineHeight14,
+                    Styles.colorGraniteGray,
+                  ]}
+                >
+                  Stamp Duty
+                </Text>
+                <Text
+                  style={[
+                    Styles.poppinsSemiBold,
+                    Styles.fontSize12,
+                    Styles.lineHeight14,
+                    Styles.colorBlack,
+                    Styles.marginTop8,
+                  ]}
+                >
+                  0.05% <Text style={[Styles.poppinsRegular]}>(from 1 Apr 2025)</Text>
+                </Text>
+              </View>
+            </View>
+            <View style={[Styles.rowSpaceCenter, Styles.marginBottom16]}>
+              <View style={[Styles.alignItemsFlexStart]}>
+                <Text
+                  style={[
+                    Styles.poppinsRegular,
+                    Styles.fontSize12,
+                    Styles.lineHeight14,
+                    Styles.colorGraniteGray,
+                  ]}
+                >
+                  Fund inception date
+                </Text>
+                <Text
+                  style={[
+                    Styles.poppinsSemiBold,
+                    Styles.fontSize12,
+                    Styles.lineHeight14,
+                    Styles.colorBlack,
+                    Styles.marginTop8,
+                  ]}
+                >
+                  19 Mar 2001
+                </Text>
+              </View>
+            </View>
+          </View>
+        ) : index == 1 ? (
+          <View>
+            <View style={[Styles.alignItemsFlexStart, Styles.marginBottom16]}>
+              <Text
+                style={[
+                  Styles.poppinsSemiBold,
+                  Styles.fontSize12,
+                  Styles.lineHeight14,
+
+                  Styles.colorBlack,
+                ]}
+              >
+                George Jacob
+              </Text>
+              <Text
+                style={[
+                  Styles.poppinsRegular,
+                  Styles.fontSize12,
+                  Styles.lineHeight14,
+                  Styles.colorGraniteGray,
+                  Styles.marginTop8,
+                ]}
+              >
+                April 2023 - Present
+              </Text>
+            </View>
+            <View style={[Styles.alignItemsFlexStart, Styles.marginBottom16]}>
+              <Text
+                style={[
+                  Styles.poppinsSemiBold,
+                  Styles.fontSize12,
+                  Styles.lineHeight16,
+
+                  Styles.colorBlack,
+                ]}
+              >
+                Mathew Jain
+              </Text>
+              <Text
+                style={[
+                  Styles.poppinsRegular,
+                  Styles.fontSize12,
+                  Styles.lineHeight16,
+                  Styles.colorGraniteGray,
+                  Styles.marginTop8,
+                ]}
+              >
+                September 2022 - Present
+              </Text>
+            </View>
+          </View>
+        ) : (
+          <View style={[Styles.marginTop12]}>
+            <View style={[Styles.alignItemsFlexStart, Styles.marginBottom16]}>
+              <Text
+                style={[
+                  Styles.poppinsRegular,
+                  Styles.fontSize12,
+                  Styles.lineHeight14,
+                  Styles.colorGraniteGray,
+                ]}
+              >
+                Fund house name
+              </Text>
+              <Text
+                style={[
+                  Styles.poppinsSemiBold,
+                  Styles.fontSize12,
+                  Styles.lineHeight16,
+                  Styles.colorBlack,
+                  Styles.marginTop8,
+                ]}
+              >
+                Adithya Birla Sun life digital india fund direct growth
+              </Text>
+            </View>
+            <View style={[Styles.rowSpaceCenter, Styles.marginBottom16]}>
+              <View style={[Styles.alignItemsFlexStart]}>
+                <Text
+                  style={[
+                    Styles.poppinsRegular,
+                    Styles.fontSize12,
+                    Styles.lineHeight14,
+                    Styles.colorGraniteGray,
+                  ]}
+                >
+                  Total AUM
+                </Text>
+                <Text
+                  style={[
+                    Styles.poppinsSemiBold,
+                    Styles.fontSize12,
+                    Styles.lineHeight14,
+                    Styles.colorBlack,
+                    Styles.marginTop8,
+                  ]}
+                >
+                  ₹4,23,456 Cr
+                </Text>
+              </View>
+              <View style={[Styles.alignItemsFlexEnd]}>
+                <Text
+                  style={[
+                    Styles.poppinsRegular,
+                    Styles.fontSize12,
+                    Styles.lineHeight14,
+                    Styles.colorGraniteGray,
+                  ]}
+                >
+                  Date of incorporation
+                </Text>
+                <Text
+                  style={[
+                    Styles.poppinsSemiBold,
+                    Styles.fontSize12,
+                    Styles.lineHeight14,
+                    Styles.colorBlack,
+                    Styles.marginTop8,
+                  ]}
+                >
+                  19 Mar 2001
+                </Text>
+              </View>
+            </View>
+            <View style={[Styles.alignItemsFlexStart, Styles.marginBottom16]}>
+              <Text
+                style={[
+                  Styles.poppinsRegular,
+                  Styles.fontSize12,
+                  Styles.lineHeight14,
+                  Styles.colorGraniteGray,
+                ]}
+              >
+                Fund house name
+              </Text>
+              <Text
+                style={[
+                  Styles.poppinsRegular,
+                  Styles.fontSize12,
+                  Styles.lineHeight16,
+                  Styles.colorBlack,
+                  Styles.marginTop8,
+                ]}
+              >
+                The scheme seeks to generate long-term capital appreciation by investing in a
+                diversified portfolio of equity and equity-related instruments of companies that are
+                driving or benefiting from advancements in India’s digital and technology sectors.
+              </Text>
+            </View>
+          </View>
+        )}
+      </View>
+    );
+  };
+
+  return (
+    <SafeAreaView style={[Styles.flexGrowOne, { backgroundColor: '#0F0F0F' }]} edges={['top']}>
+      <View style={[Styles.flexOne]}>
+        <Statusbar />
+        <ImageBackground source={Images.finger_print} style={[Styles.Width360, Styles.flexOne]}>
+          <ScrollView
+            ref={scrollRef}
+            style={[Styles.flexOne]}
+            keyboardShouldPersistTaps={'always'}
+            bounces={false}
+            overScrollMode="never"
+            showsVerticalScrollIndicator={false}
+            contentContainerStyle={[Styles.flexGrowOne]}
+          >
+            <TouchableOpacity
+              style={[
+                Styles.alignSelfFlexStart,
+                Styles.marginLeft16,
+                Styles.marginTop16,
+                Styles.marginBottom16,
+              ]}
+            >
+              <Icon name="back-arrow" size={scaleWidth(20)} color={COLORS.WHITE} />
+            </TouchableOpacity>
+            <View style={[Styles.paddingHorizontal16, Styles.paddingBottom20]}>
+              <View style={[Styles.marginVertical12, Styles.rowCenter]}>
+                <Image source={data.image} style={[Styles.HeightWidth44, Styles.marginRight8]} />
+                <View>
+                  <Text
+                    style={[
+                      Styles.poppinsSemiBold,
+                      Styles.fontSize14,
+                      Styles.lineHeight16,
+                      Styles.colorWhite,
+                    ]}
+                  >
+                    {data.name}
+                  </Text>
+                  {data.properties.length > 0 && (
+                    <View style={[Styles.rowCenter, Styles.marginTop6]}>
+                      {data.properties.map((item: any, index: number) => (
+                        <View
+                          key={index}
+                          style={[Styles.rowCenter, Styles.marginRight12, Styles.marginBottom8]}
+                        >
+                          <View
+                            style={[
+                              Styles.HeightWidth4,
+                              Styles.backgroundColorSmokeGrey,
+                              Styles.borderRadius20,
+                              Styles.marginRight4,
+                            ]}
+                          />
+                          <Text
+                            style={[
+                              Styles.poppinsRegular,
+                              Styles.fontSize12,
+                              Styles.lineHeight16,
+                              Styles.colorTextGrey,
+                            ]}
+                          >
+                            {item.name}
+                          </Text>
+                        </View>
+                      ))}
+                    </View>
+                  )}
+                </View>
+              </View>
+              <View style={[Styles.marginVertical8]}>
+                <View
+                  style={[
+                    Styles.paddingHorizontal8,
+                    Styles.paddingVertical12,
+                    Styles.backgroundColorWhite,
+                    Styles.borderRadius12,
+                    Styles.rowSpaceCenter,
+                  ]}
+                >
+                  <View style={[Styles.alignItemsFlexStart]}>
+                    <Text
+                      style={[
+                        Styles.poppinsMedium,
+                        Styles.fontSize10,
+                        Styles.lineHeight12,
+                        Styles.colorBlack,
+                      ]}
+                    >
+                      Risk
+                    </Text>
+                    <View style={[Styles.rowCenter]}>
+                      <Image
+                        source={Images.risk_meter_low}
+                        style={[
+                          Styles.Height15,
+                          Styles.Width37,
+                          Styles.marginTop2,
+                          Styles.marginRight4,
+                        ]}
+                      />
+                      <Text
+                        style={[
+                          Styles.poppinsSemiBold,
+                          Styles.fontSize12,
+                          Styles.lineHeight16,
+                          Styles.colorBlack,
+                          Styles.paddingTop4,
+                        ]}
+                      >
+                        Low
+                      </Text>
+                    </View>
+                  </View>
+
+                  <View style={[Styles.alignItemsCenter]}>
+                    <Text
+                      style={[
+                        Styles.poppinsMedium,
+                        Styles.fontSize10,
+                        Styles.lineHeight12,
+                        Styles.colorBlack,
+                      ]}
+                    >
+                      3Y returns
+                    </Text>
+                    <Text
+                      style={[
+                        Styles.poppinsSemiBold,
+                        Styles.fontSize16,
+                        Styles.lineHeight20,
+                        Styles.colorGreen,
+                        Styles.marginTop2,
+                      ]}
+                    >
+                      {data.returns_percentage}
+                    </Text>
+                  </View>
+                  <View style={[Styles.alignItemsCenter]}>
+                    <Text
+                      style={[
+                        Styles.poppinsMedium,
+                        Styles.fontSize10,
+                        Styles.lineHeight12,
+                        Styles.colorBlack,
+                      ]}
+                    >
+                      Rating
+                    </Text>
+                    <View style={[Styles.rowCenter]}>
+                      <Text
+                        style={[
+                          Styles.poppinsSemiBold,
+                          Styles.fontSize16,
+                          Styles.lineHeight20,
+                          Styles.colorBlack,
+                          Styles.marginTop2,
+                        ]}
+                      >
+                        {data.rating}
+                      </Text>
+                      <Icon name="rating" size={scaleWidth(10)} color={COLORS.GOLD} />
+                    </View>
+                  </View>
+                  <View style={[Styles.alignItemsFlexEnd]}>
+                    <Text
+                      style={[
+                        Styles.poppinsMedium,
+                        Styles.fontSize10,
+                        Styles.lineHeight12,
+                        Styles.colorBlack,
+                      ]}
+                    >
+                      Min. SIP
+                    </Text>
+                    <Text
+                      style={[
+                        Styles.poppinsSemiBold,
+                        Styles.fontSize16,
+                        Styles.lineHeight20,
+                        Styles.colorBlack,
+                        Styles.marginTop2,
+                      ]}
+                    >
+                      {data.min_sip}
+                    </Text>
+                  </View>
+                </View>
+              </View>
+            </View>
+            <View
+              style={[
+                Styles.backgroundColorWhite,
+                Styles.paddingVertical8,
+                Styles.flexOne,
+                Styles.borderTopLeftRadius16,
+                Styles.borderTopRightRadius16,
+              ]}
+            >
+              <ScrollView>
+                <Tabs type={3} data={TAB_DATA} selectedId={selectedTab} onSelect={_handleTab} />
+                {selectedTab == 1 ? (
+                  <View>{/* <AreaChart /> */}</View>
+                ) : selectedTab == 2 ? (
+                  <>
+                    {/* Holdings Breakdown */}
+                    <View style={[Styles.margin16]}>
+                      <Text
+                        style={[
+                          Styles.poppinsSemiBold,
+                          Styles.fontSize12,
+                          Styles.lineHeight20,
+                          Styles.colorBlack,
+                          Styles.marginBottom4,
+                        ]}
+                      >
+                        Holdings Breakdown
+                      </Text>
+                      <Composition
+                        data={HOLDINGS_DATA}
+                        activeSections={activeSections}
+                        onPress={_handleAccordion}
+                      />
+                    </View>
+                  </>
+                ) : selectedTab == 3 ? (
+                  <View></View>
+                ) : (
+                  <View style={[Styles.padding16]}>
+                    {/* Fund overview */}
+                    {/* accordion */}
+                    <Accordion
+                      activeSections={active}
+                      sections={SECTIONS}
+                      initialNumToRender={10}
+                      touchableProps={{ activeOpacity: 0.8 }}
+                      renderHeader={_renderHeader}
+                      renderContent={_renderContent}
+                    />
+                  </View>
+                )}
+              </ScrollView>
+              {selectedTab != 4 && (
+                <View
+                  style={[
+                    Styles.rowCenter,
+                    Styles.marginHorizontal12,
+                    Styles.paddingVertical12,
+                    Styles.paddingHorizontal16,
+                    Styles.backgroundColorWhitishBlue,
+                    Styles.borderRadius72,
+                    Styles.marginBottom16,
+                  ]}
+                >
+                  <View style={[Styles.flexOne, Styles.marginRight4]}>
+                    <PrimaryButton
+                      type={2}
+                      loading={false}
+                      isDisabled={false}
+                      card={false}
+                      label="Lumpsum"
+                      onPress={_handleLumpsum}
+                    />
+                  </View>
+                  <View style={[Styles.flexOne, Styles.marginLeft4]}>
+                    <PrimaryButton
+                      type={1}
+                      loading={false}
+                      isDisabled={false}
+                      card={false}
+                      label="Sip"
+                      onPress={_handleSip}
+                    />
+                  </View>
+                </View>
+              )}
+            </View>
+          </ScrollView>
+        </ImageBackground>
+      </View>
+    </SafeAreaView>
+  );
+};
+
+export default FundDetail;

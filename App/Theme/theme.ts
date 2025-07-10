@@ -1575,4 +1575,10 @@ export default StyleSheet.create({
   Width226: {
     width: scaleWidth(226),
   },
+  maxHeight70: {
+    maxHeight: '70%',
+  },
+  minHeight40: {
+    minHeight: '40%',
+  },
 });
