@@ -58,6 +58,7 @@ const Images = {
   twitter: require('./twitter.png'),
   instagram: require('./instagram.png'),
   facebook: require('./facebook.png'),
+  black_growth_logo: require('./black_growth_logo.png'),
   // Add more image imports here
 };
 
