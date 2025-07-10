@@ -7,5 +7,6 @@
 
 import Blogs from './blog';
 import BlogDetail from './blog-detail';
+import BlogBookMark from './blog-book-mark';
 
-export { Blogs, BlogDetail };
+export { Blogs, BlogDetail, BlogBookMark };

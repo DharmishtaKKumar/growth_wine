@@ -188,7 +188,7 @@ const EditSipModal: React.FC<SetEditSipProp> = (props: SetEditSipProp) => {
                   Edit SIP amount
                 </Text>
                 {/* </View> */}
-                <View style={[Styles.Width114, Styles.marginTopMinus16]}>
+                <View style={[Styles.Width114]}>
                   <AmountInput
                     id="sip"
                     value={_formatToRupees(sipAmount)}
@@ -233,7 +233,7 @@ const EditSipModal: React.FC<SetEditSipProp> = (props: SetEditSipProp) => {
                     Edit Lumpsum amount
                   </Text>
                 </View>
-                <View style={[Styles.Width114, Styles.marginTopMinus16]}>
+                <View style={[Styles.Width114]}>
                   <AmountInput
                     id="lumpsum"
                     value={_formatToRupees(lumpsumAmount)}
@@ -274,6 +274,7 @@ const EditSipModal: React.FC<SetEditSipProp> = (props: SetEditSipProp) => {
               color={COLOUR.BROWN}
               style={[Styles.marginRight8]}
             />
+
             <Text
               style={[
                 Styles.fontSize12,

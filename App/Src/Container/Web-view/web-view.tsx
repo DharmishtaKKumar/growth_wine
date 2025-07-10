@@ -30,7 +30,7 @@ export default function Webview(): React.JSX.Element {
 
       {/* webview */}
       <View style={[Styles.flexGrowOne, Styles.backgroundColorBlack]}>
-        <Text>Webview</Text>
+        <Text style={[Styles.colorWhite, Styles.textAlignCenter]}>Webview</Text>
       </View>
     </SafeAreaView>
   );
