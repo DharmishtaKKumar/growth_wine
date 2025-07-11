@@ -132,8 +132,7 @@ export default function Slider(props: SliderProps): React.JSX.Element {
               Styles.colorBlack,
             ]}
           >
-            {props.min}
-            {props.valueType == 'year' ? (props.min == 1 ? ' yr' : ' yrs') : '%'}
+            {props.min} {props.valueType == 'year' ? (props.min == 1 ? 'yr' : ' yrs') : '%'}
           </Text>
           <Text
             style={[
@@ -143,8 +142,7 @@ export default function Slider(props: SliderProps): React.JSX.Element {
               Styles.colorBlack,
             ]}
           >
-            {props.max}
-            {props.valueType == 'year' ? (props.max == 1 ? 'yr' : 'yrs') : '%'}
+            {props.max} {props.valueType == 'year' ? (props.max == 1 ? 'yr' : 'yrs') : '%'}
           </Text>
         </View>
         {props.error && (

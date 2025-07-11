@@ -105,6 +105,7 @@ const RecommendedBasketCard: React.FC = () => {
       </Text>
 
       <BasketCard
+        type={1}
         name="Tax Buster"
         image={Images.basket_icon}
         chipData={CHIP_DATA}

@@ -29,6 +29,7 @@ type BasketCardProps = {
   borderColor: string;
   flagColor: string;
   flagShadow: string;
+  type?:number;
   flagTextColor: any;
   onPress: () => void;
 };
@@ -76,7 +77,7 @@ const BasketCard: React.FC<BasketCardProps> = (props: BasketCardProps) => {
         ]}
       >
         {props.isHideFireTag == true && (
-          <View style={[Styles.alignSelfFlexEnd, Styles.marginTopMinus23, { marginRight: -6 }]}>
+          <View style={[Styles.alignSelfFlexEnd, Styles.marginTopMinus23, { marginRight: props.type ==1 ? -1:-6  }]}>
             <View
               style={[
                 Styles.rowCenter,

@@ -80,16 +80,12 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
   };
 
   //Function to handle the select cards
-  const _handleSelectCard = (type: number, status: boolean) => {
-    if (status == true) {
-      if (type == 1) {
-        setHighGrowthSelected(true);
-      } else {
-        setBalancedEdgeSelected(true);
-      }
+  const _handleSelectCard = (type: number) => {
+    // if (status == true) {
+    if (type == 1) {
+      setHighGrowthSelected((prev) => !prev);
     } else {
-      setHighGrowthSelected(false);
-      setBalancedEdgeSelected(false);
+      setBalancedEdgeSelected((prev) => !prev);
     }
 
     console.log('select card');
@@ -347,7 +343,7 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
           <View
             style={[
               { alignSelf: 'flex-end' },
-              Styles.marginRight80,
+              Styles.marginRight180,
               Styles.Width25,
               Styles.borderTopLeftRadius14,
               Styles.Height23,
@@ -366,7 +362,7 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
               Styles.borderWidth1,
             ]}
           >
-            <View style={[Styles.alignItemsFlexEnd, Styles.marginTopMinus23, { marginRight: -6 }]}>
+            <View style={[Styles.alignItemsFlexEnd, Styles.marginTopMinus23, { marginRight: -5 }]}>
               {/* {!props.isHideFireTag && ( */}
               <View
                 style={[
@@ -390,7 +386,7 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
                     Styles.marginRight8,
                   ]}
                 >
-                  Trending
+                  Recommended
                 </Text>
               </View>
               {/* )} */}

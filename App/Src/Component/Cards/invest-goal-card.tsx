@@ -10,9 +10,11 @@ import React from 'react';
 import { View, Text, TouchableOpacity, Image } from 'react-native';
 
 //manual import
-import { Styles } from '../../../Theme';
+import { COLORS, Styles } from '../../../Theme';
 import Images from '../../../Assets/Images';
 import LinearGradient from 'react-native-linear-gradient';
+import Icon from '../../../Assets/icon';
+import { scaleWidth } from '../../../Helper/responsive';
 
 // Define Primary button props data object
 type InvestGoalData = {
@@ -30,7 +32,7 @@ const InvestGoalCard: React.FC<InvestGoalData> = (props: InvestGoalData) => {
   //Function to move forward
   const _handleGoalDetail = (id: number) => {
     console.log('goal id :::', id);
-    props.onPress();
+    props.onPress(id);
   };
 
   return (
@@ -202,7 +204,7 @@ const InvestGoalCard: React.FC<InvestGoalData> = (props: InvestGoalData) => {
                     Styles.row,
                     Styles.paddingHorizontal16,
                     Styles.paddingTop16,
-                    Styles.rowSpaceCenter,
+                    Styles.rowSpalceCenter,
                   ]}
                 >
                   <Text
@@ -218,6 +220,10 @@ const InvestGoalCard: React.FC<InvestGoalData> = (props: InvestGoalData) => {
                   >
                     {props.name}
                   </Text>
+
+                  <TouchableOpacity activeOpacity={0.8} onPress={() => _handleGoalDetail(props.id)}>
+                    <Icon name={'right-arrow'} size={scaleWidth(12)} color={COLORS.PRIMARY} />
+                  </TouchableOpacity>
                 </View>
 
                 <View style={[Styles.paddingTop8, Styles.paddingHorizontal16]}>

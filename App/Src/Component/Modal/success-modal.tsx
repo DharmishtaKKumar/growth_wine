@@ -61,7 +61,7 @@ const SuccessModal: React.FC<SuccessProps> = (props: SuccessProps) => {
               onPress={_onClose}
               style={[Styles.alignSelfFlexEnd, Styles.marginRight10]}
             >
-              <Icon name={'close'} size={scaleWidth(16)} color={COLORS.DAVY_GREY} />
+              <View style={[Styles.HeightWidth16]}/>
             </TouchableOpacity>
           </ImageBackground>
           <View style={[Styles.marginVertical16]}>

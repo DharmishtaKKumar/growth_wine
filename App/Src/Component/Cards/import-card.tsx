@@ -28,7 +28,7 @@ const ImportCard: React.FC = () => {
             Styles.paddingTop16,
             Styles.center,
             Styles.marginTop16,
-            { marginBottom: 10 },
+            { marginBottom: 0 },
           ]}
         >
           <Text

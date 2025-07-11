@@ -208,11 +208,11 @@ const GoalDetail: React.FC<GoalDetailRouteProps> = (props: GoalDetailRouteProps)
                     Styles.lineHeight24,
                   ]}
                 >
-                  {goalData.name}
+                  {goalData?.name}
                 </Text>
               </View>
               <View>
-                <Image source={goalData.icon} style={[Styles.Height90, Styles.Width134]} />
+                <Image source={goalData?.icon} style={[Styles.Height90, Styles.Width134]} />
               </View>
             </View>
           </ImageBackground>
@@ -241,7 +241,7 @@ const GoalDetail: React.FC<GoalDetailRouteProps> = (props: GoalDetailRouteProps)
           <View style={[Styles.marginTop16]}>
             <AmountInput
               id="amount"
-              label={`What’s your ${goalData.name} budget?`}
+              label={`What’s your ${goalData?.name} budget?`}
               value={_formatToRupees(amount)}
               placeHolder="70,00,000"
               autoCapitalize="none"
@@ -261,7 +261,7 @@ const GoalDetail: React.FC<GoalDetailRouteProps> = (props: GoalDetailRouteProps)
             />
           </View>
 
-          <View style={[Styles.marginTop16]}>
+          <View style={[Styles.marginTop20]}>
             <Slider
               // min={tenureSlider['min']}
               min={5}
@@ -351,9 +351,8 @@ const GoalDetail: React.FC<GoalDetailRouteProps> = (props: GoalDetailRouteProps)
               {/* <Icon name={'note'} size={scaleWidth(16)} style={[Styles.paddingRight8]} /> */}
               <Image
                 source={Images.note_icon}
-                // size={scaleWidth(16)}
-                color={COLORS.PRIMARY}
-                style={[Styles.paddingRight8, Styles.Height12, Styles.Width12]}
+                // size={scaleWidth(16)
+                style={[Styles.marginRight10, Styles.Height12, Styles.Width12]}
               />
               <Text
                 style={[
@@ -361,6 +360,7 @@ const GoalDetail: React.FC<GoalDetailRouteProps> = (props: GoalDetailRouteProps)
                   Styles.lineHeight14,
                   Styles.poppinsRegular,
                   Styles.colorBlack,
+                  Styles.Width280,
                 ]}
               >
                 {`With an inflation rate of 6.5%, your bike's value will be`}{' '}
@@ -404,6 +404,7 @@ const GoalDetail: React.FC<GoalDetailRouteProps> = (props: GoalDetailRouteProps)
                   Styles.lineHeight14,
                   Styles.poppinsRegular,
                   Styles.colorBlack,
+                  Styles.Width280,
                 ]}
               >
                 Adjust my goal with inflation

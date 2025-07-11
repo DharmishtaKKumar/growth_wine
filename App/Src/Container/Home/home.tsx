@@ -61,27 +61,27 @@ const TAB_DATA = [
 const GOAL_DATA = [
   {
     id: 1,
-    name: 'Invest for your Retirement goal',
+    name: 'Retirement goal',
     invested_number: '5M',
     content: 'people invested here',
     icon: Images.goal_image,
     recommended: true,
   },
   {
-    id: 1,
-    name: 'Invest for your Home goal',
+    id: 2,
+    name: 'Home goal',
     invested_number: '1.5M',
     content: 'people invested here',
     icon: Images.house,
     recommended: false,
   },
   {
-    id: 1,
-    name: 'Tax Buster',
-    invested_number: '1.5M',
-    icon: Images.goal_image,
-    content: `Lorem ipsum dolor sit amet consectetur. Neque turpis pellentesque at pharetra malesuada.`,
-    recommended: true,
+    id: 3,
+    name: 'Kids Education',
+    invested_number: '5M',
+    content: 'people invested here',
+    icon: Images.education,
+    recommended: false,
   },
 ];
 
@@ -267,6 +267,12 @@ const Home: React.FC = () => {
     navigation.dispatch(DrawerActions.openDrawer());
   };
 
+  const _handleGoalDetail = (id: number) => {
+    const goal_data = GOAL_DATA.filter((item) => item.id == id);
+    navigation.navigate('goal-detail', {
+      data: goal_data,
+    });
+  };
   return (
     <SafeAreaView style={[Styles.flexGrowOne, { backgroundColor: '#0F0F0F' }]} edges={['top']}>
       <View style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}>
@@ -292,6 +298,7 @@ const Home: React.FC = () => {
                 Styles.paddingHorizontal16,
                 Styles.row,
                 Styles.spaceBetween,
+                Styles.alignItemsCenter,
               ]}
             >
               <View style={[Styles.row, Styles.alignItemsCenter]}>
@@ -532,7 +539,7 @@ const Home: React.FC = () => {
                   console.log('item ::', item);
 
                   return (
-                    <View style={Styles.marginRight16} key={`carousel-item-${index}`}>
+                    <View style={Styles.marginRight6} key={`carousel-item-${index}`}>
                       <InvestGoalCard
                         id={item.id}
                         name={item.name}
@@ -541,6 +548,7 @@ const Home: React.FC = () => {
                         icon={item.icon}
                         recommended={item.recommended}
                         type={2}
+                        onPress={(id) => _handleGoalDetail(id)}
                       />
                     </View>
                   );

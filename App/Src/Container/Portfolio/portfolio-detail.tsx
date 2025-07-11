@@ -24,6 +24,7 @@ import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
 import { PrimaryButton } from '../../Component/Button';
 import { CalculateInvestmentModal } from '../../Component/Modal';
+import { _formatToRupees } from '../../../Helper/converter';
 
 // define types
 type RootStackParamList = {
@@ -308,6 +309,7 @@ const PortfolioDetail: React.FC<PortfolioDetailRouteProps> = (props: PortfolioDe
             Styles.borderRadius16,
             Styles.alignSelfCenter,
             Styles.marginBottom16,
+            Styles.marginTop16,
           ]}
         >
           <ImageBackground
@@ -565,13 +567,24 @@ const PortfolioDetail: React.FC<PortfolioDetailRouteProps> = (props: PortfolioDe
                   </Text>
                   <Text
                     style={[
-                      Styles.poppinsMedium,
                       Styles.fontSize14,
                       Styles.lineHeight18,
+                      Styles.interRegular,
+                      Styles.paddingVertical10,
                       Styles.colorBlack,
                     ]}
                   >
-                    ₹12,500
+                    ₹
+                    <Text
+                      style={[
+                        Styles.poppinsMedium,
+                        Styles.fontSize14,
+                        Styles.lineHeight18,
+                        Styles.colorBlack,
+                      ]}
+                    >
+                      {_formatToRupees(12500)}
+                    </Text>
                   </Text>
                 </View>
                 <View

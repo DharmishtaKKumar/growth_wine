@@ -473,6 +473,9 @@ export default StyleSheet.create({
   marginRight80: {
     marginRight: scaleWidth(80),
   },
+  marginRight180: {
+    marginRight: scaleWidth(110),
+  },
   marginRight10: {
     marginRight: scaleWidth(10),
   },
@@ -631,6 +634,9 @@ export default StyleSheet.create({
   },
   paddingTop24: {
     paddingTop: scaleWidth(24),
+  },
+  paddingTop28: {
+    paddingTop: scaleWidth(28),
   },
   paddingTop32: {
     paddingTop: scaleWidth(32),
@@ -1111,6 +1117,9 @@ export default StyleSheet.create({
   },
   Width195: {
     width: scaleWidth(195),
+  },
+  Width280: {
+    width: scaleWidth(280),
   },
   Width286: {
     width: scaleWidth(286),
