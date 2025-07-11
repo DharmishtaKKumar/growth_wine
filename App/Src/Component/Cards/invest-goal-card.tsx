@@ -199,14 +199,7 @@ const InvestGoalCard: React.FC<InvestGoalData> = (props: InvestGoalData) => {
           >
             <View style={[Styles.borderRadius16]}>
               <View style={[Styles.borderColorLavender, Styles.borderRadius16]}>
-                <View
-                  style={[
-                    Styles.row,
-                    Styles.paddingHorizontal16,
-                    Styles.paddingTop16,
-                    Styles.rowSpalceCenter,
-                  ]}
-                >
+                <View style={[Styles.row, Styles.paddingHorizontal16, Styles.paddingTop16]}>
                   <Text
                     style={[
                       Styles.fontSize12,

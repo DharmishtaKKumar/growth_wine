@@ -22,7 +22,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import LinearGradient from 'react-native-linear-gradient';
 
 // manual imports
-import { COLORS, Styles } from '../../../Theme';
+import { Styles } from '../../../Theme';
 import { CustomNavBar } from '../../Component/Header';
 import Images from '../../../Assets/Images';
 import { AmountInput } from '../../Component/FormElements';
