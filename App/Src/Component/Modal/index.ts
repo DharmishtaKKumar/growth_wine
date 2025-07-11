@@ -18,6 +18,7 @@ import PaymentMethodModal from './payment-method';
 import CalendarModal from './calendar-input';
 import SIPDateModal from './sip-date';
 import FundFilterModal from './fund-filter';
+import BiometricLoginModal from './biometric-login';
 
 export {
   CountryModal,
@@ -32,4 +33,5 @@ export {
   CalendarModal,
   SIPDateModal,
   FundFilterModal,
+  BiometricLoginModal,
 };

@@ -31,7 +31,14 @@ export const AuthContext = React.createContext<AuthContextProps | null>();
 
 // encrypted storage
 import EncryptedStorage from 'react-native-encrypted-storage';
-import { CreatePin, SignUp, SignUpVerifyOtp, TestScreen } from '../Src/Container/Auth';
+import {
+  CreatePin,
+  SignUp,
+  SignUpVerifyOtp,
+  VerifyOtp,
+  Login,
+  Unlock,
+} from '../Src/Container/Auth';
 import {
   RiskBuildPortfolio,
   RiskGrowth,
@@ -273,8 +280,24 @@ function LoginStack() {
   return (
     <Stack.Navigator>
       <Stack.Screen
-        name="test"
-        component={TestScreen}
+        name="login"
+        component={Login}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="verify-otp"
+        component={VerifyOtp}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="unlock"
+        component={Unlock}
         options={{
           headerShown: false,
           ...TransitionPresets.SlideFromRightIOS,

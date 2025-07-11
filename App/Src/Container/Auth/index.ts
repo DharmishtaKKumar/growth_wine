@@ -10,5 +10,8 @@ import TestScreen from './test';
 import SignUp from './sign-up';
 import SignUpVerifyOtp from './signup-verify-otp';
 import CreatePin from './create-pin';
+import Login from './login';
+import VerifyOtp from './verify-otp';
+import Unlock from './unlock';
 
-export { TestScreen, SignUp, SignUpVerifyOtp, CreatePin };
+export { TestScreen, SignUp, SignUpVerifyOtp, CreatePin, Login, VerifyOtp, Unlock };

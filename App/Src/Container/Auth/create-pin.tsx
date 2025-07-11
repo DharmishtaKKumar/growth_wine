@@ -59,7 +59,7 @@ const CreatePin: React.FC = () => {
   // Function - handle back
   const _handleBack = () => {
     setCreatePin(false);
-    navigation.goBack();
+    // navigation.goBack();
   };
 
   // Function - text input function for focus
@@ -239,7 +239,7 @@ const CreatePin: React.FC = () => {
               onSubmit={() => _handleOnOtpSubmit()}
             />
           </View>
-          <View style={[Styles.marginTop12]}>
+          <View style={[Styles.marginTop24]}>
             <PrimaryButton
               type={1}
               label={'Confirm'}

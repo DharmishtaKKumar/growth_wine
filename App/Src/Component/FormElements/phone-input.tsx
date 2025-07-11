@@ -173,8 +173,8 @@ const PhoneInput: React.FC<PhoneInputProps> = (props: PhoneInputProps) => {
       </View>
 
       {/* Error Text */}
-      <View style={[Styles.Height24, Styles.marginTop4]}>
-        {!!props.error && (
+      {!!props.error && (
+        <View style={[Styles.Height24, Styles.marginTop4]}>
           <Text
             style={[
               Styles.poppinsRegular,
@@ -187,8 +187,8 @@ const PhoneInput: React.FC<PhoneInputProps> = (props: PhoneInputProps) => {
             {'* '}
             {props.error}
           </Text>
-        )}
-      </View>
+        </View>
+      )}
       {/* country modal */}
       {showModal && (
         <CountryModal
