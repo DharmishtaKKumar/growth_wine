@@ -14,6 +14,7 @@ import Orientation from 'react-native-orientation-locker';
 import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator, TransitionPresets } from '@react-navigation/stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { createDrawerNavigator } from '@react-navigation/drawer';
 
 // custom navigation
 import TabElement from './Tabs/tab-element';
@@ -54,14 +55,44 @@ import {
 import { Webview } from '../Src/Container/Web-view';
 import { FundDetail, FundList } from '../Src/Container/Funds';
 import { BlogBookMark, BlogDetail, Blogs } from '../Src/Container/Blogs';
+import DrawerContent from './Drawer/drawer-content';
+import { EditPhoneNumber, Profile } from '../Src/Container/Other';
 
 // screen import
 // navigation variable
 const Stack = createStackNavigator();
 const Tab = createBottomTabNavigator();
+const Drawer = createDrawerNavigator();
 
 // @ts-expect-error: third-party lib has incorrect types
 Text.defaultProps = { allowFontScaling: false };
+
+//INLINE COMPONENT - drawer component
+function DrawerScreen() {
+  return (
+    <Drawer.Navigator
+      drawerPosition="right"
+      drawerType="front"
+      drawerContent={(props) => <DrawerContent {...props} />}
+      screenOptions={{
+        drawerStyle: {
+          width: scaleWidth(360),
+          overflow: 'hidden',
+        },
+        headerShown: false, // hide drawer header if needed
+      }}
+    >
+      <Drawer.Screen
+        name="Tabs"
+        component={Tabs}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromLeftIOS,
+        }}
+      />
+    </Drawer.Navigator>
+  );
+}
 
 // INLINE COMPONENT - bottom tab component
 function Tabs() {
@@ -258,6 +289,14 @@ function SignIn() {
   return (
     <Stack.Navigator>
       <Stack.Screen
+        name="DrawerScreen"
+        component={DrawerScreen}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromLeftIOS,
+        }}
+      />
+      <Stack.Screen
         name="tabs"
         component={Tabs}
         options={{
@@ -405,6 +444,22 @@ function SignIn() {
       <Stack.Screen
         name="web-view"
         component={Webview}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="profile"
+        component={Profile}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="edit-phone-number"
+        component={EditPhoneNumber}
         options={{
           headerShown: false,
           ...TransitionPresets.SlideFromRightIOS,

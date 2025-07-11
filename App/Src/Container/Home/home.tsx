@@ -15,9 +15,10 @@ import {
   TouchableOpacity,
   FlatList,
 } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
+import { useNavigation, DrawerActions, CompositeNavigationProp } from '@react-navigation/native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StackNavigationProp } from '@react-navigation/stack';
+import { DrawerNavigationProp } from '@react-navigation/drawer';
 
 //manual imports
 import { COLORS, Styles } from '../../../Theme';
@@ -192,8 +193,15 @@ const basketData = [
 // Define the parameter types for each screen in the stack
 type RootStackParamList = Record<string, undefined>;
 
-// Define the navigation prop type
-type NavigationType = StackNavigationProp<RootStackParamList>;
+export type RootDrawerParamList = {
+  MainStack: undefined;
+  Settings: undefined;
+};
+
+type DrawerNavProp = DrawerNavigationProp<RootDrawerParamList>;
+type StackNavProp = StackNavigationProp<RootStackParamList>;
+
+type NavigationType = CompositeNavigationProp<StackNavProp, DrawerNavProp>;
 
 const Home: React.FC = () => {
   // navigation declaration
@@ -239,7 +247,6 @@ const Home: React.FC = () => {
 
   //Function to view all the baskets
   const _handleBasketViewAll = () => {
-    //handle baskets
     navigation.navigate('basket-list');
   };
 
@@ -253,6 +260,11 @@ const Home: React.FC = () => {
   // Function - view all funds
   const _handleFundsViewAll = () => {
     navigation.navigate('fund-list');
+  };
+
+  //Function to handle the drawer
+  const _handleDrawer = () => {
+    navigation.dispatch(DrawerActions.openDrawer());
   };
 
   return (
@@ -299,7 +311,8 @@ const Home: React.FC = () => {
                     style={[Styles.marginRight16]}
                   />
                 </TouchableOpacity>
-                <View
+                <TouchableOpacity
+                  activeOpacity={0.7}
                   style={[
                     { height: 28, width: 28 },
                     Styles.center,
@@ -307,6 +320,7 @@ const Home: React.FC = () => {
                     Styles.backgroundColorMagicMint,
                     Styles.borderRadius48,
                   ]}
+                  onPress={() => _handleDrawer()}
                 >
                   <Text
                     style={[
@@ -320,7 +334,7 @@ const Home: React.FC = () => {
                   >
                     A
                   </Text>
-                </View>
+                </TouchableOpacity>
               </View>
             </View>
 

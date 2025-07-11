@@ -1,0 +1,274 @@
+/*
+ *   File : profile.tsx
+ *   Author URI : https://evoqins.com
+ *   Description : profile screen
+ *   Integrations : nil
+ *   Version : v1.1
+ */
+
+import React from 'react';
+import { View, Text, TouchableOpacity } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+
+// manual imports
+import { COLORS, Styles } from '../../../Theme';
+import { scaleWidth } from '../../../Helper/responsive';
+import Icon from '../../../Assets/icon';
+import LinearGradient from 'react-native-linear-gradient';
+import { ScrollView } from 'react-native';
+import { ImageBackground } from 'react-native';
+import Images from '../../../Assets/Images';
+import { Statusbar } from '../../../Src/Component/StatusBar';
+import COLOUR from '../../../Theme/colors';
+
+// Define drawer content props object type
+type ProfileContentProps = {
+  navigation: any; // Consider replacing 'any' with the correct type for navigation
+};
+
+export default function Profile({ navigation }: ProfileContentProps): React.JSX.Element {
+  // Function - handling closing the drawer
+  const _goBack = () => {
+    navigation.goBack();
+  };
+
+  //Function to edit the photo
+  const _handlePhotoEdit = () => {
+    console.log('photo');
+  };
+
+  // Function - handling navigation
+  const _handleAddEmail = () => {
+    console.log('add email');
+  };
+
+  //Function to handle the edit button
+  const _handleEditButton = () => {
+    console.log('edit button');
+  };
+
+  // Define drawer item props object type
+  type ProfileItemProps = {
+    title: string;
+    data: string;
+    edit: string;
+    email: boolean;
+  };
+
+  // INLINE- COMPONENT drawer
+  const ProfileDetails = (props: ProfileItemProps) => {
+    return (
+      <View>
+        <View
+          style={[
+            Styles.row,
+            Styles.spaceBetween,
+            Styles.marginVertical16,
+            Styles.marginHorizontal16,
+          ]}
+        >
+          <View>
+            <Text style={[Styles.fontSize12, Styles.lineHeight16, Styles.poppinsRegular]}>
+              {props.title}
+            </Text>
+
+            <View style={[Styles.paddingTop8]}>
+              <Text
+                style={[
+                  Styles.fontSize12,
+                  Styles.lineHeight16,
+                  Styles.poppinsRegular,
+                  Styles.colorBlack,
+                  Styles.Width250,
+                ]}
+              >
+                {props.data}
+              </Text>
+            </View>
+          </View>
+
+          {props.email == true && (
+            <TouchableOpacity
+              activeOpacity={0.8}
+              style={[
+                Styles.Height26,
+                Styles.paddingHorizontal12,
+                Styles.borderRadius82,
+                Styles.backgroundColorLavender,
+                Styles.alignSelfCenter,
+              ]}
+              onPress={() => _handleAddEmail()}
+            >
+              <Text
+                style={[
+                  Styles.fontSize12,
+                  Styles.paddingTop6,
+                  Styles.lineHeight14,
+                  Styles.colorWhite,
+                  Styles.poppinsMedium,
+                  Styles.textAlignCenter,
+                ]}
+              >
+                Add email
+              </Text>
+            </TouchableOpacity>
+          )}
+
+          {props.edit == true && (
+            <TouchableOpacity
+              activeOpacity={0.8}
+              style={[Styles.alignSelfCenter]}
+              onPress={() => _handleEditButton(props.title)}
+            >
+              <Icon name={'edit'} size={scaleWidth(24)} color={COLOUR.LAVENDER} />
+            </TouchableOpacity>
+          )}
+        </View>
+        <View style={[Styles.Height1, Styles.Width360, Styles.backgroundAmercianSilver]} />
+      </View>
+    );
+  };
+
+  return (
+    <SafeAreaView style={[Styles.flexGrowOne, { backgroundColor: '#0F0F0F' }]} edges={['top']}>
+      <ScrollView
+        keyboardShouldPersistTaps={'always'}
+        bounces={false}
+        style={[Styles.backgroundColorWhite, Styles.flexOne]}
+        showsVerticalScrollIndicator={false}
+      >
+        <LinearGradient
+          colors={['#0F0F0F', '#251641', '#572FA4']}
+          start={{ x: 0.5, y: 0 }}
+          end={{ x: 0.5, y: 1 }}
+          style={[
+            Styles.flexOne,
+            Styles.borderBottomRightRadius16,
+            Styles.borderBottomLeftRadius16,
+          ]}
+        >
+          <ImageBackground
+            source={Images.screen_background}
+            style={[
+              Styles.flexOne,
+              Styles.borderBottomRightRadius16,
+              Styles.borderBottomLeftRadius16,
+              { overflow: 'hidden' },
+            ]}
+          >
+            {/* status bar */}
+            <Statusbar type={2} />
+
+            {/* navigation bar */}
+            <View
+              style={[
+                Styles.rowCenter,
+                Styles.paddingBottom16,
+                Styles.paddingTop12,
+                Styles.paddingHorizontal16,
+              ]}
+            >
+              <View style={[Styles.marginRight16]}>
+                <TouchableOpacity
+                  activeOpacity={0.8}
+                  onPress={_goBack}
+                  hitSlop={{ top: 10, left: 10, right: 10, bottom: 10 }}
+                  style={[]}
+                >
+                  <Icon name={'back-arrow'} size={scaleWidth(20)} color={COLORS.WHITE} />
+                </TouchableOpacity>
+              </View>
+
+              <Text
+                style={[
+                  Styles.poppinsMedium,
+                  Styles.fontSize16,
+                  Styles.lineHeight24,
+                  Styles.colorWhite,
+                ]}
+                numberOfLines={1}
+              >
+                Account details
+              </Text>
+            </View>
+            <View
+              style={[
+                Styles.paddingTop32,
+                Styles.row,
+                Styles.justifyCenter,
+                Styles.paddingHorizontal16,
+              ]}
+            >
+              <View
+                style={[
+                  Styles.center,
+                  Styles.HeightWidth56,
+                  Styles.backgroundColorMagicMint,
+                  Styles.borderRadius48,
+                  Styles.marginRight24,
+                ]}
+              >
+                <Text
+                  style={[
+                    Styles.fontSize16,
+                    Styles.lineHeight24,
+                    Styles.poppinsSemiBold,
+                    Styles.colorLightBlack,
+                    Styles.textAlignCenter,
+                  ]}
+                >
+                  A
+                </Text>
+              </View>
+            </View>
+            <TouchableOpacity
+              activeOpacity={0.8}
+              style={[
+                Styles.borderWidth1,
+                Styles.marginBottom24,
+                Styles.borderColorLavender,
+                Styles.HeightWidth22,
+                Styles.borderRadius56,
+                Styles.alignSelfCenter,
+                Styles.marginLeft10,
+                Styles.backgroundColorWhite,
+                Styles.marginTopMinus16,
+              ]}
+              onPress={() => _handlePhotoEdit()}
+            >
+              <Icon
+                name={'edit'}
+                size={scaleWidth(13.5)}
+                color={COLOUR.LAVENDER}
+                style={[Styles.alignSelfCenter, Styles.paddingTop2]}
+              />
+            </TouchableOpacity>
+            {/* </View> */}
+          </ImageBackground>
+        </LinearGradient>
+
+        <View style={[Styles.marginBottom24]}>
+          <ProfileDetails title={'Full name'} data={'Ajith Varghese'} />
+          <ProfileDetails title={'Date of birth'} data={'12-05-1999'} />
+          <ProfileDetails title={'Mobile number'} data={'+91 98764 53210'} edit={true} />
+          <ProfileDetails title={'Email'} data={'-'} email={true} />
+          <ProfileDetails title={'PAN'} data={'XXXXXX545A'} />
+          <ProfileDetails title={'Gender'} data={'Male'} />
+          <ProfileDetails
+            title={'Permanent address'}
+            data={'123, Maple Residency, Sector 5, HSR Layout, Bangalore, Karnataka –560102,India'}
+            edit={true}
+          />
+          <ProfileDetails
+            title={'Communication address'}
+            data={'123, Maple Residency, Sector 5, HSR Layout, Bangalore, Karnataka –560102,India'}
+            edit={true}
+          />
+          <ProfileDetails title={'Marital status'} data={'Married'} />
+        </View>
+      </ScrollView>
+    </SafeAreaView>
+  );
+}
+
+export default Profile;
