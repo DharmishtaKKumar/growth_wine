@@ -216,6 +216,7 @@ const BasketInvest: React.FC<BasketRouteProps> = (props: BasketRouteProps) => {
 
   // Function - handle accordion scroll
   const _handleAccordion = (index: number, is_active: boolean) => {
+    console.log('is_active ::::', index);
     if (is_active == false) {
       setActiveSections([index]);
       const height = Dimensions.get('window').height;
@@ -287,7 +288,7 @@ const BasketInvest: React.FC<BasketRouteProps> = (props: BasketRouteProps) => {
   };
 
   // render header
-  const _renderHeader = (index: number, is_active: boolean) => {
+  const _renderHeader = (content: any, index: number, is_active: boolean) => {
     return (
       <TouchableOpacity
         activeOpacity={0.8}
@@ -343,7 +344,9 @@ const BasketInvest: React.FC<BasketRouteProps> = (props: BasketRouteProps) => {
   };
 
   // render content
-  const _renderContent = () => {
+  const _renderContent = (content: any, index: number, is_active: boolean, sections: any) => {
+    const isLastItem = index === sections.length - 1;
+    console.log('isLastItem:', isLastItem, content, is_active);
     return (
       <View>
         <View

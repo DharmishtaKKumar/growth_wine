@@ -212,7 +212,7 @@ const FundFilterModal: React.FC<FundFilterProps> = (props: FundFilterProps) => {
             <View style={[Styles.Height1, Styles.Width328, Styles.backgroundColorGreyLight]} />
 
             {/* Tab + Filters */}
-            <View style={[Styles.rowCenter, { maxHeight: '80%', minHeight: '80%' }]}>
+            <View style={[Styles.rowCenter, { height: '80%' }]}>
               {/* Tabs */}
               <View
                 style={[

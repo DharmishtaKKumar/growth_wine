@@ -1,0 +1,216 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { View, Text } from 'react-native';
+import { Tabs } from '../Tabs';
+import { Styles } from '../../../Theme';
+import { AmountInput, Slider } from '../FormElements';
+import { TextInput } from 'react-native';
+import { _formatToRupees } from '../../../Helper/converter';
+import constants from '../../../Theme/constants';
+
+const TAB = [
+  {
+    id: 1,
+    name: 'Sip',
+  },
+  {
+    id: 2,
+    name: 'Lumpsum',
+  },
+];
+
+const FundCalculator: React.FC = () => {
+  // useRef variable
+
+  const sipAmountRef = useRef<TextInput>(null);
+  const lumpsumAmountRef = useRef<TextInput>(null);
+  // useState variable
+  const [selectedTab, setSelectedTab] = useState<number>(1);
+  const [sipAmount, setSipAmount] = useState<number>(1000);
+  const [sipAmountError, setSipAmountError] = useState<string>('');
+  const [lumpsumAmount, setLumpsumAmount] = useState<number>(50000);
+  const [lumpsumError, setLumpsumAmountError] = useState<string>('');
+  const [tenure, setTenure] = useState<number>(6);
+  const [focusId, setFocusId] = useState<string>('');
+  const [investedAmount, setInvestedAmount] = useState<number | null>(null);
+
+  useEffect(() => {
+    if (selectedTab == 1) {
+      const invested_amount = sipAmount * tenure * 12;
+      setInvestedAmount(invested_amount);
+    } else {
+      setInvestedAmount(lumpsumAmount);
+    }
+  }, [selectedTab]);
+
+  useEffect(() => {
+    setSipAmountError('');
+  }, [sipAmount]);
+
+  useEffect(() => {
+    setLumpsumAmountError('');
+  }, [lumpsumAmount]);
+
+  // Function - focus
+  const _onFocusAnimation = (val: string) => {
+    setFocusId(val);
+  };
+
+  // Function - handle blur
+  const _onBlurAnimation = () => {
+    setFocusId('');
+  };
+
+  // Function - handle Tabs
+  const _handleTabs = (id: number) => {
+    setSelectedTab(id);
+  };
+
+  // handling tenure slider
+  const _handleSipSlider = (value: number) => {
+    setTenure(value);
+    if (selectedTab == 1) {
+      const invested_amount = sipAmount * value * 12;
+      setInvestedAmount(invested_amount);
+    } else {
+      setInvestedAmount(lumpsumAmount);
+    }
+  };
+
+  const _handleOnChangeText = (val: string) => {
+    if (selectedTab == 1) {
+      setSipAmount(Number(val));
+      const invested_amount = Number(val) * tenure * 12;
+      setInvestedAmount(invested_amount);
+    } else {
+      setLumpsumAmount(Number(val));
+      setInvestedAmount(Number(val));
+    }
+  };
+
+  return (
+    <View style={[Styles.flexOne]}>
+      <Tabs type={5} data={TAB} selectedId={selectedTab} onSelect={_handleTabs} />
+      <View style={[Styles.marginVertical16]}>
+        <AmountInput
+          type={2}
+          id="amount"
+          label={'Enter a amount'}
+          value={_formatToRupees(selectedTab == 1 ? sipAmount : lumpsumAmount)}
+          placeHolder="0"
+          autoCapitalize="none"
+          focusId={focusId}
+          isMandatory={true}
+          frequency={selectedTab == 1 ? 'Monthly' : 'One-Time'}
+          editable={true}
+          inputRef={selectedTab == 1 ? sipAmountRef : lumpsumAmountRef}
+          returnKeyType="done"
+          secureTextEntry={false}
+          maxLength={15}
+          error={selectedTab == 1 ? sipAmountError : lumpsumError}
+          onFocus={() => _onFocusAnimation('phone')}
+          onBlur={() => _onBlurAnimation()}
+          onSubmitEditing={() =>
+            selectedTab == 1 ? sipAmountRef.current?.focus() : lumpsumAmountRef.current?.focus()
+          }
+          onChangeText={(val: string) => _handleOnChangeText(val)}
+          autoCompleteType="off"
+        />
+        <View style={[Styles.alignItemsFlexEnd]}>
+          <Text
+            style={[
+              Styles.poppinsRegular,
+              Styles.fontSize10,
+              Styles.lineHeight16,
+              Styles.colorGraniteGray,
+              Styles.marginTop8,
+            ]}
+          >
+            Min. SIP amount: ₹500
+          </Text>
+        </View>
+        <View style={[Styles.marginVertical16]}>
+          <Slider
+            min={1}
+            max={25}
+            values={[tenure]}
+            title={'Time period'}
+            step={1}
+            valueType={'year'}
+            type={1}
+            isMandatory={true}
+            sliderLength={constants.Width328}
+            onValuesChange={(value: number) => _handleSipSlider(value)}
+          />
+        </View>
+        <View style={[Styles.marginVertical16]}>
+          <Text
+            style={[
+              Styles.poppinsRegular,
+              Styles.fontSize12,
+              Styles.lineHeight24,
+              Styles.colorBlack,
+            ]}
+          >
+            If you had invested{' '}
+            <Text style={[Styles.poppinsBold, Styles.fontSize14]}>
+              ₹{_formatToRupees(investedAmount)}
+            </Text>{' '}
+            it would have turned into
+          </Text>
+        </View>
+        <View
+          style={[
+            Styles.backgroundColorWhitishBlue,
+            Styles.padding8,
+            Styles.borderRadius8,
+            Styles.rowSpaceCenter,
+            Styles.marginBottom16,
+          ]}
+        >
+          <View style={[Styles.rowCenter]}>
+            <View
+              style={[
+                Styles.HeightWidth7,
+                Styles.backgroundColorSmokeLavender,
+                Styles.borderRadius8,
+                Styles.marginRight8,
+              ]}
+            />
+            <Text
+              style={[
+                Styles.poppinsRegular,
+                Styles.fontSize12,
+                Styles.lineHeight14,
+                Styles.colorBlack,
+              ]}
+            >
+              Invested Amount
+            </Text>
+          </View>
+          <View style={[Styles.rowCenter]}>
+            <View
+              style={[
+                Styles.HeightWidth7,
+                Styles.backgroundPrimaryColor,
+                Styles.borderRadius8,
+                Styles.marginRight8,
+              ]}
+            />
+            <Text
+              style={[
+                Styles.poppinsRegular,
+                Styles.fontSize12,
+                Styles.lineHeight14,
+                Styles.colorBlack,
+              ]}
+            >
+              Profit Amount
+            </Text>
+          </View>
+        </View>
+      </View>
+    </View>
+  );
+};
+
+export default FundCalculator;

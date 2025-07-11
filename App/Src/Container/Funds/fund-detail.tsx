@@ -15,6 +15,7 @@ import {
   Dimensions,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import Accordion from 'react-native-collapsible/Accordion';
 
 // manual import
 import { COLORS, Styles } from '../../../Theme';
@@ -26,7 +27,7 @@ import { Tabs } from '../../Component/Tabs';
 import { PrimaryButton } from '../../Component/Button';
 import { Composition } from '../../Component/Others';
 import { Statusbar } from '../../Component/StatusBar';
-import Accordion from 'react-native-collapsible/Accordion';
+import { FundCalculator } from '../../Component/Calculators';
 
 const TAB_DATA = [
   {
@@ -757,14 +758,14 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
                     >
                       Rating
                     </Text>
-                    <View style={[Styles.rowCenter]}>
+                    <View style={[Styles.rowCenter, Styles.marginTop2]}>
                       <Text
                         style={[
                           Styles.poppinsSemiBold,
                           Styles.fontSize16,
                           Styles.lineHeight20,
                           Styles.colorBlack,
-                          Styles.marginTop2,
+                          Styles.marginRight4,
                         ]}
                       >
                         {data.rating}
@@ -834,7 +835,9 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
                     </View>
                   </>
                 ) : selectedTab == 3 ? (
-                  <View></View>
+                  <View style={[Styles.marginTop12, Styles.paddingHorizontal16]}>
+                    <FundCalculator />
+                  </View>
                 ) : (
                   <View style={[Styles.padding16]}>
                     {/* Fund overview */}

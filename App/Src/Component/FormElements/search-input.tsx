@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { View, TextInputProps } from 'react-native';
 import Autocomplete from 'react-native-autocomplete-input';
 import { COLORS, Styles } from '../../../Theme';
@@ -22,18 +22,18 @@ const SearchInput: React.FC<SearchInputProp> = (props: SearchInputProp) => {
   const searchRef = useRef<any>('');
 
   // useState variables
-  const [query, setQuery] = useState<string>('');
   const [focused, setFocused] = useState(false);
-  // const [sortStatus, setSortStatus] = useState(props.sortFilterStatus);
+  const [sortStatus, setSortStatus] = useState(props.sortFilterStatus);
 
-  // useEffect(() => {
-  //   setSortStatus(props.sortFilterStatus);
-  // }, [props.sortFilterStatus]);
+  useEffect(() => {
+    setSortStatus(props.sortFilterStatus);
+    console.log('sortStatus', sortStatus);
+  }, [props.sortFilterStatus]);
 
   // Function - clearing textInput
   const _handleClearInput = () => {
     searchRef.current = '';
-    setQuery('');
+    // setQuery('');
     props.onPressItem('');
   };
 
@@ -51,7 +51,7 @@ const SearchInput: React.FC<SearchInputProp> = (props: SearchInputProp) => {
   const _handleText = (value: string) => {
     // console.log('value ::=>', value);
     searchRef.current = value;
-    setQuery(value);
+    // setQuery(value);
     props.onPressItem(value);
   };
 
@@ -67,7 +67,7 @@ const SearchInput: React.FC<SearchInputProp> = (props: SearchInputProp) => {
 
         <View style={[Styles.rowSpaceCenter, Styles.flexOne]}>
           <TextInput
-            value={query}
+            value={searchRef.current}
             placeholder={'Search'}
             style={[
               Styles.flexOne,
