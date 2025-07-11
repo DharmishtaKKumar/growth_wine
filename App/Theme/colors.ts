@@ -81,5 +81,7 @@ const COLOUR = {
   BRIGHT_GRAY: '#EDEDED',
   GRAY: '#BBBBBB',
   SMOKE_LAVENDER: '#EAD9FF',
+  SILVER_FOIL: '#B0B0B0',
+  AMERCIAN_SILVER: '#D1D1D1',
 };
 export default COLOUR;
