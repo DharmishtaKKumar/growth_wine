@@ -4,7 +4,6 @@ import { Styles } from '../../../Theme';
 import LinearGradient from 'react-native-linear-gradient';
 import FastImage from 'react-native-fast-image';
 import Images from '../../../Assets/Images';
-
 const ImportCard: React.FC = () => {
   return (
     <View
@@ -25,7 +24,7 @@ const ImportCard: React.FC = () => {
         <View
           style={[
             Styles.paddingHorizontal16,
-            Styles.paddingTop16,
+            // Styles.paddingTop16,
             Styles.center,
             Styles.marginTop16,
             { marginBottom: 0 },

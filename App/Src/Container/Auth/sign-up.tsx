@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useContext, useEffect, useRef, useState } from 'react';
 import {
   View,
   Text,
@@ -15,14 +15,21 @@ import { StackNavigationProp } from '@react-navigation/stack';
 import { PhoneInput } from '../../Component/FormElements';
 import { PrimaryButton, SocialLoginButton } from '../../Component/Button';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { AuthContext } from '../../../Navigator/router';
+import EncryptedStorage from 'react-native-encrypted-storage';
 
 type RootStackParamList = {
   'signup-verify-otp': undefined;
 };
 
+interface AuthContextProps {
+  logIn: () => void;
+}
+
 type NavigationType = StackNavigationProp<RootStackParamList>;
 
 const SignUp: React.FC = () => {
+  const { logIn } = useContext<AuthContextProps>(AuthContext);
   const navigation = useNavigation<NavigationType>();
 
   const phoneRef = useRef<TextInput>(null);
@@ -89,6 +96,12 @@ const SignUp: React.FC = () => {
     return true;
   };
 
+  // Function - handle login
+  const _handleLogin = async () => {
+    await EncryptedStorage.setItem('@REFRESH_TOKEN', 'dummy-auth-token');
+    logIn();
+  };
+
   return (
     <SafeAreaView
       style={[Styles.flexGrowOne, Styles.padding16, Styles.backgroundColorWhite]}
@@ -111,7 +124,7 @@ const SignUp: React.FC = () => {
             onBack={_handleBack}
           />
 
-          <View style={[Styles.marginTop16]}>
+          <View style={[Styles.marginVertical16]}>
             <PhoneInput
               id="phone"
               label="Phone number"
@@ -173,18 +186,18 @@ const SignUp: React.FC = () => {
                 Styles.poppinsRegular,
                 Styles.colorBlack,
                 Styles.fontSize14,
-                Styles.lineHeight20,
+                Styles.lineHeight24,
               ]}
             >
               Already have an account?
             </Text>
-            <TouchableOpacity>
+            <TouchableOpacity activeOpacity={0.8} onPress={_handleLogin}>
               <Text
                 style={[
                   Styles.colorPrimary,
                   Styles.poppinsRegular,
                   Styles.fontSize14,
-                  Styles.lineHeight20,
+                  Styles.lineHeight24,
                 ]}
               >
                 {' '}

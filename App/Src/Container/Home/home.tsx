@@ -398,7 +398,9 @@ const Home: React.FC = () => {
               <Image source={Images.ellipse} style={[Styles.Height36, { width: 200 }]} />
             </View>
 
-            <View style={[Styles.padding16, Styles.center, { marginTop: -30 }]}>
+            <View
+              style={[Styles.padding16, Styles.center, { marginTop: -30 }, Styles.marginBottom8]}
+            >
               <HomeDashboardCard
                 currentValue="₹10.32 Cr"
                 oneDayReturn="₹5,930.50"
@@ -412,7 +414,7 @@ const Home: React.FC = () => {
             </View>
           </ImageBackground>
 
-          <View>
+          <View style={[Styles.marginTop4]}>
             <CarouselComponent height={scaleWidth(130)}>
               <View style={[Styles.marginTop8]}>
                 {[1].map((_, index) => {
@@ -529,11 +531,12 @@ const Home: React.FC = () => {
                 </Text>
               </TouchableOpacity>
             </View>
-            <View style={Styles.paddingVertical16}>
+            <View style={[Styles.paddingVertical16]}>
               <ScrollView
                 horizontal
                 showsVerticalScrollIndicator={false}
                 showsHorizontalScrollIndicator={false}
+                overScrollMode="never"
               >
                 {GOAL_DATA.map((item, index) => {
                   console.log('item ::', item);
@@ -575,7 +578,7 @@ const Home: React.FC = () => {
             >
               Invest in Funds
             </Text>
-            <View style={[Styles.marginVertical16]}>
+            <View style={[Styles.marginTop16, Styles.marginBottom8]}>
               <Tabs data={TAB_DATA} selectedId={selectedTab} onSelect={_handleTab} />
             </View>
             <FlatList
@@ -675,8 +678,9 @@ const Home: React.FC = () => {
           </LinearGradient>
 
           <ImportCard />
-
-          <FinanceCard />
+          <View style={[Styles.marginTop16]}>
+            <FinanceCard />
+          </View>
         </ScrollView>
       </View>
     </SafeAreaView>
