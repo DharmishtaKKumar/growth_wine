@@ -1,9 +1,6 @@
 import { View, Text, Modal, ImageBackground, TouchableOpacity } from 'react-native';
 import React from 'react';
-import { COLORS, Styles } from '../../../Theme';
 import Images from '../../../Assets/Images';
-import Icon from '../../../Assets/icon';
-import { scaleWidth } from '../../../Helper/responsive';
 import { PrimaryButton } from '../Button';
 
 // Define the type of data object
@@ -61,7 +58,7 @@ const SuccessModal: React.FC<SuccessProps> = (props: SuccessProps) => {
               onPress={_onClose}
               style={[Styles.alignSelfFlexEnd, Styles.marginRight10]}
             >
-              <Icon name={'close'} size={scaleWidth(16)} color={COLORS.DAVY_GREY} />
+              <View style={[Styles.HeightWidth16]} />
             </TouchableOpacity>
           </ImageBackground>
           <View style={[Styles.marginVertical16]}>

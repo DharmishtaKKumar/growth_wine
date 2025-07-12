@@ -25,7 +25,8 @@ const RiskProfileCard: React.FC<RiskProfileCardProps> = (props: RiskProfileCardP
       style={[
         Styles.justifyFlexEnd,
         Styles.backgroundColorWhite,
-        Styles.paddingVertical24,
+        Styles.paddingTop28,
+        Styles.paddingBottom24,
         Styles.borderTopLeftRadius24,
         Styles.borderTopRightRadius24,
       ]}

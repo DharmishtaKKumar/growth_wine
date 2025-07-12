@@ -149,7 +149,7 @@ const RiskQuestion: React.FC = () => {
           showsVerticalScrollIndicator={false}
         >
           {/* navigation bar */}
-          <View style={[Styles.paddingVertical16]}>
+          <View style={[Styles.paddingTop16, Styles.paddingBottom12]}>
             <CustomNavBar navigationEnabled={true} type={1} />
           </View>
 
@@ -181,7 +181,7 @@ const RiskQuestion: React.FC = () => {
                 <View
                   key={index}
                   style={[
-                    Styles.Height4,
+                    Styles.Height3,
                     Styles.flexOne,
                     Styles.Width78,
                     Styles.borderRadius6,
@@ -233,22 +233,6 @@ const RiskQuestion: React.FC = () => {
                     paddingHorizontal: scaleWidth(16),
                   },
                 ]}
-                //   style={[
-                //   Styles.flexOne,
-                //   Styles.row,
-                //   Styles.alignItemsCenter,
-                //   Styles.Height56,
-                //   Styles.borderWidth1,
-                //   Styles.borderRadius8,
-                //   Styles.marginTop8,
-                //   Styles.paddingHorizontal16,
-                //   answers[currentQuestion.step] === option.id
-                //     ? Styles.backgroundColorLavender
-                //     : Styles.backgroundColorGhostWHITE,
-                //   answers[currentQuestion.step] === option.id
-                //     ? Styles.borderColorLavender
-                //     : Styles.borderColorPrimary,
-                // ]}
                 onPress={() => _handleOptionSelect(option.id)}
               >
                 <View style={[Styles.alignItemsCenter, Styles.row]}>
@@ -266,20 +250,6 @@ const RiskQuestion: React.FC = () => {
                           answers[currentQuestion.step] === option.id ? '#9B81F5' : '#888888',
                       },
                     ]}
-
-                    //   style={[
-                    //   Styles.Width20,
-                    //   Styles.Height20,
-                    //   Styles.borderRadius20,
-                    //   Styles.backgroundColorGhostWHITE,
-                    //   Styles.alignItemsCenter,
-                    //   Styles.justifyCenter,
-                    //   Styles.borderWidth1,
-
-                    //   answers[currentQuestion.step] === option.id
-                    //     ? Styles.borderColorLavender
-                    //     : Styles.borderColorLightGreyish,
-                    // ]}
                   >
                     <View
                       style={{
@@ -293,7 +263,7 @@ const RiskQuestion: React.FC = () => {
                   </View>
                   <Text
                     style={[
-                      Styles.marginLeft4,
+                      Styles.marginLeft8,
                       Styles.fontSize14,
                       Styles.lineHeight24,
                       Styles.poppinsMedium,
@@ -318,17 +288,17 @@ const RiskQuestion: React.FC = () => {
           right: 16,
         }}
       >
-        {/* <View style={[Styles.positionAbsolute, Styles.paddingBottom16]}> */}
-
-        <PrimaryButton
-          label={'Continue'}
-          type={1}
-          // label={currentStep === QUESTION_DATA.length - 1 ? 'Finish' : 'Continue'}
-          isDisabled={answers[currentStep] === undefined}
-          loading={false}
-          card={false}
-          onPress={_handleContinue}
-        />
+        <View style={[Styles.paddingBottom10]}>
+          <PrimaryButton
+            label={'Continue'}
+            type={1}
+            // label={currentStep === QUESTION_DATA.length - 1 ? 'Finish' : 'Continue'}
+            isDisabled={answers[currentStep] === undefined}
+            loading={false}
+            card={false}
+            onPress={_handleContinue}
+          />
+        </View>
       </View>
     </SafeAreaView>
   );

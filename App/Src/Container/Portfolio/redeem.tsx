@@ -142,6 +142,7 @@ const Redeem: React.FC<RedeemRouteProps> = (props: RedeemRouteProps) => {
             Styles.lineHeight20,
             Styles.colorBlack,
             Styles.marginBottom4,
+            Styles.marginTop12,
           ]}
         >
           Redeem
@@ -219,13 +220,24 @@ const Redeem: React.FC<RedeemRouteProps> = (props: RedeemRouteProps) => {
                 </Text>
                 <Text
                   style={[
-                    Styles.poppinsMedium,
                     Styles.fontSize14,
                     Styles.lineHeight18,
+                    Styles.interRegular,
+                    Styles.paddingVertical10,
                     Styles.colorWhite,
                   ]}
                 >
-                  ₹9,80,000
+                  ₹
+                  <Text
+                    style={[
+                      Styles.poppinsMedium,
+                      Styles.fontSize14,
+                      Styles.lineHeight18,
+                      Styles.colorWhite,
+                    ]}
+                  >
+                    {_formatToRupees(980000)}
+                  </Text>
                 </Text>
               </View>
               <View style={[Styles.alignItemsFlexEnd]}>
@@ -242,13 +254,24 @@ const Redeem: React.FC<RedeemRouteProps> = (props: RedeemRouteProps) => {
                 </Text>
                 <Text
                   style={[
-                    Styles.poppinsMedium,
                     Styles.fontSize14,
                     Styles.lineHeight18,
+                    Styles.interRegular,
+                    Styles.paddingVertical10,
                     Styles.colorWhite,
                   ]}
                 >
-                  ₹10,93,829
+                  ₹
+                  <Text
+                    style={[
+                      Styles.poppinsMedium,
+                      Styles.fontSize14,
+                      Styles.lineHeight18,
+                      Styles.colorWhite,
+                    ]}
+                  >
+                    {_formatToRupees(1093829)}
+                  </Text>
                 </Text>
               </View>
             </View>

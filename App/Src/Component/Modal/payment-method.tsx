@@ -165,7 +165,7 @@ const PaymentMethodModal: React.FC<SetPaymentProp> = (props: SetPaymentProp) => 
             </View>
           </View>
 
-          <View style={[Styles.paddingHorizontal16, Styles.marginTop12]}>
+          <View style={[Styles.paddingHorizontal16, Styles.marginTop20]}>
             <PrimaryButton
               label={'Continue'}
               type={1}

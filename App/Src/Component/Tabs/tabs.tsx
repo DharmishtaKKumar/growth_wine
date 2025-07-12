@@ -139,6 +139,21 @@ const Tabs: React.FC<CustomTabProp> = (props: CustomTabProp) => {
             isSelected ? Styles.colorWhite : Styles.colorBlack,
           ],
         };
+      case 6:
+        return {
+          mainContainer,
+          container: [
+            Styles.paddingVertical6,
+            Styles.paddingHorizontal8,
+            !isLastItem && Styles.marginRight8,
+          ],
+          text: [
+            isSelected ? Styles.poppinsSemiBold : Styles.poppinsRegular,
+            Styles.fontSize12,
+            Styles.lineHeight24,
+            Styles.colorBlack,
+          ],
+        };
       case 1:
       default:
         mainContainer = [];
@@ -195,17 +210,18 @@ const Tabs: React.FC<CustomTabProp> = (props: CustomTabProp) => {
             >
               <View>
                 <Text style={text}>{item.name}</Text>
-                {(props.type == 2 || props.type == 3 || props.type == 4) && isSelected && (
-                  <View
-                    style={[
-                      Styles.Height3,
-                      Styles.backgroundColorLavender,
-                      Styles.borderTopLeftRadius2,
-                      Styles.borderTopRightRadius2,
-                      Styles.marginTop4,
-                    ]}
-                  />
-                )}
+                {(props.type == 2 || props.type == 3 || props.type == 4 || props.type == 6) &&
+                  isSelected && (
+                    <View
+                      style={[
+                        Styles.Height3,
+                        Styles.backgroundColorLavender,
+                        Styles.borderTopLeftRadius2,
+                        Styles.borderTopRightRadius2,
+                        Styles.marginTop4,
+                      ]}
+                    />
+                  )}
               </View>
             </TouchableOpacity>
           );

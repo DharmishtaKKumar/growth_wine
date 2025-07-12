@@ -645,7 +645,7 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
           ]}
         >
           <View style={[Styles.marginBottom20]}>
-            <Tabs type={4} data={TABS} selectedId={selectedTabId} onSelect={_handleTabs} />
+            <Tabs type={6} data={TABS} selectedId={selectedTabId} onSelect={_handleTabs} />
 
             <View
               style={[
