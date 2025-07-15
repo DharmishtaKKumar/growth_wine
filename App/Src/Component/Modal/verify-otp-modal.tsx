@@ -16,12 +16,12 @@ import { PrimaryButton } from '../Button';
 
 // Define the type of data object
 type VerifyOTPModalProps = {
+  type: number;
   show: boolean;
   title: string;
-  errorToast: any;
   invalidOtp: boolean;
   loader: boolean;
-  phone: string;
+  description: string;
   onPress: () => void;
   onClose: () => void;
 };
@@ -159,18 +159,32 @@ const VerifyOtpModal: React.FC<VerifyOTPModalProps> = (props: VerifyOTPModalProp
                 <Icon name={'close'} size={scaleWidth(16)} color={COLORS.DAVY_GREY} />
               </TouchableOpacity>
             </View>
-            <Text
-              style={[
-                Styles.poppinsRegular,
-                Styles.fontSize12,
-                Styles.colorTextGrey,
-                Styles.marginBottom16,
-              ]}
-            >
-              A 4-digit OTP has been sent to{' '}
-              <Text style={[Styles.poppinsMedium, Styles.colorBlack]}>+91 92883 38882,</Text> Please
-              enter it below to redeem your fund
-            </Text>
+            {props.type == 1 ? (
+              <Text
+                style={[
+                  Styles.poppinsRegular,
+                  Styles.fontSize12,
+                  Styles.colorTextGrey,
+                  Styles.marginBottom16,
+                ]}
+              >
+                A 4-digit OTP has been sent to{' '}
+                <Text style={[Styles.poppinsMedium, Styles.colorBlack]}>+91 92883 38882,</Text>{' '}
+                Please enter it below to redeem your fund
+              </Text>
+            ) : (
+              <Text
+                style={[
+                  Styles.poppinsRegular,
+                  Styles.fontSize12,
+                  Styles.colorTextGrey,
+                  Styles.marginBottom16,
+                ]}
+              >
+                {props.description}
+              </Text>
+            )}
+
             <OtpInput
               id={'otp'}
               label={'OTP'}

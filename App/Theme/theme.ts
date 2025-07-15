@@ -1629,4 +1629,35 @@ export default StyleSheet.create({
   backgroundColorSmokeLavender: {
     backgroundColor: COLOUR.SMOKE_LAVENDER,
   },
+  lineHeight26: {
+    lineHeight: scaleWidth(26),
+  },
+  backgroundColorLightViolet: {
+    backgroundColor: COLOUR.LIGHT_VIOLET,
+  },
+  borderColorLightishViolet: {
+    borderColor: COLOUR.LIGHTISH_VIOLET,
+  },
+  Width16: {
+    width: scaleWidth(16),
+  },
+  marginTop60: {
+    marginTop: scaleWidth(60),
+  },
+  borderBottomWidth05: {
+    borderBottomWidth: scaleWidth(0.5),
+  },
+  Width312: {
+    width: scaleWidth(312),
+  },
+  Height180: {
+    height: scaleWidth(180),
+  },
+  HeightWidth64: {
+    height: scaleWidth(64),
+    width: scaleWidth(64),
+  },
+  borderColorLight: {
+    borderColor: COLOUR.LIGHT_BORDER,
+  },
 });

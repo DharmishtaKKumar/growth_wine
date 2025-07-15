@@ -64,6 +64,7 @@ import { FundDetail, FundList } from '../Src/Container/Funds';
 import { BlogBookMark, BlogDetail, Blogs } from '../Src/Container/Blogs';
 import DrawerContent from './Drawer/drawer-content';
 import { EditPhoneNumber, Profile } from '../Src/Container/Other';
+import { AddPan, CompleteKYC, ConfirmPan, KycSummary } from '../Src/Container/KYC';
 
 // screen import
 // navigation variable
@@ -483,6 +484,38 @@ function SignIn() {
       <Stack.Screen
         name="edit-phone-number"
         component={EditPhoneNumber}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="complete-kyc"
+        component={CompleteKYC}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="add-pan"
+        component={AddPan}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="confirm-pan"
+        component={ConfirmPan}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="kyc-summary"
+        component={KycSummary}
         options={{
           headerShown: false,
           ...TransitionPresets.SlideFromRightIOS,

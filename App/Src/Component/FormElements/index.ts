@@ -10,5 +10,7 @@ import PhoneInput from './phone-input';
 import AmountInput from './amount-input';
 import Slider from './slider';
 import SearchInput from './search-input';
+import CustomTextInput from './text-input';
+import CustomDatePicker from './date-picker';
 
-export { PhoneInput, AmountInput, Slider, SearchInput };
+export { PhoneInput, AmountInput, Slider, SearchInput, CustomTextInput, CustomDatePicker };

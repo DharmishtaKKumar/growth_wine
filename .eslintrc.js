@@ -80,7 +80,8 @@ module.exports = {
           'don’t',
           'Advisors',
           'isn’t',
-
+          'kyc',
+          'fav',
           'parag',
           'parikh',
           'flexi',
@@ -109,6 +110,7 @@ module.exports = {
           'Bajaj',
           'Finserv',
           'amc',
+          'aadhaar'
         ],
         skipIfMatch: ['^[-\\w]+/[-\\w.]+$', '^http://[^s]*'],
         minLength: 3,

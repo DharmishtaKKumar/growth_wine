@@ -343,6 +343,7 @@ const Redeem: React.FC<RedeemRouteProps> = (props: RedeemRouteProps) => {
       </View>
       {showOtpModal == true && (
         <VerifyOtpModal
+          type={1}
           show={showOtpModal}
           title="OTP Verification"
           invalidOtp={invalidOtp}

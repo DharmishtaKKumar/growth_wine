@@ -1,0 +1,97 @@
+/* File : confirm-pan.tsx
+ * Description :confirm pan screen
+ * Author URI : https://evoqins.com
+ * Integrations :NIL
+ * Version : v1.1
+ */
+import React from 'react';
+import { View, Text, ScrollView, Image } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { StackNavigationProp } from '@react-navigation/stack';
+import { useNavigation } from '@react-navigation/native';
+
+// manual import
+import { Styles } from '../../../Theme';
+import { Statusbar } from '../../Component/StatusBar';
+import { CustomNavBar } from '../../Component/Header';
+import { PrimaryButton } from '../../Component/Button';
+import Images from '../../../Assets/Images';
+
+// Define the parameter types for each screen in the stack
+type RootStackParamList = {
+  'kyc-summary': undefined;
+};
+
+type NavigationType = StackNavigationProp<RootStackParamList>;
+
+const ConfirmPan: React.FC = () => {
+  // useNavigation variable
+  const navigation = useNavigation<NavigationType>();
+
+  // Function - handle next
+  const _handleNext = () => {
+    navigation.navigate('kyc-summary');
+  };
+  return (
+    <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]} edges={['top']}>
+      <Statusbar type={1} />
+      <ScrollView
+        keyboardShouldPersistTaps={'always'}
+        bounces={false}
+        overScrollMode="never"
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={[Styles.padding16]}
+      >
+        <CustomNavBar navigationEnabled={true} type={1} />
+        <Text
+          style={[
+            Styles.poppinsMedium,
+            Styles.fontSize16,
+            Styles.lineHeight20,
+            Styles.colorBlack,
+            Styles.marginBottom4,
+          ]}
+        >
+          Confirm your PAN details
+        </Text>
+        <Text
+          style={[
+            Styles.poppinsRegular,
+            Styles.fontSize14,
+            Styles.lineHeight20,
+            Styles.colorGraniteGray,
+            Styles.marginBottom34,
+          ]}
+        >
+          Auto fetched from Digilocker
+        </Text>
+        <View style={[Styles.alignItemsCenter]}>
+          <Image source={Images.pan} style={[Styles.Width312, Styles.Height180]} />
+          <Text
+            style={[
+              Styles.poppinsRegular,
+              Styles.fontSize10,
+              Styles.lineHeight16,
+              Styles.colorTextBlack,
+              Styles.marginTop12,
+            ]}
+          >
+            Make sure all details are correct
+          </Text>
+        </View>
+      </ScrollView>
+      <View style={[Styles.margin16]}>
+        <PrimaryButton
+          type={1}
+          loading={false}
+          isDisabled={false}
+          card={false}
+          label="Next"
+          onPress={_handleNext}
+        />
+      </View>
+    </SafeAreaView>
+  );
+};
+
+export default ConfirmPan;
