@@ -20,7 +20,7 @@ import { COLORS, Styles } from '../../../Theme';
 import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
 import Images from '../../../Assets/Images';
-import { AmountChip } from '../../Component/Chip';
+import { AmountChip } from '../../Component/Chips';
 import { AmountInput, Slider } from '../../Component/FormElements';
 import { _formatToRupees } from '../../../Helper/converter';
 import { Tabs } from '../../Component/Tabs';

@@ -4,11 +4,11 @@
  * Integrations :NIL
  * Version : v1.1
  */
-import React from 'react';
-import { View, Text, ScrollView, Image } from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { View, Text, ScrollView, Image, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-// import { StackNavigationProp } from '@react-navigation/stack';
-// import { useNavigation } from '@react-navigation/native';
+import { StackNavigationProp } from '@react-navigation/stack';
+import { RouteProp, useNavigation } from '@react-navigation/native';
 
 // manual import
 import { COLORS, Styles } from '../../../Theme';
@@ -19,14 +19,60 @@ import Images from '../../../Assets/Images';
 import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
 
-// // Define the parameter types for each screen in the stack
-// type RootStackParamList = {
-//   'add-personal-details': undefined;
-// };
+// Define the parameter types for each screen in the stack
+type RootStackParamList = {
+  'add-personal-details': undefined;
+  'add-bank': undefined;
+};
 
-// type NavigationType = StackNavigationProp<RootStackParamList>;
+type NavigationType = StackNavigationProp<RootStackParamList>;
 
-const KycSummary: React.FC = () => {
+// Define the type for navigation props
+type KycSummaryRouteProp = RouteProp<any, any>; // Adjust according to your navigation setup
+
+// Define the type for component props
+type KycSummaryRouteProps = {
+  route: KycSummaryRouteProp;
+};
+
+const KycSummary: React.FC<KycSummaryRouteProps> = (props: KycSummaryRouteProps) => {
+  // useNavigation variable
+  const navigation = useNavigation<NavigationType>();
+
+  // useState variables
+  const [step, setStep] = useState<number>(1);
+
+  useEffect(() => {
+    if (props.route.params?.step) {
+      setStep(props.route.params?.step);
+    }
+  }, [props.route.params?.step]);
+
+  // Function - handle proceed
+  const _handleProceed = () => {
+    if (step == 1) {
+      navigation.navigate('add-personal-details');
+    } else if (step == 2) {
+      navigation.navigate('add-bank');
+    } else if (step == 3) {
+      console.log('add nominee');
+    } else {
+      console.log('add address');
+    }
+  };
+
+  const _handleEdit = (id: number) => {
+    if (id == 1) {
+      navigation.navigate('add-personal-details');
+    } else if (id == 2) {
+      navigation.navigate('add-bank');
+    } else if (id == 3) {
+      console.log('edit nominee');
+    } else {
+      console.log('edit address');
+    }
+  };
+
   return (
     <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]} edges={['top']}>
       <Statusbar type={1} />
@@ -60,8 +106,12 @@ const KycSummary: React.FC = () => {
               Styles.borderWidth1,
               Styles.padding12,
               Styles.borderRadius16,
-              Styles.borderColorLight,
-              Styles.marginVertical12,
+              step === 1
+                ? Styles.borderColorPrimary
+                : step > 1
+                ? Styles.borderColorGreen
+                : Styles.borderColorLight,
+              Styles.marginBottom12,
             ]}
           >
             <Text
@@ -74,23 +124,49 @@ const KycSummary: React.FC = () => {
             >
               Step 1
             </Text>
-            <View style={[Styles.marginTop8, Styles.rowCenter]}>
-              <Icon
-                name="user-id"
-                size={scaleWidth(24)}
-                color={COLORS.PURE_BLACK}
-                style={[Styles.marginRight12]}
-              />
-              <Text
-                style={[
-                  Styles.poppinsMedium,
-                  Styles.fontSize16,
-                  Styles.lineHeight16,
-                  Styles.colorBlack,
-                ]}
-              >
-                Enter personal details
-              </Text>
+            <View style={[Styles.rowSpace, Styles.alignItemsFlexEnd]}>
+              <View style={[Styles.marginTop8, Styles.rowCenter]}>
+                <Icon
+                  name={step > 1 ? 'check-filled' : 'user-id'}
+                  size={scaleWidth(24)}
+                  color={step > 1 ? COLORS.SUCCESS_GREEN : COLORS.PURE_BLACK}
+                  style={[Styles.marginRight12]}
+                />
+                <Text
+                  style={[
+                    Styles.poppinsMedium,
+                    Styles.fontSize16,
+                    Styles.lineHeight16,
+                    Styles.colorBlack,
+                  ]}
+                >
+                  Enter personal details
+                </Text>
+              </View>
+              {step > 1 && (
+                <TouchableOpacity
+                  activeOpacity={0.8}
+                  style={[Styles.rowCenter]}
+                  onPress={() => _handleEdit(1)}
+                >
+                  <Icon
+                    name={'edit'}
+                    size={scaleWidth(16)}
+                    color={COLORS.PRIMARY}
+                    style={[Styles.marginRight4]}
+                  />
+                  <Text
+                    style={[
+                      Styles.poppinsRegular,
+                      Styles.fontSize10,
+                      Styles.lineHeight16,
+                      Styles.colorPrimary,
+                    ]}
+                  >
+                    Edit
+                  </Text>
+                </TouchableOpacity>
+              )}
             </View>
           </View>
           <View
@@ -98,7 +174,11 @@ const KycSummary: React.FC = () => {
               Styles.borderWidth1,
               Styles.padding12,
               Styles.borderRadius16,
-              Styles.borderColorLight,
+              step === 2
+                ? Styles.borderColorPrimary
+                : step > 2
+                ? Styles.borderColorGreen
+                : Styles.borderColorLight,
               Styles.marginBottom12,
             ]}
           >
@@ -112,23 +192,49 @@ const KycSummary: React.FC = () => {
             >
               Step 2
             </Text>
-            <View style={[Styles.marginTop8, Styles.rowCenter]}>
-              <Icon
-                name="bank"
-                size={scaleWidth(24)}
-                color={COLORS.PURE_BLACK}
-                style={[Styles.marginRight12]}
-              />
-              <Text
-                style={[
-                  Styles.poppinsMedium,
-                  Styles.fontSize16,
-                  Styles.lineHeight16,
-                  Styles.colorBlack,
-                ]}
-              >
-                Verify & link your bank
-              </Text>
+            <View style={[Styles.rowSpace, Styles.alignItemsFlexEnd]}>
+              <View style={[Styles.marginTop8, Styles.rowCenter]}>
+                <Icon
+                  name={step > 2 ? 'check-filled' : 'bank'}
+                  size={scaleWidth(24)}
+                  color={step > 2 ? COLORS.SUCCESS_GREEN : COLORS.PURE_BLACK}
+                  style={[Styles.marginRight12]}
+                />
+                <Text
+                  style={[
+                    Styles.poppinsMedium,
+                    Styles.fontSize16,
+                    Styles.lineHeight16,
+                    Styles.colorBlack,
+                  ]}
+                >
+                  Verify & link your bank
+                </Text>
+              </View>
+              {step > 2 && (
+                <TouchableOpacity
+                  activeOpacity={0.8}
+                  style={[Styles.rowCenter]}
+                  onPress={() => _handleEdit(2)}
+                >
+                  <Icon
+                    name={'edit'}
+                    size={scaleWidth(16)}
+                    color={COLORS.PRIMARY}
+                    style={[Styles.marginRight4]}
+                  />
+                  <Text
+                    style={[
+                      Styles.poppinsRegular,
+                      Styles.fontSize10,
+                      Styles.lineHeight16,
+                      Styles.colorPrimary,
+                    ]}
+                  >
+                    Edit
+                  </Text>
+                </TouchableOpacity>
+              )}
             </View>
           </View>
           <View
@@ -136,7 +242,11 @@ const KycSummary: React.FC = () => {
               Styles.borderWidth1,
               Styles.padding12,
               Styles.borderRadius16,
-              Styles.borderColorLight,
+              step === 3
+                ? Styles.borderColorPrimary
+                : step > 3
+                ? Styles.borderColorGreen
+                : Styles.borderColorLight,
               Styles.marginBottom12,
             ]}
           >
@@ -150,23 +260,49 @@ const KycSummary: React.FC = () => {
             >
               Step 3
             </Text>
-            <View style={[Styles.marginTop8, Styles.rowCenter]}>
-              <Icon
-                name="user-fav"
-                size={scaleWidth(24)}
-                color={COLORS.PURE_BLACK}
-                style={[Styles.marginRight12]}
-              />
-              <Text
-                style={[
-                  Styles.poppinsMedium,
-                  Styles.fontSize16,
-                  Styles.lineHeight16,
-                  Styles.colorBlack,
-                ]}
-              >
-                Link nominee
-              </Text>
+            <View style={[Styles.rowSpace, Styles.alignItemsFlexEnd]}>
+              <View style={[Styles.marginTop8, Styles.rowCenter]}>
+                <Icon
+                  name={step > 3 ? 'check-filled' : 'user-fav'}
+                  size={scaleWidth(24)}
+                  color={step > 3 ? COLORS.SUCCESS_GREEN : COLORS.PURE_BLACK}
+                  style={[Styles.marginRight12]}
+                />
+                <Text
+                  style={[
+                    Styles.poppinsMedium,
+                    Styles.fontSize16,
+                    Styles.lineHeight16,
+                    Styles.colorBlack,
+                  ]}
+                >
+                  Link nominee
+                </Text>
+              </View>
+              {step > 3 && (
+                <TouchableOpacity
+                  activeOpacity={0.8}
+                  style={[Styles.rowCenter]}
+                  onPress={() => _handleEdit(3)}
+                >
+                  <Icon
+                    name={'edit'}
+                    size={scaleWidth(16)}
+                    color={COLORS.PRIMARY}
+                    style={[Styles.marginRight4]}
+                  />
+                  <Text
+                    style={[
+                      Styles.poppinsRegular,
+                      Styles.fontSize10,
+                      Styles.lineHeight16,
+                      Styles.colorPrimary,
+                    ]}
+                  >
+                    Edit
+                  </Text>
+                </TouchableOpacity>
+              )}
             </View>
           </View>
           <View
@@ -174,7 +310,11 @@ const KycSummary: React.FC = () => {
               Styles.borderWidth1,
               Styles.padding12,
               Styles.borderRadius16,
-              Styles.borderColorLight,
+              step === 4
+                ? Styles.borderColorPrimary
+                : step > 4
+                ? Styles.borderColorGreen
+                : Styles.borderColorLight,
               Styles.marginBottom12,
             ]}
           >
@@ -188,23 +328,49 @@ const KycSummary: React.FC = () => {
             >
               Step 4
             </Text>
-            <View style={[Styles.marginTop8, Styles.rowCenter]}>
-              <Icon
-                name="document"
-                size={scaleWidth(24)}
-                color={COLORS.PURE_BLACK}
-                style={[Styles.marginRight12]}
-              />
-              <Text
-                style={[
-                  Styles.poppinsMedium,
-                  Styles.fontSize16,
-                  Styles.lineHeight16,
-                  Styles.colorBlack,
-                ]}
-              >
-                Link address
-              </Text>
+            <View style={[Styles.rowSpace, Styles.alignItemsFlexEnd]}>
+              <View style={[Styles.marginTop8, Styles.rowCenter]}>
+                <Icon
+                  name={step > 4 ? 'check-filled' : 'document'}
+                  size={scaleWidth(24)}
+                  color={step > 4 ? COLORS.SUCCESS_GREEN : COLORS.PURE_BLACK}
+                  style={[Styles.marginRight12]}
+                />
+                <Text
+                  style={[
+                    Styles.poppinsMedium,
+                    Styles.fontSize16,
+                    Styles.lineHeight16,
+                    Styles.colorBlack,
+                  ]}
+                >
+                  Link address
+                </Text>
+              </View>
+              {step > 4 && (
+                <TouchableOpacity
+                  activeOpacity={0.8}
+                  style={[Styles.rowCenter]}
+                  onPress={() => _handleEdit(4)}
+                >
+                  <Icon
+                    name={'edit'}
+                    size={scaleWidth(16)}
+                    color={COLORS.PRIMARY}
+                    style={[Styles.marginRight4]}
+                  />
+                  <Text
+                    style={[
+                      Styles.poppinsRegular,
+                      Styles.fontSize10,
+                      Styles.lineHeight16,
+                      Styles.colorPrimary,
+                    ]}
+                  >
+                    Edit
+                  </Text>
+                </TouchableOpacity>
+              )}
             </View>
           </View>
         </View>
@@ -215,7 +381,16 @@ const KycSummary: React.FC = () => {
           loading={false}
           isDisabled={false}
           card={false}
-          label="Proceed to add personal details"
+          label={
+            step == 1
+              ? 'Proceed to add personal details'
+              : step == 2
+              ? 'Proceed to add link bank'
+              : step == 3
+              ? 'Proceed to link nominee'
+              : 'Proceed to link address'
+          }
+          onPress={_handleProceed}
         />
       </View>
     </SafeAreaView>

@@ -110,7 +110,12 @@ module.exports = {
           'Bajaj',
           'Finserv',
           'amc',
-          'aadhaar'
+          'aadhaar',
+          'ifsc',
+          'phonepe',
+          'googlepay',
+          'paytm',
+          'amazonpay'
         ],
         skipIfMatch: ['^[-\\w]+/[-\\w.]+$', '^http://[^s]*'],
         minLength: 3,

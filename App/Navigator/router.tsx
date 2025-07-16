@@ -64,7 +64,17 @@ import { FundDetail, FundList } from '../Src/Container/Funds';
 import { BlogBookMark, BlogDetail, Blogs } from '../Src/Container/Blogs';
 import DrawerContent from './Drawer/drawer-content';
 import { EditPhoneNumber, Profile } from '../Src/Container/Other';
-import { AddPan, CompleteKYC, ConfirmPan, KycSummary } from '../Src/Container/KYC';
+import {
+  AddBank,
+  AddPan,
+  AddPersonalDetails,
+  BankVerification,
+  CompleteKYC,
+  ConfirmPan,
+  KycSummary,
+  LinkBankManual,
+  LinkBankUpi,
+} from '../Src/Container/KYC';
 
 // screen import
 // navigation variable
@@ -516,6 +526,50 @@ function SignIn() {
       <Stack.Screen
         name="kyc-summary"
         component={KycSummary}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="add-personal-details"
+        component={AddPersonalDetails}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="add-bank"
+        component={AddBank}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="link-bank-upi"
+        component={LinkBankUpi}
+        options={{
+          presentation: 'transparentModal',
+          gestureEnabled: true,
+          headerShown: false,
+          ...TransitionPresets.ModalSlideFromBottomIOS,
+        }}
+      />
+      <Stack.Screen
+        name="link-bank-manual"
+        component={LinkBankManual}
+        options={{
+          presentation: 'transparentModal',
+          gestureEnabled: true,
+          headerShown: false,
+          ...TransitionPresets.ModalSlideFromBottomIOS,
+        }}
+      />
+      <Stack.Screen
+        name="bank-verification"
+        component={BankVerification}
         options={{
           headerShown: false,
           ...TransitionPresets.SlideFromRightIOS,

@@ -854,6 +854,9 @@ export default StyleSheet.create({
   borderTopLeftRadius4: {
     borderTopLeftRadius: scaleWidth(4),
   },
+  borderTopLeftRadius8: {
+    borderTopLeftRadius: scaleWidth(8),
+  },
   borderTopLeftRadius14: {
     borderTopLeftRadius: scaleWidth(14),
   },
@@ -893,6 +896,9 @@ export default StyleSheet.create({
   borderTopRightRadius5: {
     borderTopRightRadius: scaleWidth(5),
   },
+  borderTopRightRadius8: {
+    borderTopRightRadius: scaleWidth(8),
+  },
   borderTopRightRadius16: {
     borderTopRightRadius: scaleWidth(16),
   },
@@ -903,6 +909,9 @@ export default StyleSheet.create({
   // border color
   borderColorPrimary: {
     borderColor: COLOUR.PRIMARY,
+  },
+  borderColorGreen: {
+    borderColor: COLOUR.BORDER_GREEN,
   },
   borderColorSoap: {
     borderColor: COLOUR.SOAP,
@@ -1659,5 +1668,33 @@ export default StyleSheet.create({
   },
   borderColorLight: {
     borderColor: COLOUR.LIGHT_BORDER,
+  },
+  borderColorLightish: {
+    borderColor: COLOUR.LIGHTISH_BORDER,
+  },
+  borderColorLightViolet: {
+    borderColor: COLOUR.LIGHTISH_PURPLE_BORDER,
+  },
+  backgroundColorLightWhite: {
+    backgroundColor: COLOUR.LIGHT_WHITE,
+  },
+  backgroundColorLight: {
+    backgroundColor: COLOUR.LIGHT_BG,
+  },
+  colorGray2: {
+    color: COLOUR.GRAY2,
+  },
+  borderColorLightGray: {
+    borderColor: '#EBEBEB',
+  },
+  HeightWidth100: {
+    height: scaleWidth(100),
+    width: scaleWidth(100),
+  },
+  backgroundColorIvoryBlue: {
+    backgroundColor: '#F4F4F4',
+  },
+  marginVertical2: {
+    marginVertical: scaleWidth(2),
   },
 });

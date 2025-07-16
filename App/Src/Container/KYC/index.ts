@@ -2,5 +2,20 @@ import CompleteKYC from './complete-kyc';
 import AddPan from './add-pan';
 import ConfirmPan from './confirm-pan';
 import KycSummary from './kyc-summary';
+import AddPersonalDetails from './add-personal-details';
+import AddBank from './add-bank';
+import LinkBankUpi from './link-bank-upi';
+import LinkBankManual from './link-bank-manual';
+import BankVerification from './bank-verification';
 
-export { CompleteKYC, AddPan, ConfirmPan, KycSummary };
+export {
+  CompleteKYC,
+  AddPan,
+  ConfirmPan,
+  KycSummary,
+  AddPersonalDetails,
+  AddBank,
+  LinkBankManual,
+  LinkBankUpi,
+  BankVerification,
+};

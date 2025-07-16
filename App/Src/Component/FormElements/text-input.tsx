@@ -32,7 +32,7 @@ const CustomTextInput: React.FC<TextInputProps> = (props: TextInputProps) => {
       <Text
         style={[
           Styles.poppinsRegular,
-          Styles.fontSize14,
+          props.type == 1 ? Styles.fontSize16 : Styles.fontSize14,
           Styles.lineHeight20,
           Styles.colorBlack,
           Styles.marginBottom4,
@@ -43,7 +43,7 @@ const CustomTextInput: React.FC<TextInputProps> = (props: TextInputProps) => {
       </Text>
       <View
         style={[
-          Styles.flexOne,
+          // Styles.flexOne,
           Styles.Height48,
           Styles.borderBottomWidth05,
           Styles.borderBottomColorLightPink,
