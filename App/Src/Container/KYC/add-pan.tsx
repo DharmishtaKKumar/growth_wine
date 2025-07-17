@@ -17,6 +17,7 @@ import { CustomNavBar } from '../../Component/Header';
 import { PrimaryButton } from '../../Component/Button';
 import { CustomDatePicker, CustomTextInput } from '../../Component/FormElements';
 import { VerifyOtpModal } from '../../Component/Modal';
+import { _formatDate } from '../../../Helper/converter';
 
 // Define the parameter types for each screen in the stack
 type RootStackParamList = {
@@ -40,6 +41,7 @@ const AddPan: React.FC = () => {
   const [dobError, setDobError] = useState<string>('');
   const [showOtpModal, setShowOtpModal] = useState<boolean>(false);
   const [invalidOtp, setInvalidOtp] = useState<boolean>(false);
+  const [maxDate, setMaxDate] = useState<Date>();
 
   useEffect(() => {
     setPanError('');
@@ -48,6 +50,22 @@ const AddPan: React.FC = () => {
   useEffect(() => {
     setDobError('');
   }, [dob]);
+
+  useEffect(() => {
+    _maxDate(18);
+  }, []);
+
+  // get 18 year ago date
+  function _maxDate(years: number) {
+    const today_date = new Date();
+    const d = (today_date.getUTCDate() < 10 ? '0' : '') + today_date.getUTCDate();
+    const y = today_date.getUTCFullYear() - years;
+    const m = (today_date.getUTCMonth() < 10 ? '0' : '') + (today_date.getUTCMonth() + 1);
+    let js_date = [d, m, y].join('-');
+    js_date = _formatDate(js_date);
+    const date = new Date(js_date + 'T00:00:00.000Z');
+    setMaxDate(date);
+  }
 
   // Function - handle on press complete
   const _handleOnPress = () => {
@@ -155,6 +173,7 @@ const AddPan: React.FC = () => {
               isMandatory={true}
               error={dobError}
               value={dob}
+              maxDate={maxDate}
               onConfirm={(val) => setDob(val)}
             />
           </View>

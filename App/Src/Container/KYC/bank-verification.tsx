@@ -30,7 +30,7 @@ const BankVerification: React.FC = () => {
 
   // Function - handle next
   const _handleNext = () => {
-    navigation.navigate('kyc-summary', { step: 3 });
+    navigation.replace('kyc-summary', { step: 3 });
   };
 
   return (

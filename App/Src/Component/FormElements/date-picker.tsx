@@ -11,18 +11,40 @@ type datePickerProps = {
   error: string;
   isMandatory: boolean;
   value: string;
+  maxDate: any;
+  minDate: any;
+  defaultDate: any;
+  disabled: boolean;
   onConfirm: (data: any) => void;
 };
 
 const CustomDatePicker: React.FC<datePickerProps> = (props: datePickerProps) => {
   // useState variables
   const [calendarVisible, setCalendarVisible] = useState<boolean>(false);
+  const [maxDate, setMaxDate] = useState<Date>(props.maxDate);
+  const [minDate, setMinDate] = useState<string>(props.minDate);
+  const [defaultDates, setDefaultDates] = useState<string>(props.defaultDate);
   const [selectedDate, setSelectedDate] = useState<string>(props.value);
+
+  // set min and max date
+  useEffect(() => {
+    if (props.maxDate) {
+      setMaxDate(props.maxDate);
+    }
+    if (props.minDate) {
+      setMinDate(props.minDate);
+    }
+  }, [props.maxDate, props.minDate]);
 
   // set selected date
   useEffect(() => {
     setSelectedDate(props.value);
   }, [props.value]);
+
+  // set default date
+  useEffect(() => {
+    setDefaultDates(props.defaultDate);
+  }, [props.defaultDate]);
 
   // Function - handling open calendar
   const _openCalendar = (status: boolean) => {
@@ -110,9 +132,12 @@ const CustomDatePicker: React.FC<datePickerProps> = (props: datePickerProps) => 
       {calendarVisible && (
         <CalendarModal
           show={calendarVisible}
-          selected_date={selectedDate}
+          selectedDate={selectedDate}
+          initialDate={defaultDates ? defaultDates : maxDate}
+          maxDate={maxDate}
+          minDate={minDate}
           onClose={_closeCalendar}
-          onPress={(date: string) => _confirmDate(date)}
+          onPress={(date: any) => _confirmDate(date)}
         />
       )}
     </View>

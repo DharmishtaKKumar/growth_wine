@@ -198,6 +198,7 @@ type RootStackParamList = {
   'goal-listing': undefined;
   'fund-list': undefined;
   'complete-kyc': undefined;
+  'add-nominee': undefined;
 };
 
 export type RootDrawerParamList = {
@@ -281,7 +282,7 @@ const Home: React.FC = () => {
 
   // Function - handle import/kyc status
   const _handleKycStatus = () => {
-    navigation.navigate('complete-kyc');
+    navigation.navigate('add-address');
   };
   return (
     <SafeAreaView style={[Styles.flexGrowOne, { backgroundColor: '#0F0F0F' }]} edges={['top']}>

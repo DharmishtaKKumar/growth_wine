@@ -48,3 +48,8 @@ export const _formatToRupees = (val: string | number): string => {
 
   return formatted;
 };
+
+// Function to return reverse formatted date in YYYY-MM-DD
+export const _formatDate = (dateString: string): string => {
+  return dateString.split('-').reverse().join('-');
+};

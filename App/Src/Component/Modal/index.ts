@@ -19,6 +19,7 @@ import CalendarModal from './calendar-input';
 import SIPDateModal from './sip-date';
 import FundFilterModal from './fund-filter';
 import BiometricLoginModal from './biometric-login';
+import DropDownModal from './drop-down';
 
 export {
   CountryModal,
@@ -34,4 +35,5 @@ export {
   SIPDateModal,
   FundFilterModal,
   BiometricLoginModal,
+  DropDownModal,
 };

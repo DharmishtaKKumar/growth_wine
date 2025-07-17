@@ -23,6 +23,7 @@ import { scaleWidth } from '../../../Helper/responsive';
 type RootStackParamList = {
   'add-personal-details': undefined;
   'add-bank': undefined;
+  'add-nominee': undefined;
 };
 
 type NavigationType = StackNavigationProp<RootStackParamList>;
@@ -55,7 +56,7 @@ const KycSummary: React.FC<KycSummaryRouteProps> = (props: KycSummaryRouteProps)
     } else if (step == 2) {
       navigation.navigate('add-bank');
     } else if (step == 3) {
-      console.log('add nominee');
+      navigation.navigate('add-nominee');
     } else {
       console.log('add address');
     }
@@ -67,7 +68,7 @@ const KycSummary: React.FC<KycSummaryRouteProps> = (props: KycSummaryRouteProps)
     } else if (id == 2) {
       navigation.navigate('add-bank');
     } else if (id == 3) {
-      console.log('edit nominee');
+      navigation.navigate('add-nominee');
     } else {
       console.log('edit address');
     }

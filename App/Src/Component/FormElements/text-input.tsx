@@ -16,6 +16,7 @@ type TextInputProps = {
   autoCapitalize: 'words' | 'characters' | 'none' | 'sentences';
   autoCompleteType: string;
   autoFocus?: boolean;
+  keyboardType: string;
   maxLength?: number;
   error: string;
   editable?: boolean;
@@ -55,7 +56,7 @@ const CustomTextInput: React.FC<TextInputProps> = (props: TextInputProps) => {
             Styles.flexOne,
             Styles.Height48,
             Styles.poppinsRegular,
-            Styles.fontSize16,
+            props.type == 1 ? Styles.fontSize16 : Styles.fontSize14,
             Styles.lineHeight16,
             Styles.colorBlack,
             // Styles.paddingLeft8,
@@ -69,7 +70,7 @@ const CustomTextInput: React.FC<TextInputProps> = (props: TextInputProps) => {
           allowFontScaling={false}
           returnKeyType={props.returnKeyType}
           secureTextEntry={false}
-          keyboardType="default"
+          keyboardType={props.keyboardType}
           maxLength={props.maxLength}
           autoCapitalize={props.autoCapitalize}
           autoFocus={props.autoFocus}

@@ -863,6 +863,9 @@ export default StyleSheet.create({
   borderTopLeftRadius5: {
     borderTopLeftRadius: scaleWidth(5),
   },
+  borderTopLeftRadius12: {
+    borderTopLeftRadius: scaleWidth(12),
+  },
   borderTopLeftRadius16: {
     borderTopLeftRadius: scaleWidth(16),
   },
@@ -898,6 +901,9 @@ export default StyleSheet.create({
   },
   borderTopRightRadius8: {
     borderTopRightRadius: scaleWidth(8),
+  },
+  borderTopRightRadius12: {
+    borderTopRightRadius: scaleWidth(12),
   },
   borderTopRightRadius16: {
     borderTopRightRadius: scaleWidth(16),
@@ -960,6 +966,9 @@ export default StyleSheet.create({
   },
   borderBottomColorWhite: {
     borderBottomColor: COLOUR.WHITE,
+  },
+  borderBottomColorGrey: {
+    borderBottomColor: '#C6C6C6',
   },
   borderColorChineseWhite: {
     borderColor: COLOUR.CHINESE_WHITE,

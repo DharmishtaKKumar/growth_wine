@@ -45,7 +45,7 @@ const LinkBankUpi: React.FC = () => {
 
   // Function - handle link bank
   const _linkBank = () => {
-    navigation.navigate('bank-verification');
+    navigation.replace('bank-verification');
   };
   return (
     <SafeAreaView style={[Styles.flexGrowOne]} edges={[]}>

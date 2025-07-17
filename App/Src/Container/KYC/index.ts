@@ -7,6 +7,9 @@ import AddBank from './add-bank';
 import LinkBankUpi from './link-bank-upi';
 import LinkBankManual from './link-bank-manual';
 import BankVerification from './bank-verification';
+import AddNominee from './add-nominee';
+import AddNomineeDetails from './add-nominee-details';
+import AddAddress from './add-address';
 
 export {
   CompleteKYC,
@@ -18,4 +21,7 @@ export {
   LinkBankManual,
   LinkBankUpi,
   BankVerification,
+  AddNominee,
+  AddNomineeDetails,
+  AddAddress,
 };

@@ -115,7 +115,9 @@ module.exports = {
           'phonepe',
           'googlepay',
           'paytm',
-          'amazonpay'
+          'amazonpay',
+          'dropdown',
+          'pincode'
         ],
         skipIfMatch: ['^[-\\w]+/[-\\w.]+$', '^http://[^s]*'],
         minLength: 3,

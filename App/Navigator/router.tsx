@@ -65,7 +65,10 @@ import { BlogBookMark, BlogDetail, Blogs } from '../Src/Container/Blogs';
 import DrawerContent from './Drawer/drawer-content';
 import { EditPhoneNumber, Profile } from '../Src/Container/Other';
 import {
+  AddAddress,
   AddBank,
+  AddNominee,
+  AddNomineeDetails,
   AddPan,
   AddPersonalDetails,
   BankVerification,
@@ -570,6 +573,32 @@ function SignIn() {
       <Stack.Screen
         name="bank-verification"
         component={BankVerification}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="add-nominee"
+        component={AddNominee}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="add-nominee-details"
+        component={AddNomineeDetails}
+        options={{
+          presentation: 'transparentModal',
+          gestureEnabled: true,
+          headerShown: false,
+          ...TransitionPresets.ModalSlideFromBottomIOS,
+        }}
+      />
+      <Stack.Screen
+        name="add-address"
+        component={AddAddress}
         options={{
           headerShown: false,
           ...TransitionPresets.SlideFromRightIOS,

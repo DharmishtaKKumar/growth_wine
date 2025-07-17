@@ -16,7 +16,8 @@ import { Statusbar } from '../../Component/StatusBar';
 import { CustomNavBar } from '../../Component/Header';
 import { PrimaryButton } from '../../Component/Button';
 import { Chips } from '../../Component/Chips';
-import { CustomTextInput } from '../../Component/FormElements';
+import { CustomDropDown, CustomTextInput } from '../../Component/FormElements';
+import { DropDownModal } from '../../Component/Modal';
 
 // Define the parameter types for each screen in the stack
 type RootStackParamList = {
@@ -81,13 +82,56 @@ const ANNUAL_INCOME = [
   },
 ];
 
+const OCCUPATION = [
+  {
+    id: 1,
+    name: 'Salaried',
+  },
+  {
+    id: 2,
+    name: 'Self-Employed',
+  },
+  {
+    id: 3,
+    name: 'Business Owner',
+  },
+  {
+    id: 4,
+    name: 'Professional',
+  },
+  {
+    id: 5,
+    name: 'Government Employee',
+  },
+  {
+    id: 6,
+    name: 'Private Sector Employee',
+  },
+  {
+    id: 7,
+    name: 'Retired',
+  },
+  {
+    id: 8,
+    name: 'Student',
+  },
+  {
+    id: 9,
+    name: 'Housewife / Homemaker',
+  },
+  {
+    id: 10,
+    name: 'Unemployed',
+  },
+];
+
 const AddPersonalDetails: React.FC = () => {
   // useNavigation variable
   const navigation = useNavigation<NavigationType>();
 
   // useRef variables
   const citizenshipRef = useRef<TextInput>(null);
-  const occupationRef = useRef<TextInput>(null);
+  // const occupationRef = useRef<TextInput>(null);
 
   // useState variables
   const [maritalStatus, setMaritalStatus] = useState<number | null>(null);
@@ -97,7 +141,9 @@ const AddPersonalDetails: React.FC = () => {
   const [politicallyExposed, setPoliticallyExposed] = useState<number | null>(null);
   const [annualIncome, setAnnualIncome] = useState<number | null>(null);
   const [occupation, setOccupation] = useState<string>('');
+  const [occupationId, setOccupationId] = useState<number | null>(null);
   const [focusId, setFocusId] = useState<string>('');
+  const [occupationModal, setOccupationModal] = useState<boolean>(false);
 
   // reset errors
   useEffect(() => {
@@ -132,7 +178,7 @@ const AddPersonalDetails: React.FC = () => {
   const _handleContinue = () => {
     const valid = _validation();
     if (valid == true) {
-      navigation.navigate('kyc-summary', { step: 2 });
+      navigation.replace('kyc-summary', { step: 2 });
     }
   };
 
@@ -143,6 +189,23 @@ const AddPersonalDetails: React.FC = () => {
       return false;
     }
     return true;
+  };
+
+  // Function - handle drop down
+  const _handleDropDown = () => {
+    setOccupationModal(true);
+  };
+
+  // Function - handle close
+  const _handleClose = () => {
+    setOccupationModal(false);
+  };
+
+  // Function - handle select occupation
+  const _handleSelectItem = (item: any) => {
+    setOccupationId(item.id);
+    setOccupation(item.name);
+    setOccupationModal(false);
   };
   return (
     <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]} edges={['top']}>
@@ -217,7 +280,7 @@ const AddPersonalDetails: React.FC = () => {
               autoFocus={false}
               onChangeText={(val) => setCitizenship(val)}
               onBlur={() => _onBlurAnimation()}
-              onFocus={() => _onFocusAnimation('pan')}
+              onFocus={() => _onFocusAnimation('citizenship')}
               autoCompleteType="none"
               onSubmitEditing={() => citizenshipRef.current?.focus()}
             />
@@ -254,28 +317,18 @@ const AddPersonalDetails: React.FC = () => {
             Occupation details
           </Text>
           <View style={[Styles.marginBottom16]}>
-            <CustomTextInput
-              id="citizenship"
-              type={1}
-              label="What is your occupation?"
+            <CustomDropDown
+              label={'What is your occupation?'}
+              placeHolder={'Add occupation'}
               isMandatory={false}
-              value={occupation}
-              inputRef={occupationRef}
+              loader={false}
+              isDisabled={false}
+              data={occupation}
               error={''}
-              placeHolder="Add occupation"
-              editable={true}
-              focusId={focusId}
-              secureTextEntry={false}
-              returnKeyType="done"
-              autoCapitalize="words"
-              autoFocus={false}
-              onChangeText={(val) => setOccupation(val)}
-              onBlur={() => _onBlurAnimation()}
-              onFocus={() => _onFocusAnimation('pan')}
-              autoCompleteType="none"
-              onSubmitEditing={() => occupationRef.current?.focus()}
+              onPress={_handleDropDown}
             />
           </View>
+
           <View style={[Styles.marginBottom16]}>
             <Chips
               type={1}
@@ -296,6 +349,22 @@ const AddPersonalDetails: React.FC = () => {
             onPress={_handleContinue}
           />
         </View>
+
+        {/* drop down modal */}
+        {occupationModal == true && (
+          <DropDownModal
+            show={occupationModal}
+            id={1}
+            label="Please select occupation"
+            data={OCCUPATION}
+            type={1}
+            selectedId={occupationId}
+            searchInput={false}
+            loader={false}
+            onSelection={_handleSelectItem}
+            onClose={_handleClose}
+          />
+        )}
       </View>
     </SafeAreaView>
   );
