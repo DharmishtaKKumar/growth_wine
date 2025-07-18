@@ -21,6 +21,7 @@ import Icon from '../../../Assets/icon';
 // Define the parameter types for each screen in the stack
 type RootStackParamList = {
   'kyc-summary': { step: number };
+  'add-nominee-details': undefined;
 };
 
 type NavigationType = StackNavigationProp<RootStackParamList>;
@@ -43,7 +44,7 @@ const AddNominee: React.FC = () => {
   // Function - handle next
   const _handleNext = () => {
     if (addNominee == true) {
-      console.log('add');
+      navigation.navigate('add-nominee-details');
     } else {
       navigation.navigate('kyc-summary', { step: 4 });
     }

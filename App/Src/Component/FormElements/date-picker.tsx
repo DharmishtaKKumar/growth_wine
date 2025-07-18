@@ -9,6 +9,7 @@ import { scaleWidth } from '../../../Helper/responsive';
 type datePickerProps = {
   label: string;
   error: string;
+  type: number;
   isMandatory: boolean;
   value: string;
   maxDate: any;
@@ -96,7 +97,7 @@ const CustomDatePicker: React.FC<datePickerProps> = (props: datePickerProps) => 
             <Text
               style={[
                 Styles.poppinsRegular,
-                Styles.fontSize16,
+                props.type == 1 ? Styles.fontSize16 : Styles.fontSize14,
                 Styles.lineHeight16,
                 [selectedDate ? Styles.colorBlack : Styles.colorLightGrey],
               ]}
@@ -106,14 +107,18 @@ const CustomDatePicker: React.FC<datePickerProps> = (props: datePickerProps) => 
                 ? moment(selectedDate, 'DD-MM-YYYY').format('DD/MM/YYYY')
                 : 'DD/MM/YYYY'}
             </Text>
-            <Icon name="dob" size={scaleWidth(22)} color={COLORS.BLACK} />
+            <Icon
+              name="dob"
+              size={scaleWidth(20)}
+              color={props.type == 1 ? COLORS.BLACK : COLORS.PRIMARY}
+            />
           </View>
         </TouchableOpacity>
       </View>
 
       {/* text input error */}
-      <View style={[Styles.Height24]}>
-        {(props.error && props.error.length) != 0 && (
+      {(props.error && props.error.length) != 0 && (
+        <View style={[Styles.Height24]}>
           <Text
             style={[
               Styles.poppinsRegular,
@@ -126,8 +131,8 @@ const CustomDatePicker: React.FC<datePickerProps> = (props: datePickerProps) => 
             {'* '}
             {props.error}
           </Text>
-        )}
-      </View>
+        </View>
+      )}
 
       {calendarVisible && (
         <CalendarModal

@@ -165,17 +165,12 @@ const CalendarModal: React.FC<CalendarProps> = (props: CalendarProps) => {
                 Styles.lineHeight20,
                 Styles.colorBlack,
               ]}
-              todayTextStyle={[
-                Styles.poppinsRegular,
-                Styles.fontSize12,
-                Styles.lineHeight20,
-                Styles.colorWhite,
-              ]}
+              todayTextStyle={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight20]}
               nextComponent={<NavButtons type={1} />} // type 1 for next button
               previousComponent={<NavButtons type={2} />}
               customDatesStyles={customDatesStyles}
               selectedDayStyle={[Styles.backgroundPrimaryColor]}
-              selectedDayTextStyle={[Styles.poppinsRegular, Styles.fontSize12, Styles.colorWhite]}
+              selectedDayTextColor={COLORS.WHITE}
               customDayHeaderStyles={() => ({ textStyle: { fontSize: 14 } })}
               onDateChange={(day) => {
                 if (firstRun.current == false) {

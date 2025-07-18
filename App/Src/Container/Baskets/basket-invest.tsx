@@ -163,7 +163,13 @@ const BasketInvest: React.FC<BasketRouteProps> = (props: BasketRouteProps) => {
 
   useEffect(() => {
     setData(props.route.params?.data);
-  }, []);
+  }, [props.route.params?.data]);
+
+  useEffect(() => {
+    if (props.route.params?.type) {
+      setSelectedTabId(props.route.params?.type);
+    }
+  }, [props.route.params?.type]);
 
   useEffect(() => {
     setSipAmountError('');
