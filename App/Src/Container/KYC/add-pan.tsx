@@ -171,6 +171,7 @@ const AddPan: React.FC = () => {
             <CustomDatePicker
               label="Date of birth"
               isMandatory={true}
+              type={1}
               error={dobError}
               value={dob}
               maxDate={maxDate}

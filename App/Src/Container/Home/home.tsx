@@ -282,7 +282,7 @@ const Home: React.FC = () => {
 
   // Function - handle import/kyc status
   const _handleKycStatus = () => {
-    navigation.navigate('add-address');
+    navigation.navigate('complete-kyc');
   };
   return (
     <SafeAreaView style={[Styles.flexGrowOne, { backgroundColor: '#0F0F0F' }]} edges={['top']}>

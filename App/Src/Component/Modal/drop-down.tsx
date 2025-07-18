@@ -113,7 +113,7 @@ const DropDownModal: React.FC<DropDownProps> = (props: DropDownProps) => {
               Styles.backgroundColorWhite,
               Styles.padding16,
               Styles.paddingTop16,
-              props.type === 1 && { minHeight: '70%' },
+              { minHeight: '30%' },
               { maxHeight: '70%' },
             ]}
           >
@@ -154,7 +154,7 @@ const DropDownModal: React.FC<DropDownProps> = (props: DropDownProps) => {
                 data={filteredData}
                 keyExtractor={(item, index) => `radio-${index}`}
                 keyboardShouldPersistTaps="always"
-                contentContainerStyle={[Styles.flexGrowOne, Styles.paddingBottom32]}
+                contentContainerStyle={[Styles.flexGrowOne]}
                 style={[]}
                 renderItem={({ item }) => {
                   const isSelected = selectedItemId === item.id;

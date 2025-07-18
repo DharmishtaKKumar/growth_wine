@@ -74,7 +74,7 @@ const Tabs: React.FC<CustomTabProp> = (props: CustomTabProp) => {
         mainContainer = [
           Styles.borderBottomWidth1,
           Styles.borderBottomColorLightPurple,
-          Styles.paddingHorizontal16,
+          Styles.marginHorizontal16,
         ];
         return {
           mainContainer,
@@ -94,7 +94,7 @@ const Tabs: React.FC<CustomTabProp> = (props: CustomTabProp) => {
           ],
         };
       case 4:
-        mainContainer = [Styles.borderBottomWidth1, Styles.borderBottomColorDarkPurple];
+        mainContainer = [];
         return {
           mainContainer,
           container: [

@@ -158,7 +158,7 @@ const BasketDetail: React.FC<BasketDetailRouteProps> = (props: BasketDetailRoute
 
   // Function - handle sip
   const _handleSip = () => {
-    navigation.navigate('basket-invest', { type: 1 });
+    navigation.navigate('basket-invest', { type: 1, data: { name: data.name, image: data.image } });
   };
 
   return (

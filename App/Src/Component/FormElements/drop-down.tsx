@@ -15,7 +15,7 @@ import Icon from '../../../Assets/icon';
 
 // Define custom input props object types
 type DropDownProps = {
-  data: string;
+  data: any;
   type: number;
   placeHolder: string;
   label: string;
@@ -55,6 +55,7 @@ const CustomDropDown: React.FC<DropDownProps> = (props: DropDownProps) => {
           Styles.borderBottomColorLightPink,
           Styles.justifyCenter,
         ]}
+        disabled={props.isDisabled}
       >
         <Text
           style={[

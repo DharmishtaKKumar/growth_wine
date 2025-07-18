@@ -22,12 +22,13 @@ import { COLORS, Styles } from '../../../Theme';
 import Images from '../../../Assets/Images';
 import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
-import { RouteProp } from '@react-navigation/native';
+import { RouteProp, useNavigation } from '@react-navigation/native';
 import { Tabs } from '../../Component/Tabs';
 import { PrimaryButton } from '../../Component/Button';
 import { Composition } from '../../Component/Others';
 import { Statusbar } from '../../Component/StatusBar';
 import { FundCalculator } from '../../Component/Calculators';
+import { StackNavigationProp } from '@react-navigation/stack';
 
 const TAB_DATA = [
   {
@@ -121,6 +122,13 @@ const SECTIONS = [
   },
 ];
 
+// Define the parameter types for each screen in the stack
+type RootStackParamList = {
+  'kyc-summary': { step: number };
+};
+
+type NavigationType = StackNavigationProp<RootStackParamList>;
+
 // Define the type for navigation props
 type FundDetailRouteProp = RouteProp<any, any>; // Adjust according to your navigation setup
 
@@ -130,6 +138,7 @@ type FundDetailRouteProps = {
 };
 
 const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps) => {
+  const navigation = useNavigation<NavigationType>();
   // useRef variable
   const scrollRef = useRef<ScrollView>(null);
 
@@ -181,6 +190,11 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
 
   // Function - handle sip
   const _handleSip = () => {};
+
+  // Function - handle back
+  const _handleBack = () => {
+    navigation.goBack();
+  };
 
   // Function - render section header
   const _renderHeader = (content: any, index: number, is_active: boolean, section: any) => {
@@ -631,6 +645,9 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
                 Styles.marginTop16,
                 Styles.marginBottom16,
               ]}
+              activeOpacity={0.8}
+              hitSlop={{ right: 10, left: 10, top: 10, bottom: 10 }}
+              onPress={_handleBack}
             >
               <Icon name="back-arrow" size={scaleWidth(20)} color={COLORS.WHITE} />
             </TouchableOpacity>

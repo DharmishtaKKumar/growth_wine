@@ -9,7 +9,7 @@ type TextInputProps = {
   label: string;
   placeHolder: string;
   isMandatory: boolean;
-  value: string;
+  value: any;
   focusId: string;
   secureTextEntry: boolean;
   returnKeyType: 'done' | 'go' | 'next' | 'search' | 'send';

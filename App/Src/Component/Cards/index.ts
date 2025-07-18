@@ -8,6 +8,7 @@ import FinanceCard from './finance-card';
 import ImportCard from './import-card';
 import FundCard from './fund-card';
 import BlogCard from './blog-card';
+import AddNomineeCard from './add-nominee';
 
 export {
   RiskProfileCard,
@@ -20,4 +21,5 @@ export {
   ImportCard,
   FundCard,
   BlogCard,
+  AddNomineeCard,
 };
