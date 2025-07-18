@@ -31,7 +31,7 @@ import { _formatToRupees } from '../../../Helper/converter';
 import { PrimaryButton } from '../../Component/Button';
 import { RouteProp, useNavigation } from '@react-navigation/native';
 import { Tabs } from '../../Component/Tabs';
-import { AmountChip } from '../../Component/Chip';
+import { AmountChip } from '../../Component/Chips';
 import Accordion from 'react-native-collapsible/Accordion';
 import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';

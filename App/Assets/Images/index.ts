@@ -59,6 +59,16 @@ const Images = {
   instagram: require('./instagram.png'),
   facebook: require('./facebook.png'),
   black_growth_logo: require('./black_growth_logo.png'),
+  verification: require('./verification.png'),
+  pan: require('./PAN.png'),
+  assurance: require('./assurance.png'),
+  flash: require('./flash.png'),
+  amazonpay: require('./amazonpay.png'),
+  paytm: require('./paytm.png'),
+  googlepay: require('./googlepay.png'),
+  phonepe: require('./phonepe.png'),
+  success: require('./success.png'),
+  axis: require('./axis.png'),
   // Add more image imports here
 };
 

@@ -191,7 +191,15 @@ const basketData = [
 ];
 
 // Define the parameter types for each screen in the stack
-type RootStackParamList = Record<string, undefined>;
+type RootStackParamList = {
+  'goal-detail': { data: any };
+  home: undefined;
+  'basket-list': undefined;
+  'goal-listing': undefined;
+  'fund-list': undefined;
+  'complete-kyc': undefined;
+  'add-nominee': undefined;
+};
 
 export type RootDrawerParamList = {
   MainStack: undefined;
@@ -269,9 +277,12 @@ const Home: React.FC = () => {
 
   const _handleGoalDetail = (id: number) => {
     const goal_data = GOAL_DATA.filter((item) => item.id == id);
-    navigation.navigate('goal-detail', {
-      data: goal_data,
-    });
+    navigation.navigate('goal-detail', { data: goal_data });
+  };
+
+  // Function - handle import/kyc status
+  const _handleKycStatus = () => {
+    navigation.navigate('add-address');
   };
   return (
     <SafeAreaView style={[Styles.flexGrowOne, { backgroundColor: '#0F0F0F' }]} edges={['top']}>
@@ -677,7 +688,7 @@ const Home: React.FC = () => {
             </TouchableOpacity>
           </LinearGradient>
 
-          <ImportCard />
+          <ImportCard isKycUser={false} onPress={_handleKycStatus} />
           <View style={[Styles.marginTop16]}>
             <FinanceCard />
           </View>

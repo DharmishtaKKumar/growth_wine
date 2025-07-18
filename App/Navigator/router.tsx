@@ -64,6 +64,20 @@ import { FundDetail, FundList } from '../Src/Container/Funds';
 import { BlogBookMark, BlogDetail, Blogs } from '../Src/Container/Blogs';
 import DrawerContent from './Drawer/drawer-content';
 import { EditPhoneNumber, Profile } from '../Src/Container/Other';
+import {
+  AddAddress,
+  AddBank,
+  AddNominee,
+  AddNomineeDetails,
+  AddPan,
+  AddPersonalDetails,
+  BankVerification,
+  CompleteKYC,
+  ConfirmPan,
+  KycSummary,
+  LinkBankManual,
+  LinkBankUpi,
+} from '../Src/Container/KYC';
 
 // screen import
 // navigation variable
@@ -483,6 +497,108 @@ function SignIn() {
       <Stack.Screen
         name="edit-phone-number"
         component={EditPhoneNumber}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="complete-kyc"
+        component={CompleteKYC}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="add-pan"
+        component={AddPan}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="confirm-pan"
+        component={ConfirmPan}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="kyc-summary"
+        component={KycSummary}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="add-personal-details"
+        component={AddPersonalDetails}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="add-bank"
+        component={AddBank}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="link-bank-upi"
+        component={LinkBankUpi}
+        options={{
+          presentation: 'transparentModal',
+          gestureEnabled: true,
+          headerShown: false,
+          ...TransitionPresets.ModalSlideFromBottomIOS,
+        }}
+      />
+      <Stack.Screen
+        name="link-bank-manual"
+        component={LinkBankManual}
+        options={{
+          presentation: 'transparentModal',
+          gestureEnabled: true,
+          headerShown: false,
+          ...TransitionPresets.ModalSlideFromBottomIOS,
+        }}
+      />
+      <Stack.Screen
+        name="bank-verification"
+        component={BankVerification}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="add-nominee"
+        component={AddNominee}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="add-nominee-details"
+        component={AddNomineeDetails}
+        options={{
+          presentation: 'transparentModal',
+          gestureEnabled: true,
+          headerShown: false,
+          ...TransitionPresets.ModalSlideFromBottomIOS,
+        }}
+      />
+      <Stack.Screen
+        name="add-address"
+        component={AddAddress}
         options={{
           headerShown: false,
           ...TransitionPresets.SlideFromRightIOS,

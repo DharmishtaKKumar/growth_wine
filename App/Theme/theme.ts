@@ -854,11 +854,17 @@ export default StyleSheet.create({
   borderTopLeftRadius4: {
     borderTopLeftRadius: scaleWidth(4),
   },
+  borderTopLeftRadius8: {
+    borderTopLeftRadius: scaleWidth(8),
+  },
   borderTopLeftRadius14: {
     borderTopLeftRadius: scaleWidth(14),
   },
   borderTopLeftRadius5: {
     borderTopLeftRadius: scaleWidth(5),
+  },
+  borderTopLeftRadius12: {
+    borderTopLeftRadius: scaleWidth(12),
   },
   borderTopLeftRadius16: {
     borderTopLeftRadius: scaleWidth(16),
@@ -893,6 +899,12 @@ export default StyleSheet.create({
   borderTopRightRadius5: {
     borderTopRightRadius: scaleWidth(5),
   },
+  borderTopRightRadius8: {
+    borderTopRightRadius: scaleWidth(8),
+  },
+  borderTopRightRadius12: {
+    borderTopRightRadius: scaleWidth(12),
+  },
   borderTopRightRadius16: {
     borderTopRightRadius: scaleWidth(16),
   },
@@ -903,6 +915,9 @@ export default StyleSheet.create({
   // border color
   borderColorPrimary: {
     borderColor: COLOUR.PRIMARY,
+  },
+  borderColorGreen: {
+    borderColor: COLOUR.BORDER_GREEN,
   },
   borderColorSoap: {
     borderColor: COLOUR.SOAP,
@@ -951,6 +966,9 @@ export default StyleSheet.create({
   },
   borderBottomColorWhite: {
     borderBottomColor: COLOUR.WHITE,
+  },
+  borderBottomColorGrey: {
+    borderBottomColor: '#C6C6C6',
   },
   borderColorChineseWhite: {
     borderColor: COLOUR.CHINESE_WHITE,
@@ -1628,5 +1646,64 @@ export default StyleSheet.create({
   },
   backgroundColorSmokeLavender: {
     backgroundColor: COLOUR.SMOKE_LAVENDER,
+  },
+  lineHeight26: {
+    lineHeight: scaleWidth(26),
+  },
+  backgroundColorLightViolet: {
+    backgroundColor: COLOUR.LIGHT_VIOLET,
+  },
+  borderColorLightishViolet: {
+    borderColor: COLOUR.LIGHTISH_VIOLET,
+  },
+  Width16: {
+    width: scaleWidth(16),
+  },
+  marginTop60: {
+    marginTop: scaleWidth(60),
+  },
+  borderBottomWidth05: {
+    borderBottomWidth: scaleWidth(0.5),
+  },
+  Width312: {
+    width: scaleWidth(312),
+  },
+  Height180: {
+    height: scaleWidth(180),
+  },
+  HeightWidth64: {
+    height: scaleWidth(64),
+    width: scaleWidth(64),
+  },
+  borderColorLight: {
+    borderColor: COLOUR.LIGHT_BORDER,
+  },
+  borderColorLightish: {
+    borderColor: COLOUR.LIGHTISH_BORDER,
+  },
+  borderColorLightViolet: {
+    borderColor: COLOUR.LIGHTISH_PURPLE_BORDER,
+  },
+  backgroundColorLightWhite: {
+    backgroundColor: COLOUR.LIGHT_WHITE,
+  },
+  backgroundColorLight: {
+    backgroundColor: COLOUR.LIGHT_BG,
+  },
+  colorGray2: {
+    color: COLOUR.GRAY2,
+  },
+  borderColorLightGray: {
+    borderColor: '#EBEBEB',
+  },
+  HeightWidth100: {
+    height: scaleWidth(100),
+    width: scaleWidth(100),
+  },
+  backgroundColorIvoryBlue: {
+    backgroundColor: '#F4F4F4',
+  },
+  marginVertical2: {
+    marginVertical: scaleWidth(2),
   },
 });

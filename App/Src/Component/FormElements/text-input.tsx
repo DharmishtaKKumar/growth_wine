@@ -1,0 +1,107 @@
+import React from 'react';
+import { View, Text, TextInput } from 'react-native';
+import { COLORS, Styles } from '../../../Theme';
+
+// props
+type TextInputProps = {
+  id: string;
+  type: number;
+  label: string;
+  placeHolder: string;
+  isMandatory: boolean;
+  value: string;
+  focusId: string;
+  secureTextEntry: boolean;
+  returnKeyType: 'done' | 'go' | 'next' | 'search' | 'send';
+  autoCapitalize: 'words' | 'characters' | 'none' | 'sentences';
+  autoCompleteType: string;
+  autoFocus?: boolean;
+  keyboardType: string;
+  maxLength?: number;
+  error: string;
+  editable?: boolean;
+  inputRef?: React.Ref<TextInput>;
+  onFocus?: () => void;
+  onBlur?: () => void;
+  onChangeText?: (text: string) => void;
+  onSubmitEditing?: () => void;
+};
+
+const CustomTextInput: React.FC<TextInputProps> = (props: TextInputProps) => {
+  return (
+    <View>
+      <Text
+        style={[
+          Styles.poppinsRegular,
+          props.type == 1 ? Styles.fontSize16 : Styles.fontSize14,
+          Styles.lineHeight20,
+          Styles.colorBlack,
+          Styles.marginBottom4,
+        ]}
+      >
+        {props.label}
+        {props.isMandatory && <Text style={[Styles.colorErrorRed]}> *</Text>}
+      </Text>
+      <View
+        style={[
+          // Styles.flexOne,
+          Styles.Height48,
+          Styles.borderBottomWidth05,
+          Styles.borderBottomColorLightPink,
+          Styles.justifyCenter,
+        ]}
+      >
+        <TextInput
+          style={[
+            Styles.flexOne,
+            Styles.Height48,
+            Styles.poppinsRegular,
+            props.type == 1 ? Styles.fontSize16 : Styles.fontSize14,
+            Styles.lineHeight16,
+            Styles.colorBlack,
+            // Styles.paddingLeft8,
+          ]}
+          value={props.value}
+          ref={props.inputRef}
+          placeholder={props.placeHolder}
+          editable={props.editable}
+          autoCorrect={false}
+          spellCheck={false}
+          allowFontScaling={false}
+          returnKeyType={props.returnKeyType}
+          secureTextEntry={false}
+          keyboardType={props.keyboardType}
+          maxLength={props.maxLength}
+          autoCapitalize={props.autoCapitalize}
+          autoFocus={props.autoFocus}
+          onChangeText={props.onChangeText}
+          onSubmitEditing={props.onSubmitEditing}
+          placeholderTextColor={COLORS.LIGHT_GREY}
+          selectionColor={COLORS.LIGHT_GREY}
+          cursorColor={COLORS.PRIMARY_COLOR}
+          onFocus={props.onFocus}
+          onBlur={props.onBlur}
+        />
+      </View>
+      {/* Error Text */}
+      {!!props.error && (
+        <View style={[Styles.Height24, Styles.marginTop4]}>
+          <Text
+            style={[
+              Styles.poppinsRegular,
+              Styles.fontSize12,
+              Styles.lineHeight16,
+              Styles.colorErrorRed,
+            ]}
+            numberOfLines={1}
+          >
+            {'* '}
+            {props.error}
+          </Text>
+        </View>
+      )}
+    </View>
+  );
+};
+
+export default CustomTextInput;

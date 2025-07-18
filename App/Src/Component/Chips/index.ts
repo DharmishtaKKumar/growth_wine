@@ -6,5 +6,7 @@
  */
 
 import BasketChip from './basket-chip';
+import AmountChip from './amount-chip';
+import Chips from './chips';
 
-export { BasketChip };
+export { BasketChip, AmountChip, Chips };

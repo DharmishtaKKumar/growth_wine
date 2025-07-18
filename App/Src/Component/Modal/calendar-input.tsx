@@ -20,7 +20,10 @@ import { PrimaryButton } from '../Button';
 // Define the type of data object
 type CalendarProps = {
   show: boolean;
-  selected_date: string;
+  selectedDate: any;
+  maxDate: any;
+  minDate: any;
+  initialDate: any;
   onPress: () => void;
   onClose: () => void;
 };
@@ -34,11 +37,7 @@ const CalendarModal: React.FC<CalendarProps> = (props: CalendarProps) => {
 
   // programmatically selecting the date if the selected date is available
   useEffect(() => {
-    console.log('props.selected_date', props.selected_date);
-
-    const date = props.selected_date;
-    console.log('date:', date);
-
+    const date = props.selectedDate;
     if (date != null && date?.length != 0) {
       const parts = date.split('-');
       const hours = new Date().getHours();
@@ -50,7 +49,18 @@ const CalendarModal: React.FC<CalendarProps> = (props: CalendarProps) => {
     } else {
       firstRun.current = false;
     }
-  }, [props.dateSelected]);
+  }, [props.selectedDate]);
+
+  useEffect(() => {
+    if (props.selectedDate) {
+      const dateParts = props.selectedDate.split('-');
+      if (dateParts.length === 3) {
+        const [dd, mm, yyyy] = dateParts;
+        const jsDate = new Date(`${yyyy}-${mm}-${dd}`);
+        setDateSelected(jsDate);
+      }
+    }
+  }, [props.selectedDate]);
 
   // Function - handle close
   const _onClose = () => {
@@ -67,6 +77,35 @@ const CalendarModal: React.FC<CalendarProps> = (props: CalendarProps) => {
   // Function - on press
   const _handleOnPress = () => {
     props.onPress(_getJsDate(dateSelected));
+  };
+
+  // INLINE COMPONENT - previous and next button components
+  const NavButtons = ({ type }) => {
+    return (
+      <View style={[Styles.padding8]}>
+        <Icon
+          name={'right-arrow'}
+          size={scaleWidth(20)}
+          color={COLORS.BLACK}
+          style={[type == 2 && Styles.transForm180]}
+        />
+      </View>
+    );
+  };
+
+  // custom style for calendar dates
+  const customDatesStyles = (date) => {
+    const today = moment();
+    const isToday = today.isSame(date, 'day');
+    const isSelected = moment(dateSelected).isSame(date, 'day');
+
+    return {
+      textStyle: {
+        fontFamily: 'POPPINS-REGULAR',
+        fontSize: scaleWidth(12),
+        color: isToday && !isSelected ? COLORS.PRIMARY : COLORS.BLACK,
+      },
+    };
   };
 
   return (
@@ -112,30 +151,42 @@ const CalendarModal: React.FC<CalendarProps> = (props: CalendarProps) => {
 
           <View style={[Styles.Height288, Styles.Width320]}>
             <CalendarPicker
+              selectedStartDate={dateSelected}
+              maxDate={props.maxDate}
+              minDate={props.minDate}
               ref={calendarRef}
-              customStyles={{
-                headerWrapper: {
-                  height: 0, // Hide month title & nav arrows
-                  overflow: 'hidden',
-                },
-                dayLabelsWrapper: {
-                  marginBottom: 10,
-                },
-              }}
-              previousTitle=" "
-              nextTitle=" "
-              todayBackgroundColor="#f2e6ff"
-              selectedDayColor="#7300e6"
-              selectedDayTextColor="#FFFFFF"
-              customDatesStyles={() => ({})}
-              textStyle={{ fontSize: 16 }}
+              initialDate={dateSelected.length == 0 ? props.initialDate : dateSelected}
+              todayBackgroundColor="transparent"
+              restrictMonthNavigation={false}
+              dayLabelsWrapper={{ borderColor: 'transparent' }}
+              textStyle={[
+                Styles.poppinsRegular,
+                Styles.fontSize14,
+                Styles.lineHeight20,
+                Styles.colorBlack,
+              ]}
+              todayTextStyle={[
+                Styles.poppinsRegular,
+                Styles.fontSize12,
+                Styles.lineHeight20,
+                Styles.colorWhite,
+              ]}
+              nextComponent={<NavButtons type={1} />} // type 1 for next button
+              previousComponent={<NavButtons type={2} />}
+              customDatesStyles={customDatesStyles}
+              selectedDayStyle={[Styles.backgroundPrimaryColor]}
+              selectedDayTextStyle={[Styles.poppinsRegular, Styles.fontSize12, Styles.colorWhite]}
               customDayHeaderStyles={() => ({ textStyle: { fontSize: 14 } })}
               onDateChange={(day) => {
-                setDateSelected(new Date(day));
+                if (firstRun.current == false) {
+                  setDateSelected(new Date(day));
+                } else {
+                  firstRun.current = false;
+                }
               }}
             />
           </View>
-          <View style={[]}>
+          <View style={[Styles.marginTop16]}>
             <PrimaryButton
               type={1}
               loading={false}
