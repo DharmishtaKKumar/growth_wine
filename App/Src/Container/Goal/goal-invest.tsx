@@ -813,6 +813,7 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
           show={successModalStatus}
           content={'Payment successful'}
           message={'Payment is successfully done'}
+          label="Go back"
           onClose={() => _handleSuccessModalClose()}
           onPress={() => _handleSuccessPrimary()}
         />

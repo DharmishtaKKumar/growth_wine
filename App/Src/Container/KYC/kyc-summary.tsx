@@ -24,6 +24,7 @@ type RootStackParamList = {
   'add-personal-details': undefined;
   'add-bank': undefined;
   'add-nominee': undefined;
+  'add-address': undefined;
 };
 
 type NavigationType = StackNavigationProp<RootStackParamList>;
@@ -58,7 +59,7 @@ const KycSummary: React.FC<KycSummaryRouteProps> = (props: KycSummaryRouteProps)
     } else if (step == 3) {
       navigation.navigate('add-nominee');
     } else {
-      console.log('add address');
+      navigation.navigate('add-address');
     }
   };
 

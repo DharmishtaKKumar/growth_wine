@@ -2,6 +2,7 @@ import { View, Text, Modal, ImageBackground, TouchableOpacity } from 'react-nati
 import React from 'react';
 import Images from '../../../Assets/Images';
 import { PrimaryButton } from '../Button';
+import { Styles } from '../../../Theme';
 
 // Define the type of data object
 type SuccessProps = {
@@ -9,6 +10,7 @@ type SuccessProps = {
   content: string;
   // errorToast: any;
   message: string;
+  label: string;
   onPress: () => void;
   onClose: () => void;
 };
@@ -92,7 +94,7 @@ const SuccessModal: React.FC<SuccessProps> = (props: SuccessProps) => {
               loading={false}
               isDisabled={false}
               card={false}
-              label="Go back"
+              label={props.label}
               onPress={_handleOnPress}
             />
           </View>

@@ -270,14 +270,6 @@ function SignUpStack() {
         }}
       />
       <Stack.Screen
-        name="home"
-        component={Home}
-        options={{
-          headerShown: false,
-          ...TransitionPresets.SlideFromRightIOS,
-        }}
-      />
-      <Stack.Screen
         name="houseGoal"
         component={House}
         options={{
