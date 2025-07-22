@@ -50,6 +50,7 @@ const RiskGrowth: React.FC = () => {
           <ScrollView
             style={{ flex: 1 }}
             keyboardShouldPersistTaps={'always'}
+            overScrollMode="never"
             bounces={false}
             showsVerticalScrollIndicator={false}
           >

@@ -9,6 +9,7 @@ type SuccessProps = {
   show: boolean;
   content: string;
   // errorToast: any;
+  type: number;
   message: string;
   label: string;
   onPress: () => void;
@@ -90,7 +91,7 @@ const SuccessModal: React.FC<SuccessProps> = (props: SuccessProps) => {
           </View>
           <View>
             <PrimaryButton
-              type={1}
+              type={props.type ? props.type : 1}
               loading={false}
               isDisabled={false}
               card={false}

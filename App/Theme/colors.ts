@@ -92,5 +92,6 @@ const COLOUR = {
   LIGHT_BG: '#ECEAFD',
   GRAY2: '#ACACAC',
   BORDER_GREEN: '#29DEAB',
+  LIGHTISH_RED: '#FFEFEE',
 };
 export default COLOUR;

@@ -96,6 +96,7 @@ const SignUpVerifyOtp: React.FC = () => {
           style={[Styles.flexOne]}
           keyboardShouldPersistTaps={'always'}
           bounces={false}
+          overScrollMode="never"
           showsVerticalScrollIndicator={false}
           contentContainerStyle={[Styles.flexGrowOne]}
         >

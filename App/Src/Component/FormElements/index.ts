@@ -13,6 +13,7 @@ import SearchInput from './search-input';
 import CustomTextInput from './text-input';
 import CustomDatePicker from './date-picker';
 import CustomDropDown from './drop-down';
+import RadioGroup from './radio-group';
 
 export {
   PhoneInput,
@@ -22,4 +23,5 @@ export {
   CustomTextInput,
   CustomDatePicker,
   CustomDropDown,
+  RadioGroup,
 };
