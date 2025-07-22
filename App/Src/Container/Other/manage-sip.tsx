@@ -21,11 +21,6 @@ import { _formatToRupees } from '../../../Helper/converter';
 import { Tabs } from '../../Component/Tabs';
 import { ManageSipCard } from '../../Component/Cards';
 
-// Define drawer content props object type
-type ManageSipProps = {
-  navigation: any; // Consider replacing 'any' with the correct type for navigation
-};
-
 const TABS = [
   {
     id: 1,
@@ -101,7 +96,7 @@ const CANCELLED_SIP = [
   },
 ];
 
-export default function ManageSIP({ navigation }: ManageSipProps): React.JSX.Element {
+export default function ManageSIP(): React.JSX.Element {
   // useState variables
   const [selectedTabId, setSelectedTabId] = useState<number>(1);
 
@@ -202,9 +197,9 @@ export default function ManageSIP({ navigation }: ManageSipProps): React.JSX.Ele
             overScrollMode="never"
             keyboardShouldPersistTaps="always"
             showsVerticalScrollIndicator={false}
-            keyExtractor={(item, index) => `key-${index}`}
+            keyExtractor={(index) => `key-${index}`}
             contentContainerStyle={[Styles.marginVertical16, Styles.center]}
-            renderItem={({ item, index }) => {
+            renderItem={({ item }) => {
               //   const isLastItem = index === PORTFOLIO_DATA.length - 1;
               return (
                 <View>

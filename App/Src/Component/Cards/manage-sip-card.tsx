@@ -54,22 +54,6 @@ const ManageSipCard: React.FC<ManageSipCardProps> = (props: ManageSipCardProps) 
     );
   };
 
-  //INLINE - COMPONENT
-  const SIP_INFO = (props: SipDetailProps) => {
-    <View style={[Styles.rowSpaceCenter]}>
-      <Text
-        style={[
-          Styles.poppinsMedium,
-          Styles.fontSize10,
-          Styles.lineHeight12,
-          Styles.colorPureBlack,
-        ]}
-      >
-        SIP status
-      </Text>
-    </View>;
-  };
-
   return (
     <View
       style={[
