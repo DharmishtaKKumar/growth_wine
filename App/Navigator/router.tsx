@@ -63,7 +63,7 @@ import { Webview } from '../Src/Container/Web-view';
 import { FundDetail, FundList } from '../Src/Container/Funds';
 import { BlogBookMark, BlogDetail, Blogs } from '../Src/Container/Blogs';
 import DrawerContent from './Drawer/drawer-content';
-import { EditPhoneNumber, Profile } from '../Src/Container/Other';
+import { EditPhoneNumber, ManageSIP, Profile } from '../Src/Container/Other';
 import {
   AddAddress,
   AddBank,
@@ -497,6 +497,14 @@ function SignIn() {
       <Stack.Screen
         name="edit-phone-number"
         component={EditPhoneNumber}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="manage-sip"
+        component={ManageSIP}
         options={{
           headerShown: false,
           ...TransitionPresets.SlideFromRightIOS,
