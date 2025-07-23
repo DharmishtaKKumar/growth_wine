@@ -78,7 +78,6 @@ import {
   LinkBankManual,
   LinkBankUpi,
 } from '../Src/Container/KYC';
-import { EditPhoneNumber, Profile } from '../Src/Container/Account';
 import { AddNewBank, BankDetail, ManageBank } from '../Src/Container/Bank';
 
 // screen import
