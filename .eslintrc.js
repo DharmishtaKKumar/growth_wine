@@ -169,6 +169,8 @@ module.exports = {
           'nominee',
           'str',
           'Uttarakhand',
+          'Corress',
+          'idbi'
         ],
         skipIfMatch: ['^[-\\w]+/[-\\w.]+$', '^http://[^s]*'],
         minLength: 3,

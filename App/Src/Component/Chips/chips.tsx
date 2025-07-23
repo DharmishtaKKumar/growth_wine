@@ -17,6 +17,8 @@ type ChipsProps = {
   type: number;
   title: string;
   selectedId: number | null;
+  isMandatory: boolean;
+  error: string;
   onPress?: (id: any) => void;
 };
 
@@ -45,45 +47,61 @@ const Chips: React.FC<ChipsProps> = (props: ChipsProps) => {
         ]}
       >
         {props.title}
+        {props.isMandatory && <Text style={[Styles.colorErrorRed]}> *</Text>}
       </Text>
       <View style={[Styles.row, Styles.flexWrap, { rowGap: scaleWidth(8) }]}>
         {data.map((item: any) => {
           const isSelected = props.selectedId === item.id;
 
           return (
-            <TouchableOpacity
-              key={item.id}
-              activeOpacity={0.8}
-              onPress={() => _handleSelect(item.id)}
-            >
-              <View
-                style={[
-                  Styles.borderRadius48,
-                  Styles.borderWidth1,
-                  // Styles.Height28,
-                  isSelected ? Styles.borderColorLightViolet : Styles.borderColorLightish,
-                  isSelected ? Styles.backgroundColorLight : Styles.backgroundColorLightWhite,
-                  Styles.paddingVertical2,
-                  Styles.paddingHorizontal12,
-                  Styles.marginRight8,
-                  Styles.center,
-                ]}
-              >
-                <Text
+            <View key={item.id}>
+              <TouchableOpacity activeOpacity={0.8} onPress={() => _handleSelect(item.id)}>
+                <View
                   style={[
-                    Styles.fontSize14,
-                    Styles.lineHeight20,
-                    Styles.poppinsRegular,
-                    isSelected ? Styles.colorPrimary : Styles.colorGray2,
+                    Styles.borderRadius48,
+                    Styles.borderWidth1,
+                    // Styles.Height28,
+                    isSelected ? Styles.borderColorLightViolet : Styles.borderColorLightish,
+                    isSelected ? Styles.backgroundColorLight : Styles.backgroundColorLightWhite,
+                    Styles.paddingVertical2,
+                    Styles.paddingHorizontal12,
+                    Styles.marginRight8,
+                    Styles.center,
                   ]}
                 >
-                  {item.name}
-                </Text>
-              </View>
-            </TouchableOpacity>
+                  <Text
+                    style={[
+                      Styles.fontSize14,
+                      Styles.lineHeight20,
+                      Styles.poppinsRegular,
+                      isSelected ? Styles.colorPrimary : Styles.colorGray2,
+                    ]}
+                  >
+                    {item.name}
+                  </Text>
+                </View>
+              </TouchableOpacity>
+            </View>
           );
         })}
       </View>
+      {/* Error Text */}
+      {!!props.error && (
+        <View style={[Styles.marginTop4]}>
+          <Text
+            style={[
+              Styles.poppinsRegular,
+              Styles.fontSize12,
+              Styles.lineHeight16,
+              Styles.colorErrorRed,
+            ]}
+            numberOfLines={1}
+          >
+            {'* '}
+            {props.error}
+          </Text>
+        </View>
+      )}
     </View>
   );
 };

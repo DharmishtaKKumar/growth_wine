@@ -135,20 +135,45 @@ const AddPersonalDetails: React.FC = () => {
 
   // useState variables
   const [maritalStatus, setMaritalStatus] = useState<number | null>(null);
+  const [maritalStatusError, setMaritalStatusError] = useState<string>('');
   const [citizenship, setCitizenship] = useState<string>('');
   const [citizenshipError, setCitizenshipError] = useState<string>('');
   const [taxPayingResident, setTaxPayingResident] = useState<number | null>(null);
+  const [taxPayingResidentError, setTaxPayingResidentError] = useState<string>('');
   const [politicallyExposed, setPoliticallyExposed] = useState<number | null>(null);
+  const [politicallyExposedError, setPoliticallyExposedError] = useState<string>('');
   const [annualIncome, setAnnualIncome] = useState<number | null>(null);
+  const [annualIncomeError, setAnnualIncomeError] = useState<string>('');
   const [occupation, setOccupation] = useState<string>('');
   const [occupationId, setOccupationId] = useState<number | null>(null);
+  const [occupationError, setOccupationError] = useState<string>('');
   const [focusId, setFocusId] = useState<string>('');
   const [occupationModal, setOccupationModal] = useState<boolean>(false);
 
   // reset errors
   useEffect(() => {
+    setMaritalStatusError('');
+  }, [maritalStatus]);
+
+  useEffect(() => {
     setCitizenshipError('');
   }, [citizenship]);
+
+  useEffect(() => {
+    setTaxPayingResidentError('');
+  }, [taxPayingResident]);
+
+  useEffect(() => {
+    setPoliticallyExposedError('');
+  }, [politicallyExposed]);
+
+  useEffect(() => {
+    setOccupationError('');
+  }, [occupation]);
+
+  useEffect(() => {
+    setAnnualIncomeError('');
+  }, [annualIncome]);
 
   // Function - focus
   const _onFocusAnimation = (val: string) => {
@@ -182,10 +207,27 @@ const AddPersonalDetails: React.FC = () => {
     }
   };
 
-  // Function - validation
+  // Function - validation function
   const _validation = () => {
-    if (citizenship.length == 0 || citizenship == null) {
+    if (maritalStatus == null) {
+      setMaritalStatusError('Please specify your marital status.');
+      return false;
+    } else if (citizenship.length == 0 || citizenship == null) {
       setCitizenshipError('Please enter your citizenship.');
+      return false;
+    } else if (taxPayingResident == null) {
+      setTaxPayingResidentError(
+        'Please specify whether you are a tax-paying resident in any other country.',
+      );
+      return false;
+    } else if (politicallyExposed == null) {
+      setPoliticallyExposedError('Please specify whether you are politically exposed.');
+      return false;
+    } else if (occupation == null || occupation.length == 0) {
+      setOccupationError('Please add your occupation.');
+      return false;
+    } else if (annualIncome == null) {
+      setAnnualIncomeError('Please mention your annual income.');
       return false;
     }
     return true;
@@ -248,6 +290,8 @@ const AddPersonalDetails: React.FC = () => {
               data={MARITAL_STATUS}
               title="What is your marital status?"
               selectedId={maritalStatus}
+              isMandatory={true}
+              error={maritalStatusError}
               onPress={(id) => _handleSelect(id, 1)}
             />
           </View>
@@ -276,6 +320,7 @@ const AddPersonalDetails: React.FC = () => {
               focusId={focusId}
               secureTextEntry={false}
               returnKeyType="done"
+              keyboardType="default"
               autoCapitalize="words"
               autoFocus={false}
               onChangeText={(val) => setCitizenship(val)}
@@ -289,6 +334,8 @@ const AddPersonalDetails: React.FC = () => {
             <Chips
               type={2}
               data={TAX_RESIDENT}
+              isMandatory={true}
+              error={taxPayingResidentError}
               title="Are you a tax-paying resident in any other country?"
               selectedId={taxPayingResident}
               onPress={(id) => _handleSelect(id, 2)}
@@ -299,6 +346,8 @@ const AddPersonalDetails: React.FC = () => {
             <Chips
               type={2}
               data={POLITICALLY_EXPOSED}
+              isMandatory={true}
+              error={politicallyExposedError}
               title="Are you a politically exposed person?"
               selectedId={politicallyExposed}
               onPress={(id) => _handleSelect(id, 3)}
@@ -318,13 +367,14 @@ const AddPersonalDetails: React.FC = () => {
           </Text>
           <View style={[Styles.marginBottom16]}>
             <CustomDropDown
+              type={1}
               label={'What is your occupation?'}
               placeHolder={'Add occupation'}
-              isMandatory={false}
+              isMandatory={true}
               loader={false}
               isDisabled={false}
               data={occupation}
-              error={''}
+              error={occupationError}
               onPress={_handleDropDown}
             />
           </View>
@@ -333,6 +383,8 @@ const AddPersonalDetails: React.FC = () => {
             <Chips
               type={1}
               data={ANNUAL_INCOME}
+              isMandatory={true}
+              error={annualIncomeError}
               title="What is your annual income?"
               selectedId={annualIncome}
               onPress={(id) => _handleSelect(id, 4)}

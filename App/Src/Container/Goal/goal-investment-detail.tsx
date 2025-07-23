@@ -145,6 +145,7 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
       <ScrollView
         keyboardShouldPersistTaps={'always'}
         bounces={false}
+        overScrollMode="never"
         style={[Styles.backgroundColorWhite]}
         showsVerticalScrollIndicator={false}
       >

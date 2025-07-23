@@ -163,6 +163,7 @@ const GoalDetail: React.FC<GoalDetailRouteProps> = (props: GoalDetailRouteProps)
       <ScrollView
         keyboardShouldPersistTaps={'always'}
         bounces={false}
+        overScrollMode="never"
         style={[Styles.backgroundColorWhite, Styles.flexOne]}
         showsVerticalScrollIndicator={false}
       >

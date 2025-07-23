@@ -4,7 +4,7 @@
  * Integrations :NIL
  * Version : v1.1
  */
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { View, Text, TextInput } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StackNavigationProp } from '@react-navigation/stack';
@@ -44,10 +44,31 @@ const LinkBankManual: React.FC = () => {
 
   // useState variables
   const [accountNumber, setAccountNumber] = useState<string>('');
+  const [accountNumberError, setAccountNumberError] = useState<string>('');
   const [ifscCode, setIfscCode] = useState<string>('');
+  const [ifscCodeError, setIfscCodeError] = useState<string>('');
   const [name, setName] = useState<string>('');
+  const [nameError, setNameError] = useState<string>('');
   const [focusId, setFocusId] = useState<string>('');
   const [accountType, setAccountType] = useState<number | null>(null);
+  const [accountTypeError, setAccountTypeError] = useState<string>('');
+
+  // reset errors
+  useEffect(() => {
+    setAccountTypeError('');
+  }, [accountType]);
+
+  useEffect(() => {
+    setAccountNumberError('');
+  }, [accountNumber]);
+
+  useEffect(() => {
+    setIfscCodeError('');
+  }, [ifscCode]);
+
+  useEffect(() => {
+    setNameError('');
+  }, [name]);
 
   // Function - focus
   const _onFocusAnimation = (val: string) => {
@@ -66,8 +87,30 @@ const LinkBankManual: React.FC = () => {
 
   // Function - handle link bank
   const _linkBank = () => {
-    navigation.replace('bank-verification');
+    const valid = _validation();
+    if (valid == true) {
+      navigation.replace('bank-verification');
+    }
   };
+
+  // Function - validation
+  const _validation = () => {
+    if (accountType == null) {
+      setAccountTypeError('Please mention your account type.');
+      return false;
+    } else if (accountNumber == null || accountNumber.length == 0) {
+      setAccountNumberError('Please enter your account number.');
+      return false;
+    } else if (ifscCode == null || ifscCode.length == 0) {
+      setIfscCodeError('Please provide ifsc code.');
+      return false;
+    } else if (name == null || name.length == 0) {
+      setNameError('Please provide account holder name.');
+      return false;
+    }
+    return true;
+  };
+
   return (
     <SafeAreaView style={[Styles.flexGrowOne]} edges={[]}>
       <View style={[Styles.backgroundColorModal, Styles.flexOne, Styles.justifyFlexEnd]}>
@@ -108,7 +151,9 @@ const LinkBankManual: React.FC = () => {
             <Chips
               type={2}
               data={ACCOUNT_TYPES}
-              title="Are you a politically exposed person?"
+              isMandatory={true}
+              error={accountTypeError}
+              title="Account type"
               selectedId={accountType}
               onPress={(id) => _handleSelect(id)}
             />
@@ -118,15 +163,16 @@ const LinkBankManual: React.FC = () => {
               id="account-number"
               type={2}
               label="Account number"
-              isMandatory={false}
+              isMandatory={true}
               value={accountNumber}
               inputRef={accountNumberRef}
-              error={''}
+              error={accountNumberError}
               placeHolder="Enter account number here"
               editable={true}
               focusId={focusId}
               secureTextEntry={false}
               returnKeyType="done"
+              keyboardType="default"
               autoCapitalize="none"
               autoFocus={false}
               onChangeText={(val) => setAccountNumber(val)}
@@ -141,16 +187,17 @@ const LinkBankManual: React.FC = () => {
               id="ifsc"
               type={2}
               label="Enter IFSC code"
-              isMandatory={false}
+              isMandatory={true}
               value={ifscCode}
               inputRef={ifscRef}
-              error={''}
+              error={ifscCodeError}
               placeHolder="Enter IFSC here"
               editable={true}
               focusId={focusId}
               secureTextEntry={false}
+              keyboardType="default"
               returnKeyType="done"
-              autoCapitalize="none"
+              autoCapitalize="characters"
               autoFocus={false}
               onChangeText={(val) => setIfscCode(val)}
               onBlur={() => _onBlurAnimation()}
@@ -164,13 +211,14 @@ const LinkBankManual: React.FC = () => {
               id="name"
               type={2}
               label="Enter account holder name"
-              isMandatory={false}
+              isMandatory={true}
               value={name}
               inputRef={nameRef}
-              error={''}
+              error={nameError}
               placeHolder="Enter name here"
               editable={true}
               focusId={focusId}
+              keyboardType="default"
               secureTextEntry={false}
               returnKeyType="done"
               autoCapitalize="none"

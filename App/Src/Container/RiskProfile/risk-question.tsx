@@ -145,6 +145,7 @@ const RiskQuestion: React.FC = () => {
       <View style={[Styles.flexOne, Styles.paddingHorizontal16]}>
         <ScrollView
           keyboardShouldPersistTaps={'always'}
+          overScrollMode="never"
           bounces={false}
           showsVerticalScrollIndicator={false}
         >

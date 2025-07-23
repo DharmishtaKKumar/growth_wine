@@ -15,7 +15,12 @@ import {
   TouchableOpacity,
   FlatList,
 } from 'react-native';
-import { useNavigation, DrawerActions, CompositeNavigationProp } from '@react-navigation/native';
+import {
+  useNavigation,
+  DrawerActions,
+  CompositeNavigationProp,
+  RouteProp,
+} from '@react-navigation/native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { DrawerNavigationProp } from '@react-navigation/drawer';
@@ -211,13 +216,28 @@ type StackNavProp = StackNavigationProp<RootStackParamList>;
 
 type NavigationType = CompositeNavigationProp<StackNavProp, DrawerNavProp>;
 
-const Home: React.FC = () => {
+// Define the type for navigation props
+type HomeRouteProp = RouteProp<any, any>; // Adjust according to your navigation setup
+
+// Define the type for component props
+type HomeRouteProps = {
+  route: HomeRouteProp;
+};
+
+const Home: React.FC<HomeRouteProps> = (props: HomeRouteProps) => {
   // navigation declaration
   const navigation = useNavigation<NavigationType>();
 
   const [xirrStatus, setXirrStatus] = useState<boolean>(true);
   const [selectedTab, setSelectedTab] = useState<number>(1);
   const [data, setData] = useState<any>([FUNDS]);
+  const [investedUser, setInvestedUser] = useState<boolean>(false);
+
+  useEffect(() => {
+    if (props.route.params?.invested) {
+      setInvestedUser(props.route.params?.invested);
+    }
+  }, [props.route.params?.invested]);
 
   useEffect(() => {
     setData(FUNDS);
@@ -688,7 +708,7 @@ const Home: React.FC = () => {
             </TouchableOpacity>
           </LinearGradient>
 
-          <ImportCard isKycUser={false} onPress={_handleKycStatus} />
+          <ImportCard isKycUser={investedUser} onPress={_handleKycStatus} />
           <View style={[Styles.marginTop16]}>
             <FinanceCard />
           </View>
