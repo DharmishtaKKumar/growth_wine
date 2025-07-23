@@ -19,7 +19,7 @@ const niftyData = [
   { value: 9000 },
 ];
 
-export default function DualLineChart() {
+const DualLineChart: React.FC = () => {
   const [selectedRange, setSelectedRange] = useState('3Y');
 
   return (
@@ -135,4 +135,6 @@ export default function DualLineChart() {
       </View>
     </View>
   );
-}
+};
+
+export default DualLineChart;

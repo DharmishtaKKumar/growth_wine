@@ -13,7 +13,7 @@ import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
 import { AmountInput } from '../FormElements';
 import { _formatToRupees } from '../../../Helper/converter';
-import COLOUR from '../../../Theme/colors';
+// import COLOUR from '../../../Theme/colors';
 import { PrimaryButton } from '../Button';
 
 // props

@@ -29,7 +29,7 @@ import { PrimaryButton } from '../../Component/Button';
 import { AboutBasket, Composition } from '../../Component/Others';
 import { Statusbar } from '../../Component/StatusBar';
 import { StackNavigationProp } from '@react-navigation/stack';
-import { AreaChart } from '../../Component/Chart';
+//import { AreaChart } from '../../Component/Chart';
 
 // define types
 type RootStackParamList = {
@@ -133,7 +133,6 @@ const BasketDetail: React.FC<BasketDetailRouteProps> = (props: BasketDetailRoute
 
   useEffect(() => {
     setData(props.route.params?.data);
-    console.log("require('../../../Assets/chart.json')", require('../../../Assets/chart.json'));
   }, []);
 
   // Function - handle tab

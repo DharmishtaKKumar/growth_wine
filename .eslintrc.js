@@ -166,6 +166,7 @@ module.exports = {
           'nominee',
           'str',
           'Uttarakhand',
+          'datasets'
         ],
         skipIfMatch: ['^[-\\w]+/[-\\w.]+$', '^http://[^s]*'],
         minLength: 3,

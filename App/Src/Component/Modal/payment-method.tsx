@@ -7,7 +7,7 @@
  */
 import React, { useState } from 'react';
 import { Image, Modal, Text, TouchableOpacity, View } from 'react-native';
-import { COLORS, CONSTANTS, Styles } from '../../../Theme';
+import { COLORS, Styles } from '../../../Theme';
 import Images from '../../../Assets/Images';
 import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
