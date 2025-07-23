@@ -81,7 +81,7 @@ const CustomDatePicker: React.FC<datePickerProps> = (props: datePickerProps) => 
       </Text>
       <View
         style={[
-          Styles.flexOne,
+          // Styles.flexOne,
           Styles.Height48,
           Styles.borderBottomWidth05,
           Styles.borderBottomColorLightPink,

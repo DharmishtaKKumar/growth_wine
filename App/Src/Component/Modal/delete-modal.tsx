@@ -1,5 +1,13 @@
-import { View, Text, Modal, ImageBackground, TouchableOpacity } from 'react-native';
+/*
+ *   File : delete-bank.jsx
+ *   Author URI : https://evoqins.com
+ *   Description : delete modal
+ *   Integrations : react-native-calendar-picker
+ *   Version : v1.1
+ */
+
 import React from 'react';
+import { View, Text, Modal, ImageBackground, TouchableOpacity } from 'react-native';
 import { PrimaryButton } from '../Button';
 import { Styles } from '../../../Theme';
 
@@ -9,12 +17,13 @@ type DeleteProps = {
   // errorToast: any;
   image: any;
   message: string;
+  cancelLabel: string;
   label: string;
   onProceed: () => void;
   onCancel: () => void;
 };
 
-const DeleteBankModal: React.FC<DeleteProps> = (props: DeleteProps) => {
+const DeleteModal: React.FC<DeleteProps> = (props: DeleteProps) => {
   // Function - handle close
   const _onClose = () => {
     props.onCancel();
@@ -89,7 +98,7 @@ const DeleteBankModal: React.FC<DeleteProps> = (props: DeleteProps) => {
                 loading={false}
                 isDisabled={false}
                 card={false}
-                label={'Cancel'}
+                label={props.cancelLabel}
                 onPress={_onClose}
               />
             </View>
@@ -110,4 +119,4 @@ const DeleteBankModal: React.FC<DeleteProps> = (props: DeleteProps) => {
   );
 };
 
-export default DeleteBankModal;
+export default DeleteModal;

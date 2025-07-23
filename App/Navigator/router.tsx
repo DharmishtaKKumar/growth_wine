@@ -78,7 +78,7 @@ import {
   LinkBankManual,
   LinkBankUpi,
 } from '../Src/Container/KYC';
-import { AddNewBank, BankDetail, ManageBank } from '../Src/Container/Bank';
+import { AddNewBank, BankDetail, ManageBank, MandateList } from '../Src/Container/Bank';
 
 // screen import
 // navigation variable
@@ -514,6 +514,14 @@ function SignIn() {
       <Stack.Screen
         name="add-new-bank"
         component={AddNewBank}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="mandate-list"
+        component={MandateList}
         options={{
           headerShown: false,
           ...TransitionPresets.SlideFromRightIOS,

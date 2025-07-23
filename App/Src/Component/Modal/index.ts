@@ -20,7 +20,10 @@ import SIPDateModal from './sip-date';
 import FundFilterModal from './fund-filter';
 import BiometricLoginModal from './biometric-login';
 import DropDownModal from './drop-down';
-import DeleteBankModal from './delete-bank';
+import DeleteModal from './delete-modal';
+import PauseAutopayModal from './pause-autupay';
+import CreateMandateModal from './create-mandate';
+import PennyDrop from './penny-drop';
 
 export {
   CountryModal,
@@ -37,5 +40,8 @@ export {
   FundFilterModal,
   BiometricLoginModal,
   DropDownModal,
-  DeleteBankModal,
+  DeleteModal,
+  PauseAutopayModal,
+  CreateMandateModal,
+  PennyDrop,
 };

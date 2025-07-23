@@ -9,7 +9,10 @@ type SuccessProps = {
   show: boolean;
   content: string;
   // errorToast: any;
+  fromDate: string;
+  pauseDate: string;
   type: number;
+  btnType: number;
   message: string;
   label: string;
   onPress: () => void;
@@ -46,7 +49,8 @@ const SuccessModal: React.FC<SuccessProps> = (props: SuccessProps) => {
         <View
           style={[
             Styles.Width352,
-            Styles.padding16,
+            Styles.paddingHorizontal16,
+            Styles.paddingVertical4,
             Styles.borderTopLeftRadius24,
             Styles.borderTopRightRadius24,
             Styles.backgroundColorWhite,
@@ -54,7 +58,7 @@ const SuccessModal: React.FC<SuccessProps> = (props: SuccessProps) => {
         >
           <ImageBackground
             source={Images.redeem_success}
-            style={[Styles.Height172, Styles.Width330, Styles.paddingTop16, Styles.alignSelfCenter]}
+            style={[Styles.Height172, Styles.Width340, Styles.paddingTop16, Styles.alignSelfCenter]}
           >
             <TouchableOpacity
               activeOpacity={0.8}
@@ -68,7 +72,7 @@ const SuccessModal: React.FC<SuccessProps> = (props: SuccessProps) => {
             <Text
               style={[
                 Styles.poppinsSemiBold,
-                Styles.fontSize14,
+                Styles.fontSize16,
                 Styles.lineHeight28,
                 Styles.colorBlack,
                 Styles.textAlignCenter,
@@ -77,21 +81,35 @@ const SuccessModal: React.FC<SuccessProps> = (props: SuccessProps) => {
               {props.content}
               {/* Redemption Successful! */}
             </Text>
-            <Text
-              style={[
-                Styles.poppinsRegular,
-                Styles.fontSize12,
-                Styles.colorTextGrey,
-                Styles.textAlignCenter,
-              ]}
-            >
-              {props.message}
-              {/* Your request has been placed. The amount will be credited to your account soon. */}
-            </Text>
+            {props.type == 2 ? (
+              <Text
+                style={[
+                  Styles.poppinsRegular,
+                  Styles.fontSize14,
+                  Styles.colorGraniteGray,
+                  Styles.textAlignCenter,
+                ]}
+              >
+                Mandate paused successfully from{' '}
+                <Text style={[Styles.poppinsSemiBold]}>{props.fromDate}</Text> to{' '}
+                <Text style={[Styles.poppinsSemiBold]}>{props.pauseDate}</Text>
+              </Text>
+            ) : (
+              <Text
+                style={[
+                  Styles.poppinsRegular,
+                  Styles.fontSize14,
+                  Styles.colorGraniteGray,
+                  Styles.textAlignCenter,
+                ]}
+              >
+                {props.message}
+              </Text>
+            )}
           </View>
-          <View>
+          <View style={[Styles.paddingBottom24, Styles.paddingHorizontal16]}>
             <PrimaryButton
-              type={props.type ? props.type : 1}
+              type={props.btnType ? props.btnType : 1}
               loading={false}
               isDisabled={false}
               card={false}
