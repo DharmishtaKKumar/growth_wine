@@ -26,7 +26,7 @@
 export const _formatToRupees = (val: string | number): string => {
   if (val === null || val === undefined) return '';
   if (val === '.') return '0.'; // If empty or ".", return "0."
-  console.log('value entered:: ', val);
+  // console.log('value entered:: ', val);
 
   const amount = val.toString();
   let [integer, decimal] = amount.split('.');
@@ -64,4 +64,29 @@ export const _getAge = (dateString: string): string => {
     age--;
   }
   return age;
+};
+
+// Function to set the suffixes after the date
+export function _getSuffixesDate(day: Number) {
+  if (day == 1 || day == 21) {
+    return 'st';
+  } else if (day == 2 || day == 22) {
+    return 'nd';
+  } else if (day == 3 || day == 23) {
+    return 'rd';
+  } else {
+    return 'th';
+  }
+}
+
+export const _formatAmount = (amount: any) => {
+  if (amount >= 10000000) {
+    return (amount / 10000000).toFixed(2) + ' Cr'; // Crore
+  } else if (amount >= 100000) {
+    return (amount / 100000).toFixed(2) + ' Lakh'; // Lakh
+  } else if (amount >= 1000) {
+    return (amount / 1000).toFixed(2) + ' K'; // Thousand (K)
+  } else {
+    return amount.toString(); // If less than 1000, return the number itself
+  }
 };

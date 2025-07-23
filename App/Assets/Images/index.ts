@@ -72,6 +72,7 @@ const Images = {
   idbi: require('./idbi.png'),
   federal: require('./federal.png'),
   caution: require('./caution.png'),
+  condition: require('./condition.png'),
   // Add more image imports here
 };
 

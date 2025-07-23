@@ -111,13 +111,7 @@ const AmountInput: React.FC<AmountInputProps> = (props: AmountInputProps) => {
         ]}
       >
         <Text
-          style={[
-            Styles.fontSize14,
-            Styles.lineHeight16,
-            Styles.interRegular,
-            Styles.paddingVertical10,
-            Styles.colorBlack,
-          ]}
+          style={[Styles.fontSize14, Styles.lineHeight16, Styles.interRegular, Styles.colorBlack]}
         >
           ₹
         </Text>

@@ -20,6 +20,14 @@ import { CustomNavBar } from '../../Component/Header';
 import { _formatToRupees } from '../../../Helper/converter';
 import { Tabs } from '../../Component/Tabs';
 import { ManageSipCard } from '../../Component/Cards';
+import {
+  EditSipModal,
+  ManageEditSipModal,
+  ProceedCancelledModal,
+  SuccessModal,
+} from '../../Component/Modal';
+import { useNavigation } from '@react-navigation/native';
+import { StackNavigationProp } from '@react-navigation/stack';
 
 const TABS = [
   {
@@ -43,7 +51,7 @@ const ACTIVE_SIP = [
     image: Images.house,
     image_type: 'semi-rectangle',
     amount: 12500,
-    sip_date: '02',
+    sip_date: '22',
   },
   {
     id: 2,
@@ -51,7 +59,7 @@ const ACTIVE_SIP = [
     image: Images.fund_1,
     image_type: 'semi-rectangle',
     amount: 4500,
-    sip_date: '02',
+    sip_date: '12',
   },
   {
     id: 3,
@@ -59,7 +67,7 @@ const ACTIVE_SIP = [
     image: Images.car,
     image_type: 'semi-rectangle',
     amount: 1500,
-    sip_date: '27',
+    sip_date: '23',
   },
   {
     id: 4,
@@ -67,7 +75,7 @@ const ACTIVE_SIP = [
     image: Images.house,
     image_type: 'semi-rectangle',
     amount: 32500,
-    sip_date: '12',
+    sip_date: '02',
   },
 ];
 
@@ -78,7 +86,7 @@ const EXECUTED_SIPS = [
     image: Images.wedding,
     image_type: 'round',
     amount: 1250000,
-    sip_date: '02',
+    sip_date: '14',
     status: 'Completed',
   },
 ];
@@ -91,14 +99,28 @@ const CANCELLED_SIP = [
     image_type: 'round',
     amount: 1250000,
     created_on: 'Nov 16 2024',
-    sip_date: '02',
+    sip_date: '08',
     cancelled_on: 'Jun 16 2025',
   },
 ];
 
+// define types
+type RootStackParamList = {
+  manageEditSipDetail: { data: any };
+};
+
+// define navigation type
+type NavigationType = StackNavigationProp<RootStackParamList>;
+
 export default function ManageSIP(): React.JSX.Element {
+  // useNavigation variable
+  const navigation = useNavigation<NavigationType>();
+
   // useState variables
   const [selectedTabId, setSelectedTabId] = useState<number>(1);
+  const [cancelOrNotModalStatus, setCancelOrNotModalStatus] = useState<boolean>(false);
+  const [successModalStatus, setSuccessModalStatus] = useState<boolean>(false);
+  const [editSipModalStatus, setEditSipModalStatus] = useState<boolean>(false);
 
   // Function - handle tab
   function _handleTabs(id: number) {
@@ -106,8 +128,40 @@ export default function ManageSIP(): React.JSX.Element {
   }
 
   //Function to handle the sip navigation
-  const _handleSipNavigation = () => {
-    console.log('navigation');
+  const _handleSipNavigation = (type: Number) => {
+    if (type == 1) {
+      setCancelOrNotModalStatus(true);
+    } else if (type == 2) {
+      // setEditSipModalStatus(true);
+      navigation.navigate('manage-edit-sip');
+    } else {
+      setCancelOrNotModalStatus(true);
+    }
+  };
+
+  //Function to cancel or not modal handle
+  const _handleCancelOrNot = (type: Number) => {
+    console.log('dnskjcnsd', type);
+
+    if (type == 1) {
+      setCancelOrNotModalStatus(false);
+    } else {
+      setSuccessModalStatus(true);
+      setCancelOrNotModalStatus(false);
+    }
+  };
+  //Function to handle the successModal button
+  const _handleSuccessModalButtons = (type: Number) => {
+    if (type == 1) {
+      setSuccessModalStatus(false);
+    } else {
+      setSuccessModalStatus(false);
+    }
+  };
+
+  //Function to handle edit sip modal close
+  const _handleCloseModal = () => {
+    setEditSipModalStatus(false);
   };
 
   return (
@@ -115,75 +169,76 @@ export default function ManageSIP(): React.JSX.Element {
       <ScrollView
         keyboardShouldPersistTaps={'always'}
         bounces={false}
-        style={[Styles.backgroundColorWhite, Styles.flexOne, Styles.paddingHorizontal16]}
+        style={[Styles.backgroundColorWhite, Styles.flexOne]}
         showsVerticalScrollIndicator={false}
       >
-        <CustomNavBar type={1} navigationEnabled={true} />
+        <View style={[Styles.paddingHorizontal16]}>
+          <CustomNavBar type={1} navigationEnabled={true} />
 
-        <Text
-          style={[
-            Styles.fontSize16,
-            Styles.lineHeight20,
-            Styles.poppinsSemiBold,
-            Styles.colorBlack,
-          ]}
-        >
-          Manage SIP’s
-        </Text>
-
-        <LinearGradient
-          colors={['#0F0F0F', '#251641', '#572FA4']}
-          start={{ x: 0.5, y: 0 }}
-          end={{ x: 0.5, y: 1 }}
-          style={[Styles.flexOne, Styles.borderRadius16, Styles.marginTop16]}
-        >
-          <ImageBackground
-            source={Images.screen_background}
-            style={[Styles.flexOne, Styles.borderRadius16, { overflow: 'hidden' }]}
+          <Text
+            style={[
+              Styles.fontSize16,
+              Styles.lineHeight20,
+              Styles.poppinsSemiBold,
+              Styles.colorBlack,
+            ]}
           >
-            {/* navigation bar */}
-            <View
-              style={[
-                Styles.rowCenter,
-                Styles.paddingVertical20,
-                Styles.paddingHorizontal16,
-                Styles.spaceBetween,
-              ]}
+            Manage SIP’s
+          </Text>
+
+          <LinearGradient
+            colors={['#0F0F0F', '#251641', '#572FA4']}
+            start={{ x: 0.5, y: 0 }}
+            end={{ x: 0.5, y: 1 }}
+            style={[Styles.flexOne, Styles.borderRadius16, Styles.marginTop16]}
+          >
+            <ImageBackground
+              source={Images.screen_background}
+              style={[Styles.flexOne, Styles.borderRadius16, { overflow: 'hidden' }]}
             >
-              <Text
+              {/* navigation bar */}
+              <View
                 style={[
-                  Styles.fontSize14,
-                  Styles.lineHeight24,
-                  Styles.colorWhite,
-                  Styles.poppinsRegular,
+                  Styles.rowCenter,
+                  Styles.paddingVertical20,
+                  Styles.paddingHorizontal16,
+                  Styles.spaceBetween,
                 ]}
               >
-                Monthly SIP
-              </Text>
-              <Text
-                style={[
-                  Styles.fontSize16,
-                  Styles.lineHeight24,
-                  Styles.colorWhite,
-                  Styles.interSemiBold,
-                ]}
-              >
-                ₹
+                <Text
+                  style={[
+                    Styles.fontSize14,
+                    Styles.lineHeight24,
+                    Styles.colorWhite,
+                    Styles.poppinsRegular,
+                  ]}
+                >
+                  Monthly SIP
+                </Text>
                 <Text
                   style={[
                     Styles.fontSize16,
                     Styles.lineHeight24,
                     Styles.colorWhite,
-                    Styles.poppinsSemiBold,
+                    Styles.interSemiBold,
                   ]}
                 >
-                  {_formatToRupees(20000)}
+                  ₹
+                  <Text
+                    style={[
+                      Styles.fontSize16,
+                      Styles.lineHeight24,
+                      Styles.colorWhite,
+                      Styles.poppinsSemiBold,
+                    ]}
+                  >
+                    {_formatToRupees(20000)}
+                  </Text>
                 </Text>
-              </Text>
-            </View>
-          </ImageBackground>
-        </LinearGradient>
-
+              </View>
+            </ImageBackground>
+          </LinearGradient>
+        </View>
         <View style={[Styles.paddingTop16]}>
           <Tabs type={3} data={TABS} selectedId={selectedTabId} onSelect={_handleTabs} />
         </View>
@@ -202,11 +257,11 @@ export default function ManageSIP(): React.JSX.Element {
             renderItem={({ item }) => {
               //   const isLastItem = index === PORTFOLIO_DATA.length - 1;
               return (
-                <View>
+                <View style={[Styles.marginBottom16]}>
                   <ManageSipCard
                     data={item}
                     selected_tab={selectedTabId}
-                    onPress={() => _handleSipNavigation()}
+                    onPress={(type) => _handleSipNavigation(type)}
                   />
                 </View>
               );
@@ -214,6 +269,40 @@ export default function ManageSIP(): React.JSX.Element {
           />
         </View>
       </ScrollView>
+
+      {/* cancel or not sip modal */}
+      {cancelOrNotModalStatus && (
+        <ProceedCancelledModal
+          show={cancelOrNotModalStatus}
+          type={2}
+          content={selectedTabId == 1 ? 'Cancel SIP?' : 'Restart SIP'}
+          message={
+            selectedTabId == 1 ? 'Do you want to cancel the SIP' : 'Do you want to restart the SIP'
+          }
+          onClose={() => _handleCancelOrNot(1)}
+          onPress={() => _handleCancelOrNot(2)}
+        />
+      )}
+
+      {/* Success modal of sip */}
+      {successModalStatus && (
+        <SuccessModal
+          show={successModalStatus}
+          type={2}
+          content={selectedTabId == 1 ? 'SIP Cancelled' : 'SIP Restarted'}
+          message={
+            selectedTabId == 1 ? 'SIP has cancelled successfully' : 'Your SIP has been restarted'
+          }
+          label="Go back"
+          onClose={() => _handleSuccessModalButtons(1)}
+          onPress={() => _handleSuccessModalButtons(2)}
+        />
+      )}
+
+      {/* set edit sip modal */}
+      {editSipModalStatus && (
+        <ManageEditSipModal show={editSipModalStatus} onClose={_handleCloseModal} />
+      )}
     </SafeAreaView>
   );
 }
