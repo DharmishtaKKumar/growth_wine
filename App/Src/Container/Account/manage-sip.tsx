@@ -20,14 +20,10 @@ import { CustomNavBar } from '../../Component/Header';
 import { _formatToRupees } from '../../../Helper/converter';
 import { Tabs } from '../../Component/Tabs';
 import { ManageSipCard } from '../../Component/Cards';
-import {
-  EditSipModal,
-  ManageEditSipModal,
-  ProceedCancelledModal,
-  SuccessModal,
-} from '../../Component/Modal';
+
 import { useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
+import { ProceedCancelledModal, SuccessModal } from '../../Component/Modal';
 
 const TABS = [
   {
@@ -120,7 +116,6 @@ export default function ManageSIP(): React.JSX.Element {
   const [selectedTabId, setSelectedTabId] = useState<number>(1);
   const [cancelOrNotModalStatus, setCancelOrNotModalStatus] = useState<boolean>(false);
   const [successModalStatus, setSuccessModalStatus] = useState<boolean>(false);
-  const [editSipModalStatus, setEditSipModalStatus] = useState<boolean>(false);
 
   // Function - handle tab
   function _handleTabs(id: number) {
@@ -128,11 +123,10 @@ export default function ManageSIP(): React.JSX.Element {
   }
 
   //Function to handle the sip navigation
-  const _handleSipNavigation = (type: Number) => {
+  const _handleSipNavigation = (type: number) => {
     if (type == 1) {
       setCancelOrNotModalStatus(true);
     } else if (type == 2) {
-      // setEditSipModalStatus(true);
       navigation.navigate('manage-edit-sip');
     } else {
       setCancelOrNotModalStatus(true);
@@ -140,9 +134,7 @@ export default function ManageSIP(): React.JSX.Element {
   };
 
   //Function to cancel or not modal handle
-  const _handleCancelOrNot = (type: Number) => {
-    console.log('dnskjcnsd', type);
-
+  const _handleCancelOrNot = (type: number) => {
     if (type == 1) {
       setCancelOrNotModalStatus(false);
     } else {
@@ -151,17 +143,12 @@ export default function ManageSIP(): React.JSX.Element {
     }
   };
   //Function to handle the successModal button
-  const _handleSuccessModalButtons = (type: Number) => {
+  const _handleSuccessModalButtons = (type: number) => {
     if (type == 1) {
       setSuccessModalStatus(false);
     } else {
       setSuccessModalStatus(false);
     }
-  };
-
-  //Function to handle edit sip modal close
-  const _handleCloseModal = () => {
-    setEditSipModalStatus(false);
   };
 
   return (
@@ -297,11 +284,6 @@ export default function ManageSIP(): React.JSX.Element {
           onClose={() => _handleSuccessModalButtons(1)}
           onPress={() => _handleSuccessModalButtons(2)}
         />
-      )}
-
-      {/* set edit sip modal */}
-      {editSipModalStatus && (
-        <ManageEditSipModal show={editSipModalStatus} onClose={_handleCloseModal} />
       )}
     </SafeAreaView>
   );

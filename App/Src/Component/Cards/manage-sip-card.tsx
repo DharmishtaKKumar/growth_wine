@@ -46,7 +46,7 @@ const ManageSipCard: React.FC<ManageSipCardProps> = (props: ManageSipCardProps) 
   const _handleEditSip = () => {};
 
   //Function to handle the restart sip
-  const _handleSipButton = (type: Number) => {
+  const _handleSipButton = (type: number) => {
     props.onPress(type);
   };
 

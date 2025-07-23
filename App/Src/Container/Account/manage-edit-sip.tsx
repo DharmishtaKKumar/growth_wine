@@ -35,7 +35,7 @@ type SetManageEditSipProp = {
 // define navigation type
 type NavigationType = StackNavigationProp<SetManageEditSipProp>;
 
-const ManageEditSip: React.FC<SetManageEditSipProp> = (props: SetManageEditSipProp) => {
+const ManageEditSip: React.FC = () => {
   // useNavigation variable
   const navigation = useNavigation<NavigationType>();
 
@@ -75,7 +75,7 @@ const ManageEditSip: React.FC<SetManageEditSipProp> = (props: SetManageEditSipPr
     setShowOtpModal(true);
   };
 
-  const _handleEdit = (type: Number) => {
+  const _handleEdit = (type: number) => {
     if (type == 1) {
       setSipDateModal(true);
     } else {
@@ -195,7 +195,7 @@ const ManageEditSip: React.FC<SetManageEditSipProp> = (props: SetManageEditSipPr
                     Styles.spaceBetween,
                   ]}
                 >
-                  <View style={[Styles.flelxOne]}>
+                  <View>
                     <Text
                       style={[
                         Styles.fontSize12,
@@ -207,7 +207,7 @@ const ManageEditSip: React.FC<SetManageEditSipProp> = (props: SetManageEditSipPr
                       SIP date
                     </Text>
                   </View>
-                  <View style={[Styles.flelxOne, Styles.row, Styles.alignItemsCenter]}>
+                  <View style={[Styles.row, Styles.alignItemsCenter]}>
                     <Text
                       style={[
                         Styles.fontSize12,
@@ -246,7 +246,7 @@ const ManageEditSip: React.FC<SetManageEditSipProp> = (props: SetManageEditSipPr
                     Styles.spaceBetween,
                   ]}
                 >
-                  <View style={[Styles.flelxOne]}>
+                  <View>
                     <Text
                       style={[
                         Styles.fontSize12,
@@ -258,7 +258,7 @@ const ManageEditSip: React.FC<SetManageEditSipProp> = (props: SetManageEditSipPr
                       SIP amount
                     </Text>
                   </View>
-                  <View style={[Styles.flelxOne, Styles.row, Styles.alignItemsCenter]}>
+                  <View style={[Styles.row, Styles.alignItemsCenter]}>
                     <Text
                       style={[
                         Styles.fontSize12,
@@ -311,7 +311,7 @@ const ManageEditSip: React.FC<SetManageEditSipProp> = (props: SetManageEditSipPr
                         Styles.spaceBetween,
                       ]}
                     >
-                      <View style={[Styles.flelxOne]}>
+                      <View>
                         <Text
                           style={[
                             Styles.fontSize12,
