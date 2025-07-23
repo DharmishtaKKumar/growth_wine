@@ -17,6 +17,9 @@ export default StyleSheet.create({
   activeOpacity: {
     opacity: 0.8,
   },
+  opacity48: {
+    opacity: scaleWidth(48),
+  },
   flexOne: {
     flex: 1,
   },
@@ -537,6 +540,9 @@ export default StyleSheet.create({
   paddingVertical18: {
     paddingVertical: scaleWidth(18),
   },
+  paddingVertical20: {
+    paddingVertical: scaleWidth(20),
+  },
   paddingVertical24: {
     paddingVertical: scaleWidth(24),
   },
@@ -597,6 +603,9 @@ export default StyleSheet.create({
   },
   padding16: {
     padding: scaleWidth(16),
+  },
+  padding24: {
+    padding: scaleWidth(24),
   },
 
   //padding vertical
@@ -915,6 +924,9 @@ export default StyleSheet.create({
   // border color
   borderColorPrimary: {
     borderColor: COLOUR.PRIMARY,
+  },
+  borderColorAmericalSilver: {
+    borderColor: COLOUR.AMERCIAN_SILVER,
   },
   borderColorGreen: {
     borderColor: COLOUR.BORDER_GREEN,
@@ -1338,6 +1350,9 @@ export default StyleSheet.create({
   Height172: {
     height: scaleWidth(172),
   },
+  Height178: {
+    height: scaleWidth(178),
+  },
   Height254: {
     height: scaleWidth(254),
   },
@@ -1689,6 +1704,9 @@ export default StyleSheet.create({
   },
   backgroundColorLight: {
     backgroundColor: COLOUR.LIGHT_BG,
+  },
+  backgroundColorLightishRed: {
+    backgroundColor: COLOUR.LIGHTISH_RED,
   },
   colorGray2: {
     color: COLOUR.GRAY2,

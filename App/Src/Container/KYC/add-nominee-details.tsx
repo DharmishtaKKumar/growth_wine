@@ -5,7 +5,7 @@
  * Version : v1.1
  */
 import React, { useEffect, useRef, useState } from 'react';
-import { View, Text, ScrollView, TouchableOpacity, BackHandler } from 'react-native';
+import { View, Text, ScrollView, TouchableOpacity, BackHandler, Keyboard } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { useNavigation } from '@react-navigation/native';
@@ -497,13 +497,18 @@ const AddNomineeDetails: React.FC = () => {
 
   // Function - handle next
   const _handleNext = () => {
-    _updateNomineeData();
-    if (step < 3) {
-      const new_step = step + 1;
-      setStep(new_step);
-      console.log('nominee data::', nomineeData);
-    } else {
-      navigation.replace('kyc-summary', { step: 4 });
+    const valid = _validation(); // ✅ First validate the inputs
+
+    if (valid) {
+      _updateNomineeData(); // ✅ Only update if data is valid
+
+      if (step < 3) {
+        const new_step = step + 1;
+        setStep(new_step);
+        console.log('nominee data::', nomineeData);
+      } else {
+        navigation.replace('kyc-summary', { step: 4 });
+      }
     }
   };
 
@@ -589,6 +594,64 @@ const AddNomineeDetails: React.FC = () => {
   };
 
   // Function - validation
+  const _validation = () => {
+    const phone_regex = /^[6-9]{1}[0-9]{9}$/;
+    const email_regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (step == 1) {
+      if (nomineeName == null || nomineeName.length == 0) {
+        setNomineeNameError('Please enter nominee name.');
+
+        return false;
+      } else if (relation == null || relation.length == 0) {
+        setRelationError('Please select nominee relation');
+        return false;
+      } else if (dob == null || dob.length == 0) {
+        setDobError('Please enter date of birth.');
+        return false;
+      } else if (allocation == null) {
+        setAllocationError('Please enter allocation.');
+        return false;
+      }
+    } else if (step == 2) {
+      if (nomineeIdentityNumber == null || nomineeIdentityNumber.length == 0) {
+        setNomineeIdentityNumberError('Please enter ID number.');
+        return false;
+      } else if (nomineeDocument == null || nomineeDocument.length == 0) {
+        setNomineeDocumentError('Please add nominee ID proof.');
+        return false;
+      } else if (nomineePhone == null || nomineePhone.length == 0) {
+        setNomineePhoneError('Please enter nominee contact number.');
+        return false;
+      } else if (!phone_regex.test(nomineePhone)) {
+        setNomineePhoneError('Invalid phone number.');
+        return false;
+      } else if (nomineeEmail == null || nomineeEmail.length == 0) {
+        setNomineeEmailError('Please enter nominee email ID.');
+        return false;
+      } else if (!email_regex.test(nomineeEmail)) {
+        setNomineeEmailError('Invalid nominee email ID.');
+        return false;
+      }
+    } else {
+      if (nomineeAddressLineOne == null || nomineeAddressLineOne.length == 0) {
+        setNomineeAddressLineOneError('Please enter nominee address.');
+        return false;
+      } else if (nomineeCountry == null || nomineeCountry.length == 0) {
+        setNomineeCountryError('Please enter country.');
+        return false;
+      } else if (nomineeState == null || nomineeState.length == 0) {
+        setNomineeStateError('Please enter nominee state.');
+        return false;
+      } else if (nomineeCity == null || nomineeCity.length == 0) {
+        setNomineeCityError('Please enter nominee city.');
+        return false;
+      } else if (nomineePincode == null) {
+        setNomineePinCodeError('Please enter nominee pin code.');
+        return false;
+      }
+    }
+    return true;
+  };
 
   return (
     <SafeAreaView style={[Styles.flexGrowOne]} edges={[]}>
@@ -714,7 +777,7 @@ const AddNomineeDetails: React.FC = () => {
                     onBlur={() => _onBlurAnimation()}
                     onFocus={() => _onFocusAnimation('allocation')}
                     autoCompleteType="none"
-                    onSubmitEditing={() => allocationRef.current?.focus()}
+                    onSubmitEditing={() => Keyboard.dismiss()}
                   />
                 </View>
               </View>
@@ -772,7 +835,7 @@ const AddNomineeDetails: React.FC = () => {
                     editable={true}
                     focusId={focusId}
                     secureTextEntry={false}
-                    returnKeyType="next"
+                    returnKeyType="done"
                     maxLength={10}
                     keyboardType="number-pad"
                     autoCapitalize="none"
@@ -859,7 +922,7 @@ const AddNomineeDetails: React.FC = () => {
                   </TouchableOpacity>
                 </View>
 
-                <View style={[Styles.flexOne, Styles.rowSpaceCenter, Styles.marginBottom16]}>
+                <View style={[Styles.flexOne, Styles.rowSpace, Styles.marginBottom16]}>
                   <View style={[Styles.flexOne, Styles.marginRight16]}>
                     <CustomDropDown
                       type={2}
@@ -913,7 +976,7 @@ const AddNomineeDetails: React.FC = () => {
                   </View>
                 </View>
 
-                <View style={[Styles.flexOne, Styles.rowSpaceCenter, Styles.marginBottom16]}>
+                <View style={[Styles.flexOne, Styles.rowSpace, Styles.marginBottom16]}>
                   <View style={[Styles.flexOne, Styles.marginRight16]}>
                     {nomineeCountry != 'India' ? (
                       <CustomTextInput

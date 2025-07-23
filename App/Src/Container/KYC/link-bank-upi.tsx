@@ -4,7 +4,7 @@
  * Integrations :NIL
  * Version : v1.1
  */
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { View, Text, Image, TextInput, Keyboard } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StackNavigationProp } from '@react-navigation/stack';
@@ -31,7 +31,13 @@ const LinkBankUpi: React.FC = () => {
   const upiRef = useRef<TextInput>(null);
   // useState variables
   const [upiId, setUpiId] = useState<string>('');
+  const [upiError, setUpiError] = useState<string>('');
   const [focusId, setFocusId] = useState<string>('');
+
+  // reset error
+  useEffect(() => {
+    setUpiError('');
+  }, [upiId]);
 
   // Function - focus
   const _onFocusAnimation = (val: string) => {
@@ -45,7 +51,19 @@ const LinkBankUpi: React.FC = () => {
 
   // Function - handle link bank
   const _linkBank = () => {
-    navigation.replace('bank-verification');
+    const valid = _validation();
+    if (valid == true) {
+      navigation.replace('bank-verification');
+    }
+  };
+
+  // Function - validation
+  const _validation = () => {
+    if (upiId == null || upiId.length == 0) {
+      setUpiError('Please enter upi ID.');
+      return false;
+    }
+    return true;
   };
   return (
     <SafeAreaView style={[Styles.flexGrowOne]} edges={[]}>
@@ -103,10 +121,10 @@ const LinkBankUpi: React.FC = () => {
               id="upi-id"
               type={2}
               label="Enter UPI ID"
-              isMandatory={false}
+              isMandatory={true}
               value={upiId}
               inputRef={upiRef}
-              error={''}
+              error={upiError}
               placeHolder="Enter UPI ID here"
               editable={true}
               focusId={focusId}

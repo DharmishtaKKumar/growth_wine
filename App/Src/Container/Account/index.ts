@@ -7,5 +7,6 @@
 
 import Profile from './profile';
 import EditPhoneNumber from './edit-phone-number';
+import ManageSIP from './manage-sip';
 
-export { Profile, EditPhoneNumber };
+export { Profile, EditPhoneNumber, ManageSIP };

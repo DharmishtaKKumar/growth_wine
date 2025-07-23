@@ -143,8 +143,6 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
   // useRef variable
   const scrollRef = useRef<ScrollView>(null);
 
-  const navigation = useNavigation();
-
   // useState variables
   const [data, setData] = useState<any>(props.route.params?.data);
   const [selectedTab, setSelectedTab] = useState<number>(1);

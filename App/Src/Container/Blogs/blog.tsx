@@ -319,6 +319,7 @@ const Blogs: React.FC = () => {
         <ScrollView
           keyboardShouldPersistTaps={'always'}
           bounces={false}
+          overScrollMode="never"
           showsVerticalScrollIndicator={false}
         >
           <>
@@ -341,6 +342,7 @@ const Blogs: React.FC = () => {
               horizontal
               showsVerticalScrollIndicator={false}
               showsHorizontalScrollIndicator={false}
+              overScrollMode="never"
             >
               {BLOG_DATA.map((item, index) => {
                 return (

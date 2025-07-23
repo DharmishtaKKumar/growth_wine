@@ -6,6 +6,7 @@ import AddPersonalDetails from './add-personal-details';
 import AddBank from './add-bank';
 import LinkBankUpi from './link-bank-upi';
 import LinkBankManual from './link-bank-manual';
+import BankLoading from './bank-loading';
 import BankVerification from './bank-verification';
 import AddNominee from './add-nominee';
 import AddNomineeDetails from './add-nominee-details';
@@ -20,6 +21,7 @@ export {
   AddBank,
   LinkBankManual,
   LinkBankUpi,
+  BankLoading,
   BankVerification,
   AddNominee,
   AddNomineeDetails,

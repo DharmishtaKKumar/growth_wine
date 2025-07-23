@@ -113,9 +113,12 @@ module.exports = {
           'aadhaar',
           'ifsc',
           'phonepe',
+          'Americal',
           'googlepay',
           'paytm',
           'amazonpay',
+          'Cancelled',
+          'cancelled',
           'dropdown',
           'pincode',
           'Chitradurga',
@@ -166,7 +169,9 @@ module.exports = {
           'nominee',
           'str',
           'Uttarakhand',
-          'datasets'
+          'datasets',
+          'Corress',
+          'idbi'
         ],
         skipIfMatch: ['^[-\\w]+/[-\\w.]+$', '^http://[^s]*'],
         minLength: 3,

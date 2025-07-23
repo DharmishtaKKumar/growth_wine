@@ -63,7 +63,7 @@ import { Webview } from '../Src/Container/Web-view';
 import { FundDetail, FundList } from '../Src/Container/Funds';
 import { BlogBookMark, BlogDetail, Blogs } from '../Src/Container/Blogs';
 import DrawerContent from './Drawer/drawer-content';
-import { EditPhoneNumber, Profile } from '../Src/Container/Other';
+import { EditPhoneNumber, ManageSIP, Profile } from '../Src/Container/Account';
 import {
   AddAddress,
   AddBank,
@@ -78,6 +78,8 @@ import {
   LinkBankManual,
   LinkBankUpi,
 } from '../Src/Container/KYC';
+// import { EditPhoneNumber, Profile } from '../Src/Container/Account';
+import { AddNewBank, BankDetail, ManageBank } from '../Src/Container/Bank';
 
 // screen import
 // navigation variable
@@ -264,14 +266,6 @@ function SignUpStack() {
       <Stack.Screen
         name="risk-growth"
         component={RiskGrowth}
-        options={{
-          headerShown: false,
-          ...TransitionPresets.SlideFromRightIOS,
-        }}
-      />
-      <Stack.Screen
-        name="home"
-        component={Home}
         options={{
           headerShown: false,
           ...TransitionPresets.SlideFromRightIOS,
@@ -497,6 +491,38 @@ function SignIn() {
       <Stack.Screen
         name="edit-phone-number"
         component={EditPhoneNumber}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="manage-bank"
+        component={ManageBank}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="bank-detail"
+        component={BankDetail}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="add-new-bank"
+        component={AddNewBank}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="manage-sip"
+        component={ManageSIP}
         options={{
           headerShown: false,
           ...TransitionPresets.SlideFromRightIOS,

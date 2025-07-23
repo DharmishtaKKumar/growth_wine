@@ -520,6 +520,7 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
         ref={scrollRef}
         keyboardShouldPersistTaps={'always'}
         bounces={false}
+        overScrollMode="never"
         style={[Styles.backgroundColorWhite, Styles.paddingHorizontal16]}
         showsVerticalScrollIndicator={false}
       >
@@ -821,6 +822,7 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
           show={successModalStatus}
           content={'Payment successful'}
           message={'Payment is successfully done'}
+          label="Go back"
           onClose={() => _handleSuccessModalClose()}
           onPress={() => _handleSuccessPrimary()}
         />

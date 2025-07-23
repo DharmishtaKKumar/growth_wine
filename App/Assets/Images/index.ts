@@ -69,6 +69,9 @@ const Images = {
   phonepe: require('./phonepe.png'),
   success: require('./success.png'),
   axis: require('./axis.png'),
+  idbi: require('./idbi.png'),
+  federal: require('./federal.png'),
+  caution: require('./caution.png'),
   // Add more image imports here
 };
 

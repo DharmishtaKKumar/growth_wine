@@ -222,7 +222,7 @@ const AddBank: React.FC = () => {
         <PrimaryButton
           type={1}
           loading={false}
-          isDisabled={false}
+          isDisabled={verifyWithUPI == null}
           card={false}
           label="Add bank account"
           onPress={_handleBank}

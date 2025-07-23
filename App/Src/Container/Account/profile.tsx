@@ -18,7 +18,7 @@ import LinearGradient from 'react-native-linear-gradient';
 import { ScrollView } from 'react-native';
 import { ImageBackground } from 'react-native';
 import Images from '../../../Assets/Images';
-import { Statusbar } from '../../../Src/Component/StatusBar';
+import { Statusbar } from '../../Component/StatusBar';
 import COLOUR from '../../../Theme/colors';
 
 // Define drawer content props object type
@@ -135,6 +135,7 @@ export default function Profile({ navigation }: ProfileContentProps): React.JSX.
         keyboardShouldPersistTaps={'always'}
         bounces={false}
         style={[Styles.backgroundColorWhite, Styles.flexOne]}
+        overScrollMode="never"
         showsVerticalScrollIndicator={false}
       >
         <LinearGradient

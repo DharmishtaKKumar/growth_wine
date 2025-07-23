@@ -22,6 +22,7 @@ const EditPhoneNumber: React.FC = () => {
         ref={scrollRef}
         keyboardShouldPersistTaps={'always'}
         bounces={false}
+        overScrollMode="never"
         style={[Styles.backgroundColorWhite, Styles.paddingHorizontal16]}
         showsVerticalScrollIndicator={false}
       >
