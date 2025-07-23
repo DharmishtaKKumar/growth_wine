@@ -13,6 +13,7 @@ import {
   TouchableOpacity,
   Image,
   Dimensions,
+  ActivityIndicator,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -28,6 +29,7 @@ import { PrimaryButton } from '../../Component/Button';
 import { AboutBasket, Composition } from '../../Component/Others';
 import { Statusbar } from '../../Component/StatusBar';
 import { StackNavigationProp } from '@react-navigation/stack';
+import { AreaChart } from '../../Component/Chart';
 
 // define types
 type RootStackParamList = {
@@ -131,6 +133,7 @@ const BasketDetail: React.FC<BasketDetailRouteProps> = (props: BasketDetailRoute
 
   useEffect(() => {
     setData(props.route.params?.data);
+    console.log("require('../../../Assets/chart.json')", require('../../../Assets/chart.json'));
   }, []);
 
   // Function - handle tab
@@ -176,6 +179,7 @@ const BasketDetail: React.FC<BasketDetailRouteProps> = (props: BasketDetailRoute
             contentContainerStyle={[Styles.flexGrowOne]}
           >
             <TouchableOpacity
+              onPress={() => navigation.goBack()}
               style={[Styles.alignSelfFlexStart, Styles.marginLeft16, Styles.marginTop16]}
             >
               <Icon name="back-arrow" size={scaleWidth(20)} color={COLORS.WHITE} />
@@ -306,7 +310,18 @@ const BasketDetail: React.FC<BasketDetailRouteProps> = (props: BasketDetailRoute
                 <Tabs type={3} data={TAB_DATA} selectedId={selectedTab} onSelect={_handleTab} />
 
                 {selectedTab == 1 ? (
-                  <View>{/* <AreaChart /> */}</View>
+                  <View style={[{ flex: 1, height: 400 }, Styles.center]}>
+                    {/* <AreaChart //data={require('../../../Assets/chart.json').datasets}
+                        chartData={require('../../../Assets/chart.json')}
+                        labels={require('../../../Assets/chart.json').labels}
+                        apiLoading={false}
+                        type={2}
+                        showNav={false}
+                        yAxisValues={[]}
+                        selectedId={1}
+                        onChangeFilter={(item) => null} /> */}
+                    <ActivityIndicator size={'small'} color={COLORS.PRIMARY_COLOR} />
+                  </View>
                 ) : selectedTab == 2 ? (
                   <>
                     {/* Basket Composition */}

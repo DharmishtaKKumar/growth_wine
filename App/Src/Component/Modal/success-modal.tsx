@@ -2,6 +2,7 @@ import { View, Text, Modal, ImageBackground, TouchableOpacity } from 'react-nati
 import React from 'react';
 import Images from '../../../Assets/Images';
 import { PrimaryButton } from '../Button';
+import { Styles } from '../../../Theme';
 
 // Define the type of data object
 type SuccessProps = {

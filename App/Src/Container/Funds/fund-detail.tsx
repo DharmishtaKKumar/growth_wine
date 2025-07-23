@@ -13,6 +13,7 @@ import {
   TouchableOpacity,
   Image,
   Dimensions,
+  ActivityIndicator,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Accordion from 'react-native-collapsible/Accordion';
@@ -141,6 +142,8 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
   const navigation = useNavigation<NavigationType>();
   // useRef variable
   const scrollRef = useRef<ScrollView>(null);
+
+  const navigation = useNavigation();
 
   // useState variables
   const [data, setData] = useState<any>(props.route.params?.data);
@@ -828,7 +831,18 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
               <ScrollView>
                 <Tabs type={3} data={TAB_DATA} selectedId={selectedTab} onSelect={_handleTab} />
                 {selectedTab == 1 ? (
-                  <View>{/* <AreaChart /> */}</View>
+                  <View style={[{ flex: 1, height: 400 }, Styles.center]}>
+                    {/* <AreaChart //data={require('../../../Assets/chart.json').datasets}
+                        chartData={require('../../../Assets/chart.json')}
+                        labels={require('../../../Assets/chart.json').labels}
+                        apiLoading={false}
+                        type={2}
+                        showNav={false}
+                        yAxisValues={[]}
+                        selectedId={1}
+                        onChangeFilter={(item) => null} /> */}
+                    <ActivityIndicator size={'small'} color={COLORS.PRIMARY_COLOR} />
+                  </View>
                 ) : selectedTab == 2 ? (
                   <>
                     {/* Holdings Breakdown */}

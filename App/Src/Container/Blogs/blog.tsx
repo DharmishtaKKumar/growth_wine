@@ -174,6 +174,8 @@ const Blogs: React.FC = () => {
     // navigation.navigate('goal-detail', { data: goal_data });
   };
 
+  const _handleBookMark = () => {};
+
   //Inline component for blog card
   const BlogCards: React.FC<{
     id: number;

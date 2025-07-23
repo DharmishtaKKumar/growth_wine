@@ -316,6 +316,11 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
     }
   };
 
+  const _handleCalendarDate = (date) => {
+    setSipDay(date);
+    setSipDateModal(false);
+  };
+
   //Function to handle the upside-down arrow
   const _handleUpsideDownArrow = () => {
     setIsSlider((prev) => !prev);
@@ -569,46 +574,48 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
                   >
                     {goalData.name}
                   </Text>
-                  <Text
-                    style={[
-                      Styles.fontSize12,
-                      Styles.lineHeight20,
-                      Styles.poppinsRegular,
-                      Styles.colorWhite,
-                    ]}
-                  >
-                    Your goal{' '}
+                  <View style={Styles.marginTop8}>
                     <Text
                       style={[
-                        Styles.fontSize14,
+                        Styles.fontSize12,
                         Styles.lineHeight20,
-                        Styles.interSemiBold,
+                        Styles.poppinsRegular,
                         Styles.colorWhite,
                       ]}
                     >
-                      ₹1.75 Cr.{' '}
+                      Your goal{' '}
                       <Text
                         style={[
-                          Styles.fontSize12,
+                          Styles.fontSize14,
                           Styles.lineHeight20,
-                          Styles.poppinsRegular,
+                          Styles.interSemiBold,
                           Styles.colorWhite,
                         ]}
                       >
-                        in{' '}
+                        ₹1.75 Cr.{' '}
                         <Text
                           style={[
-                            Styles.fontSize14,
+                            Styles.fontSize12,
                             Styles.lineHeight20,
-                            Styles.poppinsSemiBold,
+                            Styles.poppinsRegular,
                             Styles.colorWhite,
                           ]}
                         >
-                          15 years
+                          in{' '}
+                          <Text
+                            style={[
+                              Styles.fontSize14,
+                              Styles.lineHeight20,
+                              Styles.poppinsSemiBold,
+                              Styles.colorWhite,
+                            ]}
+                          >
+                            15 years
+                          </Text>
                         </Text>
                       </Text>
                     </Text>
-                  </Text>
+                  </View>
                 </View>
                 <Image source={goalData.icon} style={[Styles.Height74, Styles.Width100]} />
               </View>
@@ -678,6 +685,7 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
                 onFocus={() => _onFocusAnimation('phone')}
                 onBlur={() => _onBlurAnimation()}
                 onSubmitEditing={() => sipAmountRef.current?.focus()}
+                minSip={'Min SIP ₹500'}
                 onChangeText={(val: number) => {
                   setSIPAmount(Number(val));
                 }}
@@ -764,11 +772,11 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
           <View style={[Styles.paddingTop12, Styles.marginBottom8, Styles.paddingHorizontal16]}>
             <View style={[Styles.row]}>
               <View style={[Styles.flexOne]}>
-                <SipDetail title="First installment" value="47.80%" />
+                <SipDetail title="First installment" value="Today" />
               </View>
               <View style={[Styles.flexOne, Styles.row]}>
                 {/* <SipDetail title="Today" value="03rd of every month" /> */}
-                <SipDetail title="Today" value={`${sipDay}${suffixes} of every month`} />
+                <SipDetail title="Sip date" value={`${sipDay}${suffixes} of every month`} />
                 <TouchableOpacity activeOpacity={0.7} onPress={() => _handleEdit()}>
                   <Text
                     style={[
