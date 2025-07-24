@@ -5,9 +5,9 @@
  * Version : v1.1
  */
 
+import ManageSIP from './manage-sip';
 import Profile from './profile';
 import EditPhoneNumber from './edit-phone-number';
-import ManageSIP from './manage-sip';
 import ManageEditSip from './manage-edit-sip';
 
 export { Profile, EditPhoneNumber, ManageSIP, ManageEditSip };

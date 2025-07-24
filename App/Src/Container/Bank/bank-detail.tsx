@@ -6,7 +6,16 @@
  *   Version : v1.1
  */
 import React, { useEffect, useState } from 'react';
-import { View, Text, StatusBar, ScrollView, FlatList, TouchableOpacity, Image } from 'react-native';
+import {
+  View,
+  Text,
+  StatusBar,
+  ScrollView,
+  FlatList,
+  TouchableOpacity,
+  Image,
+  Keyboard,
+} from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { COLORS, Styles } from '../../../Theme';
 import Images from '../../../Assets/Images';
@@ -15,7 +24,13 @@ import { RouteProp, useNavigation } from '@react-navigation/native';
 import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
 import { PrimaryButton } from '../../Component/Button';
-import { DeleteBankModal, SuccessModal } from '../../Component/Modal';
+import {
+  CreateMandateModal,
+  DeleteModal,
+  PauseAutopayModal,
+  SuccessModal,
+  VerifyOtpModal,
+} from '../../Component/Modal';
 
 const ACTIVE_MANDATES = [
   {
@@ -29,8 +44,7 @@ const ACTIVE_MANDATES = [
 
 // define types
 type RootStackParamList = {
-  'bank-detail': { data: any };
-  'add-new-bank': undefined;
+  'mandate-list': undefined;
 };
 
 // define navigation type
@@ -52,8 +66,20 @@ const BankDetail: React.FC<BankRouteProps> = (props: BankRouteProps) => {
   const [bankDetail, setBankDetail] = useState<any>({});
   const [setAsPrimary, setSetAsPrimary] = useState<boolean>(false);
   const [showDeleteBank, setShowDeleteBank] = useState<boolean>(false);
-  const [deleteSuccessModal, setDeleteSuccessModal] = useState<boolean>(false);
+  const [deleteBankSuccessModal, setDeleteBankSuccessModal] = useState<boolean>(false);
+  const [showDeleteMandate, setShowDeleteMandate] = useState<boolean>(false);
+  const [deleteMandateSuccessModal, setDeleteMandateSuccessModal] = useState<boolean>(false);
   const [showPrimarySuccess, setShowPrimarySuccess] = useState<boolean>(false);
+  const [showPauseAutoPay, setShowPauseAutoPay] = useState<boolean>(false);
+  const [fromDate, setFromDate] = useState<string>('');
+  const [pauseDate, setPauseDate] = useState<string>('');
+  const [showPauseSuccessModal, setShowPauseSuccessModal] = useState<boolean>(false);
+  const [increaseLimit, setIncreaseLimit] = useState<boolean>(false);
+  const [createMandateModal, setCreateMandateModal] = useState<boolean>(false);
+  const [showOtpModal, setShowOtpModal] = useState<boolean>(false);
+  const [invalidOtp, setInvalidOtp] = useState<boolean>(false);
+  const [showLimitSuccess, setShowLimitSuccess] = useState<boolean>(false);
+  const [showMandateCreateSuccess, setShowMandateCreateSuccess] = useState<boolean>(false);
 
   useEffect(() => {
     if (props.route.params?.data) {
@@ -75,29 +101,105 @@ const BankDetail: React.FC<BankRouteProps> = (props: BankRouteProps) => {
   };
 
   // Function - handle delete
-  const _handleDeleteBank = () => {
-    setShowDeleteBank(true);
+  const _handleDelete = (type: number) => {
+    if (type == 1) {
+      setShowDeleteBank(true);
+    } else if (type == 2) {
+      setShowDeleteMandate(true);
+    }
+  };
+
+  // Function - handle pause auto pay
+  const _handlePauseAutoPay = () => {
+    setShowPauseAutoPay(true);
+  };
+
+  // Function - handle increase limit
+  const _handleIncreaseLimit = () => {
+    setIncreaseLimit(true);
+    setCreateMandateModal(true);
+  };
+
+  // handle add new mandate
+  const _handleAddNewMandate = () => {
+    setIncreaseLimit(false);
+    setCreateMandateModal(true);
+  };
+
+  // Function - handle mandate continue
+  const _handleContinueMandate = () => {
+    setCreateMandateModal(false);
+    setShowOtpModal(true);
+  };
+
+  // Function - handle otp
+  const _handleOtp = () => {
+    Keyboard.dismiss();
+    setInvalidOtp(false);
+    setShowOtpModal(false);
+    if (increaseLimit == true) {
+      setShowLimitSuccess(true);
+    } else {
+      setShowMandateCreateSuccess(true);
+    }
+  };
+
+  // Function - close create mandate modal
+  const _handleCloseCreateMandateModal = () => {
+    setCreateMandateModal(false);
+  };
+
+  // Function - handle view details
+  const _handleViewDetails = () => {
+    setDeleteMandateSuccessModal(false);
+    setShowPauseSuccessModal(false);
+    setShowLimitSuccess(false);
+    setShowMandateCreateSuccess(false);
+    navigation.navigate('mandate-list');
+  };
+
+  // Function - handle cancel
+  const _handleCancel = (type: number) => {
+    if (type == 1) {
+      setShowDeleteBank(false);
+    } else if (type == 2) {
+      setDeleteBankSuccessModal(false);
+    } else if (type == 3) {
+      setShowPrimarySuccess(false);
+    } else if (type == 4) {
+      setShowDeleteMandate(false);
+    } else if (type == 5) {
+      setDeleteMandateSuccessModal(false);
+    } else if (type == 6) {
+      setShowPauseAutoPay(false);
+    } else if (type == 7) {
+      setShowPauseSuccessModal(false);
+    } else if (type == 8) {
+      setShowLimitSuccess(false);
+    } else if (type == 9) {
+      setShowMandateCreateSuccess(false);
+    }
   };
 
   // Function - delete bank
   const _deleteBank = () => {
     setShowDeleteBank(false);
-    setDeleteSuccessModal(true);
+    setDeleteBankSuccessModal(true);
   };
 
-  // Function - handle cancel
-  const _handleCancel = (id: number) => {
-    if (id == 1) {
-      setShowDeleteBank(false);
-    } else if (id == 2) {
-      setDeleteSuccessModal(false);
-    } else {
-      setShowPrimarySuccess(false);
-    }
+  // Function - delete mandate
+  const _deleteMandate = () => {
+    setShowDeleteMandate(false);
+    setDeleteMandateSuccessModal(true);
   };
 
-  // Function - handle add new mandate
-  const _addNewMandate = () => {};
+  // Function - pause auto pay
+  const _pauseAutopay = (from: string, pause: string) => {
+    setFromDate(from);
+    setPauseDate(pause);
+    setShowPauseAutoPay(false);
+    setShowPauseSuccessModal(true);
+  };
 
   // COMPONENT - active Mandate Card
   const ActiveMandateCard = (props: any) => {
@@ -218,6 +320,7 @@ const BankDetail: React.FC<BankRouteProps> = (props: BankRouteProps) => {
                 Styles.center,
                 Styles.borderRadius12,
               ]}
+              onPress={() => props.onPauseAutopay()}
             >
               <Icon name="pause" size={scaleWidth(14)} color={COLORS.PRIMARY} />
             </TouchableOpacity>
@@ -231,6 +334,7 @@ const BankDetail: React.FC<BankRouteProps> = (props: BankRouteProps) => {
                 Styles.center,
                 Styles.borderRadius12,
               ]}
+              onPress={() => props.onDelete()}
             >
               <Icon name="delete" size={scaleWidth(12)} color={COLORS.ERROR_RED} />
             </TouchableOpacity>
@@ -244,6 +348,7 @@ const BankDetail: React.FC<BankRouteProps> = (props: BankRouteProps) => {
               Styles.center,
               Styles.borderRadius12,
             ]}
+            onPress={() => props.increaseLimit()}
           >
             <Text
               style={[
@@ -296,7 +401,7 @@ const BankDetail: React.FC<BankRouteProps> = (props: BankRouteProps) => {
           <TouchableOpacity
             activeOpacity={0.8}
             hitSlop={{ right: 10, left: 10, bottom: 10, top: 10 }}
-            onPress={_handleDeleteBank}
+            onPress={() => _handleDelete(1)}
           >
             <Icon name={'delete'} size={scaleWidth(18)} color={COLORS.ERROR_RED} />
           </TouchableOpacity>
@@ -470,7 +575,12 @@ const BankDetail: React.FC<BankRouteProps> = (props: BankRouteProps) => {
           renderItem={({ item }) => {
             return (
               <View style={[Styles.marginBottom16]}>
-                <ActiveMandateCard data={item} />
+                <ActiveMandateCard
+                  data={item}
+                  onDelete={() => _handleDelete(2)}
+                  onPauseAutopay={_handlePauseAutoPay}
+                  increaseLimit={_handleIncreaseLimit}
+                />
               </View>
             );
           }}
@@ -482,28 +592,29 @@ const BankDetail: React.FC<BankRouteProps> = (props: BankRouteProps) => {
             isDisabled={false}
             card={false}
             label="Add new mandate"
-            onPress={_addNewMandate}
+            onPress={_handleAddNewMandate}
           />
         </View>
       </ScrollView>
 
       {/* delete bank modal */}
       {showDeleteBank && (
-        <DeleteBankModal
+        <DeleteModal
           show={showDeleteBank}
           image={Images.caution}
           message="This action will remove the bank account. Do you want to continue?"
-          onProceed={_deleteBank}
+          cancelLabel="Cancel"
           label="Proceed"
           onCancel={() => _handleCancel(1)}
+          onProceed={_deleteBank}
         />
       )}
 
       {/* delete success modal */}
-      {deleteSuccessModal && (
+      {deleteBankSuccessModal && (
         <SuccessModal
-          show={deleteSuccessModal}
-          type={2}
+          show={deleteBankSuccessModal}
+          btnType={2}
           content={'Bank Account Removed'}
           message={'Your bank account has been removed successfully.'}
           label="Go back"
@@ -512,16 +623,118 @@ const BankDetail: React.FC<BankRouteProps> = (props: BankRouteProps) => {
         />
       )}
 
+      {/* delete mandate modal */}
+      {showDeleteMandate && (
+        <DeleteModal
+          show={showDeleteMandate}
+          image={Images.caution_2}
+          message="This action will remove the nominee mandate. Do you want to continue?"
+          cancelLabel="Cancel"
+          label="Proceed"
+          onCancel={() => _handleCancel(4)}
+          onProceed={_deleteMandate}
+        />
+      )}
+
+      {/* delete mandate success modal */}
+      {deleteMandateSuccessModal && (
+        <SuccessModal
+          show={deleteMandateSuccessModal}
+          btnType={1}
+          content={'Mandate Removed'}
+          message={'Your payment mandate has been deleted successfully.'}
+          label="View details"
+          onClose={() => _handleCancel(5)}
+          onPress={_handleViewDetails}
+        />
+      )}
+
       {/* primary success modal */}
       {showPrimarySuccess && (
         <SuccessModal
           show={showPrimarySuccess}
-          type={2}
+          btnType={2}
           content={'Primary Account Updated'}
           message={'Federal Bank - 6542 has been set as your primary bank account.'}
           label="Go back"
           onClose={() => _handleCancel(3)}
           onPress={() => _handleCancel(3)}
+        />
+      )}
+
+      {/* pause auto pay modal */}
+      {showPauseAutoPay && (
+        <PauseAutopayModal
+          show={showPauseAutoPay}
+          from={fromDate}
+          pause={pauseDate}
+          onCancel={() => _handleCancel(6)}
+          onPause={_pauseAutopay}
+        />
+      )}
+
+      {/* pause auto pay success modal */}
+      {showPauseSuccessModal && (
+        <SuccessModal
+          show={showPauseSuccessModal}
+          btnType={1}
+          type={2}
+          content={'Mandate Paused'}
+          fromDate={fromDate}
+          pauseDate={pauseDate}
+          label="View details"
+          onClose={() => _handleCancel(7)}
+          onPress={_handleViewDetails}
+        />
+      )}
+
+      {/* create mandate modal */}
+      {createMandateModal == true && (
+        <CreateMandateModal
+          show={createMandateModal}
+          title={'Select mandate amount up to'}
+          loading={false}
+          onClose={_handleCloseCreateMandateModal}
+          onSelection={_handleContinueMandate}
+        />
+      )}
+
+      {showOtpModal == true && (
+        <VerifyOtpModal
+          type={2}
+          show={showOtpModal}
+          title="OTP verification"
+          description="A 4-digit OTP has been sent to +91 92883 38882, Please enter it below to start importing your funds."
+          invalidOtp={invalidOtp}
+          loader={false}
+          onPress={_handleOtp}
+          onClose={() => setShowOtpModal(false)}
+        />
+      )}
+
+      {/* limit success modal */}
+      {showLimitSuccess && (
+        <SuccessModal
+          show={showLimitSuccess}
+          btnType={1}
+          content={'Limit Updated'}
+          message={'Your mandate limit has been updated as requested.'}
+          label="View details"
+          onClose={() => _handleCancel(8)}
+          onPress={_handleViewDetails}
+        />
+      )}
+
+      {/* mandate create success modal */}
+      {showMandateCreateSuccess && (
+        <SuccessModal
+          show={showMandateCreateSuccess}
+          btnType={1}
+          content={'Mandate Created'}
+          message={'Your payment mandate has been set up successfully and is ready to use.'}
+          label="View details"
+          onClose={() => _handleCancel(9)}
+          onPress={_handleViewDetails}
         />
       )}
     </SafeAreaView>

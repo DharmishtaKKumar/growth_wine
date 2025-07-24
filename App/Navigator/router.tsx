@@ -78,8 +78,7 @@ import {
   LinkBankManual,
   LinkBankUpi,
 } from '../Src/Container/KYC';
-// import { EditPhoneNumber, Profile } from '../Src/Container/Account';
-import { AddNewBank, BankDetail, ManageBank } from '../Src/Container/Bank';
+// import { AddNewBank, BankDetail, ManageBank, MandateList } from '../Src/Container/Bank';
 import { COLORS } from '../Theme';
 
 // screen import
@@ -516,6 +515,14 @@ function SignIn() {
       <Stack.Screen
         name="add-new-bank"
         component={AddNewBank}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="mandate-list"
+        component={MandateList}
         options={{
           headerShown: false,
           ...TransitionPresets.SlideFromRightIOS,

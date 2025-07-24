@@ -6,13 +6,15 @@
  *   Version : v1.1
  */
 
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { View, Text, Image } from 'react-native';
 import MultiSlider from '@ptomasroos/react-native-multi-slider';
 
 // manual imports
-import { Styles } from '../../../Theme';
+import { COLORS, Styles } from '../../../Theme';
 import Images from '../../../Assets/Images';
+import { _formatAmount, _formatToRupees } from '../../../Helper/converter';
+import { TextInput } from 'react-native';
 // import { _amountInWords } from "../../../Helper/converter";
 
 // Define slider props data object
@@ -31,6 +33,13 @@ type SliderProps = {
 };
 
 export default function Slider(props: SliderProps): React.JSX.Element {
+  const [inputValue, setInputValue] = useState(String(props.values));
+  const [focusId, setFocusId] = useState<string>('');
+
+  useEffect(() => {
+    setInputValue(String(props.values));
+  }, [props.values]);
+
   useEffect(() => {
     console.log('max value ::=>', props.max);
   }, [props.max]);
@@ -40,19 +49,57 @@ export default function Slider(props: SliderProps): React.JSX.Element {
     props.onValuesChange(data[0]);
   };
 
+  // Function - handle on change text
+  const _handleOnChangeText = (val: any) => {
+    console.log(inputValue);
+    console.log('value in the input:', val);
+    let new_val = val?.toString().replace(/[^0-9.]/g, '') ?? ''; // remove special characters
+    new_val = new_val?.replace(/^0+/, '') ?? ''; // remove leading zeros
+
+    // Ensure only one decimal point
+    const decimal_matches = new_val.match(/\./g);
+    if (decimal_matches && decimal_matches.length > 1) {
+      new_val = new_val.slice(0, new_val.lastIndexOf('.'));
+    }
+
+    if (val === '') {
+      setInputValue('');
+      props.onValuesChange(0); // empty input => treat as 0
+    } else if (val === '.') {
+      setInputValue('0.');
+      props.onValuesChange(0); // optional: treat as 0
+    } else {
+      setInputValue(new_val);
+      const parsed = parseFloat(new_val);
+      if (!isNaN(parsed)) {
+        props.onValuesChange(parsed);
+      }
+    }
+  };
+
+  // Function - on focus
+  const _onFocusAnimation = (val: string) => {
+    console.log(focusId);
+    setFocusId(val);
+  };
+
+  const _onBlurAnimation = () => {
+    setFocusId('');
+  };
+
   // custom marker of slider
   const CustomMarker = () => {
     return (
       <View
         style={[
-          Styles.Height20,
-          Styles.Width20,
+          props.type == 4 ? Styles.Height40 : Styles.Height20,
+          props.type == 4 ? Styles.Width40 : Styles.Width20,
           Styles.marginLeft10,
           props.max == props.values && Styles.marginRight24,
         ]}
       >
         <Image
-          source={Images.slider_marker}
+          source={props.type == 4 ? Images.slider_marker_2 : Images.slider_marker}
           // defaultSource={require('../../../Assets/images/knob.png')}
           style={[{ height: '100%', width: '100%' }]}
           resizeMode="contain"
@@ -63,48 +110,105 @@ export default function Slider(props: SliderProps): React.JSX.Element {
 
   return (
     <>
-      <View style={[props.type == 1 && [Styles.row, Styles.spaceBetween, Styles.rowCenter]]}>
-        <Text
-          style={[Styles.fontSize12, Styles.lineHeight16, Styles.poppinsRegular, Styles.colorBlack]}
-        >
-          {props.title}
-          {props.isMandatory && <Text style={[Styles.colorErrorRed]}> *</Text>}
-        </Text>
+      {props.type != 4 ? (
+        <View style={[props.type == 1 && [Styles.row, Styles.spaceBetween, Styles.rowCenter]]}>
+          <Text
+            style={[
+              Styles.fontSize12,
+              Styles.lineHeight16,
+              Styles.poppinsRegular,
+              Styles.colorBlack,
+            ]}
+          >
+            {props.title}
+            {props.isMandatory && <Text style={[Styles.colorErrorRed]}> *</Text>}
+          </Text>
+          <View
+            style={[
+              Styles.row,
+              props.type == 2 ? Styles.Width294 : Styles.Width114,
+              Styles.spaceBetween,
+              Styles.borderWidth1,
+              Styles.borderRadius8,
+              Styles.borderColorGrey,
+              props.type == 2 && Styles.backgroundColorWhite,
+              Styles.padding8,
+            ]}
+          >
+            <Text
+              style={[
+                Styles.fontSize12,
+                Styles.lineHeight16,
+                props.type == 1 ? Styles.poppinsSemiBold : Styles.poppinsRegular,
+                props.type == 1 ? Styles.colorBlack : Styles.colorLightGrey,
+              ]}
+            >
+              {props.values}
+            </Text>
+            <Text
+              style={[
+                Styles.fontSize12,
+                Styles.lineHeight16,
+                Styles.poppinsMedium,
+                Styles.colorBlack,
+              ]}
+            >
+              {props.valueType == 'year' ? (props.values <= 1 ? 'year' : 'years') : '%'}
+            </Text>
+          </View>
+        </View>
+      ) : (
         <View
           style={[
-            Styles.row,
-            props.type == 2 ? Styles.Width294 : Styles.Width114,
-            Styles.spaceBetween,
-            Styles.borderWidth1,
-            Styles.borderRadius8,
-            Styles.borderColorGrey,
-            props.type == 2 && Styles.backgroundColorWhite,
-            Styles.padding8,
+            Styles.alignSelfCenter,
+            Styles.Height48,
+            Styles.borderBottomWidth1,
+            Styles.borderBottomColorLightPink,
+            Styles.center,
+            Styles.paddingHorizontal8,
+            Styles.marginBottom24,
+            Styles.rowCenter,
           ]}
         >
           <Text
             style={[
-              Styles.fontSize12,
-              Styles.lineHeight16,
-              props.type == 1 ? Styles.poppinsSemiBold : Styles.poppinsRegular,
-              props.type == 1 ? Styles.colorBlack : Styles.colorLightGrey,
+              Styles.interMedium,
+              Styles.fontSize20,
+              Styles.lineHeight22,
+              Styles.colorPureBlack,
             ]}
           >
-            {props.values}
+            ₹
           </Text>
-          <Text
+          <TextInput
             style={[
-              Styles.fontSize12,
-              Styles.lineHeight16,
               Styles.poppinsMedium,
-              Styles.colorBlack,
+              Styles.fontSize20,
+              Styles.lineHeight22,
+              Styles.colorPureBlack,
             ]}
-          >
-            {props.valueType == 'year' ? (props.values <= 1 ? 'year' : 'years') : '%'}
-          </Text>
+            id="value"
+            value={_formatToRupees(inputValue)}
+            placeholder={'0'}
+            returnKeyType="done"
+            editable={true}
+            autoCorrect={false}
+            spellCheck={false}
+            allowFontScaling={false}
+            secureTextEntry={false}
+            keyboardType="number-pad"
+            onFocus={() => _onFocusAnimation('value')}
+            onBlur={_onBlurAnimation}
+            maxLength={20}
+            onChangeText={_handleOnChangeText}
+            placeholderTextColor={COLORS.LIGHT_GREY}
+            selectionColor={COLORS.LIGHT_GREY}
+            cursorColor={COLORS.PRIMARY_COLOR}
+          />
         </View>
-      </View>
-      <View style={[]}>
+      )}
+
+      <View style={[Styles.alignSelfCenter]}>
         <MultiSlider
           min={props.min}
           max={props.max}
@@ -113,12 +217,14 @@ export default function Slider(props: SliderProps): React.JSX.Element {
           allowOverlap={true}
           isMarkersSeparated={false}
           trackStyle={[Styles.borderRadius4, Styles.Height4]}
-          selectedStyle={[Styles.backgroundPrimaryColor]}
+          selectedStyle={[
+            props.type == 4 ? Styles.backgroundColorLavender : Styles.backgroundPrimaryColor,
+          ]}
           unselectedStyle={[Styles.backgroundColorMagnolia]}
           step={props.step}
-          markerOffsetY={8.5}
+          markerOffsetY={9}
           containerStyle={[Styles.Height33]}
-          markerContainerStyle={[Styles.Height32, Styles.Width40]}
+          markerContainerStyle={[Styles.Height32]}
           customMarker={CustomMarker}
           onValuesChange={_handleSlider}
         />
@@ -132,7 +238,11 @@ export default function Slider(props: SliderProps): React.JSX.Element {
               Styles.colorBlack,
             ]}
           >
-            {props.min} {props.valueType == 'year' ? (props.min == 1 ? 'yr' : ' yrs') : '%'}
+            {props.type === 4
+              ? _formatAmount(props.min)
+              : `${props.min} ${
+                  props.valueType === 'year' ? (props.min === 1 ? 'yr' : 'yrs') : '%'
+                }`}
           </Text>
           <Text
             style={[
@@ -142,7 +252,11 @@ export default function Slider(props: SliderProps): React.JSX.Element {
               Styles.colorBlack,
             ]}
           >
-            {props.max} {props.valueType == 'year' ? (props.max == 1 ? 'yr' : 'yrs') : '%'}
+            {props.type === 4
+              ? _formatAmount(props.max)
+              : `${props.max} ${
+                  props.valueType === 'year' ? (props.max === 1 ? 'yr' : 'yrs') : '%'
+                }`}
           </Text>
         </View>
         {props.error && (

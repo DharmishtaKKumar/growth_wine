@@ -14,6 +14,17 @@ import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
 import { PrimaryButton } from '../../Component/Button';
 import { CustomTextInput, RadioGroup } from '../../Component/FormElements';
+import { PennyDrop, SuccessModal } from '../../Component/Modal';
+import { StackNavigationProp } from '@react-navigation/stack';
+import { useNavigation } from '@react-navigation/native';
+
+// define types
+type RootStackParamList = {
+  'manage-bank': undefined;
+};
+
+// define navigation type
+type NavigationType = StackNavigationProp<RootStackParamList>;
 
 const ACCOUNT_TYPES = [
   {
@@ -27,6 +38,9 @@ const ACCOUNT_TYPES = [
 ];
 
 const AddNewBank: React.FC = () => {
+  // useNavigation variable
+  const navigation = useNavigation<NavigationType>();
+
   // useRef variables
   const accountNumberRef = useRef<TextInput | null>(null);
   const nameRef = useRef<TextInput | null>(null);
@@ -42,6 +56,8 @@ const AddNewBank: React.FC = () => {
   const [ifscCodeError, setIfscCodeError] = useState<string>('');
   const [setAsPrimary, setSetAsPrimary] = useState<boolean>(false);
   const [focusId, setFocusId] = useState<string>('');
+  const [showPennyDrop, setShowPennyDrop] = useState<boolean>(false);
+  const [showSuccessModal, setShowSuccessModal] = useState<boolean>(false);
 
   // reset errors
   useEffect(() => {
@@ -79,9 +95,19 @@ const AddNewBank: React.FC = () => {
   // Function - handle verify
   const _handleVerify = () => {
     const valid = _validation();
-    if (valid == true) {
-      console.log('bank account added');
+    if (valid === true) {
+      setShowPennyDrop(true);
+      setTimeout(() => {
+        setShowPennyDrop(false);
+        setShowSuccessModal(true);
+      }, 1000);
     }
+  };
+
+  // Function - handle view details
+  const _handleViewDetails = () => {
+    setShowSuccessModal(false);
+    navigation.navigate('manage-bank');
   };
 
   // Function - validation
@@ -257,6 +283,19 @@ const AddNewBank: React.FC = () => {
           onPress={_handleVerify}
         />
       </ScrollView>
+      {showPennyDrop && <PennyDrop show={showPennyDrop} onClose={() => setShowPennyDrop(false)} />}
+
+      {showSuccessModal && (
+        <SuccessModal
+          show={showSuccessModal}
+          btnType={1}
+          content={'Mandate Created'}
+          message={'Your payment mandate has been set up successfully and is ready to use.'}
+          label="View Details"
+          onClose={() => setShowSuccessModal(false)}
+          onPress={_handleViewDetails}
+        />
+      )}
     </SafeAreaView>
   );
 };
