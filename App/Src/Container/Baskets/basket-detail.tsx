@@ -321,7 +321,7 @@ const BasketDetail: React.FC<BasketDetailRouteProps> = (props: BasketDetailRoute
                         selectedId={1}
                         onChangeFilter={(item) => null} /> */}
                     {/* <ActivityIndicator size={'small'} color={COLORS.PRIMARY_COLOR} /> */}
-                    <AreaChart />
+                    <AreaChart type={1} />
                   </View>
                 ) : selectedTab == 2 ? (
                   <>

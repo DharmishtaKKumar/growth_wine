@@ -215,7 +215,7 @@ const Onboarding: React.FC = () => {
             {/* get started button */}
             <PrimaryButton
               type={1}
-              label={'Get Started'}
+              label={'Get started'}
               isDisabled={false}
               loading={false}
               card={false}

@@ -4,6 +4,11 @@ import { LineChart } from 'react-native-gifted-charts';
 import { COLORS, Styles } from '../../../Theme';
 import { scaleWidth } from '../../../Helper/responsive';
 
+// props
+type AreaChartProps = {
+  type: number;
+};
+
 const portfolioData = [
   { value: 4000 },
   { value: 6700 },
@@ -22,7 +27,7 @@ const niftyData = [
   { value: 8000 },
 ];
 
-const DualLineChart: React.FC = () => {
+const DualLineChart: React.FC<AreaChartProps> = (props: AreaChartProps) => {
   const [selectedRange, setSelectedRange] = useState('3Y');
 
   return (
@@ -75,7 +80,7 @@ const DualLineChart: React.FC = () => {
         data2={niftyData}
         height={scaleWidth(180)}
         areaChart
-        curved
+        curved={props.type == 1 ? true : false}
         color={COLORS.PRIMARY}
         color2={COLORS.MACARONI}
         startFillColor="#ded5f33b"
@@ -89,6 +94,47 @@ const DualLineChart: React.FC = () => {
         dataPointsColor={COLORS.PRIMARY}
         dataPointsColor2={COLORS.MACARONI}
         spacing={55}
+        pointerConfig={{
+          pointerStripHeight: scaleWidth(200),
+          pointerStripColor: props.type == 1 ? '#04B488' : '#D9D9D9',
+          pointerStripWidth: props.type == 1 ? 2 : 1,
+          pointerColor: COLORS.PRIMARY,
+          radius: 6,
+          pointer1Color: COLORS.PRIMARY,
+          pointer2Color: COLORS.MACARONI,
+          pointerLabelWidth: 100,
+          pointerLabelHeight: 50,
+          activatePointersOnLongPress: false,
+          showPointerStrip: true,
+          showPointer: true,
+          showPointerInitially: true,
+          persistPointer: true,
+          initialPointerIndex: 2,
+          pointerLabelComponent: (items: any) => {
+            const [item1, item2] = items; // item1 for portfolioData, item2 for niftyData
+            return (
+              <View
+                style={{
+                  backgroundColor: '#fff',
+                  borderRadius: 6,
+                  padding: 6,
+                  elevation: 4,
+                  shadowColor: '#000',
+                  shadowOffset: { width: 0, height: 1 },
+                  shadowOpacity: 0.2,
+                  shadowRadius: 2,
+                }}
+              >
+                <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.colorBlack]}>
+                  Portfolio: ₹{item1?.value ?? '--'}
+                </Text>
+                <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.colorBlack]}>
+                  Nifty 50: ₹{item2?.value ?? '--'}
+                </Text>
+              </View>
+            );
+          },
+        }}
         initialSpacing={scaleWidth(4)}
         endSpacing={0}
         adjustToWidth

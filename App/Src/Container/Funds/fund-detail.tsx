@@ -13,7 +13,7 @@ import {
   TouchableOpacity,
   Image,
   Dimensions,
-  ActivityIndicator,
+  // ActivityIndicator,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Accordion from 'react-native-collapsible/Accordion';
@@ -30,6 +30,7 @@ import { Composition } from '../../Component/Others';
 import { Statusbar } from '../../Component/StatusBar';
 import { FundCalculator } from '../../Component/Calculators';
 import { StackNavigationProp } from '@react-navigation/stack';
+import { AreaChart } from '../../Component/Chart';
 
 const TAB_DATA = [
   {
@@ -829,7 +830,7 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
               <ScrollView>
                 <Tabs type={3} data={TAB_DATA} selectedId={selectedTab} onSelect={_handleTab} />
                 {selectedTab == 1 ? (
-                  <View style={[{ flex: 1, height: 400 }, Styles.center]}>
+                  <View style={[Styles.padding16]}>
                     {/* <AreaChart //data={require('../../../Assets/chart.json').datasets}
                         chartData={require('../../../Assets/chart.json')}
                         labels={require('../../../Assets/chart.json').labels}
@@ -839,7 +840,8 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
                         yAxisValues={[]}
                         selectedId={1}
                         onChangeFilter={(item) => null} /> */}
-                    <ActivityIndicator size={'small'} color={COLORS.PRIMARY_COLOR} />
+                    <AreaChart type={2} />
+                    {/* <ActivityIndicator size={'small'} color={COLORS.PRIMARY_COLOR} /> */}
                   </View>
                 ) : selectedTab == 2 ? (
                   <>
