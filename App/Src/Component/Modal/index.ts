@@ -21,6 +21,7 @@ import FundFilterModal from './fund-filter';
 import BiometricLoginModal from './biometric-login';
 import DropDownModal from './drop-down';
 import DeleteBankModal from './delete-bank';
+import ProceedCancelledModal from './proceed-cancel';
 
 export {
   CountryModal,
@@ -38,4 +39,5 @@ export {
   BiometricLoginModal,
   DropDownModal,
   DeleteBankModal,
+  ProceedCancelledModal,
 };
