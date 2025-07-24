@@ -63,7 +63,14 @@ import { Webview } from '../Src/Container/Web-view';
 import { FundDetail, FundList } from '../Src/Container/Funds';
 import { BlogBookMark, BlogDetail, Blogs } from '../Src/Container/Blogs';
 import DrawerContent from './Drawer/drawer-content';
-import { EditPhoneNumber, ManageEditSip, ManageSIP, ManageSipDetail, OrderList, Profile } from '../Src/Container/Other';
+import {
+  EditPhoneNumber,
+  ManageEditSip,
+  ManageSIP,
+  ManageSipDetail,
+  OrderList,
+  Profile,
+} from '../Src/Container/Other';
 
 import {
   AddAddress,
@@ -651,7 +658,7 @@ function SignIn() {
           ...TransitionPresets.SlideFromRightIOS,
         }}
       />
-       <Stack.Screen
+      <Stack.Screen
         name="manage-sip-detail"
         component={ManageSipDetail}
         options={{
@@ -659,7 +666,7 @@ function SignIn() {
           ...TransitionPresets.SlideFromRightIOS,
         }}
       />
-       <Stack.Screen
+      <Stack.Screen
         name="order-list"
         component={OrderList}
         options={{

@@ -25,5 +25,5 @@ export {
   BlogCard,
   AddNomineeCard,
   ManageSipCard,
-  OrderInfoCard
+  OrderInfoCard,
 };

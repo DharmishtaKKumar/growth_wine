@@ -84,10 +84,8 @@ const OrderInfoCard: React.FC<OrderInfoProps> = (props: OrderInfoProps) => {
     setData(props.data);
   }, [props.data]);
 
-  //Function to handle the order detail 
-  const _handleOrderDetail = () => {
-
-  }
+  //Function to handle the order detail
+  const _handleOrderDetail = () => {};
 
   // INLINE- COMPONENT drawer
   const OrderDetails = (props: SipDetailProps) => {
@@ -185,69 +183,66 @@ const OrderInfoCard: React.FC<OrderInfoProps> = (props: OrderInfoProps) => {
         end={{ x: 0.5, y: 1 }}
         style={[Styles.flexOne, Styles.borderRadius16]}
       >
- <View style={[Styles.rowCenter, Styles.spaceBetween, Styles.paddingRight16]}>
-        <View
-          style={[
-            Styles.row,
-            Styles.alignItemsCenter,
-            Styles.paddingHorizontal16,
-            Styles.paddingVertical12,
-          ]}
-        >
-          <Image
-            source={Images.house}
+        <View style={[Styles.rowCenter, Styles.spaceBetween, Styles.paddingRight16]}>
+          <View
             style={[
-              Styles.HeightWidth40,
-              Styles.marginRight8,
-              Styles.backgroundColorWhite,
-              Styles.alignSelfCenter,
-              Styles.borderRadius56,
-              { resizeMode: 'contain' },
+              Styles.row,
+              Styles.alignItemsCenter,
+              Styles.paddingHorizontal16,
+              Styles.paddingVertical12,
             ]}
-          />
-          <View style={[Styles.Width176, Styles.alignItemsFlexStart, Styles.rowCenter]}>
-            <Text
+          >
+            <Image
+              source={Images.house}
               style={[
-                Styles.poppinsMedium,
-                Styles.fontSize12,
-                Styles.lineHeight18,
-                Styles.colorWhite,
-                Styles.marginBottom4,
+                Styles.HeightWidth40,
+                Styles.marginRight8,
+                Styles.backgroundColorWhite,
+                Styles.alignSelfCenter,
+                Styles.borderRadius56,
+                { resizeMode: 'contain' },
               ]}
-              numberOfLines={1}
-            >
-              {data.name}
-            </Text>
+            />
+            <View style={[Styles.Width176, Styles.alignItemsFlexStart, Styles.rowCenter]}>
+              <Text
+                style={[
+                  Styles.poppinsMedium,
+                  Styles.fontSize12,
+                  Styles.lineHeight18,
+                  Styles.colorWhite,
+                  Styles.marginBottom4,
+                ]}
+                numberOfLines={1}
+              >
+                {data.name}
+              </Text>
 
-            {props.sip != true && (
-              <View style={[Styles.marginLeft8]}>
-                <Text
-                  style={[
-                    Styles.poppinsSemiBold,
-                    Styles.fontSize10,
-                    Styles.lineHeight16,
-                    Styles.colorWhite,
-                    Styles.marginBottom4,
-                    Styles.backgroundColorLavender,
-                    Styles.borderRadius4, Styles.paddingHorizontal4,
-                  ]}
-                  numberOfLines={1}
-                >
-                  {data?.investment_name}
-                </Text>
-
-              </View>
-            )}
+              {props.sip != true && (
+                <View style={[Styles.marginLeft8]}>
+                  <Text
+                    style={[
+                      Styles.poppinsSemiBold,
+                      Styles.fontSize10,
+                      Styles.lineHeight16,
+                      Styles.colorWhite,
+                      Styles.marginBottom4,
+                      Styles.backgroundColorLavender,
+                      Styles.borderRadius4,
+                      Styles.paddingHorizontal4,
+                    ]}
+                    numberOfLines={1}
+                  >
+                    {data?.investment_name}
+                  </Text>
+                </View>
+              )}
+            </View>
           </View>
-
-  
-        </View>
-             {props.sip != true && 
-      <TouchableOpacity activeOpacity={0.8} onPress={() =>_handleOrderDetail()}>
-                    <Icon name={'right-arrow'} size={scaleWidth(24)} color={COLORS.WHITE} />
-                  </TouchableOpacity>
-}
-
+          {props.sip != true && (
+            <TouchableOpacity activeOpacity={0.8} onPress={() => _handleOrderDetail()}>
+              <Icon name={'right-arrow'} size={scaleWidth(24)} color={COLORS.WHITE} />
+            </TouchableOpacity>
+          )}
         </View>
         {/* </ImageBackground> */}
 

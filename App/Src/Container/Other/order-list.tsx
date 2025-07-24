@@ -15,7 +15,7 @@ import { COLORS, Styles } from '../../../Theme';
 import { ScrollView } from 'react-native';
 import { CustomNavBar } from '../../Component/Header';
 import { _formatToRupees } from '../../../Helper/converter';
-import {  OrderInfoCard } from '../../Component/Cards';
+import { OrderInfoCard } from '../../Component/Cards';
 
 import { useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
@@ -172,8 +172,6 @@ export default function OrderList(): React.JSX.Element {
   // useState variables
   const [filterIdName, setFilterIdName] = useState<string>(null);
   const [orderFilterData, setOrderFilterData] = useState<any>();
-  const [cancelOrNotModalStatus, setCancelOrNotModalStatus] = useState<boolean>(false);
-  const [successModalStatus, setSuccessModalStatus] = useState<boolean>(false);
   const [filterModal, setFilterModal] = useState<boolean>(false);
 
   useEffect(() => {
@@ -185,15 +183,15 @@ export default function OrderList(): React.JSX.Element {
     );
     console.log('filter_data:', filter_data);
     if (filter_name[0].name != 'All') {
-      console.log('dcnjsdk');
-
       setOrderFilterData(filter_data);
     } else {
-      console.log('sdbcksn');
-
       setOrderFilterData(ORDER_DETAILS);
     }
   }, [filterIdName]);
+
+  useEffect(() => {
+    navigation.navigate();
+  }, []);
 
   //Function to select the filter
   const _handleFilterOption = (title: string) => {
@@ -271,7 +269,7 @@ export default function OrderList(): React.JSX.Element {
           <View style={[Styles.paddingTop24]}>
             {orderFilterData.map((item) => {
               return (
-                <View>
+                <View key={item.id}>
                   <OrderInfoCard data={item} sip={false} />
                 </View>
               );

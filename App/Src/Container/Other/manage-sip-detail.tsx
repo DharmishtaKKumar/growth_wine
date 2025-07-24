@@ -17,13 +17,6 @@ import { CustomNavBar } from '../../Component/Header';
 import { _formatToRupees } from '../../../Helper/converter';
 import { OrderInfoCard } from '../../Component/Cards';
 
-import { StackNavigationProp } from '@react-navigation/stack';
-
-// define types
-type RootStackParamList = {
-  manageSipDetails: { data: any };
-};
-
 const SIP_DETAILS = [
   {
     id: 1,
@@ -34,9 +27,6 @@ const SIP_DETAILS = [
     payment_status: 'Success',
   },
 ];
-
-// define navigation type
-type NavigationType = StackNavigationProp<RootStackParamList>;
 
 export default function ManageSipDetail(): React.JSX.Element {
   return (
@@ -52,7 +42,7 @@ export default function ManageSipDetail(): React.JSX.Element {
 
           {SIP_DETAILS.map((item) => {
             return (
-              <View>
+              <View key={item.id}>
                 <OrderInfoCard data={item} sip={true} />
               </View>
             );
