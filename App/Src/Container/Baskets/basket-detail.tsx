@@ -13,7 +13,7 @@ import {
   TouchableOpacity,
   Image,
   Dimensions,
-  ActivityIndicator,
+  // ActivityIndicator,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -29,6 +29,7 @@ import { PrimaryButton } from '../../Component/Button';
 import { AboutBasket, Composition } from '../../Component/Others';
 import { Statusbar } from '../../Component/StatusBar';
 import { StackNavigationProp } from '@react-navigation/stack';
+import { AreaChart } from '../../Component/Chart';
 //import { AreaChart } from '../../Component/Chart';
 
 // define types
@@ -309,7 +310,7 @@ const BasketDetail: React.FC<BasketDetailRouteProps> = (props: BasketDetailRoute
                 <Tabs type={3} data={TAB_DATA} selectedId={selectedTab} onSelect={_handleTab} />
 
                 {selectedTab == 1 ? (
-                  <View style={[{ flex: 1, height: 400 }, Styles.center]}>
+                  <View style={[Styles.alignItemsCenter, Styles.paddingVertical16]}>
                     {/* <AreaChart //data={require('../../../Assets/chart.json').datasets}
                         chartData={require('../../../Assets/chart.json')}
                         labels={require('../../../Assets/chart.json').labels}
@@ -319,7 +320,8 @@ const BasketDetail: React.FC<BasketDetailRouteProps> = (props: BasketDetailRoute
                         yAxisValues={[]}
                         selectedId={1}
                         onChangeFilter={(item) => null} /> */}
-                    <ActivityIndicator size={'small'} color={COLORS.PRIMARY_COLOR} />
+                    {/* <ActivityIndicator size={'small'} color={COLORS.PRIMARY_COLOR} /> */}
+                    <AreaChart />
                   </View>
                 ) : selectedTab == 2 ? (
                   <>

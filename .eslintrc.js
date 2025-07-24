@@ -175,7 +175,8 @@ module.exports = {
           'Uttarakhand',
           'datasets',
           'Corress',
-          'idbi'
+          'idbi',
+          'ded5f33b'
         ],
         skipIfMatch: ['^[-\\w]+/[-\\w.]+$', '^http://[^s]*'],
         minLength: 3,
