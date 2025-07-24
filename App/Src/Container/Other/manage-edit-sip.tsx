@@ -100,7 +100,7 @@ const ManageEditSip: React.FC = () => {
   //Function to handle the successModal button
   const _handleSuccessModalButtons = () => {
     setSuccessModalStatus(false);
-    navigation.popToTop();
+    navigation.navigate('manage-sip-detail');
   };
 
   return (

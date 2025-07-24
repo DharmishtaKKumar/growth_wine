@@ -63,7 +63,8 @@ import { Webview } from '../Src/Container/Web-view';
 import { FundDetail, FundList } from '../Src/Container/Funds';
 import { BlogBookMark, BlogDetail, Blogs } from '../Src/Container/Blogs';
 import DrawerContent from './Drawer/drawer-content';
-import { EditPhoneNumber, ManageEditSip, ManageSIP, Profile } from '../Src/Container/Account';
+import { EditPhoneNumber, ManageEditSip, ManageSIP, ManageSipDetail, OrderList, Profile } from '../Src/Container/Other';
+
 import {
   AddAddress,
   AddBank,
@@ -78,7 +79,7 @@ import {
   LinkBankManual,
   LinkBankUpi,
 } from '../Src/Container/KYC';
-// import { AddNewBank, BankDetail, ManageBank, MandateList } from '../Src/Container/Bank';
+import { AddNewBank, BankDetail, ManageBank, MandateList } from '../Src/Container/Bank';
 import { COLORS } from '../Theme';
 
 // screen import
@@ -645,6 +646,22 @@ function SignIn() {
       <Stack.Screen
         name="add-address"
         component={AddAddress}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+       <Stack.Screen
+        name="manage-sip-detail"
+        component={ManageSipDetail}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+       <Stack.Screen
+        name="order-list"
+        component={OrderList}
         options={{
           headerShown: false,
           ...TransitionPresets.SlideFromRightIOS,
