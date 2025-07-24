@@ -383,6 +383,9 @@ export default StyleSheet.create({
   marginTop54: {
     marginTop: scaleWidth(54),
   },
+  marginTop105: {
+    marginTop: scaleWidth(105),
+  },
 
   //margin bottom
   marginBottomMinus16: {
@@ -420,6 +423,9 @@ export default StyleSheet.create({
   },
   marginBottom42: {
     marginBottom: scaleWidth(42),
+  },
+  marginBottom74: {
+    marginBottom: scaleWidth(74),
   },
   marginBottom220: {
     marginBottom: scaleWidth(220),
@@ -478,6 +484,9 @@ export default StyleSheet.create({
   },
   marginRight180: {
     marginRight: scaleWidth(110),
+  },
+  marginRight82: {
+    marginRight: scaleWidth(82),
   },
   marginRight10: {
     marginRight: scaleWidth(10),
@@ -741,6 +750,9 @@ export default StyleSheet.create({
   paddingHorizontal131: {
     paddingHorizontal: scaleWidth(131),
   },
+  paddingHorizontal24: {
+    paddingHorizontal: scaleWidth(24),
+  },
   paddingHorizontal26: {
     paddingHorizontal: scaleWidth(26),
   },
@@ -948,6 +960,9 @@ export default StyleSheet.create({
   },
   borderColorLightishPurple: {
     borderColor: COLOUR.LIGHTISH_PURPLE,
+  },
+  borderColorPeriwinkle: {
+    borderColor: COLOUR.PERIWINKLE,
   },
   borderColorLightPurple: {
     borderColor: COLOUR.LIGHT_PURPLE,
@@ -1365,6 +1380,9 @@ export default StyleSheet.create({
   Height302: {
     height: scaleWidth(302),
   },
+  Height325: {
+    height: scaleWidth(325),
+  },
   Height336: {
     height: scaleWidth(336),
   },
@@ -1460,8 +1478,8 @@ export default StyleSheet.create({
   coloLightLavender: {
     color: COLOUR.LIGHT_LAVENDER_TEXT,
   },
-  colorDarkGreen: {
-    color: COLOUR.DARK_GREEN,
+  colorCGred: {
+    color: COLOUR.CG_RED,
   },
   colorDarkBlue: {
     color: COLOUR.DARK_BLUE,
@@ -1602,6 +1620,9 @@ export default StyleSheet.create({
   },
   backgroundColorLeafGreen: {
     backgroundColor: COLOUR.LEAF_GREEN,
+  },
+  backgroundColorPaoloVeroneseGreen: {
+    backgroundColor: COLOUR.PAOLO_VERONESE_GREEN,
   },
   backgroundColorLightBlue: {
     backgroundColor: COLOUR.LIGHT_BLUE,

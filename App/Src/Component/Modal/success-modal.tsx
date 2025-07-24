@@ -49,7 +49,7 @@ const SuccessModal: React.FC<SuccessProps> = (props: SuccessProps) => {
         <View
           style={[
             Styles.Width352,
-            Styles.paddingHorizontal16,
+            Styles.paddingHorizontal6,
             Styles.paddingVertical4,
             Styles.borderTopLeftRadius24,
             Styles.borderTopRightRadius24,

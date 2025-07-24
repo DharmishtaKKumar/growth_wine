@@ -5,7 +5,7 @@
  * Version : v1.1
  */
 import React from 'react';
-import { Text, TextInput, View } from 'react-native';
+import { Text, TextInput, View, ViewStyle } from 'react-native';
 import { COLORS, Styles } from '../../../Theme';
 
 type AmountInputProps = {
@@ -31,6 +31,8 @@ type AmountInputProps = {
   onBlur?: () => void;
   onChangeText?: (text: string) => void;
   onSubmitEditing?: () => void;
+  minSip?: string;
+  customWrapperStyle?: ViewStyle;
 };
 
 const AmountInput: React.FC<AmountInputProps> = (props: AmountInputProps) => {
@@ -57,19 +59,43 @@ const AmountInput: React.FC<AmountInputProps> = (props: AmountInputProps) => {
   return (
     <View>
       {/* Label */}
-      {props.label && (
-        <Text
-          style={[
-            Styles.poppinsRegular,
-            props.type == 2 ? Styles.fontSize12 : Styles.fontSize14,
-            Styles.lineHeight20,
-            Styles.colorBlack,
-          ]}
-        >
-          {props.label}
-          {props.isMandatory && <Text style={[Styles.colorErrorRed]}> *</Text>}
-        </Text>
-      )}
+      <View style={[Styles.row, Styles.alignItemsCenter]}>
+        {props.label && (
+          <Text
+            style={[
+              Styles.poppinsRegular,
+              Styles.fontSize14,
+              Styles.lineHeight20,
+              Styles.colorBlack,
+            ]}
+          >
+            {props.label}
+            {props.isMandatory && <Text style={[Styles.colorErrorRed]}> *</Text>}
+          </Text>
+        )}
+        {props?.minSip && (
+          <View
+            style={[
+              Styles.borderRadius10,
+              Styles.marginLeft4,
+              Styles.paddingVertical4,
+              Styles.paddingHorizontal8,
+              Styles.backgroundColorLavender,
+            ]}
+          >
+            <Text
+              style={[
+                Styles.interRegular,
+                Styles.fontSize10,
+                Styles.lineHeight12,
+                Styles.colorWhite,
+              ]}
+            >
+              {props.minSip}
+            </Text>
+          </View>
+        )}
+      </View>
 
       <View
         style={[
@@ -81,16 +107,11 @@ const AmountInput: React.FC<AmountInputProps> = (props: AmountInputProps) => {
           Styles.marginTop8,
           Styles.backgroundColorWhite,
           props.type == 1 ? Styles.paddingHorizontal8 : Styles.paddingHorizontal16,
+          props.customWrapperStyle,
         ]}
       >
         <Text
-          style={[
-            Styles.fontSize14,
-            Styles.lineHeight16,
-            Styles.interRegular,
-            Styles.paddingVertical10,
-            Styles.colorBlack,
-          ]}
+          style={[Styles.fontSize14, Styles.lineHeight16, Styles.interRegular, Styles.colorBlack]}
         >
           ₹
         </Text>

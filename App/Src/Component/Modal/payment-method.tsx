@@ -110,7 +110,11 @@ const PaymentMethodModal: React.FC<SetPaymentProp> = (props: SetPaymentProp) => 
               {PAYMENT_METHOD?.map((item, index) => {
                 return (
                   <>
-                    <View style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter]}>
+                    <TouchableOpacity
+                      activeOpacity={0.8}
+                      onPress={() => _handleSelectPayment(item.id)}
+                      style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter]}
+                    >
                       <View style={[Styles.row, Styles.alignItemsCenter]}>
                         <Image
                           source={item.image}
@@ -146,7 +150,7 @@ const PaymentMethodModal: React.FC<SetPaymentProp> = (props: SetPaymentProp) => 
                           }
                         />
                       </TouchableOpacity>
-                    </View>
+                    </TouchableOpacity>
                     {index != PAYMENT_METHOD.length - 1 && (
                       <View
                         style={[

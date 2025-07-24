@@ -230,7 +230,7 @@ const VerifyOtpModal: React.FC<VerifyOTPModalProps> = (props: VerifyOTPModalProp
               loading={apiLoading}
               isDisabled={false}
               card={false}
-              label="Verify Otp"
+              label="Verify OTP"
               onPress={_handleVerifyOtp}
             />
           </View>

@@ -68,7 +68,15 @@ const CalculateInvestmentModal: React.FC<SetBiometricProp> = (props: SetBiometri
               Styles.alignSelfCenter,
               Styles.marginTopMinus15,
             ]}
-          />
+          >
+            <View
+              style={[
+                { borderWidth: 4, borderBottomWidth: 10, borderColor: 'white' },
+                Styles.Height142,
+                Styles.Width142,
+              ]}
+            />
+          </FastImage>
 
           <Text
             style={[

@@ -24,6 +24,7 @@ import DeleteModal from './delete-modal';
 import PauseAutopayModal from './pause-autupay';
 import CreateMandateModal from './create-mandate';
 import PennyDrop from './penny-drop';
+import ProceedCancelledModal from './proceed-cancel';
 
 export {
   CountryModal,
@@ -44,4 +45,5 @@ export {
   PauseAutopayModal,
   CreateMandateModal,
   PennyDrop,
+  ProceedCancelledModal,
 };

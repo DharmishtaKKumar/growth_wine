@@ -13,7 +13,7 @@ import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
 import { AmountInput } from '../FormElements';
 import { _formatToRupees } from '../../../Helper/converter';
-import COLOUR from '../../../Theme/colors';
+// import COLOUR from '../../../Theme/colors';
 import { PrimaryButton } from '../Button';
 
 // props
@@ -100,7 +100,7 @@ const EditSipModal: React.FC<SetEditSipProp> = (props: SetEditSipProp) => {
 
           <View
             style={[
-              Styles.marginTop24,
+              Styles.marginTop16,
               Styles.borderWidth1,
               Styles.borderColorLightLavender,
               Styles.borderRadius16,
@@ -109,7 +109,19 @@ const EditSipModal: React.FC<SetEditSipProp> = (props: SetEditSipProp) => {
             ]}
           >
             <View style={[Styles.row, Styles.spaceBetween, Styles.center]}>
-              <View style={[Styles.flexOne, Styles.paddingLeft16, Styles.paddingVertical16]}>
+              <View style={[Styles.paddingLeft12, Styles.paddingVertical16]}>
+                <Image
+                  source={Images.house}
+                  style={[
+                    Styles.Height40,
+                    Styles.Width40,
+                    Styles.borderRadius106,
+                    Styles.backgroundColorWhite,
+                  ]}
+                  resizeMode="contain"
+                />
+              </View>
+              <View style={[Styles.flexOne, Styles.marginLeft8, Styles.paddingVertical16]}>
                 <Text
                   style={[
                     Styles.fontSize14,
@@ -161,15 +173,12 @@ const EditSipModal: React.FC<SetEditSipProp> = (props: SetEditSipProp) => {
                   </Text>
                 </Text>
               </View>
-              <View style={[Styles.paddingBottom16]}>
-                <Image source={Images.house} style={[Styles.Height74, Styles.Width110]} />
-              </View>
             </View>
 
             <View
               style={[
                 Styles.backgroundColorWhite,
-                Styles.paddingHorizontal16,
+                Styles.paddingHorizontal12,
                 Styles.borderBottomLeftRadius16,
                 Styles.borderBottomRightRadius16,
               ]}
@@ -195,6 +204,7 @@ const EditSipModal: React.FC<SetEditSipProp> = (props: SetEditSipProp) => {
                     type={1}
                     placeHolder="70,00,000"
                     autoCapitalize="none"
+                    customWrapperStyle={[Styles.Height32]}
                     focusId={focusId}
                     isMandatory={false}
                     editable={true}
@@ -215,13 +225,13 @@ const EditSipModal: React.FC<SetEditSipProp> = (props: SetEditSipProp) => {
               <View
                 style={[
                   Styles.row,
-                  Styles.marginTop12,
-                  Styles.marginBottom16,
+                  // Styles.marginTop8,
+                  Styles.marginBottom8,
                   Styles.alignItemsCenter,
                   Styles.spaceBetween,
                 ]}
               >
-                <View style={[Styles.paddingTop10]}>
+                <View>
                   <Text
                     style={[
                       Styles.fontSize12,
@@ -238,6 +248,7 @@ const EditSipModal: React.FC<SetEditSipProp> = (props: SetEditSipProp) => {
                     id="lumpsum"
                     value={_formatToRupees(lumpsumAmount)}
                     type={1}
+                    customWrapperStyle={[Styles.Height32]}
                     placeHolder="70,00,000"
                     autoCapitalize="none"
                     focusId={focusId}
@@ -264,15 +275,25 @@ const EditSipModal: React.FC<SetEditSipProp> = (props: SetEditSipProp) => {
               Styles.backgroundColorMistyRose,
               Styles.borderRadius16,
               Styles.paddingVertical8,
-              Styles.paddingHorizontal12,
+              Styles.paddingHorizontal10,
               Styles.row,
             ]}
           >
-            <Icon
+            {/* <Icon
               name={'note'}
               size={scaleWidth(16)}
               color={COLOUR.BROWN}
               style={[Styles.marginRight8]}
+            /> */}
+            <Image
+              source={Images.note_icon}
+              // size={scaleWidth(16)}
+              style={[
+                Styles.marginRight8,
+                Styles.marginTop4,
+                Styles.HeightWidth16,
+                { tintColor: '#9F3A00' },
+              ]}
             />
 
             <Text
@@ -289,7 +310,7 @@ const EditSipModal: React.FC<SetEditSipProp> = (props: SetEditSipProp) => {
 
           <View style={[Styles.marginTop16, Styles.backgroundColorWhite]}>
             <PrimaryButton
-              label="Continue"
+              label="Confirm"
               type={1}
               isDisabled={false}
               loading={false}

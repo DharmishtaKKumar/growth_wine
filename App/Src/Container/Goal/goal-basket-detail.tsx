@@ -17,6 +17,7 @@ import {
   ImageBackground,
   FlatList,
   Dimensions,
+  ViewStyle,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -251,9 +252,10 @@ const GoalBasketDetail: React.FC = () => {
     is_image: boolean;
     image: string;
     type: number;
-  }> = ({ title, value, rupeeIcon, is_image, image, type }) => {
+    wrapperStyle: ViewStyle;
+  }> = ({ title, value, rupeeIcon, is_image, image, type, wrapperStyle }) => {
     return (
-      <View style={[Styles.flexOne]}>
+      <View style={[Styles.flexOne, wrapperStyle]}>
         <Text
           style={[Styles.fontSize10, Styles.lineHeight12, Styles.colorBlack, Styles.poppinsMedium]}
         >
@@ -264,6 +266,7 @@ const GoalBasketDetail: React.FC = () => {
             <Image source={image} style={[Styles.Height20, Styles.Width37]} resizeMode="contain" />
             <Text
               style={[
+                Styles.marginLeft4,
                 Styles.fontSize12,
                 Styles.lineHeight16,
                 Styles.colorBlack,
@@ -403,7 +406,8 @@ const GoalBasketDetail: React.FC = () => {
                         image={Images.low}
                         is_image={true}
                         rupeeIcon={false}
-                        value="47.80%"
+                        value="Low"
+                        wrapperStyle={Styles.alignItemsFlexStart}
                         type={1}
                       />
                       <HighGrowthComponent
@@ -411,6 +415,7 @@ const GoalBasketDetail: React.FC = () => {
                         is_image={false}
                         rupeeIcon={false}
                         value="33.71%"
+                        wrapperStyle={Styles.center}
                         type={1}
                       />
                       <HighGrowthComponent
@@ -418,6 +423,7 @@ const GoalBasketDetail: React.FC = () => {
                         rupeeIcon={true}
                         is_image={false}
                         value="7,800%"
+                        wrapperStyle={Styles.alignItemsFlexEnd}
                         type={2}
                       />
                     </View>

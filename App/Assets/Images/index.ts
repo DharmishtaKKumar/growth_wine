@@ -75,6 +75,7 @@ const Images = {
   caution_2: require('./caution2.png'),
   slider_marker_2: require('./slider_marker_2.png'),
   penny_drop: require('./penny_drop.png'),
+  condition: require('./condition.png'),
   // Add more image imports here
 };
 

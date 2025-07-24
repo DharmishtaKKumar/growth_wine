@@ -242,8 +242,8 @@ const GoalDetail: React.FC<GoalDetailRouteProps> = (props: GoalDetailRouteProps)
           <View style={[Styles.marginTop16]}>
             <AmountInput
               id="amount"
-              label={`What’s your ${goalData?.name} budget?`}
-              value={_formatToRupees(amount)}
+              label={`What’s your ${goalData.name} budget?`}
+              value={amount.length > 0 ? _formatToRupees(amount) : amount}
               placeHolder="70,00,000"
               autoCapitalize="none"
               focusId={focusId}
@@ -319,7 +319,7 @@ const GoalDetail: React.FC<GoalDetailRouteProps> = (props: GoalDetailRouteProps)
             <View style={[Styles.marginTop6]}>
               <AmountInput
                 id="one-time-investment"
-                value={_formatToRupees(oneTimeAmount)}
+                value={oneTimeAmount.length > 0 ? _formatToRupees(oneTimeAmount) : oneTimeAmount}
                 placeHolder="70,00,000"
                 autoCapitalize="none"
                 focusId={focusId}
@@ -344,39 +344,46 @@ const GoalDetail: React.FC<GoalDetailRouteProps> = (props: GoalDetailRouteProps)
               Styles.marginTop20,
               Styles.backgroundColorLightCyan,
               Styles.borderRadius16,
-              Styles.paddingHorizontal16,
-              Styles.paddingVertical8,
+              Styles.paddingHorizontal10,
+              Styles.paddingVertical10,
             ]}
           >
             <View style={[Styles.row]}>
               {/* <Icon name={'note'} size={scaleWidth(16)} style={[Styles.paddingRight8]} /> */}
               <Image
                 source={Images.note_icon}
-                // size={scaleWidth(16)
-                style={[Styles.marginRight10, Styles.Height12, Styles.Width12]}
-              />
-              <Text
+                // size={scaleWidth(16)}
                 style={[
-                  Styles.fontSize10,
-                  Styles.lineHeight14,
-                  Styles.poppinsRegular,
-                  Styles.colorBlack,
-                  Styles.Width280,
+                  Styles.paddingRight8,
+                  Styles.Height14,
+                  Styles.Width14,
+                  { tintColor: '#1D1D1B' },
                 ]}
-              >
-                {`With an inflation rate of 6.5%, your bike's value will be`}{' '}
+              />
+              <View style={Styles.marginLeft4}>
                 <Text
                   style={[
                     Styles.fontSize10,
                     Styles.lineHeight14,
-                    Styles.interMedium,
+                    Styles.poppinsRegular,
                     Styles.colorBlack,
                   ]}
                 >
-                  ₹1.35 crores
-                </Text>{' '}
-                after 2 years
-              </Text>
+                  {`With an inflation rate of 6.5%, your bike's value will be`}
+                  {`\n`}
+                  <Text
+                    style={[
+                      Styles.fontSize10,
+                      Styles.lineHeight14,
+                      Styles.interSemiBold,
+                      Styles.colorBlack,
+                    ]}
+                  >
+                    ₹1.35 crores
+                  </Text>{' '}
+                  after 2 years
+                </Text>
+              </View>
             </View>
 
             <View

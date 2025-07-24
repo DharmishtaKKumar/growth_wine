@@ -63,7 +63,7 @@ import { Webview } from '../Src/Container/Web-view';
 import { FundDetail, FundList } from '../Src/Container/Funds';
 import { BlogBookMark, BlogDetail, Blogs } from '../Src/Container/Blogs';
 import DrawerContent from './Drawer/drawer-content';
-import { EditPhoneNumber, ManageSIP, Profile } from '../Src/Container/Other';
+import { EditPhoneNumber, ManageEditSip, ManageSIP, Profile } from '../Src/Container/Account';
 import {
   AddAddress,
   AddBank,
@@ -78,7 +78,8 @@ import {
   LinkBankManual,
   LinkBankUpi,
 } from '../Src/Container/KYC';
-import { AddNewBank, BankDetail, ManageBank, MandateList } from '../Src/Container/Bank';
+// import { AddNewBank, BankDetail, ManageBank, MandateList } from '../Src/Container/Bank';
+import { COLORS } from '../Theme';
 
 // screen import
 // navigation variable
@@ -533,6 +534,18 @@ function SignIn() {
         options={{
           headerShown: false,
           ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="manage-edit-sip"
+        component={ManageEditSip}
+        options={{
+          cardStyle: {
+            backgroundColor: COLORS.MODAL,
+          },
+          presentation: 'transparentModal',
+          headerShown: false,
+          ...TransitionPresets.ModalSlideFromBottomIOS,
         }}
       />
       <Stack.Screen

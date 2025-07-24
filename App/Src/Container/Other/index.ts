@@ -8,5 +8,6 @@
 import ManageSIP from './manage-sip';
 import Profile from './profile';
 import EditPhoneNumber from './edit-phone-number';
+import ManageEditSip from './manage-edit-sip';
 
-export { ManageSIP, Profile, EditPhoneNumber };
+export { Profile, EditPhoneNumber, ManageSIP, ManageEditSip };

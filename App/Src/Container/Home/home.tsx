@@ -63,6 +63,30 @@ const TAB_DATA = [
   },
 ];
 
+const fundData = {
+  id: 1,
+  name: 'Aditya Birla Sun Life PSU Equity Fund',
+  image: Images.fund_1,
+  returns_percentage: '36.44%',
+  min_sip: '₹500',
+  rating: '5',
+  recommended: true,
+  properties: [
+    {
+      id: 1,
+      name: 'Equity',
+    },
+    {
+      id: 2,
+      name: 'Small cap',
+    },
+    {
+      id: 3,
+      name: 'Aggressive',
+    },
+  ],
+};
+
 const GOAL_DATA = [
   {
     id: 1,
@@ -447,7 +471,11 @@ const Home: React.FC<HomeRouteProps> = (props: HomeRouteProps) => {
 
           <View style={[Styles.marginTop4]}>
             <CarouselComponent height={scaleWidth(130)}>
-              <View style={[Styles.marginTop8]}>
+              <TouchableOpacity
+                activeOpacity={0.8}
+                onPress={_handleKycStatus}
+                style={[Styles.marginTop8]}
+              >
                 {[1].map((_, index) => {
                   return (
                     <Image
@@ -458,7 +486,7 @@ const Home: React.FC<HomeRouteProps> = (props: HomeRouteProps) => {
                     />
                   );
                 })}
-              </View>
+              </TouchableOpacity>
             </CarouselComponent>
           </View>
           <View style={[Styles.marginTop16]}>
@@ -510,6 +538,9 @@ const Home: React.FC<HomeRouteProps> = (props: HomeRouteProps) => {
                       ]}
                     >
                       <BasketCard
+                        onPress={() => {
+                          navigation.navigate('basket-detail', { data: item });
+                        }}
                         name={item.name}
                         image={item.image}
                         chipData={CHIP_DATA}
@@ -570,10 +601,13 @@ const Home: React.FC<HomeRouteProps> = (props: HomeRouteProps) => {
                 overScrollMode="never"
               >
                 {GOAL_DATA.map((item, index) => {
-                  console.log('item ::', item);
-
                   return (
-                    <View style={Styles.marginRight6} key={`carousel-item-${index}`}>
+                    <TouchableOpacity
+                      onPress={() => _handleGoalDetail(item.id)}
+                      activeOpacity={0.8}
+                      style={[Styles.marginRight6]}
+                      key={`carousel-item-${index}`}
+                    >
                       <InvestGoalCard
                         id={item.id}
                         name={item.name}
@@ -584,7 +618,7 @@ const Home: React.FC<HomeRouteProps> = (props: HomeRouteProps) => {
                         type={2}
                         onPress={(id) => _handleGoalDetail(id)}
                       />
-                    </View>
+                    </TouchableOpacity>
                   );
                 })}
               </ScrollView>
@@ -623,7 +657,10 @@ const Home: React.FC<HomeRouteProps> = (props: HomeRouteProps) => {
               renderItem={({ item, index }) => {
                 const isLastItem = index === FUNDS.length - 1;
                 return (
-                  <View>
+                  <TouchableOpacity
+                    activeOpacity={0.8}
+                    onPress={() => navigation.navigate('fund-detail', { data: fundData })}
+                  >
                     <View style={[Styles.rowSpace, Styles.alignItemsFlexStart]}>
                       <View style={[Styles.row]}>
                         <Image
@@ -685,7 +722,7 @@ const Home: React.FC<HomeRouteProps> = (props: HomeRouteProps) => {
                         !isLastItem && Styles.marginBottom16,
                       ]}
                     />
-                  </View>
+                  </TouchableOpacity>
                 );
               }}
             />
@@ -707,7 +744,6 @@ const Home: React.FC<HomeRouteProps> = (props: HomeRouteProps) => {
               </Text>
             </TouchableOpacity>
           </LinearGradient>
-
           <ImportCard isKycUser={investedUser} onPress={_handleKycStatus} />
           <View style={[Styles.marginTop16]}>
             <FinanceCard />
