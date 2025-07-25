@@ -85,7 +85,7 @@ const Onboarding: React.FC = () => {
         style={[
           Styles.flexOne,
           Styles.rowSpaceCenter,
-          Styles.paddingVertical16,
+          // Styles.paddingVertical16,
           Styles.marginBottom32,
         ]}
       >
@@ -145,6 +145,7 @@ const Onboarding: React.FC = () => {
           <SwiperFlatList
             autoplay={true}
             autoplayLoop={true}
+            autoplayDelay={3}
             index={UIIndex}
             data={ONBOARD_DATA}
             scrollEnabled={true}
@@ -182,7 +183,7 @@ const Onboarding: React.FC = () => {
                           Styles.alignItemsCenter,
                           Styles.justifyCenter,
                           Styles.paddingHorizontal16,
-                          Styles.marginBottom34,
+                          Styles.marginBottom24,
                         ]}
                       >
                         <Text
@@ -194,7 +195,7 @@ const Onboarding: React.FC = () => {
                             Styles.textAlignCenter,
                           ]}
                         >
-                          {item.title}
+                          {item.title?.replace(/,\s*/g, ',\n')}
                         </Text>
                       </View>
                     </View>
@@ -213,14 +214,16 @@ const Onboarding: React.FC = () => {
             {/* progress indicator */}
             <ProgressIndicator />
             {/* get started button */}
-            <PrimaryButton
-              type={1}
-              label={'Get started'}
-              isDisabled={false}
-              loading={false}
-              card={false}
-              onPress={_getStart}
-            />
+            <View style={[Styles.marginTop8]}>
+              <PrimaryButton
+                type={1}
+                label={'Get started'}
+                isDisabled={false}
+                loading={false}
+                card={false}
+                onPress={_getStart}
+              />
+            </View>
           </View>
         </ScrollView>
       </ImageBackground>

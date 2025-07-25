@@ -6,16 +6,7 @@
  *   Version : v1.1
  */
 import React, { useEffect, useState } from 'react';
-import {
-  View,
-  Text,
-  StatusBar,
-  ScrollView,
-  FlatList,
-  TouchableOpacity,
-  Image,
-  Keyboard,
-} from 'react-native';
+import { View, Text, ScrollView, FlatList, TouchableOpacity, Image, Keyboard } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { COLORS, Styles } from '../../../Theme';
 import Images from '../../../Assets/Images';
@@ -31,6 +22,7 @@ import {
   SuccessModal,
   VerifyOtpModal,
 } from '../../Component/Modal';
+import { Statusbar } from '../../Component/StatusBar';
 
 const ACTIVE_MANDATES = [
   {
@@ -368,7 +360,7 @@ const BankDetail: React.FC<BankRouteProps> = (props: BankRouteProps) => {
 
   return (
     <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]} edges={['top']}>
-      <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.WHITE} />
+      <Statusbar type={1} />
       <ScrollView
         style={[Styles.flexOne, Styles.paddingVertical16]}
         keyboardShouldPersistTaps={'always'}

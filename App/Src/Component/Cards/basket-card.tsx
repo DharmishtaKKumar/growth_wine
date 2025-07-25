@@ -23,7 +23,7 @@ type BasketCardProps = {
   chipData: any;
   description: string;
   returnYear: string;
-  isHideFireTag: boolean;
+  showTag: boolean;
   returnPercentage: string;
   bgColor: string;
   borderColor: string;
@@ -52,7 +52,7 @@ const BasketCard: React.FC<BasketCardProps> = (props: BasketCardProps) => {
   };
   return (
     <View>
-      {props.isHideFireTag == true && (
+      {props.showTag == true && (
         <View
           style={[
             { alignSelf: 'flex-end' },
@@ -76,7 +76,7 @@ const BasketCard: React.FC<BasketCardProps> = (props: BasketCardProps) => {
           Styles.borderWidth1,
         ]}
       >
-        {props.isHideFireTag == true && (
+        {props.showTag == true && (
           <View
             style={[
               Styles.alignSelfFlexEnd,
@@ -159,7 +159,7 @@ const BasketCard: React.FC<BasketCardProps> = (props: BasketCardProps) => {
                 Styles.poppinsMedium,
                 Styles.fontSize10,
                 Styles.lineHeight12,
-                Styles.colorPrimary,
+                Styles.colorBlack,
                 Styles.marginTop2,
               ]}
             >

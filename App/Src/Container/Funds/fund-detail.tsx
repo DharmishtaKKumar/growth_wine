@@ -629,7 +629,7 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
   return (
     <SafeAreaView style={[Styles.flexGrowOne, { backgroundColor: '#0F0F0F' }]} edges={['top']}>
       <View style={[Styles.flexOne]}>
-        <Statusbar />
+        <Statusbar type={3} />
         <ImageBackground source={Images.finger_print} style={[Styles.Width360, Styles.flexOne]}>
           <ScrollView
             ref={scrollRef}

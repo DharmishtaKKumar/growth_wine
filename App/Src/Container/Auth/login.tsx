@@ -6,16 +6,16 @@ import {
   TouchableOpacity,
   KeyboardAvoidingView,
   ScrollView,
-  StatusBar,
 } from 'react-native';
-import { COLORS, Styles } from '../../../Theme';
+import { Styles } from '../../../Theme';
 import { AuthBanner } from '../../Component/AuthBanner';
 import { useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { PhoneInput } from '../../Component/FormElements';
-import { PrimaryButton, SocialLoginButton } from '../../Component/Button';
+import { PrimaryButton } from '../../Component/Button';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { AuthContext } from '../../../Navigator/router';
+import { Statusbar } from '../../Component/StatusBar';
 
 type RootStackParamList = {
   'verify-otp': undefined;
@@ -44,7 +44,8 @@ const Login: React.FC = () => {
 
   // Function - handle back button
   const _handleBack = () => {
-    navigation.goBack();
+    // navigation.goBack();
+    signUp();
   };
 
   // Function - focus
@@ -105,7 +106,7 @@ const Login: React.FC = () => {
       style={[Styles.flexGrowOne, Styles.padding16, Styles.backgroundColorWhite]}
       edges={['top']}
     >
-      <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.WHITE} />
+      <Statusbar type={1} />
       <KeyboardAvoidingView enabled={true} style={[Styles.flexOne]} keyboardVerticalOffset={0}>
         <ScrollView
           style={[Styles.flexOne]}
@@ -148,7 +149,7 @@ const Login: React.FC = () => {
             />
           </View>
 
-          <View style={[Styles.marginVertical8]}>
+          <View style={[Styles.marginTop8, Styles.marginBottom16]}>
             <PrimaryButton
               type={1}
               label={'Get OTP'}
@@ -159,26 +160,7 @@ const Login: React.FC = () => {
             />
           </View>
 
-          <View style={[Styles.rowCenter, Styles.justifyCenter, Styles.paddingVertical4]}>
-            <View style={[Styles.Height1, Styles.Width148, Styles.backgroundColorGrey]} />
-            <Text
-              style={[
-                Styles.poppinsRegular,
-                Styles.fontSize12,
-                Styles.lineHeight16,
-                Styles.colorLightGrey,
-                Styles.paddingHorizontal8,
-              ]}
-            >
-              OR
-            </Text>
-            <View style={[Styles.Height1, Styles.Width148, Styles.backgroundColorGrey]} />
-          </View>
-          <View style={[Styles.marginVertical8]}>
-            <SocialLoginButton loading={false} isDisabled={false} onPress={_handleContinue} />
-          </View>
-
-          <View style={[Styles.rowCenter, Styles.justifyCenter, Styles.paddingVertical12]}>
+          <View style={[Styles.rowCenter, Styles.justifyCenter]}>
             <Text
               style={[
                 Styles.poppinsRegular,

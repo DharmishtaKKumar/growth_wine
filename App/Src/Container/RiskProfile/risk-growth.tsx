@@ -44,7 +44,7 @@ const RiskGrowth: React.FC = () => {
         style={{ flex: 1 }}
       >
         {/* status bar */}
-        <Statusbar />
+        <Statusbar type={3} />
 
         <View style={[Styles.flexOne]}>
           <ScrollView

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, Text, StatusBar, ScrollView, TouchableOpacity } from 'react-native';
+import { View, Text, ScrollView, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { COLORS, CONSTANTS, Styles } from '../../../Theme';
 import { CustomNavBar } from '../../Component/Header';
@@ -7,6 +7,7 @@ import { scaleHeight, scaleWidth } from '../../../Helper/responsive';
 import { PrimaryButton } from '../../Component/Button';
 import { useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
+import { Statusbar } from '../../Component/StatusBar';
 
 const QUESTION_DATA = [
   {
@@ -41,19 +42,19 @@ const QUESTION_DATA = [
     options: [
       {
         id: 1,
-        option: 'New to investing',
+        option: 'I’m a salaried employee',
       },
       {
         id: 2,
-        option: 'Some experience (1 to 3 years)',
+        option: 'Business income',
       },
       {
         id: 3,
-        option: 'Moderate experience (3 years)',
+        option: 'Pension/Retirement funds',
       },
       {
         id: 4,
-        option: 'Seasoned investor (5+ years)',
+        option: 'Other',
       },
     ],
   },
@@ -65,19 +66,19 @@ const QUESTION_DATA = [
     options: [
       {
         id: 1,
-        option: 'New to investing',
+        option: 'No dependents',
       },
       {
         id: 2,
-        option: 'Some experience (1 to 3 years)',
+        option: '1 person',
       },
       {
         id: 3,
-        option: 'Moderate experience (3 years)',
+        option: '2 to 4 person',
       },
       {
         id: 4,
-        option: 'Seasoned investor (5+ years)',
+        option: 'More than 5',
       },
     ],
   },
@@ -89,19 +90,19 @@ const QUESTION_DATA = [
     options: [
       {
         id: 1,
-        option: 'New to investing',
+        option: 'I prefer stability in my portfolio',
       },
       {
         id: 2,
-        option: 'Some experience (1 to 3 years)',
+        option: 'Up to 10%',
       },
       {
         id: 3,
-        option: 'Moderate experience (3 years)',
+        option: 'Up to 11% to 20%',
       },
       {
         id: 4,
-        option: 'Seasoned investor (5+ years)',
+        option: 'Up to 20%',
       },
     ],
   },
@@ -140,7 +141,7 @@ const RiskQuestion: React.FC = () => {
       style={[Styles.flexGrowOne, Styles.paddingHorizontal16, Styles.backgroundColorWhite]}
       forceInset={CONSTANTS.forceInset}
     >
-      <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.PRIMARY_COLOR} />
+      <Statusbar type={1} />
 
       <View style={[Styles.flexOne, Styles.paddingHorizontal16]}>
         <ScrollView

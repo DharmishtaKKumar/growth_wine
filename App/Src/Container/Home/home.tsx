@@ -6,15 +6,7 @@
  */
 
 import React, { useEffect, useState } from 'react';
-import {
-  View,
-  Text,
-  Image,
-  ScrollView,
-  ImageBackground,
-  TouchableOpacity,
-  FlatList,
-} from 'react-native';
+import { View, Text, Image, ScrollView, TouchableOpacity, FlatList } from 'react-native';
 import {
   useNavigation,
   DrawerActions,
@@ -26,23 +18,25 @@ import { StackNavigationProp } from '@react-navigation/stack';
 import { DrawerNavigationProp } from '@react-navigation/drawer';
 
 //manual imports
-import { COLORS, Styles } from '../../../Theme';
+import { Styles } from '../../../Theme';
 import Images from '../../../Assets/Images';
 import { scaleWidth } from '../../../Helper/responsive';
-import Icon from '../../../Assets/icon';
 import LinearGradient from 'react-native-linear-gradient';
-import {
-  AnimationBubble,
-  BasketCard,
-  FinanceCard,
-  ImportCard,
-  InvestGoalCard,
-} from '../../Component/Cards';
-import { HomeDashboardCard } from '../../Component/Cards';
+import { BasketCard, FinanceCard, ImportCard, InvestGoalCard } from '../../Component/Cards';
 import CarouselComponent from '../../Component/Plugins/Carousel/carousel';
 import { Tabs } from '../../Component/Tabs';
 import { Statusbar } from '../../Component/StatusBar';
 import StackCarousel from '../../Component/Plugins/Carousel/stack-carousel';
+import { HomeCard } from '../../Component/Others';
+
+const DASHBOARD = {
+  current_amount: '10.32 Cr',
+  invested_amount: '9.80 Cr',
+  returns_amount: '5.10 L',
+  returns_per: '1.6%',
+  one_day_returns_amount: '5,930.50',
+  one_day_returns_per: '0.6%',
+};
 
 const TAB_DATA = [
   {
@@ -90,7 +84,7 @@ const fundData = {
 const GOAL_DATA = [
   {
     id: 1,
-    name: 'Retirement goal',
+    name: 'Invest for your Retirement goal',
     invested_number: '5M',
     content: 'people invested here',
     icon: Images.goal_image,
@@ -98,7 +92,7 @@ const GOAL_DATA = [
   },
   {
     id: 2,
-    name: 'Home goal',
+    name: 'Invest for your Home goal',
     invested_number: '1.5M',
     content: 'people invested here',
     icon: Images.house,
@@ -106,7 +100,7 @@ const GOAL_DATA = [
   },
   {
     id: 3,
-    name: 'Kids Education',
+    name: 'Invest for your Kids Education',
     invested_number: '5M',
     content: 'people invested here',
     icon: Images.education,
@@ -170,7 +164,7 @@ const basketData = [
     flagColor: '#FFD77B',
     flagShadow: '#EABF5C',
     flagTextColor: '#CC5612',
-    isHideFireTag: false,
+    is_flag: true,
   },
   {
     name: 'Wealth Builder',
@@ -185,7 +179,7 @@ const basketData = [
     flagColor: '#FFD700',
     flagShadow: '#E5C100',
     flagTextColor: '#B8860B',
-    isHideFireTag: false,
+    is_flag: true,
   },
   {
     name: 'Growth Maximizer',
@@ -200,7 +194,7 @@ const basketData = [
     flagColor: '#7FDBFF',
     flagShadow: '#66CCFF',
     flagTextColor: '#005580',
-    isHideFireTag: false,
+    is_flag: true,
   },
   {
     name: 'Growth Maximizer',
@@ -215,7 +209,7 @@ const basketData = [
     flagColor: '#7FDBFF',
     flagShadow: '#66CCFF',
     flagTextColor: '#005580',
-    isHideFireTag: false,
+    is_flag: true,
   },
 ];
 
@@ -330,144 +324,16 @@ const Home: React.FC<HomeRouteProps> = (props: HomeRouteProps) => {
   };
   return (
     <SafeAreaView style={[Styles.flexGrowOne, { backgroundColor: '#0F0F0F' }]} edges={['top']}>
-      <View style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}>
-        {/* status bar */}
-        <Statusbar type={2} />
+      <Statusbar type={3} />
 
+      <View style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}>
         <ScrollView
           keyboardShouldPersistTaps={'always'}
           bounces={false}
           overScrollMode="never"
           showsVerticalScrollIndicator={false}
         >
-          <ImageBackground
-            source={Images.home_background}
-            style={[
-              Styles.flexOne,
-              { borderBottomEndRadius: 24, borderBottomStartRadius: 24, overflow: 'hidden' },
-            ]}
-          >
-            <View
-              style={[
-                Styles.paddingTop12,
-                Styles.paddingHorizontal16,
-                Styles.row,
-                Styles.spaceBetween,
-                Styles.alignItemsCenter,
-              ]}
-            >
-              <View style={[Styles.row, Styles.alignItemsCenter]}>
-                <Image
-                  source={Images.logo}
-                  style={[Styles.Height29, Styles.Width25, Styles.marginRight4]}
-                />
-                <Image source={Images.textLogo} style={[Styles.Height12, Styles.Width82]} />
-              </View>
-
-              <View style={[Styles.row]}>
-                <TouchableOpacity activeOpacity={0.7} onPress={() => _handleNotification()}>
-                  <Icon
-                    name={'notification'}
-                    size={scaleWidth(24)}
-                    color={COLORS.WHITE}
-                    style={[Styles.marginRight16]}
-                  />
-                </TouchableOpacity>
-                <TouchableOpacity
-                  activeOpacity={0.7}
-                  style={[
-                    { height: 28, width: 28 },
-                    Styles.center,
-                    Styles.HeightWidth28,
-                    Styles.backgroundColorMagicMint,
-                    Styles.borderRadius48,
-                  ]}
-                  onPress={() => _handleDrawer()}
-                >
-                  <Text
-                    style={[
-                      Styles.fontSize16,
-                      Styles.lineHeight24,
-                      Styles.poppinsSemiBold,
-                      Styles.colorLightBlack,
-                      Styles.textAlignCenter,
-                      // Styles.paddingTop2,
-                    ]}
-                  >
-                    A
-                  </Text>
-                </TouchableOpacity>
-              </View>
-            </View>
-
-            <View style={[Styles.paddingTop12]}>
-              <View style={[Styles.row, Styles.paddingHorizontal16, Styles.alignSelfCenter]}>
-                <Text
-                  style={[
-                    Styles.fontSize14,
-                    Styles.lineHeight20,
-                    Styles.poppinsRegular,
-                    Styles.colorWhite,
-                    Styles.textAlignCenter,
-                  ]}
-                >
-                  Hi, Aman!
-                </Text>
-
-                <Image
-                  source={Images.hand}
-                  style={[Styles.Height18, Styles.Width20, { resizeMode: 'cover' }]}
-                />
-              </View>
-            </View>
-
-            <View style={[Styles.paddingTop10, Styles.paddingHorizontal50]}>
-              <Text
-                style={[
-                  Styles.fontSize16,
-                  Styles.lineHeight20,
-                  Styles.poppinsMedium,
-                  Styles.colorWhite,
-                  Styles.textAlignCenter,
-                ]}
-              >
-                {`Build your wealth with the world's`}{' '}
-                <Text
-                  style={[
-                    Styles.fontSize16,
-                    Styles.lineHeight20,
-                    Styles.poppinsMedium,
-                    Styles.colorKeyLime,
-                  ]}
-                >
-                  best funds
-                </Text>
-              </Text>
-            </View>
-
-            <View style={[Styles.center, Styles.paddingTop14]}>
-              <AnimationBubble />
-            </View>
-
-            <View style={[Styles.paddingTop12, Styles.center]}>
-              <Image source={Images.ellipse} style={[Styles.Height36, { width: 200 }]} />
-            </View>
-
-            <View
-              style={[Styles.padding16, Styles.center, { marginTop: -30 }, Styles.marginBottom8]}
-            >
-              <HomeDashboardCard
-                currentValue="₹10.32 Cr"
-                oneDayReturn="₹5,930.50"
-                oneDayReturnPercentage="0.6%"
-                investedAmount="₹9.80 Cr"
-                returnAmount="₹5.10 L"
-                returnPercentage="1.6%"
-                xirrStatus={xirrStatus}
-                onClick={_handleXirr}
-              />
-            </View>
-          </ImageBackground>
+          <HomeCard dashboardData={DASHBOARD} onOpenDrawer={_handleDrawer} />
 
           <View style={[Styles.marginTop4]}>
             <CarouselComponent height={scaleWidth(130)}>
@@ -491,9 +357,9 @@ const Home: React.FC<HomeRouteProps> = (props: HomeRouteProps) => {
           </View>
           <View style={[Styles.marginTop16]}>
             <LinearGradient
-              colors={['#0F0F0F', '#251641', '#572FA4']}
-              start={{ x: 0.8, y: 0 }}
-              end={{ x: 0.3, y: 1.4 }}
+              colors={['#0F0F0F', '#251641', '#572FA4', '#BC9AFF']}
+              start={{ x: 0.9, y: 0.2 }}
+              end={{ x: 0, y: 1.3 }}
               style={[Styles.flexOne]}
             >
               <View style={[Styles.paddingHorizontal16, Styles.paddingTop20]}>
@@ -544,7 +410,7 @@ const Home: React.FC<HomeRouteProps> = (props: HomeRouteProps) => {
                         name={item.name}
                         image={item.image}
                         chipData={CHIP_DATA}
-                        isHideFireTag={item.isHideFireTag}
+                        showTag={item.is_flag}
                         description={item.description}
                         returnPercentage={item.returnPercentage}
                         returnYear={item.returnYear}

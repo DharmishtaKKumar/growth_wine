@@ -4,7 +4,6 @@ import { StackNavigationProp } from '@react-navigation/stack';
 import {
   View,
   Text,
-  StatusBar,
   ScrollView,
   TouchableOpacity,
   ImageBackground,
@@ -19,6 +18,7 @@ import { scaleWidth } from '../../../Helper/responsive';
 import Images from '../../../Assets/Images';
 import { PrimaryButton } from '../../Component/Button';
 import { PaymentMethodModal, SuccessModal } from '../../Component/Modal';
+import { Statusbar } from '../../Component/StatusBar';
 
 const BASKETS = [
   {
@@ -107,7 +107,7 @@ const BasketsBreakdown: React.FC<BasketBreakdownRouteProp> = (props: BasketBreak
 
   return (
     <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]} edges={['top']}>
-      <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.WHITE} />
+      <Statusbar type={1} />
       <ScrollView
         keyboardShouldPersistTaps={'always'}
         bounces={false}

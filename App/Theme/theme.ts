@@ -560,6 +560,9 @@ export default StyleSheet.create({
   marginVertical4: {
     marginVertical: scaleWidth(4),
   },
+  marginVertical2: {
+    marginVertical: scaleWidth(2),
+  },
   marginVertical6: {
     marginVertical: scaleWidth(6),
   },
@@ -1056,6 +1059,10 @@ export default StyleSheet.create({
     width: scaleWidth(56),
     height: scaleWidth(56),
   },
+  HeightWidth100: {
+    height: scaleWidth(100),
+    width: scaleWidth(100),
+  },
 
   //width
   FullWidth: {
@@ -1099,6 +1106,9 @@ export default StyleSheet.create({
   },
   Width75: {
     width: scaleWidth(75),
+  },
+  Width112: {
+    width: scaleWidth(112),
   },
   Width30: {
     width: scaleWidth(30),
@@ -1735,14 +1745,7 @@ export default StyleSheet.create({
   borderColorLightGray: {
     borderColor: '#EBEBEB',
   },
-  HeightWidth100: {
-    height: scaleWidth(100),
-    width: scaleWidth(100),
-  },
   backgroundColorIvoryBlue: {
     backgroundColor: '#F4F4F4',
-  },
-  marginVertical2: {
-    marginVertical: scaleWidth(2),
   },
 });

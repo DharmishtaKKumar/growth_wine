@@ -11,7 +11,6 @@ import {
   View,
   Text,
   ScrollView,
-  StatusBar,
   Image,
   TextInput,
   Dimensions,
@@ -39,6 +38,7 @@ import { PaymentMethodModal, SIPDateModal, SuccessModal } from '../../Component/
 import { StackNavigationProp } from '@react-navigation/stack';
 import Slider from '../../Component/FormElements/slider';
 import moment from 'moment';
+import { Statusbar } from '../../Component/StatusBar';
 
 // define types
 type RootStackParamList = {
@@ -525,7 +525,7 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
         showsVerticalScrollIndicator={false}
       >
         {/* status bar */}
-        <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.PRIMARY_COLOR} />
+        <Statusbar type={2} />
 
         {/* navigation bar */}
         <View style={[Styles.marginTop12, Styles.paddingBottom4]}>

@@ -57,6 +57,7 @@ const HomeDashboardCard: React.FC<HomeDashboardProp> = (props: HomeDashboardProp
               Styles.lineHeight20,
             ]}
           >
+            <Text style={[Styles.interSemiBold]}>₹</Text>
             {props.currentValue}
           </Text>
           <View
@@ -90,6 +91,7 @@ const HomeDashboardCard: React.FC<HomeDashboardProp> = (props: HomeDashboardProp
                   Styles.marginRight2,
                 ]}
               >
+                <Text style={[Styles.interMedium]}>₹</Text>
                 {props.oneDayReturn}
               </Text>
               <Icon
@@ -135,6 +137,7 @@ const HomeDashboardCard: React.FC<HomeDashboardProp> = (props: HomeDashboardProp
               Styles.lineHeight20,
             ]}
           >
+            <Text style={[Styles.interMedium]}>₹</Text>
             {props.investedAmount}
           </Text>
         </View>
@@ -158,6 +161,7 @@ const HomeDashboardCard: React.FC<HomeDashboardProp> = (props: HomeDashboardProp
               Styles.lineHeight20,
             ]}
           >
+            <Text style={[Styles.interMedium]}>₹</Text>
             {props.returnAmount}
           </Text>
         </View>

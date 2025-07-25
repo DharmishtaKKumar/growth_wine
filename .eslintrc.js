@@ -176,7 +176,8 @@ module.exports = {
           'datasets',
           'Corress',
           'idbi',
-          'ded5f33b'
+          'ded5f33b',
+          'I’m'
         ],
         skipIfMatch: ['^[-\\w]+/[-\\w.]+$', '^http://[^s]*'],
         minLength: 3,

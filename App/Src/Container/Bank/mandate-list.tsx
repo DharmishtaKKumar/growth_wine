@@ -6,13 +6,14 @@
  *   Version : v1.1
  */
 import React from 'react';
-import { View, Text, StatusBar, ScrollView, FlatList, TouchableOpacity } from 'react-native';
+import { View, Text, ScrollView, FlatList, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { COLORS, Styles } from '../../../Theme';
 import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
 import { PrimaryButton } from '../../Component/Button';
 import { CustomNavBar } from '../../Component/Header';
+import { Statusbar } from '../../Component/StatusBar';
 
 const ACTIVE_MANDATES = [
   {
@@ -191,7 +192,7 @@ const MandateList: React.FC = () => {
   };
   return (
     <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]} edges={['top']}>
-      <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.WHITE} />
+      <Statusbar type={1} />
       <ScrollView
         style={[Styles.flexOne, Styles.paddingVertical16]}
         keyboardShouldPersistTaps={'always'}

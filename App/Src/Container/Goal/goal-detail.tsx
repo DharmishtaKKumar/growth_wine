@@ -175,7 +175,7 @@ const GoalDetail: React.FC<GoalDetailRouteProps> = (props: GoalDetailRouteProps)
         >
           <ImageBackground source={Images.screen_background} style={[Styles.flexOne]}>
             {/* status bar */}
-            <Statusbar type={1} />
+            <Statusbar type={3} />
 
             {/* navigation bar */}
             <View style={[Styles.paddingTop12, Styles.paddingBottom4, Styles.paddingHorizontal16]}>
@@ -398,7 +398,7 @@ const GoalDetail: React.FC<GoalDetailRouteProps> = (props: GoalDetailRouteProps)
             <View style={[Styles.row, Styles.alignItemsCenter]}>
               <TouchableOpacity activeOpacity={0.7} onPress={() => _handleCheckBox()}>
                 <Icon
-                  name={isCheckBox ? 'selected' : 'un-checkbox'}
+                  name={isCheckBox ? 'selected' : 'unselected'}
                   size={scaleWidth(16)}
                   style={[
                     Styles.paddingRight8,

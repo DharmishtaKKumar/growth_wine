@@ -287,7 +287,7 @@ const InvestGoalCard: React.FC<InvestGoalData> = (props: InvestGoalData) => {
                     Styles.borderBottomRightRadius16,
                   ]}
                 >
-                  <Image source={Images.fire} style={[Styles.HeightWidth16]} />
+                  <Image source={Images.flame} style={[Styles.HeightWidth16]} />
                   <Text
                     style={[
                       Styles.fontSize8,

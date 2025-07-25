@@ -3,7 +3,6 @@ import {
   Text,
   ImageBackground,
   ScrollView,
-  StatusBar,
   FlatList,
   TouchableOpacity,
   Image,
@@ -21,6 +20,7 @@ import { HomeDashboardCard } from '../../Component/Cards';
 import { Tabs } from '../../Component/Tabs';
 import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
+import { Statusbar } from '../../Component/StatusBar';
 
 // define types
 type RootStackParamList = {
@@ -195,7 +195,7 @@ const Portfolio: React.FC = () => {
   return (
     <SafeAreaView style={[Styles.flexGrowOne, { backgroundColor: '#0F0F0F' }]} edges={['top']}>
       <View style={[Styles.backgroundColorWhite, Styles.flexOne]}>
-        <StatusBar />
+        <Statusbar type={3} />
         <ScrollView
           style={[Styles.flexOne]}
           keyboardShouldPersistTaps={'always'}

@@ -11,7 +11,6 @@ import {
   View,
   Text,
   ScrollView,
-  StatusBar,
   Image,
   TouchableOpacity,
   ImageBackground,
@@ -30,6 +29,7 @@ import Icon from '../../../Assets/icon';
 import { scaleHeight, scaleWidth } from '../../../Helper/responsive';
 import LinearGradient from 'react-native-linear-gradient';
 import Accordion from 'react-native-collapsible/Accordion';
+import { Statusbar } from '../../Component/StatusBar';
 
 const HOLDINGS_DATA = [
   {
@@ -355,7 +355,7 @@ const GoalBasketDetail: React.FC = () => {
         ]}
       >
         {/* status bar */}
-        <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.PRIMARY_COLOR} />
+        <Statusbar type={2} />
 
         {/* navigation bar */}
         <View style={[Styles.paddingTop12, Styles.paddingBottom4]}>

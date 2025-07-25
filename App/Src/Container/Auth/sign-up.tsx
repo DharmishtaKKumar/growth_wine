@@ -6,9 +6,8 @@ import {
   TouchableOpacity,
   KeyboardAvoidingView,
   ScrollView,
-  StatusBar,
 } from 'react-native';
-import { COLORS, Styles } from '../../../Theme';
+import { Styles } from '../../../Theme';
 import { AuthBanner } from '../../Component/AuthBanner';
 import { useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
@@ -17,9 +16,10 @@ import { PrimaryButton, SocialLoginButton } from '../../Component/Button';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { AuthContext } from '../../../Navigator/router';
 import EncryptedStorage from 'react-native-encrypted-storage';
+import { Statusbar } from '../../Component/StatusBar';
 
 type RootStackParamList = {
-  'signup-verify-otp': undefined;
+  'signup-verify-otp': { phone: string };
 };
 
 interface AuthContextProps {
@@ -45,7 +45,8 @@ const SignUp: React.FC = () => {
 
   // Function - handle back button
   const _handleBack = () => {
-    navigation.goBack();
+    // navigation.goBack();
+    logIn();
   };
 
   // Function - focus
@@ -68,7 +69,7 @@ const SignUp: React.FC = () => {
   const _handleContinue = () => {
     const valid = _validate();
     if (valid == true) {
-      navigation.navigate('signup-verify-otp');
+      navigation.navigate('signup-verify-otp', { phone: phoneNumber });
     }
   };
 
@@ -107,7 +108,7 @@ const SignUp: React.FC = () => {
       style={[Styles.flexGrowOne, Styles.padding16, Styles.backgroundColorWhite]}
       edges={['top']}
     >
-      <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.WHITE} />
+      <Statusbar type={1} />
       <KeyboardAvoidingView enabled={true} style={[Styles.flexOne]} keyboardVerticalOffset={0}>
         <ScrollView
           style={[Styles.flexOne]}
