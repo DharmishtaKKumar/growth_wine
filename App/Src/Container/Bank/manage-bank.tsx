@@ -6,7 +6,7 @@
  *   Version : v1.1
  */
 import React from 'react';
-import { View, Text, StatusBar, ScrollView, FlatList, TouchableOpacity, Image } from 'react-native';
+import { View, Text, ScrollView, FlatList, TouchableOpacity, Image } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { COLORS, Styles } from '../../../Theme';
 import { CustomNavBar } from '../../Component/Header';
@@ -16,6 +16,7 @@ import { useNavigation } from '@react-navigation/native';
 import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
 import { PrimaryButton } from '../../Component/Button';
+import { Statusbar } from '../../Component/StatusBar';
 
 // define types
 type RootStackParamList = {
@@ -61,7 +62,7 @@ const ManageBank: React.FC = () => {
 
   return (
     <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]} edges={['top']}>
-      <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.WHITE} />
+      <Statusbar type={1} />
       <ScrollView
         style={[Styles.flexOne, Styles.paddingVertical16]}
         keyboardShouldPersistTaps={'always'}

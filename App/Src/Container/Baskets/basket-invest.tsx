@@ -5,7 +5,6 @@ import {
   View,
   Text,
   TextInput,
-  StatusBar,
   ScrollView,
   TouchableOpacity,
   ImageBackground,
@@ -27,6 +26,7 @@ import { Tabs } from '../../Component/Tabs';
 import { PrimaryButton } from '../../Component/Button';
 import { SIPDateModal } from '../../Component/Modal';
 import moment from 'moment';
+import { Statusbar } from '../../Component/StatusBar';
 
 // define types
 type RootStackParamList = {
@@ -464,7 +464,7 @@ const BasketInvest: React.FC<BasketRouteProps> = (props: BasketRouteProps) => {
   return (
     <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]} edges={['top']}>
       <View style={[Styles.flexOne]}>
-        <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.WHITE} />
+        <Statusbar type={1} />
         <ScrollView
           ref={scrollRef}
           keyboardShouldPersistTaps={'always'}

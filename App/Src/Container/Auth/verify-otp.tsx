@@ -1,20 +1,20 @@
 import {
   KeyboardAvoidingView,
   ScrollView,
-  StatusBar,
   Text,
   TextInput,
   TouchableOpacity,
   View,
 } from 'react-native';
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { AuthBanner } from '../../Component/AuthBanner';
 import { StackNavigationProp } from '@react-navigation/stack';
-import { useNavigation } from '@react-navigation/native';
+import { RouteProp, useNavigation } from '@react-navigation/native';
 import OtpInput from '../../Component/FormElements/otp-input';
-import { COLORS, Styles } from '../../../Theme';
+import { Styles } from '../../../Theme';
 import { PrimaryButton } from '../../Component/Button';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { Statusbar } from '../../Component/StatusBar';
 
 type RootStackParamList = {
   unlock: undefined;
@@ -22,17 +22,30 @@ type RootStackParamList = {
 
 type NavigationType = StackNavigationProp<RootStackParamList>;
 
-const VerifyOtp: React.FC = () => {
+// Define the type for navigation props
+type VerifyOtpRouteProp = RouteProp<any, any>; // Adjust according to your navigation setup
+
+// Define the type for component props
+type VerifyOtpRouteProps = {
+  route: VerifyOtpRouteProp;
+};
+
+const VerifyOtp: React.FC<VerifyOtpRouteProps> = (props: VerifyOtpRouteProps) => {
   const navigation = useNavigation<NavigationType>();
 
   // useRef variable
   const otpRef = useRef<TextInput | null>(null);
 
   // useState variable
+  const [phoneNumber, setPhoneNumber] = useState<string>('');
   const [otp, setOtp] = useState<string>('');
   const [otpError, setOtpError] = useState<string>('');
   const [invalidPin, setInvalidPin] = useState<boolean>(false);
   const [focusId, setFocusId] = useState<string>('');
+
+  useEffect(() => {
+    setPhoneNumber(props.route.params?.phone);
+  }, [props.route.params?.phone]);
 
   // Function - handle back
   const _handleBack = () => {
@@ -92,7 +105,7 @@ const VerifyOtp: React.FC = () => {
       style={[Styles.flexGrowOne, Styles.padding16, Styles.backgroundColorWhite]}
       edges={['top']}
     >
-      <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.WHITE} />
+      <Statusbar type={1} />
       <KeyboardAvoidingView enabled={true} style={[Styles.flexOne]} keyboardVerticalOffset={0}>
         <ScrollView
           style={[Styles.flexOne]}
@@ -104,7 +117,7 @@ const VerifyOtp: React.FC = () => {
         >
           <AuthBanner
             title="Phone verification"
-            subTitle="Enter 4-digit OTP sent to +91 89292 00382"
+            subTitle={`Enter 4-digit OTP sent to +91 ${phoneNumber}`}
             backButton={true}
             onBack={_handleBack}
           />
@@ -165,7 +178,7 @@ const VerifyOtp: React.FC = () => {
             <PrimaryButton
               type={1}
               label={'Verify'}
-              isDisabled={false}
+              isDisabled={otp.length != 4}
               loading={false}
               card={false}
               onPress={_handleContinue}

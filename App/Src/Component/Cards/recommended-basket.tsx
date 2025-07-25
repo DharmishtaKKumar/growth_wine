@@ -109,7 +109,7 @@ const RecommendedBasketCard: React.FC = () => {
         name="Tax Buster"
         image={Images.basket_icon}
         chipData={CHIP_DATA}
-        isHideFireTag={true}
+        showTag={true}
         description="Designed for risk-takers aiming for higher returns with a long-term horizon."
         returnPercentage="33.71%"
         returnYear="3Y"

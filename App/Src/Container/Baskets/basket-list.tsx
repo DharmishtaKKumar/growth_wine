@@ -192,7 +192,7 @@ const BasketList: React.FC = () => {
                     name={item.name}
                     image={item.image}
                     description={item.description}
-                    isHideFireTag={item.is_flag}
+                    showTag={item.is_flag}
                     flag={item.flag}
                     flagImage={item.flag_image}
                     returnPercentage={item.returns_percentage}

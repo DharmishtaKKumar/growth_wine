@@ -2,7 +2,6 @@ import {
   Keyboard,
   KeyboardAvoidingView,
   ScrollView,
-  StatusBar,
   TextInput,
   TouchableOpacity,
   View,
@@ -11,7 +10,7 @@ import React, { useContext, useEffect, useRef, useState } from 'react';
 import { useNavigation } from '@react-navigation/native';
 // import * as LocalAuthentication from 'expo-local-authentication';
 
-import { COLORS, Styles } from '../../../Theme';
+import { Styles } from '../../../Theme';
 import { AuthBanner } from '../../Component/AuthBanner';
 import OtpInput from '../../Component/FormElements/otp-input';
 import { PrimaryButton } from '../../Component/Button';
@@ -20,6 +19,7 @@ import { StackNavigationProp } from '@react-navigation/stack';
 import { BiometricLoginModal } from '../../Component/Modal';
 import { Text } from 'react-native';
 import { AuthContext } from '../../../Navigator/router';
+import { Statusbar } from '../../Component/StatusBar';
 
 // Define the parameter types for each screen in the stack
 type RootStackParamList = Record<string, undefined>;
@@ -120,7 +120,7 @@ const Unlock: React.FC = () => {
       style={[Styles.flexGrowOne, Styles.padding16, Styles.backgroundColorWhite]}
       edges={['top']}
     >
-      <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.WHITE} />
+      <Statusbar type={1} />
       <KeyboardAvoidingView enabled={true} style={[Styles.flexOne]} keyboardVerticalOffset={0}>
         <ScrollView
           style={[Styles.flexOne]}

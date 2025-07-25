@@ -54,7 +54,6 @@ const BasketChip: React.FC<BasketChipProps> = (props: BasketChipProps) => {
                   Styles.borderRadius48,
                   Styles.paddingHorizontal6,
                   Styles.paddingVertical2,
-                  Styles.Height16,
                 ]}
               >
                 <Text

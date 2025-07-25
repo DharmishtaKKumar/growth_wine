@@ -1,8 +1,8 @@
 import {
+  BackHandler,
   Keyboard,
   KeyboardAvoidingView,
   ScrollView,
-  StatusBar,
   TextInput,
   View,
 } from 'react-native';
@@ -10,13 +10,14 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useNavigation } from '@react-navigation/native';
 // import * as LocalAuthentication from 'expo-local-authentication';
 
-import { COLORS, Styles } from '../../../Theme';
+import { Styles } from '../../../Theme';
 import { AuthBanner } from '../../Component/AuthBanner';
 import OtpInput from '../../Component/FormElements/otp-input';
 import { PrimaryButton } from '../../Component/Button';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { EnableBiometricModal, SetBiometric } from '../../Component/Modal';
+import { Statusbar } from '../../Component/StatusBar';
 
 // Define the parameter types for each screen in the stack
 type RootStackParamList = Record<string, undefined>;
@@ -45,8 +46,19 @@ const CreatePin: React.FC = () => {
   const [sensor, setSensor] = useState<boolean>(false);
 
   useEffect(() => {
-    // console.log('LocalAuthentication module:', JSON.stringify(LocalAuthentication));
-  }, []);
+    const backAction = () => {
+      if (createPin == true) {
+        setCreatePin(false);
+        return true;
+      }
+      return false;
+    };
+
+    const backHandler = BackHandler.addEventListener('hardwareBackPress', backAction);
+
+    return () => backHandler.remove();
+  }, [createPin]);
+
   // reset pin error
   useEffect(() => {
     setPinError('');
@@ -58,8 +70,11 @@ const CreatePin: React.FC = () => {
 
   // Function - handle back
   const _handleBack = () => {
-    setCreatePin(false);
-    // navigation.goBack();
+    if (createPin == false) {
+      navigation.goBack();
+    } else {
+      setCreatePin(false);
+    }
   };
 
   // Function - text input function for focus
@@ -151,15 +166,15 @@ const CreatePin: React.FC = () => {
 
   const _validatePin = () => {
     if (pin.length == 0) {
-      setPinError('MPIN cannot be empty');
+      setPinError('PIN cannot be empty');
       pinRef.current?.focus();
       return false;
     } else if (pin.length != 4) {
-      setPinError('Invalid MPIN');
+      setPinError('Invalid PIN');
       pinRef.current?.focus();
       return false;
     } else if (/[^0-9]/.test(pin)) {
-      setPinError('Invalid MPIN'); // Special characters or letters found
+      setPinError('Invalid PIN'); // Special characters or letters found
       return false;
     }
     return true;
@@ -168,11 +183,11 @@ const CreatePin: React.FC = () => {
   // Function - validation
   const _validate = () => {
     if (confirmPin.length == 0) {
-      setConfirmPinError('Confirm MPIN cannot be empty');
+      setConfirmPinError('Confirm PIN cannot be empty');
       confirmPinRef.current?.focus();
       return false;
     } else if (confirmPin.length != 4) {
-      setConfirmPinError('Invalid confirm MPIN');
+      setConfirmPinError('Invalid confirm PIN');
       confirmPinRef.current?.focus();
       return false;
     } else if (/[^0-9]/.test(confirmPin)) {
@@ -207,7 +222,7 @@ const CreatePin: React.FC = () => {
       style={[Styles.flexGrowOne, Styles.padding16, Styles.backgroundColorWhite]}
       edges={['top']}
     >
-      <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.WHITE} />
+      <Statusbar type={1} />
       <KeyboardAvoidingView enabled={true} style={[Styles.flexOne]} keyboardVerticalOffset={0}>
         <ScrollView
           style={[Styles.flexOne]}
@@ -218,7 +233,7 @@ const CreatePin: React.FC = () => {
           contentContainerStyle={[Styles.flexGrowOne]}
         >
           <AuthBanner
-            title={createPin ? 'Confirm Pin' : 'Create Pin'}
+            title={createPin ? 'Confirm PIN' : 'Create PIN'}
             subTitle={
               createPin
                 ? 'Re-enter your 4-digit PIN to confirm'

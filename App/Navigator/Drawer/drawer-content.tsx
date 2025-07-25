@@ -18,7 +18,6 @@ import LinearGradient from 'react-native-linear-gradient';
 import { ScrollView } from 'react-native';
 import { ImageBackground } from 'react-native';
 import Images from '../../Assets/Images';
-import { Statusbar } from '../../Src/Component/StatusBar';
 
 // Define drawer content props object type
 type DrawerContentProps = {
@@ -117,7 +116,6 @@ export default function DrawerContent({ navigation }: DrawerContentProps): React
             ]}
           >
             {/* status bar */}
-            <Statusbar type={2} />
 
             {/* navigation bar */}
             <View
