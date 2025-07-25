@@ -81,6 +81,9 @@ const SignUpVerifyOtp: React.FC = () => {
     } else if (otp.length < 4) {
       setOtpError('Invalid OTP');
       return false;
+    } else if (/[^0-9]/.test(otp)) {
+      setOtpError('Invalid OTP'); // Special characters or letters found
+      return false;
     }
     return true;
   };

@@ -158,6 +158,9 @@ const CreatePin: React.FC = () => {
       setPinError('Invalid MPIN');
       pinRef.current?.focus();
       return false;
+    } else if (/[^0-9]/.test(pin)) {
+      setPinError('Invalid MPIN'); // Special characters or letters found
+      return false;
     }
     return true;
   };
@@ -171,6 +174,9 @@ const CreatePin: React.FC = () => {
     } else if (confirmPin.length != 4) {
       setConfirmPinError('Invalid confirm MPIN');
       confirmPinRef.current?.focus();
+      return false;
+    } else if (/[^0-9]/.test(confirmPin)) {
+      setConfirmPinError('Invalid OTP'); // Special characters or letters found
       return false;
     } else if (pin != confirmPin) {
       setConfirmPinError('PINs not matching');

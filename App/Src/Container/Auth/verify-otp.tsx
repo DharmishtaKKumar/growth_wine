@@ -81,6 +81,9 @@ const VerifyOtp: React.FC = () => {
     } else if (otp.length < 4) {
       setOtpError('Invalid OTP');
       return false;
+    } else if (/[^0-9]/.test(otp)) {
+      setOtpError('Invalid OTP'); // Special characters or letters found
+      return false;
     }
     return true;
   };
@@ -138,7 +141,7 @@ const VerifyOtp: React.FC = () => {
               </Text>
               {/* resend otp button */}
               <TouchableOpacity
-                activeOpacity={0.9}
+                activeOpacity={0.7}
                 disabled={false}
                 style={[Styles.rowCenter]}
                 onPress={() => _resendPhoneOtp()}
