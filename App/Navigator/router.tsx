@@ -71,7 +71,6 @@ import {
   OrderList,
   Profile,
 } from '../Src/Container/Other';
-
 import {
   AddAddress,
   AddBank,
@@ -88,6 +87,7 @@ import {
 } from '../Src/Container/KYC';
 import { AddNewBank, BankDetail, ManageBank, MandateList } from '../Src/Container/Bank';
 import { COLORS } from '../Theme';
+import { AddNewBank, BankDetail, ManageBank, MandateList } from '../Src/Container/Bank';
 
 // screen import
 // navigation variable
