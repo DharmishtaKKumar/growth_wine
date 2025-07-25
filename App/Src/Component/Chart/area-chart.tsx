@@ -4,11 +4,6 @@ import { LineChart } from 'react-native-gifted-charts';
 import { COLORS, Styles } from '../../../Theme';
 import { scaleWidth } from '../../../Helper/responsive';
 
-// props
-type AreaChartProps = {
-  type: number;
-};
-
 const portfolioData = [
   { value: 4000 },
   { value: 6700 },
@@ -16,6 +11,11 @@ const portfolioData = [
   { value: 7000 },
   { value: 8500 },
   { value: 9233.5 },
+  { value: 8000 },
+  { value: 9000 },
+  { value: 5000 },
+  { value: 6000 },
+  { value: 8000 },
 ];
 
 const niftyData = [
@@ -25,13 +25,24 @@ const niftyData = [
   { value: 5900 },
   { value: 7700 },
   { value: 8000 },
+  { value: 8000 },
+  { value: 9000 },
+  { value: 5020 },
+  { value: 6000 },
+  { value: 8000 },
 ];
 
-const DualLineChart: React.FC<AreaChartProps> = (props: AreaChartProps) => {
+const DualLineChart: React.FC = () => {
   const [selectedRange, setSelectedRange] = useState('3Y');
+  const screenWidth = scaleWidth(328);
+  const chartPadding = scaleWidth(32);
+  const chartWidth = screenWidth - chartPadding;
 
+  const initialSpacing = scaleWidth(4);
+  const totalPoints = portfolioData.length;
+  const spacing = totalPoints > 1 ? (chartWidth - initialSpacing) / (totalPoints - 1) : 0;
   return (
-    <View style={[]}>
+    <View style={[Styles.paddingHorizontal16]}>
       <View style={[Styles.marginBottom24]}>
         <View style={[Styles.rowCenter, Styles.marginBottom8]}>
           <View
@@ -75,69 +86,33 @@ const DualLineChart: React.FC<AreaChartProps> = (props: AreaChartProps) => {
           </Text>
         </View>
       </View>
+
       <LineChart
         data={portfolioData}
         data2={niftyData}
-        height={scaleWidth(180)}
         areaChart
-        curved={props.type == 1 ? true : false}
+        curved
         color={COLORS.PRIMARY}
         color2={COLORS.MACARONI}
         startFillColor="#ded5f33b"
         endFillColor="#fff"
         startOpacity={0.5}
+        width={scaleWidth(328)}
+        height={scaleWidth(180)}
+        horizontalRulesStyle={{ padding: 30 }}
         endOpacity={0.1}
-        // startFillColor2="#FDBA74"
-        // endFillColor2="#FDBA74"
+        startFillColor2="#FDBA74"
+        endFillColor2="#FDBA74"
         startOpacity2={0.3}
         endOpacity2={0.1}
         dataPointsColor={COLORS.PRIMARY}
         dataPointsColor2={COLORS.MACARONI}
-        spacing={55}
-        pointerConfig={{
-          pointerStripHeight: scaleWidth(200),
-          pointerStripColor: props.type == 1 ? '#04B488' : '#D9D9D9',
-          pointerStripWidth: props.type == 1 ? 2 : 1,
-          pointerColor: COLORS.PRIMARY,
-          radius: 6,
-          pointer1Color: COLORS.PRIMARY,
-          pointer2Color: COLORS.MACARONI,
-          pointerLabelWidth: 100,
-          pointerLabelHeight: 50,
-          activatePointersOnLongPress: false,
-          showPointerStrip: true,
-          showPointer: true,
-          showPointerInitially: true,
-          persistPointer: true,
-          initialPointerIndex: 2,
-          pointerLabelComponent: (items: any) => {
-            const [item1, item2] = items; // item1 for portfolioData, item2 for niftyData
-            return (
-              <View
-                style={{
-                  backgroundColor: '#fff',
-                  borderRadius: 6,
-                  padding: 6,
-                  elevation: 4,
-                  shadowColor: '#000',
-                  shadowOffset: { width: 0, height: 1 },
-                  shadowOpacity: 0.2,
-                  shadowRadius: 2,
-                }}
-              >
-                <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.colorBlack]}>
-                  Portfolio: ₹{item1?.value ?? '--'}
-                </Text>
-                <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.colorBlack]}>
-                  Nifty 50: ₹{item2?.value ?? '--'}
-                </Text>
-              </View>
-            );
-          },
-        }}
+        //width={portfolioData.length * 55} // or your spacing * data.length
+        spacing={spacing}
         initialSpacing={scaleWidth(4)}
+        adjustToWidth={true}
         endSpacing={0}
-        adjustToWidth
+        // adjustToWidth
         yAxisTextStyle={[
           Styles.poppinsRegular,
           Styles.fontSize10,
@@ -159,34 +134,92 @@ const DualLineChart: React.FC<AreaChartProps> = (props: AreaChartProps) => {
         onDataPointClick={(item: any, index: any) => {
           console.log('Clicked:', item, index);
         }}
-        renderTooltip={(item: any) => (
-          <View style={{ alignItems: 'center' }}>
-            <View
-              style={{
-                backgroundColor: '#7C3AED',
-                paddingHorizontal: 8,
-                paddingVertical: 4,
-                borderRadius: 12,
-              }}
-            >
-              <Text style={{ color: 'white', fontSize: 12 }}>₹{item.value}</Text>
-            </View>
-          </View>
-        )}
-        renderTooltip2={(item: any) => (
-          <View style={{ alignItems: 'center' }}>
-            <View
-              style={{
-                backgroundColor: '#F97316',
-                paddingHorizontal: 8,
-                paddingVertical: 4,
-                borderRadius: 12,
-              }}
-            >
-              <Text style={{ color: 'white', fontSize: 12 }}>₹{item.value}</Text>
-            </View>
-          </View>
-        )}
+        pointerConfig={{
+          pointerStripHeight: scaleWidth(180),
+          pointerStripColor: '#04B488',
+          pointerStripWidth: 2,
+          pointerColor: '#7C3AED',
+          radius: 6,
+          pointer1Color: COLORS.PRIMARY,
+          pointer2Color: COLORS.MACARONI,
+          pointerLabelWidth: scaleWidth(100),
+          // pointerLabelHeight: scaleWidth(100),
+          activatePointersOnLongPress: false,
+          showPointerStrip: true,
+          showPointer: true,
+          showPointerInitially: true,
+          persistPointer: true,
+          initialPointerIndex: 2,
+          pointerLabelComponent: (items: any, index: number) => {
+            const [item1, item2] = items;
+            console.log(index);
+            const maxValue = Math.max(
+              ...portfolioData.map((p) => p.value),
+              ...niftyData.map((n) => n.value),
+            );
+
+            const chartHeight = scaleWidth(180);
+
+            const yValue1 = item1?.value ?? 0;
+            const yValue2 = item2?.value ?? 0;
+
+            const topOffset1 = chartHeight - (yValue1 / maxValue) * chartHeight;
+            const topOffset2 = chartHeight - (yValue2 / maxValue) * chartHeight;
+
+            return (
+              <View
+                style={{
+                  position: 'absolute',
+                  flexDirection: 'column',
+                  marginTop: scaleWidth(60),
+                }}
+              >
+                {/* Label for item1 */}
+                <View
+                  style={{
+                    position: 'absolute',
+                    top: topOffset1 - scaleWidth(20),
+                    backgroundColor: '#fff',
+                    borderRadius: 6,
+                    paddingHorizontal: 4,
+                    shadowColor: '#000',
+                    shadowOffset: { width: 0, height: 1 },
+                    shadowOpacity: 0.2,
+                    shadowRadius: 2,
+                    elevation: 3,
+                    marginLeft: 20,
+                  }}
+                >
+                  <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.colorBlack]}>
+                    ₹{item1?.value ?? '--'}
+                  </Text>
+                </View>
+
+                {/* Label for item2 */}
+                <View
+                  style={{
+                    position: 'absolute',
+                    top: topOffset2 - scaleWidth(10),
+                    backgroundColor: '#fff',
+                    borderRadius: 6,
+                    paddingHorizontal: 4,
+                    marginTop: 10,
+                    shadowColor: '#000',
+                    shadowOffset: { width: 0, height: 1 },
+                    shadowOpacity: 0.2,
+                    shadowRadius: 2,
+                    elevation: 3,
+                    marginLeft: 20,
+                  }}
+                >
+                  <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.colorBlack]}>
+                    ₹{item2?.value ?? '--'}
+                  </Text>
+                </View>
+              </View>
+            );
+          },
+        }}
       />
 
       {/* Period Selector */}

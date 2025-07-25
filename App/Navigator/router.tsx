@@ -87,7 +87,6 @@ import {
 } from '../Src/Container/KYC';
 import { AddNewBank, BankDetail, ManageBank, MandateList } from '../Src/Container/Bank';
 import { COLORS } from '../Theme';
-import { AddNewBank, BankDetail, ManageBank, MandateList } from '../Src/Container/Bank';
 
 // screen import
 // navigation variable
