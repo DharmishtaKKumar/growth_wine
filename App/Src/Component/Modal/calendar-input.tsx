@@ -7,7 +7,7 @@
  */
 
 import React, { useEffect, useRef, useState } from 'react';
-import { View, Text, Modal, TouchableOpacity, TextInput } from 'react-native';
+import { View, Modal, TextInput } from 'react-native';
 import CalendarPicker from 'react-native-calendar-picker';
 import moment from 'moment';
 
@@ -19,6 +19,7 @@ import { PrimaryButton } from '../Button';
 
 // Define the type of data object
 type CalendarProps = {
+  type: number;
   show: boolean;
   selectedDate: any;
   maxDate: any;
@@ -85,8 +86,8 @@ const CalendarModal: React.FC<CalendarProps> = (props: CalendarProps) => {
       <View style={[Styles.padding8]}>
         <Icon
           name={'right-arrow'}
-          size={scaleWidth(20)}
-          color={COLORS.BLACK}
+          size={scaleWidth(18)}
+          color={COLORS.PRIMARY}
           style={[type == 2 && Styles.transForm180]}
         />
       </View>
@@ -101,9 +102,9 @@ const CalendarModal: React.FC<CalendarProps> = (props: CalendarProps) => {
 
     return {
       textStyle: {
-        fontFamily: 'POPPINS-REGULAR',
-        fontSize: scaleWidth(12),
-        color: isToday && !isSelected ? COLORS.PRIMARY : COLORS.BLACK,
+        fontFamily: 'Poppins-SemiBold',
+        fontSize: scaleWidth(16),
+        color: isToday && !isSelected ? COLORS.PRIMARY : COLORS.GRANITE_GRAY,
       },
     };
   };
@@ -126,14 +127,15 @@ const CalendarModal: React.FC<CalendarProps> = (props: CalendarProps) => {
       >
         <View
           style={[
-            Styles.Width352,
+            Styles.Width360,
             Styles.padding16,
-            Styles.borderTopLeftRadius24,
-            Styles.borderTopRightRadius24,
+            Styles.borderTopLeftRadius8,
+            Styles.borderTopRightRadius8,
             Styles.backgroundColorWhite,
+            Styles.alignItemsCenter,
           ]}
         >
-          <View style={[Styles.row, Styles.spaceBetween]}>
+          {/* <View style={[Styles.row, Styles.spaceBetween]}>
             <Text
               style={[
                 Styles.fontSize14,
@@ -147,9 +149,9 @@ const CalendarModal: React.FC<CalendarProps> = (props: CalendarProps) => {
             <TouchableOpacity activeOpacity={0.7} onPress={() => _onClose()}>
               <Icon name={'close'} size={scaleWidth(16)} color={COLORS.DAVY_GREY} />
             </TouchableOpacity>
-          </View>
+          </View> */}
 
-          <View style={[Styles.Height288, Styles.Width320]}>
+          <View style={[]}>
             <CalendarPicker
               selectedStartDate={dateSelected}
               maxDate={props.maxDate}
@@ -160,18 +162,40 @@ const CalendarModal: React.FC<CalendarProps> = (props: CalendarProps) => {
               restrictMonthNavigation={false}
               dayLabelsWrapper={{ borderColor: 'transparent' }}
               textStyle={[
-                Styles.poppinsRegular,
-                Styles.fontSize14,
-                Styles.lineHeight20,
+                Styles.poppinsSemiBold,
+                Styles.fontSize16,
+                Styles.lineHeight18,
                 Styles.colorBlack,
               ]}
-              todayTextStyle={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight20]}
+              todayTextStyle={[
+                Styles.poppinsSemiBold,
+                Styles.fontSize16,
+                Styles.lineHeight18,
+                Styles.lineHeight20,
+              ]}
               nextComponent={<NavButtons type={1} />} // type 1 for next button
               previousComponent={<NavButtons type={2} />}
+              disabledDatesTextStyle={{
+                fontFamily: 'Poppins-SemiBold',
+                fontSize: scaleWidth(16),
+              }}
               customDatesStyles={customDatesStyles}
-              selectedDayStyle={[Styles.backgroundPrimaryColor]}
+              selectedDayStyle={[
+                Styles.backgroundPrimaryColor,
+                Styles.Height32,
+                Styles.Width30,
+                Styles.borderRadius8,
+              ]}
               selectedDayTextColor={COLORS.WHITE}
-              customDayHeaderStyles={() => ({ textStyle: { fontSize: 14 } })}
+              customDayHeaderStyles={() => ({
+                style: {}, // optional view wrapper style
+                textStyle: {
+                  fontSize: scaleWidth(10),
+                  textTransform: 'uppercase',
+                  color: '#B5BEC6',
+                  letterSpacing: 1.5,
+                },
+              })}
               onDateChange={(day) => {
                 if (firstRun.current == false) {
                   setDateSelected(new Date(day));
@@ -181,7 +205,7 @@ const CalendarModal: React.FC<CalendarProps> = (props: CalendarProps) => {
               }}
             />
           </View>
-          <View style={[Styles.marginTop16]}>
+          <View style={[Styles.marginTop16, Styles.FullWidth]}>
             <PrimaryButton
               type={1}
               loading={false}

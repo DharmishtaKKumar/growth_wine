@@ -278,6 +278,9 @@ export default StyleSheet.create({
   lineHeight24: {
     lineHeight: scaleWidth(24),
   },
+  lineHeight26: {
+    lineHeight: scaleWidth(26),
+  },
   lineHeight30: {
     lineHeight: scaleWidth(30),
   },
@@ -309,7 +312,6 @@ export default StyleSheet.create({
   marginTopMinus3: {
     marginTop: scaleWidth(-3),
   },
-
   marginTopMinus15: {
     marginTop: scaleWidth(-15),
   },
@@ -355,6 +357,9 @@ export default StyleSheet.create({
   },
   marginTop18: {
     marginTop: scaleWidth(18),
+  },
+  marginTop60: {
+    marginTop: scaleWidth(60),
   },
   marginTop20: {
     marginTop: scaleWidth(20),
@@ -607,6 +612,9 @@ export default StyleSheet.create({
   padding4: {
     padding: 4,
   },
+  padding6: {
+    padding: scaleWidth(6),
+  },
   padding8: {
     padding: scaleWidth(8),
   },
@@ -812,6 +820,9 @@ export default StyleSheet.create({
   borderBottomWidth1: {
     borderBottomWidth: 1,
   },
+  borderBottomWidth05: {
+    borderBottomWidth: scaleWidth(0.5),
+  },
 
   //border radius
   borderRadius1: {
@@ -940,11 +951,29 @@ export default StyleSheet.create({
   borderColorPrimary: {
     borderColor: COLOUR.PRIMARY,
   },
-  borderColorAmericalSilver: {
+  borderColorLightGray: {
+    borderColor: '#EBEBEB',
+  },
+  borderColorAmericanSilver: {
     borderColor: COLOUR.AMERCIAN_SILVER,
   },
   borderColorGreen: {
     borderColor: COLOUR.BORDER_GREEN,
+  },
+  backgroundColorLightViolet: {
+    backgroundColor: COLOUR.LIGHT_VIOLET,
+  },
+  borderColorLightishViolet: {
+    borderColor: COLOUR.LIGHTISH_VIOLET,
+  },
+  borderColorLight: {
+    borderColor: COLOUR.LIGHT_BORDER,
+  },
+  borderColorLightish: {
+    borderColor: COLOUR.LIGHTISH_BORDER,
+  },
+  borderColorLightViolet: {
+    borderColor: COLOUR.LIGHTISH_PURPLE_BORDER,
   },
   borderColorSoap: {
     borderColor: COLOUR.SOAP,
@@ -1023,6 +1052,10 @@ export default StyleSheet.create({
     width: scaleWidth(4),
     height: scaleWidth(4),
   },
+  HeightWidth7: {
+    height: scaleWidth(7),
+    width: scaleWidth(7),
+  },
   HeightWidth18: {
     width: scaleWidth(18),
     height: scaleWidth(18),
@@ -1030,6 +1063,10 @@ export default StyleSheet.create({
   HeightWidth20: {
     width: scaleWidth(20),
     height: scaleWidth(20),
+  },
+  HeightWidth64: {
+    height: scaleWidth(64),
+    width: scaleWidth(64),
   },
   HeightWidth22: {
     width: scaleWidth(22),
@@ -1095,6 +1132,12 @@ export default StyleSheet.create({
   Width18: {
     width: scaleWidth(18),
   },
+  Width16: {
+    width: scaleWidth(16),
+  },
+  Width36: {
+    width: scaleWidth(36),
+  },
   Width20: {
     width: scaleWidth(20),
   },
@@ -1139,6 +1182,9 @@ export default StyleSheet.create({
   },
   Width78: {
     width: scaleWidth(78),
+  },
+  Width226: {
+    width: scaleWidth(226),
   },
   Width80: {
     width: scaleWidth(80),
@@ -1226,6 +1272,9 @@ export default StyleSheet.create({
   },
   Width328: {
     width: scaleWidth(320),
+  },
+  Width312: {
+    width: scaleWidth(312),
   },
   Width330: {
     width: scaleWidth(330),
@@ -1375,6 +1424,9 @@ export default StyleSheet.create({
   Height172: {
     height: scaleWidth(172),
   },
+  Height180: {
+    height: scaleWidth(180),
+  },
   Height178: {
     height: scaleWidth(178),
   },
@@ -1400,9 +1452,22 @@ export default StyleSheet.create({
     height: scaleWidth(545),
   },
 
+  // max height
+  maxHeight70: {
+    maxHeight: '70%',
+  },
+
+  // min height
+  minHeight40: {
+    minHeight: '40%',
+  },
+
   //color
   colorPrimary: {
     color: COLOUR.PRIMARY_COLOR,
+  },
+  colorGray2: {
+    color: COLOUR.GRAY2,
   },
   colorQuickSilver: {
     color: COLOUR.QUICK_SILVER,
@@ -1514,6 +1579,18 @@ export default StyleSheet.create({
   backgroundPrimaryColor: {
     backgroundColor: COLOUR.PRIMARY_COLOR,
   },
+  backgroundColorIvoryBlue: {
+    backgroundColor: '#F4F4F4',
+  },
+  backgroundColorLightWhite: {
+    backgroundColor: COLOUR.LIGHT_WHITE,
+  },
+  backgroundColorLight: {
+    backgroundColor: COLOUR.LIGHT_BG,
+  },
+  backgroundColorLightishRed: {
+    backgroundColor: COLOUR.LIGHTISH_RED,
+  },
   backgroundColorWhitishBlue: {
     backgroundColor: COLOUR.WHITISH_BLUE,
   },
@@ -1522,6 +1599,9 @@ export default StyleSheet.create({
   },
   backgroundDarkPurple: {
     backgroundColor: COLOUR.DARK_PURPLE,
+  },
+  backgroundColorSmokeLavender: {
+    backgroundColor: COLOUR.SMOKE_LAVENDER,
   },
   backgroundLavenderLite: {
     backgroundColor: COLOUR.LAVENDER_LITE,
@@ -1676,76 +1756,5 @@ export default StyleSheet.create({
     shadowOpacity: 0.16,
     shadowRadius: scaleWidth(4),
     elevation: scaleWidth(5),
-  },
-  Width226: {
-    width: scaleWidth(226),
-  },
-  maxHeight70: {
-    maxHeight: '70%',
-  },
-  minHeight40: {
-    minHeight: '40%',
-  },
-  HeightWidth7: {
-    height: scaleWidth(7),
-    width: scaleWidth(7),
-  },
-  backgroundColorSmokeLavender: {
-    backgroundColor: COLOUR.SMOKE_LAVENDER,
-  },
-  lineHeight26: {
-    lineHeight: scaleWidth(26),
-  },
-  backgroundColorLightViolet: {
-    backgroundColor: COLOUR.LIGHT_VIOLET,
-  },
-  borderColorLightishViolet: {
-    borderColor: COLOUR.LIGHTISH_VIOLET,
-  },
-  Width16: {
-    width: scaleWidth(16),
-  },
-  marginTop60: {
-    marginTop: scaleWidth(60),
-  },
-  borderBottomWidth05: {
-    borderBottomWidth: scaleWidth(0.5),
-  },
-  Width312: {
-    width: scaleWidth(312),
-  },
-  Height180: {
-    height: scaleWidth(180),
-  },
-  HeightWidth64: {
-    height: scaleWidth(64),
-    width: scaleWidth(64),
-  },
-  borderColorLight: {
-    borderColor: COLOUR.LIGHT_BORDER,
-  },
-  borderColorLightish: {
-    borderColor: COLOUR.LIGHTISH_BORDER,
-  },
-  borderColorLightViolet: {
-    borderColor: COLOUR.LIGHTISH_PURPLE_BORDER,
-  },
-  backgroundColorLightWhite: {
-    backgroundColor: COLOUR.LIGHT_WHITE,
-  },
-  backgroundColorLight: {
-    backgroundColor: COLOUR.LIGHT_BG,
-  },
-  backgroundColorLightishRed: {
-    backgroundColor: COLOUR.LIGHTISH_RED,
-  },
-  colorGray2: {
-    color: COLOUR.GRAY2,
-  },
-  borderColorLightGray: {
-    borderColor: '#EBEBEB',
-  },
-  backgroundColorIvoryBlue: {
-    backgroundColor: '#F4F4F4',
   },
 });

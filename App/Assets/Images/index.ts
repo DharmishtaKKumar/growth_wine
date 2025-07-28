@@ -77,6 +77,7 @@ const Images = {
   penny_drop: require('./penny_drop.png'),
   condition: require('./condition.png'),
   flame: require('./flame.png'),
+  opt_out: require('./opt_out.png'),
   // Add more image imports here
 };
 
