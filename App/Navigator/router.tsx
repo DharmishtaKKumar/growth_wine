@@ -64,13 +64,15 @@ import { FundDetail, FundList } from '../Src/Container/Funds';
 import { BlogBookMark, BlogDetail, Blogs } from '../Src/Container/Blogs';
 import DrawerContent from './Drawer/drawer-content';
 import {
+  AddNewNominee,
   EditPhoneNumber,
   ManageEditSip,
+  ManageNominee,
   ManageSIP,
   ManageSipDetail,
   OrderList,
   Profile,
-} from '../Src/Container/Other';
+} from '../Src/Container/Accounts';
 import {
   AddAddress,
   AddBank,
@@ -668,6 +670,22 @@ function SignIn() {
       <Stack.Screen
         name="order-list"
         component={OrderList}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="manage-nominee"
+        component={ManageNominee}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="add-new-nominee"
+        component={AddNewNominee}
         options={{
           headerShown: false,
           ...TransitionPresets.SlideFromRightIOS,

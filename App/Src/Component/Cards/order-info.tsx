@@ -172,7 +172,7 @@ const OrderInfoCard: React.FC<OrderInfoProps> = (props: OrderInfoProps) => {
         Styles.backgroundColorWhite,
         Styles.borderRadius16,
         Styles.borderWidth05,
-        Styles.borderColorAmericalSilver,
+        Styles.borderColorAmericanSilver,
 
         props.sip != true && Styles.marginBottom16,
       ]}
@@ -250,7 +250,7 @@ const OrderInfoCard: React.FC<OrderInfoProps> = (props: OrderInfoProps) => {
           style={[
             Styles.backgroundColorWhite,
             Styles.borderWidth1,
-            Styles.borderColorAmericalSilver,
+            Styles.borderColorAmericanSilver,
             Styles.paddingHorizontal16,
             Styles.paddingBottom16,
             Styles.borderBottomRightRadius16,

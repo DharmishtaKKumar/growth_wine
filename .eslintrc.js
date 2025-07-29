@@ -177,7 +177,8 @@ module.exports = {
           'Corress',
           'idbi',
           'ded5f33b',
-          'I’m'
+          'I’m',
+          'gmail'
         ],
         skipIfMatch: ['^[-\\w]+/[-\\w.]+$', '^http://[^s]*'],
         minLength: 3,

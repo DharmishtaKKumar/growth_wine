@@ -6,318 +6,16 @@
  */
 
 import React, { useState, useRef, useEffect } from 'react';
-import { View, Text, TextInput, TouchableOpacity } from 'react-native';
+import { View, Text, TextInput } from 'react-native';
 
 // manual import
 import { CustomTextInput, CustomDropDown, CustomDatePicker } from '../FormElements';
-import { COLORS, Styles } from '../../../Theme';
+import { Styles } from '../../../Theme';
 import { DropDownModal } from '../Modal';
-import { scaleWidth } from '../../../Helper/responsive';
-import Icon from '../../../Assets/icon';
 import { _formatDate, _getAge } from '../../../Helper/converter';
-
-const NOMINEE_RELATION = [
-  {
-    id: 1,
-    name: 'Wife',
-  },
-  {
-    id: 2,
-    name: 'Husband',
-  },
-  {
-    id: 3,
-    name: 'Son',
-  },
-  {
-    id: 4,
-    name: 'Daughter',
-  },
-  {
-    id: 5,
-    name: 'Father',
-  },
-  {
-    id: 6,
-    name: 'Mother',
-  },
-  {
-    id: 7,
-    name: 'Brother',
-  },
-  {
-    id: 8,
-    name: 'Sister',
-  },
-];
-
-const ID_PROOF = [
-  {
-    id: 1,
-    name: 'Aadhaar Card',
-  },
-  {
-    id: 2,
-    name: 'PAN Card',
-  },
-  {
-    id: 3,
-    name: 'Passport',
-  },
-  {
-    id: 4,
-    name: 'Voter ID',
-  },
-  {
-    id: 5,
-    name: 'Driving License',
-  },
-];
-
-const COUNTRIES = [
-  {
-    id: 1,
-    name: 'United States',
-  },
-  {
-    id: 2,
-    name: 'United Kingdom',
-  },
-  {
-    id: 3,
-    name: 'India',
-  },
-  {
-    id: 4,
-    name: 'Germany',
-  },
-  {
-    id: 5,
-    name: 'France',
-  },
-  {
-    id: 6,
-    name: 'Canada',
-  },
-  {
-    id: 7,
-    name: 'Australia',
-  },
-  {
-    id: 8,
-    name: 'China',
-  },
-  {
-    id: 9,
-    name: 'Japan',
-  },
-  {
-    id: 10,
-    name: 'Brazil',
-  },
-];
-
-const STATES = [
-  {
-    id: 1,
-    name: 'Andhra Pradesh',
-  },
-  {
-    id: 2,
-    name: 'Arunachal Pradesh',
-  },
-  {
-    id: 3,
-    name: 'Assam',
-  },
-  {
-    id: 4,
-    name: 'Bihar',
-  },
-  {
-    id: 5,
-    name: 'Chhattisgarh',
-  },
-  {
-    id: 6,
-    name: 'Goa',
-  },
-  {
-    id: 7,
-    name: 'Gujarat',
-  },
-  {
-    id: 8,
-    name: 'Haryana',
-  },
-  {
-    id: 9,
-    name: 'Himachal Pradesh',
-  },
-  {
-    id: 10,
-    name: 'Jharkhand',
-  },
-  {
-    id: 11,
-    name: 'Karnataka',
-  },
-  {
-    id: 12,
-    name: 'Kerala',
-  },
-  {
-    id: 13,
-    name: 'Madhya Pradesh',
-  },
-  {
-    id: 14,
-    name: 'Maharashtra',
-  },
-  {
-    id: 15,
-    name: 'Manipur',
-  },
-  {
-    id: 16,
-    name: 'Meghalaya',
-  },
-  {
-    id: 17,
-    name: 'Mizoram',
-  },
-  {
-    id: 18,
-    name: 'Nagaland',
-  },
-  {
-    id: 19,
-    name: 'Odisha',
-  },
-  {
-    id: 20,
-    name: 'Punjab',
-  },
-  {
-    id: 21,
-    name: 'Rajasthan',
-  },
-  {
-    id: 22,
-    name: 'Sikkim',
-  },
-  {
-    id: 23,
-    name: 'Tamil Nadu',
-  },
-  {
-    id: 24,
-    name: 'Telangana',
-  },
-  {
-    id: 25,
-    name: 'Tripura',
-  },
-  {
-    id: 26,
-    name: 'Uttar Pradesh',
-  },
-  {
-    id: 27,
-    name: 'Uttarakhand',
-  },
-  {
-    id: 28,
-    name: 'West Bengal',
-  },
-];
-
-const CITIES = [
-  {
-    id: 1,
-    name: 'Bengaluru',
-  },
-  {
-    id: 2,
-    name: 'Mysuru',
-  },
-  {
-    id: 3,
-    name: 'Mangaluru',
-  },
-  {
-    id: 4,
-    name: 'Hubballi',
-  },
-  {
-    id: 5,
-    name: 'Dharwad',
-  },
-  {
-    id: 6,
-    name: 'Belagavi',
-  },
-  {
-    id: 7,
-    name: 'Ballari',
-  },
-  {
-    id: 8,
-    name: 'Tumakuru',
-  },
-  {
-    id: 9,
-    name: 'Shivamogga',
-  },
-  {
-    id: 10,
-    name: 'Davangere',
-  },
-  {
-    id: 11,
-    name: 'Hassan',
-  },
-  {
-    id: 12,
-    name: 'Bagalkot',
-  },
-  {
-    id: 13,
-    name: 'Bidar',
-  },
-  {
-    id: 14,
-    name: 'Chikkamagaluru',
-  },
-  {
-    id: 15,
-    name: 'Raichur',
-  },
-  {
-    id: 16,
-    name: 'Gadag',
-  },
-  {
-    id: 17,
-    name: 'Kolar',
-  },
-  {
-    id: 18,
-    name: 'Vijayapura',
-  },
-  {
-    id: 19,
-    name: 'Karwar',
-  },
-  {
-    id: 20,
-    name: 'Chitradurga',
-  },
-];
 
 // Define nominee card props object data type
 type NomineeCardProps = {
-  step: number;
   relationData: any;
   guardianData: any;
   documentType: any;
@@ -326,7 +24,7 @@ type NomineeCardProps = {
   states: any;
   cities: any;
   countryCode: string;
-  error: string;
+  error: any;
   index: number;
   relationId: number | null;
   relation: string;
@@ -385,8 +83,6 @@ const AddNomineeCard: React.FC<NomineeCardProps> = (props: NomineeCardProps) => 
   const [nomineeAddressLineOne, setNomineeAddressLineOne] = useState<string | null>(null);
   const [nomineeAddressLineOneError, setNomineeAddressLineOneError] = useState<string>('');
 
-  const [sameNomineeAddress, setSameNomineeAddress] = useState<boolean>(false);
-
   const [showNomineeCountryModal, setShowNomineeCountryModal] = useState<boolean>(false);
   const [nomineeCountryId, setNomineeCountryId] = useState<number | null>(null);
   const [nomineeCountry, setNomineeCountry] = useState<string | null>(null);
@@ -406,6 +102,8 @@ const AddNomineeCard: React.FC<NomineeCardProps> = (props: NomineeCardProps) => 
   const [nomineePinCodeError, setNomineePinCodeError] = useState<string>('');
 
   const [focusId, setFocusId] = useState<string>('');
+
+  const [nomineeErrors, setNomineeErrors] = useState<any>({});
 
   // const [guardianSectionStatus, setGuardianSectionStatus] = useState<boolean>(false);
 
@@ -465,57 +163,151 @@ const AddNomineeCard: React.FC<NomineeCardProps> = (props: NomineeCardProps) => 
 
   // const [filteredCountries, setFilteredCountries] = useState([]);
 
+  useEffect(() => {
+    console.log('updated data nominee ::=> ', props.data);
+    if (props.data != undefined) {
+      const data = props.data;
+      setNomineeName(data.name ? data.name : null);
+      setRelation(data.relation ? data.relation : null);
+      setRelationId(data.relation_id ? data.relation_id : null);
+      setDob(data.dob ? data.dob : null);
+      setAllocation(data.allocation ? data.allocation.toString() : null);
+      setNomineeIdentityNumber(data?.identity_proof_number ? data?.identity_proof_number : null);
+      setNomineeDocument(data?.identity_proof_type_text ? data?.identity_proof_type_text : null);
+      setNomineeDocumentId(data?.identity_proof_type ? data?.identity_proof_type : null);
+      setNomineePhone(
+        data?.contact_detail?.phone_number ? data?.contact_detail?.phone_number : null,
+      );
+      setNomineeEmail(data.contact_detail?.email ? data.contact_detail?.email : null);
+      setNomineeAddressLineOne(
+        data.nominee_address?.address_line1 ? data.nominee_address?.address_line1 : null,
+      );
+      setNomineeCountry(data.nominee_address?.country ? data.nominee_address?.country : null);
+      setNomineeCountryId(
+        data.nominee_address?.country_id ? data.nominee_address?.country_id : null,
+      );
+      setNomineeState(data.nominee_address?.state_name ? data.nominee_address?.state_name : null);
+      setNomineeStateId(data.nominee_address?.state_id ? data.nominee_address?.state_id : null);
+      if (data.nominee_address?.state_id != null) {
+        // _getCityList(data.nominee_address.state_id);
+      }
+      setNomineeCity(data.nominee_address?.city ? data.nominee_address?.city : null);
+      setNomineeCityId(data.nominee_address?.city_id ? data.nominee_address?.city_id : null);
+      setNomineePincode(data.nominee_address?.pincode ? data.nominee_address?.pincode : null);
+
+      // setGuardianName(data.guardian_name ? data.guardian_name : null);
+      // setGuardianRelation(data.guardian_relationship ? data.guardian_relationship : null);
+      // setGuardianRelationId(data.guardian_relationship_id ? data.guardian_relationship_id : null);
+      // setGuardianDob(data.guardian_dob ? data.guardian_dob : null);
+      // setGuardianIdentityNumber(data.guardian_id_proof_number ? data.guardian_id_proof_number : null);
+      // setGuardianDocument(data.guardian_id_proof_type_text ? data.guardian_id_proof_type_text : null);
+      // setGuardianDocumentId(data.guardian_id_proof_type ? data.guardian_id_proof_type : null);
+      // setGuardianPhone(data.guardian_contact_detail?.phone_number ? data.guardian_contact_detail?.phone_number : null);
+      // setGuardianEmail(data.guardian_contact_detail?.email ? data.guardian_contact_detail?.email : null);
+      // setGuardianAddress(data.guardian_address?.address_line1 ? data.guardian_address?.address_line1 : null);
+      // setGuardianCountry(data.guardian_address?.country ? data.guardian_address?.country : null);
+      // setGuardianCountryId(data.guardian_address?.country_id ? data.guardian_address?.country_id : null);
+      // setGuardianState(data.guardian_address?.state_name ? data.guardian_address?.state_name : null);
+      // setGuardianStateId(data.guardian_address?.state_id ? data.guardian_address?.state_id : null);
+      // if (data.guardian_address?.state_id != null) {
+      //     _getCityList(data.guardian_address?.state_id);
+      // }
+      // setGuardianCity(data.guardian_address?.city ? data.guardian_address?.city : null);
+      // setGuardianCityId(data.guardian_address?.city_id ? data.guardian_address?.city_id : null);
+      // setGuardianPincode(data.guardian_address?.pincode ? data.guardian_address?.pincode : null);
+    }
+  }, [props.data]);
+
   // reset errors
   useEffect(() => {
     setNomineeNameError('');
+    if (nomineeName != null) {
+      _updateNomineeData();
+    }
   }, [nomineeName]);
 
   useEffect(() => {
     setRelationError('');
+    if (relation != null) {
+      _updateNomineeData();
+    }
   }, [relation]);
 
   useEffect(() => {
     setDobError('');
+    if (dob != null) {
+      _updateNomineeData();
+    }
   }, [dob]);
 
   useEffect(() => {
     setAllocationError('');
+    if (allocation != null) {
+      _updateNomineeData();
+    }
   }, [allocation]);
 
   useEffect(() => {
     setNomineeIdentityNumberError('');
+    if (nomineeIdentityNumber != null) {
+      _updateNomineeData();
+    }
   }, [nomineeIdentityNumber]);
 
   useEffect(() => {
     setNomineeDocumentError('');
+    if (nomineeDocument != null) {
+      _updateNomineeData();
+    }
   }, [nomineeDocument]);
 
   useEffect(() => {
     setNomineePhoneError('');
+    if (nomineePhone != null) {
+      _updateNomineeData();
+    }
   }, [nomineePhone]);
 
   useEffect(() => {
     setNomineeEmailError('');
+    if (nomineeEmail != null) {
+      _updateNomineeData();
+    }
   }, [nomineeEmail]);
 
   useEffect(() => {
     setNomineeAddressLineOneError('');
+    if (nomineeAddressLineOne != null) {
+      _updateNomineeData();
+    }
   }, [nomineeAddressLineOne]);
 
   useEffect(() => {
     setNomineeCountryError('');
+    if (nomineeCountry != null) {
+      _updateNomineeData();
+    }
   }, [nomineeCountry]);
 
   useEffect(() => {
     setNomineeStateError('');
+    if (nomineeState != null) {
+      _updateNomineeData();
+    }
   }, [nomineeState]);
 
   useEffect(() => {
     setNomineeCityError('');
+    if (nomineeCity != null) {
+      _updateNomineeData();
+    }
   }, [nomineeCity]);
 
   useEffect(() => {
     setNomineePinCodeError('');
+    if (nomineePincode != null) {
+      _updateNomineeData();
+    }
   }, [nomineePincode]);
 
   // Function - focus
@@ -580,196 +372,408 @@ const AddNomineeCard: React.FC<NomineeCardProps> = (props: NomineeCardProps) => 
     }
   };
 
-  // Function - handle same address
-  const _handleSameAddress = () => {
-    setSameNomineeAddress(!sameNomineeAddress);
+  // set error message
+  useEffect(() => {
+    const error_message_index = props.error.findIndex((item: any) => item.index == props.index);
+    if (error_message_index != -1) {
+      setNomineeErrors(props.error[error_message_index]);
+    } else {
+      setNomineeErrors({});
+    }
+  }, [props.error]);
+
+  // setting error message in error variables
+  useEffect(() => {
+    if (Object.keys(nomineeErrors).length == 0) {
+      setNomineeNameError('');
+    } else if (nomineeErrors != undefined) {
+      const current_nominee = props.index == nomineeErrors.index;
+
+      if (current_nominee && nomineeErrors.name) {
+        setNomineeNameError(nomineeErrors.name);
+        nomineeNameRef.current.focus();
+      }
+      if (current_nominee && nomineeErrors.relation) {
+        setRelationError(nomineeErrors.relation);
+      }
+      if (current_nominee && nomineeErrors.dateOfBirth) {
+        setDobError(nomineeErrors.dateOfBirth);
+      }
+      if (current_nominee && nomineeErrors.allocation) {
+        setAllocationError(nomineeErrors.allocation);
+        allocationRef.current.focus();
+      }
+      if (current_nominee && nomineeErrors.nomineeIdentityDocumentNumber) {
+        setNomineeIdentityNumberError(nomineeErrors.nomineeIdentityDocumentNumber);
+        nomineeIdentityNumberRef.current.focus();
+      }
+      if (current_nominee && nomineeErrors.nomineeIdentityDocumentId) {
+        setNomineeDocumentError(nomineeErrors.nomineeIdentityDocumentId);
+      }
+      if (current_nominee && nomineeErrors.nomineePhoneNumber) {
+        setNomineePhoneError(nomineeErrors.nomineePhoneNumber);
+        nomineePhoneRef.current.focus();
+      }
+      if (current_nominee && nomineeErrors.nomineeEmail) {
+        setNomineeEmailError(nomineeErrors.nomineeEmail);
+        nomineeEmailRef.current.focus();
+      }
+      if (current_nominee && nomineeErrors.nomineeAddressLineOne) {
+        setNomineeAddressLineOneError(nomineeErrors.nomineeAddressLineOne);
+        nomineeAddressLineOneRef.current?.focus();
+      }
+      if (current_nominee && nomineeErrors.selectedNomineeCountryId) {
+        setNomineeCountryError(nomineeErrors.selectedNomineeCountryId);
+      }
+      if (current_nominee && nomineeErrors.nomineeState) {
+        setNomineeStateError(nomineeErrors.nomineeState);
+        nomineeStateRef.current?.focus();
+      }
+      if (current_nominee && nomineeErrors.nomineeCity) {
+        setNomineeCityError(nomineeErrors.nomineeCity);
+        nomineeCityRef.current?.focus();
+      }
+      if (current_nominee && nomineeErrors.nomineeAddressPin) {
+        setNomineePinCodeError(nomineeErrors.nomineeAddressPin);
+        nomineePincodeRef.current.focus();
+      }
+      // if (current_nominee && nomineeErrors.guardianName) {
+      //     setGuardianNameError(nomineeErrors.guardianName);
+      //     if (guardianNameRef.current) {
+      //         guardianNameRef.current.focus();
+      //     }
+      // }
+      // if (current_nominee && nomineeErrors.guardianRelation) {
+      //     setGuardianRelationError(nomineeErrors.guardianRelation);
+      // }
+      // if (current_nominee && nomineeErrors.guardianDob) {
+      //     setGuardianDobError(nomineeErrors.guardianDob);
+      // }
+      // if (current_nominee && nomineeErrors.identityDocumentNumber) {
+      //     setGuardianIdentityNumberError(nomineeErrors.identityDocumentNumber);
+      //     guardianIdentityNumberRef?.current.focus();
+      // }
+      // if (current_nominee && nomineeErrors.identityDocumentId) {
+      //     setGuardianDocumentError(nomineeErrors.identityDocumentId);
+      // }
+      // if (current_nominee && nomineeErrors.phoneNumber) {
+      //     setGuardianPhoneError(nomineeErrors.phoneNumber);
+      //     guardianPhoneRef.current?.focus();
+      // }
+      // if (current_nominee && nomineeErrors.email) {
+      //     setGuardianEmailError(nomineeErrors.email);
+      //     guardianEmailRef.current?.focus();
+      // }
+      // if (current_nominee && nomineeErrors.addressLineOne) {
+      //     setGuardianAddressError(nomineeErrors.addressLineOne);
+      //     guardianAddressRef.current?.focus();
+      // }
+      // if (current_nominee && nomineeErrors.selectedCountryId) {
+      //     setGuardianCountryError(nomineeErrors.selectedCountryId);
+      // }
+      // if (current_nominee && nomineeErrors.state) {
+      //     setGuardianStateError(nomineeErrors.state);
+      //     guardianStateRef.current?.focus();
+      // }
+      // if (current_nominee && nomineeErrors.city) {
+      //     setGuardianCityError(nomineeErrors.city);
+      //     guardianCityRef.current?.focus();
+      // }
+      // if (current_nominee && nomineeErrors.addressPin) {
+      //     setGuardianPinCodeError(nomineeErrors.addressPin);
+      //     guardianPincodeRef.current?.focus();
+      // }
+    }
+  }, [nomineeErrors]);
+
+  //update data
+  const _updateNomineeData = () => {
+    const data = {
+      nominee_id: null,
+      name: nomineeName,
+      relation_id: relationId,
+      relation: relation,
+      dob: dob,
+      dob_str: null,
+      allocation: props.type == 1 ? 100 : Number(allocation),
+      // guardian_name: guardianName,
+      // guardian_relationship_id: guardianRelationId,
+      // guardian_relationship: guardianRelation,
+      // guardian_id_proof_type: guardianDocumentId,
+      // guardian_id_proof_type_text: guardianDocument,
+      // guardian_id_proof_number: guardianIdentityNumber,
+      // guardian_address: {
+      //   address_line1: guardianAddress,
+      //   state_id: guardianStateId,
+      //   state_name: guardianState,
+      //   city_id: guardianCityId,
+      //   city: guardianCity,
+      //   pincode: guardianPincode,
+      //   country_id: guardianCountryId,
+      //   country: guardianCountry,
+      // },
+      // guardian_contact_detail: {
+      //   email: guardianEmail,
+      //   country_code: guardianSectionStatus == true ? countryCode : null,
+      //   phone_number: guardianPhone,
+      // },
+      identity_proof_type: nomineeDocumentId,
+      identity_proof_type_text: nomineeDocument,
+      identity_proof_number: nomineeIdentityNumber,
+      nominee_address: {
+        address_line1: nomineeAddressLineOne,
+        state_id: nomineeStateId,
+        state_name: nomineeState,
+        city_id: nomineeCityId,
+        city: nomineeCity,
+        pincode: nomineePincode,
+        country_id: nomineeCountryId,
+        country: nomineeCountry,
+      },
+      contact_detail: {
+        email: nomineeEmail,
+        // country_code: guardianSectionStatus == false ? countryCode : null,
+        phone_number: nomineePhone,
+      },
+    };
+    props.updatedData(data, props.index);
+    console.log('nominee data updated ::::', data);
   };
 
   return (
     <View>
       <View style={[Styles.flexOne]}>
-        {props.step == 1 ? (
-          <View>
-            <View style={[Styles.marginBottom16]}>
-              <CustomTextInput
-                id={'nominee-name'}
-                type={2}
-                label="Nominee Name"
-                value={nomineeName}
-                inputRef={nomineeNameRef}
-                error={nomineeNameError}
-                placeHolder="Enter nominee name"
-                isMandatory={true}
-                editable={true}
-                focusId={focusId}
-                secureTextEntry={false}
-                returnKeyType="done"
-                keyboardType="default"
-                autoCapitalize="characters"
-                autoFocus={false}
-                onChangeText={(val) => setNomineeName(val)}
-                onBlur={() => _onBlurAnimation()}
-                onFocus={() => _onFocusAnimation('nominee-name')}
-                autoCompleteType="none"
-                onSubmitEditing={() => nomineeNameRef.current?.focus()}
-              />
-            </View>
-
-            <View style={[Styles.marginBottom16]}>
-              <CustomDropDown
-                type={2}
-                label={'How are you related to the nominee?'}
-                placeHolder={'Nominee relation'}
-                isMandatory={true}
-                loader={false}
-                isDisabled={false}
-                data={relation}
-                error={relationError}
-                onPress={() => _handleDropDown(1)}
-              />
-            </View>
-
-            <View style={[Styles.marginBottom16]}>
-              <CustomDatePicker
-                label="Date of birth"
-                type={2}
-                isMandatory={true}
-                error={dobError}
-                value={dob}
-                maxDate={new Date()}
-                onConfirm={(val) => setDob(val)}
-              />
-            </View>
-
-            <View style={[Styles.marginBottom16]}>
-              <CustomTextInput
-                id={'allocation'}
-                type={2}
-                label="Allocation Percentage"
-                value={allocation}
-                inputRef={allocationRef}
-                error={allocationError}
-                placeHolder="Add Percentage"
-                isMandatory={true}
-                editable={true}
-                focusId={focusId}
-                secureTextEntry={false}
-                returnKeyType="done"
-                keyboardType="number-pad"
-                maxLength={3}
-                autoCapitalize="none"
-                autoFocus={false}
-                onChangeText={(val) => setAllocation(val)}
-                onBlur={() => _onBlurAnimation()}
-                onFocus={() => _onFocusAnimation('allocation')}
-                autoCompleteType="none"
-                onSubmitEditing={() => allocationRef.current?.focus()}
-              />
-            </View>
+        <View>
+          <View style={[Styles.marginBottom16]}>
+            <CustomTextInput
+              id={'nominee-name'}
+              type={2}
+              label="Nominee Name"
+              value={nomineeName}
+              inputRef={nomineeNameRef}
+              error={nomineeNameError}
+              placeHolder="Enter nominee name"
+              isMandatory={true}
+              editable={true}
+              focusId={focusId}
+              secureTextEntry={false}
+              returnKeyType="done"
+              keyboardType="default"
+              autoCapitalize="words"
+              autoFocus={false}
+              onChangeText={(val) => setNomineeName(val)}
+              onBlur={() => _onBlurAnimation()}
+              onFocus={() => _onFocusAnimation('nominee-name')}
+              autoCompleteType="none"
+              onSubmitEditing={() => nomineeNameRef.current?.focus()}
+            />
           </View>
-        ) : props.step == 2 ? (
-          <View>
-            <View style={[Styles.marginBottom16]}>
-              <CustomTextInput
-                id={'nominee-id-number'}
-                type={2}
-                label="Enter ID number(Aadhaar, PAN etc)"
-                value={nomineeIdentityNumber}
-                inputRef={nomineeIdentityNumberRef}
-                error={nomineeIdentityNumberError}
-                placeHolder="Enter ID number here"
-                isMandatory={true}
-                editable={true}
-                focusId={focusId}
-                secureTextEntry={false}
-                returnKeyType="done"
-                keyboardType="default"
-                autoCapitalize="none"
-                autoFocus={false}
-                onChangeText={(val) => setNomineeIdentityNumber(val)}
-                onBlur={() => _onBlurAnimation()}
-                onFocus={() => _onFocusAnimation('nominee-id-number')}
-                autoCompleteType="none"
-                onSubmitEditing={() => nomineeIdentityNumberRef.current?.focus()}
-              />
-            </View>
-
-            <View style={[Styles.marginBottom16]}>
-              <CustomDropDown
-                type={2}
-                label={'Add ID proof'}
-                placeHolder={'Select ID proof'}
-                isMandatory={true}
-                loader={false}
-                isDisabled={false}
-                data={nomineeDocument}
-                error={nomineeDocumentError}
-                onPress={() => _handleDropDown(2)}
-              />
-            </View>
-
-            <View style={[Styles.marginBottom16]}>
-              <CustomTextInput
-                id={'nominee-phone'}
-                type={2}
-                label="Nominee contact number"
-                value={nomineePhone}
-                inputRef={nomineePhoneRef}
-                error={NomineePhoneError}
-                placeHolder="Enter mobile number"
-                isMandatory={true}
-                editable={true}
-                focusId={focusId}
-                secureTextEntry={false}
-                returnKeyType="next"
-                maxLength={10}
-                keyboardType="number-pad"
-                autoCapitalize="none"
-                autoFocus={false}
-                onChangeText={(val) => setNomineePhone(val)}
-                onBlur={() => _onBlurAnimation()}
-                onFocus={() => _onFocusAnimation('nominee-phone')}
-                autoCompleteType="none"
-                onSubmitEditing={() => nomineeEmailRef.current?.focus()}
-              />
-            </View>
-
-            <View style={[Styles.marginBottom16]}>
-              <CustomTextInput
-                id={'nominee-email'}
-                type={2}
-                label="Nominee contact number"
-                value={nomineeEmail}
-                inputRef={nomineeEmailRef}
-                error={nomineeEmailError}
-                placeHolder="Enter mobile number"
-                isMandatory={true}
-                editable={true}
-                focusId={focusId}
-                secureTextEntry={false}
-                returnKeyType="done"
-                keyboardType="email"
-                autoCapitalize="none"
-                autoFocus={false}
-                onChangeText={(val) => setNomineeEmail(val)}
-                onBlur={() => _onBlurAnimation()}
-                onFocus={() => _onFocusAnimation('nominee-email')}
-                autoCompleteType="none"
-                onSubmitEditing={() => nomineeEmailRef.current?.focus()}
-              />
-            </View>
+          <View style={[Styles.marginBottom16]}>
+            <CustomDatePicker
+              label="Date of birth"
+              type={2}
+              isMandatory={true}
+              error={dobError}
+              value={dob}
+              maxDate={new Date()}
+              onConfirm={(val) => setDob(val)}
+            />
           </View>
-        ) : (
-          <View>
-            <View style={[Styles.marginBottom16]}>
+          <View style={[Styles.marginBottom16]}>
+            <CustomDropDown
+              type={2}
+              label={'How are you related to the nominee?'}
+              placeHolder={'Nominee relation'}
+              isMandatory={true}
+              loader={false}
+              isDisabled={false}
+              data={relation}
+              error={relationError}
+              onPress={() => _handleDropDown(1)}
+            />
+          </View>
+          <View style={[Styles.marginBottom16]}>
+            <CustomTextInput
+              id={'allocation'}
+              type={2}
+              label="Allocation Percentage"
+              value={allocation}
+              inputRef={allocationRef}
+              error={allocationError}
+              placeHolder="Add Percentage"
+              isMandatory={true}
+              editable={true}
+              focusId={focusId}
+              secureTextEntry={false}
+              returnKeyType="done"
+              keyboardType="number-pad"
+              maxLength={3}
+              autoCapitalize="none"
+              autoFocus={false}
+              onChangeText={(val: any) => setAllocation(val)}
+              onBlur={() => _onBlurAnimation()}
+              onFocus={() => _onFocusAnimation('allocation')}
+              autoCompleteType="none"
+              onSubmitEditing={() => allocationRef.current?.focus()}
+            />
+          </View>
+        </View>
+
+        <View>
+          <View style={[Styles.marginBottom16]}>
+            <CustomTextInput
+              id={'nominee-id-number'}
+              type={2}
+              label="Enter ID number(Aadhaar, PAN etc)"
+              value={nomineeIdentityNumber}
+              inputRef={nomineeIdentityNumberRef}
+              error={nomineeIdentityNumberError}
+              placeHolder="Enter ID number here"
+              isMandatory={true}
+              editable={true}
+              focusId={focusId}
+              secureTextEntry={false}
+              returnKeyType="done"
+              keyboardType="default"
+              autoCapitalize="none"
+              autoFocus={false}
+              onChangeText={(val) => setNomineeIdentityNumber(val)}
+              onBlur={() => _onBlurAnimation()}
+              onFocus={() => _onFocusAnimation('nominee-id-number')}
+              autoCompleteType="none"
+              onSubmitEditing={() => nomineeIdentityNumberRef.current?.focus()}
+            />
+          </View>
+
+          <View style={[Styles.marginBottom16]}>
+            <CustomDropDown
+              type={2}
+              label={'Add ID proof'}
+              placeHolder={'Select ID proof'}
+              isMandatory={true}
+              loader={false}
+              isDisabled={false}
+              data={nomineeDocument}
+              error={nomineeDocumentError}
+              onPress={() => _handleDropDown(2)}
+            />
+          </View>
+
+          <View style={[Styles.marginBottom16]}>
+            <CustomTextInput
+              id={'nominee-phone'}
+              type={2}
+              label="Nominee contact number"
+              value={nomineePhone}
+              inputRef={nomineePhoneRef}
+              error={NomineePhoneError}
+              placeHolder="Enter mobile number"
+              isMandatory={true}
+              editable={true}
+              focusId={focusId}
+              secureTextEntry={false}
+              returnKeyType="done"
+              maxLength={10}
+              keyboardType="number-pad"
+              autoCapitalize="none"
+              autoFocus={false}
+              onChangeText={(val) => setNomineePhone(val)}
+              onBlur={() => _onBlurAnimation()}
+              onFocus={() => _onFocusAnimation('nominee-phone')}
+              autoCompleteType="none"
+              onSubmitEditing={() => nomineePhoneRef.current?.focus()}
+            />
+          </View>
+
+          <View style={[Styles.marginBottom16]}>
+            <CustomTextInput
+              id={'nominee-email'}
+              type={2}
+              label="Nominee email"
+              value={nomineeEmail}
+              inputRef={nomineeEmailRef}
+              error={nomineeEmailError}
+              placeHolder="Enter email"
+              isMandatory={true}
+              editable={true}
+              focusId={focusId}
+              secureTextEntry={false}
+              returnKeyType="done"
+              keyboardType="email"
+              autoCapitalize="none"
+              autoFocus={false}
+              onChangeText={(val) => setNomineeEmail(val)}
+              onBlur={() => _onBlurAnimation()}
+              onFocus={() => _onFocusAnimation('nominee-email')}
+              autoCompleteType="none"
+              onSubmitEditing={() => nomineeEmailRef.current?.focus()}
+            />
+          </View>
+        </View>
+
+        <View>
+          <Text
+            style={[
+              Styles.poppinsMedium,
+              Styles.colorBlack,
+              Styles.fontSize16,
+              Styles.lineHeight20,
+              Styles.marginTop8,
+              Styles.marginBottom16,
+            ]}
+          >
+            Nominee address details
+          </Text>
+
+          <View style={[Styles.marginBottom16]}>
+            <CustomTextInput
+              id={'nominee-address-one'}
+              type={2}
+              label="Address line 1"
+              value={nomineeAddressLineOne}
+              inputRef={nomineeAddressLineOneRef}
+              error={nomineeAddressLineOneError}
+              placeHolder="Enter address here"
+              isMandatory={true}
+              editable={true}
+              focusId={focusId}
+              secureTextEntry={false}
+              returnKeyType="done"
+              keyboardType="default"
+              autoCapitalize="sentences"
+              autoFocus={false}
+              onChangeText={(val) => setNomineeAddressLineOne(val)}
+              onBlur={() => _onBlurAnimation()}
+              onFocus={() => _onFocusAnimation('nominee-address-one')}
+              autoCompleteType="none"
+              onSubmitEditing={() => nomineeAddressLineOneRef.current?.focus()}
+            />
+          </View>
+
+          <View style={[Styles.marginBottom16]}>
+            <CustomDropDown
+              type={2}
+              label={'Country'}
+              placeHolder={'Select country'}
+              isMandatory={true}
+              loader={false}
+              isDisabled={false}
+              data={nomineeCountry}
+              error={nomineeCountryError}
+              onPress={() => _handleDropDown(3)}
+            />
+          </View>
+
+          <View style={[Styles.marginBottom16]}>
+            {nomineeCountry != 'India' ? (
               <CustomTextInput
-                id={'nominee-address-one'}
+                id={'nominee-state'}
                 type={2}
-                label="Address line 1"
-                value={nomineeAddressLineOne}
-                inputRef={nomineeAddressLineOneRef}
-                error={nomineeAddressLineOneError}
-                placeHolder="Enter address here"
+                label="State"
+                value={nomineeState}
+                inputRef={nomineeStateRef}
+                error={nomineeStateError}
+                placeHolder="Enter state here"
                 isMandatory={true}
                 editable={true}
                 focusId={focusId}
@@ -778,157 +782,92 @@ const AddNomineeCard: React.FC<NomineeCardProps> = (props: NomineeCardProps) => 
                 keyboardType="default"
                 autoCapitalize="sentences"
                 autoFocus={false}
-                onChangeText={(val) => setNomineeAddressLineOne(val)}
+                onChangeText={(val) => setNomineeState(val)}
                 onBlur={() => _onBlurAnimation()}
-                onFocus={() => _onFocusAnimation('nominee-address-one')}
+                onFocus={() => _onFocusAnimation('nominee-state')}
                 autoCompleteType="none"
-                onSubmitEditing={() => nomineeAddressLineOneRef.current?.focus()}
+                onSubmitEditing={() => nomineeStateRef.current?.focus()}
               />
-              <TouchableOpacity
-                activeOpacity={0.8}
-                style={[Styles.rowCenter, Styles.marginTop6]}
-                onPress={_handleSameAddress}
-              >
-                <Icon
-                  name={sameNomineeAddress == true ? 'selected' : 'unselected'}
-                  size={scaleWidth(20)}
-                  color={sameNomineeAddress == true ? COLORS.LAVENDER : COLORS.BLACK}
-                />
-                <Text
-                  style={[
-                    Styles.poppinsRegular,
-                    Styles.fontSize14,
-                    Styles.lineHeight20,
-                    Styles.colorGraniteGray,
-                    Styles.marginLeft4,
-                  ]}
-                >
-                  Nominee has same address as yours
-                </Text>
-              </TouchableOpacity>
-            </View>
-
-            <View style={[Styles.flexOne, Styles.rowSpaceCenter, Styles.marginBottom16]}>
-              <View style={[Styles.flexOne, Styles.marginRight16]}>
-                <CustomDropDown
-                  type={2}
-                  label={'Country'}
-                  placeHolder={'Select country'}
-                  isMandatory={true}
-                  loader={false}
-                  isDisabled={false}
-                  data={nomineeCountry}
-                  error={nomineeCountryError}
-                  onPress={() => _handleDropDown(3)}
-                />
-              </View>
-              <View style={[Styles.flexOne]}>
-                {nomineeCountry != 'India' ? (
-                  <CustomTextInput
-                    id={'nominee-state'}
-                    type={2}
-                    label="State"
-                    value={nomineeState}
-                    inputRef={nomineeStateRef}
-                    error={nomineeStateError}
-                    placeHolder="Enter state here"
-                    isMandatory={true}
-                    editable={true}
-                    focusId={focusId}
-                    secureTextEntry={false}
-                    returnKeyType="done"
-                    keyboardType="default"
-                    autoCapitalize="sentences"
-                    autoFocus={false}
-                    onChangeText={(val) => setNomineeState(val)}
-                    onBlur={() => _onBlurAnimation()}
-                    onFocus={() => _onFocusAnimation('nominee-state')}
-                    autoCompleteType="none"
-                    onSubmitEditing={() => nomineeStateRef.current?.focus()}
-                  />
-                ) : (
-                  <CustomDropDown
-                    type={2}
-                    label={'State'}
-                    placeHolder={'Select state'}
-                    isMandatory={true}
-                    loader={false}
-                    isDisabled={!(nomineeCountry?.length > 0)}
-                    data={nomineeState}
-                    error={nomineeStateError}
-                    onPress={() => _handleDropDown(4)}
-                  />
-                )}
-              </View>
-            </View>
-
-            <View style={[Styles.flexOne, Styles.rowSpaceCenter, Styles.marginBottom16]}>
-              <View style={[Styles.flexOne, Styles.marginRight16]}>
-                {nomineeCountry != 'India' ? (
-                  <CustomTextInput
-                    id={'nominee-city'}
-                    type={2}
-                    label="City"
-                    value={nomineeCity}
-                    inputRef={nomineeCityRef}
-                    error={nomineeCityError}
-                    placeHolder="Enter city here"
-                    isMandatory={true}
-                    editable={true}
-                    focusId={focusId}
-                    secureTextEntry={false}
-                    returnKeyType="done"
-                    keyboardType="default"
-                    autoCapitalize="sentences"
-                    autoFocus={false}
-                    onChangeText={(val) => setNomineeCity(val)}
-                    onBlur={() => _onBlurAnimation()}
-                    onFocus={() => _onFocusAnimation('nominee-city')}
-                    autoCompleteType="none"
-                    onSubmitEditing={() => nomineeCityRef.current?.focus()}
-                  />
-                ) : (
-                  <CustomDropDown
-                    type={2}
-                    label={'City'}
-                    placeHolder={'Select city'}
-                    isMandatory={true}
-                    loader={false}
-                    isDisabled={!(nomineeState?.length > 0)}
-                    data={nomineeCity}
-                    error={nomineeCityError}
-                    onPress={() => _handleDropDown(5)}
-                  />
-                )}
-              </View>
-              <View style={[Styles.flexOne]}>
-                <CustomTextInput
-                  id={'nominee-pincode'}
-                  type={2}
-                  label="Pin code"
-                  value={nomineePincode}
-                  inputRef={nomineePincodeRef}
-                  error={nomineePinCodeError}
-                  placeHolder="Enter code here"
-                  isMandatory={true}
-                  editable={true}
-                  focusId={focusId}
-                  secureTextEntry={false}
-                  returnKeyType="done"
-                  keyboardType="number-pad"
-                  autoCapitalize="none"
-                  maxLength={10}
-                  autoFocus={false}
-                  onChangeText={(val) => setNomineePincode(val)}
-                  onBlur={() => _onBlurAnimation()}
-                  onFocus={() => _onFocusAnimation('nominee-pincode')}
-                  autoCompleteType="none"
-                  onSubmitEditing={() => nomineePincodeRef.current?.focus()}
-                />
-              </View>
-            </View>
+            ) : (
+              <CustomDropDown
+                type={2}
+                label={'State'}
+                placeHolder={'Select state'}
+                isMandatory={true}
+                loader={false}
+                isDisabled={!(nomineeCountry?.length > 0)}
+                data={nomineeState}
+                error={nomineeStateError}
+                onPress={() => _handleDropDown(4)}
+              />
+            )}
           </View>
-        )}
+
+          <View style={[Styles.marginBottom16]}>
+            {nomineeCountry != 'India' ? (
+              <CustomTextInput
+                id={'nominee-city'}
+                type={2}
+                label="City"
+                value={nomineeCity}
+                inputRef={nomineeCityRef}
+                error={nomineeCityError}
+                placeHolder="Enter city here"
+                isMandatory={true}
+                editable={true}
+                focusId={focusId}
+                secureTextEntry={false}
+                returnKeyType="done"
+                keyboardType="default"
+                autoCapitalize="sentences"
+                autoFocus={false}
+                onChangeText={(val) => setNomineeCity(val)}
+                onBlur={() => _onBlurAnimation()}
+                onFocus={() => _onFocusAnimation('nominee-city')}
+                autoCompleteType="none"
+                onSubmitEditing={() => nomineeCityRef.current?.focus()}
+              />
+            ) : (
+              <CustomDropDown
+                type={2}
+                label={'City'}
+                placeHolder={'Select city'}
+                isMandatory={true}
+                loader={false}
+                isDisabled={!(nomineeState?.length > 0)}
+                data={nomineeCity}
+                error={nomineeCityError}
+                onPress={() => _handleDropDown(5)}
+              />
+            )}
+          </View>
+
+          <View style={[Styles.marginBottom16]}>
+            <CustomTextInput
+              id={'nominee-pincode'}
+              type={2}
+              label="Pin code"
+              value={nomineePincode}
+              inputRef={nomineePincodeRef}
+              error={nomineePinCodeError}
+              placeHolder="Enter code here"
+              isMandatory={true}
+              editable={true}
+              focusId={focusId}
+              secureTextEntry={false}
+              returnKeyType="done"
+              keyboardType="number-pad"
+              autoCapitalize="none"
+              maxLength={10}
+              autoFocus={false}
+              onChangeText={(val: any) => setNomineePincode(val)}
+              onBlur={() => _onBlurAnimation()}
+              onFocus={() => _onFocusAnimation('nominee-pincode')}
+              autoCompleteType="none"
+              onSubmitEditing={() => nomineePincodeRef.current?.focus()}
+            />
+          </View>
+        </View>
       </View>
 
       {/* nominee relation modal */}
@@ -937,7 +876,7 @@ const AddNomineeCard: React.FC<NomineeCardProps> = (props: NomineeCardProps) => 
           show={showRelationModal}
           id={1}
           label="Please select nominee relation"
-          data={NOMINEE_RELATION}
+          data={props.relationData}
           type={1}
           selectedId={relationId}
           searchInput={false}
@@ -953,7 +892,7 @@ const AddNomineeCard: React.FC<NomineeCardProps> = (props: NomineeCardProps) => 
           show={showNomineeDocumentModal}
           id={1}
           label="Please select ID proof"
-          data={ID_PROOF}
+          data={props.documentType}
           type={1}
           selectedId={nomineeDocumentId}
           searchInput={false}
@@ -969,7 +908,7 @@ const AddNomineeCard: React.FC<NomineeCardProps> = (props: NomineeCardProps) => 
           show={showNomineeCountryModal}
           id={1}
           label="Please select country"
-          data={COUNTRIES}
+          data={props.countries}
           type={1}
           selectedId={nomineeCountryId}
           searchInput={false}
@@ -985,7 +924,7 @@ const AddNomineeCard: React.FC<NomineeCardProps> = (props: NomineeCardProps) => 
           show={showNomineeStateModal}
           id={1}
           label="Please select state"
-          data={STATES}
+          data={props.states}
           type={1}
           selectedId={nomineeStateId}
           searchInput={false}
@@ -1001,7 +940,7 @@ const AddNomineeCard: React.FC<NomineeCardProps> = (props: NomineeCardProps) => 
           show={showNomineeCityModal}
           id={1}
           label="Please select city"
-          data={CITIES}
+          data={props.cities}
           type={1}
           selectedId={nomineeCityId}
           searchInput={false}

@@ -22,6 +22,7 @@ import Images from '../../Assets/Images';
 // Define drawer content props object type
 type DrawerContentProps = {
   navigation: any; // Consider replacing 'any' with the correct type for navigation
+  screen: any;
 };
 
 export default function DrawerContent({ navigation }: DrawerContentProps): React.JSX.Element {
