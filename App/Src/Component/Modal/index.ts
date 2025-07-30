@@ -25,6 +25,7 @@ import PauseAutopayModal from './pause-autupay';
 import CreateMandateModal from './create-mandate';
 import PennyDrop from './penny-drop';
 import ProceedCancelledModal from './proceed-cancel';
+import FingerPrintAuthModal from './fingerprint-auth';
 
 export {
   CountryModal,
@@ -46,4 +47,5 @@ export {
   CreateMandateModal,
   PennyDrop,
   ProceedCancelledModal,
+  FingerPrintAuthModal,
 };

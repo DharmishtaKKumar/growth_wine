@@ -65,13 +65,16 @@ import { BlogBookMark, BlogDetail, Blogs } from '../Src/Container/Blogs';
 import DrawerContent from './Drawer/drawer-content';
 import {
   AddNewNominee,
+  ChangeMpin,
   EditPhoneNumber,
   ManageEditSip,
   ManageNominee,
   ManageSIP,
   ManageSipDetail,
+  NewMpin,
   OrderList,
   Profile,
+  Settings,
 } from '../Src/Container/Accounts';
 import {
   AddAddress,
@@ -686,6 +689,30 @@ function SignIn() {
       <Stack.Screen
         name="add-new-nominee"
         component={AddNewNominee}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="settings"
+        component={Settings}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="change-mpin"
+        component={ChangeMpin}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="new-mpin"
+        component={NewMpin}
         options={{
           headerShown: false,
           ...TransitionPresets.SlideFromRightIOS,

@@ -71,7 +71,7 @@ const Unlock: React.FC = () => {
     setFocusId('');
   };
 
-  // Function - handle email otp
+  // Function - handle pin
   function _handlePin(status: boolean, pin: any) {
     setPin(pin);
     setPinError('');
@@ -110,6 +110,9 @@ const Unlock: React.FC = () => {
     } else if (pin.length != 4) {
       setPinError('Invalid MPIN');
       pinRef.current?.focus();
+      return false;
+    } else if (/[^0-9]/.test(pin)) {
+      setPinError('Invalid MPIN');
       return false;
     }
     return true;

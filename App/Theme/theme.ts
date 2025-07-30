@@ -429,6 +429,9 @@ export default StyleSheet.create({
   marginBottom42: {
     marginBottom: scaleWidth(42),
   },
+  marginBottom70: {
+    marginBottom: scaleWidth(70),
+  },
   marginBottom74: {
     marginBottom: scaleWidth(74),
   },
@@ -1171,8 +1174,14 @@ export default StyleSheet.create({
   Width47: {
     width: scaleWidth(47),
   },
+  Width48: {
+    width: scaleWidth(48),
+  },
   Width55: {
     width: scaleWidth(55),
+  },
+  Width56: {
+    width: scaleWidth(56),
   },
   Width60: {
     width: scaleWidth(60),

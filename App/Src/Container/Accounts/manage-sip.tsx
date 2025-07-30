@@ -24,6 +24,7 @@ import { ManageSipCard } from '../../Component/Cards';
 import { useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { ProceedCancelledModal, SuccessModal } from '../../Component/Modal';
+import { Statusbar } from '../../Component/StatusBar';
 
 const TABS = [
   {
@@ -153,6 +154,7 @@ export default function ManageSIP(): React.JSX.Element {
 
   return (
     <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]} edges={['top']}>
+      <Statusbar type={1} />
       <ScrollView
         keyboardShouldPersistTaps={'always'}
         bounces={false}

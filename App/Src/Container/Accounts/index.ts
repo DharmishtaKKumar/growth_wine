@@ -13,6 +13,9 @@ import ManageSipDetail from './manage-sip-detail';
 import OrderList from './order-list';
 import ManageNominee from './manage-nominee';
 import AddNewNominee from './add-new-nominee';
+import Settings from './settings';
+import ChangeMpin from './change-mpin';
+import NewMpin from './new-mpin';
 
 export {
   Profile,
@@ -23,4 +26,7 @@ export {
   OrderList,
   ManageNominee,
   AddNewNominee,
+  Settings,
+  ChangeMpin,
+  NewMpin,
 };

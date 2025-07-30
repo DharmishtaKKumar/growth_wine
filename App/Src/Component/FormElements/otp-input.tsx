@@ -110,7 +110,7 @@ const OtpInput: React.FC<OtpInputProp> = (props: OtpInputProp) => {
               Styles.poppinsRegular,
               Styles.fontSize14,
               Styles.lineHeight20,
-              Styles.colorBlack,
+              props.type == 1 ? Styles.colorBlack : Styles.colorGraniteGray,
             ]}
           >
             {props.label}
@@ -123,14 +123,17 @@ const OtpInput: React.FC<OtpInputProp> = (props: OtpInputProp) => {
         <TouchableOpacity
           activeOpacity={0.9}
           style={[
-            Styles.HeightWidth48,
+            props.type == 1 ? Styles.Width48 : Styles.Width56,
+            Styles.Height48,
             Styles.center,
             Styles.marginRight8,
-            Styles.borderWidth1,
-            Styles.borderRadius8,
-            (focusInput === 1 && props.id == props.focusId) || value.charAt(0)
-              ? Styles.borderColorPrimary
-              : Styles.borderColorGrey,
+            props.type == 1 ? Styles.borderWidth1 : Styles.borderBottomWidth1,
+            props.type == 1 && Styles.borderRadius8,
+            props.type == 1
+              ? (focusInput == 1 && props.id == props.focusId) || value.charAt(0)
+                ? Styles.borderColorPrimary
+                : Styles.borderColorGrey
+              : Styles.borderBottomColorGrey,
           ]}
           // style={{
           //   // shadowColor:
@@ -155,8 +158,8 @@ const OtpInput: React.FC<OtpInputProp> = (props: OtpInputProp) => {
           ) : (
             <Text
               style={[
-                Styles.poppinsBold,
-                Styles.fontSize16,
+                props.type == 1 ? Styles.poppinsBold : Styles.poppinsMedium,
+                props.type == 1 ? Styles.fontSize16 : Styles.fontSize14,
                 Styles.lineHeight16,
                 Styles.colorBlack,
               ]}
@@ -170,14 +173,17 @@ const OtpInput: React.FC<OtpInputProp> = (props: OtpInputProp) => {
         <TouchableOpacity
           activeOpacity={0.9}
           style={[
-            Styles.HeightWidth48,
+            props.type == 1 ? Styles.Width48 : Styles.Width56,
+            Styles.Height48,
             Styles.center,
             Styles.marginRight8,
-            Styles.borderRadius8,
-            Styles.borderWidth1,
-            (focusInput === 2 && props.id == props.focusId) || value.charAt(2)
-              ? Styles.borderColorPrimary
-              : Styles.borderColorGrey,
+            props.type == 1 ? Styles.borderWidth1 : Styles.borderBottomWidth1,
+            props.type == 1 && Styles.borderRadius8,
+            props.type == 1
+              ? (focusInput == 2 && props.id == props.focusId) || value.charAt(0)
+                ? Styles.borderColorPrimary
+                : Styles.borderColorGrey
+              : Styles.borderBottomColorGrey,
           ]}
           onPress={() => _focusFields()}
         >
@@ -188,8 +194,8 @@ const OtpInput: React.FC<OtpInputProp> = (props: OtpInputProp) => {
           ) : (
             <Text
               style={[
-                Styles.poppinsBold,
-                Styles.fontSize16,
+                props.type == 1 ? Styles.poppinsBold : Styles.poppinsMedium,
+                props.type == 1 ? Styles.fontSize16 : Styles.fontSize14,
                 Styles.lineHeight16,
                 Styles.colorBlack,
               ]}
@@ -203,14 +209,17 @@ const OtpInput: React.FC<OtpInputProp> = (props: OtpInputProp) => {
         <TouchableOpacity
           activeOpacity={0.9}
           style={[
-            Styles.HeightWidth48,
+            props.type == 1 ? Styles.Width48 : Styles.Width56,
+            Styles.Height48,
             Styles.center,
             Styles.marginRight8,
-            Styles.borderWidth1,
-            Styles.borderRadius8,
-            (focusInput === 3 && props.id == props.focusId) || value.charAt(2)
-              ? Styles.borderColorPrimary
-              : Styles.borderColorGrey,
+            props.type == 1 ? Styles.borderWidth1 : Styles.borderBottomWidth1,
+            props.type == 1 && Styles.borderRadius8,
+            props.type == 1
+              ? (focusInput == 3 && props.id == props.focusId) || value.charAt(0)
+                ? Styles.borderColorPrimary
+                : Styles.borderColorGrey
+              : Styles.borderBottomColorGrey,
           ]}
           onPress={() => _focusFields()}
         >
@@ -221,8 +230,8 @@ const OtpInput: React.FC<OtpInputProp> = (props: OtpInputProp) => {
           ) : (
             <Text
               style={[
-                Styles.poppinsBold,
-                Styles.fontSize16,
+                props.type == 1 ? Styles.poppinsBold : Styles.poppinsMedium,
+                props.type == 1 ? Styles.fontSize16 : Styles.fontSize14,
                 Styles.lineHeight16,
                 Styles.colorBlack,
               ]}
@@ -236,14 +245,17 @@ const OtpInput: React.FC<OtpInputProp> = (props: OtpInputProp) => {
         <TouchableOpacity
           activeOpacity={0.9}
           style={[
-            Styles.HeightWidth48,
+            props.type == 1 ? Styles.Width48 : Styles.Width56,
+            Styles.Height48,
             Styles.center,
             Styles.marginRight8,
-            Styles.borderWidth1,
-            Styles.borderRadius8,
-            (focusInput === 4 && props.id == props.focusId) || value.charAt(3)
-              ? Styles.borderColorPrimary
-              : Styles.borderColorGrey,
+            props.type == 1 ? Styles.borderWidth1 : Styles.borderBottomWidth1,
+            props.type == 1 && Styles.borderRadius8,
+            props.type == 1
+              ? (focusInput == 4 && props.id == props.focusId) || value.charAt(0)
+                ? Styles.borderColorPrimary
+                : Styles.borderColorGrey
+              : Styles.borderBottomColorGrey,
           ]}
           onPress={() => _focusFields()}
         >
@@ -254,8 +266,8 @@ const OtpInput: React.FC<OtpInputProp> = (props: OtpInputProp) => {
           ) : (
             <Text
               style={[
-                Styles.poppinsBold,
-                Styles.fontSize16,
+                props.type == 1 ? Styles.poppinsBold : Styles.poppinsMedium,
+                props.type == 1 ? Styles.fontSize16 : Styles.fontSize14,
                 Styles.lineHeight16,
                 Styles.colorBlack,
               ]}

@@ -17,14 +17,18 @@ import { CustomNavBar } from '../../Component/Header';
 import { _formatToRupees } from '../../../Helper/converter';
 import { OrderInfoCard } from '../../Component/Cards';
 
-import { useNavigation } from '@react-navigation/native';
-import { StackNavigationProp } from '@react-navigation/stack';
+// import { useNavigation } from '@react-navigation/native';
+// import { StackNavigationProp } from '@react-navigation/stack';
 import { FundFilterModal } from '../../Component/Modal';
 import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
 
 const FILTER_LIST = [
-  { id: 1, name: 'All', title: null },
+  {
+    id: 1,
+    name: 'All',
+    title: '',
+  },
   {
     id: 2,
     name: 'Goals',
@@ -158,20 +162,20 @@ const ORDER_DETAILS = [
 ];
 
 // define types
-type RootStackParamList = {
-  orderListDetail: { data: any };
-};
+// type RootStackParamList = {
+//   orderListDetail: { data: any };
+// };
 
 // define navigation type
-type NavigationType = StackNavigationProp<RootStackParamList>;
+// type NavigationType = StackNavigationProp<RootStackParamList>;
 
-export default function OrderList(): React.JSX.Element {
+const OrderList = (): React.JSX.Element => {
   // useNavigation variable
-  const navigation = useNavigation<NavigationType>();
+  // const navigation = useNavigation<NavigationType>();
 
   // useState variables
-  const [filterIdName, setFilterIdName] = useState<string>(null);
-  const [orderFilterData, setOrderFilterData] = useState<any>();
+  const [filterIdName, setFilterIdName] = useState<string>('');
+  const [orderFilterData, setOrderFilterData] = useState<any>([]);
   const [filterModal, setFilterModal] = useState<boolean>(false);
 
   useEffect(() => {
@@ -190,7 +194,7 @@ export default function OrderList(): React.JSX.Element {
   }, [filterIdName]);
 
   useEffect(() => {
-    navigation.navigate();
+    // navigation.navigate();
   }, []);
 
   //Function to select the filter
@@ -210,6 +214,7 @@ export default function OrderList(): React.JSX.Element {
         keyboardShouldPersistTaps={'always'}
         bounces={false}
         style={[Styles.backgroundColorWhite, Styles.flexOne]}
+        overScrollMode="never"
         showsVerticalScrollIndicator={false}
       >
         <View style={[Styles.paddingHorizontal16]}>
@@ -287,6 +292,6 @@ export default function OrderList(): React.JSX.Element {
       />
     </SafeAreaView>
   );
-}
+};
 
 export default OrderList;

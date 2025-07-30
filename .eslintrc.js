@@ -178,7 +178,8 @@ module.exports = {
           'idbi',
           'ded5f33b',
           'I’m',
-          'gmail'
+          'gmail',
+          'Mpin'
         ],
         skipIfMatch: ['^[-\\w]+/[-\\w.]+$', '^http://[^s]*'],
         minLength: 3,
