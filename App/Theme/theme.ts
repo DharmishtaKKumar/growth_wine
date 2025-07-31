@@ -35,6 +35,9 @@ export default StyleSheet.create({
   flexShrink: {
     flexShrink: 1,
   },
+  flexShrink2: {
+    flexShrink: 4,
+  },
   justifyCenter: {
     justifyContent: 'center',
   },
@@ -1195,6 +1198,9 @@ export default StyleSheet.create({
   Width226: {
     width: scaleWidth(226),
   },
+  Width220: {
+    width: scaleWidth(220),
+  },
   Width80: {
     width: scaleWidth(80),
   },
@@ -1227,6 +1233,9 @@ export default StyleSheet.create({
   },
   Width195: {
     width: scaleWidth(195),
+  },
+  Width200: {
+    width: scaleWidth(200),
   },
   Width280: {
     width: scaleWidth(280),
@@ -1475,6 +1484,9 @@ export default StyleSheet.create({
   colorPrimary: {
     color: COLOUR.PRIMARY_COLOR,
   },
+  colorProgress: {
+    color: COLOUR.PROGRESS,
+  },
   colorGray2: {
     color: COLOUR.GRAY2,
   },
@@ -1623,6 +1635,12 @@ export default StyleSheet.create({
   },
   backgroundColorWhite: {
     backgroundColor: COLOUR.WHITE,
+  },
+  backgroundColorPinkishRed: {
+    backgroundColor: COLOUR.PINKISH_RED,
+  },
+  backgroundColorLightBeige: {
+    backgroundColor: COLOUR.LIGHT_BEIGE,
   },
   backgroundColorAzure: {
     backgroundColor: COLOUR.AZURE,

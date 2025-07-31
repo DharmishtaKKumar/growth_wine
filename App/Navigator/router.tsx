@@ -72,7 +72,6 @@ import {
   ManageSIP,
   ManageSipDetail,
   NewMpin,
-  OrderList,
   Profile,
   Settings,
 } from '../Src/Container/Accounts';
@@ -92,6 +91,7 @@ import {
 } from '../Src/Container/KYC';
 import { AddNewBank, BankDetail, ManageBank, MandateList } from '../Src/Container/Bank';
 import { COLORS } from '../Theme';
+import { OrderDetail, OrderList } from '../Src/Container/Orders';
 
 // screen import
 // navigation variable
@@ -673,6 +673,14 @@ function SignIn() {
       <Stack.Screen
         name="order-list"
         component={OrderList}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="order-detail"
+        component={OrderDetail}
         options={{
           headerShown: false,
           ...TransitionPresets.SlideFromRightIOS,

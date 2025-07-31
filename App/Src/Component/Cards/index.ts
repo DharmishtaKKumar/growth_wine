@@ -11,6 +11,7 @@ import BlogCard from './blog-card';
 import AddNomineeCard from './add-nominee';
 import ManageSipCard from './manage-sip-card';
 import OrderInfoCard from './order-info';
+import OrderDetailCard from './order-detail-card';
 
 export {
   RiskProfileCard,
@@ -26,4 +27,5 @@ export {
   AddNomineeCard,
   ManageSipCard,
   OrderInfoCard,
+  OrderDetailCard,
 };

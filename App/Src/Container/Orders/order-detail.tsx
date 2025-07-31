@@ -1,0 +1,374 @@
+/*
+ *   File : order-list.tsx
+ *   Author URI : https://evoqins.com
+ *   Description : order list screen
+ *   Integrations : nil
+ *   Version : v1.1
+ */
+
+import React, { useEffect, useState } from 'react';
+import { View, Text, Image, TouchableOpacity } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { RouteProp } from '@react-navigation/native';
+// manual imports
+import { COLORS, Styles } from '../../../Theme';
+import { ScrollView } from 'react-native';
+import { CustomNavBar } from '../../Component/Header';
+import { _formatToRupees, _getSuffixesDate } from '../../../Helper/converter';
+import { OrderDetailCard } from '../../Component/Cards';
+import Icon from '../../../Assets/icon';
+import { scaleWidth } from '../../../Helper/responsive';
+import { Statusbar } from '../../Component/StatusBar';
+import Images from '../../../Assets/Images';
+
+const FUNDS = [
+  {
+    id: 1,
+    fund_name: 'Aditya Birla Sun Life PSU Equity Funds',
+    image: Images.fund_1,
+    amount: '₹16,000',
+    units: '3.39',
+    nav: '₹22.02',
+    allocated_date: null,
+    transaction_id: '123456789',
+    type: 'Goal',
+    transaction_status: [
+      {
+        label: 'Order Initiated',
+        value: '21 Apr 2025',
+        status: 'SUCCESS',
+      },
+      {
+        label: 'Payment received',
+        value: '21 Apr 2025',
+        status: 'SUCCESS',
+      },
+      {
+        label: 'Order submitted to AMC',
+        value: '21 Apr 2025',
+        status: 'SUCCESS',
+      },
+      {
+        label: 'Units allocated',
+        value: '21 Apr 2025',
+        status: 'SUCCESS',
+      },
+    ],
+  },
+  {
+    id: 2,
+    fund_name: 'Aditya Birla Sun Life PSU Equity Funds',
+    image: Images.fund_1,
+    amount: '₹16,000',
+    units: '3.39',
+    nav: '₹22.02',
+    allocated_date: '21 Apr 2025',
+    transaction_id: '123456789',
+    type: 'Goal',
+    transaction_status: [
+      {
+        label: 'Order Initiated',
+        value: '21 Apr 2025',
+        status: 'SUCCESS',
+      },
+      {
+        label: 'Payment received',
+        value: '21 Apr 2025',
+        status: 'PENDING',
+        title: 'Payment Failed',
+        description: 'Please try again using a different method or contact support.',
+      },
+    ],
+  },
+  {
+    id: 3,
+    fund_name: 'Aditya Birla Sun Life PSU Equity Funds',
+    image: Images.fund_1,
+    amount: '₹16,000',
+    units: '3.39',
+    nav: '₹22.02',
+    allocated_date: '21 Apr 2025',
+    transaction_id: '123456789',
+    type: 'Goal',
+    transaction_status: [
+      {
+        label: 'Order Initiated',
+        value: '21 Apr 2025',
+        status: 'SUCCESS',
+      },
+      {
+        label: 'Payment received',
+        value: '21 Apr 2025',
+        status: 'SUCCESS',
+      },
+      {
+        label: 'Order submitted to AMC',
+        value: '21 Apr 2025',
+        status: 'FAILED',
+        title: 'Order failed',
+        description: 'A refund has been initiated and will reflect in 5–7 business days.',
+      },
+    ],
+  },
+  {
+    id: 4,
+    fund_name: 'Aditya Birla Sun Life PSU Equity Funds',
+    image: Images.fund_1,
+    amount: '₹16,000',
+    units: '3.39',
+    nav: '₹22.02',
+    allocated_date: '21 Apr 2025',
+    transaction_id: '123456789',
+    type: 'Goal',
+    transaction_status: [
+      {
+        label: 'Order Initiated',
+        value: '21 Apr 2025',
+        status: 'SUCCESS',
+      },
+      {
+        label: 'Payment received',
+        value: '21 Apr 2025',
+        status: 'SUCCESS',
+      },
+      {
+        label: 'Order submitted to AMC',
+        value: '21 Apr 2025',
+        status: 'PENDING',
+        title: 'Order Pending',
+        description: 'Your order will be executed within 24 hours. You’ll be notified once done.',
+      },
+    ],
+  },
+];
+
+// Define the type for navigation props
+type OrderDetailRouteProp = RouteProp<any, any>; // Adjust according to your navigation setup
+
+// Define the type for component props
+type OrderDetailRouteProps = {
+  route: OrderDetailRouteProp;
+};
+
+const OrderDetail: React.FC<OrderDetailRouteProps> = (props: OrderDetailRouteProps) => {
+  // useState variables
+  const [orderDetail, setOrderDetail] = useState<any>({});
+  const [showFundDetails, setShowFundDetails] = useState<boolean>(false);
+  const [showDetails, setShowDetails] = useState<boolean>(false);
+  const [fundId, setFundId] = useState<number | null>(null);
+
+  useEffect(() => {
+    setOrderDetail(props.route.params?.data);
+  }, [props.route.params?.data]);
+
+  // Function - handle show fund detail
+  const _handleShowFunds = () => {
+    setShowFundDetails(!showFundDetails);
+  };
+
+  // Function - handle show detail
+  const _handleViewDetails = (index: number) => {
+    if (showDetails && fundId === index) {
+      // If already expanded, collapse it
+      setShowDetails(false);
+      setFundId(null);
+    } else {
+      setShowDetails(true);
+      setFundId(index);
+    }
+  };
+
+  // INLINE- COMPONENT drawer
+  const OrderDetails = (props: any) => {
+    return (
+      <View
+        style={[
+          Styles.marginBottom16,
+          Styles.flexTwo,
+          props.flex_end == true && Styles.alignItemsFlexEnd,
+        ]}
+      >
+        <View style={[Styles.flexOne]}>
+          <Text
+            style={[
+              Styles.fontSize12,
+              Styles.lineHeight14,
+              Styles.poppinsRegular,
+              Styles.colorGraniteGray,
+              Styles.marginBottom8,
+            ]}
+          >
+            {props.title}
+          </Text>
+        </View>
+
+        {props.is_date == true ? (
+          <View style={[Styles.row]}>
+            <Text
+              style={[
+                Styles.fontSize12,
+                Styles.lineHeight16,
+                Styles.poppinsMedium,
+                Styles.colorBlack,
+              ]}
+            >
+              {props.data}
+            </Text>
+            <Text
+              style={[
+                Styles.fontSize8,
+                Styles.lineHeight10,
+                Styles.poppinsMedium,
+                Styles.colorBlack,
+              ]}
+            >
+              {_getSuffixesDate(props.data)}{' '}
+            </Text>
+            <Text
+              style={[
+                Styles.fontSize12,
+                Styles.lineHeight16,
+                Styles.poppinsMedium,
+                Styles.colorBlack,
+              ]}
+            >
+              of every month
+            </Text>
+          </View>
+        ) : (
+          <View style={[Styles.row, props.flex_end == true && Styles.justifyFlexEnd]}>
+            <Text
+              style={[
+                Styles.fontSize12,
+                Styles.lineHeight16,
+                Styles.colorBlack,
+                Styles.interSemiBold,
+              ]}
+            >
+              {props.is_amount == true && '₹'}
+            </Text>
+            <Text
+              style={[
+                Styles.fontSize12,
+                Styles.lineHeight16,
+                Styles.poppinsSemiBold,
+                props.data == 'Success'
+                  ? Styles.colorSuccessGreen
+                  : props.data == 'Failed'
+                  ? Styles.colorErrorRed
+                  : props.data == 'Pending'
+                  ? Styles.colorProgress
+                  : Styles.colorBlack,
+              ]}
+            >
+              {props.data}
+            </Text>
+          </View>
+        )}
+      </View>
+    );
+  };
+  return (
+    <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]} edges={['top']}>
+      <Statusbar type={1} />
+      <ScrollView
+        keyboardShouldPersistTaps={'always'}
+        bounces={false}
+        overScrollMode="never"
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={[Styles.flexGrowOne, Styles.padding16]}
+      >
+        <CustomNavBar type={1} navigationEnabled={true} title={'Orders'} />
+        <View style={[Styles.marginTop8, Styles.marginBottom24, Styles.rowCenter]}>
+          <Image
+            source={Images.fund_1}
+            style={[Styles.Height32, Styles.Width32, Styles.marginRight8]}
+          />
+          <Text
+            style={[
+              Styles.poppinsMedium,
+              Styles.fontSize14,
+              Styles.lineHeight18,
+              Styles.colorBlack,
+              Styles.marginRight8,
+            ]}
+          >
+            Smart investment
+          </Text>
+          <View
+            style={[
+              Styles.backgroundColorLavender,
+              Styles.paddingHorizontal4,
+              Styles.borderRadius4,
+            ]}
+          >
+            <Text
+              style={[
+                Styles.poppinsSemiBold,
+                Styles.fontSize10,
+                Styles.lineHeight16,
+                Styles.colorWhite,
+              ]}
+            >
+              Lumpsum
+            </Text>
+          </View>
+        </View>
+        <View style={[Styles.row, Styles.spaceBetween]}>
+          <OrderDetails title={'Date'} data={orderDetail.order_date} is_date={true} />
+          <OrderDetails
+            title={'Amount'}
+            data={_formatToRupees(orderDetail.order_amount)}
+            is_amount={true}
+            flex_end={true}
+          />
+        </View>
+        <View style={[Styles.row, Styles.spaceBetween]}>
+          <OrderDetails title={'Payment status'} data={orderDetail.payment_status} />
+          <OrderDetails title={'Order status'} data={orderDetail.order_status} flex_end={true} />
+        </View>
+        <View style={[Styles.rowSpaceCenter, Styles.marginBottom16]}>
+          <Text
+            style={[
+              Styles.poppinsSemiBold,
+              Styles.fontSize14,
+              Styles.lineHeight24,
+              Styles.colorPureBlack,
+            ]}
+          >
+            Fund details
+          </Text>
+          <TouchableOpacity
+            activeOpacity={0.7}
+            hitSlop={{ right: 20, left: 20, bottom: 20, top: 20 }}
+            onPress={_handleShowFunds}
+          >
+            <Icon
+              name="forward-move"
+              size={scaleWidth(18)}
+              color={COLORS.PURE_BLACK}
+              style={[showFundDetails == true ? Styles.transForm270 : Styles.transForm90]}
+            />
+          </TouchableOpacity>
+        </View>
+        {showFundDetails == true && (
+          <>
+            {FUNDS.map((item: any, index: number) => {
+              return (
+                <View key={`${item.name}-${index}`} style={[Styles.marginBottom16]}>
+                  <OrderDetailCard
+                    data={item}
+                    showDetails={showDetails && fundId === index}
+                    onPress={() => _handleViewDetails(index)}
+                  />
+                </View>
+              );
+            })}
+          </>
+        )}
+      </ScrollView>
+    </SafeAreaView>
+  );
+};
+
+export default OrderDetail;

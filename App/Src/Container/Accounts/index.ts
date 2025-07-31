@@ -10,7 +10,6 @@ import Profile from './profile';
 import EditPhoneNumber from './edit-phone-number';
 import ManageEditSip from './manage-edit-sip';
 import ManageSipDetail from './manage-sip-detail';
-import OrderList from './order-list';
 import ManageNominee from './manage-nominee';
 import AddNewNominee from './add-new-nominee';
 import Settings from './settings';
@@ -23,7 +22,6 @@ export {
   ManageSIP,
   ManageEditSip,
   ManageSipDetail,
-  OrderList,
   ManageNominee,
   AddNewNominee,
   Settings,

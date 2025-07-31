@@ -180,7 +180,7 @@ const OtpInput: React.FC<OtpInputProp> = (props: OtpInputProp) => {
             props.type == 1 ? Styles.borderWidth1 : Styles.borderBottomWidth1,
             props.type == 1 && Styles.borderRadius8,
             props.type == 1
-              ? (focusInput == 2 && props.id == props.focusId) || value.charAt(0)
+              ? (focusInput == 2 && props.id == props.focusId) || value.charAt(1)
                 ? Styles.borderColorPrimary
                 : Styles.borderColorGrey
               : Styles.borderBottomColorGrey,
@@ -216,7 +216,7 @@ const OtpInput: React.FC<OtpInputProp> = (props: OtpInputProp) => {
             props.type == 1 ? Styles.borderWidth1 : Styles.borderBottomWidth1,
             props.type == 1 && Styles.borderRadius8,
             props.type == 1
-              ? (focusInput == 3 && props.id == props.focusId) || value.charAt(0)
+              ? (focusInput == 3 && props.id == props.focusId) || value.charAt(2)
                 ? Styles.borderColorPrimary
                 : Styles.borderColorGrey
               : Styles.borderBottomColorGrey,
@@ -252,7 +252,7 @@ const OtpInput: React.FC<OtpInputProp> = (props: OtpInputProp) => {
             props.type == 1 ? Styles.borderWidth1 : Styles.borderBottomWidth1,
             props.type == 1 && Styles.borderRadius8,
             props.type == 1
-              ? (focusInput == 4 && props.id == props.focusId) || value.charAt(0)
+              ? (focusInput == 4 && props.id == props.focusId) || value.charAt(3)
                 ? Styles.borderColorPrimary
                 : Styles.borderColorGrey
               : Styles.borderBottomColorGrey,

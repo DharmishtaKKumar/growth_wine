@@ -1,14 +1,16 @@
 /*
- *   File : manage-sip.tsx
+ *   File : order-list.tsx
  *   Author URI : https://evoqins.com
- *   Description : manage sip screen
+ *   Description : order list screen
  *   Integrations : nil
  *   Version : v1.1
  */
 
 import React, { useEffect, useState } from 'react';
-import { View, Text, FlatList, TouchableOpacity } from 'react-native';
+import { View, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { useNavigation } from '@react-navigation/native';
+import { StackNavigationProp } from '@react-navigation/stack';
 
 // manual imports
 import { COLORS, Styles } from '../../../Theme';
@@ -16,12 +18,11 @@ import { ScrollView } from 'react-native';
 import { CustomNavBar } from '../../Component/Header';
 import { _formatToRupees } from '../../../Helper/converter';
 import { OrderInfoCard } from '../../Component/Cards';
-
-// import { useNavigation } from '@react-navigation/native';
-// import { StackNavigationProp } from '@react-navigation/stack';
 import { FundFilterModal } from '../../Component/Modal';
 import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
+import { Statusbar } from '../../Component/StatusBar';
+import { Tabs } from '../../Component/Tabs';
 
 const FILTER_LIST = [
   {
@@ -162,45 +163,40 @@ const ORDER_DETAILS = [
 ];
 
 // define types
-// type RootStackParamList = {
-//   orderListDetail: { data: any };
-// };
+type RootStackParamList = {
+  'order-detail': { data: any };
+};
 
 // define navigation type
-// type NavigationType = StackNavigationProp<RootStackParamList>;
+type NavigationType = StackNavigationProp<RootStackParamList>;
 
-const OrderList = (): React.JSX.Element => {
+const OrderList: React.FC = () => {
   // useNavigation variable
-  // const navigation = useNavigation<NavigationType>();
+  const navigation = useNavigation<NavigationType>();
 
   // useState variables
-  const [filterIdName, setFilterIdName] = useState<string>('');
+  const [selectedTab, setSelectedTab] = useState<number>(1);
   const [orderFilterData, setOrderFilterData] = useState<any>([]);
   const [filterModal, setFilterModal] = useState<boolean>(false);
 
   useEffect(() => {
-    const filter_name = FILTER_LIST.filter((item) => item.title == filterIdName);
-    console.log('filter_name:', filter_name);
+    const selectedFilter = FILTER_LIST.find((item) => item.id === selectedTab);
 
-    const filter_data = ORDER_DETAILS.filter(
-      (item) => item.investment_type === filter_name[0].title,
-    );
-    console.log('filter_data:', filter_data);
-    if (filter_name[0].name != 'All') {
-      setOrderFilterData(filter_data);
-    } else {
+    if (!selectedFilter) return;
+
+    if (selectedFilter.name === 'All') {
       setOrderFilterData(ORDER_DETAILS);
+    } else {
+      const filtered = ORDER_DETAILS.filter(
+        (item) => item.investment_type === selectedFilter.title,
+      );
+      setOrderFilterData(filtered);
     }
-  }, [filterIdName]);
-
-  useEffect(() => {
-    // navigation.navigate();
-  }, []);
+  }, [selectedTab]);
 
   //Function to select the filter
-  const _handleFilterOption = (title: string) => {
-    console.log('title ::', title);
-    setFilterIdName(title);
+  const _handleFilterOption = (id: number) => {
+    setSelectedTab(id);
   };
 
   // Function - handle sort
@@ -208,8 +204,14 @@ const OrderList = (): React.JSX.Element => {
     setFilterModal(true);
   };
 
+  // Function - handle order details
+  const _handleOrderDetail = (item: any) => {
+    navigation.navigate('order-detail', { data: item });
+  };
+
   return (
     <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]} edges={['top']}>
+      <Statusbar type={1} />
       <ScrollView
         keyboardShouldPersistTaps={'always'}
         bounces={false}
@@ -217,48 +219,15 @@ const OrderList = (): React.JSX.Element => {
         overScrollMode="never"
         showsVerticalScrollIndicator={false}
       >
-        <View style={[Styles.paddingHorizontal16]}>
+        <View style={[Styles.paddingHorizontal16, Styles.paddingTop16]}>
           <CustomNavBar type={1} navigationEnabled={true} title={'Orders'} />
 
-          <View style={[Styles.paddingTop16, Styles.rowCenter]}>
-            <FlatList
+          <View style={[Styles.paddingTop8, Styles.rowSpaceCenter]}>
+            <Tabs
+              type={1}
               data={FILTER_LIST}
-              bounces={false}
-              horizontal={true}
-              overScrollMode={'never'}
-              keyboardShouldPersistTaps="always"
-              showsVerticalScrollIndicator={false}
-              showsHorizontalScrollIndicator={false}
-              style={[Styles.flexGrowOne]}
-              keyExtractor={(item, i) => `key-${i}`}
-              renderItem={({ item }) => {
-                return (
-                  <TouchableOpacity
-                    activeOpacity={0.7}
-                    onPress={() => _handleFilterOption(item.title)}
-                    style={[
-                      Styles.paddingHorizontal12,
-                      Styles.paddingVertical6,
-                      item.title == filterIdName
-                        ? Styles.backgroundColorLavender
-                        : Styles.backgroundColorPinkishGrey,
-                      Styles.borderRadius82,
-                      Styles.marginRight8,
-                    ]}
-                  >
-                    <Text
-                      style={[
-                        Styles.fontSize12,
-                        Styles.lineHeight14,
-                        Styles.poppinsMedium,
-                        item.title == filterIdName ? Styles.colorWhite : Styles.colorBlack,
-                      ]}
-                    >
-                      {item.name}
-                    </Text>
-                  </TouchableOpacity>
-                );
-              }}
+              onSelect={_handleFilterOption}
+              selectedId={selectedTab}
             />
 
             <TouchableOpacity
@@ -272,10 +241,10 @@ const OrderList = (): React.JSX.Element => {
           </View>
 
           <View style={[Styles.paddingTop24]}>
-            {orderFilterData.map((item) => {
+            {orderFilterData.map((item: any, index: number) => {
               return (
-                <View key={item.id}>
-                  <OrderInfoCard data={item} sip={false} />
+                <View key={`${item.name}-${index}`} style={[Styles.marginBottom16]}>
+                  <OrderInfoCard data={item} sip={false} onPress={() => _handleOrderDetail(item)} />
                 </View>
               );
             })}
