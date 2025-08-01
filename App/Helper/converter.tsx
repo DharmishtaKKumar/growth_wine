@@ -61,12 +61,12 @@ export const _formatAmount = (amount: number): string => {
 };
 
 // ✅ Get suffix (st, nd, rd, th) for dates
-export function _getSuffixesDate(day: number): string {
-  if (day === 1 || day === 21 || day === 31) {
+export function _getSuffixesDate(day: string): string {
+  if (day === '1' || day === '21' || day === '31') {
     return 'st';
-  } else if (day === 2 || day === 22) {
+  } else if (day === '2' || day === '22') {
     return 'nd';
-  } else if (day === 3 || day === 23) {
+  } else if (day === '3' || day === '23') {
     return 'rd';
   } else {
     return 'th';

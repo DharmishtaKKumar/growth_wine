@@ -7,6 +7,7 @@
 */
 
 import PhoneInput from './phone-input';
+import OtpInput from './otp-input';
 import AmountInput from './amount-input';
 import Slider from './slider';
 import SearchInput from './search-input';
@@ -24,4 +25,5 @@ export {
   CustomDatePicker,
   CustomDropDown,
   RadioGroup,
+  OtpInput,
 };

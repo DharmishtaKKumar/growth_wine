@@ -398,7 +398,7 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
     setNomineeErrors([]);
     const nominee_validation = [];
     let nominee_errors = {};
-    const validation_status = false;
+    let validation_status = false;
 
     for (let i = 0; i < local_nominees.length; i++) {
       //   const pan_regex = /^[A-Z]{5}[0-9]{4}[A-Z]{1}/;

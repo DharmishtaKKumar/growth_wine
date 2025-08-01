@@ -96,6 +96,7 @@ export default function DrawerContent({ navigation }: DrawerContentProps): React
         bounces={false}
         style={[Styles.backgroundColorWhite, Styles.flexOne]}
         showsVerticalScrollIndicator={false}
+        overScrollMode="never"
       >
         <LinearGradient
           colors={['#0F0F0F', '#251641', '#572FA4']}
@@ -226,7 +227,7 @@ export default function DrawerContent({ navigation }: DrawerContentProps): React
           <DrawerItem label={'SIPs'} screen={'manage-sip'} icon={'sip-icon'} />
           <DrawerItem label={'Orders'} screen={'order-list'} icon={'orders-icon'} />
           <DrawerItem label={'Manage Nominee'} screen={'manage-nominee'} icon={'manage-nominee'} />
-          <DrawerItem label={'Settings'} screen={'setting'} icon={'settings'} />
+          <DrawerItem label={'Settings'} screen={'settings'} icon={'settings'} />
           <DrawerItem label={'FAQ'} screen={'faqs'} icon={'faq-icon'} />
           <DrawerItem label={'About Us'} screen={'about-us'} icon={'home'} />
         </View>

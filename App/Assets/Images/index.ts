@@ -78,6 +78,9 @@ const Images = {
   condition: require('./condition.png'),
   flame: require('./flame.png'),
   opt_out: require('./opt_out.png'),
+  switch_on: require('./switch_on.png'),
+  switch_off: require('./switch_off.png'),
+  biometric: require('./biometric.png'),
   // Add more image imports here
 };
 
