@@ -205,107 +205,21 @@ const BlogDetail: React.FC<BlogDetailRouteProps> = () => {
       style={[Styles.flexOne, Styles.backgroundColorWhite]}
       forceInset={CONSTANTS.forceInset}
     >
+      <Statusbar type={2} />
       <ScrollView
         keyboardShouldPersistTaps={'always'}
         bounces={false}
         style={[Styles.backgroundColorWhite]}
         showsVerticalScrollIndicator={false}
+        overScrollMode="never"
       >
-        <LinearGradient
-          colors={['#000000', '#000000']}
-          start={{ x: 0.5, y: 0 }}
-          end={{ x: 0.5, y: 1 }}
-          style={[Styles.flexOne]}
-        >
-          {/* <ImageBackground source={Images.blog1} style={[Styles.flexOne, Styles.Height254, ]}>
-          <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.PRIMARY_COLOR} />
-          <View style={[Styles.paddingTop12, Styles.paddingBottom4, Styles.paddingLeft16]}>
-            <View style={[Styles.marginRight16, Styles.row, Styles.spaceBetween]}>
-              <TouchableOpacity
-                activeOpacity={0.8}
-                onPress={_goBack}
-                hitSlop={{ top: 10, left: 10, right: 10, bottom: 10 }}
-              >
-                <Icon name={'back-arrow'} size={scaleWidth(20)} color={COLORS.WHITE} />
-              </TouchableOpacity>
-              <TouchableOpacity activeOpacity={0.7} onPress={() => _handleBookMark()}>
-                <Icon
-                  name={isBookMark ? 'colored_bookmark' : 'bookmark'}
-                  size={scaleWidth(16)}
-                  style={[
-                      Styles.Height24,
-                      Styles.Width24]}
-                  color={isBookMark ? COLOUR.PRIMARY: COLOUR.WHITE}
-                />
-              </TouchableOpacity>
-            </View>
-
-            <View style={[Styles.paddkingTop72, Styles.alignSelfFlexEnd ]}>
-              <Text
-                style={[
-                  Styles.fontSize12,
-                  Styles.lineHeight14,
-                  Styles.colorQuickSilver,
-                  Styles.poppinsRegular,
-                ]}
-              >
-                Financial Planning
-              </Text>
-              <View style={[Styles.paddingVertical8]}>
-                <Text
-                  style={[
-                    Styles.fontSize18,
-                    Styles.lineHeight24,
-                    Styles.colorWhite,
-                    Styles.poppinsSemiBold,
-                  ]}
-                >
-                  How to Set Realistic Financial Goals (And Actually Achieve Them)
-                </Text>
-              </View>
-
-              <View style={[Styles.row, Styles.alignItemsCenter]}>
-                <Image
-                  source={Images.blog_icon_image}
-                  style={[Styles.Height14, Styles.Width14, Styles.marginRight2]}
-                />
-                <Text
-                  style={[
-                    Styles.fontSize10,
-                    Styles.lineHeight14,
-                    Styles.poppinsRegular,
-                    Styles.colorGraniteGray,
-                  ]}
-                >
-                  Brad hugue
-                </Text>
-                <View
-                  style={[
-                    Styles.Height4,
-                    Styles.Width4,
-                    Styles.backgroundColorGraniteGray,
-                    Styles.borderRadius16,
-                    Styles.marginHorizontal4,
-                  ]}
-                />
-                <Text
-                  style={[
-                    Styles.fontSize10,
-                    Styles.lineHeight14,
-                    Styles.poppinsRegular,
-                    Styles.colorGraniteGray,
-                  ]}
-                >
-                  21 Apr 2025
-                </Text>
-              </View>
-            </View>
-          </View>
-
-        </ImageBackground> */}
-          <ImageBackground source={Images.blog1} style={[Styles.flexOne, Styles.Height254]}>
-            <Statusbar type={2} />
-
+        <ImageBackground source={Images.blog1} style={[Styles.flexOne, Styles.Height254]}>
+          <LinearGradient
+            colors={['#00000000', '#000000']}
+            start={{ x: 0.9, y: 0 }}
+            end={{ x: 0.8, y: 1 }}
+            style={[Styles.flexOne, Styles.Height254]}
+          >
             {/* Main container with space-between layout */}
             <View
               style={[
@@ -368,7 +282,7 @@ const BlogDetail: React.FC<BlogDetailRouteProps> = () => {
                       Styles.fontSize10,
                       Styles.lineHeight14,
                       Styles.poppinsRegular,
-                      Styles.colorGraniteGray,
+                      { color: '#BDBDBD' },
                     ]}
                   >
                     Brad hugue
@@ -377,7 +291,7 @@ const BlogDetail: React.FC<BlogDetailRouteProps> = () => {
                     style={[
                       Styles.Height4,
                       Styles.Width4,
-                      Styles.backgroundColorGraniteGray,
+                      { backgroundColor: '#BDBDBD' },
                       Styles.borderRadius16,
                       Styles.marginHorizontal4,
                     ]}
@@ -387,7 +301,7 @@ const BlogDetail: React.FC<BlogDetailRouteProps> = () => {
                       Styles.fontSize10,
                       Styles.lineHeight14,
                       Styles.poppinsRegular,
-                      Styles.colorGraniteGray,
+                      { color: '#BDBDBD' },
                     ]}
                   >
                     21 Apr 2025
@@ -395,8 +309,8 @@ const BlogDetail: React.FC<BlogDetailRouteProps> = () => {
                 </View>
               </View>
             </View>
-          </ImageBackground>
-        </LinearGradient>
+          </LinearGradient>
+        </ImageBackground>
 
         <View
           style={[
@@ -458,20 +372,25 @@ const BlogDetail: React.FC<BlogDetailRouteProps> = () => {
           </View>
 
           <View
-            style={[Styles.Height1, Styles.marginVertical16, Styles.backgroundColorPowderPink]}
+            style={[
+              Styles.Height1,
+              Styles.marginVertical16,
+              Styles.backgroundColorPowderPink,
+              Styles.marginBottom24,
+            ]}
           />
 
           <>
             {TABLE_CONTENT.map((item, index) => {
               return (
-                <View key={index} style={[Styles.paddingBottom24]}>
+                <View key={index} style={[Styles.marginBottom24]}>
                   <Text
                     style={[
                       Styles.fontSize18,
                       Styles.lineHeight22,
                       Styles.colorBlack,
                       Styles.poppinsMedium,
-                      Styles.paddingBottom14,
+                      Styles.marginBottom14,
                     ]}
                   >
                     {item.name}
@@ -479,9 +398,10 @@ const BlogDetail: React.FC<BlogDetailRouteProps> = () => {
                   <Text
                     style={[
                       Styles.fontSize12,
-                      Styles.lineHeight18,
+                      Styles.lineHeight16,
                       Styles.colorTextGrey,
                       Styles.poppinsRegular,
+                      Styles.textAlignLeft,
                     ]}
                   >
                     {item.content}
@@ -500,6 +420,7 @@ const BlogDetail: React.FC<BlogDetailRouteProps> = () => {
               Styles.borderColorAntiFlashWhite,
               Styles.borderRadius16,
               Styles.padding16,
+              Styles.backgroundColorAntiFlashWhite2,
             ]}
           >
             <Text
@@ -682,7 +603,7 @@ const BlogDetail: React.FC<BlogDetailRouteProps> = () => {
                 keyboardType={'default'}
                 returnKeyType={'done'}
                 allowFontScaling={false}
-                autoFocus={true}
+                autoFocus={false}
                 onFocus={() => _onFocusAnimation(email)}
                 onBlur={() => _onBlur()}
                 onSubmitEditing={() => emailRef.current?.focus()}

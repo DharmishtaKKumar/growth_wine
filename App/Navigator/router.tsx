@@ -227,15 +227,6 @@ function SignUpStack() {
         }}
       />
       <Stack.Screen
-        name="Tabs"
-        component={Tabs}
-        options={{
-          headerShown: false,
-          gestureEnabled: true,
-          ...TransitionPresets.SlideFromRightIOS,
-        }}
-      />
-      <Stack.Screen
         name="signup-verify-otp"
         component={SignUpVerifyOtp}
         options={{
@@ -339,14 +330,14 @@ function SignIn() {
           ...TransitionPresets.SlideFromLeftIOS,
         }}
       />
-      <Stack.Screen
+      {/* <Stack.Screen
         name="tabs"
         component={Tabs}
         options={{
           headerShown: false,
           ...TransitionPresets.ModalSlideFromBottomIOS,
         }}
-      />
+      /> */}
       <Stack.Screen
         name="home"
         component={Home}
@@ -363,7 +354,6 @@ function SignIn() {
           ...TransitionPresets.ModalSlideFromBottomIOS,
         }}
       />
-      <Stack.Screen name="basket-list" component={BasketList} />
       <Stack.Screen
         name="goal-detail"
         component={GoalDetail}

@@ -3,6 +3,7 @@ const Images = {
   textLogo: require('./growthvine.png'),
   google_logo: require('./google_logo.png'),
   finger_print: require('./fingerprint-bg.png'),
+  basket_detail_bg: require('./basket-detail-bg.png'),
   onboarding_bg1: require('./onboarding-bg1.png'),
   onboarding_bg2: require('./onboarding-bg2.png'),
   onboarding_bg3: require('./onboarding-bg3.png'),

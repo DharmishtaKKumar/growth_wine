@@ -168,7 +168,7 @@ const BasketDetail: React.FC<BasketDetailRouteProps> = (props: BasketDetailRoute
     <SafeAreaView style={[Styles.flexGrowOne, { backgroundColor: '#0F0F0F' }]} edges={['top']}>
       <View style={[Styles.flexOne]}>
         <Statusbar type={3} />
-        <ImageBackground source={Images.finger_print} style={[Styles.Width360, Styles.flexOne]}>
+        <ImageBackground source={Images.basket_detail_bg} style={[Styles.Width360, Styles.flexOne]}>
           <ScrollView
             ref={scrollRef}
             style={[Styles.flexOne]}
@@ -260,7 +260,7 @@ const BasketDetail: React.FC<BasketDetailRouteProps> = (props: BasketDetailRoute
                         Styles.poppinsSemiBold,
                         Styles.fontSize16,
                         Styles.lineHeight20,
-                        Styles.colorGreen,
+                        Styles.colorSuccessGreen,
                         Styles.marginTop2,
                       ]}
                     >
@@ -288,13 +288,13 @@ const BasketDetail: React.FC<BasketDetailRouteProps> = (props: BasketDetailRoute
                         Styles.marginTop2,
                       ]}
                     >
-                      ₹7,800
+                      <Text style={[Styles.interSemiBold]}>₹</Text>7,800
                     </Text>
                   </View>
                 </View>
               </View>
               <View style={[Styles.marginTop8]}>
-                <BasketChip data={data.properties} />
+                <BasketChip data={data.properties} type={1} />
               </View>
             </View>
             <View
@@ -380,7 +380,7 @@ const BasketDetail: React.FC<BasketDetailRouteProps> = (props: BasketDetailRoute
                     loading={false}
                     isDisabled={false}
                     card={false}
-                    label="Sip"
+                    label="SIP"
                     onPress={_handleSip}
                   />
                 </View>

@@ -369,7 +369,7 @@ const GoalBasketDetail: React.FC = () => {
           >
             <View style={[Styles.flexOne, Styles.borderRadius16, { overflow: 'hidden' }]}>
               <ImageBackground
-                source={Images.screen_background}
+                source={Images.finger_print_banner}
                 style={[Styles.flexOne, Styles.borderRadius16]}
                 resizeMode="cover"
               >
@@ -422,7 +422,7 @@ const GoalBasketDetail: React.FC = () => {
                         title="Min. investment"
                         rupeeIcon={true}
                         is_image={false}
-                        value="7,800%"
+                        value="7,800"
                         wrapperStyle={Styles.alignItemsFlexEnd}
                         type={2}
                       />

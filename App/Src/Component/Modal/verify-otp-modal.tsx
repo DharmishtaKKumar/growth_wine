@@ -212,7 +212,7 @@ const VerifyOtpModal: React.FC<VerifyOTPModalProps> = (props: VerifyOTPModalProp
               >
                 Didn’t get code yet?
               </Text>
-              <TouchableOpacity activeOpacity={0.8} style={[Styles.marginLeft4]}>
+              <TouchableOpacity activeOpacity={0.6} style={[Styles.marginLeft4]}>
                 <Text
                   style={[
                     Styles.poppinsMedium,

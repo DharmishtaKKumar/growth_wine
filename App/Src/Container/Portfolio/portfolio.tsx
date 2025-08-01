@@ -69,11 +69,11 @@ const PORTFOLIO_DATA = [
     id: 1,
     image: Images.portfolio_1,
     name: 'Slow & Sure',
-    type: 'Baskets',
+    type: 'Basket',
     sip_status: 'Completed',
-    invested_amount: '₹10.25 L',
-    current_amount: '₹10.32 L',
-    returns_amount: '₹1.35 K',
+    invested_amount: '10.25 L',
+    current_amount: '10.32 L',
+    returns_amount: '1.35 K',
     returns_per: '2.6%',
     xirr_per: '2.67%',
     is_external: false,
@@ -82,11 +82,11 @@ const PORTFOLIO_DATA = [
     id: 2,
     image: Images.portfolio_2,
     name: 'Big-fat wedding',
-    type: 'Goals',
+    type: 'Goal',
     sip_status: 'Processing',
-    invested_amount: '₹9.80 Cr',
-    current_amount: '₹10.32 Cr',
-    returns_amount: '₹5.10 L',
+    invested_amount: '9.80 Cr',
+    current_amount: '10.32 Cr',
+    returns_amount: '5.10 L',
     returns_per: '2.6%',
     xirr_per: '1.67%',
     is_external: false,
@@ -95,11 +95,11 @@ const PORTFOLIO_DATA = [
     id: 3,
     image: Images.fund_1,
     name: 'Aditya Birla Sun Life PSU Equity Fund',
-    type: 'Funds',
+    type: 'Fund',
     sip_status: 'Due',
-    invested_amount: '₹9.80 Cr',
-    current_amount: '₹10.32 Cr',
-    returns_amount: '₹5.10 L',
+    invested_amount: '9.80 Cr',
+    current_amount: '10.32 Cr',
+    returns_amount: '5.10 L',
     returns_per: '2.6%',
     xirr_per: '2.67%',
     is_external: true,
@@ -108,11 +108,11 @@ const PORTFOLIO_DATA = [
     id: 4,
     image: Images.fund_3,
     name: 'HDFC Flexi Cap Direct Plan Growth',
-    type: 'Funds',
+    type: 'Fund',
     sip_status: 'Completed',
-    invested_amount: '₹2.80 Cr',
-    current_amount: '₹3.23 Cr',
-    returns_amount: '₹14.50 L',
+    invested_amount: '2.80 Cr',
+    current_amount: '3.23 Cr',
+    returns_amount: '14.50 L',
     returns_per: '2.6%',
     xirr_per: '2.67%',
     is_external: false,
@@ -143,8 +143,7 @@ const Portfolio: React.FC = () => {
       setSelectedTab(id);
     }
 
-    const selectedTypeName = TAB_DATA.find((tab) => tab.id === id)?.name;
-
+    const selectedTypeName = TAB_DATA.find((tab) => tab.id === id)?.name.toLowerCase();
     let filtered = PORTFOLIO_DATA;
 
     // Apply internal/external filter
@@ -154,9 +153,11 @@ const Portfolio: React.FC = () => {
       filtered = filtered.filter((item) => item.is_external === true);
     }
 
-    // Apply type filter (if not 'All')
-    if (selectedTypeName !== 'All') {
-      filtered = filtered.filter((item) => item.type === selectedTypeName);
+    // Normalize and filter type
+    if (selectedTypeName !== 'all') {
+      filtered = filtered.filter(
+        (item) => item.type.toLowerCase() === selectedTypeName.replace(/s$/, ''),
+      );
     }
 
     setData(filtered);
@@ -204,44 +205,53 @@ const Portfolio: React.FC = () => {
           showsVerticalScrollIndicator={false}
           contentContainerStyle={[Styles.flexGrowOne]}
         >
-          <ImageBackground
-            source={Images.screen_background}
-            style={[
-              Styles.Width360,
-              Styles.borderBottomRightRadius24,
-              Styles.borderBottomLeftRadius24,
-              Styles.padding16,
-              { overflow: 'hidden' },
-            ]}
-          >
-            <View style={[Styles.marginVertical16, Styles.marginTop8]}>
-              <Text
-                style={[
-                  Styles.poppinsSemiBold,
-                  Styles.fontSize16,
-                  Styles.lineHeight20,
-                  Styles.colorWhite,
-                ]}
+          <View>
+            <LinearGradient
+              colors={['#0F0F0F', '#29164F']}
+              start={{ x: 0.9, y: 0 }}
+              end={{ x: 0.9, y: 0.9 }}
+              style={[
+                Styles.flexOne,
+                Styles.borderBottomRightRadius24,
+                Styles.borderBottomLeftRadius24,
+              ]}
+            >
+              <ImageBackground
+                source={Images.finger_print_banner}
+                style={[Styles.Width360, Styles.padding16]}
               >
-                Portfolio
-              </Text>
-            </View>
-            <View style={[Styles.marginBottom20]}>
-              <Tabs type={2} data={TABS} selectedId={selectedTabId} onSelect={_handleTabs} />
-            </View>
-            <View style={Styles.center}>
-              <HomeDashboardCard
-                currentValue="₹10.32 Cr"
-                oneDayReturn="₹5,930.50"
-                oneDayReturnPercentage="0.6%"
-                investedAmount="₹9.80 Cr"
-                returnAmount="₹5.10 L"
-                returnPercentage="1.6%"
-                xirrStatus={xirrStatus}
-                onClick={_handleXirr}
-              />
-            </View>
-          </ImageBackground>
+                <View style={[Styles.marginBottom12, Styles.marginTop24]}>
+                  <Text
+                    style={[
+                      Styles.poppinsSemiBold,
+                      Styles.fontSize16,
+                      Styles.lineHeight20,
+                      Styles.colorWhite,
+                    ]}
+                  >
+                    Portfolio
+                  </Text>
+                </View>
+                <View style={[Styles.marginBottom16]}>
+                  <Tabs type={2} data={TABS} selectedId={selectedTabId} onSelect={_handleTabs} />
+                </View>
+                <View style={[Styles.center]}>
+                  <HomeDashboardCard
+                    type={2}
+                    currentValue="10.32 Cr"
+                    oneDayReturn="5,930.50"
+                    oneDayReturnPercentage="0.6%"
+                    investedAmount="9.80 Cr"
+                    returnAmount="5.10 L"
+                    returnPercentage="1.6%"
+                    xirrStatus={xirrStatus}
+                    onClick={_handleXirr}
+                  />
+                </View>
+              </ImageBackground>
+            </LinearGradient>
+          </View>
+
           <View style={[Styles.padding16]}>
             <View style={[]}>
               <Tabs type={1} data={TAB_DATA} selectedId={selectedTab} onSelect={_handleTab} />
@@ -286,12 +296,12 @@ const Portfolio: React.FC = () => {
                         hitSlop={{ right: 10, left: 10, top: 10, bottom: 10 }}
                         onPress={() => _handlePortfolioDetail(item)}
                       >
-                        <View style={[Styles.row]}>
+                        <View style={[Styles.row, Styles.flexOne]}>
                           <Image
                             source={item.image}
                             style={[Styles.HeightWidth40, Styles.marginRight8]}
                           />
-                          <View style={[Styles.Width176, Styles.alignItemsFlexStart]}>
+                          <View style={[Styles.alignItemsFlexStart]}>
                             <Text
                               style={[
                                 Styles.poppinsMedium,
@@ -389,6 +399,7 @@ const Portfolio: React.FC = () => {
                             Styles.colorPureBlack,
                           ]}
                         >
+                          <Text style={[Styles.interMedium]}>₹</Text>
                           {item.invested_amount}
                         </Text>
                       </View>
@@ -411,6 +422,7 @@ const Portfolio: React.FC = () => {
                             Styles.colorPureBlack,
                           ]}
                         >
+                          <Text style={[Styles.interMedium]}>₹</Text>
                           {item.current_amount}
                         </Text>
                       </View>
@@ -434,6 +446,7 @@ const Portfolio: React.FC = () => {
                               Styles.colorPureBlack,
                             ]}
                           >
+                            <Text style={[Styles.interMedium]}>₹</Text>
                             {item.returns_amount}
                           </Text>
                           <View
@@ -477,7 +490,7 @@ const Portfolio: React.FC = () => {
                             Styles.poppinsMedium,
                             Styles.fontSize12,
                             Styles.lineHeight14,
-                            Styles.colorGreen,
+                            Styles.colorSuccessGreen,
                           ]}
                         >
                           {item.xirr_per}

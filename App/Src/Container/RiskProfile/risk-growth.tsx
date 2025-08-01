@@ -14,7 +14,7 @@ import { Statusbar } from '../../Component/StatusBar';
 const RiskGrowth: React.FC = () => {
   const getColor = (value: number): string => {
     if (value >= 1 && value <= 3) return COLOUR.VIVID_MALACHITE;
-    if (value >= 4 && value <= 7) return COLOUR.RIPE_MANGO;
+    if (value >= 4 && value <= 7) return '#F56200';
     return COLOUR.PERSIAN_RED;
   };
 
@@ -22,7 +22,7 @@ const RiskGrowth: React.FC = () => {
   const [showContent, setShowContent] = useState(false);
 
   useEffect(() => {
-    setSelectedValue(2);
+    setSelectedValue(4);
   }, [selectedValue]);
 
   useEffect(() => {
@@ -93,7 +93,7 @@ const RiskGrowth: React.FC = () => {
                         { color: getColor(selectedValue) },
                       ]}
                     >
-                      Very Aggressive{' '}
+                      Very Aggressive
                     </Text>
                     <Text
                       style={[
@@ -104,7 +104,7 @@ const RiskGrowth: React.FC = () => {
                         Styles.textAlignCenter,
                       ]}
                     >
-                      {`risk profile indicates you're aiming for high growth.`}
+                      {` risk profile indicates you're aiming for high growth.`}
                     </Text>
                   </Text>
                 </View>
@@ -112,7 +112,7 @@ const RiskGrowth: React.FC = () => {
             )}
 
             <View style={{ position: 'absolute', top: CONSTANTS.Height / 3 }}>
-              <AnimatedPyramidBarGraph targetValue={2} />
+              <AnimatedPyramidBarGraph targetValue={8} />
             </View>
           </ScrollView>
         </View>

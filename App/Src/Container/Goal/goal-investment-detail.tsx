@@ -85,8 +85,10 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
     // if (status == true) {
     if (type == 1) {
       setHighGrowthSelected((prev) => !prev);
+      setBalancedEdgeSelected(false);
     } else {
       setBalancedEdgeSelected((prev) => !prev);
+      setHighGrowthSelected(false);
     }
 
     console.log('select card');
@@ -151,7 +153,7 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
         showsVerticalScrollIndicator={false}
       >
         {/* status bar */}
-        <Statusbar type={3} />
+        <Statusbar type={1} />
 
         {/* navigation bar */}
         <View style={[Styles.paddingTop12, Styles.paddingBottom4, Styles.paddingHorizontal16]}>
@@ -591,7 +593,7 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
         </View>
       </ScrollView>
 
-      <View style={[Styles.paddingHorizontal16, Styles.backgroundColorWhite]}>
+      <View style={[Styles.backgroundColorWhite, Styles.margin16]}>
         <PrimaryButton
           label="Continue"
           type={1}

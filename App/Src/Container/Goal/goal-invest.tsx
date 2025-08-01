@@ -152,10 +152,10 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
   const [goalData, setGoalData] = useState<any>(props.route.params?.goal_detail);
   const [selectedTabId, setSelectedTabId] = useState<number>(1);
   const [activeSections, setActiveSections] = useState<any>([]);
-  const [sipAmount, setSIPAmount] = useState<number>(8990);
+  const [sipAmount, setSIPAmount] = useState<number | null>(null);
   const [sipAmountError, setSipAmountError] = useState<string>('');
-  const [lumpsumAmount, setLumpsumAmount] = useState<number>(50000);
-  const [LumpsumError, setLumpsumAmountError] = useState<string>('');
+  const [lumpsumAmount, setLumpsumAmount] = useState<number | null>(null);
+  const [lumpsumError, setLumpsumAmountError] = useState<string>('');
   const [focusId, setFocusId] = useState<string>('');
   const [tenureSlider, setTenureSlider] = useState<{ min: number; max: number }>({
     min: 1,
@@ -236,13 +236,17 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
   //Function to validate
   const _validation = () => {
     if (selectedTabId == 1) {
-      if (sipAmount.length == 0) {
+      if (sipAmount <= 0) {
         setSipAmountError('Please enter the SIP amount');
+        sipAmountRef.current?.focus();
+        return false;
+      } else if (sipAmount < 500) {
+        setSipAmountError('Min SIP amount is ₹500');
         sipAmountRef.current?.focus();
         return false;
       }
     } else {
-      if (lumpsumAmount.length == 0) {
+      if (lumpsumAmount <= 0) {
         setLumpsumAmountError('Please enter the Lumpsum amount');
         lumpsumAmountRef.current?.focus();
         return false;
@@ -468,7 +472,7 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
           <View>
             <Slider
               min={5}
-              max={45}
+              max={100}
               values={[percentageValue]}
               valueType={'number'}
               step={1}
@@ -545,26 +549,18 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
 
         <LinearGradient
           colors={['#0F0F0F', '#572FA4']}
-          start={{ x: 0.9, y: 0 }}
+          start={{ x: 0.9, y: 0.2 }}
           end={{ x: 0.9, y: 0.9 }}
           style={[Styles.borderRadius16, Styles.flexOne, Styles.marginTop16, Styles.marginBottom8]}
         >
           <View style={[Styles.flexOne, Styles.borderRadius16, { overflow: 'hidden' }]}>
             <ImageBackground
-              source={Images.screen_background}
+              source={Images.finger_print_banner}
               style={[Styles.flexOne, Styles.borderRadius16]}
               resizeMode="cover"
             >
-              <View
-                style={[
-                  Styles.paddingVertical16,
-                  Styles.row,
-                  Styles.spaceBetween,
-                  Styles.alignItemsCenter,
-                  Styles.paddingLeft16,
-                ]}
-              >
-                <View style={[Styles.Width195]}>
+              <View style={[Styles.row, Styles.spaceBetween, Styles.paddingLeft16]}>
+                <View style={[Styles.Width195, Styles.paddingVertical20]}>
                   <Text
                     style={[
                       Styles.fontSize14,
@@ -618,7 +614,15 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
                     </Text>
                   </View>
                 </View>
-                <Image source={goalData.icon} style={[Styles.Height74, Styles.Width100]} />
+                <Image
+                  source={goalData.icon}
+                  style={[
+                    Styles.Height74,
+                    Styles.Width100,
+                    Styles.alignSelfFlexEnd,
+                    Styles.resizeModeContain,
+                  ]}
+                />
               </View>
             </ImageBackground>
           </View>
@@ -671,9 +675,10 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
             {selectedTabId == 1 ? (
               <AmountInput
                 id="sipAmount"
+                type={3}
                 label={'Investment amount'}
                 value={_formatToRupees(sipAmount)}
-                placeHolder="0"
+                placeHolder="Enter amount here"
                 autoCapitalize="none"
                 focusId={focusId}
                 isMandatory={true}
@@ -697,7 +702,7 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
                 id="lumpsumAmount"
                 label={'Investment amount'}
                 value={_formatToRupees(lumpsumAmount)}
-                placeHolder="0"
+                placeHolder="Enter amount here"
                 autoCapitalize="none"
                 focusId={focusId}
                 isMandatory={true}
@@ -706,7 +711,7 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
                 returnKeyType="done"
                 secureTextEntry={false}
                 maxLength={15}
-                error={LumpsumError}
+                error={lumpsumError}
                 onFocus={() => _onFocusAnimation('phone')}
                 onBlur={() => _onBlurAnimation()}
                 onSubmitEditing={() => lumpsumAmountRef.current?.focus()}
@@ -773,11 +778,11 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
           <View style={[Styles.paddingTop12, Styles.marginBottom8, Styles.paddingHorizontal16]}>
             <View style={[Styles.row]}>
               <View style={[Styles.flexOne]}>
-                <SipDetail title="First installment" value="Today" />
+                <SipDetail title="First instalment" value="Today" />
               </View>
               <View style={[Styles.flexOne, Styles.row]}>
                 {/* <SipDetail title="Today" value="03rd of every month" /> */}
-                <SipDetail title="Sip date" value={`${sipDay}${suffixes} of every month`} />
+                <SipDetail title="SIP date" value={`${sipDay}${suffixes} of every month`} />
                 <TouchableOpacity activeOpacity={0.7} onPress={() => _handleEdit()}>
                   <Text
                     style={[

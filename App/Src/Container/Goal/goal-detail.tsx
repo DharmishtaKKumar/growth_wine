@@ -75,7 +75,7 @@ const GoalDetail: React.FC<GoalDetailRouteProps> = (props: GoalDetailRouteProps)
     max: 49,
   });
   const [isToggleYes, isSetToggleYes] = useState<boolean>(true);
-  const [isCheckBox, setIsCheckBox] = useState<boolean>(true);
+  const [isCheckBox, setIsCheckBox] = useState<boolean>(false);
   const [calculateModalStatus, setCalculateModalStatus] = useState<boolean>(false);
 
   useEffect(() => {
@@ -115,7 +115,7 @@ const GoalDetail: React.FC<GoalDetailRouteProps> = (props: GoalDetailRouteProps)
   const toggle = () => {
     isSetToggleYes((prev) => !prev);
     Animated.timing(translateX, {
-      toValue: isToggleYes ? 19 : 1, // Adjust according to width
+      toValue: isToggleYes ? scaleWidth(16) : scaleWidth(0.4), // Adjust according to width
       duration: 250,
       useNativeDriver: true,
     }).start();
@@ -128,7 +128,6 @@ const GoalDetail: React.FC<GoalDetailRouteProps> = (props: GoalDetailRouteProps)
   // Function - close biometric modal
   const _handleCloseModal = () => {
     setCalculateModalStatus(false);
-    navigation.navigate('goal-investment-detail', { goal_data: goalData });
   };
 
   //Function to validate
@@ -155,6 +154,10 @@ const GoalDetail: React.FC<GoalDetailRouteProps> = (props: GoalDetailRouteProps)
     const is_valid = _validation();
     if (is_valid == true) {
       setCalculateModalStatus(true);
+      setTimeout(() => {
+        setCalculateModalStatus(false);
+        navigation.navigate('goal-investment-detail', { goal_data: goalData });
+      }, 2000);
     }
   };
 
@@ -252,7 +255,7 @@ const GoalDetail: React.FC<GoalDetailRouteProps> = (props: GoalDetailRouteProps)
               inputRef={amountRef}
               returnKeyType="done"
               secureTextEntry={false}
-              maxLength={10}
+              maxLength={14}
               error={amountError}
               onFocus={() => _onFocusAnimation('phone')}
               onBlur={() => _onBlurAnimation()}
@@ -298,7 +301,7 @@ const GoalDetail: React.FC<GoalDetailRouteProps> = (props: GoalDetailRouteProps)
                   Styles.Width32,
                   Styles.Height16,
                   Styles.borderRadius20,
-                  Styles.paddingVertical1,
+                  Styles.padding1,
                   isToggleYes == true ? Styles.backgroundColorGrey : Styles.backgroundPrimaryColor,
                 ]}
               >
@@ -313,6 +316,7 @@ const GoalDetail: React.FC<GoalDetailRouteProps> = (props: GoalDetailRouteProps)
                 />
               </View>
             </TouchableWithoutFeedback>
+            {/* <Image source={isToggleYes == true ? Images.switch_off : Images.switch_on} style={[Styles.Height16, Styles.Width32]}/> */}
           </View>
 
           {isToggleYes != true && (

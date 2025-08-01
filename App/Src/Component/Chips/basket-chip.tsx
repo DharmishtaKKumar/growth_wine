@@ -20,6 +20,7 @@ type ChipItem = {
 
 // Props type
 type BasketChipProps = {
+  type: number;
   data: ChipItem[];
 };
 
@@ -50,7 +51,8 @@ const BasketChip: React.FC<BasketChipProps> = (props: BasketChipProps) => {
               <View
                 style={[
                   //Styles.flexOne,
-                  Styles.backgroundColorWhite,
+                  // Styles.backgroundColorWhite,
+                  props.type == 1 ? Styles.backgroundDarkPurple : Styles.backgroundColorWhite,
                   Styles.borderRadius48,
                   Styles.paddingHorizontal6,
                   Styles.paddingVertical2,
@@ -61,7 +63,8 @@ const BasketChip: React.FC<BasketChipProps> = (props: BasketChipProps) => {
                     Styles.fontSize10,
                     Styles.lineHeight12,
                     Styles.poppinsRegular,
-                    Styles.colorBlack,
+
+                    props.type == 1 ? Styles.colorWhite : Styles.colorBlack,
                   ]}
                 >
                   {item.name}

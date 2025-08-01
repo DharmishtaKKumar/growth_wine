@@ -175,7 +175,7 @@ const BasketList: React.FC = () => {
           showsVerticalScrollIndicator={false}
           contentContainerStyle={[Styles.flexGrowOne]}
         >
-          <CustomNavBar type={1} navigationEnabled={false} title="Invest in basket" />
+          <CustomNavBar type={1} navigationEnabled={false} title="Invest in baskets" />
           {/* <BasketCard /> */}
           <FlatList
             data={BASKET_LIST}
