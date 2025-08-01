@@ -5,6 +5,7 @@ import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
 
 type HomeDashboardProp = {
+  type: number;
   currentValue: string;
   oneDayReturn: string;
   oneDayReturnPercentage: string;
@@ -196,8 +197,8 @@ const HomeDashboardCard: React.FC<HomeDashboardProp> = (props: HomeDashboardProp
               style={[
                 Styles.poppinsMedium,
                 Styles.colorGreen,
-                Styles.fontSize14,
-                Styles.lineHeight20,
+                props.type == 1 ? Styles.fontSize14 : Styles.fontSize12,
+                props.type == 1 ? Styles.lineHeight20 : Styles.lineHeight12,
               ]}
             >
               {props.returnPercentage}

@@ -109,7 +109,7 @@ const EditSipModal: React.FC<SetEditSipProp> = (props: SetEditSipProp) => {
             ]}
           >
             <View style={[Styles.row, Styles.spaceBetween, Styles.center]}>
-              <View style={[Styles.paddingLeft12, Styles.paddingVertical16]}>
+              <View style={[Styles.paddingLeft12, Styles.paddingVertical16, Styles.center]}>
                 <Image
                   source={Images.house}
                   style={[
@@ -117,8 +117,8 @@ const EditSipModal: React.FC<SetEditSipProp> = (props: SetEditSipProp) => {
                     Styles.Width40,
                     Styles.borderRadius106,
                     Styles.backgroundColorWhite,
+                    Styles.resizeModeContain,
                   ]}
-                  resizeMode="contain"
                 />
               </View>
               <View style={[Styles.flexOne, Styles.marginLeft8, Styles.paddingVertical16]}>

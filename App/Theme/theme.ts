@@ -86,6 +86,13 @@ export default StyleSheet.create({
   positionAbsolute: {
     position: 'absolute',
   },
+  positionAbsoluteFull: {
+    position: 'absolute',
+    top: 0,
+    bottom: 0,
+    left: 0,
+    right: 0,
+  },
   positionAbsoluteBottom: {
     position: 'absolute',
     bottom: 0,
@@ -417,6 +424,9 @@ export default StyleSheet.create({
   marginBottom12: {
     marginBottom: scaleWidth(12),
   },
+  marginBottom14: {
+    marginBottom: scaleWidth(14),
+  },
   marginBottom16: {
     marginBottom: scaleWidth(16),
   },
@@ -615,6 +625,9 @@ export default StyleSheet.create({
   },
 
   // padding
+  padding1: {
+    padding: scaleWidth(1),
+  },
   padding4: {
     padding: 4,
   },
@@ -1602,6 +1615,9 @@ export default StyleSheet.create({
   },
   backgroundColorIvoryBlue: {
     backgroundColor: '#F4F4F4',
+  },
+  backgroundColorAntiFlashWhite2: {
+    backgroundColor: COLOUR.ANTI_FLASH_WHITE2,
   },
   backgroundColorLightWhite: {
     backgroundColor: COLOUR.LIGHT_WHITE,

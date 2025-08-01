@@ -136,9 +136,9 @@ const BasketInvest: React.FC<BasketRouteProps> = (props: BasketRouteProps) => {
 
   // useState variables
   const [selectedTabId, setSelectedTabId] = useState<number>(1);
-  const [sipAmount, setSIPAmount] = useState<number>(500);
+  const [sipAmount, setSIPAmount] = useState<number | null>(null);
   const [sipAmountError, setSipAmountError] = useState<string>('');
-  const [lumpsumAmount, setLumpsumAmount] = useState<number>(50000);
+  const [lumpsumAmount, setLumpsumAmount] = useState<number | null>(null);
   const [LumpsumError, setLumpsumAmountError] = useState<string>('');
   const [focusId, setFocusId] = useState<string>('');
   const [data, setData] = useState<any>(props.route.params?.data);
@@ -386,7 +386,7 @@ const BasketInvest: React.FC<BasketRouteProps> = (props: BasketRouteProps) => {
               ]}
             >
               {' '}
-              {isSlider != true ? '(%)' : '(₹)'}
+              {isSlider == true ? '(%)' : '(₹)'}
             </Text>
           </Text>
           <TouchableOpacity activeOpacity={0.7} onPress={() => _handleUpsideDownArrow()}>
@@ -547,7 +547,7 @@ const BasketInvest: React.FC<BasketRouteProps> = (props: BasketRouteProps) => {
                   id="sipAmount"
                   label={'Investment amount'}
                   value={_formatToRupees(sipAmount)}
-                  placeHolder="0"
+                  placeHolder="Enter amount here"
                   autoCapitalize="none"
                   focusId={focusId}
                   isMandatory={true}
@@ -559,6 +559,7 @@ const BasketInvest: React.FC<BasketRouteProps> = (props: BasketRouteProps) => {
                   error={sipAmountError}
                   onFocus={() => _onFocusAnimation('phone')}
                   onBlur={() => _onBlurAnimation()}
+                  minSip={'Min SIP ₹500'}
                   onSubmitEditing={() => sipAmountRef.current?.focus()}
                   onChangeText={(val: string) => {
                     setSIPAmount(Number(val));
@@ -571,7 +572,7 @@ const BasketInvest: React.FC<BasketRouteProps> = (props: BasketRouteProps) => {
                   id="lumpsumAmount"
                   label={'Investment amount'}
                   value={_formatToRupees(lumpsumAmount)}
-                  placeHolder="0"
+                  placeHolder="Enter amount here"
                   autoCapitalize="none"
                   focusId={focusId}
                   isMandatory={true}
@@ -649,10 +650,10 @@ const BasketInvest: React.FC<BasketRouteProps> = (props: BasketRouteProps) => {
             <View style={[Styles.paddingTop12, Styles.marginBottom8, Styles.paddingHorizontal16]}>
               <View style={[Styles.row]}>
                 <View style={[Styles.flexOne]}>
-                  <SipDetail title="First installment" value="Today" />
+                  <SipDetail title="First instalment" value="Today" />
                 </View>
                 <View style={[Styles.flexOne, Styles.row]}>
-                  <SipDetail title="Sip date" value={`${sipDay}${suffixes} of every month`} />
+                  <SipDetail title="SIP date" value={`${sipDay}${suffixes} of every month`} />
                   <TouchableOpacity activeOpacity={0.7} onPress={() => _handleEdit()}>
                     <Text
                       style={[
@@ -672,7 +673,7 @@ const BasketInvest: React.FC<BasketRouteProps> = (props: BasketRouteProps) => {
 
           <View style={[Styles.paddingHorizontal16, Styles.marginVertical12]}>
             <PrimaryButton
-              label={selectedTabId == 1 ? 'Create SIP' : 'Continue'}
+              label={'Continue'}
               type={1}
               isDisabled={false}
               loading={false}

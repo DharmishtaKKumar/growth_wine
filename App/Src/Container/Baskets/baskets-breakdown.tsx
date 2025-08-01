@@ -25,21 +25,21 @@ const BASKETS = [
     id: 1,
     name: 'Parag Parikh Flexi Cap Fund Direct Growth',
     image: Images.fund_2,
-    amount: '₹4,500',
+    amount: '4,500',
     quantity: '2',
   },
   {
     id: 2,
     name: 'UTI Nifty200 Momentum 30 Index Fund Direct Growth',
     image: Images.portfolio_2,
-    amount: '₹500',
+    amount: '500',
     quantity: '4',
   },
   {
     id: 3,
     name: 'Zerodha Nifty 1D Rate Liquid ETF',
     image: Images.fund_3,
-    amount: '₹500',
+    amount: '500',
     quantity: '1',
   },
 ];
@@ -175,7 +175,7 @@ const BasketsBreakdown: React.FC<BasketBreakdownRouteProp> = (props: BasketBreak
                   Investment amount{' '}
                   <Text
                     style={[
-                      Styles.poppinsMedium,
+                      Styles.interMedium,
                       Styles.fontSize14,
                       Styles.lineHeight18,
                       Styles.marginLeft4,
@@ -198,7 +198,7 @@ const BasketsBreakdown: React.FC<BasketBreakdownRouteProp> = (props: BasketBreak
             Styles.paddingVertical2,
           ]}
         >
-          Basket Breadown
+          Basket breadown
         </Text>
 
         <View style={[Styles.alignSelfCenter, Styles.marginTop8]}>
@@ -263,6 +263,7 @@ const BasketsBreakdown: React.FC<BasketBreakdownRouteProp> = (props: BasketBreak
                           Styles.paddingVertical2,
                         ]}
                       >
+                        <Text style={[Styles.interSemiBold]}>₹</Text>
                         {item.amount}
                       </Text>
                     </View>
@@ -288,7 +289,7 @@ const BasketsBreakdown: React.FC<BasketBreakdownRouteProp> = (props: BasketBreak
       <View style={[Styles.margin16]}>
         <PrimaryButton
           type={1}
-          label="Pay Now"
+          label="Pay now"
           loading={false}
           isDisabled={false}
           card={false}

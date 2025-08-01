@@ -126,6 +126,7 @@ const InvestGoalCard: React.FC<InvestGoalData> = (props: InvestGoalData) => {
                     </Text>
                   </Text>
                 </View>
+
                 <Image
                   source={props.icon}
                   style={[
@@ -134,6 +135,8 @@ const InvestGoalCard: React.FC<InvestGoalData> = (props: InvestGoalData) => {
                     Styles.Width156,
                     props.recommended == true ? Styles.marginTop26 : Styles.marginTop48,
                     Styles.borderBottomRightRadius16,
+                    Styles.borderBottomLeftRadius16,
+                    Styles.resizeModeContain,
                   ]}
                 />
               </View>

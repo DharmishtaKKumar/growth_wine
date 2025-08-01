@@ -27,6 +27,7 @@ import { useNavigation } from '@react-navigation/native';
 import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
 import COLOUR from '../../../Theme/colors';
+import LinearGradient from 'react-native-linear-gradient';
 
 const BLOG_DATA = [
   {
@@ -198,60 +199,67 @@ const Blogs: React.FC = () => {
             { overflow: 'hidden' },
           ]}
         >
-          <View
-            style={[
-              Styles.positionAbsoluteBottom,
-              Styles.paddingHorizontal12,
-              Styles.paddingBottom12,
-            ]}
+          <LinearGradient
+            colors={['#00000000', '#000000']}
+            start={{ x: 0.85, y: 0.3 }}
+            end={{ x: 1, y: 1 }}
+            style={[Styles.Height254, Styles.Width254, Styles.borderRadius16]}
           >
-            <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginBottom8]}>
-              <Image
-                source={Images.blog_icon_image}
-                style={[Styles.Height18, Styles.Width18, Styles.marginRight4]}
-              />
-              <Text
-                style={[
-                  Styles.fontSize10,
-                  Styles.lineHeight14,
-                  Styles.poppinsRegular,
-                  Styles.colorWhite,
-                ]}
-              >
-                {name}
-              </Text>
-              <View
-                style={[
-                  Styles.Height6,
-                  Styles.Width6,
-                  Styles.backgroundColorWhite,
-                  Styles.borderRadius16,
-                  Styles.marginHorizontal4,
-                ]}
-              />
-              <Text
-                style={[
-                  Styles.fontSize10,
-                  Styles.lineHeight14,
-                  Styles.poppinsRegular,
-                  Styles.colorWhite,
-                ]}
-              >
-                {date}
-              </Text>
-            </View>
-
-            <Text
+            <View
               style={[
-                Styles.fontSize14,
-                Styles.lineHeight18,
-                Styles.colorWhite,
-                Styles.poppinsSemiBold,
+                Styles.positionAbsoluteBottom,
+                Styles.paddingHorizontal12,
+                Styles.paddingBottom12,
               ]}
             >
-              {content}
-            </Text>
-          </View>
+              <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginBottom8]}>
+                <Image
+                  source={Images.blog_icon_image}
+                  style={[Styles.Height18, Styles.Width18, Styles.marginRight4]}
+                />
+                <Text
+                  style={[
+                    Styles.fontSize10,
+                    Styles.lineHeight14,
+                    Styles.poppinsRegular,
+                    Styles.colorWhite,
+                  ]}
+                >
+                  {name}
+                </Text>
+                <View
+                  style={[
+                    Styles.Height6,
+                    Styles.Width6,
+                    Styles.backgroundColorWhite,
+                    Styles.borderRadius16,
+                    Styles.marginHorizontal4,
+                  ]}
+                />
+                <Text
+                  style={[
+                    Styles.fontSize10,
+                    Styles.lineHeight14,
+                    Styles.poppinsRegular,
+                    Styles.colorWhite,
+                  ]}
+                >
+                  {date}
+                </Text>
+              </View>
+
+              <Text
+                style={[
+                  Styles.fontSize14,
+                  Styles.lineHeight18,
+                  Styles.colorWhite,
+                  Styles.poppinsSemiBold,
+                ]}
+              >
+                {content}
+              </Text>
+            </View>
+          </LinearGradient>
         </ImageBackground>
         {recommended == true && (
           <View>
@@ -259,10 +267,10 @@ const Blogs: React.FC = () => {
               style={[
                 { alignSelf: 'flex-end' },
                 Styles.marginRight70,
-                Styles.Width30,
+                Styles.Width20,
                 Styles.marginTopMinus260,
                 Styles.borderTopLeftRadius14,
-                Styles.Height8,
+                Styles.Height6,
                 Styles.backgroundColorYellowRed,
               ]}
             />

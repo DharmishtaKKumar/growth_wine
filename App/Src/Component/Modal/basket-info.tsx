@@ -73,6 +73,8 @@ const BasketInfoModal: React.FC<SetBasketInfoProp> = (props: SetBasketInfoProp) 
                 Styles.lineHeight22,
                 Styles.poppinsRegular,
                 Styles.colorBlack,
+                Styles.textAlignLeft,
+                Styles.paddingRight8,
               ]}
             >
               This basket is curated to match your investment style, time horizon, and life goal. It
@@ -80,7 +82,7 @@ const BasketInfoModal: React.FC<SetBasketInfoProp> = (props: SetBasketInfoProp) 
               home, planning a wedding, or saving for the future.
             </Text>
 
-            <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginTop10]}>
+            <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginTop8]}>
               <Icon
                 name={'selected'}
                 size={scaleWidth(16)}

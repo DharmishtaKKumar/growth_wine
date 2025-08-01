@@ -180,7 +180,8 @@ module.exports = {
           'I’m',
           'gmail',
           'Mpin',
-          'You’ll'
+          'You’ll',
+          'instalment'
         ],
         skipIfMatch: ['^[-\\w]+/[-\\w.]+$', '^http://[^s]*'],
         minLength: 3,

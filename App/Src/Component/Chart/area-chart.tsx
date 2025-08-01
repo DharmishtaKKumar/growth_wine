@@ -26,10 +26,10 @@ const niftyData = [
   { value: 7700 },
   { value: 8000 },
   { value: 8000 },
-  { value: 9000 },
+  { value: 5000 },
   { value: 5020 },
   { value: 6000 },
-  { value: 8000 },
+  { value: 7000 },
 ];
 
 const DualLineChart: React.FC = () => {
@@ -61,8 +61,8 @@ const DualLineChart: React.FC = () => {
               Styles.colorBlack,
             ]}
           >
-            Growthvine portfolio{' '}
-            <Text style={[Styles.colorGreen, Styles.poppinsSemiBold]}>₹13,233.50</Text>
+            Growthvine portfolio <Text style={[Styles.interMedium]}>₹</Text>
+            <Text style={[Styles.colorSuccessGreen, Styles.poppinsSemiBold]}>13,233.50</Text>
           </Text>
         </View>
         <View style={[Styles.rowCenter]}>
@@ -82,7 +82,8 @@ const DualLineChart: React.FC = () => {
               Styles.colorBlack,
             ]}
           >
-            Nifty 50 <Text style={[Styles.poppinsSemiBold]}>₹10,900</Text>
+            Nifty 50 <Text style={[Styles.interMedium]}>₹</Text>
+            <Text style={[Styles.poppinsSemiBold]}>10,900</Text>
           </Text>
         </View>
       </View>
@@ -94,17 +95,17 @@ const DualLineChart: React.FC = () => {
         curved
         color={COLORS.PRIMARY}
         color2={COLORS.MACARONI}
-        startFillColor="#ded5f33b"
+        startFillColor="#7940E733"
         endFillColor="#fff"
-        startOpacity={0.5}
+        startOpacity={0.3}
+        endOpacity={0}
         width={scaleWidth(328)}
         height={scaleWidth(180)}
         horizontalRulesStyle={{ padding: 30 }}
-        endOpacity={0.1}
-        startFillColor2="#FDBA74"
-        endFillColor2="#FDBA74"
-        startOpacity2={0.3}
-        endOpacity2={0.1}
+        // startFillColor2="#FDBA74"
+        // endFillColor2="#FDBA74"
+        startOpacity2={0}
+        endOpacity2={0}
         dataPointsColor={COLORS.PRIMARY}
         dataPointsColor2={COLORS.MACARONI}
         //width={portfolioData.length * 55} // or your spacing * data.length
@@ -137,9 +138,9 @@ const DualLineChart: React.FC = () => {
         pointerConfig={{
           pointerStripHeight: scaleWidth(180),
           pointerStripColor: '#04B488',
-          pointerStripWidth: 2,
+          pointerStripWidth: 1,
           pointerColor: '#7C3AED',
-          radius: 6,
+          radius: scaleWidth(5),
           pointer1Color: COLORS.PRIMARY,
           pointer2Color: COLORS.MACARONI,
           pointerLabelWidth: scaleWidth(100),
@@ -191,7 +192,8 @@ const DualLineChart: React.FC = () => {
                   }}
                 >
                   <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.colorBlack]}>
-                    ₹{item1?.value ?? '--'}
+                    <Text style={[Styles.interRegular]}>₹</Text>
+                    {item1?.value ?? '--'}
                   </Text>
                 </View>
 
@@ -213,7 +215,8 @@ const DualLineChart: React.FC = () => {
                   }}
                 >
                   <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.colorBlack]}>
-                    ₹{item2?.value ?? '--'}
+                    <Text style={[Styles.interRegular]}>₹</Text>
+                    {item2?.value ?? '--'}
                   </Text>
                 </View>
               </View>

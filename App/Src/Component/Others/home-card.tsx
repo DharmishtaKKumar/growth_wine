@@ -153,6 +153,7 @@ const HomeCard: React.FC<HomeCardProps> = (props: HomeCardProps) => {
 
         <View style={[Styles.padding16, Styles.center, { marginTop: -30 }, Styles.marginBottom8]}>
           <HomeDashboardCard
+            type={1}
             currentValue={dashboardData.current_amount}
             oneDayReturn={dashboardData.one_day_returns_amount}
             oneDayReturnPercentage={dashboardData.one_day_returns_per}

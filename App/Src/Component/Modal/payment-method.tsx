@@ -103,7 +103,8 @@ const PaymentMethodModal: React.FC<SetPaymentProp> = (props: SetPaymentProp) => 
               Styles.borderWidth1,
               Styles.borderColorLightishPurple,
               Styles.borderRadius16,
-              Styles.padding8,
+              Styles.paddingVertical8,
+              Styles.paddingHorizontal4,
             ]}
           >
             <View>
@@ -113,7 +114,12 @@ const PaymentMethodModal: React.FC<SetPaymentProp> = (props: SetPaymentProp) => 
                     <TouchableOpacity
                       activeOpacity={0.8}
                       onPress={() => _handleSelectPayment(item.id)}
-                      style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter]}
+                      style={[
+                        Styles.row,
+                        Styles.spaceBetween,
+                        Styles.alignItemsCenter,
+                        Styles.marginHorizontal4,
+                      ]}
                     >
                       <View style={[Styles.row, Styles.alignItemsCenter]}>
                         <Image
@@ -136,10 +142,7 @@ const PaymentMethodModal: React.FC<SetPaymentProp> = (props: SetPaymentProp) => 
                           {item.name}
                         </Text>
                       </View>
-                      <TouchableOpacity
-                        activeOpacity={0.7}
-                        onPress={() => _handleSelectPayment(item.id)}
-                      >
+                      <View>
                         <Icon
                           name={
                             selectedPaymentId == item.id ? 'selected-circle' : 'unselected-radio'
@@ -149,14 +152,14 @@ const PaymentMethodModal: React.FC<SetPaymentProp> = (props: SetPaymentProp) => 
                             selectedPaymentId == item.id ? COLOUR.PRIMARY : COLOUR.LIGHT_GREYISH
                           }
                         />
-                      </TouchableOpacity>
+                      </View>
                     </TouchableOpacity>
                     {index != PAYMENT_METHOD.length - 1 && (
                       <View
                         style={[
                           Styles.Height1,
                           Styles.paddingHorizontal16,
-                          Styles.backgroundColorWhite,
+                          Styles.backgroundColorLightPurple,
                           Styles.borderTopLeftRadius2,
                           Styles.borderTopRightRadius2,
                           Styles.marginVertical8,

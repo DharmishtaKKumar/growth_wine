@@ -380,6 +380,7 @@ const PortfolioDetail: React.FC<PortfolioDetailRouteProps> = (props: PortfolioDe
                       Styles.colorWhite,
                     ]}
                   >
+                    <Text style={[Styles.interMedium]}>₹</Text>
                     {portfolioData.invested_amount}
                   </Text>
                 </View>
@@ -403,6 +404,7 @@ const PortfolioDetail: React.FC<PortfolioDetailRouteProps> = (props: PortfolioDe
                       Styles.colorWhite,
                     ]}
                   >
+                    <Text style={[Styles.interMedium]}>₹</Text>
                     {portfolioData.current_amount}
                   </Text>
                 </View>
@@ -430,6 +432,7 @@ const PortfolioDetail: React.FC<PortfolioDetailRouteProps> = (props: PortfolioDe
                         Styles.marginRight4,
                       ]}
                     >
+                      <Text style={[Styles.interMedium]}>₹</Text>
                       {portfolioData.returns_amount}
                     </Text>
                     <View
