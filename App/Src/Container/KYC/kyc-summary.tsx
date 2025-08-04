@@ -387,7 +387,7 @@ const KycSummary: React.FC<KycSummaryRouteProps> = (props: KycSummaryRouteProps)
             step == 1
               ? 'Proceed to add personal details'
               : step == 2
-              ? 'Proceed to add link bank'
+              ? 'Proceed to link bank account'
               : step == 3
               ? 'Proceed to link nominee'
               : 'Proceed to link address'
