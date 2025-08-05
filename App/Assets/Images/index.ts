@@ -82,6 +82,7 @@ const Images = {
   switch_on: require('./switch_on.png'),
   switch_off: require('./switch_off.png'),
   biometric: require('./biometric.png'),
+  up_arrow_gif: require('../../../Assets/Images/uparrow.png'),
   // Add more image imports here
 };
 

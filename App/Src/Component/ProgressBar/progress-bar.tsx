@@ -62,9 +62,9 @@ const mapValue = (input: number): number => {
 };
 
 const generateHeights = (): number[] => {
-  const left = Array(35).fill(40);
+  const left = Array(40).fill(40);
   const center = [50, 60, 70, 60, 50];
-  const right = Array(35).fill(40);
+  const right = Array(40).fill(40);
   return [...left, ...center, ...right];
 };
 

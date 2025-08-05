@@ -80,7 +80,7 @@ const OtpInput: React.FC<OtpInputProp> = (props: OtpInputProp) => {
 
   // Function - on submit
   const _onSubmitEditing = () => {
-    props.onSubmit();
+    //props?.onSubmit();
   };
 
   // Function - handle focus fields

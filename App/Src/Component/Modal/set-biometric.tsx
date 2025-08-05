@@ -1,5 +1,7 @@
 import { Image, Modal, Text, TouchableOpacity, View } from 'react-native';
-import React from 'react';
+import React, { useEffect } from 'react';
+import ReactNativeBiometrics, { BiometryTypes } from 'react-native-biometrics';
+
 import { COLORS, Styles } from '../../../Theme';
 import Images from '../../../Assets/Images';
 import Icon from '../../../Assets/icon';
@@ -16,6 +18,31 @@ type SetBiometricProp = {
 };
 
 const SetBiometric: React.FC<SetBiometricProp> = (props: SetBiometricProp) => {
+  const rnBiometrics = new ReactNativeBiometrics();
+
+  useEffect(() => {
+    _handleVerify();
+  }, []);
+
+  async function _handleBiometrics() {
+    try {
+      const { success } = await rnBiometrics.simplePrompt({
+        promptMessage: 'Verify your identity',
+        fallbackPromptMessage: 'Use device passcode',
+      });
+
+      if (success) {
+        console.log('Biometric verification successful');
+        props.onVerify?.();
+        props.onClose?.();
+      } else {
+        console.log('Biometric verification cancelled or failed');
+      }
+    } catch (error) {
+      console.warn('Biometric error:', error);
+    }
+  }
+
   // handle onClose
   const _onClose = () => {
     props.onClose?.();
@@ -27,9 +54,18 @@ const SetBiometric: React.FC<SetBiometricProp> = (props: SetBiometricProp) => {
   };
 
   // handle continue
-  const _handleVerify = () => {
-    props.onVerify?.();
-    props.onClose?.();
+  const _handleVerify = async () => {
+    const { available, biometryType } = await rnBiometrics.isSensorAvailable();
+    console.log('biometryType', biometryType, biometryType === BiometryTypes.TouchID, available);
+
+    if (available) {
+      //do something fingerprint specific
+      _handleBiometrics();
+    } else {
+      // dummy test cases
+      props.onVerify?.();
+      props.onClose?.();
+    }
   };
   return (
     <Modal

@@ -26,6 +26,7 @@ import CreateMandateModal from './create-mandate';
 import PennyDrop from './penny-drop';
 import ProceedCancelledModal from './proceed-cancel';
 import FingerPrintAuthModal from './fingerprint-auth';
+import RecommendedBasket from './recommend-basket';
 
 export {
   CountryModal,
@@ -35,6 +36,7 @@ export {
   VerifyOtpModal,
   SuccessModal,
   EditSipModal,
+  RecommendedBasket,
   BasketInfoModal,
   PaymentMethodModal,
   CalendarModal,

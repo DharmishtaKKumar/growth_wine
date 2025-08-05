@@ -17,7 +17,7 @@ type RiskProfileCardProps = {
 
 const RiskProfileCard: React.FC<RiskProfileCardProps> = (props: RiskProfileCardProps) => {
   const _handleContinue = () => {
-    props.onSubmit();
+    props?.onSubmit();
   };
 
   return (

@@ -6,6 +6,7 @@ import {
   KeyboardAvoidingView,
   TouchableOpacity,
   TextInput,
+  Platform,
 } from 'react-native';
 import React, { useEffect, useRef, useState } from 'react';
 import { COLORS, Styles } from '../../../Theme';
@@ -125,6 +126,7 @@ const VerifyOtpModal: React.FC<VerifyOTPModalProps> = (props: VerifyOTPModalProp
     >
       <KeyboardAvoidingView
         enabled={keyBoardOffsetHeight != 0}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
         style={[Styles.flexOne, Styles.backgroundColorModal]}
       >
         <View

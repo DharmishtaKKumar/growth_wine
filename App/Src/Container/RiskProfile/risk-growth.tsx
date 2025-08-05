@@ -1,15 +1,16 @@
-import React, { useEffect, useState } from 'react';
-import { View, Text, ScrollView } from 'react-native';
+import React, { useEffect, useRef, useState } from 'react';
+import { View, Text, ScrollView, Animated } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 //manual imports
 import { CONSTANTS, Styles } from '../../../Theme';
 import LinearGradient from 'react-native-linear-gradient';
-import { RecommendedBasketCard } from '../../Component/Cards';
 import { CustomNavBar } from '../../Component/Header';
 import { AnimatedPyramidBarGraph } from '../../Component/ProgressBar';
 import COLOUR from '../../../Theme/colors';
 import { Statusbar } from '../../Component/StatusBar';
+import { RecommendedBasket } from '../../Component/Modal';
+import Images from '../../../Assets/Images';
 
 const RiskGrowth: React.FC = () => {
   const getColor = (value: number): string => {
@@ -20,6 +21,8 @@ const RiskGrowth: React.FC = () => {
 
   const [selectedValue, setSelectedValue] = useState<number | null>(null);
   const [showContent, setShowContent] = useState(false);
+  const translateY = useRef(new Animated.Value(50)).current;
+  const opacity = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
     setSelectedValue(4);
@@ -28,6 +31,18 @@ const RiskGrowth: React.FC = () => {
   useEffect(() => {
     setTimeout(() => {
       setShowContent(true);
+      Animated.parallel([
+        Animated.timing(translateY, {
+          toValue: 0,
+          duration: 600,
+          useNativeDriver: true,
+        }),
+        Animated.timing(opacity, {
+          toValue: 1,
+          duration: 300,
+          useNativeDriver: true,
+        }),
+      ]).start();
     }, 1500);
   }, []);
 
@@ -61,18 +76,32 @@ const RiskGrowth: React.FC = () => {
 
             {showContent && (
               <View style={[]}>
-                <Text
-                  style={[
-                    Styles.fontSize32,
-                    Styles.paddingHorizontal90,
-                    Styles.lineHeight40,
-                    Styles.poppinsBold,
-                    Styles.colorWhite,
-                    Styles.textAlignCenter,
-                  ]}
-                >
-                  GO FOR GROWTH
-                </Text>
+                <View style={[Styles.row, Styles.alignItemsFlexEnd, Styles.paddingHorizontal90]}>
+                  <Text
+                    style={[
+                      Styles.fontSize32,
+                      Styles.lineHeight40,
+                      Styles.poppinsBold,
+                      Styles.colorWhite,
+                      Styles.textAlignCenter,
+                    ]}
+                  >
+                    GO FOR GROWTH
+                  </Text>
+
+                  <View style={[Styles.HeightWidth38, Styles.overFlow]}>
+                    <Animated.Image
+                      source={Images.up_arrow_gif}
+                      style={[
+                        Styles.HeightWidth38,
+                        {
+                          transform: [{ translateY }],
+                          opacity,
+                        },
+                      ]}
+                    />
+                  </View>
+                </View>
                 <View style={[Styles.paddingHorizontal40, Styles.paddingTop20]}>
                   <Text
                     style={[
@@ -117,11 +146,7 @@ const RiskGrowth: React.FC = () => {
           </ScrollView>
         </View>
       </LinearGradient>
-      {showContent && (
-        <View style={[Styles.justifyFlexEnd, Styles.positionAbsoluteBottom]}>
-          <RecommendedBasketCard />
-        </View>
-      )}
+      {showContent && <RecommendedBasket />}
     </SafeAreaView>
   );
 };

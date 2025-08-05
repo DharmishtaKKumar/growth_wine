@@ -830,7 +830,7 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
               <ScrollView>
                 <Tabs type={3} data={TAB_DATA} selectedId={selectedTab} onSelect={_handleTab} />
                 {selectedTab == 1 ? (
-                  <View style={[Styles.padding16]}>
+                  <View style={[Styles.alignItemsCenter, Styles.paddingVertical16]}>
                     {/* <AreaChart //data={require('../../../Assets/chart.json').datasets}
                         chartData={require('../../../Assets/chart.json')}
                         labels={require('../../../Assets/chart.json').labels}
