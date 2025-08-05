@@ -39,22 +39,30 @@ const VerifyOtpModal: React.FC<VerifyOTPModalProps> = (props: VerifyOTPModalProp
   const [invalidOtp, setInvalidOtp] = useState<boolean>(props.invalidOtp);
   const [apiLoading, setApiLoading] = useState<boolean>(false);
   const [focusId, setFocusId] = useState<string>('');
-  const [keyBoardOffsetHeight, setKeyboardOffsetHeight] = useState<number>(0);
+  // const [keyBoardOffsetHeight, setKeyboardOffsetHeight] = useState<number>(0);
+  const [second, setSecond] = useState<number>(30);
 
+  // Set email otp timer
   useEffect(() => {
-    const keyboardWillShowListener = Keyboard.addListener('keyboardDidShow', (e) => {
-      setKeyboardOffsetHeight(e.endCoordinates.height);
-    });
+    if (second > 0) {
+      setTimeout(() => setSecond(second - 1), 1000);
+    }
+  }, [second]);
 
-    const keyboardWillHideListener = Keyboard.addListener('keyboardDidHide', () => {
-      setKeyboardOffsetHeight(0);
-    });
+  // useEffect(() => {
+  //   const keyboardWillShowListener = Keyboard.addListener('keyboardDidShow', (e) => {
+  //     setKeyboardOffsetHeight(e.endCoordinates.height);
+  //   });
 
-    return () => {
-      keyboardWillHideListener.remove();
-      keyboardWillShowListener.remove();
-    };
-  }, []);
+  //   const keyboardWillHideListener = Keyboard.addListener('keyboardDidHide', () => {
+  //     setKeyboardOffsetHeight(0);
+  //   });
+
+  //   return () => {
+  //     keyboardWillHideListener.remove();
+  //     keyboardWillShowListener.remove();
+  //   };
+  // }, []);
 
   useEffect(() => {
     setInvalidOtp(props.invalidOtp);
@@ -109,7 +117,6 @@ const VerifyOtpModal: React.FC<VerifyOTPModalProps> = (props: VerifyOTPModalProp
     setFocusId('');
   };
 
-  // Function - handle Otp input
   // Function - handle email otp
   function _handleOtp(status: boolean, otp: any) {
     setOtp(otp);
@@ -118,6 +125,13 @@ const VerifyOtpModal: React.FC<VerifyOTPModalProps> = (props: VerifyOTPModalProp
     if (status == true) {
       otpRef.current?.focus();
     }
+  }
+
+  // Function - resend OTP
+  function _resendPhoneOtp() {
+    setSecond(30);
+    setOtp('');
+    setOtpError('');
   }
 
   return (
@@ -129,7 +143,6 @@ const VerifyOtpModal: React.FC<VerifyOTPModalProps> = (props: VerifyOTPModalProp
       onRequestClose={() => _onClose()}
     >
       <KeyboardAvoidingView
-        enabled={keyBoardOffsetHeight != 0}
         behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
         style={[Styles.flexOne, Styles.backgroundColorModal]}
       >
@@ -218,7 +231,12 @@ const VerifyOtpModal: React.FC<VerifyOTPModalProps> = (props: VerifyOTPModalProp
               >
                 Didn’t get code yet?
               </Text>
-              <TouchableOpacity activeOpacity={0.6} style={[Styles.marginLeft4]}>
+              <TouchableOpacity
+                activeOpacity={0.6}
+                disabled={second != 0}
+                style={[Styles.marginLeft4, Styles.rowCenter]}
+                onPress={() => _resendPhoneOtp()}
+              >
                 <Text
                   style={[
                     Styles.poppinsMedium,
@@ -229,6 +247,20 @@ const VerifyOtpModal: React.FC<VerifyOTPModalProps> = (props: VerifyOTPModalProp
                 >
                   Resend OTP
                 </Text>
+                {second > 0 ? (
+                  <Text
+                    style={[
+                      Styles.poppinsMedium,
+                      Styles.fontSize14,
+                      Styles.lineHeight20,
+                      Styles.colorPrimary,
+                    ]}
+                  >
+                    in {second} {second > 1 ? 'seconds' : 'second'}
+                  </Text>
+                ) : (
+                  ''
+                )}
               </TouchableOpacity>
             </View>
             <PrimaryButton

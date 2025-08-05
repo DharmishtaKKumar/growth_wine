@@ -616,6 +616,9 @@ const AddNomineeDetails: React.FC = () => {
       if (nomineeIdentityNumber == null || nomineeIdentityNumber.length == 0) {
         setNomineeIdentityNumberError('Please enter ID number.');
         return false;
+      } else if (/[ ,.]/.test(nomineeIdentityNumber)) {
+        setNomineeIdentityNumberError('ID number should not contain spaces, commas, or dots.');
+        return false;
       } else if (nomineeDocument == null || nomineeDocument.length == 0) {
         setNomineeDocumentError('Please add nominee ID proof.');
         return false;

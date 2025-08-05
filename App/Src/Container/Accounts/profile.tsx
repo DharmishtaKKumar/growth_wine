@@ -120,7 +120,7 @@ export default function Profile({ navigation }: ProfileContentProps): React.JSX.
               style={[Styles.alignSelfCenter]}
               onPress={() => _handleEditButton(props.title)}
             >
-              <Icon name={'edit'} size={scaleWidth(24)} color={COLOUR.LAVENDER} />
+              <Icon name={'pencil'} size={scaleWidth(16)} color={COLOUR.LAVENDER} />
             </TouchableOpacity>
           )}
         </View>
@@ -211,9 +211,9 @@ export default function Profile({ navigation }: ProfileContentProps): React.JSX.
               >
                 <Text
                   style={[
-                    Styles.fontSize16,
-                    Styles.lineHeight24,
-                    Styles.poppinsSemiBold,
+                    Styles.fontSize32,
+                    Styles.lineHeight30,
+                    Styles.poppinsBold,
                     Styles.colorLightBlack,
                     Styles.textAlignCenter,
                   ]}
@@ -234,12 +234,13 @@ export default function Profile({ navigation }: ProfileContentProps): React.JSX.
                 Styles.marginLeft10,
                 Styles.backgroundColorWhite,
                 Styles.marginTopMinus16,
+                Styles.justifyCenter,
               ]}
               onPress={() => _handlePhotoEdit()}
             >
               <Icon
-                name={'edit'}
-                size={scaleWidth(13.5)}
+                name={'pencil'}
+                size={scaleWidth(10)}
                 color={COLOUR.LAVENDER}
                 style={[Styles.alignSelfCenter, Styles.paddingTop2]}
               />
@@ -251,7 +252,7 @@ export default function Profile({ navigation }: ProfileContentProps): React.JSX.
         <View style={[Styles.marginBottom24]}>
           <ProfileDetails title={'Full name'} data={'Ajith Varghese'} />
           <ProfileDetails title={'Date of birth'} data={'12-05-1999'} />
-          <ProfileDetails title={'Mobile number'} data={'+91 98764 53210'} edit={true} />
+          <ProfileDetails title={'Mobile number'} data={'+91 98764 53210'} />
           <ProfileDetails title={'Email'} data={'-'} email={true} />
           <ProfileDetails title={'PAN'} data={'XXXXXX545A'} />
           <ProfileDetails title={'Gender'} data={'Male'} />
