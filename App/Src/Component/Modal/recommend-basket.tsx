@@ -13,7 +13,7 @@ import Modal from 'react-native-modal';
 import { Styles } from '../../../Theme';
 import { RecommendedBasketCard } from '../Cards';
 
-export default function RecommendedBasket() {
+const RecommendedBasket: React.FC = () => {
   return (
     <Modal
       statusBarTranslucent={true}
@@ -28,4 +28,6 @@ export default function RecommendedBasket() {
       </View>
     </Modal>
   );
-}
+};
+
+export default RecommendedBasket;

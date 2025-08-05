@@ -53,6 +53,8 @@ module.exports = {
           'rgb',
           'onboarding',
           'bg1',
+          'Biometry',
+          'passcode',
           'bg2',
           'bg3',
           'bg4',
