@@ -88,7 +88,7 @@ const LinkBankUpi: React.FC = () => {
                 Styles.marginRight6,
               ]}
             >
-              Verify bank with UPI
+              Verify via UPI payments
             </Text>
             <View style={[Styles.rowCenter]}>
               <Image source={Images.flash} style={[Styles.HeightWidth16]} />

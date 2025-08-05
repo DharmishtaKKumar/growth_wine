@@ -36,6 +36,7 @@ export default function ManageSipDetail(): React.JSX.Element {
         bounces={false}
         style={[Styles.backgroundColorWhite, Styles.flexOne]}
         showsVerticalScrollIndicator={false}
+        overScrollMode="never"
       >
         <View style={[Styles.paddingHorizontal16, Styles.paddingBottom16]}>
           <CustomNavBar type={1} navigationEnabled={true} title={'SIP Details'} />

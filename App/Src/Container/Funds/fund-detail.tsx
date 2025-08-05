@@ -827,7 +827,7 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
                 Styles.borderTopRightRadius16,
               ]}
             >
-              <ScrollView>
+              <ScrollView overScrollMode="never">
                 <Tabs type={3} data={TAB_DATA} selectedId={selectedTab} onSelect={_handleTab} />
                 {selectedTab == 1 ? (
                   <View style={[Styles.alignItemsCenter, Styles.paddingVertical16]}>

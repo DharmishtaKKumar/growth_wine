@@ -160,6 +160,7 @@ export default function ManageSIP(): React.JSX.Element {
         bounces={false}
         style={[Styles.backgroundColorWhite, Styles.flexOne]}
         showsVerticalScrollIndicator={false}
+        overScrollMode="never"
       >
         <View style={[Styles.paddingHorizontal16]}>
           <CustomNavBar type={1} navigationEnabled={true} />

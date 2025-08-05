@@ -92,6 +92,7 @@ const BlogBookMark: React.FC<BlogBookMarkRouteProps> = () => {
         bounces={false}
         style={[Styles.backgroundColorWhite, Styles.paddingHorizontal16]}
         showsVerticalScrollIndicator={false}
+        overScrollMode="never"
       >
         {/* navigation bar */}
         <View style={[Styles.paddingTop12, Styles.paddingBottom4]}>
