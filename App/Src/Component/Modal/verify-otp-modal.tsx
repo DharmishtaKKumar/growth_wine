@@ -17,6 +17,7 @@ import { PrimaryButton } from '../Button';
 // Define the type of data object
 type VerifyOTPModalProps = {
   type: number;
+  label: string;
   show: boolean;
   title: string;
   invalidOtp: boolean;
@@ -74,6 +75,9 @@ const VerifyOtpModal: React.FC<VerifyOTPModalProps> = (props: VerifyOTPModalProp
   function _validateFields() {
     if (otp.length != 4) {
       setOtpError('Please enter a valid OTP');
+      return false;
+    } else if (/[^0-9]/.test(otp)) {
+      setOtpError('Invalid OTP');
       return false;
     }
     return true;
@@ -187,7 +191,7 @@ const VerifyOtpModal: React.FC<VerifyOTPModalProps> = (props: VerifyOTPModalProp
 
             <OtpInput
               id={'otp'}
-              label={'OTP'}
+              label={props.label ? props.label : 'OTP'}
               type={1}
               isPin={false}
               value={otp}

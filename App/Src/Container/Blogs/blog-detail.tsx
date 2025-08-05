@@ -49,13 +49,13 @@ const TABLE_CONTENT = [
     id: 3,
     name: 'Break Big Goals into Milestones',
     content:
-      'Large financial goals can feel overwhelming. Break them down into smaller, achievable chunks. For instance, if your goal is ₹5 lakhs in 2 years, divide that into monthly or quarterly saving targets — making the journey more manageable and motivating.',
+      'Large financial goals can feel overwhelming. Break them down into smaller, achievable chunks.\nFor instance, if your goal is ₹5 lakhs in 2 years, divide that into monthly or quarterly saving targets — making the journey more manageable and motivating.',
   },
   {
     id: 4,
     name: 'Align Your Budget with Your Goals',
     content:
-      'Financial goals only work when your monthly budget supports them. Track your income and expenses to identify where you can cut back and redirect funds toward your goal. Pro tip: Automate your investments (e.g., SIPs) to stay consistent.',
+      'Financial goals only work when your monthly budget supports them. Track your income and expenses to identify where you can cut back and redirect funds toward your goal.\nPro tip: Automate your investments (e.g., SIPs) to stay consistent.',
   },
   {
     id: 5,
@@ -101,7 +101,7 @@ const SHARE_PLATFORMS = [
   },
   {
     id: 4,
-    name: 'Whatsapp',
+    name: 'WhatsApp',
     icon: Images.whatsapp,
   },
 ];
@@ -118,7 +118,7 @@ const BLOG_LIST = [
   },
   {
     id: 2,
-    category: 'Market & Economy',
+    category: 'Markets & Economy',
     date: '21 Apr 2025',
     icon: Images.blog_icon_image,
     blogImage: Images.blog1,

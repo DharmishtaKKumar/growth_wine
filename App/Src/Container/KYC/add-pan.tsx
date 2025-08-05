@@ -209,6 +209,7 @@ const AddPan: React.FC = () => {
       {showOtpModal == true && (
         <VerifyOtpModal
           type={2}
+          label="Enter OTP"
           show={showOtpModal}
           title="Verify your PAN via OTP"
           description="Submit the OTP sent to your mobile number linked with Aadhaar to complete PAN verification."
