@@ -27,6 +27,7 @@ import ProceedCancelledModal from './proceed-cancel';
 import FingerPrintAuthModal from './fingerprint-auth';
 import RecommendedBasket from './recommend-basket';
 import VerifyOtpModal from './verify-otp-modal';
+import CreateGoal from './create-goal';
 
 export {
   CountryModal,
@@ -50,4 +51,5 @@ export {
   PennyDrop,
   ProceedCancelledModal,
   FingerPrintAuthModal,
+  CreateGoal,
 };

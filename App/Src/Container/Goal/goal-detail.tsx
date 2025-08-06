@@ -216,7 +216,10 @@ const GoalDetail: React.FC<GoalDetailRouteProps> = (props: GoalDetailRouteProps)
                 </Text>
               </View>
               <View>
-                <Image source={goalData?.icon} style={[Styles.Height90, Styles.Width134]} />
+                <Image
+                  source={goalData?.icon}
+                  style={[Styles.Height90, Styles.Width134, Styles.resizeModeContain]}
+                />
               </View>
             </View>
           </ImageBackground>

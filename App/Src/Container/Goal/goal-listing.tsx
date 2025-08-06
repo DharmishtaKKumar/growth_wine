@@ -83,7 +83,7 @@ const GoalListing: React.FC = () => {
   const navigation = useNavigation<NavigationType>();
 
   // handling goal press
-  const _handleGoalDetail = async (id) => {
+  const _handleGoalDetail = async (id: number) => {
     const goal_data = GOAL_CARD.filter((item) => item.id == id);
     navigation.navigate('goal-detail', { data: goal_data });
   };
