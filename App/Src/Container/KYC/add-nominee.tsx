@@ -46,7 +46,7 @@ const AddNominee: React.FC = () => {
     if (addNominee == true) {
       navigation.navigate('add-nominee-details');
     } else {
-      navigation.navigate('kyc-summary', { step: 4 });
+      navigation.replace('kyc-summary', { step: 4 });
     }
   };
   return (

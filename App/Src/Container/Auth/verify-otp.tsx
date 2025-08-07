@@ -42,10 +42,18 @@ const VerifyOtp: React.FC<VerifyOtpRouteProps> = (props: VerifyOtpRouteProps) =>
   const [otpError, setOtpError] = useState<string>('');
   const [invalidPin, setInvalidPin] = useState<boolean>(false);
   const [focusId, setFocusId] = useState<string>('');
+  const [second, setSecond] = useState<number>(30);
 
   useEffect(() => {
     setPhoneNumber(props.route.params?.phone);
   }, [props.route.params?.phone]);
+
+  // Set otp timer
+  useEffect(() => {
+    if (second > 0) {
+      setTimeout(() => setSecond(second - 1), 1000);
+    }
+  }, [second]);
 
   // Function - handle back
   const _handleBack = () => {
@@ -76,7 +84,11 @@ const VerifyOtp: React.FC<VerifyOtpRouteProps> = (props: VerifyOtpRouteProps) =>
   const _handleOnOtpSubmit = () => {};
 
   // Function - resend phone otp 1
-  function _resendPhoneOtp() {}
+  function _resendPhoneOtp() {
+    setSecond(30);
+    setOtp('');
+    setOtpError('');
+  }
 
   // function - handle continue
   const _handleContinue = () => {
@@ -154,8 +166,8 @@ const VerifyOtp: React.FC<VerifyOtpRouteProps> = (props: VerifyOtpRouteProps) =>
               </Text>
               {/* resend otp button */}
               <TouchableOpacity
-                activeOpacity={0.7}
-                disabled={false}
+                activeOpacity={0.8}
+                disabled={second != 0}
                 style={[Styles.rowCenter]}
                 onPress={() => _resendPhoneOtp()}
               >
@@ -170,6 +182,21 @@ const VerifyOtp: React.FC<VerifyOtpRouteProps> = (props: VerifyOtpRouteProps) =>
                 >
                   Resend OTP
                 </Text>
+                {second > 0 ? (
+                  <Text
+                    style={[
+                      Styles.poppinsRegular,
+                      Styles.fontSize14,
+                      Styles.lineHeight20,
+                      Styles.colorPrimary,
+                      Styles.paddingLeft4,
+                    ]}
+                  >
+                    in {second} {second > 1 ? 'seconds' : 'second'}
+                  </Text>
+                ) : (
+                  ''
+                )}
               </TouchableOpacity>
             </View>
           </View>

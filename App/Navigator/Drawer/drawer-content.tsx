@@ -172,9 +172,9 @@ export default function DrawerContent({ navigation }: DrawerContentProps): React
               >
                 <Text
                   style={[
-                    Styles.fontSize16,
-                    Styles.lineHeight24,
-                    Styles.poppinsSemiBold,
+                    Styles.fontSize32,
+                    Styles.lineHeight30,
+                    Styles.poppinsBold,
                     Styles.colorLightBlack,
                     Styles.textAlignCenter,
                   ]}

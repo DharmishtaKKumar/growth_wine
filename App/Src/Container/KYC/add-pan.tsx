@@ -16,8 +16,8 @@ import { Statusbar } from '../../Component/StatusBar';
 import { CustomNavBar } from '../../Component/Header';
 import { PrimaryButton } from '../../Component/Button';
 import { CustomDatePicker, CustomTextInput } from '../../Component/FormElements';
-import { VerifyOtpModal } from '../../Component/Modal';
 import { _formatDate } from '../../../Helper/converter';
+import { VerifyOtpModal } from '../../Component/Modal';
 
 // Define the parameter types for each screen in the stack
 type RootStackParamList = {
@@ -106,7 +106,7 @@ const AddPan: React.FC = () => {
     Keyboard.dismiss();
     setInvalidOtp(false);
     setShowOtpModal(false);
-    navigation.navigate('confirm-pan');
+    navigation.replace('confirm-pan');
   };
 
   return (

@@ -61,8 +61,10 @@ const DualLineChart: React.FC = () => {
               Styles.colorBlack,
             ]}
           >
-            Growthvine portfolio <Text style={[Styles.interMedium]}>₹</Text>
-            <Text style={[Styles.colorSuccessGreen, Styles.poppinsSemiBold]}>13,233.50</Text>
+            Growthvine portfolio{' '}
+            <Text style={[Styles.colorSuccessGreen, Styles.poppinsSemiBold]}>
+              <Text style={[Styles.interMedium]}>₹</Text>13,233.50
+            </Text>
           </Text>
         </View>
         <View style={[Styles.rowCenter]}>
@@ -82,8 +84,10 @@ const DualLineChart: React.FC = () => {
               Styles.colorBlack,
             ]}
           >
-            Nifty 50 <Text style={[Styles.interMedium]}>₹</Text>
-            <Text style={[Styles.poppinsSemiBold]}>10,900</Text>
+            Nifty 50{' '}
+            <Text style={[Styles.poppinsSemiBold]}>
+              <Text style={[Styles.interMedium]}>₹</Text>10,900
+            </Text>
           </Text>
         </View>
       </View>

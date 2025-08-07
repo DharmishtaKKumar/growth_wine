@@ -330,14 +330,14 @@ function SignIn() {
           ...TransitionPresets.SlideFromLeftIOS,
         }}
       />
-      {/* <Stack.Screen
+      <Stack.Screen
         name="tabs"
         component={Tabs}
         options={{
           headerShown: false,
           ...TransitionPresets.ModalSlideFromBottomIOS,
         }}
-      /> */}
+      />
       <Stack.Screen
         name="home"
         component={Home}

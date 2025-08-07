@@ -22,7 +22,7 @@ import { DropDownModal, SuccessModal } from '../../Component/Modal';
 
 // Define the parameter types for each screen in the stack
 type RootStackParamList = {
-  home: { invested: boolean };
+  tabs: { invested: boolean };
 };
 
 type NavigationType = StackNavigationProp<RootStackParamList>;
@@ -293,7 +293,7 @@ const AddAddress: React.FC = () => {
   const [addressLineTwo, setAddressLineTwo] = useState<string>('');
   const [addressLineTwoError, setAddressLineTwoError] = useState<string>('');
   const [showCountryModal, setShowCountryModal] = useState<boolean>(false);
-  const [country, setCountry] = useState<string>('');
+  const [country, setCountry] = useState<string | null>(null);
   const [countryId, setCountryId] = useState<number | null>(null);
   const [countryError, setCountryError] = useState<string>('');
   const [showStateModal, setShowStateModal] = useState<boolean>(false);
@@ -469,7 +469,7 @@ const AddAddress: React.FC = () => {
   // Function - handle start investing
   const _handleStartInvesting = () => {
     setSuccessModal(false);
-    navigation.replace('home', { invested: true });
+    navigation.replace('tabs', { invested: true });
   };
 
   // Function - validation
@@ -616,7 +616,7 @@ const AddAddress: React.FC = () => {
             />
           </View>
 
-          {country == 'India' ? (
+          {country == 'India' || country == null ? (
             <View style={[Styles.flexOne, Styles.rowSpace, Styles.marginBottom16]}>
               <View style={[Styles.flexOne, Styles.marginRight16]}>
                 <CustomDropDown
@@ -625,7 +625,7 @@ const AddAddress: React.FC = () => {
                   placeHolder={'Select state'}
                   isMandatory={true}
                   loader={false}
-                  isDisabled={false}
+                  isDisabled={country == null}
                   data={state}
                   error={stateError}
                   onPress={() => _handleDropDown(2)}
@@ -638,7 +638,7 @@ const AddAddress: React.FC = () => {
                   placeHolder={'Select city'}
                   isMandatory={true}
                   loader={false}
-                  isDisabled={false}
+                  isDisabled={state.length == 0}
                   data={city}
                   error={cityError}
                   onPress={() => _handleDropDown(3)}
@@ -821,7 +821,7 @@ const AddAddress: React.FC = () => {
                 />
               </View>
 
-              {country == 'India' ? (
+              {corressCountry == 'India' || corressCountry == null ? (
                 <View style={[Styles.flexOne, Styles.rowSpace, Styles.marginBottom16]}>
                   <View style={[Styles.flexOne, Styles.marginRight16]}>
                     <CustomDropDown
@@ -830,7 +830,7 @@ const AddAddress: React.FC = () => {
                       placeHolder={'Select state'}
                       isMandatory={true}
                       loader={false}
-                      isDisabled={false}
+                      isDisabled={corressCountry == null}
                       data={corressState}
                       error={corressStateError}
                       onPress={() => _handleDropDown(5)}
@@ -843,7 +843,7 @@ const AddAddress: React.FC = () => {
                       placeHolder={'Select city'}
                       isMandatory={true}
                       loader={false}
-                      isDisabled={false}
+                      isDisabled={corressState.length == 0}
                       data={corressCity}
                       error={corressCityError}
                       onPress={() => _handleDropDown(6)}

@@ -183,7 +183,11 @@ module.exports = {
           'gmail',
           'Mpin',
           'You’ll',
-          'instalment'
+          'instalment',
+          'quickaction',
+          'notif',
+          'middlewares',
+          'Aws',
         ],
         skipIfMatch: ['^[-\\w]+/[-\\w.]+$', '^http://[^s]*'],
         minLength: 3,

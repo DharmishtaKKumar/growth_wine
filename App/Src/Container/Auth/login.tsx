@@ -18,7 +18,7 @@ import { AuthContext } from '../../../Navigator/router';
 import { Statusbar } from '../../Component/StatusBar';
 
 type RootStackParamList = {
-  'verify-otp': undefined;
+  'verify-otp': { phone: string };
 };
 
 interface AuthContextProps {
@@ -68,7 +68,7 @@ const Login: React.FC = () => {
   const _handleContinue = () => {
     const valid = _validate();
     if (valid == true) {
-      navigation.navigate('verify-otp');
+      navigation.navigate('verify-otp', { phone: phoneNumber });
     }
   };
 

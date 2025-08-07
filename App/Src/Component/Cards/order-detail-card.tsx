@@ -35,13 +35,13 @@ const OrderDetailCard: React.FC<OrderDetailProps> = (props: OrderDetailProps) =>
   function _getStatus(status: string) {
     switch (status) {
       case 'SUCCESS':
-        return { icon: 'tick-square', color: '#04B488', backgroundColor: '#7BDAC2' }; // Example color for successful
+        return { icon: 'right-square', color: '#04B488', backgroundColor: '#7BDAC2' }; // Example color for successful
       case 'FAILED':
         return { icon: 'close-square', color: '#F04438', backgroundColor: '#F04438' }; // Example color for "Failed"
       case 'PENDING':
         return { icon: 'pending', color: '#FF9653', backgroundColor: '#FF9653' }; // Example color for "Pending"
       default:
-        return { icon: 'tick-square', color: '#12B76A', backgroundColor: '#D1FADF' }; // Default icon and color for unknown status
+        return { icon: 'right-square', color: '#12B76A', backgroundColor: '#D1FADF' }; // Default icon and color for unknown status
     }
   }
 

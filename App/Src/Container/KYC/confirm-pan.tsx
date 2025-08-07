@@ -30,7 +30,7 @@ const ConfirmPan: React.FC = () => {
 
   // Function - handle next
   const _handleNext = () => {
-    navigation.navigate('kyc-summary');
+    navigation.replace('kyc-summary');
   };
   return (
     <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]} edges={['top']}>

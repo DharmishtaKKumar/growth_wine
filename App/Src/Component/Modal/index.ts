@@ -10,7 +10,6 @@ import CountryModal from './country';
 import EnableBiometricModal from './enable-biometric';
 import SetBiometric from './set-biometric';
 import CalculateInvestmentModal from './calculate-investment';
-import VerifyOtpModal from './verify-otp-modal';
 import SuccessModal from './success-modal';
 import EditSipModal from './edit-sip';
 import BasketInfoModal from './basket-info';
@@ -27,17 +26,19 @@ import PennyDrop from './penny-drop';
 import ProceedCancelledModal from './proceed-cancel';
 import FingerPrintAuthModal from './fingerprint-auth';
 import RecommendedBasket from './recommend-basket';
+import VerifyOtpModal from './verify-otp-modal';
+import CreateGoal from './create-goal';
 
 export {
   CountryModal,
   EnableBiometricModal,
   SetBiometric,
   CalculateInvestmentModal,
-  VerifyOtpModal,
   SuccessModal,
   EditSipModal,
   RecommendedBasket,
   BasketInfoModal,
+  VerifyOtpModal,
   PaymentMethodModal,
   CalendarModal,
   SIPDateModal,
@@ -50,4 +51,5 @@ export {
   PennyDrop,
   ProceedCancelledModal,
   FingerPrintAuthModal,
+  CreateGoal,
 };
