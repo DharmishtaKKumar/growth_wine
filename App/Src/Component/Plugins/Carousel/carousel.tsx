@@ -2,6 +2,7 @@ import * as React from 'react';
 import { Dimensions, View } from 'react-native';
 import { useSharedValue } from 'react-native-reanimated';
 import Carousel, { ICarouselInstance, Pagination } from 'react-native-reanimated-carousel';
+import { Styles } from '../../../../Theme';
 
 const data = [...new Array(3).keys()];
 const width = Dimensions.get('window').width;
@@ -26,21 +27,13 @@ const CarouselComponent: React.FC<CarouselComponentProps> = (props) => {
   };
 
   return (
-    <View style={{ flex: 1 }}>
+    <View style={[Styles.flexOne]}>
       <Carousel
         ref={ref}
         width={width}
         data={data}
         onProgressChange={progress}
-        renderItem={() => (
-          <View
-            style={{
-              justifyContent: 'center',
-            }}
-          >
-            {props.children}
-          </View>
-        )}
+        renderItem={() => <View style={[Styles.justifyCenter]}>{props.children}</View>}
         {...props}
       />
 

@@ -45,8 +45,7 @@ const BiometricLoginModal: React.FC<LoginBiometricProp> = (props: LoginBiometric
             {/* logo */}
             <Image
               source={Images.logo}
-              style={[Styles.Height36, Styles.Width30]}
-              resizeMode="contain"
+              style={[Styles.Height36, Styles.Width30, Styles.resizeModeContain]}
             />
             <TouchableOpacity activeOpacity={0.8} onPress={_onClose}>
               <Icon name={'close'} size={scaleWidth(16)} color={COLORS.TEXT_GREY} />

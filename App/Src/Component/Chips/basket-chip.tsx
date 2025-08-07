@@ -42,16 +42,10 @@ const BasketChip: React.FC<BasketChipProps> = (props: BasketChipProps) => {
               colors={['#EFC937', '#9C5AFF']}
               start={{ x: 0.5, y: 0.8 }}
               end={{ x: 0.8, y: 0.8 }}
-              style={[
-                Styles.borderRadius48,
-                { padding: 1 }, // This is the "border thickness"
-                Styles.marginRight4,
-              ]}
+              style={[Styles.borderRadius48, Styles.padding1, Styles.marginRight4]}
             >
               <View
                 style={[
-                  //Styles.flexOne,
-                  // Styles.backgroundColorWhite,
                   props.type == 1 ? Styles.backgroundDarkPurple : Styles.backgroundColorWhite,
                   Styles.borderRadius48,
                   Styles.paddingHorizontal6,

@@ -165,7 +165,7 @@ const BasketDetail: React.FC<BasketDetailRouteProps> = (props: BasketDetailRoute
   };
 
   return (
-    <SafeAreaView style={[Styles.flexGrowOne, { backgroundColor: '#0F0F0F' }]} edges={['top']}>
+    <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorDark]} edges={['top']}>
       <View style={[Styles.flexOne]}>
         <Statusbar type={3} />
         <ImageBackground source={Images.basket_detail_bg} style={[Styles.Width360, Styles.flexOne]}>

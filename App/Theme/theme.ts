@@ -340,6 +340,9 @@ export default StyleSheet.create({
   marginTopMinus23: {
     marginTop: scaleWidth(-23),
   },
+  marginTopMinus24: {
+    marginTop: scaleWidth(-24),
+  },
   marginTopMinus40: {
     marginTop: scaleWidth(-40),
   },
@@ -454,7 +457,7 @@ export default StyleSheet.create({
 
   //margin right
   marginRightMinus6: {
-    marginTop: scaleWidth(-6),
+    marginRight: scaleWidth(-6),
   },
   marginBottom32: {
     marginBottom: scaleWidth(32),
@@ -467,6 +470,9 @@ export default StyleSheet.create({
   },
 
   //margin right
+  marginRightMinus5: {
+    marginRight: scaleWidth(-5),
+  },
   marginRight2: {
     marginRight: scaleWidth(2),
   },
@@ -627,6 +633,9 @@ export default StyleSheet.create({
   // padding
   padding1: {
     padding: scaleWidth(1),
+  },
+  padding2: {
+    padding: scaleWidth(2),
   },
   padding4: {
     padding: 4,
@@ -835,12 +844,26 @@ export default StyleSheet.create({
   borderWidth2: {
     borderWidth: 2,
   },
+  borderWidth4: {
+    borderWidth: 4,
+  },
   // border bottom width
+  borderRightWidth1: {
+    borderRightWidth: 1,
+  },
   borderBottomWidth1: {
     borderBottomWidth: 1,
   },
+  borderBottomWidth10: {
+    borderBottomWidth: 10,
+  },
   borderBottomWidth05: {
     borderBottomWidth: scaleWidth(0.5),
+  },
+
+  // border style
+  borderStyleDashed: {
+    borderStyle: 'dashed',
   },
 
   //border radius
@@ -1017,6 +1040,9 @@ export default StyleSheet.create({
   },
   borderColorLightPurple: {
     borderColor: COLOUR.LIGHT_PURPLE,
+  },
+  borderColorWhite: {
+    borderColor: COLOUR.WHITE,
   },
   borderColorGhostWhite: {
     borderColor: COLOUR.GHOST_WHITE,
@@ -1374,6 +1400,9 @@ export default StyleSheet.create({
   Height29: {
     height: scaleWidth(29),
   },
+  Height30: {
+    height: scaleWidth(30),
+  },
   Height32: {
     height: scaleWidth(32),
   },
@@ -1487,8 +1516,14 @@ export default StyleSheet.create({
   maxHeight70: {
     maxHeight: '70%',
   },
+  height80: {
+    height: '80%',
+  },
 
   // min height
+  minHeight30: {
+    minHeight: '30%',
+  },
   minHeight40: {
     minHeight: '40%',
   },
@@ -1608,6 +1643,9 @@ export default StyleSheet.create({
   colorLavender: {
     color: COLOUR.LAVENDER,
   },
+  colorLightishPink: {
+    color: COLOUR.LIGHTISH_PINK,
+  },
 
   //background color
   backgroundPrimaryColor: {
@@ -1615,6 +1653,15 @@ export default StyleSheet.create({
   },
   backgroundColorIvoryBlue: {
     backgroundColor: '#F4F4F4',
+  },
+  backgroundColorLiteGreen: {
+    backgroundColor: COLOUR.LITE_GREEN,
+  },
+  backgroundColorDark: {
+    backgroundColor: COLOUR.DARK_BG,
+  },
+  backgroundColorLightishPink: {
+    backgroundColor: COLOUR.LIGHTISH_PINK,
   },
   backgroundColorAntiFlashWhite2: {
     backgroundColor: COLOUR.ANTI_FLASH_WHITE2,
@@ -1799,5 +1846,10 @@ export default StyleSheet.create({
     shadowOpacity: 0.16,
     shadowRadius: scaleWidth(4),
     elevation: scaleWidth(5),
+  },
+
+  // tint color
+  tintColorBrown: {
+    tintColor: COLOUR.BROWN,
   },
 });

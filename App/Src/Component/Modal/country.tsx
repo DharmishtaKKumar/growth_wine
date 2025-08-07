@@ -96,8 +96,7 @@ const CountryModal: React.FC<CountryModalProps> = (props: CountryModalProps) => 
                     <View style={[Styles.Width20, Styles.Height15, Styles.marginRight8]}>
                       <Image
                         source={{ uri: item.flag_image }}
-                        resizeMode="contain"
-                        style={[Styles.FullHeight, Styles.FullWidth]}
+                        style={[Styles.FullHeight, Styles.FullWidth, Styles.resizeModeContain]}
                       />
                     </View>
 

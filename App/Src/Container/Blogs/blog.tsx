@@ -198,7 +198,7 @@ const Blogs: React.FC = () => {
             Styles.flexOne,
             Styles.borderRadius16,
             Styles.marginTopMinus15,
-            { overflow: 'hidden' },
+            Styles.overFlow,
           ]}
         >
           <LinearGradient
@@ -267,7 +267,7 @@ const Blogs: React.FC = () => {
           <View>
             <View
               style={[
-                { alignSelf: 'flex-end' },
+                Styles.alignSelfFlexEnd,
                 Styles.marginRight70,
                 Styles.Width20,
                 Styles.marginTopMinus260,
@@ -315,7 +315,7 @@ const Blogs: React.FC = () => {
   };
 
   return (
-    <SafeAreaView style={[Styles.flexGrowOne, { backgroundColor: '#0F0F0F' }]} edges={['top']}>
+    <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorDark]} edges={['top']}>
       <View
         style={[
           Styles.flexGrowOne,

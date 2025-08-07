@@ -37,7 +37,6 @@ const ImportCard: React.FC<ImportCardProps> = (props: ImportCardProps) => {
             // Styles.paddingTop16,
             Styles.center,
             Styles.marginTop16,
-            { marginBottom: 0 },
           ]}
         >
           {props.isKycUser == true ? (

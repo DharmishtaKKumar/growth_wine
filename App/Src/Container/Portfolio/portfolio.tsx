@@ -194,7 +194,7 @@ const Portfolio: React.FC = () => {
   };
 
   return (
-    <SafeAreaView style={[Styles.flexGrowOne, { backgroundColor: '#0F0F0F' }]} edges={['top']}>
+    <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorDark]} edges={['top']}>
       <View style={[Styles.backgroundColorWhite, Styles.flexOne]}>
         <Statusbar type={3} />
         <ScrollView

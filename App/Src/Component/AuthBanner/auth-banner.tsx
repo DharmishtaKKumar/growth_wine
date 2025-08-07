@@ -39,8 +39,7 @@ const AuthBanner: React.FC<AuthBannerProp> = (props: AuthBannerProp) => {
       {/* logo */}
       <Image
         source={Images.logo}
-        style={[Styles.Height36, Styles.Width30, Styles.marginTop16]}
-        resizeMode="contain"
+        style={[Styles.Height36, Styles.Width30, Styles.marginTop16, Styles.resizeModeContain]}
       />
       {/* title and description */}
       <Text

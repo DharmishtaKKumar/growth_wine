@@ -292,7 +292,7 @@ const EditSipModal: React.FC<SetEditSipProp> = (props: SetEditSipProp) => {
                 Styles.marginRight8,
                 Styles.marginTop4,
                 Styles.HeightWidth16,
-                { tintColor: '#9F3A00' },
+                Styles.tintColorBrown,
               ]}
             />
 

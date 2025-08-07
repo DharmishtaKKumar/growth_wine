@@ -41,7 +41,7 @@ const AnimationBubble: React.FC = () => {
         style={[
           Styles.HeightWidth40,
           Styles.borderRadius40,
-          { backgroundColor: 'white' },
+          Styles.backgroundColorWhite,
           {
             transform: [{ scale: scaleAnimation }],
             shadowOpacity: scaleAnimation.interpolate({

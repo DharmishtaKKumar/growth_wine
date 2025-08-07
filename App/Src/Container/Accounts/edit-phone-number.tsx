@@ -17,7 +17,7 @@ import { CustomNavBar } from '../../Component/Header';
 
 const EditPhoneNumber: React.FC = () => {
   return (
-    <SafeAreaView style={[Styles.flexGrowOne, { backgroundColor: '#0F0F0F' }]} edges={['top']}>
+    <SafeAreaView style={[Styles.flexGrowOne]} edges={['top']}>
       <ScrollView
         ref={scrollRef}
         keyboardShouldPersistTaps={'always'}

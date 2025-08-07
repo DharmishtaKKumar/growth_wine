@@ -135,7 +135,7 @@ const PhoneInput: React.FC<PhoneInputProps> = (props: PhoneInputProps) => {
               ]}
             />
           </TouchableOpacity>
-          <View style={{ flex: 1 }}>
+          <View style={[Styles.flexOne]}>
             <TextInput
               style={[
                 Styles.flexOne,

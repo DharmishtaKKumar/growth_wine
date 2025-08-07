@@ -367,7 +367,7 @@ const GoalBasketDetail: React.FC = () => {
             end={{ x: 0.9, y: 0.9 }}
             style={[Styles.borderRadius16, Styles.flexOne]}
           >
-            <View style={[Styles.flexOne, Styles.borderRadius16, { overflow: 'hidden' }]}>
+            <View style={[Styles.flexOne, Styles.borderRadius16, Styles.overFlow]}>
               <ImageBackground
                 source={Images.finger_print_banner}
                 style={[Styles.flexOne, Styles.borderRadius16]}

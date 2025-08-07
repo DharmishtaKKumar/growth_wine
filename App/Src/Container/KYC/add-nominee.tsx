@@ -97,7 +97,7 @@ const AddNominee: React.FC = () => {
               Styles.paddingBottom16,
               Styles.borderBottomWidth1,
               Styles.borderBottomColorGrey,
-              { borderStyle: 'dashed' },
+              Styles.borderStyleDashed,
             ]}
           >
             <TouchableOpacity

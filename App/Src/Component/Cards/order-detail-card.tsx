@@ -313,7 +313,7 @@ const OrderDetailCard: React.FC<OrderDetailProps> = (props: OrderDetailProps) =>
                   Styles.fontSize12,
                   Styles.lineHeight20,
                   Styles.colorPrimary,
-                  { textDecorationLine: 'underline' },
+                  Styles.underLine,
                 ]}
               >
                 {showDetails == false ? 'View Details' : 'Less Details'}

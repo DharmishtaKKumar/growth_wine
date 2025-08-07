@@ -161,8 +161,8 @@ const ManageEditSip: React.FC = () => {
                       Styles.Width40,
                       Styles.borderRadius106,
                       Styles.backgroundColorWhite,
+                      Styles.resizeModeContain,
                     ]}
-                    resizeMode="contain"
                   />
                 </View>
                 <View style={[Styles.flexOne, Styles.marginLeft8, Styles.paddingVertical16]}>
@@ -372,7 +372,7 @@ const ManageEditSip: React.FC = () => {
                     Styles.marginRight8,
                     Styles.marginTop4,
                     Styles.HeightWidth16,
-                    { tintColor: '#9F3A00' },
+                    Styles.tintColorBrown,
                   ]}
                 />
 

@@ -28,12 +28,12 @@ const FundCard: React.FC<FundCardProps> = (props: FundCardProps) => {
       {data.recommended == true && (
         <View
           style={[
-            { alignSelf: 'flex-end' },
+            Styles.alignSelfFlexEnd,
             Styles.marginRight60,
             Styles.Width116,
             Styles.borderTopLeftRadius4,
             Styles.Height20,
-            { backgroundColor: '#12B181' },
+            Styles.backgroundColorLiteGreen,
             Styles.marginBottomMinus29,
           ]}
         />
@@ -51,11 +51,7 @@ const FundCard: React.FC<FundCardProps> = (props: FundCardProps) => {
       >
         {data.recommended == true && (
           <View
-            style={[
-              Styles.alignSelfFlexEnd,
-              Styles.marginTopMinus23,
-              { marginRight: -6, marginTop: scaleWidth(-24) },
-            ]}
+            style={[Styles.alignSelfFlexEnd, Styles.marginRightMinus6, Styles.marginTopMinus24]}
           >
             <View
               style={[

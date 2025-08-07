@@ -59,7 +59,7 @@ const CustomTextInput: React.FC<TextInputProps> = (props: TextInputProps) => {
             props.type == 1 ? Styles.fontSize16 : Styles.fontSize14,
             Styles.lineHeight16,
             Styles.colorBlack,
-            // Styles.paddingLeft8,
+            { paddingLeft: 0 },
           ]}
           value={props.value}
           ref={props.inputRef}

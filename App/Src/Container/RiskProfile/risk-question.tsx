@@ -1,9 +1,8 @@
 import React, { useState } from 'react';
 import { View, Text, ScrollView, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { COLORS, CONSTANTS, Styles } from '../../../Theme';
+import { CONSTANTS, Styles } from '../../../Theme';
 import { CustomNavBar } from '../../Component/Header';
-import { scaleHeight, scaleWidth } from '../../../Helper/responsive';
 import { PrimaryButton } from '../../Component/Button';
 import { useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
@@ -197,7 +196,7 @@ const RiskQuestion: React.FC = () => {
             })}
           </View>
 
-          <View style={[{ paddingTop: 32 }]}>
+          <View style={[Styles.paddingTop32]}>
             <Text
               style={[
                 Styles.fontSize22,
@@ -219,48 +218,41 @@ const RiskQuestion: React.FC = () => {
                 key={option.id}
                 activeOpacity={0.9}
                 style={[
-                  {
-                    flexDirection: 'row',
-                    alignItems: 'center',
-                    height: scaleHeight(56),
-                    borderWidth: scaleWidth(1),
-                    borderRadius: scaleWidth(8),
-                    backgroundColor:
-                      answers[currentQuestion.step] === option.id ? '#9B81F5' : '#FBFAFF',
-                    borderColor:
-                      answers[currentQuestion.step] === option.id
-                        ? '#9B81F5'
-                        : COLORS.PRIMARY_COLOR,
-                    marginTop: scaleWidth(8),
-                    paddingHorizontal: scaleWidth(16),
-                  },
+                  Styles.rowCenter,
+                  Styles.Height56,
+                  Styles.borderWidth1,
+                  Styles.marginTop8,
+                  Styles.paddingHorizontal16,
+                  answers[currentQuestion.step] === option.id
+                    ? Styles.borderColorLavender
+                    : Styles.borderColorPrimary,
+                  answers[currentQuestion.step] === option.id
+                    ? Styles.backgroundColorLavender
+                    : Styles.backgroundColorGhostWhite,
                 ]}
                 onPress={() => _handleOptionSelect(option.id)}
               >
                 <View style={[Styles.alignItemsCenter, Styles.row]}>
                   <View
                     style={[
-                      {
-                        width: 20,
-                        height: 20,
-                        borderRadius: 20,
-                        backgroundColor: '#FBFAFF',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        borderWidth: 1,
-                        borderColor:
-                          answers[currentQuestion.step] === option.id ? '#9B81F5' : '#888888',
-                      },
+                      Styles.HeightWidth20,
+                      Styles.borderRadius20,
+                      Styles.center,
+                      Styles.borderWidth1,
+                      answers[currentQuestion.step] === option.id
+                        ? Styles.borderColorLavender
+                        : Styles.borderColorLightishGrey,
                     ]}
                   >
                     <View
-                      style={{
-                        width: 10,
-                        height: 10,
-                        borderRadius: 10,
-                        backgroundColor:
-                          answers[currentQuestion.step] === option.id ? '#9B81F5' : '#FBFAFF',
-                      }}
+                      style={[
+                        Styles.Height10,
+                        Styles.Width10,
+                        Styles.borderRadius10,
+                        answers[currentQuestion.step] === option.id
+                          ? Styles.backgroundColorLavender
+                          : Styles.backgroundColorGhostWhite,
+                      ]}
                     />
                   </View>
                   <Text
@@ -283,12 +275,14 @@ const RiskQuestion: React.FC = () => {
         </ScrollView>
       </View>
       <View
-        style={{
-          position: 'absolute',
-          bottom: 24,
-          left: 16,
-          right: 16,
-        }}
+        style={[
+          Styles.positionAbsolute,
+          {
+            bottom: 24,
+            left: 16,
+            right: 16,
+          },
+        ]}
       >
         <View style={[Styles.paddingBottom10]}>
           <PrimaryButton
