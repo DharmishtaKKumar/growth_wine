@@ -15,6 +15,8 @@ import AddNewNominee from './add-new-nominee';
 import Settings from './settings';
 import ChangeMpin from './change-mpin';
 import NewMpin from './new-mpin';
+import UpdateAddress from './update-address';
+import VerifyEditOtp from './verify-edit-otp';
 
 export {
   Profile,
@@ -27,4 +29,6 @@ export {
   Settings,
   ChangeMpin,
   NewMpin,
+  UpdateAddress,
+  VerifyEditOtp,
 };

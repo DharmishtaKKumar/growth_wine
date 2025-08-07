@@ -77,15 +77,7 @@ const RecommendedBasketCard: React.FC = () => {
           style={[Styles.paddingRight10]}
         >
           <Text
-            style={[
-              Styles.poppinsMedium,
-              Styles.fontSize12,
-              Styles.lineHeight24,
-              Styles.colorPrimary,
-              {
-                textDecorationLine: 'underline',
-              },
-            ]}
+            style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight24, Styles.underLine]}
           >
             Skip for now
           </Text>

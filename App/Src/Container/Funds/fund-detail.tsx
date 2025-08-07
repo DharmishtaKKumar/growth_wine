@@ -627,10 +627,10 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
   };
 
   return (
-    <SafeAreaView style={[Styles.flexGrowOne, { backgroundColor: '#0F0F0F' }]} edges={['top']}>
+    <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorDark]} edges={['top']}>
       <View style={[Styles.flexOne]}>
         <Statusbar type={3} />
-        <ImageBackground source={Images.finger_print} style={[Styles.Width360, Styles.flexOne]}>
+        <ImageBackground source={Images.basket_detail_bg} style={[Styles.Width360, Styles.flexOne]}>
           <ScrollView
             ref={scrollRef}
             style={[Styles.flexOne]}
@@ -677,7 +677,7 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
                           <View
                             style={[
                               Styles.HeightWidth4,
-                              Styles.backgroundColorSmokeGrey,
+                              Styles.backgroundColorWhite,
                               Styles.borderRadius20,
                               Styles.marginRight4,
                             ]}
@@ -687,7 +687,7 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
                               Styles.poppinsRegular,
                               Styles.fontSize12,
                               Styles.lineHeight16,
-                              Styles.colorTextGrey,
+                              Styles.colorWhite,
                             ]}
                           >
                             {item.name}
@@ -759,7 +759,7 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
                         Styles.poppinsSemiBold,
                         Styles.fontSize16,
                         Styles.lineHeight20,
-                        Styles.colorGreen,
+                        Styles.colorSuccessGreen,
                         Styles.marginTop2,
                       ]}
                     >
@@ -912,7 +912,7 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
                       loading={false}
                       isDisabled={false}
                       card={false}
-                      label="Sip"
+                      label="SIP"
                       onPress={_handleSip}
                     />
                   </View>

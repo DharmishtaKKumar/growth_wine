@@ -282,7 +282,7 @@ const BlogDetail: React.FC<BlogDetailRouteProps> = () => {
                       Styles.fontSize10,
                       Styles.lineHeight14,
                       Styles.poppinsRegular,
-                      { color: '#BDBDBD' },
+                      Styles.colorLightishPink,
                     ]}
                   >
                     Brad hugue
@@ -291,7 +291,7 @@ const BlogDetail: React.FC<BlogDetailRouteProps> = () => {
                     style={[
                       Styles.Height4,
                       Styles.Width4,
-                      { backgroundColor: '#BDBDBD' },
+                      Styles.backgroundColorLightishPink,
                       Styles.borderRadius16,
                       Styles.marginHorizontal4,
                     ]}
@@ -301,7 +301,7 @@ const BlogDetail: React.FC<BlogDetailRouteProps> = () => {
                       Styles.fontSize10,
                       Styles.lineHeight14,
                       Styles.poppinsRegular,
-                      { color: '#BDBDBD' },
+                      Styles.colorLightishPink,
                     ]}
                   >
                     21 Apr 2025

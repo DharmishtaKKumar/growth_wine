@@ -172,28 +172,24 @@ const DualLineChart: React.FC = () => {
             const topOffset2 = chartHeight - (yValue2 / maxValue) * chartHeight;
 
             return (
-              <View
-                style={{
-                  position: 'absolute',
-                  flexDirection: 'column',
-                  marginTop: scaleWidth(60),
-                }}
-              >
+              <View style={[Styles.positionAbsolute, Styles.marginTop60, Styles.column]}>
                 {/* Label for item1 */}
                 <View
-                  style={{
-                    position: 'absolute',
-                    top: topOffset1 - scaleWidth(20),
-                    backgroundColor: '#fff',
-                    borderRadius: 6,
-                    paddingHorizontal: 4,
-                    shadowColor: '#000',
-                    shadowOffset: { width: 0, height: 1 },
-                    shadowOpacity: 0.2,
-                    shadowRadius: 2,
-                    elevation: 3,
-                    marginLeft: 20,
-                  }}
+                  style={[
+                    Styles.positionAbsolute,
+                    Styles.backgroundColorWhite,
+                    Styles.borderRadius6,
+                    Styles.paddingHorizontal4,
+                    Styles.marginLeft20,
+                    {
+                      top: topOffset1 - scaleWidth(20),
+                      shadowColor: '#000',
+                      shadowOffset: { width: 0, height: 1 },
+                      shadowOpacity: 0.2,
+                      shadowRadius: 2,
+                      elevation: 3,
+                    },
+                  ]}
                 >
                   <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.colorBlack]}>
                     <Text style={[Styles.interRegular]}>₹</Text>
@@ -203,20 +199,22 @@ const DualLineChart: React.FC = () => {
 
                 {/* Label for item2 */}
                 <View
-                  style={{
-                    position: 'absolute',
-                    top: topOffset2 - scaleWidth(10),
-                    backgroundColor: '#fff',
-                    borderRadius: 6,
-                    paddingHorizontal: 4,
-                    marginTop: 10,
-                    shadowColor: '#000',
-                    shadowOffset: { width: 0, height: 1 },
-                    shadowOpacity: 0.2,
-                    shadowRadius: 2,
-                    elevation: 3,
-                    marginLeft: 20,
-                  }}
+                  style={[
+                    Styles.positionAbsolute,
+                    Styles.backgroundColorWhite,
+                    Styles.borderRadius6,
+                    Styles.paddingHorizontal4,
+                    Styles.marginTop10,
+                    Styles.marginLeft20,
+                    {
+                      top: topOffset2 - scaleWidth(10),
+                      shadowColor: '#000',
+                      shadowOffset: { width: 0, height: 1 },
+                      shadowOpacity: 0.2,
+                      shadowRadius: 2,
+                      elevation: 3,
+                    },
+                  ]}
                 >
                   <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.colorBlack]}>
                     <Text style={[Styles.interRegular]}>₹</Text>

@@ -382,7 +382,7 @@ const Home: React.FC<HomeRouteProps> = (props: HomeRouteProps) => {
                         Styles.lineHeight24,
                         Styles.poppinsMedium,
                         Styles.colorWhite,
-                        { textDecorationLine: 'underline' },
+                        Styles.underLine,
                       ]}
                     >
                       View all
@@ -452,7 +452,7 @@ const Home: React.FC<HomeRouteProps> = (props: HomeRouteProps) => {
                     Styles.lineHeight24,
                     Styles.poppinsMedium,
                     Styles.colorPrimary,
-                    { textDecorationLine: 'underline' },
+                    Styles.underLine,
                   ]}
                 >
                   View all
@@ -603,7 +603,7 @@ const Home: React.FC<HomeRouteProps> = (props: HomeRouteProps) => {
                   Styles.fontSize12,
                   Styles.lineHeight24,
                   Styles.colorWhite,
-                  { textDecorationLine: 'underline' },
+                  Styles.underLine,
                 ]}
               >
                 View all

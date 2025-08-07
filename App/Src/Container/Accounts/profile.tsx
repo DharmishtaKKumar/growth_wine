@@ -20,13 +20,19 @@ import { ImageBackground } from 'react-native';
 import Images from '../../../Assets/Images';
 import { Statusbar } from '../../Component/StatusBar';
 import COLOUR from '../../../Theme/colors';
+import { StackNavigationProp } from '@react-navigation/stack';
+import { useNavigation } from '@react-navigation/native';
 
-// Define drawer content props object type
-type ProfileContentProps = {
-  navigation: any; // Consider replacing 'any' with the correct type for navigation
+// Define the parameter types for each screen in the stack
+type RootStackParamList = {
+  'update-address': { type: number };
 };
 
-export default function Profile({ navigation }: ProfileContentProps): React.JSX.Element {
+type NavigationType = StackNavigationProp<RootStackParamList>;
+
+const Profile: React.FC = () => {
+  // useNavigation variable
+  const navigation = useNavigation<NavigationType>();
   // Function - handling closing the drawer
   const _goBack = () => {
     navigation.goBack();
@@ -43,16 +49,17 @@ export default function Profile({ navigation }: ProfileContentProps): React.JSX.
   };
 
   //Function to handle the edit button
-  const _handleEditButton = () => {
-    console.log('edit button');
+  const _handleEditButton = (id: number) => {
+    navigation.navigate('update-address', { type: id });
   };
 
   // Define drawer item props object type
   type ProfileItemProps = {
     title: string;
     data: string;
-    edit: string;
+    edit: boolean;
     email: boolean;
+    onEdit: () => void;
   };
 
   // INLINE- COMPONENT drawer
@@ -68,7 +75,14 @@ export default function Profile({ navigation }: ProfileContentProps): React.JSX.
           ]}
         >
           <View>
-            <Text style={[Styles.fontSize12, Styles.lineHeight16, Styles.poppinsRegular]}>
+            <Text
+              style={[
+                Styles.fontSize12,
+                Styles.lineHeight16,
+                Styles.poppinsRegular,
+                Styles.colorGraniteGray,
+              ]}
+            >
               {props.title}
             </Text>
 
@@ -118,7 +132,7 @@ export default function Profile({ navigation }: ProfileContentProps): React.JSX.
             <TouchableOpacity
               activeOpacity={0.8}
               style={[Styles.alignSelfCenter]}
-              onPress={() => _handleEditButton(props.title)}
+              onPress={() => props.onEdit(props.title)}
             >
               <Icon name={'pencil'} size={scaleWidth(16)} color={COLOUR.LAVENDER} />
             </TouchableOpacity>
@@ -260,17 +274,19 @@ export default function Profile({ navigation }: ProfileContentProps): React.JSX.
             title={'Permanent address'}
             data={'123, Maple Residency, Sector 5, HSR Layout, Bangalore, Karnataka –560102,India'}
             edit={true}
+            onEdit={() => _handleEditButton(1)}
           />
           <ProfileDetails
             title={'Communication address'}
             data={'123, Maple Residency, Sector 5, HSR Layout, Bangalore, Karnataka –560102,India'}
             edit={true}
+            onEdit={() => _handleEditButton(2)}
           />
           <ProfileDetails title={'Marital status'} data={'Married'} />
         </View>
       </ScrollView>
     </SafeAreaView>
   );
-}
+};
 
 export default Profile;

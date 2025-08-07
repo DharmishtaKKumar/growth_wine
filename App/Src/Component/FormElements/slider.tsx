@@ -101,8 +101,7 @@ export default function Slider(props: SliderProps): React.JSX.Element {
         <Image
           source={props.type == 4 ? Images.slider_marker_2 : Images.slider_marker}
           // defaultSource={require('../../../Assets/images/knob.png')}
-          style={[{ height: '100%', width: '100%' }]}
-          resizeMode="contain"
+          style={[Styles.FullHeight, Styles.FullWidth, Styles.resizeModeContain]}
         />
       </View>
     );

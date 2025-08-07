@@ -59,8 +59,7 @@ const PrimaryButton: React.FC<PrimaryButtonProp> = (props: PrimaryButtonProp) =>
             {props.image && (
               <Image
                 source={{ uri: props.image }}
-                style={[Styles.HeightWidth18, Styles.marginRight8]}
-                resizeMode="contain"
+                style={[Styles.HeightWidth18, Styles.marginRight8, Styles.resizeModeContain]}
               />
             )}
 

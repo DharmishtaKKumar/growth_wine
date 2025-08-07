@@ -18,7 +18,6 @@ const RecommendedBasket: React.FC = () => {
     <Modal
       statusBarTranslucent={true}
       animationInTiming={2000}
-      style={[{ margin: 0 }]}
       animationIn={'slideInUp'}
       backdropOpacity={0}
       isVisible={true}

@@ -181,7 +181,7 @@ const ManageSipCard: React.FC<ManageSipCardProps> = (props: ManageSipCardProps) 
                 Styles.backgroundColorWhite,
                 Styles.alignSelfCenter,
                 data.image_type == 'round' ? Styles.borderRadius56 : Styles.borderRadius8,
-                { resizeMode: 'contain' },
+                Styles.resizeModeContain,
               ]}
             />
             <View style={[Styles.Width176, Styles.alignItemsFlexStart]}>

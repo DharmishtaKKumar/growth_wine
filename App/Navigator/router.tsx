@@ -74,6 +74,8 @@ import {
   NewMpin,
   Profile,
   Settings,
+  UpdateAddress,
+  VerifyEditOtp,
 } from '../Src/Container/Accounts';
 import {
   AddAddress,
@@ -711,6 +713,22 @@ function SignIn() {
       <Stack.Screen
         name="new-mpin"
         component={NewMpin}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="update-address"
+        component={UpdateAddress}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="verify-edit-otp"
+        component={VerifyEditOtp}
         options={{
           headerShown: false,
           ...TransitionPresets.SlideFromRightIOS,

@@ -43,7 +43,9 @@ const HomeCard: React.FC<HomeCardProps> = (props: HomeCardProps) => {
         source={Images.home_background}
         style={[
           Styles.flexOne,
-          { borderBottomEndRadius: 24, borderBottomStartRadius: 24, overflow: 'hidden' },
+          Styles.borderBottomRightRadius24,
+          Styles.borderBottomLeftRadius24,
+          Styles.overFlow,
         ]}
       >
         <View
@@ -74,7 +76,7 @@ const HomeCard: React.FC<HomeCardProps> = (props: HomeCardProps) => {
             <TouchableOpacity
               activeOpacity={0.7}
               style={[
-                { height: 28, width: 28 },
+                Styles.HeightWidth28,
                 Styles.center,
                 Styles.HeightWidth28,
                 Styles.backgroundColorMagicMint,

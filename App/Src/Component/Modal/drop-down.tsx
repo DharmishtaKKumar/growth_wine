@@ -113,8 +113,8 @@ const DropDownModal: React.FC<DropDownProps> = (props: DropDownProps) => {
               Styles.backgroundColorWhite,
               Styles.padding16,
               Styles.paddingTop16,
-              { minHeight: '30%' },
-              { maxHeight: '70%' },
+              Styles.minHeight30,
+              Styles.maxHeight70,
             ]}
           >
             <View style={[Styles.rowSpaceCenter, Styles.marginBottom8]}>

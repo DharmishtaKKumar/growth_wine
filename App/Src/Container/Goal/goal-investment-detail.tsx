@@ -379,7 +379,7 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
                 {item.recommended && (
                   <View
                     style={[
-                      { alignSelf: 'flex-end' },
+                      Styles.alignSelfFlexEnd,
                       Styles.marginRight180,
                       Styles.Width25,
                       Styles.borderTopLeftRadius14,
@@ -404,7 +404,7 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
                       style={[
                         Styles.alignItemsFlexEnd,
                         Styles.marginTopMinus23,
-                        { marginRight: -5 },
+                        Styles.marginRightMinus5,
                       ]}
                     >
                       <View

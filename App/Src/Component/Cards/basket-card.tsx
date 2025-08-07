@@ -55,7 +55,7 @@ const BasketCard: React.FC<BasketCardProps> = (props: BasketCardProps) => {
       {props.showTag == true && (
         <View
           style={[
-            { alignSelf: 'flex-end' },
+            Styles.alignSelfFlexEnd,
             Styles.marginRight60,
             Styles.Width25,
             Styles.borderTopLeftRadius14,

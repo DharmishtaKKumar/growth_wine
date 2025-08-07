@@ -71,7 +71,9 @@ const CalculateInvestmentModal: React.FC<SetBiometricProp> = (props: SetBiometri
           >
             <View
               style={[
-                { borderWidth: 4, borderBottomWidth: 10, borderColor: 'white' },
+                Styles.borderWidth4,
+                Styles.borderBottomWidth10,
+                Styles.borderColorWhite,
                 Styles.Height142,
                 Styles.Width142,
               ]}
