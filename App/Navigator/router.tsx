@@ -64,9 +64,12 @@ import { FundDetail, FundList } from '../Src/Container/Funds';
 import { BlogBookMark, BlogDetail, Blogs } from '../Src/Container/Blogs';
 import DrawerContent from './Drawer/drawer-content';
 import {
+  AboutUs,
   AddNewNominee,
   ChangeMpin,
   EditPhoneNumber,
+  Faq,
+  FaqDetail,
   ManageEditSip,
   ManageNominee,
   ManageSIP,
@@ -729,6 +732,30 @@ function SignIn() {
       <Stack.Screen
         name="verify-edit-otp"
         component={VerifyEditOtp}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="about-us"
+        component={AboutUs}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="faq"
+        component={Faq}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="faq-detail"
+        component={FaqDetail}
         options={{
           headerShown: false,
           ...TransitionPresets.SlideFromRightIOS,

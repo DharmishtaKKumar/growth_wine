@@ -221,14 +221,15 @@ const RiskQuestion: React.FC = () => {
                   Styles.rowCenter,
                   Styles.Height56,
                   Styles.borderWidth1,
+                  Styles.borderRadius8,
+                  answers[currentQuestion.step] === option.id
+                    ? Styles.backgroundColorLavender
+                    : Styles.backgroundColorGhostWhite,
                   Styles.marginTop8,
                   Styles.paddingHorizontal16,
                   answers[currentQuestion.step] === option.id
                     ? Styles.borderColorLavender
                     : Styles.borderColorPrimary,
-                  answers[currentQuestion.step] === option.id
-                    ? Styles.backgroundColorLavender
-                    : Styles.backgroundColorGhostWhite,
                 ]}
                 onPress={() => _handleOptionSelect(option.id)}
               >
@@ -237,17 +238,18 @@ const RiskQuestion: React.FC = () => {
                     style={[
                       Styles.HeightWidth20,
                       Styles.borderRadius20,
+                      Styles.backgroundColorGhostWhite,
                       Styles.center,
                       Styles.borderWidth1,
                       answers[currentQuestion.step] === option.id
                         ? Styles.borderColorLavender
-                        : Styles.borderColorLightishGrey,
+                        : Styles.borderColorLightGreyish,
                     ]}
                   >
                     <View
                       style={[
-                        Styles.Height10,
                         Styles.Width10,
+                        Styles.Height10,
                         Styles.borderRadius10,
                         answers[currentQuestion.step] === option.id
                           ? Styles.backgroundColorLavender

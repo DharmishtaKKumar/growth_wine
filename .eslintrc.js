@@ -188,6 +188,8 @@ module.exports = {
           'notif',
           'middlewares',
           'Aws',
+          'mem',
+          'We’re'
         ],
         skipIfMatch: ['^[-\\w]+/[-\\w.]+$', '^http://[^s]*'],
         minLength: 3,

@@ -17,6 +17,9 @@ import ChangeMpin from './change-mpin';
 import NewMpin from './new-mpin';
 import UpdateAddress from './update-address';
 import VerifyEditOtp from './verify-edit-otp';
+import AboutUs from './about-us';
+import Faq from './faq';
+import FaqDetail from './faq-detail';
 
 export {
   Profile,
@@ -31,4 +34,7 @@ export {
   NewMpin,
   UpdateAddress,
   VerifyEditOtp,
+  AboutUs,
+  Faq,
+  FaqDetail,
 };

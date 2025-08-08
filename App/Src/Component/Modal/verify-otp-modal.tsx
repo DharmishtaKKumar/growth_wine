@@ -245,7 +245,7 @@ const VerifyOtpModal: React.FC<VerifyOTPModalProps> = (props: VerifyOTPModalProp
                     Styles.colorPrimary,
                   ]}
                 >
-                  Resend OTP
+                  Resend OTP{' '}
                 </Text>
                 {second > 0 ? (
                   <Text

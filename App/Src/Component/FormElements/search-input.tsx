@@ -11,10 +11,8 @@ import { TouchableOpacity } from 'react-native';
 type SearchInputProp = {
   type: number;
   editable: boolean;
-  sortFilterStatus: boolean;
   autoFocus: boolean;
   onPressItem: (value: string) => void;
-  onPressSort: () => void;
 };
 
 const SearchInput: React.FC<SearchInputProp> = (props: SearchInputProp) => {
@@ -22,13 +20,18 @@ const SearchInput: React.FC<SearchInputProp> = (props: SearchInputProp) => {
   const searchRef = useRef<any>('');
 
   // useState variables
+  // const [query, setQuery] = useState<string>('');
+  const [type, setType] = useState<number | null>(null);
   const [focused, setFocused] = useState(false);
-  const [sortStatus, setSortStatus] = useState(props.sortFilterStatus);
+  // const [sortStatus, setSortStatus] = useState(props.sortFilterStatus);
+
+  // useEffect(() => {
+  //   setSortStatus(props.sortFilterStatus);
+  // }, [props.sortFilterStatus]);
 
   useEffect(() => {
-    setSortStatus(props.sortFilterStatus);
-    console.log('sortStatus', sortStatus);
-  }, [props.sortFilterStatus]);
+    setType(props.type);
+  }, [props.type]);
 
   // Function - clearing textInput
   const _handleClearInput = () => {
@@ -73,13 +76,14 @@ const SearchInput: React.FC<SearchInputProp> = (props: SearchInputProp) => {
               Styles.flexOne,
               Styles.Height40,
               Styles.poppinsRegular,
-              Styles.fontSize12,
+              Styles.fontSize14,
               Styles.lineHeight16,
               Styles.colorBlack,
               Styles.paddingVertical10,
+              Styles.marginTop2,
             ]}
             ref={searchRef}
-            placeholderTextColor={COLORS.TEXT_GREY}
+            placeholderTextColor={type == 1 ? COLORS.TEXT_GREY : COLORS.AMERCIAN_SILVER}
             selectionColor={COLORS.LAVENDER}
             returnKeyType="done"
             cursorColor={COLORS.LAVENDER}
@@ -91,7 +95,7 @@ const SearchInput: React.FC<SearchInputProp> = (props: SearchInputProp) => {
             }}
           />
           <View>
-            {searchRef.current?.length != 0 && (
+            {searchRef.current?.length > 0 && (
               <TouchableOpacity
                 activeOpacity={0.8}
                 onPress={() => {
@@ -107,8 +111,9 @@ const SearchInput: React.FC<SearchInputProp> = (props: SearchInputProp) => {
     ),
     [],
   );
+
   return (
-    <View style={[]}>
+    <View style={[Styles.flexOne]}>
       <Autocomplete
         data={[]}
         hideResults={true}

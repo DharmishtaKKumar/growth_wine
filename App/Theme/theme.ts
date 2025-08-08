@@ -844,6 +844,9 @@ export default StyleSheet.create({
   borderWidth2: {
     borderWidth: 2,
   },
+  borderWidth3: {
+    borderWidth: 3,
+  },
   borderWidth4: {
     borderWidth: 4,
   },
@@ -1002,9 +1005,6 @@ export default StyleSheet.create({
   borderColorGreen: {
     borderColor: COLOUR.BORDER_GREEN,
   },
-  backgroundColorLightViolet: {
-    backgroundColor: COLOUR.LIGHT_VIOLET,
-  },
   borderColorLightishViolet: {
     borderColor: COLOUR.LIGHTISH_VIOLET,
   },
@@ -1109,9 +1109,17 @@ export default StyleSheet.create({
     width: scaleWidth(20),
     height: scaleWidth(20),
   },
+  HeightWidth60: {
+    height: scaleWidth(60),
+    width: scaleWidth(60),
+  },
   HeightWidth64: {
     height: scaleWidth(64),
     width: scaleWidth(64),
+  },
+  HeightWidth68: {
+    height: scaleWidth(68),
+    width: scaleWidth(68),
   },
   HeightWidth22: {
     width: scaleWidth(22),
@@ -1266,6 +1274,9 @@ export default StyleSheet.create({
   },
   Width156: {
     width: scaleWidth(156),
+  },
+  Width181: {
+    width: scaleWidth(181),
   },
   Width188: {
     width: scaleWidth(188),
@@ -1426,6 +1437,9 @@ export default StyleSheet.create({
   },
   Height40: {
     height: scaleWidth(40),
+  },
+  Height45: {
+    height: scaleWidth(45),
   },
   Height46: {
     height: scaleWidth(46),
@@ -1653,6 +1667,12 @@ export default StyleSheet.create({
   },
   backgroundColorIvoryBlue: {
     backgroundColor: '#F4F4F4',
+  },
+  backgroundColorLightViolet: {
+    backgroundColor: COLOUR.LIGHT_VIOLET,
+  },
+  backgroundColorLiteBlue: {
+    backgroundColor: COLOUR.LITE_BLUE,
   },
   backgroundColorLiteGreen: {
     backgroundColor: COLOUR.LITE_GREEN,
