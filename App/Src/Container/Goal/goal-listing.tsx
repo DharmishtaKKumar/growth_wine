@@ -72,7 +72,12 @@ const numColumns = 2;
 
 // Define the parameter types for each screen in the stack
 type RootStackParamList = {
-  goalDetail: { id: number };
+  'goal-detail': { data: any };
+  house: { data: any };
+  retirement: { data: any };
+  child: { data: any };
+  car: { data: any };
+  wedding: { data: any };
 };
 
 // Define the navigation prop type
@@ -85,7 +90,18 @@ const GoalListing: React.FC = () => {
   // handling goal press
   const _handleGoalDetail = async (id: number) => {
     const goal_data = GOAL_CARD.filter((item) => item.id == id);
-    navigation.navigate('goal-detail', { data: goal_data });
+    if (id == 1) {
+      navigation.navigate('retirement', { data: goal_data });
+    } else if (id == 2) {
+      navigation.navigate('house', { data: goal_data });
+    } else if (id == 3) {
+      navigation.navigate('child', { data: goal_data });
+    } else if (id == 4) {
+      navigation.navigate('car', { data: goal_data });
+    } else if (id == 5) {
+      navigation.navigate('wedding', { data: goal_data });
+    }
+    // navigation.navigate('goal-detail', { data: goal_data });
   };
 
   return (

@@ -52,12 +52,16 @@ import { scaleWidth } from '../Helper/responsive';
 import { Portfolio, PortfolioDetail, Redeem } from '../Src/Container/Portfolio';
 import { BasketDetail, BasketInvest, BasketList, BasketsBreakdown } from '../Src/Container/Baskets';
 import {
+  Car,
+  Child,
   GoalBasketDetail,
   GoalDetail,
   GoalInvest,
   GoalInvestmentDetail,
   GoalListing,
   House,
+  Retirement,
+  Wedding,
 } from '../Src/Container/Goal';
 import { Webview } from '../Src/Container/Web-view';
 import { FundDetail, FundList } from '../Src/Container/Funds';
@@ -279,14 +283,6 @@ function SignUpStack() {
           ...TransitionPresets.SlideFromRightIOS,
         }}
       />
-      <Stack.Screen
-        name="houseGoal"
-        component={House}
-        options={{
-          headerShown: false,
-          ...TransitionPresets.SlideFromRightIOS,
-        }}
-      />
     </Stack.Navigator>
   );
 }
@@ -362,6 +358,46 @@ function SignIn() {
       <Stack.Screen
         name="goal-detail"
         component={GoalDetail}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="house"
+        component={House}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="retirement"
+        component={Retirement}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="child"
+        component={Child}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="car"
+        component={Car}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="wedding"
+        component={Wedding}
         options={{
           headerShown: false,
           ...TransitionPresets.SlideFromRightIOS,

@@ -22,6 +22,7 @@ type CustomNavProp = {
   type: number;
   title: string;
   navigationEnabled?: boolean;
+  paddingBottom: boolean;
 };
 
 // Define the parameter types for each screen in the stack
@@ -46,7 +47,7 @@ const CustomNavBar: React.FC<CustomNavProp> = (props: CustomNavProp) => {
     }
   };
   return (
-    <View style={[Styles.rowCenter, Styles.paddingBottom16]}>
+    <View style={[Styles.rowCenter, !props.paddingBottom && Styles.paddingBottom16]}>
       {props.navigationEnabled == true && (
         <View style={[Styles.marginRight16]}>
           <TouchableOpacity

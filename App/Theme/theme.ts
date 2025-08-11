@@ -1302,6 +1302,9 @@ export default StyleSheet.create({
   Width176: {
     width: scaleWidth(176),
   },
+  Width133: {
+    width: scaleWidth(133),
+  },
   Width134: {
     width: scaleWidth(134),
   },
@@ -1470,6 +1473,9 @@ export default StyleSheet.create({
   },
   Height86: {
     height: scaleWidth(86),
+  },
+  Height89: {
+    height: scaleWidth(89),
   },
   Height90: {
     height: scaleWidth(90),

@@ -110,14 +110,16 @@ export default function Slider(props: SliderProps): React.JSX.Element {
   return (
     <>
       {props.type != 4 ? (
-        <View style={[props.type == 1 && [Styles.row, Styles.spaceBetween, Styles.rowCenter]]}>
+        <View style={[props.type == 1 && [Styles.rowSpaceCenter, Styles.flexOne]]}>
           <Text
             style={[
               Styles.fontSize12,
               Styles.lineHeight16,
               Styles.poppinsRegular,
               Styles.colorBlack,
+              Styles.flexOne,
             ]}
+            numberOfLines={2}
           >
             {props.title}
             {props.isMandatory && <Text style={[Styles.colorErrorRed]}> *</Text>}
