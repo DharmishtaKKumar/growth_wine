@@ -838,6 +838,9 @@ export default StyleSheet.create({
   borderWidth05: {
     borderWidth: 0.5,
   },
+  borderWidth65: {
+    borderWidth: 0.65,
+  },
   borderWidth1: {
     borderWidth: 1,
   },

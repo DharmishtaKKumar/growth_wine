@@ -54,6 +54,7 @@ import { BasketDetail, BasketInvest, BasketList, BasketsBreakdown } from '../Src
 import {
   Car,
   Child,
+  CustomGoal,
   GoalBasketDetail,
   GoalDetail,
   GoalInvest,
@@ -398,6 +399,14 @@ function SignIn() {
       <Stack.Screen
         name="wedding"
         component={Wedding}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="custom"
+        component={CustomGoal}
         options={{
           headerShown: false,
           ...TransitionPresets.SlideFromRightIOS,

@@ -15,6 +15,7 @@ import Retirement from './retirement';
 import Child from './child';
 import Wedding from './wedding';
 import Car from './car';
+import CustomGoal from './custom';
 
 export {
   GoalListing,
@@ -27,4 +28,5 @@ export {
   Child,
   Car,
   Wedding,
+  CustomGoal,
 };

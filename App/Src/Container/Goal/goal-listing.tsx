@@ -5,7 +5,7 @@
  * Version : v1.1
  */
 
-import React from 'react';
+import React, { useState } from 'react';
 import { View, Text, ScrollView, FlatList } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Styles } from '../../../Theme';
@@ -16,6 +16,7 @@ import Images from '../../../Assets/Images';
 import { InvestGoalCard } from '../../Component/Cards';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { useNavigation } from '@react-navigation/native';
+import { CreateGoal } from '../../Component/Modal';
 
 const GOAL_CARD = [
   {
@@ -78,6 +79,7 @@ type RootStackParamList = {
   child: { data: any };
   car: { data: any };
   wedding: { data: any };
+  custom: { name: string; data: any };
 };
 
 // Define the navigation prop type
@@ -86,6 +88,10 @@ type NavigationType = StackNavigationProp<RootStackParamList>;
 const GoalListing: React.FC = () => {
   // navigation declaration
   const navigation = useNavigation<NavigationType>();
+
+  // useState variables
+  const [showCustomModal, setShowCustomModal] = useState<boolean>(false);
+  const [customGoalName, setCustomGoalName] = useState<string>('');
 
   // handling goal press
   const _handleGoalDetail = async (id: number) => {
@@ -100,8 +106,22 @@ const GoalListing: React.FC = () => {
       navigation.navigate('car', { data: goal_data });
     } else if (id == 5) {
       navigation.navigate('wedding', { data: goal_data });
+    } else {
+      setShowCustomModal(true);
     }
     // navigation.navigate('goal-detail', { data: goal_data });
+  };
+
+  // Function - handle continue
+  const _handleContinue = () => {
+    const goal_data = GOAL_CARD.filter((item) => item.id == 6);
+    setShowCustomModal(false);
+    navigation.navigate('custom', { name: customGoalName, data: goal_data });
+  };
+
+  // Function - handle close modal
+  const _handleClose = () => {
+    setShowCustomModal(false);
   };
 
   return (
@@ -164,6 +184,15 @@ const GoalListing: React.FC = () => {
           </View>
         </ScrollView>
       </View>
+      {showCustomModal && (
+        <CreateGoal
+          show={showCustomModal}
+          name={customGoalName}
+          onChangeName={(val: string) => setCustomGoalName(val)}
+          onClose={_handleClose}
+          onContinue={_handleContinue}
+        />
+      )}
     </SafeAreaView>
   );
 };
