@@ -101,11 +101,20 @@ const LinkBankManual: React.FC = () => {
     } else if (accountNumber == null || accountNumber.length == 0) {
       setAccountNumberError('Please enter your account number.');
       return false;
+    } else if (/[^0-9]/.test(accountNumber)) {
+      setAccountNumberError('Invalid account number.');
+      return false;
     } else if (ifscCode == null || ifscCode.length == 0) {
       setIfscCodeError('Please provide ifsc code.');
       return false;
+    } else if (!/^[A-Za-z0-9]+$/.test(ifscCode)) {
+      setIfscCodeError('Invalid ifsc code.');
+      return false;
     } else if (name == null || name.length == 0) {
       setNameError('Please provide account holder name.');
+      return false;
+    } else if (!/^[A-Za-z]+$/.test(name)) {
+      setNameError('Invalid holder name.');
       return false;
     }
     return true;
@@ -172,7 +181,7 @@ const LinkBankManual: React.FC = () => {
               focusId={focusId}
               secureTextEntry={false}
               returnKeyType="done"
-              keyboardType="default"
+              keyboardType="number-pad"
               autoCapitalize="none"
               autoFocus={false}
               onChangeText={(val) => setAccountNumber(val)}

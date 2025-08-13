@@ -50,6 +50,7 @@ const AddBank: React.FC = () => {
       navigation.navigate('link-bank-manual');
     }
   };
+
   return (
     <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]} edges={['top']}>
       <Statusbar type={1} />
