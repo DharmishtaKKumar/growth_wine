@@ -228,7 +228,7 @@ export default function DrawerContent({ navigation }: DrawerContentProps): React
           <DrawerItem label={'Orders'} screen={'order-list'} icon={'orders-icon'} />
           <DrawerItem label={'Manage Nominee'} screen={'manage-nominee'} icon={'manage-nominee'} />
           <DrawerItem label={'Settings'} screen={'settings'} icon={'settings'} />
-          <DrawerItem label={'FAQ'} screen={'faqs'} icon={'faq-icon'} />
+          <DrawerItem label={'FAQ'} screen={'faq'} icon={'faq-icon'} />
           <DrawerItem label={'About Us'} screen={'about-us'} icon={'home'} />
         </View>
 

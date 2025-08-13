@@ -83,6 +83,16 @@ const Images = {
   switch_off: require('./switch_off.png'),
   biometric: require('./biometric.png'),
   up_arrow_gif: require('./up_arrow.png'),
+  mem_1: require('./mem_1.png'),
+  mem_2: require('./mem_2.png'),
+  mem_3: require('./mem_3.png'),
+  mem_4: require('./mem_4.png'),
+  faq_1: require('./faq_1.png'),
+  faq_2: require('./faq_2.png'),
+  faq_3: require('./faq_3.png'),
+  faq_4: require('./faq_4.png'),
+  faq_5: require('./faq_5.png'),
+  faq_6: require('./faq_6.png'),
   // Add more image imports here
 };
 

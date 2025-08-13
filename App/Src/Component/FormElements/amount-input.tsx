@@ -64,8 +64,8 @@ const AmountInput: React.FC<AmountInputProps> = (props: AmountInputProps) => {
           <Text
             style={[
               Styles.poppinsRegular,
-              Styles.fontSize14,
-              Styles.lineHeight20,
+              props.type == 3 ? Styles.fontSize12 : Styles.fontSize14,
+              props.type == 3 ? Styles.lineHeight16 : Styles.lineHeight20,
               Styles.colorBlack,
             ]}
           >
@@ -100,23 +100,29 @@ const AmountInput: React.FC<AmountInputProps> = (props: AmountInputProps) => {
       <View
         style={[
           Styles.rowCenter,
-          props.type == 2 ? Styles.Height40 : Styles.Height48,
+          props.type == 1 ? Styles.Height48 : Styles.Height40,
           Styles.borderWidth1,
           Styles.borderRadius8,
           Styles.borderColorGrey,
           Styles.marginTop8,
           Styles.backgroundColorWhite,
-          props.type == 1 ? Styles.paddingHorizontal8 : Styles.paddingHorizontal16,
+          props.type == 1 || props.type == 3
+            ? Styles.paddingHorizontal8
+            : Styles.paddingHorizontal16,
           props.customWrapperStyle,
         ]}
       >
         <Text
-          style={[Styles.fontSize14, Styles.lineHeight16, Styles.interRegular, Styles.colorBlack]}
+          style={[Styles.fontSize14, Styles.lineHeight16, Styles.interMedium, Styles.colorBlack]}
         >
           ₹
         </Text>
         <View
-          style={[Styles.flexOne, Styles.justifyCenter, props.type == 2 && Styles.rowSpaceCenter]}
+          style={[
+            Styles.flexOne,
+            Styles.justifyCenter,
+            (props.type == 2 || props.type == 3) && Styles.rowSpaceCenter,
+          ]}
         >
           {/* <Icon
               name={'rupee'}
@@ -130,7 +136,7 @@ const AmountInput: React.FC<AmountInputProps> = (props: AmountInputProps) => {
               Styles.flexOne,
               props.type == 1 ? Styles.Height32 : Styles.Height48,
               Styles.poppinsRegular,
-              props.type == 1
+              props.type == 1 || props.type == 3
                 ? [Styles.fontSize12, Styles.lineHeight16, Styles.colorBlack]
                 : [Styles.fontSize14, Styles.lineHeight16, Styles.colorBlack],
               Styles.paddingLeft8,

@@ -47,7 +47,7 @@ const FUND_LIST = [
     name: 'Aditya Birla Sun Life PSU Equity Fund',
     image: Images.fund_1,
     returns_percentage: '36.44%',
-    min_sip: '₹500',
+    min_sip: '500',
     rating: '5',
     recommended: true,
     properties: [
@@ -70,7 +70,7 @@ const FUND_LIST = [
     name: 'HDFC Flexi Cap Direct Plan Growth',
     image: Images.fund_3,
     returns_percentage: '30.33%',
-    min_sip: '₹500',
+    min_sip: '500',
     rating: '5',
     recommended: false,
     properties: [
@@ -93,7 +93,7 @@ const FUND_LIST = [
     name: 'Franklin India Opportunities Direct Fund Grow',
     image: Images.fund_3,
     returns_percentage: '30.33%',
-    min_sip: '₹500',
+    min_sip: '500',
     rating: '5',
     recommended: false,
     properties: [
@@ -116,7 +116,7 @@ const FUND_LIST = [
     name: 'Parag Parikh Flexi Cap Fund Direct Growth',
     image: Images.fund_2,
     returns_percentage: '36.89%',
-    min_sip: '₹500',
+    min_sip: '500',
     rating: '5',
     recommended: false,
     properties: [

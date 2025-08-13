@@ -250,10 +250,8 @@ const FundFilterModal: React.FC<FundFilterProps> = (props: FundFilterProps) => {
                     <SearchInput
                       type={1}
                       editable={true}
-                      sortFilterStatus={false}
                       autoFocus={false}
                       onPressItem={_handleSearch}
-                      onPressSort={() => {}}
                     />
                   </View>
                 )}

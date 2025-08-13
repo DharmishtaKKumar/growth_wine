@@ -838,11 +838,17 @@ export default StyleSheet.create({
   borderWidth05: {
     borderWidth: 0.5,
   },
+  borderWidth65: {
+    borderWidth: 0.65,
+  },
   borderWidth1: {
     borderWidth: 1,
   },
   borderWidth2: {
     borderWidth: 2,
+  },
+  borderWidth3: {
+    borderWidth: 3,
   },
   borderWidth4: {
     borderWidth: 4,
@@ -1002,9 +1008,6 @@ export default StyleSheet.create({
   borderColorGreen: {
     borderColor: COLOUR.BORDER_GREEN,
   },
-  backgroundColorLightViolet: {
-    backgroundColor: COLOUR.LIGHT_VIOLET,
-  },
   borderColorLightishViolet: {
     borderColor: COLOUR.LIGHTISH_VIOLET,
   },
@@ -1109,9 +1112,17 @@ export default StyleSheet.create({
     width: scaleWidth(20),
     height: scaleWidth(20),
   },
+  HeightWidth60: {
+    height: scaleWidth(60),
+    width: scaleWidth(60),
+  },
   HeightWidth64: {
     height: scaleWidth(64),
     width: scaleWidth(64),
+  },
+  HeightWidth68: {
+    height: scaleWidth(68),
+    width: scaleWidth(68),
   },
   HeightWidth22: {
     width: scaleWidth(22),
@@ -1267,6 +1278,9 @@ export default StyleSheet.create({
   Width156: {
     width: scaleWidth(156),
   },
+  Width181: {
+    width: scaleWidth(181),
+  },
   Width188: {
     width: scaleWidth(188),
   },
@@ -1290,6 +1304,9 @@ export default StyleSheet.create({
   },
   Width176: {
     width: scaleWidth(176),
+  },
+  Width133: {
+    width: scaleWidth(133),
   },
   Width134: {
     width: scaleWidth(134),
@@ -1427,6 +1444,9 @@ export default StyleSheet.create({
   Height40: {
     height: scaleWidth(40),
   },
+  Height45: {
+    height: scaleWidth(45),
+  },
   Height46: {
     height: scaleWidth(46),
   },
@@ -1456,6 +1476,9 @@ export default StyleSheet.create({
   },
   Height86: {
     height: scaleWidth(86),
+  },
+  Height89: {
+    height: scaleWidth(89),
   },
   Height90: {
     height: scaleWidth(90),
@@ -1653,6 +1676,12 @@ export default StyleSheet.create({
   },
   backgroundColorIvoryBlue: {
     backgroundColor: '#F4F4F4',
+  },
+  backgroundColorLightViolet: {
+    backgroundColor: COLOUR.LIGHT_VIOLET,
+  },
+  backgroundColorLiteBlue: {
+    backgroundColor: COLOUR.LITE_BLUE,
   },
   backgroundColorLiteGreen: {
     backgroundColor: COLOUR.LITE_GREEN,

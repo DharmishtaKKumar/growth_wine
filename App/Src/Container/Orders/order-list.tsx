@@ -18,7 +18,7 @@ import { ScrollView } from 'react-native';
 import { CustomNavBar } from '../../Component/Header';
 import { _formatToRupees } from '../../../Helper/converter';
 import { OrderInfoCard } from '../../Component/Cards';
-import { FundFilterModal } from '../../Component/Modal';
+import { OrderFilter } from '../../Component/Modal';
 import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
 import { Statusbar } from '../../Component/StatusBar';
@@ -44,78 +44,6 @@ const FILTER_LIST = [
     id: 4,
     name: 'Funds',
     title: 'Fund',
-  },
-];
-
-const FILTER_DATA = [
-  {
-    id: 1,
-    name: 'AMC',
-    filterType: 'checkbox',
-    filters: [
-      { id: 1, name: 'Axis Mutual fund' },
-      { id: 2, name: 'Bajaj Finserv Mutual Fund' },
-      { id: 3, name: 'Baroda Mutual Fund' },
-      { id: 4, name: 'HDFC Mutual Fund' },
-      { id: 5, name: 'Bank of India Mutual Fund' },
-      { id: 6, name: 'Axis Mutual fund' },
-      { id: 7, name: 'Bajaj Finserv Mutual Fund' },
-      { id: 8, name: 'Baroda Mutual Fund' },
-      { id: 9, name: 'HDFC Mutual Fund' },
-      { id: 10, name: 'Bank of India Mutual Fund' },
-      { id: 11, name: 'Axis Mutual fund' },
-      { id: 12, name: 'Bajaj Finserv Mutual Fund' },
-      { id: 13, name: 'Baroda Mutual Fund' },
-      { id: 14, name: 'HDFC Mutual Fund' },
-      { id: 15, name: 'Bank of India Mutual Fund' },
-    ],
-  },
-  {
-    id: 2,
-    name: 'Sub category',
-    filterType: 'radio',
-    filters: [
-      { id: 1, name: 'Index funds' },
-      { id: 2, name: 'Large cap' },
-      { id: 3, name: 'Mid cap' },
-      { id: 4, name: 'Small cap' },
-      { id: 5, name: 'Flexi cap' },
-    ],
-  },
-  {
-    id: 3,
-    name: 'Risk',
-    filterType: 'radio',
-    filters: [
-      { id: 1, name: 'Low' },
-      { id: 2, name: 'Balanced' },
-      { id: 3, name: 'Moderate' },
-      { id: 4, name: 'Aggressive' },
-      { id: 5, name: 'Very Aggressive' },
-    ],
-  },
-  {
-    id: 4,
-    name: 'Sort by',
-    filterType: 'radio',
-    filters: [
-      { id: 1, name: 'Popularity' },
-      { id: 2, name: 'Ratings - Low to High' },
-      { id: 3, name: '3Y Returns - High to Low' },
-      { id: 4, name: '3Y Returns - Low to High' },
-    ],
-  },
-  {
-    id: 5,
-    name: 'Ratings',
-    filterType: 'radio',
-    filters: [
-      { id: 1, name: '4' },
-      { id: 2, name: '4' },
-      { id: 3, name: '3' },
-      { id: 4, name: '2' },
-      { id: 5, name: '1' },
-    ],
   },
 ];
 
@@ -253,12 +181,7 @@ const OrderList: React.FC = () => {
       </ScrollView>
 
       {/* Filter modal */}
-      <FundFilterModal
-        show={filterModal}
-        data={FILTER_DATA}
-        onClose={() => setFilterModal(false)}
-        onPress={() => setFilterModal(false)}
-      />
+      <OrderFilter show={filterModal} onClose={() => setFilterModal(false)} />
     </SafeAreaView>
   );
 };

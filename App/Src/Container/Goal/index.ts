@@ -11,5 +11,22 @@ import GoalDetail from './goal-detail';
 import GoalInvestmentDetail from './goal-investment-detail';
 import GoalBasketDetail from './goal-basket-detail';
 import GoalInvest from './goal-invest';
+import Retirement from './retirement';
+import Child from './child';
+import Wedding from './wedding';
+import Car from './car';
+import CustomGoal from './custom';
 
-export { GoalListing, House, GoalDetail, GoalInvest, GoalInvestmentDetail, GoalBasketDetail };
+export {
+  GoalListing,
+  House,
+  GoalDetail,
+  GoalInvest,
+  GoalInvestmentDetail,
+  GoalBasketDetail,
+  Retirement,
+  Child,
+  Car,
+  Wedding,
+  CustomGoal,
+};

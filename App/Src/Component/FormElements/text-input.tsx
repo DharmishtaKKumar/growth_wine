@@ -93,7 +93,6 @@ const CustomTextInput: React.FC<TextInputProps> = (props: TextInputProps) => {
               Styles.lineHeight16,
               Styles.colorErrorRed,
             ]}
-            numberOfLines={1}
           >
             {'* '}
             {props.error}

@@ -52,21 +52,29 @@ import { scaleWidth } from '../Helper/responsive';
 import { Portfolio, PortfolioDetail, Redeem } from '../Src/Container/Portfolio';
 import { BasketDetail, BasketInvest, BasketList, BasketsBreakdown } from '../Src/Container/Baskets';
 import {
+  Car,
+  Child,
+  CustomGoal,
   GoalBasketDetail,
   GoalDetail,
   GoalInvest,
   GoalInvestmentDetail,
   GoalListing,
   House,
+  Retirement,
+  Wedding,
 } from '../Src/Container/Goal';
 import { Webview } from '../Src/Container/Web-view';
 import { FundDetail, FundList } from '../Src/Container/Funds';
 import { BlogBookMark, BlogDetail, Blogs } from '../Src/Container/Blogs';
 import DrawerContent from './Drawer/drawer-content';
 import {
+  AboutUs,
   AddNewNominee,
   ChangeMpin,
   EditPhoneNumber,
+  Faq,
+  FaqDetail,
   ManageEditSip,
   ManageNominee,
   ManageSIP,
@@ -276,14 +284,6 @@ function SignUpStack() {
           ...TransitionPresets.SlideFromRightIOS,
         }}
       />
-      <Stack.Screen
-        name="houseGoal"
-        component={House}
-        options={{
-          headerShown: false,
-          ...TransitionPresets.SlideFromRightIOS,
-        }}
-      />
     </Stack.Navigator>
   );
 }
@@ -359,6 +359,54 @@ function SignIn() {
       <Stack.Screen
         name="goal-detail"
         component={GoalDetail}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="house"
+        component={House}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="retirement"
+        component={Retirement}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="child"
+        component={Child}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="car"
+        component={Car}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="wedding"
+        component={Wedding}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="custom"
+        component={CustomGoal}
         options={{
           headerShown: false,
           ...TransitionPresets.SlideFromRightIOS,
@@ -729,6 +777,30 @@ function SignIn() {
       <Stack.Screen
         name="verify-edit-otp"
         component={VerifyEditOtp}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="about-us"
+        component={AboutUs}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="faq"
+        component={Faq}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="faq-detail"
+        component={FaqDetail}
         options={{
           headerShown: false,
           ...TransitionPresets.SlideFromRightIOS,

@@ -20,9 +20,10 @@ const RecommendedBasket: React.FC = () => {
       animationInTiming={2000}
       animationIn={'slideInUp'}
       backdropOpacity={0}
+      style={[{ margin: 0 }]}
       isVisible={true}
     >
-      <View style={[Styles.flexOne, Styles.justifyFlexEnd]}>
+      <View style={[Styles.flexOne, Styles.alignItemsCenter, Styles.justifyFlexEnd]}>
         <RecommendedBasketCard />
       </View>
     </Modal>

@@ -104,7 +104,7 @@ const FundCard: React.FC<FundCardProps> = (props: FundCardProps) => {
                   Styles.poppinsMedium,
                   Styles.fontSize14,
                   Styles.lineHeight20,
-                  Styles.colorGreen,
+                  Styles.colorSuccessGreen,
                 ]}
               >
                 {data.returns_percentage}
@@ -168,6 +168,7 @@ const FundCard: React.FC<FundCardProps> = (props: FundCardProps) => {
                   Styles.colorBlack,
                 ]}
               >
+                <Text style={[Styles.interSemiBold]}>₹</Text>
                 {data.min_sip}
               </Text>
               <Text

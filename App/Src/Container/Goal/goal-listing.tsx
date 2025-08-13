@@ -5,7 +5,7 @@
  * Version : v1.1
  */
 
-import React from 'react';
+import React, { useState } from 'react';
 import { View, Text, ScrollView, FlatList } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Styles } from '../../../Theme';
@@ -16,6 +16,7 @@ import Images from '../../../Assets/Images';
 import { InvestGoalCard } from '../../Component/Cards';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { useNavigation } from '@react-navigation/native';
+import { CreateGoal } from '../../Component/Modal';
 
 const GOAL_CARD = [
   {
@@ -72,7 +73,13 @@ const numColumns = 2;
 
 // Define the parameter types for each screen in the stack
 type RootStackParamList = {
-  goalDetail: { id: number };
+  'goal-detail': { data: any };
+  house: { data: any };
+  retirement: { data: any };
+  child: { data: any };
+  car: { data: any };
+  wedding: { data: any };
+  custom: { name: string; data: any };
 };
 
 // Define the navigation prop type
@@ -82,10 +89,39 @@ const GoalListing: React.FC = () => {
   // navigation declaration
   const navigation = useNavigation<NavigationType>();
 
+  // useState variables
+  const [showCustomModal, setShowCustomModal] = useState<boolean>(false);
+  const [customGoalName, setCustomGoalName] = useState<string>('');
+
   // handling goal press
   const _handleGoalDetail = async (id: number) => {
     const goal_data = GOAL_CARD.filter((item) => item.id == id);
-    navigation.navigate('goal-detail', { data: goal_data });
+    if (id == 1) {
+      navigation.navigate('retirement', { data: goal_data });
+    } else if (id == 2) {
+      navigation.navigate('house', { data: goal_data });
+    } else if (id == 3) {
+      navigation.navigate('child', { data: goal_data });
+    } else if (id == 4) {
+      navigation.navigate('car', { data: goal_data });
+    } else if (id == 5) {
+      navigation.navigate('wedding', { data: goal_data });
+    } else {
+      setShowCustomModal(true);
+    }
+    // navigation.navigate('goal-detail', { data: goal_data });
+  };
+
+  // Function - handle continue
+  const _handleContinue = () => {
+    const goal_data = GOAL_CARD.filter((item) => item.id == 6);
+    setShowCustomModal(false);
+    navigation.navigate('custom', { name: customGoalName, data: goal_data });
+  };
+
+  // Function - handle close modal
+  const _handleClose = () => {
+    setShowCustomModal(false);
   };
 
   return (
@@ -148,6 +184,15 @@ const GoalListing: React.FC = () => {
           </View>
         </ScrollView>
       </View>
+      {showCustomModal && (
+        <CreateGoal
+          show={showCustomModal}
+          name={customGoalName}
+          onChangeName={(val: string) => setCustomGoalName(val)}
+          onClose={_handleClose}
+          onContinue={_handleContinue}
+        />
+      )}
     </SafeAreaView>
   );
 };

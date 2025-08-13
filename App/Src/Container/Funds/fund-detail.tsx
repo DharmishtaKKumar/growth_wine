@@ -812,6 +812,7 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
                         Styles.marginTop2,
                       ]}
                     >
+                      <Text style={[Styles.interSemiBold]}>₹</Text>
                       {data.min_sip}
                     </Text>
                   </View>

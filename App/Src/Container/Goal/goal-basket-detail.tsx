@@ -26,7 +26,7 @@ import { CustomNavBar } from '../../Component/Header';
 import Images from '../../../Assets/Images';
 import { _formatToRupees } from '../../../Helper/converter';
 import Icon from '../../../Assets/icon';
-import { scaleHeight, scaleWidth } from '../../../Helper/responsive';
+import { scaleWidth } from '../../../Helper/responsive';
 import LinearGradient from 'react-native-linear-gradient';
 import Accordion from 'react-native-collapsible/Accordion';
 import { Statusbar } from '../../Component/StatusBar';
@@ -279,9 +279,9 @@ const GoalBasketDetail: React.FC = () => {
           </View>
         ) : (
           <View style={[Styles.row, Styles.alignItemsCenter, Styles.paddingTop4]}>
-            {rupeeIcon == true && (
-              <Icon name={'rupee'} size={scaleHeight(11)} color={COLORS.BLACK} />
-            )}
+            {/* {rupeeIcon == true && (
+              
+            )} */}
             <Text
               style={[
                 Styles.fontSize16,
@@ -290,6 +290,7 @@ const GoalBasketDetail: React.FC = () => {
                 Styles.poppinsSemiBold,
               ]}
             >
+              <Text style={[Styles.interSemiBold]}>{rupeeIcon == true && '₹'}</Text>
               {value}
             </Text>
           </View>
@@ -313,13 +314,13 @@ const GoalBasketDetail: React.FC = () => {
           {title}
         </Text>
         <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginLeft4]}>
-          {rupeeIcon == true && (
+          {/* {rupeeIcon == true && (
             <Icon
               name={'rupee'}
               size={scaleHeight(9)}
               color={type == 1 ? COLORS.SUCCESS_GREEN : COLORS.BLACK}
             />
-          )}
+          )} */}
           <Text
             style={[
               Styles.fontSize12,
@@ -329,6 +330,7 @@ const GoalBasketDetail: React.FC = () => {
               Styles.paddingTop2,
             ]}
           >
+            <Text style={[Styles.interSemiBold]}>{rupeeIcon == true && '₹'}</Text>
             {value}
           </Text>
         </View>

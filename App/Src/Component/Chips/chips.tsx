@@ -39,17 +39,23 @@ const Chips: React.FC<ChipsProps> = (props: ChipsProps) => {
     <View>
       <Text
         style={[
-          Styles.poppinsRegular,
+          props.type == 3 ? Styles.poppinsMedium : Styles.poppinsRegular,
           props.type == 1 ? Styles.fontSize16 : Styles.fontSize14,
           Styles.lineHeight20,
           Styles.colorBlack,
-          Styles.marginBottom12,
+          props.type == 3 ? Styles.marginBottom16 : Styles.marginBottom12,
         ]}
       >
         {props.title}
         {props.isMandatory && <Text style={[Styles.colorErrorRed]}> *</Text>}
       </Text>
-      <View style={[Styles.row, Styles.flexWrap, { rowGap: scaleWidth(8) }]}>
+      <View
+        style={[
+          Styles.row,
+          Styles.flexWrap,
+          { rowGap: props.type == 3 ? scaleWidth(16) : scaleWidth(8) },
+        ]}
+      >
         {data.map((item: any) => {
           const isSelected = props.selectedId === item.id;
 
@@ -58,23 +64,36 @@ const Chips: React.FC<ChipsProps> = (props: ChipsProps) => {
               <TouchableOpacity activeOpacity={0.8} onPress={() => _handleSelect(item.id)}>
                 <View
                   style={[
-                    Styles.borderRadius48,
-                    Styles.borderWidth1,
-                    // Styles.Height28,
-                    isSelected ? Styles.borderColorLightViolet : Styles.borderColorLightish,
-                    isSelected ? Styles.backgroundColorLight : Styles.backgroundColorLightWhite,
-                    Styles.paddingVertical2,
-                    Styles.paddingHorizontal12,
+                    props.type == 3 ? Styles.borderRadius8 : Styles.borderRadius48,
+                    props.type != 3 && Styles.borderWidth1,
+                    props.type != 3 && isSelected
+                      ? Styles.borderColorLightViolet
+                      : Styles.borderColorLightish,
+                    isSelected
+                      ? props.type === 3
+                        ? Styles.backgroundColorLavender
+                        : Styles.backgroundColorLight
+                      : props.type === 3
+                      ? Styles.backgroundColorPinkishGrey
+                      : Styles.backgroundColorLightWhite,
+                    props.type == 3 ? Styles.paddingVertical4 : Styles.paddingVertical2,
+                    props.type == 3 ? Styles.paddingHorizontal8 : Styles.paddingHorizontal12,
                     Styles.marginRight8,
                     Styles.center,
                   ]}
                 >
                   <Text
                     style={[
-                      Styles.fontSize14,
-                      Styles.lineHeight20,
-                      Styles.poppinsRegular,
-                      isSelected ? Styles.colorPrimary : Styles.colorGray2,
+                      props.type === 3 ? Styles.fontSize12 : Styles.fontSize14,
+                      props.type === 3 ? Styles.lineHeight14 : Styles.lineHeight20,
+                      props.type === 3 ? Styles.poppinsMedium : Styles.poppinsRegular,
+                      isSelected
+                        ? props.type === 3
+                          ? Styles.colorWhite
+                          : Styles.colorPrimary
+                        : props.type === 3
+                        ? Styles.colorBlack
+                        : Styles.colorGray2,
                     ]}
                   >
                     {item.name}
