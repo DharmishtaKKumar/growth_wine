@@ -5,10 +5,11 @@
  * Version : v1.1
  */
 
-import React, { useEffect } from 'react';
-import { LogBox, Text } from 'react-native';
+import React, { JSX, useEffect } from 'react';
+import { LogBox, Platform, Text } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import Orientation from 'react-native-orientation-locker';
+import Toast, { BaseToast, ToastProps } from 'react-native-toast-message';
 
 // navigation import
 import { NavigationContainer } from '@react-navigation/native';
@@ -100,8 +101,10 @@ import {
   LinkBankUpi,
 } from '../Src/Container/KYC';
 import { AddNewBank, BankDetail, ManageBank, MandateList } from '../Src/Container/Bank';
-import { COLORS } from '../Theme';
+import { COLORS, Styles } from '../Theme';
 import { OrderDetail, OrderList } from '../Src/Container/Orders';
+import { View } from 'react-native';
+import Icon from '../Assets/icon';
 
 // screen import
 // navigation variable
@@ -111,6 +114,131 @@ const Drawer = createDrawerNavigator();
 
 // @ts-expect-error: third-party lib has incorrect types
 Text.defaultProps = { allowFontScaling: false };
+
+export const toastConfig: Record<string, (props: ToastProps) => JSX.Element> = {
+  /*
+        Overwrite 'success' type,
+        by modifying the existing `BaseToast` component
+    */
+  success: (props: ToastProps): JSX.Element => (
+    <View>
+      {props.text1 != undefined && ( // block to avoid unwanted toast while initiating RP SDK. https://github.com/calintamas/react-native-toast-message/issues/428
+        <View
+          style={[
+            Styles.row,
+            Styles.backgroundColorSuccessGreen,
+            Styles.borderRadius8,
+            Styles.margin8,
+            Styles.Height40,
+            Styles.marginHorizontal16,
+            {
+              maxHeight: Platform.OS === 'android' ? scaleWidth(65) : scaleWidth(75),
+              minHeight: scaleWidth(40),
+            },
+          ]}
+        >
+          <BaseToast
+            {...props}
+            style={[
+              Styles.FullWidth,
+              Styles.FullHeight,
+              Styles.row,
+              Styles.backgroundColorSuccessGreen,
+              { borderLeftWidth: 0 },
+              Styles.borderRadius8,
+            ]}
+            contentContainerStyle={[Styles.paddingHorizontal16, Styles.borderRadius8]}
+            text1Style={[
+              Styles.fontSize12,
+              Styles.lineHeight16,
+              Styles.colorWhite,
+              { fontFamily: 'Poppins-Regular', fontWeight: '400', letterSpacing: 0.5 },
+            ]}
+            text1NumberOfLines={10}
+            renderTrailingIcon={() => (
+              <View
+                style={[
+                  Styles.justifyCenter,
+                  Styles.paddingRight16,
+                  Styles.backgroundColorSuccessGreen,
+                  Styles.borderBottomRightRadius8,
+                  Styles.borderTopRightRadius8,
+                ]}
+              >
+                <Icon name={'close'} size={scaleWidth(20)} color={COLORS.WHITE} />
+              </View>
+            )}
+          />
+        </View>
+      )}
+    </View>
+  ),
+  failure: (props: ToastProps): JSX.Element => (
+    <View
+      style={[
+        Styles.row,
+        Styles.backgroundColorRed,
+        Styles.borderRadius8,
+        Styles.margin8,
+        Styles.marginHorizontal16,
+        {
+          maxHeight: Platform.OS === 'android' ? scaleWidth(65) : scaleWidth(75),
+          minHeight: scaleWidth(52),
+        },
+      ]}
+    >
+      <BaseToast
+        {...props}
+        style={[
+          Styles.FullWidth,
+          Styles.FullHeight,
+          Styles.row,
+          Styles.borderColorErrorRed,
+          Styles.backgroundColorRed,
+          { borderLeftWidth: 0 },
+          Styles.borderRadius8,
+        ]}
+        contentContainerStyle={[
+          Styles.backgroundColorRed,
+          Styles.paddingVertical8,
+          Styles.borderRadius8,
+        ]}
+        text1Style={[
+          Styles.fontSize12,
+          Styles.lineHeight16,
+          Styles.colorWhite,
+          { fontFamily: 'Poppins-Regular', fontWeight: '400', letterSpacing: 0.5 },
+        ]}
+        text1NumberOfLines={10}
+        renderTrailingIcon={() => (
+          <View
+            style={[
+              Styles.justifyCenter,
+              Styles.paddingRight16,
+              Styles.borderTopRightRadius8,
+              Styles.borderBottomRightRadius8,
+              Styles.backgroundColorRed,
+            ]}
+          >
+            <Icon name={'close'} size={scaleWidth(20)} color={COLORS.WHITE} />
+          </View>
+        )}
+      />
+    </View>
+  ),
+  null: (): JSX.Element => (
+    <View
+      style={[
+        Styles.row,
+        Styles.borderRadius8,
+        Styles.margin8,
+        Styles.Height48,
+        Styles.marginHorizontal16,
+        Styles.backgroundColorRed,
+      ]}
+    />
+  ),
+};
 
 //INLINE COMPONENT - drawer component
 function DrawerScreen() {
@@ -948,6 +1076,16 @@ const App: React.FC = () => {
             <SignIn />
           )}
         </NavigationContainer>
+        <Toast
+          position="bottom"
+          bottomOffset={20}
+          config={toastConfig}
+          autoHide={true}
+          swipeable={false}
+          onPress={() => {
+            Toast.hide();
+          }}
+        />
       </AuthContext.Provider>
     </SafeAreaProvider>
   );

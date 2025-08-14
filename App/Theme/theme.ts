@@ -970,6 +970,9 @@ export default StyleSheet.create({
   borderBottomRightRadius5: {
     borderBottomRightRadius: scaleWidth(5),
   },
+  borderBottomRightRadius8: {
+    borderBottomRightRadius: scaleWidth(8),
+  },
   borderBottomRightRadius16: {
     borderBottomRightRadius: scaleWidth(16),
   },
@@ -1676,6 +1679,12 @@ export default StyleSheet.create({
   },
   backgroundColorIvoryBlue: {
     backgroundColor: '#F4F4F4',
+  },
+  backgroundColorRed: {
+    backgroundColor: COLOUR.ERROR_RED,
+  },
+  backgroundColorSuccessGreen: {
+    backgroundColor: COLOUR.SUCCESS_GREEN,
   },
   backgroundColorLightViolet: {
     backgroundColor: COLOUR.LIGHT_VIOLET,
