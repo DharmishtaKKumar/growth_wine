@@ -241,7 +241,7 @@ const House: React.FC<HouseGoalProps> = (props: HouseGoalProps) => {
               </View>
               <View style={[Styles.marginTop20]}>
                 <Slider
-                  min={5}
+                  min={1}
                   max={50}
                   values={[tenure]}
                   title={'Tenure'}
