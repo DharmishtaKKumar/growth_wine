@@ -72,8 +72,8 @@ const SignUp: React.FC = () => {
   const _handleContinue = () => {
     const valid = _validate();
     if (valid == true) {
-      // navigation.navigate('signup-verify-otp', { phone: phoneNumber });
-      _getOtp();
+      navigation.navigate('signup-verify-otp', { phone: phoneNumber });
+      // _getOtp();
     }
   };
 

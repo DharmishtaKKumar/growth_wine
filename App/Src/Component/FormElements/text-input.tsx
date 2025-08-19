@@ -85,7 +85,7 @@ const CustomTextInput: React.FC<TextInputProps> = (props: TextInputProps) => {
       </View>
       {/* Error Text */}
       {!!props.error && (
-        <View style={[Styles.Height24, Styles.marginTop4]}>
+        <View style={[Styles.marginTop4]}>
           <Text
             style={[
               Styles.poppinsRegular,
