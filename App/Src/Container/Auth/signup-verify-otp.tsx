@@ -6,7 +6,7 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useContext, useEffect, useRef, useState } from 'react';
 import { AuthBanner } from '../../Component/AuthBanner';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { RouteProp, useNavigation } from '@react-navigation/native';
@@ -15,9 +15,13 @@ import { Styles } from '../../../Theme';
 import { PrimaryButton } from '../../Component/Button';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Statusbar } from '../../Component/StatusBar';
+import Toast from 'react-native-toast-message';
+import { Service } from '../../../Service';
+import { AuthContext } from '../../../Navigator/router';
+import EncryptedStorage from 'react-native-encrypted-storage';
 
 type RootStackParamList = {
-  'create-pin': undefined;
+  'create-pin': { refresh_token: string };
 };
 
 type NavigationType = StackNavigationProp<RootStackParamList>;
@@ -30,7 +34,12 @@ type SingUpRouteProps = {
   route: SingUpRouteProp;
 };
 
+interface AuthContextProps {
+  logIn: () => void;
+}
+
 const SignUpVerifyOtp: React.FC<SingUpRouteProps> = (props: SingUpRouteProps) => {
+  const { logIn } = useContext<AuthContextProps>(AuthContext);
   const navigation = useNavigation<NavigationType>();
 
   // useRef variable
@@ -38,11 +47,14 @@ const SignUpVerifyOtp: React.FC<SingUpRouteProps> = (props: SingUpRouteProps) =>
 
   // useState variable
   const [phoneNumber, setPhoneNumber] = useState<string>('');
+  const [countryCode, setCountryCode] = useState<string>('');
+  const [otpType, setOtpType] = useState<string>('');
   const [otp, setOtp] = useState<string>('');
   const [otpError, setOtpError] = useState<string>('');
   const [invalidPin, setInvalidPin] = useState<boolean>(false);
   const [focusId, setFocusId] = useState<string>('');
   const [second, setSecond] = useState<number>(30);
+  const [apiLoading, setApiLoading] = useState<boolean>(false);
 
   // Set email otp timer
   useEffect(() => {
@@ -53,7 +65,9 @@ const SignUpVerifyOtp: React.FC<SingUpRouteProps> = (props: SingUpRouteProps) =>
 
   useEffect(() => {
     setPhoneNumber(props.route.params?.phone);
-  }, [props.route.params?.phone]);
+    setCountryCode(props.route.params?.country_code);
+    setOtpType(props.route.params?.otp_type);
+  }, [props.route.params?.phone, props.route.params?.country_code, props.route.params?.otp_type]);
 
   // Function - handle back
   const _handleBack = () => {
@@ -94,7 +108,9 @@ const SignUpVerifyOtp: React.FC<SingUpRouteProps> = (props: SingUpRouteProps) =>
   const _handleContinue = () => {
     const valid = _validate();
     if (valid == true) {
-      navigation.replace('create-pin');
+      setApiLoading(true);
+      _verifyOtp();
+      // navigation.replace('create-pin');
     }
   };
 
@@ -113,6 +129,39 @@ const SignUpVerifyOtp: React.FC<SingUpRouteProps> = (props: SingUpRouteProps) =>
     return true;
   };
 
+  // API Function - verify otp
+  async function _verifyOtp() {
+    const get = false;
+    const api = 'auth/verify-otp';
+    const token = null;
+    const params = {
+      country_code: countryCode,
+      phone_number: phoneNumber,
+      otp: otp,
+      otp_type: otpType,
+    };
+    try {
+      const response = await Service(get, api, params, token);
+      console.log(api, '===>', JSON.stringify(response), params);
+      if (response.status_code == 200) {
+        const refresh_token = response?.data?.refresh_token;
+        if (response.data.is_auth_configured == false) {
+          navigation.replace('create-pin', { refresh_token: refresh_token });
+        } else if (response.data.is_auth_configured) {
+          await EncryptedStorage.setItem('@REFRESH_TOKEN', refresh_token);
+          logIn();
+        }
+      } else {
+        Toast.show({ type: 'failure', text1: response.message });
+        setOtp('');
+      }
+      setApiLoading(false);
+    } catch (err) {
+      console.log('Something went wrong while fetching data. ', err);
+      setApiLoading(false);
+    }
+  }
+
   return (
     <SafeAreaView
       style={[Styles.flexGrowOne, Styles.padding16, Styles.backgroundColorWhite]}
@@ -129,7 +178,7 @@ const SignUpVerifyOtp: React.FC<SingUpRouteProps> = (props: SingUpRouteProps) =>
           contentContainerStyle={[Styles.flexGrowOne]}
         >
           <AuthBanner
-            title="OTP verification"
+            title={otpType == 'SIGNUP' ? 'OTP verification' : 'Phone verification'}
             subTitle={`Enter 4-digit OTP sent to +91 ${phoneNumber}`}
             backButton={true}
             onBack={_handleBack}
@@ -209,7 +258,7 @@ const SignUpVerifyOtp: React.FC<SingUpRouteProps> = (props: SingUpRouteProps) =>
               type={1}
               label={'Verify'}
               isDisabled={otp.length != 4}
-              loading={false}
+              loading={apiLoading}
               card={false}
               onPress={_handleContinue}
             />

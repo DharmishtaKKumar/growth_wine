@@ -365,6 +365,14 @@ function SignUpStack() {
         }}
       />
       <Stack.Screen
+        name="login"
+        component={Login}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
         name="signup-verify-otp"
         component={SignUpVerifyOtp}
         options={{
@@ -421,8 +429,8 @@ function LoginStack() {
   return (
     <Stack.Navigator>
       <Stack.Screen
-        name="login"
-        component={Login}
+        name="unlock"
+        component={Unlock}
         options={{
           headerShown: false,
           ...TransitionPresets.SlideFromRightIOS,
@@ -431,14 +439,6 @@ function LoginStack() {
       <Stack.Screen
         name="verify-otp"
         component={VerifyOtp}
-        options={{
-          headerShown: false,
-          ...TransitionPresets.SlideFromRightIOS,
-        }}
-      />
-      <Stack.Screen
-        name="unlock"
-        component={Unlock}
         options={{
           headerShown: false,
           ...TransitionPresets.SlideFromRightIOS,

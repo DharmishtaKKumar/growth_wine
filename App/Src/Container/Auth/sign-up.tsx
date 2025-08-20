@@ -1,4 +1,4 @@
-import React, { useContext, useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   View,
   Text,
@@ -14,24 +14,18 @@ import { StackNavigationProp } from '@react-navigation/stack';
 import { PhoneInput } from '../../Component/FormElements';
 import { PrimaryButton, SocialLoginButton } from '../../Component/Button';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { AuthContext } from '../../../Navigator/router';
-import EncryptedStorage from 'react-native-encrypted-storage';
 import { Statusbar } from '../../Component/StatusBar';
 import Toast from 'react-native-toast-message';
 import { Service } from '../../../Service';
 
 type RootStackParamList = {
-  'signup-verify-otp': { phone: string };
+  'signup-verify-otp': { phone: string; country_code: string; otp_type: string };
+  login: undefined;
 };
-
-interface AuthContextProps {
-  logIn: () => void;
-}
 
 type NavigationType = StackNavigationProp<RootStackParamList>;
 
 const SignUp: React.FC = () => {
-  const { logIn } = useContext<AuthContextProps>(AuthContext);
   const navigation = useNavigation<NavigationType>();
 
   const phoneRef = useRef<TextInput>(null);
@@ -48,8 +42,7 @@ const SignUp: React.FC = () => {
 
   // Function - handle back button
   const _handleBack = () => {
-    // navigation.goBack();
-    logIn();
+    navigation.goBack();
   };
 
   // Function - focus
@@ -73,6 +66,7 @@ const SignUp: React.FC = () => {
     const valid = _validate();
     if (valid == true) {
       // navigation.navigate('signup-verify-otp', { phone: phoneNumber });
+      setApiLoading(true);
       _getOtp();
     }
   };
@@ -103,14 +97,13 @@ const SignUp: React.FC = () => {
 
   // Function - handle login
   const _handleLogin = async () => {
-    await EncryptedStorage.setItem('@REFRESH_TOKEN', 'dummy-auth-token');
-    logIn();
+    navigation.navigate('login');
   };
 
   // API - Function - get otp
   async function _getOtp() {
     const get = false;
-    const api = 'auth/sign-up';
+    const api = 'auth/send-otp';
     const token = null;
     const params = {
       country_code: countryCode,
@@ -121,10 +114,15 @@ const SignUp: React.FC = () => {
       const response = await Service(get, api, params, token);
       console.log(api, '===>', JSON.stringify(response), params);
       if (response.status_code == 200) {
-        navigation.navigate('signup-verify-otp', { phone: phoneNumber });
+        navigation.navigate('signup-verify-otp', {
+          phone: phoneNumber,
+          country_code: countryCode,
+          otp_type: 'SIGNUP',
+        });
       } else {
         Toast.show({ type: 'failure', text1: response.message });
       }
+      setApiLoading(false);
     } catch (err) {
       console.log('Something went wrong while fetching data. ', err);
       setApiLoading(false);

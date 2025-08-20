@@ -7,7 +7,7 @@
  */
 import axios, { AxiosResponse } from 'axios';
 import Config from 'react-native-config';
-import { Store } from '../Store';
+// import { Store } from '../Store';
 
 const axiosInstance = axios.create();
 
@@ -40,13 +40,14 @@ const Service = async (
   params: Record<string, unknown> = {},
   auth_token: string | null = null,
 ): Promise<any> => {
-  if (!auth_token) {
-    auth_token = Store.getState().Reducer.USER_TOKEN;
-  }
-  console.log('Store :::', Store);
-  console.log('auth_token :::', Store.getState().Reducer.USER_TOKEN);
-  console.log('api url:::', Config.API_URL_AUTH);
+  // if (!auth_token) {
+  //   auth_token = Store.getState().Reducer.USER_TOKEN;
+  // }
+  // console.log('Store :::', Store);
+  // console.log('auth_token :::', Store.getState().Reducer.USER_TOKEN);
+
   const API_URL = Config.API_URL_AUTH + api;
+  console.log('api url:::', API_URL);
 
   const headers = {
     Authorization: `Bearer ${auth_token}`,
