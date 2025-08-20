@@ -17,6 +17,8 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { AuthContext } from '../../../Navigator/router';
 import EncryptedStorage from 'react-native-encrypted-storage';
 import { Statusbar } from '../../Component/StatusBar';
+import Toast from 'react-native-toast-message';
+import { Service } from '../../../Service';
 
 type RootStackParamList = {
   'signup-verify-otp': { phone: string };
@@ -38,6 +40,7 @@ const SignUp: React.FC = () => {
   const [phoneError, setPhoneError] = useState<string>('');
   const [countryCode, setCountryCode] = useState<string>('+91');
   const [focusId, setFocusId] = useState<string>('');
+  const [apiLoading, setApiLoading] = useState<boolean>(false);
 
   useEffect(() => {
     setPhoneError('');
@@ -70,6 +73,7 @@ const SignUp: React.FC = () => {
     const valid = _validate();
     if (valid == true) {
       navigation.navigate('signup-verify-otp', { phone: phoneNumber });
+      // _getOtp();
     }
   };
 
@@ -102,6 +106,30 @@ const SignUp: React.FC = () => {
     await EncryptedStorage.setItem('@REFRESH_TOKEN', 'dummy-auth-token');
     logIn();
   };
+
+  // API - Function - get otp
+  async function _getOtp() {
+    const get = false;
+    const api = 'auth/sign-up';
+    const token = null;
+    const params = {
+      country_code: countryCode,
+      phone_number: phoneNumber,
+      otp_type: 'SIGNUP',
+    };
+    try {
+      const response = await Service(get, api, params, token);
+      console.log(api, '===>', JSON.stringify(response), params);
+      if (response.status_code == 200) {
+        navigation.navigate('signup-verify-otp', { phone: phoneNumber });
+      } else {
+        Toast.show({ type: 'failure', text1: response.message });
+      }
+    } catch (err) {
+      console.log('Something went wrong while fetching data. ', err);
+      setApiLoading(false);
+    }
+  }
 
   return (
     <SafeAreaView
@@ -156,7 +184,7 @@ const SignUp: React.FC = () => {
               type={1}
               label={'Get OTP'}
               isDisabled={false}
-              loading={false}
+              loading={apiLoading}
               card={false}
               onPress={_handleContinue}
             />

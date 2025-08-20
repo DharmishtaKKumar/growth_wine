@@ -22,6 +22,7 @@ import { scaleHeight, scaleWidth } from '../../../Helper/responsive';
 import { PrimaryButton } from '../../Component/Button';
 import { BasketInfoModal, EditSipModal } from '../../Component/Modal';
 import { Statusbar } from '../../Component/StatusBar';
+import Toast from 'react-native-toast-message';
 
 const BASKET_CARDS = [
   {
@@ -67,13 +68,8 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
 
   const [goalData, setGoalData] = useState<any>(props.route.params?.goal_data);
   const [selectedBasketId, setSelectedBasketId] = useState<number | null>(null);
-  // const [basketIdError, setBasketIdError] = useState<string>('');
   const [editSipModalStatus, setEditSipModalStatus] = useState<boolean>(false);
   const [basketInfoModalStatus, setBasketInfoModalStatus] = useState<boolean>(false);
-
-  // useEffect(() => {
-  //   setBasketIdError('');
-  // }, [selectedBasketId]);
 
   useEffect(() => {
     setGoalData(props.route.params?.goal_data);
@@ -83,25 +79,25 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
   //Function to handle continue
   const _handleContinue = () => {
     console.log('button:::', props.route.params?.goal_data);
-    // const valid = _validation();
-    // if (valid == true) {
-    //   navigation.navigate('goal-invest', {
-    //     goal_detail: goalData,
-    //   });
-    // }
-    navigation.navigate('goal-invest', {
-      goal_detail: goalData,
-    });
+    const valid = _validation();
+    if (valid == true) {
+      navigation.navigate('goal-invest', {
+        goal_detail: goalData,
+      });
+    }
+    // navigation.navigate('goal-invest', {
+    //   goal_detail: goalData,
+    // });
   };
 
   // Function - validation
-  // const _validation = () => {
-  //   if (selectedBasketId == null) {
-  //     setBasketIdError('Please select basket.');
-  //     return false;
-  //   }
-  //   return true;
-  // };
+  const _validation = () => {
+    if (selectedBasketId == null) {
+      Toast.show({ type: 'failure', text1: 'Please select a basket to continue.' });
+      return false;
+    }
+    return true;
+  };
 
   //Function to handle the edit button
   const _handleLumpsumEdit = () => {
@@ -544,19 +540,6 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
               </>
             );
           })}
-          {/* <View>
-            <Text
-              style={[
-                Styles.poppinsRegular,
-                Styles.fontSize12,
-                Styles.lineHeight16,
-                Styles.colorErrorRed,
-              ]}
-            >
-              {'* '}
-              {basketIdError}
-            </Text>
-          </View> */}
         </View>
       </ScrollView>
 

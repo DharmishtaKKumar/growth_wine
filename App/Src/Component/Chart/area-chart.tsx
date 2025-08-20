@@ -191,8 +191,8 @@ const DualLineChart: React.FC = () => {
                     },
                   ]}
                 >
-                  <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.colorBlack]}>
-                    <Text style={[Styles.interRegular]}>₹</Text>
+                  <Text style={[Styles.poppinsSemiBold, Styles.fontSize10, Styles.colorBlack]}>
+                    <Text style={[Styles.interSemiBold]}>₹</Text>
                     {item1?.value ?? '--'}
                   </Text>
                 </View>
@@ -216,8 +216,8 @@ const DualLineChart: React.FC = () => {
                     },
                   ]}
                 >
-                  <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.colorBlack]}>
-                    <Text style={[Styles.interRegular]}>₹</Text>
+                  <Text style={[Styles.poppinsSemiBold, Styles.fontSize10, Styles.colorBlack]}>
+                    <Text style={[Styles.interSemiBold]}>₹</Text>
                     {item2?.value ?? '--'}
                   </Text>
                 </View>
