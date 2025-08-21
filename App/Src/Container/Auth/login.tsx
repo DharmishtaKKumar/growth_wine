@@ -9,7 +9,7 @@ import {
 } from 'react-native';
 import { Styles } from '../../../Theme';
 import { AuthBanner } from '../../Component/AuthBanner';
-import { useNavigation } from '@react-navigation/native';
+import { RouteProp, useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { PhoneInput } from '../../Component/FormElements';
 import { PrimaryButton } from '../../Component/Button';
@@ -20,12 +20,20 @@ import { Service } from '../../../Service';
 
 type RootStackParamList = {
   'signup-verify-otp': { phone: string; country_code: string; otp_type: string };
-  'sign-up': undefined;
+  'sign-up': { phone: string; country_code: string };
 };
 
 type NavigationType = StackNavigationProp<RootStackParamList>;
 
-const Login: React.FC = () => {
+// Define the type for navigation props
+type LoginRouteProp = RouteProp<any, any>; // Adjust according to your navigation setup
+
+// Define the type for component props
+type LoginRouteProps = {
+  route: LoginRouteProp;
+};
+
+const Login: React.FC<LoginRouteProps> = (props: LoginRouteProps) => {
   const navigation = useNavigation<NavigationType>();
 
   const phoneRef = useRef<TextInput>(null);
@@ -35,6 +43,13 @@ const Login: React.FC = () => {
   const [countryCode, setCountryCode] = useState<string>('+91');
   const [focusId, setFocusId] = useState<string>('');
   const [apiLoading, setApiLoading] = useState<boolean>(false);
+
+  useEffect(() => {
+    if (props.route.params?.phone) {
+      setPhoneNumber(props.route.params?.phone);
+      setCountryCode(props.route.params?.country_code);
+    }
+  }, [props.route.params?.phone, props.route.params?.country_code]);
 
   useEffect(() => {
     setPhoneError('');
@@ -107,7 +122,7 @@ const Login: React.FC = () => {
     const params = {
       country_code: countryCode,
       phone_number: phoneNumber,
-      otp_type: 'SIGNIN',
+      otp_type: 'LOGIN',
     };
     try {
       const response = await Service(get, api, params, token);
@@ -116,8 +131,11 @@ const Login: React.FC = () => {
         navigation.navigate('signup-verify-otp', {
           phone: phoneNumber,
           country_code: countryCode,
-          otp_type: 'SIGNIN',
+          otp_type: 'LOGIN',
         });
+      } else if (response.status_code == 400 && response.data.flow == 'SIGNUP') {
+        Toast.show({ type: 'failure', text1: response.message });
+        navigation.navigate('sign-up', { phone: phoneNumber, country_code: countryCode });
       } else {
         Toast.show({ type: 'failure', text1: response.message });
       }

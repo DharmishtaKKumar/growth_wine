@@ -6,8 +6,8 @@ import {
   TextInput,
   View,
 } from 'react-native';
-import React, { useEffect, useRef, useState } from 'react';
-import { useNavigation } from '@react-navigation/native';
+import React, { useContext, useEffect, useRef, useState } from 'react';
+import { RouteProp, useNavigation } from '@react-navigation/native';
 // import * as LocalAuthentication from 'expo-local-authentication';
 
 import { Styles } from '../../../Theme';
@@ -18,6 +18,10 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { EnableBiometricModal, SetBiometric } from '../../Component/Modal';
 import { Statusbar } from '../../Component/StatusBar';
+import { Service } from '../../../Service';
+import Toast from 'react-native-toast-message';
+import EncryptedStorage from 'react-native-encrypted-storage';
+import { AuthContext } from '../../../Navigator/router';
 
 // Define the parameter types for each screen in the stack
 type RootStackParamList = Record<string, undefined>;
@@ -25,7 +29,22 @@ type RootStackParamList = Record<string, undefined>;
 // Define the navigation prop type
 type NavigationType = StackNavigationProp<RootStackParamList>;
 
-const CreatePin: React.FC = () => {
+// Define the type for navigation props
+type CreatePinRouteProp = RouteProp<any, any>; // Adjust according to your navigation setup
+
+// Define the type for component props
+type CreatePinRouteProps = {
+  route: CreatePinRouteProp;
+};
+
+interface AuthContextProps {
+  logIn: () => void;
+}
+
+const CreatePin: React.FC<CreatePinRouteProps> = (props: CreatePinRouteProps) => {
+  // navigation declaration
+  const { logIn } = useContext<AuthContextProps>(AuthContext);
+
   // navigation declaration
   const navigation = useNavigation<NavigationType>();
 
@@ -40,10 +59,19 @@ const CreatePin: React.FC = () => {
   const [confirmPinError, setConfirmPinError] = useState<string>('');
   const [invalidPin, setInvalidPin] = useState<boolean>(false);
   const [focusId, setFocusId] = useState<string>('');
+  const [refreshToken, setRefreshToken] = useState<string>('');
   const [createPin, setCreatePin] = useState<boolean>(false);
+  // const [isBiometricEnrolled, setBiometricEnrolled] = useState<boolean>(false);
   const [showBiometricModal, setShowBiometricModal] = useState<boolean>(false);
   const [showSetBiometric, setShowSetBiometric] = useState<boolean>(false);
   const [sensor, setSensor] = useState<boolean>(false);
+  const [apiLoading, setApiLoading] = useState<boolean>(false);
+
+  useEffect(() => {
+    if (props.route.params?.refresh_token) {
+      setRefreshToken(props.route.params?.refresh_token);
+    }
+  }, [props.route.params?.refreshToken]);
 
   useEffect(() => {
     const backAction = () => {
@@ -123,11 +151,8 @@ const CreatePin: React.FC = () => {
     } else {
       const validConfirmPin = _validate();
       if (validConfirmPin == true) {
-        console.log('Success:', { pin, confirmPin });
-        Keyboard.dismiss();
-        setTimeout(() => {
-          setShowBiometricModal(true);
-        }, 100);
+        setApiLoading(true);
+        _setPin();
       }
     }
   };
@@ -152,11 +177,13 @@ const CreatePin: React.FC = () => {
   };
 
   // Function - handle continue
-  const _handleContinue = () => {};
+  const _handleContinue = () => {
+    navigation.navigate('start-your-risk');
+  };
 
   // Function handle verify biometric
   const _handleVerifyBiometric = () => {
-    navigation.navigate('start-your-risk');
+    _enableBiometric();
   };
 
   // Function - handle touch sensor
@@ -217,6 +244,64 @@ const CreatePin: React.FC = () => {
     // }
   };
 
+  // API Function - set pin
+  async function _setPin() {
+    const get = false;
+    const api = 'auth/set-pin';
+    const token = refreshToken;
+    const params = {
+      pin: confirmPin,
+    };
+    try {
+      const response = await Service(get, api, params, token);
+      console.log(api, '==>', JSON.stringify(response), 'params ==>', params);
+      if (response.status_code == 200) {
+        Keyboard.dismiss();
+        setTimeout(() => {
+          setShowBiometricModal(true);
+        }, 100);
+      } else {
+        Toast.show({ type: 'failure', text1: response.message });
+      }
+      setApiLoading(false);
+    } catch (err) {
+      console.log('Something went wrong while fetching data. ', err);
+      setApiLoading(false);
+    }
+  }
+
+  // API - Function - set biometric
+  async function _enableBiometric() {
+    const get = true;
+    const api = 'auth/enable-biometric-auth';
+    const token = refreshToken;
+    const params = null;
+    try {
+      const response = await Service(get, api, params, token);
+      console.log(
+        'biometric response :: ',
+        api,
+        `response`,
+        JSON.stringify(response),
+        params,
+        token,
+      );
+      if (response.status_code == 200) {
+        await EncryptedStorage.setItem('@BIOMETRIC', response.data.secure_string);
+        if (response.data.is_risk_completed == false) {
+          navigation.navigate('start-your-risk');
+          setShowSetBiometric(false);
+        } else {
+          logIn();
+          setShowSetBiometric(false);
+        }
+      }
+    } catch (err) {
+      console.log('Something went wrong', err);
+      setApiLoading(false);
+    }
+  }
+
   return (
     <SafeAreaView
       style={[Styles.flexGrowOne, Styles.padding16, Styles.backgroundColorWhite]}
@@ -266,7 +351,7 @@ const CreatePin: React.FC = () => {
               type={1}
               label={'Confirm'}
               isDisabled={false}
-              loading={false}
+              loading={apiLoading}
               card={false}
               onPress={_handleConfirm}
             />
@@ -290,7 +375,7 @@ const CreatePin: React.FC = () => {
           show={showSetBiometric}
           sensor={sensor}
           onClose={() => _handleCloseModal(2)}
-          onTouch={_handleTouchSensor}
+          // onTouch={_handleTouchSensor}
           onVerify={_handleVerifyBiometric}
         />
       )}

@@ -27,18 +27,18 @@ type RootStackParamList = {
 type NavigationType = StackNavigationProp<RootStackParamList>;
 
 // Define the type for navigation props
-type SingUpRouteProp = RouteProp<any, any>; // Adjust according to your navigation setup
+type SignUpRouteProp = RouteProp<any, any>; // Adjust according to your navigation setup
 
 // Define the type for component props
-type SingUpRouteProps = {
-  route: SingUpRouteProp;
+type SignUpRouteProps = {
+  route: SignUpRouteProp;
 };
 
 interface AuthContextProps {
   logIn: () => void;
 }
 
-const SignUpVerifyOtp: React.FC<SingUpRouteProps> = (props: SingUpRouteProps) => {
+const SignUpVerifyOtp: React.FC<SignUpRouteProps> = (props: SignUpRouteProps) => {
   const { logIn } = useContext<AuthContextProps>(AuthContext);
   const navigation = useNavigation<NavigationType>();
 

@@ -1018,6 +1018,7 @@ const App: React.FC = () => {
       try {
         app_installation_status = await EncryptedStorage.getItem('@NEW_USER');
         token = await EncryptedStorage.getItem('@REFRESH_TOKEN');
+        console.log('app_installation_status::: ', app_installation_status);
         if (app_installation_status == null) {
           dispatch({ type: 'RESTORE_TOKEN', appInstallationStatus: null });
         } else if (token == null) {

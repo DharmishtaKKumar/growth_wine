@@ -49,9 +49,9 @@ const SetBiometric: React.FC<SetBiometricProp> = (props: SetBiometricProp) => {
   };
 
   // handle on select
-  const _handleTouchSensor = () => {
-    props.onTouch?.();
-  };
+  // const _handleTouchSensor = () => {
+  //   props.onTouch?.();
+  // };
 
   // handle continue
   const _handleVerify = async () => {
@@ -117,11 +117,7 @@ const SetBiometric: React.FC<SetBiometricProp> = (props: SetBiometricProp) => {
           </Text>
           {props.sensor == false && (
             <View style={[Styles.center, Styles.padding16, Styles.marginBottom16]}>
-              <TouchableOpacity
-                activeOpacity={0.8}
-                style={[Styles.marginBottom16]}
-                onPress={_handleTouchSensor}
-              >
+              <TouchableOpacity activeOpacity={0.8} style={[Styles.marginBottom16]}>
                 <Icon name={'fingerprint'} size={scaleWidth(72)} color={COLORS.LAVENDER_LIGHT} />
               </TouchableOpacity>
               <Text

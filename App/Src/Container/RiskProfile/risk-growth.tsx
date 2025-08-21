@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useContext, useEffect, useRef, useState } from 'react';
 import { View, Text, ScrollView, Animated } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -11,8 +11,17 @@ import COLOUR from '../../../Theme/colors';
 import { Statusbar } from '../../Component/StatusBar';
 import { RecommendedBasket } from '../../Component/Modal';
 import Images from '../../../Assets/Images';
+import { AuthContext } from '../../../Navigator/router';
+
+interface AuthContextProps {
+  logIn: () => void;
+  signIn: () => void;
+}
 
 const RiskGrowth: React.FC = () => {
+  // navigation declaration
+  const { signIn } = useContext<AuthContextProps>(AuthContext);
+
   const getColor = (value: number): string => {
     if (value >= 1 && value <= 3) return COLOUR.VIVID_MALACHITE;
     if (value >= 4 && value <= 7) return '#F56200';
@@ -45,6 +54,13 @@ const RiskGrowth: React.FC = () => {
       ]).start();
     }, 1500);
   }, []);
+
+  const _handleSkip = () => {
+    signIn();
+  };
+  const _handleViewBasket = () => {
+    signIn();
+  };
 
   return (
     <SafeAreaView
@@ -146,7 +162,7 @@ const RiskGrowth: React.FC = () => {
           </ScrollView>
         </View>
       </LinearGradient>
-      {showContent && <RecommendedBasket />}
+      {showContent && <RecommendedBasket onSkip={_handleSkip} onView={_handleViewBasket} />}
     </SafeAreaView>
   );
 };
