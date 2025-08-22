@@ -7,7 +7,7 @@
  */
 
 import { createStore, applyMiddleware } from 'redux';
-import createSagaMiddleware from 'redux-saga';
+const createSagaMiddleware = require('redux-saga').default;
 
 // manual import
 import rootReducer from './Reducers/index';
