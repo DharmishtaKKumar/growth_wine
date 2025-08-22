@@ -22,6 +22,7 @@ import { Service } from '../../../Service';
 import Toast from 'react-native-toast-message';
 import EncryptedStorage from 'react-native-encrypted-storage';
 import { AuthContext } from '../../../Navigator/router';
+import { Store } from '../../../Store';
 
 // Define the parameter types for each screen in the stack
 type RootStackParamList = Record<string, undefined>;
@@ -62,7 +63,7 @@ const CreatePin: React.FC<CreatePinRouteProps> = (props: CreatePinRouteProps) =>
   const [refreshToken, setRefreshToken] = useState<string>('');
   const [createPin, setCreatePin] = useState<boolean>(false);
   // const [isBiometricEnrolled, setBiometricEnrolled] = useState<boolean>(false);
-  const [showBiometricModal, setShowBiometricModal] = useState<boolean>(false);
+  const [showEnableBiometric, setShowEnableBiometric] = useState<boolean>(false);
   const [showSetBiometric, setShowSetBiometric] = useState<boolean>(false);
   const [sensor, setSensor] = useState<boolean>(false);
   const [apiLoading, setApiLoading] = useState<boolean>(false);
@@ -160,7 +161,7 @@ const CreatePin: React.FC<CreatePinRouteProps> = (props: CreatePinRouteProps) =>
   // Function - close biometric modal
   const _handleCloseModal = (id: number) => {
     if (id == 1) {
-      setShowBiometricModal(false);
+      setShowEnableBiometric(false);
     } else {
       setShowSetBiometric(false);
       setSensor(false);
@@ -169,26 +170,30 @@ const CreatePin: React.FC<CreatePinRouteProps> = (props: CreatePinRouteProps) =>
 
   // Function - handle set biometrics
   const _handleSetBiometrics = () => {
-    setShowBiometricModal(false);
+    setShowEnableBiometric(false);
+    // setBiometricEnrolled(true);
     setTimeout(() => {
-      // setShowSetBiometric(true);
-      _openBiometric();
+      setShowSetBiometric(true);
+      // _openBiometric();
     }, 100);
   };
 
   // Function - handle continue
   const _handleContinue = () => {
+    setShowEnableBiometric(false);
+    // setBiometricEnrolled(false);
     navigation.navigate('start-your-risk');
   };
 
   // Function handle verify biometric
   const _handleVerifyBiometric = () => {
-    _enableBiometric();
+    // _enableBiometric();
   };
 
   // Function - handle touch sensor
   const _handleTouchSensor = () => {
     setSensor(true);
+    _enableBiometric();
   };
 
   const _validatePin = () => {
@@ -229,20 +234,9 @@ const CreatePin: React.FC<CreatePinRouteProps> = (props: CreatePinRouteProps) =>
   };
 
   // Function - open biometric
-  const _openBiometric = async () => {
-    // try {
-    //   const hasHardware = await LocalAuthentication.hasHardwareAsync();
-    //   const isEnrolled = await LocalAuthentication.isEnrolledAsync();
-
-    //   if (hasHardware && isEnrolled) {
-    setShowSetBiometric(true); // show modal now
-    //   } else {
-    //     console.log("Biometric authentication not available or not enrolled.");
-    //   }
-    // } catch (err) {
-    //   console.error('Biometric Error:', err);
-    // }
-  };
+  // const _openBiometric = async () => {
+  //   setShowSetBiometric(true);
+  // };
 
   // API Function - set pin
   async function _setPin() {
@@ -256,9 +250,11 @@ const CreatePin: React.FC<CreatePinRouteProps> = (props: CreatePinRouteProps) =>
       const response = await Service(get, api, params, token);
       console.log(api, '==>', JSON.stringify(response), 'params ==>', params);
       if (response.status_code == 200) {
+        await EncryptedStorage.setItem('@REFRESH_TOKEN', response.data.refresh_token);
+        Store.dispatch({ type: 'SIGN_IN', payload: response.data.access_token });
         Keyboard.dismiss();
         setTimeout(() => {
-          setShowBiometricModal(true);
+          setShowEnableBiometric(true);
         }, 100);
       } else {
         Toast.show({ type: 'failure', text1: response.message });
@@ -360,9 +356,9 @@ const CreatePin: React.FC<CreatePinRouteProps> = (props: CreatePinRouteProps) =>
       </KeyboardAvoidingView>
 
       {/* enable biometric modal */}
-      {showBiometricModal && (
+      {showEnableBiometric && (
         <EnableBiometricModal
-          show={showBiometricModal}
+          show={showEnableBiometric}
           onClose={() => _handleCloseModal(1)}
           onSelect={() => _handleSetBiometrics()}
           onContinue={_handleContinue}
@@ -375,7 +371,7 @@ const CreatePin: React.FC<CreatePinRouteProps> = (props: CreatePinRouteProps) =>
           show={showSetBiometric}
           sensor={sensor}
           onClose={() => _handleCloseModal(2)}
-          // onTouch={_handleTouchSensor}
+          onTouch={_handleTouchSensor}
           onVerify={_handleVerifyBiometric}
         />
       )}
