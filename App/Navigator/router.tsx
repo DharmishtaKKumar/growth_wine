@@ -106,6 +106,9 @@ import { OrderDetail, OrderList } from '../Src/Container/Orders';
 import { View } from 'react-native';
 import Icon from '../Assets/icon';
 
+import { Provider as ReduxProvider } from 'react-redux';
+import { Store } from '../Store';
+
 // screen import
 // navigation variable
 const Stack = createStackNavigator();
@@ -1063,31 +1066,33 @@ const App: React.FC = () => {
   }
 
   return (
-    <SafeAreaProvider>
-      <AuthContext.Provider value={authContext}>
-        <NavigationContainer>
-          {state.isLoading == false && state.appInstallationStatus == null ? (
-            <Introductions />
-          ) : state.userToken == null ? (
-            <SignUpStack />
-          ) : state.unlock == false ? (
-            <LoginStack />
-          ) : (
-            <SignIn />
-          )}
-        </NavigationContainer>
-        <Toast
-          position="bottom"
-          bottomOffset={20}
-          config={toastConfig}
-          autoHide={true}
-          swipeable={false}
-          onPress={() => {
-            Toast.hide();
-          }}
-        />
-      </AuthContext.Provider>
-    </SafeAreaProvider>
+    <ReduxProvider store={Store}>
+      <SafeAreaProvider>
+        <AuthContext.Provider value={authContext}>
+          <NavigationContainer>
+            {state.isLoading == false && state.appInstallationStatus == null ? (
+              <Introductions />
+            ) : state.userToken == null ? (
+              <SignUpStack />
+            ) : state.unlock == false ? (
+              <LoginStack />
+            ) : (
+              <SignIn />
+            )}
+          </NavigationContainer>
+          <Toast
+            position="bottom"
+            bottomOffset={20}
+            config={toastConfig}
+            autoHide={true}
+            swipeable={false}
+            onPress={() => {
+              Toast.hide();
+            }}
+          />
+        </AuthContext.Provider>
+      </SafeAreaProvider>
+    </ReduxProvider>
   );
 };
 
