@@ -37,7 +37,7 @@ type ErrorResponse = {
 const Service = async (
   isGet: boolean,
   api: string,
-  params: Record<string, unknown> = {},
+  params: any = {},
   auth_token: string | null = null,
 ): Promise<any> => {
   if (!auth_token) {
