@@ -914,6 +914,38 @@ function SignIn() {
         }}
       />
       <Stack.Screen
+        name="start-your-risk"
+        component={StartYourRisk}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="risk-question"
+        component={RiskQuestion}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="risk-build-portfolio"
+        component={RiskBuildPortfolio}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="risk-growth"
+        component={RiskGrowth}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
         name="about-us"
         component={AboutUs}
         options={{

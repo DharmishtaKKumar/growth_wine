@@ -222,7 +222,7 @@ export default function DrawerContent({ navigation }: DrawerContentProps): React
         <View>
           <DrawerItem label={'Account Details'} screen={'profile'} icon={'account-icon'} />
           <DrawerItem label={'Manage Bank'} screen={'manage-bank'} icon={'bank-icon'} />
-          <DrawerItem label={'Manage Risk Profile'} screen={'risk-profile'} icon={'risk-icon'} />
+          <DrawerItem label={'Manage Risk Profile'} screen={'start-your-risk'} icon={'risk-icon'} />
           <DrawerItem label={'Track/Import funds'} screen={'import-fund'} icon={'import-fund'} />
           <DrawerItem label={'SIPs'} screen={'manage-sip'} icon={'sip-icon'} />
           <DrawerItem label={'Orders'} screen={'order-list'} icon={'orders-icon'} />

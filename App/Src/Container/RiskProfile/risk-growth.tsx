@@ -7,31 +7,48 @@ import { CONSTANTS, Styles } from '../../../Theme';
 import LinearGradient from 'react-native-linear-gradient';
 import { CustomNavBar } from '../../Component/Header';
 import { AnimatedPyramidBarGraph } from '../../Component/ProgressBar';
-import COLOUR from '../../../Theme/colors';
+// import COLOUR from '../../../Theme/colors';
 import { Statusbar } from '../../Component/StatusBar';
 import { RecommendedBasket } from '../../Component/Modal';
 import Images from '../../../Assets/Images';
 import { AuthContext } from '../../../Navigator/router';
+import { RouteProp } from '@react-navigation/native';
 
 interface AuthContextProps {
   logIn: () => void;
   signIn: () => void;
 }
 
-const RiskGrowth: React.FC = () => {
+// Define the type for navigation props
+type RiskGrowthProp = RouteProp<any, any>; // Adjust according to your navigation setup
+
+// Define the type for component props
+type RiskGrowthProps = {
+  route: RiskGrowthProp;
+};
+
+const RiskGrowth: React.FC<RiskGrowthProps> = (props: RiskGrowthProps) => {
   // navigation declaration
   const { signIn } = useContext<AuthContextProps>(AuthContext);
 
-  const getColor = (value: number): string => {
-    if (value >= 1 && value <= 3) return COLOUR.VIVID_MALACHITE;
-    if (value >= 4 && value <= 7) return '#F56200';
-    return COLOUR.PERSIAN_RED;
-  };
+  // const getColor = (value: number): string => {
+  //   if (value >= 1 && value <= 3) return COLOUR.VIVID_MALACHITE;
+  //   if (value >= 4 && value <= 7) return '#F56200';
+  //   return COLOUR.PERSIAN_RED;
+  // };
 
   const [selectedValue, setSelectedValue] = useState<number | null>(null);
   const [showContent, setShowContent] = useState(false);
+  const [content, setContent] = useState<any>({});
   const translateY = useRef(new Animated.Value(50)).current;
   const opacity = useRef(new Animated.Value(0)).current;
+
+  useEffect(() => {
+    if (props.route.params?.data) {
+      setContent(props.route.params?.data);
+      console.log('props.route.params?.data', props.route.params?.data);
+    }
+  }, [props.route.params?.data]);
 
   useEffect(() => {
     setSelectedValue(4);
@@ -119,7 +136,7 @@ const RiskGrowth: React.FC = () => {
                   </View>
                 </View>
                 <View style={[Styles.paddingHorizontal40, Styles.paddingTop20]}>
-                  <Text
+                  {/* <Text
                     style={[
                       Styles.poppinsRegular,
                       Styles.fontSize14,
@@ -151,13 +168,24 @@ const RiskGrowth: React.FC = () => {
                     >
                       {` risk profile indicates you're aiming for high growth.`}
                     </Text>
+                  </Text> */}
+                  <Text
+                    style={[
+                      Styles.poppinsRegular,
+                      Styles.fontSize14,
+                      Styles.lineHeight22,
+                      Styles.colorWhite,
+                      Styles.textAlignCenter,
+                    ]}
+                  >
+                    {content?.risk_score?.score_text}
                   </Text>
                 </View>
               </View>
             )}
 
             <View style={{ position: 'absolute', top: CONSTANTS.Height / 3 }}>
-              <AnimatedPyramidBarGraph targetValue={8} />
+              <AnimatedPyramidBarGraph targetValue={content?.risk_score?.score} />
             </View>
           </ScrollView>
         </View>

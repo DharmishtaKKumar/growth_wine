@@ -5,9 +5,9 @@
  * Version : v1.1
  */
 
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { View, Text, StatusBar, Image, ScrollView } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
+import { RouteProp, useNavigation } from '@react-navigation/native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StackNavigationProp } from '@react-navigation/stack';
 
@@ -17,18 +17,38 @@ import { CustomNavBar } from '../../Component/Header';
 import Images from '../../../Assets/Images';
 
 // Define the parameter types for each screen in the stack
-type RootStackParamList = Record<string, undefined>;
+type RootStackParamList = {
+  'risk-growth': { data: any };
+};
 
 // Define the navigation prop type
 type NavigationType = StackNavigationProp<RootStackParamList>;
 
-const RiskBuildPortfolio: React.FC = () => {
+// Define the type for navigation props
+type RiskBuildProp = RouteProp<any, any>; // Adjust according to your navigation setup
+
+// Define the type for component props
+type RiskBuildProps = {
+  route: RiskBuildProp;
+};
+
+const RiskBuildPortfolio: React.FC<RiskBuildProps> = (props: RiskBuildProps) => {
   // navigation declaration
   const navigation = useNavigation<NavigationType>();
 
+  // useState variables
+  const [data, setData] = useState<any>({});
+
+  useEffect(() => {
+    if (props.route.params?.data) {
+      setData(props.route.params?.data);
+      console.log('data::::', props.route.params?.data);
+    }
+  }, [props.route.params?.data]);
+
   useEffect(() => {
     const timer = setTimeout(() => {
-      navigation.navigate('risk-growth');
+      navigation.navigate('risk-growth', { data: data });
     }, 300); // 5,000 ms = 5 seconds
 
     return () => clearTimeout(timer);

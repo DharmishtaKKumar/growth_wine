@@ -23,6 +23,7 @@ import Toast from 'react-native-toast-message';
 import EncryptedStorage from 'react-native-encrypted-storage';
 import { AuthContext } from '../../../Navigator/router';
 import { Store } from '../../../Store';
+import { _getProfile } from '../../../Helper';
 
 // Define the parameter types for each screen in the stack
 type RootStackParamList = {
@@ -259,6 +260,8 @@ const CreatePin: React.FC<CreatePinRouteProps> = (props: CreatePinRouteProps) =>
       if (response.status_code == 200) {
         setAccessToken(response?.data?.access_token);
         await EncryptedStorage.setItem('@REFRESH_TOKEN', response.data.refresh_token);
+        const profile_data = await _getProfile(response.data.access_token);
+        console.log('profile data::', profile_data);
         Store.dispatch({ type: 'SIGN_IN', payload: response.data.access_token });
         Keyboard.dismiss();
         setTimeout(() => {

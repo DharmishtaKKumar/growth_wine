@@ -14,7 +14,7 @@ import Toast from 'react-native-toast-message';
 
 // Define the parameter types for each screen in the stack
 type RootStackParamList = {
-  'risk-build-portfolio': undefined;
+  'risk-build-portfolio': { data: any };
 };
 
 // Define the navigation prop type
@@ -110,7 +110,7 @@ const RiskQuestion: React.FC<RiskQuestionProps> = (props: RiskQuestionProps) => 
       const response = await Service(get, api, params, token);
       console.log(api, '==>', JSON.stringify(response), params);
       if (response.status_code == 200) {
-        navigation.navigate('risk-build-portfolio');
+        navigation.navigate('risk-build-portfolio', { data: response.data });
       } else {
         Toast.show({ type: 'failure', text1: response.message });
       }
