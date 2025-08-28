@@ -17,6 +17,9 @@ export default StyleSheet.create({
   activeOpacity: {
     opacity: 0.8,
   },
+  opacity05: {
+    opacity: 0.5,
+  },
   opacity48: {
     opacity: scaleWidth(48),
   },

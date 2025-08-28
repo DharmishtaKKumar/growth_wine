@@ -40,6 +40,7 @@ const RiskQuestion: React.FC<RiskQuestionProps> = (props: RiskQuestionProps) => 
     { answer_id: string; answer: string; question_id: string }[]
   >([]);
   const [accessToken, setAccessToken] = useState<string>('');
+  const [type, setType] = useState<number>(0);
   // const [screenLoader, setScreenLoader] = useState<boolean>(true);
 
   useEffect(() => {
@@ -47,6 +48,13 @@ const RiskQuestion: React.FC<RiskQuestionProps> = (props: RiskQuestionProps) => 
       setAccessToken(props.route.params?.access_token);
     }
   }, [props.route.params?.access_token]);
+
+  useEffect(() => {
+    if (props.route.params?.type) {
+      setType(props.route.params?.type);
+      console.log('props.route.params?.type', props.route.params?.type);
+    }
+  }, [props.route.params?.type]);
 
   useEffect(() => {
     _getRiskQuestions();
@@ -81,7 +89,7 @@ const RiskQuestion: React.FC<RiskQuestionProps> = (props: RiskQuestionProps) => 
   async function _getRiskQuestions() {
     const get = true;
     const api = 'risk-profile/list-questions';
-    const token = accessToken;
+    const token = type == 1 ? null : accessToken;
     const params = null;
     try {
       const response = await Service(get, api, params, token);
@@ -102,7 +110,7 @@ const RiskQuestion: React.FC<RiskQuestionProps> = (props: RiskQuestionProps) => 
   async function _saveAnswers() {
     const get = false;
     const api = 'risk-profile/save-answers';
-    const token = accessToken;
+    const token = type == 1 ? null : accessToken;
     const params = {
       answers: answers,
     };
@@ -110,7 +118,7 @@ const RiskQuestion: React.FC<RiskQuestionProps> = (props: RiskQuestionProps) => 
       const response = await Service(get, api, params, token);
       console.log(api, '==>', JSON.stringify(response), params);
       if (response.status_code == 200) {
-        navigation.navigate('risk-build-portfolio', { data: response.data });
+        navigation.navigate('risk-build-portfolio', { data: response.data.risk_score, type: type });
       } else {
         Toast.show({ type: 'failure', text1: response.message });
       }

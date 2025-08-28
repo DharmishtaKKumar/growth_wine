@@ -39,6 +39,8 @@ import {
   VerifyOtp,
   Login,
   Unlock,
+  ForgotPin,
+  ResetPin,
 } from '../Src/Container/Auth';
 import {
   RiskBuildPortfolio,
@@ -434,6 +436,22 @@ function LoginStack() {
       <Stack.Screen
         name="unlock"
         component={Unlock}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="forgot-pin"
+        component={ForgotPin}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="reset-pin"
+        component={ResetPin}
         options={{
           headerShown: false,
           ...TransitionPresets.SlideFromRightIOS,

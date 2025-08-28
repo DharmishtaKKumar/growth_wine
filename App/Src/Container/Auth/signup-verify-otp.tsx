@@ -1,4 +1,5 @@
 import {
+  Keyboard,
   KeyboardAvoidingView,
   ScrollView,
   Text,
@@ -94,9 +95,6 @@ const SignUpVerifyOtp: React.FC<SignUpRouteProps> = (props: SignUpRouteProps) =>
     }
   }
 
-  // Function - on submit otp
-  const _handleOnOtpSubmit = () => {};
-
   // Function - resend phone otp 1
   function _resendPhoneOtp() {
     setSecond(30);
@@ -106,6 +104,7 @@ const SignUpVerifyOtp: React.FC<SignUpRouteProps> = (props: SignUpRouteProps) =>
 
   // function - handle continue
   const _handleContinue = () => {
+    Keyboard.dismiss();
     const valid = _validate();
     if (valid == true) {
       setApiLoading(true);
@@ -199,7 +198,7 @@ const SignUpVerifyOtp: React.FC<SignUpRouteProps> = (props: SignUpRouteProps) =>
               onFocus={() => _onFocusAnimation('phone-otp')}
               onBlur={() => _onBlurAnimation()}
               onChangeValue={_handleOtp}
-              onSubmit={() => _handleOnOtpSubmit()}
+              onSubmit={() => Keyboard.dismiss()}
             />
             {/* resend otp */}
             <View style={[Styles.rowCenter, Styles.marginBottom8, Styles.marginTop6]}>
@@ -218,15 +217,16 @@ const SignUpVerifyOtp: React.FC<SignUpRouteProps> = (props: SignUpRouteProps) =>
               <TouchableOpacity
                 activeOpacity={0.7}
                 disabled={second != 0}
-                style={[Styles.rowCenter]}
+                style={[Styles.rowCenter, second > 0 && Styles.opacity05]}
                 onPress={() => _resendPhoneOtp()}
               >
                 <Text
                   style={[
-                    Styles.poppinsRegular,
+                    Styles.poppinsMedium,
                     Styles.fontSize14,
                     Styles.lineHeight20,
                     Styles.colorPrimary,
+                    // Styles.colorLightLavender,
                     Styles.paddingLeft4,
                   ]}
                 >
@@ -234,7 +234,7 @@ const SignUpVerifyOtp: React.FC<SignUpRouteProps> = (props: SignUpRouteProps) =>
                 </Text>
                 <Text
                   style={[
-                    Styles.poppinsRegular,
+                    Styles.poppinsMedium,
                     Styles.fontSize14,
                     Styles.lineHeight20,
                     Styles.colorPrimary,

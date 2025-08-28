@@ -27,7 +27,9 @@ import { _getProfile } from '../../../Helper';
 import Toast from 'react-native-toast-message';
 
 // Define the parameter types for each screen in the stack
-type RootStackParamList = Record<string, undefined>;
+type RootStackParamList = {
+  'forgot-pin': { phone_number: string; country_code: string };
+};
 
 // Define the navigation prop type
 type NavigationType = StackNavigationProp<RootStackParamList>;
@@ -54,6 +56,8 @@ const Unlock: React.FC = () => {
   const [showBiometricModal, setShowBiometricModal] = useState<boolean>(false);
   const [apiLoading, setApiLoading] = useState<boolean>(false);
   const [secureString, setSecureString] = useState<string | null>('');
+  const [countryCode, setCountryCode] = useState<string>('');
+  const [phoneNumber, setPhoneNumber] = useState<string>('');
 
   useEffect(() => {
     _getRefreshToken();
@@ -109,8 +113,10 @@ const Unlock: React.FC = () => {
     }
   };
 
-  // Function - handle continue
-  // const _handleContinue = () => {};
+  // Function - handle forgot pin
+  const _handleForgotPin = () => {
+    navigation.navigate('forgot-pin', { phone_number: phoneNumber, country_code: countryCode });
+  };
 
   const _validatePin = () => {
     if (pin.length == 0) {
@@ -150,6 +156,8 @@ const Unlock: React.FC = () => {
       setSecureString(secure_string);
       if (response.status_code == 200) {
         refreshTokenRef.current = refresh_token;
+        setPhoneNumber(response.data.phone_number);
+        setCountryCode(response.data.country_code);
         if (secure_string != null) {
           Keyboard.dismiss();
           setShowBiometricModal(true);
@@ -262,7 +270,12 @@ const Unlock: React.FC = () => {
           {/* forgot pin */}
           <View style={[Styles.marginBottom8, Styles.marginTop6]}>
             {/* forgot pin button */}
-            <TouchableOpacity activeOpacity={0.9} disabled={false} style={[Styles.rowCenter]}>
+            <TouchableOpacity
+              activeOpacity={0.9}
+              disabled={false}
+              style={[Styles.rowCenter]}
+              onPress={_handleForgotPin}
+            >
               <Text
                 style={[
                   Styles.poppinsRegular,

@@ -12,10 +12,13 @@ import Modal from 'react-native-modal';
 // Manual imports
 import { Styles } from '../../../Theme';
 import { RecommendedBasketCard } from '../Cards';
+import { PrimaryButton } from '../Button';
 
 type RecommendedBasketModal = {
+  type: number;
   onSkip: () => void;
   onView: () => void;
+  onRetake: () => void;
 };
 
 const RecommendedBasket: React.FC<RecommendedBasketModal> = (props: RecommendedBasketModal) => {
@@ -28,9 +31,35 @@ const RecommendedBasket: React.FC<RecommendedBasketModal> = (props: RecommendedB
       style={[{ margin: 0 }]}
       isVisible={true}
     >
-      <View style={[Styles.flexOne, Styles.alignItemsCenter, Styles.justifyFlexEnd]}>
-        <RecommendedBasketCard onSkip={() => props.onSkip()} onViewBasket={() => props.onView()} />
-      </View>
+      {props.type != 1 ? (
+        <View style={[Styles.flexOne, Styles.alignItemsCenter, Styles.justifyFlexEnd]}>
+          <RecommendedBasketCard
+            onSkip={() => props.onSkip()}
+            onViewBasket={() => props.onView()}
+          />
+        </View>
+      ) : (
+        <View style={[Styles.flexOne, Styles.alignItemsCenter, Styles.justifyFlexEnd]}>
+          <View
+            style={[
+              Styles.Width360,
+              Styles.backgroundColorWhite,
+              Styles.padding16,
+              Styles.borderTopLeftRadius24,
+              Styles.borderTopRightRadius24,
+            ]}
+          >
+            <PrimaryButton
+              type={1}
+              card={false}
+              loading={false}
+              isDisabled={false}
+              label="Retake Risk"
+              onPress={() => props.onRetake()}
+            />
+          </View>
+        </View>
+      )}
     </Modal>
   );
 };

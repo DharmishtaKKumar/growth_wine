@@ -12,7 +12,16 @@ import { Statusbar } from '../../Component/StatusBar';
 import { RecommendedBasket } from '../../Component/Modal';
 import Images from '../../../Assets/Images';
 import { AuthContext } from '../../../Navigator/router';
-import { RouteProp } from '@react-navigation/native';
+import { RouteProp, useNavigation } from '@react-navigation/native';
+import { StackNavigationProp } from '@react-navigation/stack';
+
+// Define the parameter types for each screen in the stack
+type RootStackParamList = {
+  'risk-question': { type: number };
+};
+
+// Define the navigation prop type
+type NavigationType = StackNavigationProp<RootStackParamList>;
 
 interface AuthContextProps {
   logIn: () => void;
@@ -29,6 +38,9 @@ type RiskGrowthProps = {
 
 const RiskGrowth: React.FC<RiskGrowthProps> = (props: RiskGrowthProps) => {
   // navigation declaration
+  // navigation declaration
+  const navigation = useNavigation<NavigationType>();
+
   const { signIn } = useContext<AuthContextProps>(AuthContext);
 
   // const getColor = (value: number): string => {
@@ -42,11 +54,25 @@ const RiskGrowth: React.FC<RiskGrowthProps> = (props: RiskGrowthProps) => {
   const [content, setContent] = useState<any>({});
   const translateY = useRef(new Animated.Value(50)).current;
   const opacity = useRef(new Animated.Value(0)).current;
+  const [type, setType] = useState<number>(0);
 
   useEffect(() => {
+    if (props.route.params?.type) {
+      setType(props.route.params?.type);
+      console.log('type :::', props.route.params?.type);
+    }
+  }, [props.route.params?.type]);
+
+  useEffect(() => {
+    if (props.route.params?.type) {
+      setType(props.route.params?.type);
+      console.log('type :::', props.route.params?.type);
+    }
     if (props.route.params?.data) {
       setContent(props.route.params?.data);
       console.log('props.route.params?.data', props.route.params?.data);
+      setType(props.route.params?.type);
+      console.log('type :::');
     }
   }, [props.route.params?.data]);
 
@@ -79,9 +105,14 @@ const RiskGrowth: React.FC<RiskGrowthProps> = (props: RiskGrowthProps) => {
     signIn();
   };
 
+  // Function - handle retake risk
+  const _handleRetakeRisk = () => {
+    navigation.navigate('risk-question', { type: 1 });
+  };
+
   return (
     <SafeAreaView
-      style={[Styles.flexOne, Styles.backgroundColorDark]}
+      style={[Styles.flexGrowOne, Styles.backgroundColorDark]}
       forceInset={CONSTANTS.forceInset}
       edges={['top']}
     >
@@ -178,19 +209,26 @@ const RiskGrowth: React.FC<RiskGrowthProps> = (props: RiskGrowthProps) => {
                       Styles.textAlignCenter,
                     ]}
                   >
-                    {content?.risk_score?.score_text}
+                    {content?.score_text}
                   </Text>
                 </View>
               </View>
             )}
 
             <View style={{ position: 'absolute', top: CONSTANTS.Height / 3 }}>
-              <AnimatedPyramidBarGraph targetValue={content?.risk_score?.score} />
+              <AnimatedPyramidBarGraph targetValue={content?.score} />
             </View>
           </ScrollView>
         </View>
       </LinearGradient>
-      {showContent && <RecommendedBasket onSkip={_handleSkip} onView={_handleViewBasket} />}
+      {showContent && (
+        <RecommendedBasket
+          onSkip={_handleSkip}
+          onView={_handleViewBasket}
+          type={type}
+          onRetake={_handleRetakeRisk}
+        />
+      )}
     </SafeAreaView>
   );
 };

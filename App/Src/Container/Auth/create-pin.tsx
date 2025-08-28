@@ -194,6 +194,7 @@ const CreatePin: React.FC<CreatePinRouteProps> = (props: CreatePinRouteProps) =>
 
   // Function handle verify biometric
   const _handleEnableBiometric = () => {
+    setApiLoading(true);
     _enableBiometric();
     // navigation.navigate('start-your-risk');
   };
@@ -235,7 +236,9 @@ const CreatePin: React.FC<CreatePinRouteProps> = (props: CreatePinRouteProps) =>
       return false;
     } else if (pin != confirmPin) {
       setConfirmPinError('PINs not matching');
-      confirmPinRef.current?.focus();
+      setCreatePin(false);
+      setPin('');
+      // confirmPinRef.current?.focus();
       return false;
     }
     return true;
@@ -304,6 +307,7 @@ const CreatePin: React.FC<CreatePinRouteProps> = (props: CreatePinRouteProps) =>
           logIn();
           setShowSetBiometric(false);
         }
+        setApiLoading(false);
       }
     } catch (err) {
       console.log('Something went wrong', err);
