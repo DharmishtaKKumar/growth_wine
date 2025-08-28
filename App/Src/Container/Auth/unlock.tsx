@@ -53,6 +53,7 @@ const Unlock: React.FC = () => {
   const [focusId, setFocusId] = useState<string>('');
   const [showBiometricModal, setShowBiometricModal] = useState<boolean>(false);
   const [apiLoading, setApiLoading] = useState<boolean>(false);
+  const [secureString, setSecureString] = useState<string | null>('');
 
   useEffect(() => {
     _getRefreshToken();
@@ -127,6 +128,13 @@ const Unlock: React.FC = () => {
     return true;
   };
 
+  // Function - handle biometric login
+  const _handleBiometricLogin = () => {
+    setApiLoading(true);
+    setShowBiometricModal(false);
+    _biometricLogin();
+  };
+
   // API Function - get refresh token
   async function _getRefreshToken() {
     const refresh_token = await EncryptedStorage.getItem('@REFRESH_TOKEN');
@@ -139,6 +147,7 @@ const Unlock: React.FC = () => {
       console.log(api, 'response ::=>', JSON.stringify(response), params, token);
       const secure_string = await EncryptedStorage.getItem('@BIOMETRIC');
       console.log('secure string:::', secure_string);
+      setSecureString(secure_string);
       if (response.status_code == 200) {
         refreshTokenRef.current = refresh_token;
         if (secure_string != null) {
@@ -170,6 +179,35 @@ const Unlock: React.FC = () => {
         Store.dispatch({ type: 'SIGN_IN', payload: access_token });
         const profile_data = await _getProfile(access_token);
         console.log('profile data::', profile_data);
+        signIn();
+      } else {
+        Toast.show({ type: 'failure', text1: response.message });
+      }
+      setApiLoading(false);
+    } catch (err) {
+      console.log('Something went wrong.', err);
+      setApiLoading(false);
+    }
+  }
+
+  // API Function - biometric login
+  async function _biometricLogin() {
+    const get = false;
+    const api = 'auth/biometric-login';
+    const token = refreshTokenRef.current;
+    const params = {
+      secure_string: secureString,
+      refresh_token: refreshTokenRef.current,
+    };
+    try {
+      const response = await Service(get, api, params, token);
+      console.log(api, '==>', JSON.stringify(response), params);
+      if (response.status_code == 200) {
+        const { access_token } = response.data;
+        Store.dispatch({ type: 'SIGN_IN', payload: access_token });
+        const profile_data = await _getProfile(access_token);
+        console.log('profile data::', profile_data);
+        setShowBiometricModal(false);
         signIn();
       } else {
         Toast.show({ type: 'failure', text1: response.message });
@@ -251,7 +289,11 @@ const Unlock: React.FC = () => {
         </ScrollView>
       </KeyboardAvoidingView>
       {showBiometricModal && (
-        <BiometricLoginModal show={showBiometricModal} onClose={_handleClose} />
+        <BiometricLoginModal
+          show={showBiometricModal}
+          biometricLogin={_handleBiometricLogin}
+          onClose={_handleClose}
+        />
       )}
     </SafeAreaView>
   );
