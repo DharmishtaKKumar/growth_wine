@@ -13,7 +13,12 @@ import Modal from 'react-native-modal';
 import { Styles } from '../../../Theme';
 import { RecommendedBasketCard } from '../Cards';
 
-const RecommendedBasket: React.FC = () => {
+type RecommendedBasketModal = {
+  onSkip: () => void;
+  onView: () => void;
+};
+
+const RecommendedBasket: React.FC<RecommendedBasketModal> = (props: RecommendedBasketModal) => {
   return (
     <Modal
       statusBarTranslucent={true}
@@ -24,7 +29,7 @@ const RecommendedBasket: React.FC = () => {
       isVisible={true}
     >
       <View style={[Styles.flexOne, Styles.alignItemsCenter, Styles.justifyFlexEnd]}>
-        <RecommendedBasketCard />
+        <RecommendedBasketCard onSkip={() => props.onSkip()} onViewBasket={() => props.onView()} />
       </View>
     </Modal>
   );

@@ -1,139 +1,123 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { View, Text, ScrollView, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { CONSTANTS, Styles } from '../../../Theme';
+import { COLORS, CONSTANTS, Styles } from '../../../Theme';
 import { CustomNavBar } from '../../Component/Header';
 import { PrimaryButton } from '../../Component/Button';
-import { useNavigation } from '@react-navigation/native';
+import { RouteProp, useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { Statusbar } from '../../Component/StatusBar';
-
-const QUESTION_DATA = [
-  {
-    step: 0,
-    screen: 'question1',
-    question: 'How experienced are you with investing?',
-    subContent: 'This helps us to know your risk level',
-    options: [
-      {
-        id: 1,
-        option: 'New to investing',
-      },
-      {
-        id: 2,
-        option: 'Some experience (1 to 3 years)',
-      },
-      {
-        id: 3,
-        option: 'Moderate experience (3 years)',
-      },
-      {
-        id: 4,
-        option: 'Seasoned investor (5+ years)',
-      },
-    ],
-  },
-  {
-    step: 1,
-    screen: 'question2',
-    question: 'What is your main source of income?',
-    subContent: 'To see how consistent your income flow is',
-    options: [
-      {
-        id: 1,
-        option: 'I’m a salaried employee',
-      },
-      {
-        id: 2,
-        option: 'Business income',
-      },
-      {
-        id: 3,
-        option: 'Pension/Retirement funds',
-      },
-      {
-        id: 4,
-        option: 'Other',
-      },
-    ],
-  },
-  {
-    step: 2,
-    screen: 'question3',
-    question: 'How many people rely on you for financial support?',
-    subContent: 'Lorem ipsum dolor sit amet.',
-    options: [
-      {
-        id: 1,
-        option: 'No dependents',
-      },
-      {
-        id: 2,
-        option: '1 person',
-      },
-      {
-        id: 3,
-        option: '2 to 4 person',
-      },
-      {
-        id: 4,
-        option: 'More than 5',
-      },
-    ],
-  },
-  {
-    step: 3,
-    screen: 'question4',
-    question: `How much of a temporary drop in your portfolio's value can you tolerate?`,
-    subContent: 'Lorem ipsum dolor sit amet.',
-    options: [
-      {
-        id: 1,
-        option: 'I prefer stability in my portfolio',
-      },
-      {
-        id: 2,
-        option: 'Up to 10%',
-      },
-      {
-        id: 3,
-        option: 'Up to 11% to 20%',
-      },
-      {
-        id: 4,
-        option: 'Up to 20%',
-      },
-    ],
-  },
-];
+import { Service } from '../../../Service';
+import Icon from '../../../Assets/icon';
+import { scaleWidth } from '../../../Helper/responsive';
+import Toast from 'react-native-toast-message';
 
 // Define the parameter types for each screen in the stack
-type RootStackParamList = Record<string, undefined>;
+type RootStackParamList = {
+  'risk-build-portfolio': { data: any };
+};
 
 // Define the navigation prop type
 type NavigationType = StackNavigationProp<RootStackParamList>;
 
-const RiskQuestion: React.FC = () => {
+// Define the type for navigation props
+type RiskQuestionProp = RouteProp<any, any>; // Adjust according to your navigation setup
+
+// Define the type for component props
+type RiskQuestionProps = {
+  route: RiskQuestionProp;
+};
+
+const RiskQuestion: React.FC<RiskQuestionProps> = (props: RiskQuestionProps) => {
   // navigation declaration
   const navigation = useNavigation<NavigationType>();
 
-  const [currentStep, setCurrentStep] = useState<number>(QUESTION_DATA[0].step); // Index for QUESTION_DATA
-  const [answers, setAnswers] = useState<{ [key: number]: number }>({}); // step -> option.id
-  const currentQuestion = QUESTION_DATA[currentStep];
+  // useState variables
+  const [questions, setQuestions] = useState<any[]>([]);
+  const [currentIndex, setCurrentIndex] = useState<number>(0); // start from first question
+  const currentQuestion = questions[currentIndex];
+  const [answers, setAnswers] = useState<
+    { answer_id: string; answer: string; question_id: string }[]
+  >([]);
+  const [accessToken, setAccessToken] = useState<string>('');
+  // const [screenLoader, setScreenLoader] = useState<boolean>(true);
 
-  const _handleOptionSelect = (optionId: number) => {
-    setAnswers({ ...answers, [currentQuestion.step]: optionId });
+  useEffect(() => {
+    if (props.route.params?.access_token) {
+      setAccessToken(props.route.params?.access_token);
+    }
+  }, [props.route.params?.access_token]);
+
+  useEffect(() => {
+    _getRiskQuestions();
+  }, []);
+
+  const _handleOptionSelect = (selectedAnswer: any) => {
+    if (!currentQuestion) return;
+    const newAnswer = {
+      answer_id: String(selectedAnswer.answer_id),
+      answer: selectedAnswer.answer,
+      question_id: String(currentQuestion.question_id),
+    };
+
+    setAnswers((prev) => {
+      const filtered = prev.filter((a) => a.question_id !== newAnswer.question_id);
+      return [...filtered, newAnswer];
+    });
+    console.log('selected answers::', newAnswer);
   };
 
   const _handleContinue = () => {
-    console.log('button pressed');
-
-    if (currentStep < QUESTION_DATA.length - 1) {
-      setCurrentStep(currentStep + 1);
+    if (currentIndex < questions.length - 1) {
+      setCurrentIndex(currentIndex + 1);
     } else {
-      navigation.navigate('risk-build-portfolio');
+      // navigation.navigate('risk-build-portfolio');
+      console.log('final answers:::', JSON.stringify(answers));
+      _saveAnswers();
     }
   };
+
+  // API Function - get risk questions and answers
+  async function _getRiskQuestions() {
+    const get = true;
+    const api = 'risk-profile/list-questions';
+    const token = accessToken;
+    const params = null;
+    try {
+      const response = await Service(get, api, params, token);
+      console.log(api, '==>', JSON.stringify(response), params);
+      if (response.status_code == 200) {
+        setQuestions(response.data);
+      } else {
+        setQuestions([]);
+      }
+      // setScreenLoader(false);
+    } catch (err) {
+      console.log('Something went wrong while fetching data.', err);
+      // setScreenLoader(false);
+    }
+  }
+
+  // API Function - save risk q/a
+  async function _saveAnswers() {
+    const get = false;
+    const api = 'risk-profile/save-answers';
+    const token = accessToken;
+    const params = {
+      answers: answers,
+    };
+    try {
+      const response = await Service(get, api, params, token);
+      console.log(api, '==>', JSON.stringify(response), params);
+      if (response.status_code == 200) {
+        navigation.navigate('risk-build-portfolio', { data: response.data });
+      } else {
+        Toast.show({ type: 'failure', text1: response.message });
+      }
+    } catch (err) {
+      console.log('Something went wrong.', err);
+    }
+  }
 
   return (
     <SafeAreaView
@@ -173,11 +157,11 @@ const RiskQuestion: React.FC = () => {
                 Styles.lineHeight20,
               ]}
             >
-              {currentStep + 1} of 4
+              {currentIndex + 1} of {questions.length}
             </Text>
           </View>
           <View style={[Styles.rowSpaceCenter, Styles.marginTop8]}>
-            {QUESTION_DATA.map((item, index) => {
+            {questions.map((item, index) => {
               return (
                 <View
                   key={index}
@@ -186,10 +170,13 @@ const RiskQuestion: React.FC = () => {
                     Styles.flexOne,
                     Styles.Width78,
                     Styles.borderRadius6,
-                    index < 3 && Styles.marginRight4,
-                    currentStep < item.step
-                      ? Styles.backgroundColorLavenderBlue
-                      : Styles.backgroundPrimaryColor,
+                    index < questions.length - 1 && Styles.marginRight4,
+                    index <= currentIndex
+                      ? Styles.backgroundPrimaryColor
+                      : Styles.backgroundColorLavenderBlue,
+                    // currentStep < item.step
+                    //   ? Styles.backgroundColorLavenderBlue
+                    //   : Styles.backgroundPrimaryColor,
                   ]}
                 />
               );
@@ -205,98 +192,75 @@ const RiskQuestion: React.FC = () => {
                 Styles.colorLightBlack,
               ]}
             >
-              {currentQuestion.question}
+              {currentQuestion?.question}
             </Text>
-            <View style={[Styles.paddingTop8]}>
-              <Text>{currentQuestion.subContent}</Text>
-            </View>
+            {/* <View style={[Styles.paddingTop8]}>
+              <Text style={[
+                Styles.fontSize12,
+                Styles.lineHeight16,
+                Styles.poppinsRegular,
+                Styles.colorLightBlack,
+              ]}>{currentQuestion.subContent}</Text>
+            </View> */}
           </View>
 
           <View style={[Styles.marginTop24]}>
-            {currentQuestion.options.map((option) => (
-              <TouchableOpacity
-                key={option.id}
-                activeOpacity={0.9}
-                style={[
-                  Styles.rowCenter,
-                  Styles.Height56,
-                  Styles.borderWidth1,
-                  Styles.borderRadius8,
-                  answers[currentQuestion.step] === option.id
-                    ? Styles.backgroundColorLavender
-                    : Styles.backgroundColorGhostWhite,
-                  Styles.marginTop8,
-                  Styles.paddingHorizontal16,
-                  answers[currentQuestion.step] === option.id
-                    ? Styles.borderColorLavender
-                    : Styles.borderColorPrimary,
-                ]}
-                onPress={() => _handleOptionSelect(option.id)}
-              >
-                <View style={[Styles.alignItemsCenter, Styles.row]}>
-                  <View
-                    style={[
-                      Styles.HeightWidth20,
-                      Styles.borderRadius20,
-                      Styles.backgroundColorGhostWhite,
-                      Styles.center,
-                      Styles.borderWidth1,
-                      answers[currentQuestion.step] === option.id
-                        ? Styles.borderColorLavender
-                        : Styles.borderColorLightGreyish,
-                    ]}
-                  >
-                    <View
-                      style={[
-                        Styles.Width10,
-                        Styles.Height10,
-                        Styles.borderRadius10,
-                        answers[currentQuestion.step] === option.id
-                          ? Styles.backgroundColorLavender
-                          : Styles.backgroundColorGhostWhite,
-                      ]}
+            {currentQuestion?.answers.map((ans: any) => {
+              const isSelected = answers.some(
+                (a) =>
+                  a.question_id === String(currentQuestion.question_id) &&
+                  a.answer_id === String(ans.answer_id),
+              );
+              return (
+                <TouchableOpacity
+                  key={ans.answer_id}
+                  activeOpacity={0.9}
+                  style={[
+                    Styles.rowCenter,
+                    Styles.Height56,
+                    Styles.borderWidth1,
+                    Styles.borderRadius8,
+
+                    Styles.marginTop8,
+                    Styles.paddingHorizontal16,
+                    isSelected ? Styles.backgroundColorLavender : Styles.backgroundColorGhostWhite,
+                    isSelected ? Styles.borderColorLavender : Styles.borderColorPrimary,
+                  ]}
+                  onPress={() => _handleOptionSelect(ans)}
+                >
+                  <View style={[Styles.rowCenter]}>
+                    <Icon
+                      name={isSelected ? 'selected-circle' : 'unselected-radio'}
+                      size={isSelected ? scaleWidth(20) : scaleWidth(18)}
+                      color={isSelected ? COLORS.GHOST_WHITE : COLORS.LIGHT_GREYISH}
                     />
+                    <Text
+                      style={[
+                        Styles.marginLeft8,
+                        Styles.fontSize14,
+                        Styles.lineHeight24,
+                        Styles.poppinsMedium,
+                        isSelected ? Styles.colorWhite : Styles.colorLightBlack,
+                      ]}
+                    >
+                      {ans.answer}
+                    </Text>
                   </View>
-                  <Text
-                    style={[
-                      Styles.marginLeft8,
-                      Styles.fontSize14,
-                      Styles.lineHeight24,
-                      Styles.poppinsMedium,
-                      answers[currentQuestion.step] === option.id
-                        ? Styles.colorWhite
-                        : Styles.colorLightBlack,
-                    ]}
-                  >
-                    {option.option}
-                  </Text>
-                </View>
-              </TouchableOpacity>
-            ))}
+                </TouchableOpacity>
+              );
+            })}
           </View>
         </ScrollView>
       </View>
-      <View
-        style={[
-          Styles.positionAbsolute,
-          {
-            bottom: 24,
-            left: 16,
-            right: 16,
-          },
-        ]}
-      >
-        <View style={[Styles.paddingBottom10]}>
-          <PrimaryButton
-            label={'Continue'}
-            type={1}
-            // label={currentStep === QUESTION_DATA.length - 1 ? 'Finish' : 'Continue'}
-            isDisabled={answers[currentStep] === undefined}
-            loading={false}
-            card={false}
-            onPress={_handleContinue}
-          />
-        </View>
+      <View style={[Styles.margin16]}>
+        <PrimaryButton
+          label={'Continue'}
+          type={1}
+          isDisabled={!answers.some((a) => a.question_id === String(currentQuestion?.question_id))}
+          loading={false}
+          card={false}
+          onPress={_handleContinue}
+        />
       </View>
     </SafeAreaView>
   );

@@ -15,9 +15,11 @@ import { Styles } from '../../../Theme';
 import { PrimaryButton } from '../../Component/Button';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Statusbar } from '../../Component/StatusBar';
+import { Service } from '../../../Service';
+import Toast from 'react-native-toast-message';
 
 type RootStackParamList = {
-  unlock: undefined;
+  unlock: { data: any };
 };
 
 type NavigationType = StackNavigationProp<RootStackParamList>;
@@ -38,15 +40,20 @@ const VerifyOtp: React.FC<VerifyOtpRouteProps> = (props: VerifyOtpRouteProps) =>
 
   // useState variable
   const [phoneNumber, setPhoneNumber] = useState<string>('');
+  const [countryCode, setCountryCode] = useState<string>('');
+  const [otpType, setOtpType] = useState<string>('');
   const [otp, setOtp] = useState<string>('');
   const [otpError, setOtpError] = useState<string>('');
   const [invalidPin, setInvalidPin] = useState<boolean>(false);
   const [focusId, setFocusId] = useState<string>('');
   const [second, setSecond] = useState<number>(30);
+  const [apiLoading, setApiLoading] = useState<boolean>(false);
 
   useEffect(() => {
     setPhoneNumber(props.route.params?.phone);
-  }, [props.route.params?.phone]);
+    setCountryCode(props.route.params?.country_code);
+    setOtpType(props.route.params?.otp_type);
+  }, [props.route.params?.phone, props.route.params?.country_code, props.route.params?.otp_type]);
 
   // Set otp timer
   useEffect(() => {
@@ -94,7 +101,8 @@ const VerifyOtp: React.FC<VerifyOtpRouteProps> = (props: VerifyOtpRouteProps) =>
   const _handleContinue = () => {
     const valid = _validate();
     if (valid == true) {
-      navigation.navigate('unlock');
+      setApiLoading(true);
+      _verifyOtp();
     }
   };
 
@@ -112,6 +120,31 @@ const VerifyOtp: React.FC<VerifyOtpRouteProps> = (props: VerifyOtpRouteProps) =>
     }
     return true;
   };
+
+  // API Function - verify otp
+  async function _verifyOtp() {
+    const get = false;
+    const api = 'auth/verify-otp';
+    const token = null;
+    const params = {
+      country_code: countryCode,
+      phone_number: phoneNumber,
+      otp: otp,
+      otp_type: otpType,
+    };
+    try {
+      const response = await Service(get, api, params, token);
+      console.log(api, '===>', JSON.stringify(response), params);
+      if (response.status_code == 200) {
+        navigation.navigate('unlock', { data: response?.data });
+      } else {
+        Toast.show({ type: 'failure', text1: response.message });
+      }
+    } catch (err) {
+      console.log('Something went wrong while fetching data. ', err);
+      setApiLoading(false);
+    }
+  }
   return (
     <SafeAreaView
       style={[Styles.flexGrowOne, Styles.padding16, Styles.backgroundColorWhite]}
@@ -129,7 +162,7 @@ const VerifyOtp: React.FC<VerifyOtpRouteProps> = (props: VerifyOtpRouteProps) =>
         >
           <AuthBanner
             title="Phone verification"
-            subTitle={`Enter 4-digit OTP sent to +91 ${phoneNumber}`}
+            subTitle={`Enter 4-digit OTP sent to ${countryCode} ${phoneNumber}`}
             backButton={true}
             onBack={_handleBack}
           />
@@ -206,7 +239,7 @@ const VerifyOtp: React.FC<VerifyOtpRouteProps> = (props: VerifyOtpRouteProps) =>
               type={1}
               label={'Verify'}
               isDisabled={otp.length != 4}
-              loading={false}
+              loading={apiLoading}
               card={false}
               onPress={_handleContinue}
             />

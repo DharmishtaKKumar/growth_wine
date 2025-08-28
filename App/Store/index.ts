@@ -17,8 +17,12 @@ import { rootSaga } from './Sagas/index';
 const sagaMiddleware = createSagaMiddleware();
 const middlewares = [sagaMiddleware];
 
+// console.log('middleware::', sagaMiddleware);
+// console.log('middlewares ::', middlewares);
+
 // Redux: Store
 const Store = createStore(rootReducer, applyMiddleware(...middlewares));
+// console.log('Store ::', Store);
 
 // Middleware: Redux Saga
 sagaMiddleware.run(rootSaga);

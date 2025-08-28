@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { View, Text, StatusBar, SafeAreaView, Image, ImageBackground } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
+import { RouteProp, useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
 
 //manual imports
@@ -10,17 +10,36 @@ import Images from '../../../Assets/Images';
 import { RiskProfileCard } from '../../Component/Cards';
 
 // Define the parameter types for each screen in the stack
-type RootStackParamList = Record<string, undefined>;
+type RootStackParamList = {
+  'risk-question': { access_token: string };
+};
 
 // Define the navigation prop type
 type NavigationType = StackNavigationProp<RootStackParamList>;
 
-const StartYourRisk: React.FC = () => {
+// Define the type for navigation props
+type StartRiskProp = RouteProp<any, any>; // Adjust according to your navigation setup
+
+// Define the type for component props
+type StartRiskProps = {
+  route: StartRiskProp;
+};
+
+const StartYourRisk: React.FC<StartRiskProps> = (props: StartRiskProps) => {
   // navigation declaration
   const navigation = useNavigation<NavigationType>();
 
+  // useState variables
+  const [accessToken, setAccessToken] = useState<string>('');
+
+  useEffect(() => {
+    if (props.route.params?.access_token) {
+      setAccessToken(props.route.params?.access_token);
+    }
+  }, [props.route.params?.access_token]);
+
   const _handleContinue = () => {
-    navigation.navigate('risk-question');
+    navigation.navigate('risk-question', { access_token: accessToken });
   };
 
   return (

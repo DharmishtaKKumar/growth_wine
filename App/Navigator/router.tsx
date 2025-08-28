@@ -6,7 +6,7 @@
  */
 
 import React, { JSX, useEffect } from 'react';
-import { LogBox, Platform, Text } from 'react-native';
+import { LogBox, NativeModules, Platform, Text } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import Orientation from 'react-native-orientation-locker';
 import Toast, { BaseToast, ToastProps } from 'react-native-toast-message';
@@ -368,6 +368,14 @@ function SignUpStack() {
         }}
       />
       <Stack.Screen
+        name="login"
+        component={Login}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
         name="signup-verify-otp"
         component={SignUpVerifyOtp}
         options={{
@@ -424,8 +432,8 @@ function LoginStack() {
   return (
     <Stack.Navigator>
       <Stack.Screen
-        name="login"
-        component={Login}
+        name="unlock"
+        component={Unlock}
         options={{
           headerShown: false,
           ...TransitionPresets.SlideFromRightIOS,
@@ -434,14 +442,6 @@ function LoginStack() {
       <Stack.Screen
         name="verify-otp"
         component={VerifyOtp}
-        options={{
-          headerShown: false,
-          ...TransitionPresets.SlideFromRightIOS,
-        }}
-      />
-      <Stack.Screen
-        name="unlock"
-        component={Unlock}
         options={{
           headerShown: false,
           ...TransitionPresets.SlideFromRightIOS,
@@ -914,6 +914,38 @@ function SignIn() {
         }}
       />
       <Stack.Screen
+        name="start-your-risk"
+        component={StartYourRisk}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="risk-question"
+        component={RiskQuestion}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="risk-build-portfolio"
+        component={RiskBuildPortfolio}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="risk-growth"
+        component={RiskGrowth}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
         name="about-us"
         component={AboutUs}
         options={{
@@ -1021,6 +1053,7 @@ const App: React.FC = () => {
       try {
         app_installation_status = await EncryptedStorage.getItem('@NEW_USER');
         token = await EncryptedStorage.getItem('@REFRESH_TOKEN');
+        console.log('app_installation_status::: ', app_installation_status);
         if (app_installation_status == null) {
           dispatch({ type: 'RESTORE_TOKEN', appInstallationStatus: null });
         } else if (token == null) {
@@ -1060,6 +1093,27 @@ const App: React.FC = () => {
   async function _clearAll(): Promise<void> {
     try {
       // Clear Store and Async storage
+      const is_biometric = await EncryptedStorage.getItem('@BIOMETRIC');
+      if (is_biometric != null) {
+        await EncryptedStorage.removeItem('@BIOMETRIC');
+      }
+      const refresh_token = await EncryptedStorage.getItem('@REFRESH_TOKEN');
+      if (refresh_token != null) {
+        await EncryptedStorage.removeItem('@REFRESH_TOKEN');
+      }
+      const default_filter_data = {
+        date_range_id: null,
+        from_date: null,
+        product: [],
+        to_date: null,
+      };
+      Store.dispatch({ type: 'SIGN_IN', payload: null });
+      Store.dispatch({ type: 'PROFILE_DATA', data: {} });
+      Store.dispatch({ type: 'FILTER_DATA', status: false, data: default_filter_data });
+      Store.dispatch({ type: 'FUND_FILTER_DATA', data: null });
+
+      const { TokenBridge } = NativeModules;
+      await TokenBridge.saveToken('DUMMY-TOKEN'); // removes the saved token in the native side
     } catch (error) {
       console.log('error occur to clear EncryptedStorage and redux', error);
     }

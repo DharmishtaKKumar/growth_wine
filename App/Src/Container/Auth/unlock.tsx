@@ -20,6 +20,11 @@ import { BiometricLoginModal } from '../../Component/Modal';
 import { Text } from 'react-native';
 import { AuthContext } from '../../../Navigator/router';
 import { Statusbar } from '../../Component/StatusBar';
+import EncryptedStorage from 'react-native-encrypted-storage';
+import { Service } from '../../../Service';
+import { Store } from '../../../Store';
+import { _getProfile } from '../../../Helper';
+import Toast from 'react-native-toast-message';
 
 // Define the parameter types for each screen in the stack
 type RootStackParamList = Record<string, undefined>;
@@ -38,17 +43,19 @@ const Unlock: React.FC = () => {
 
   // useRef variable
   const pinRef = useRef<TextInput | null>(null);
+  const refreshTokenRef = useRef<string>('');
+  // const securityStringRef = useRef<string>('');
 
   // useState variable
   const [pin, setPin] = useState<string>('');
   const [pinError, setPinError] = useState<string>('');
   const [invalidPin, setInvalidPin] = useState<boolean>(false);
   const [focusId, setFocusId] = useState<string>('');
-  const [showBiometricModal, setShowBiometricModal] = useState<boolean>(true);
+  const [showBiometricModal, setShowBiometricModal] = useState<boolean>(false);
+  const [apiLoading, setApiLoading] = useState<boolean>(false);
 
   useEffect(() => {
-    Keyboard.dismiss();
-    setShowBiometricModal(true);
+    _getRefreshToken();
   }, []);
 
   useEffect(() => {
@@ -95,12 +102,14 @@ const Unlock: React.FC = () => {
     if (validPin == true) {
       console.log('Success:', pin);
       Keyboard.dismiss();
-      signIn();
+      // signIn();
+      setApiLoading(true);
+      _verifyPin();
     }
   };
 
   // Function - handle continue
-  const _handleContinue = () => {};
+  // const _handleContinue = () => {};
 
   const _validatePin = () => {
     if (pin.length == 0) {
@@ -117,6 +126,60 @@ const Unlock: React.FC = () => {
     }
     return true;
   };
+
+  // API Function - get refresh token
+  async function _getRefreshToken() {
+    const refresh_token = await EncryptedStorage.getItem('@REFRESH_TOKEN');
+    const get = true;
+    const api = 'auth/validate-refresh-token';
+    const token = refresh_token;
+    const params = null;
+    try {
+      const response = await Service(get, api, params, token);
+      console.log(api, 'response ::=>', JSON.stringify(response), params, token);
+      const secure_string = await EncryptedStorage.getItem('@BIOMETRIC');
+      console.log('secure string:::', secure_string);
+      if (response.status_code == 200) {
+        refreshTokenRef.current = refresh_token;
+        if (secure_string != null) {
+          Keyboard.dismiss();
+          setShowBiometricModal(true);
+        }
+      } else {
+        console.log('error::', response.message);
+      }
+    } catch (err) {
+      console.log('Something went wrong while fetching data.', err);
+    }
+  }
+
+  // API Function - verify pin
+  async function _verifyPin() {
+    const get = false;
+    const api = 'auth/verify-pin';
+    const token = refreshTokenRef.current;
+    const params = {
+      pin: pin,
+      refresh_token: refreshTokenRef.current,
+    };
+    try {
+      const response = await Service(get, api, params, token);
+      console.log(api, '==>', JSON.stringify(response), params);
+      if (response.status_code == 200) {
+        const { access_token } = response.data;
+        Store.dispatch({ type: 'SIGN_IN', payload: access_token });
+        const profile_data = await _getProfile(access_token);
+        console.log('profile data::', profile_data);
+        signIn();
+      } else {
+        Toast.show({ type: 'failure', text1: response.message });
+      }
+      setApiLoading(false);
+    } catch (err) {
+      console.log('Something went wrong.', err);
+      setApiLoading(false);
+    }
+  }
 
   return (
     <SafeAreaView
@@ -179,8 +242,8 @@ const Unlock: React.FC = () => {
             <PrimaryButton
               type={1}
               label={'Confirm'}
-              isDisabled={false}
-              loading={false}
+              isDisabled={apiLoading}
+              loading={apiLoading}
               card={false}
               onPress={_handleConfirm}
             />

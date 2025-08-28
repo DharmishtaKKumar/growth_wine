@@ -6,13 +6,12 @@
  *   Version : v1.1
  */
 
-import React, { useContext } from 'react';
+import React from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
 
 //manual import
 import { Styles } from '../../../Theme';
 import BasketCard from './basket-card';
-import { AuthContext } from '../../../Navigator/router';
 import Images from '../../../Assets/Images';
 const CHIP_DATA = [
   {
@@ -28,21 +27,19 @@ const CHIP_DATA = [
     name: 'Long Term',
   },
 ];
-interface AuthContextProps {
-  logIn: () => void;
-  signIn: () => void;
-}
+
+type RecommendedBasketProps = {
+  onSkip: () => void;
+  onViewBasket: () => void;
+};
 
 // const RecommendedBasketCard: React.FC<RiskProfileCardProps> = (props: RiskProfileCardProps) => {
-const RecommendedBasketCard: React.FC = () => {
-  // navigation declaration
-  const { signIn } = useContext<AuthContextProps>(AuthContext);
-
+const RecommendedBasketCard: React.FC<RecommendedBasketProps> = (props: RecommendedBasketProps) => {
   const _handleSkip = () => {
-    signIn();
+    props.onSkip();
   };
   const _handleViewBasket = () => {
-    signIn();
+    props.onViewBasket();
   };
 
   return (

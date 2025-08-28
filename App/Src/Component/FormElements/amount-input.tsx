@@ -184,7 +184,7 @@ const AmountInput: React.FC<AmountInputProps> = (props: AmountInputProps) => {
         {/* Error Text */}
       </View>
       {!!props.error && (
-        <View style={[Styles.Height24, Styles.marginTop4]}>
+        <View style={[Styles.marginTop4]}>
           <Text
             style={[
               Styles.poppinsRegular,
@@ -192,7 +192,7 @@ const AmountInput: React.FC<AmountInputProps> = (props: AmountInputProps) => {
               Styles.lineHeight16,
               Styles.colorErrorRed,
             ]}
-            numberOfLines={1}
+            // numberOfLines={1}
           >
             {'* '}
             {props.error}

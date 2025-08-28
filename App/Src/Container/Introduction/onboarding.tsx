@@ -5,7 +5,7 @@
  * Version : v1.1
  */
 
-import React, { useState, useRef, useContext } from 'react';
+import React, { useState, useRef, useContext, useEffect } from 'react';
 import { View, Text, ScrollView, ImageBackground, TouchableOpacity } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
 import { SwiperFlatList } from 'react-native-swiper-flatlist';
@@ -19,6 +19,7 @@ import { Image } from 'react-native';
 import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
 import { AuthContext } from '../../../Navigator/router';
+import EncryptedStorage from 'react-native-encrypted-storage';
 
 // Define types for context values
 interface AuthContextProps {
@@ -64,6 +65,20 @@ const Onboarding: React.FC = () => {
   function _getStart() {
     signUp();
     // navigation.navigate('test');
+  }
+
+  // initial hide splash screen
+  useEffect(() => {
+    _installStatus(); // update install status
+  }, []);
+
+  // Function app install status
+  async function _installStatus() {
+    try {
+      await EncryptedStorage.setItem('@NEW_USER', 'true');
+    } catch (error) {
+      console.log('error in _installStatus function in onBoarding :: ', error);
+    }
   }
 
   // Inline component - progress indicator

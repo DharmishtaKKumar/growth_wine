@@ -12,8 +12,8 @@ import { PrimaryButton } from '../Button';
 type SetBiometricProp = {
   show: boolean;
   sensor: boolean;
-  onTouch?: () => void;
   onVerify?: () => void;
+  onSetBiometric?: () => void;
   onClose?: () => void;
 };
 
@@ -33,10 +33,12 @@ const SetBiometric: React.FC<SetBiometricProp> = (props: SetBiometricProp) => {
 
       if (success) {
         console.log('Biometric verification successful');
-        props.onVerify?.();
-        props.onClose?.();
+        props.onSetBiometric?.();
+        // props.onClose?.();
       } else {
         console.log('Biometric verification cancelled or failed');
+        props.onClose?.();
+        props.onVerify?.();
       }
     } catch (error) {
       console.warn('Biometric error:', error);
@@ -50,7 +52,7 @@ const SetBiometric: React.FC<SetBiometricProp> = (props: SetBiometricProp) => {
 
   // handle on select
   const _handleTouchSensor = () => {
-    props.onTouch?.();
+    props.onVerify?.();
   };
 
   // handle continue
@@ -63,7 +65,7 @@ const SetBiometric: React.FC<SetBiometricProp> = (props: SetBiometricProp) => {
       _handleBiometrics();
     } else {
       // dummy test cases
-      props.onVerify?.();
+      // props.onSetBiometric?.();
       props.onClose?.();
     }
   };
@@ -117,13 +119,9 @@ const SetBiometric: React.FC<SetBiometricProp> = (props: SetBiometricProp) => {
           </Text>
           {props.sensor == false && (
             <View style={[Styles.center, Styles.padding16, Styles.marginBottom16]}>
-              <TouchableOpacity
-                activeOpacity={0.8}
-                style={[Styles.marginBottom16]}
-                onPress={_handleTouchSensor}
-              >
+              <View style={[Styles.marginBottom16]}>
                 <Icon name={'fingerprint'} size={scaleWidth(72)} color={COLORS.LAVENDER_LIGHT} />
-              </TouchableOpacity>
+              </View>
               <Text
                 style={[
                   Styles.poppinsRegular,
@@ -139,10 +137,10 @@ const SetBiometric: React.FC<SetBiometricProp> = (props: SetBiometricProp) => {
           <PrimaryButton
             label="Verify"
             type={1}
-            isDisabled={!props.sensor && false}
+            isDisabled={!props.sensor}
             loading={false}
             card={false}
-            onPress={_handleVerify}
+            onPress={_handleTouchSensor}
           />
         </View>
       </View>
