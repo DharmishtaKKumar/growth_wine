@@ -49,10 +49,10 @@ export default function DrawerContent({ navigation }: DrawerContentProps): React
   const _navigateToScreen = (screen: string) => {
     navigation.closeDrawer();
     if (screen != null) {
-      if (screen === 'risk-growth') {
-        navigation.navigate(screen, { type: 1, data: PROFILE_DATA?.risk_score });
+      if (screen === 'retake-risk') {
+        navigation.navigate(screen, { data: PROFILE_DATA?.risk_score });
       } else if (screen === 'start-your-risk') {
-        navigation.navigate(screen, { type: 1 });
+        navigation.navigate(screen, { type: 2 });
       } else {
         navigation.navigate(screen);
       }
@@ -244,7 +244,7 @@ export default function DrawerContent({ navigation }: DrawerContentProps): React
           <DrawerItem label={'Manage Bank'} screen={'manage-bank'} icon={'bank-icon'} />
           <DrawerItem
             label={'Manage Risk Profile'}
-            screen={isRiskCompleted ? 'risk-growth' : 'start-your-risk'}
+            screen={isRiskCompleted ? 'retake-risk' : 'start-your-risk'}
             icon={'risk-icon'}
           />
           <DrawerItem label={'Track/Import funds'} screen={'import-fund'} icon={'import-fund'} />

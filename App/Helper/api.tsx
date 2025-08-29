@@ -31,25 +31,24 @@ interface ApiResponse<T = any> {
 // }
 
 // Function API - Get KYC signup progress
-// export async function _getKYCStatus() {
-//   return new Promise(async (resolve, reject) => {
-//     let get = true;
-//     let api = 'profile/signup-progress';
-//     let token = null;
-//     let params = null;
+export async function _getKYCStatus(): Promise<ApiResponse> {
+  try {
+    const get = true;
+    const api = 'profile/signup-progress';
+    const token = null;
+    const params = null;
 
-//     try {
-//       let response = await Service(get, api, params, token);
-//       if (response.status_code === 200) {
-//         Store.dispatch({ type: 'SIGNUP_PROGRESS', data: response.data });
-//         // console.log('SIGNUP_PROGRESS $$$$$ ::=>', JSON.stringify(response));
-//       }
-//       resolve(response);
-//     } catch (err) {
-//       resolve({ status: 'error' });
-//     }
-//   });
-// }
+    const response: ApiResponse = await Service(get, api, params, token);
+    if (response.status_code === 200) {
+      Store.dispatch({ type: 'SIGNUP_PROGRESS', data: response.data });
+      console.log('SIGNUP_PROGRESS ::=>', JSON.stringify(response));
+    }
+    return response;
+  } catch (err) {
+    console.log('Something went wrong while fetching data.', err);
+    return { status_code: 500, message: 'error' };
+  }
+}
 
 // API Function - get profile data
 export async function _getProfile(refresh_token: string): Promise<ApiResponse> {

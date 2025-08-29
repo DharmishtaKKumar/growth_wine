@@ -4,11 +4,11 @@
  * Integrations :NIL
  * Version : v1.1
  */
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { View, Text, ScrollView, TextInput, Keyboard } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StackNavigationProp } from '@react-navigation/stack';
-import { useNavigation } from '@react-navigation/native';
+import { RouteProp, useNavigation } from '@react-navigation/native';
 
 // manual import
 import { Styles } from '../../../Theme';
@@ -17,6 +17,8 @@ import { CustomNavBar } from '../../Component/Header';
 import { OtpInput } from '../../Component/FormElements';
 import { PrimaryButton } from '../../Component/Button';
 import { SuccessModal } from '../../Component/Modal';
+import { Service } from '../../../Service';
+import Toast from 'react-native-toast-message';
 
 // Define the parameter types for each screen in the stack
 type RootStackParamList = {
@@ -25,7 +27,15 @@ type RootStackParamList = {
 
 type NavigationType = StackNavigationProp<RootStackParamList>;
 
-const NewMpin: React.FC = () => {
+// Define the type for navigation props
+type ChangeMpinRouteProp = RouteProp<any, any>; // Adjust according to your navigation setup
+
+// Define the type for component props
+type ChangeMpinRouteProps = {
+  route: ChangeMpinRouteProp;
+};
+
+const NewMpin: React.FC<ChangeMpinRouteProps> = (props: ChangeMpinRouteProps) => {
   // useNavigation variable
   const navigation = useNavigation<NavigationType>();
 
@@ -34,6 +44,7 @@ const NewMpin: React.FC = () => {
   const confirmPinRef = useRef<TextInput | null>(null);
 
   // useState variable
+  const [currentPin, setCurrentPin] = useState<string>('');
   const [pin, setPin] = useState<string>('');
   const [pinError, setPinError] = useState<string>('');
   const [confirmPin, setConfirmPin] = useState<string>('');
@@ -41,6 +52,13 @@ const NewMpin: React.FC = () => {
   const [invalidPin, setInvalidPin] = useState<boolean>(false);
   const [focusId, setFocusId] = useState<string>('');
   const [showSuccessModal, setShowSuccessModal] = useState<boolean>(false);
+  const [apiLoading, setApiLoading] = useState<boolean>(false);
+
+  useEffect(() => {
+    if (props.route.params?.current_pin) {
+      setCurrentPin(props.route.params?.current_pin);
+    }
+  }, [props.route.params?.current_pin]);
 
   // Function - text input function for focus
   const _onFocusAnimation = (val: string) => {
@@ -106,11 +124,13 @@ const NewMpin: React.FC = () => {
 
   // Function - handle confirm
   const _handleContinue = () => {
+    Keyboard.dismiss();
     const validPin = _validatePin();
     if (validPin == true) {
       console.log('Success:', pin);
-      Keyboard.dismiss();
-      setShowSuccessModal(true);
+      setApiLoading(true);
+      // setShowSuccessModal(true);
+      _updatePin();
     }
   };
 
@@ -118,7 +138,32 @@ const NewMpin: React.FC = () => {
   const _handleGoBack = () => {
     setShowSuccessModal(false);
     navigation.goBack();
+    // navigation.replace('settings');
   };
+
+  // API Function - update pin
+  async function _updatePin() {
+    const get = false;
+    const api = 'profile/update-pin';
+    const token = null;
+    const params = {
+      current_pin: currentPin,
+      new_pin: pin,
+    };
+    try {
+      const response = await Service(get, api, params, token);
+      console.log(api, '==>', JSON.stringify(response), params);
+      if (response.status_code == 200) {
+        setShowSuccessModal(true);
+      } else {
+        Toast.show({ type: 'failure', text1: response.message });
+      }
+      setApiLoading(false);
+    } catch (err) {
+      console.log('Something went wrong while fetching data.', err);
+      setApiLoading(false);
+    }
+  }
 
   return (
     <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]} edges={['top']}>
@@ -183,8 +228,8 @@ const NewMpin: React.FC = () => {
           <PrimaryButton
             type={1}
             label={'Continue'}
-            isDisabled={false}
-            loading={false}
+            isDisabled={apiLoading}
+            loading={apiLoading}
             card={false}
             onPress={_handleContinue}
           />

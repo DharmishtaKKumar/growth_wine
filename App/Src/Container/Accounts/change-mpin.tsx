@@ -19,7 +19,7 @@ import { PrimaryButton } from '../../Component/Button';
 
 // Define the parameter types for each screen in the stack
 type RootStackParamList = {
-  'new-mpin': undefined;
+  'new-mpin': { current_pin: string };
 };
 
 type NavigationType = StackNavigationProp<RootStackParamList>;
@@ -64,7 +64,7 @@ const ChangeMpin: React.FC = () => {
     if (validPin == true) {
       console.log('Success:', pin);
       Keyboard.dismiss();
-      navigation.replace('new-mpin');
+      navigation.replace('new-mpin', { current_pin: pin });
     }
   };
 

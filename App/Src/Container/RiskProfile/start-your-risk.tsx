@@ -31,7 +31,7 @@ const StartYourRisk: React.FC<StartRiskProps> = (props: StartRiskProps) => {
 
   // useState variables
   const [accessToken, setAccessToken] = useState<string>('');
-  const [type, setType] = useState<number>(0);
+  const [type, setType] = useState<number>(1);
 
   useEffect(() => {
     if (props.route.params?.access_token) {

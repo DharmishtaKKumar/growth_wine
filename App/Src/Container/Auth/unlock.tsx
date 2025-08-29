@@ -58,6 +58,7 @@ const Unlock: React.FC = () => {
   const [secureString, setSecureString] = useState<string | null>('');
   const [countryCode, setCountryCode] = useState<string>('');
   const [phoneNumber, setPhoneNumber] = useState<string>('');
+  const [biometricLoading, setBiometricLoading] = useState<boolean>(false);
 
   useEffect(() => {
     _getRefreshToken();
@@ -137,6 +138,7 @@ const Unlock: React.FC = () => {
   // Function - handle biometric login
   const _handleBiometricLogin = () => {
     setApiLoading(true);
+    setBiometricLoading(true);
     setShowBiometricModal(false);
     _biometricLogin();
   };
@@ -221,9 +223,11 @@ const Unlock: React.FC = () => {
         Toast.show({ type: 'failure', text1: response.message });
       }
       setApiLoading(false);
+      setBiometricLoading(false);
     } catch (err) {
       console.log('Something went wrong.', err);
       setApiLoading(false);
+      setBiometricLoading(false);
     }
   }
 
@@ -306,6 +310,7 @@ const Unlock: React.FC = () => {
           show={showBiometricModal}
           biometricLogin={_handleBiometricLogin}
           onClose={_handleClose}
+          loading={biometricLoading}
         />
       )}
     </SafeAreaView>

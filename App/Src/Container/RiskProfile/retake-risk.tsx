@@ -1,0 +1,214 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { View, Text, ScrollView, Animated } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+
+//manual imports
+import { COLORS, CONSTANTS, Styles } from '../../../Theme';
+import LinearGradient from 'react-native-linear-gradient';
+import { AnimatedPyramidBarGraph } from '../../Component/ProgressBar';
+// import COLOUR from '../../../Theme/colors';
+import { Statusbar } from '../../Component/StatusBar';
+import { RecommendedBasket } from '../../Component/Modal';
+import Images from '../../../Assets/Images';
+import { RouteProp, useNavigation } from '@react-navigation/native';
+import { StackNavigationProp } from '@react-navigation/stack';
+import { scaleWidth } from '../../../Helper/responsive';
+import Icon from '../../../Assets/icon';
+
+// Define the parameter types for each screen in the stack
+type RootStackParamList = {
+  'risk-question': { type: number };
+};
+
+// Define the navigation prop type
+type NavigationType = StackNavigationProp<RootStackParamList>;
+
+// Define the type for navigation props
+type RetakeRiskProp = RouteProp<any, any>; // Adjust according to your navigation setup
+
+// Define the type for component props
+type RetakeRiskProps = {
+  route: RetakeRiskProp;
+};
+
+const RetakeRisk: React.FC<RetakeRiskProps> = (props: RetakeRiskProps) => {
+  const navigation = useNavigation<NavigationType>();
+
+  const [selectedValue, setSelectedValue] = useState<number | null>(null);
+  const [showContent, setShowContent] = useState(false);
+  const [content, setContent] = useState<any>({});
+  const translateY = useRef(new Animated.Value(50)).current;
+  const opacity = useRef(new Animated.Value(0)).current;
+
+  useEffect(() => {
+    if (props.route.params?.data) {
+      setContent(props.route.params?.data);
+      console.log('props.route.params?.data', props.route.params?.data);
+    }
+  }, [props.route.params?.data]);
+
+  useEffect(() => {
+    setSelectedValue(4);
+  }, [selectedValue]);
+
+  useEffect(() => {
+    setTimeout(() => {
+      setShowContent(true);
+      Animated.parallel([
+        Animated.timing(translateY, {
+          toValue: 0,
+          duration: 600,
+          useNativeDriver: true,
+        }),
+        Animated.timing(opacity, {
+          toValue: 1,
+          duration: 300,
+          useNativeDriver: true,
+        }),
+      ]).start();
+    }, 1500);
+  }, []);
+
+  // Function - handle retake risk
+  const _handleRetakeRisk = () => {
+    setShowContent(false);
+    navigation.navigate('risk-question', { type: 2 });
+  };
+
+  // Function - go back
+  const _handleBack = () => {
+    setShowContent(false);
+    navigation.goBack();
+  };
+
+  return (
+    <SafeAreaView
+      style={[Styles.flexGrowOne, Styles.backgroundColorDark]}
+      forceInset={CONSTANTS.forceInset}
+      edges={['top']}
+    >
+      <LinearGradient
+        colors={['#0F0F0F', '#251641', '#572FA4']}
+        start={{ x: 0.5, y: 0 }}
+        end={{ x: 0.5, y: 1 }}
+        style={[Styles.flexOne]}
+      >
+        {/* status bar */}
+        <Statusbar type={3} />
+
+        <View style={[Styles.flexOne]}>
+          <ScrollView
+            style={[Styles.flexOne]}
+            keyboardShouldPersistTaps={'always'}
+            overScrollMode="never"
+            bounces={false}
+            showsVerticalScrollIndicator={false}
+          >
+            {/* navigation bar */}
+            <View style={[Styles.paddingVertical16, Styles.paddingHorizontal16]}>
+              {
+                <Icon
+                  name={'back-arrow'}
+                  size={scaleWidth(20)}
+                  color={COLORS.WHITE}
+                  style={[Styles.alignSelfFlexStart]}
+                />
+              }
+            </View>
+
+            {showContent && (
+              <View style={[]}>
+                <View style={[Styles.row, Styles.alignItemsFlexEnd, Styles.paddingHorizontal90]}>
+                  <Text
+                    style={[
+                      Styles.fontSize32,
+                      Styles.lineHeight40,
+                      Styles.poppinsBold,
+                      Styles.colorWhite,
+                      Styles.textAlignCenter,
+                    ]}
+                  >
+                    GO FOR GROWTH
+                  </Text>
+
+                  <View style={[Styles.HeightWidth38, Styles.overFlow]}>
+                    <Animated.Image
+                      source={Images.up_arrow_gif}
+                      style={[
+                        Styles.HeightWidth38,
+                        {
+                          transform: [{ translateY }],
+                          opacity,
+                        },
+                      ]}
+                    />
+                  </View>
+                </View>
+                <View style={[Styles.paddingHorizontal40, Styles.paddingTop20]}>
+                  {/* <Text
+                    style={[
+                      Styles.poppinsRegular,
+                      Styles.fontSize14,
+                      Styles.lineHeight22,
+                      Styles.colorWhite,
+                      Styles.textAlignCenter,
+                    ]}
+                  >
+                    Your{' '}
+                    <Text
+                      style={[
+                        Styles.poppinsMedium,
+                        Styles.fontSize14,
+                        Styles.lineHeight22,
+                        Styles.textAlignCenter,
+                        { color: getColor(selectedValue) },
+                      ]}
+                    >
+                      Very Aggressive
+                    </Text>
+                    <Text
+                      style={[
+                        Styles.poppinsRegular,
+                        Styles.fontSize14,
+                        Styles.lineHeight22,
+                        Styles.colorWhite,
+                        Styles.textAlignCenter,
+                      ]}
+                    >
+                      {` risk profile indicates you're aiming for high growth.`}
+                    </Text>
+                  </Text> */}
+                  <Text
+                    style={[
+                      Styles.poppinsRegular,
+                      Styles.fontSize14,
+                      Styles.lineHeight22,
+                      Styles.colorWhite,
+                      Styles.textAlignCenter,
+                    ]}
+                  >
+                    {content?.score_text}
+                  </Text>
+                </View>
+              </View>
+            )}
+
+            <View style={{ position: 'absolute', top: CONSTANTS.Height / 3 }}>
+              <AnimatedPyramidBarGraph targetValue={content?.score} />
+            </View>
+          </ScrollView>
+        </View>
+      </LinearGradient>
+      {showContent && (
+        <RecommendedBasket
+          show={showContent}
+          type={2}
+          onRetake={_handleRetakeRisk}
+          onPressBack={_handleBack}
+        />
+      )}
+    </SafeAreaView>
+  );
+};
+
+export default RetakeRisk;

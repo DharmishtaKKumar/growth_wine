@@ -89,7 +89,7 @@ const RiskQuestion: React.FC<RiskQuestionProps> = (props: RiskQuestionProps) => 
   async function _getRiskQuestions() {
     const get = true;
     const api = 'risk-profile/list-questions';
-    const token = type == 1 ? null : accessToken;
+    const token = type == 2 ? null : accessToken;
     const params = null;
     try {
       const response = await Service(get, api, params, token);
@@ -110,7 +110,7 @@ const RiskQuestion: React.FC<RiskQuestionProps> = (props: RiskQuestionProps) => 
   async function _saveAnswers() {
     const get = false;
     const api = 'risk-profile/save-answers';
-    const token = type == 1 ? null : accessToken;
+    const token = type == 2 ? null : accessToken;
     const params = {
       answers: answers,
     };
@@ -118,7 +118,7 @@ const RiskQuestion: React.FC<RiskQuestionProps> = (props: RiskQuestionProps) => 
       const response = await Service(get, api, params, token);
       console.log(api, '==>', JSON.stringify(response), params);
       if (response.status_code == 200) {
-        navigation.navigate('risk-build-portfolio', { data: response.data.risk_score, type: type });
+        navigation.navigate('risk-build-portfolio', { data: response.data, type: type });
       } else {
         Toast.show({ type: 'failure', text1: response.message });
       }

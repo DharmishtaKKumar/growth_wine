@@ -3,9 +3,8 @@ import { View, Text, ScrollView, Animated } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 //manual imports
-import { CONSTANTS, Styles } from '../../../Theme';
+import { COLORS, CONSTANTS, Styles } from '../../../Theme';
 import LinearGradient from 'react-native-linear-gradient';
-import { CustomNavBar } from '../../Component/Header';
 import { AnimatedPyramidBarGraph } from '../../Component/ProgressBar';
 // import COLOUR from '../../../Theme/colors';
 import { Statusbar } from '../../Component/StatusBar';
@@ -14,10 +13,13 @@ import Images from '../../../Assets/Images';
 import { AuthContext } from '../../../Navigator/router';
 import { RouteProp, useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
+import Icon from '../../../Assets/icon';
+import { scaleWidth } from '../../../Helper/responsive';
 
 // Define the parameter types for each screen in the stack
 type RootStackParamList = {
-  'risk-question': { type: number };
+  home: undefined;
+  'basket-list': undefined;
 };
 
 // Define the navigation prop type
@@ -64,15 +66,9 @@ const RiskGrowth: React.FC<RiskGrowthProps> = (props: RiskGrowthProps) => {
   }, [props.route.params?.type]);
 
   useEffect(() => {
-    if (props.route.params?.type) {
-      setType(props.route.params?.type);
-      console.log('type :::', props.route.params?.type);
-    }
     if (props.route.params?.data) {
       setContent(props.route.params?.data);
       console.log('props.route.params?.data', props.route.params?.data);
-      setType(props.route.params?.type);
-      console.log('type :::');
     }
   }, [props.route.params?.data]);
 
@@ -99,15 +95,32 @@ const RiskGrowth: React.FC<RiskGrowthProps> = (props: RiskGrowthProps) => {
   }, []);
 
   const _handleSkip = () => {
-    signIn();
+    setShowContent(false);
+    if (type == 1) {
+      signIn();
+    } else {
+      navigation.navigate('DrawerScreen', {
+        screen: 'Tabs',
+        params: { screen: 'home' },
+      });
+    }
   };
   const _handleViewBasket = () => {
-    signIn();
+    setShowContent(false);
+    if (type == 1) {
+      signIn();
+    } else {
+      navigation.navigate('DrawerScreen', {
+        screen: 'Tabs',
+        params: { screen: 'basket-list' },
+      });
+    }
   };
 
-  // Function - handle retake risk
-  const _handleRetakeRisk = () => {
-    navigation.navigate('risk-question', { type: 1 });
+  // Function - go back
+  const _handleBack = () => {
+    setShowContent(false);
+    navigation.goBack();
   };
 
   return (
@@ -135,7 +148,14 @@ const RiskGrowth: React.FC<RiskGrowthProps> = (props: RiskGrowthProps) => {
           >
             {/* navigation bar */}
             <View style={[Styles.paddingVertical16, Styles.paddingHorizontal16]}>
-              <CustomNavBar navigationEnabled={true} type={2} />
+              {
+                <Icon
+                  name={'back-arrow'}
+                  size={scaleWidth(20)}
+                  color={COLORS.WHITE}
+                  style={[Styles.alignSelfFlexStart]}
+                />
+              }
             </View>
 
             {showContent && (
@@ -209,24 +229,25 @@ const RiskGrowth: React.FC<RiskGrowthProps> = (props: RiskGrowthProps) => {
                       Styles.textAlignCenter,
                     ]}
                   >
-                    {content?.score_text}
+                    {content?.risk_score?.score_text}
                   </Text>
                 </View>
               </View>
             )}
 
             <View style={{ position: 'absolute', top: CONSTANTS.Height / 3 }}>
-              <AnimatedPyramidBarGraph targetValue={content?.score} />
+              <AnimatedPyramidBarGraph targetValue={content?.risk_score?.score} />
             </View>
           </ScrollView>
         </View>
       </LinearGradient>
       {showContent && (
         <RecommendedBasket
+          show={showContent}
           onSkip={_handleSkip}
           onView={_handleViewBasket}
-          type={type}
-          onRetake={_handleRetakeRisk}
+          type={1}
+          onPressBack={_handleBack}
         />
       )}
     </SafeAreaView>

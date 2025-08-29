@@ -43,6 +43,7 @@ import {
   ResetPin,
 } from '../Src/Container/Auth';
 import {
+  RetakeRisk,
   RiskBuildPortfolio,
   RiskGrowth,
   RiskQuestion,
@@ -490,22 +491,6 @@ function SignIn() {
         }}
       />
       <Stack.Screen
-        name="home"
-        component={Home}
-        options={{
-          headerShown: false,
-          ...TransitionPresets.ModalSlideFromBottomIOS,
-        }}
-      />
-      <Stack.Screen
-        name="portfolio"
-        component={Portfolio}
-        options={{
-          headerShown: false,
-          ...TransitionPresets.ModalSlideFromBottomIOS,
-        }}
-      />
-      <Stack.Screen
         name="goal-detail"
         component={GoalDetail}
         options={{
@@ -926,6 +911,14 @@ function SignIn() {
       <Stack.Screen
         name="verify-edit-otp"
         component={VerifyEditOtp}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="retake-risk"
+        component={RetakeRisk}
         options={{
           headerShown: false,
           ...TransitionPresets.SlideFromRightIOS,

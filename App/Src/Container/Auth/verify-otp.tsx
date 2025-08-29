@@ -20,7 +20,7 @@ import { Service } from '../../../Service';
 import Toast from 'react-native-toast-message';
 
 type RootStackParamList = {
-  'reset-pin': undefined;
+  'reset-pin': { temp_token: string };
 };
 
 type NavigationType = StackNavigationProp<RootStackParamList>;
@@ -90,9 +90,7 @@ const VerifyOtp: React.FC<VerifyOtpRouteProps> = (props: VerifyOtpRouteProps) =>
 
   // Function - resend phone otp 1
   function _resendPhoneOtp() {
-    setSecond(30);
-    setOtp('');
-    setOtpError('');
+    _getOtp();
   }
 
   // function - handle continue
@@ -119,6 +117,31 @@ const VerifyOtp: React.FC<VerifyOtpRouteProps> = (props: VerifyOtpRouteProps) =>
     }
     return true;
   };
+
+  // API Function - resend otp
+  async function _getOtp() {
+    const get = false;
+    const api = 'auth/send-otp';
+    const token = null;
+    const params = {
+      country_code: countryCode,
+      phone_number: phoneNumber,
+      otp_type: otpType,
+    };
+    try {
+      const response = await Service(get, api, params, token);
+      console.log(api, '===>', JSON.stringify(response), params);
+      if (response.status_code == 200) {
+        setSecond(30);
+        setOtp('');
+        setOtpError('');
+      } else {
+        Toast.show({ type: 'failure', text1: response.message });
+      }
+    } catch (err) {
+      console.log('Something went wrong while fetching data. ', err);
+    }
+  }
 
   // API Function - verify otp
   async function _verifyOtp() {
