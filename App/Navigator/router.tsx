@@ -57,8 +57,8 @@ import { Portfolio, PortfolioDetail, Redeem } from '../Src/Container/Portfolio';
 import { BasketDetail, BasketInvest, BasketList, BasketsBreakdown } from '../Src/Container/Baskets';
 import {
   Car,
-  Child,
   CustomGoal,
+  Education,
   GoalBasketDetail,
   GoalDetail,
   GoalInvest,
@@ -516,7 +516,7 @@ function SignIn() {
       />
       <Stack.Screen
         name="child"
-        component={Child}
+        component={Education}
         options={{
           headerShown: false,
           ...TransitionPresets.SlideFromRightIOS,
@@ -1134,7 +1134,7 @@ const App: React.FC = () => {
     <ReduxProvider store={Store}>
       <SafeAreaProvider>
         <AuthContext.Provider value={authContext}>
-          <NavigationContainer>
+          <NavigationContainer key={state.userToken + '-' + state.unlock}>
             {state.isLoading == false && state.appInstallationStatus == null ? (
               <Introductions />
             ) : state.userToken == null ? (

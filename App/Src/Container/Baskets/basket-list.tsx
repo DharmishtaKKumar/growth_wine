@@ -185,10 +185,11 @@ const BasketList: React.FC = () => {
             showsVerticalScrollIndicator={false}
             keyExtractor={(item, index) => `key-${index}`}
             contentContainerStyle={[Styles.marginBottom16]}
-            renderItem={({ item }) => {
+            renderItem={({ item, index }) => {
               return (
                 <View style={[]}>
                   <BasketCard
+                    index={index}
                     name={item.name}
                     image={item.image}
                     description={item.description}
@@ -198,8 +199,8 @@ const BasketList: React.FC = () => {
                     returnPercentage={item.returns_percentage}
                     returnYear={item.return_year}
                     chipData={item.properties}
-                    bgColor={item.background_color}
-                    borderColor={item.border_color}
+                    // bgColor={item.background_color}
+                    // borderColor={item.border_color}
                     flagColor={item.flag_color}
                     flagShadow={item.flag_shadow_color}
                     flagTextColor={item.flag_text_color}

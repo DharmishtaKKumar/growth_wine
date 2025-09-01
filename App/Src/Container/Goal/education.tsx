@@ -46,7 +46,7 @@ type ChildProps = {
   route: ChildProp;
 };
 
-const Child: React.FC<ChildProps> = (props: ChildProps) => {
+const Education: React.FC<ChildProps> = (props: ChildProps) => {
   // navigation declaration
   const navigation = useNavigation<NavigationType>();
 
@@ -411,4 +411,4 @@ const Child: React.FC<ChildProps> = (props: ChildProps) => {
   );
 };
 
-export default Child;
+export default Education;

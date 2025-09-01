@@ -192,6 +192,7 @@ const Unlock: React.FC = () => {
         signIn();
       } else {
         Toast.show({ type: 'failure', text1: response.message });
+        setPin('');
       }
       setApiLoading(false);
     } catch (err) {

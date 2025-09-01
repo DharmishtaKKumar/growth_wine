@@ -28,6 +28,8 @@ import { Tabs } from '../../Component/Tabs';
 import { Statusbar } from '../../Component/StatusBar';
 import StackCarousel from '../../Component/Plugins/Carousel/stack-carousel';
 import { HomeCard } from '../../Component/Others';
+import { _getKYCStatus } from '../../../Helper';
+import { Service } from '../../../Service';
 
 const DASHBOARD = {
   current_amount: '10.32 Cr',
@@ -56,30 +58,6 @@ const TAB_DATA = [
     name: 'Hybrid',
   },
 ];
-
-const fundData = {
-  id: 1,
-  name: 'Aditya Birla Sun Life PSU Equity Fund',
-  image: Images.fund_1,
-  returns_percentage: '36.44%',
-  min_sip: '₹500',
-  rating: '5',
-  recommended: true,
-  properties: [
-    {
-      id: 1,
-      name: 'Equity',
-    },
-    {
-      id: 2,
-      name: 'Small cap',
-    },
-    {
-      id: 3,
-      name: 'Aggressive',
-    },
-  ],
-};
 
 const GOAL_DATA = [
   {
@@ -246,10 +224,21 @@ const Home: React.FC<HomeRouteProps> = (props: HomeRouteProps) => {
   // navigation declaration
   const navigation = useNavigation<NavigationType>();
 
+  const [homeData, setHomeData] = useState<any>({});
+  const [goalData, setGoalData] = useState<any>([]);
+  const [fundData, setFundData] = useState<any>([]);
+  const [filteredFundData, setFilteredFundData] = useState<any>([]);
+  // const [basketData, setBasketData] = useState<any>([]);
   const [xirrStatus, setXirrStatus] = useState<boolean>(true);
   const [selectedTab, setSelectedTab] = useState<number>(1);
-  const [data, setData] = useState<any>([FUNDS]);
   const [investedUser, setInvestedUser] = useState<boolean>(false);
+
+  useEffect(() => {
+    _getKYCStatus();
+    _getHomeDetails();
+    _getBanners();
+    console.log(homeData);
+  }, []);
 
   useEffect(() => {
     if (props.route.params?.invested) {
@@ -258,10 +247,7 @@ const Home: React.FC<HomeRouteProps> = (props: HomeRouteProps) => {
   }, [props.route.params?.invested]);
 
   useEffect(() => {
-    setData(FUNDS);
-  }, []);
-
-  useEffect(() => {
+    console.log('basketData:::: => ', basketData);
     const timer = setTimeout(() => {
       navigation.navigate('home');
     }, 5000); // 5,000 ms = 5 seconds
@@ -281,9 +267,10 @@ const Home: React.FC<HomeRouteProps> = (props: HomeRouteProps) => {
     const selectedTabName = TAB_DATA.find((tab) => tab.id === id)?.name;
     const filteredFunds =
       selectedTabName === 'All'
-        ? FUNDS
-        : FUNDS.filter((fund) => fund.fund_type === selectedTabName);
-    setData(filteredFunds);
+        ? fundData
+        : fundData.filter((fund: any) => fund.asset_class_name === selectedTabName);
+    console.log('filteredFunds', filteredFunds);
+    setFilteredFundData(filteredFunds);
   }
 
   //Function to handle the notification
@@ -322,6 +309,47 @@ const Home: React.FC<HomeRouteProps> = (props: HomeRouteProps) => {
   const _handleKycStatus = () => {
     navigation.navigate('complete-kyc');
   };
+
+  // API Function - get home
+  async function _getHomeDetails() {
+    const get = false;
+    const api = 'home/dashboard-home';
+    const token = null;
+    const params = {
+      platform: 'mobile',
+    };
+    try {
+      const response = await Service(get, api, params, token);
+      console.log(api, 'response ::=>', JSON.stringify(response));
+      if (response.status_code == 200) {
+        console.log(basketData);
+        setHomeData(response.data);
+        setGoalData(response.data.goal_data);
+        setFundData(response.data.mutual_funds);
+        setFilteredFundData(response.data.mutual_funds);
+        // setBasketData(response.data.basket_data);
+      }
+    } catch (err) {
+      console.log('Something went wrong while fetching data. ', err);
+    }
+  }
+
+  // API Function - get banners
+  async function _getBanners() {
+    const get = true;
+    const api = 'home/get-banners';
+    const token = null;
+    const params = null;
+    try {
+      const response = await Service(get, api, params, token);
+      console.log(api, 'response ::=>', JSON.stringify(response));
+      if (response.status_code == 200) {
+        console.log(api, '=>', JSON.stringify(response));
+      }
+    } catch (err) {
+      console.log('Something went wrong while fetching data. ', err);
+    }
+  }
   return (
     <SafeAreaView style={[Styles.flexGrowOne, { backgroundColor: '#0F0F0F' }]} edges={['top']}>
       <Statusbar type={3} />
@@ -394,7 +422,7 @@ const Home: React.FC<HomeRouteProps> = (props: HomeRouteProps) => {
               <View style={[Styles.marginBottom16, Styles.paddingHorizontal16]}>
                 <StackCarousel
                   data={basketData}
-                  renderItem={({ item }) => (
+                  renderItem={({ item, index }) => (
                     <View
                       style={[
                         Styles.marginTop20,
@@ -407,6 +435,7 @@ const Home: React.FC<HomeRouteProps> = (props: HomeRouteProps) => {
                         onPress={() => {
                           navigation.navigate('basket-detail', { data: item });
                         }}
+                        index={index}
                         name={item.name}
                         image={item.image}
                         chipData={CHIP_DATA}
@@ -416,8 +445,8 @@ const Home: React.FC<HomeRouteProps> = (props: HomeRouteProps) => {
                         returnYear={item.returnYear}
                         flag={item.flag}
                         flagImage={item.flagImage}
-                        bgColor={item.bgColor}
-                        borderColor={item.borderColor}
+                        // bgColor={item.bgColor}
+                        // borderColor={item.borderColor}
                         flagColor={item.flagColor}
                         flagShadow={item.flagShadow}
                         flagTextColor={item.flagTextColor}
@@ -466,7 +495,7 @@ const Home: React.FC<HomeRouteProps> = (props: HomeRouteProps) => {
                 showsHorizontalScrollIndicator={false}
                 overScrollMode="never"
               >
-                {GOAL_DATA.map((item, index) => {
+                {goalData.map((item, index) => {
                   return (
                     <TouchableOpacity
                       onPress={() => _handleGoalDetail(item.id)}
@@ -475,14 +504,14 @@ const Home: React.FC<HomeRouteProps> = (props: HomeRouteProps) => {
                       key={`carousel-item-${index}`}
                     >
                       <InvestGoalCard
-                        id={item.id}
+                        id={item.investment_type_id}
                         name={item.name}
                         invested_number={item.invested_number}
-                        content={item.content}
+                        content={item.description}
                         icon={item.icon}
-                        recommended={item.recommended}
+                        recommended={false}
                         type={2}
-                        onPress={(id) => _handleGoalDetail(id)}
+                        onPress={(item: any) => _handleGoalDetail(item)}
                       />
                     </TouchableOpacity>
                   );
@@ -513,7 +542,7 @@ const Home: React.FC<HomeRouteProps> = (props: HomeRouteProps) => {
               <Tabs data={TAB_DATA} selectedId={selectedTab} onSelect={_handleTab} />
             </View>
             <FlatList
-              data={data ?? []}
+              data={filteredFundData ?? []}
               bounces={false}
               overScrollMode="never"
               keyboardShouldPersistTaps="always"
@@ -529,10 +558,22 @@ const Home: React.FC<HomeRouteProps> = (props: HomeRouteProps) => {
                   >
                     <View style={[Styles.rowSpace, Styles.alignItemsFlexStart]}>
                       <View style={[Styles.row]}>
-                        <Image
-                          source={item.image}
-                          style={[Styles.HeightWidth40, Styles.marginRight8]}
-                        />
+                        <View
+                          style={[
+                            Styles.backgroundColorWhite,
+                            Styles.center,
+                            Styles.HeightWidth40,
+                            Styles.marginRight8,
+                            Styles.borderRadius8,
+                            Styles.padding4,
+                          ]}
+                        >
+                          <Image
+                            source={{ uri: item.meta_data.image }}
+                            style={[Styles.FullHeight, Styles.FullWidth, Styles.resizeModeContain]}
+                          />
+                        </View>
+
                         <View style={[Styles.Width176]}>
                           <Text
                             style={[
@@ -544,7 +585,7 @@ const Home: React.FC<HomeRouteProps> = (props: HomeRouteProps) => {
                             ]}
                             numberOfLines={1}
                           >
-                            {item.fund_name}
+                            {item.mutual_fund_name}
                           </Text>
                           <Text
                             style={[
@@ -576,7 +617,7 @@ const Home: React.FC<HomeRouteProps> = (props: HomeRouteProps) => {
                           Styles.colorLightPurple,
                         ]}
                       >
-                        {item.fund_type}
+                        {item.asset_class_name}
                       </Text>
                     </View>
                     <View

@@ -5,7 +5,31 @@ import {
   _getAge,
   _getSuffixesDate,
 } from './converter';
+import {
+  _maskPhoneNumber,
+  _maskEmailAddress,
+  _calculateInflation,
+  _handleGoalNavigation,
+  _productNavigation,
+  _calculateSip,
+  _calculateCompoundInterest,
+} from './functions';
+import { _getProfile, _getKYCStatus, _getGoalDetail } from './api';
 
-import { _getProfile } from './api';
-
-export { _formatToRupees, _formatAmount, _formatDate, _getAge, _getSuffixesDate, _getProfile };
+export {
+  _formatToRupees,
+  _formatAmount,
+  _formatDate,
+  _getAge,
+  _getSuffixesDate,
+  _getProfile,
+  _getKYCStatus,
+  _getGoalDetail,
+  _maskPhoneNumber,
+  _maskEmailAddress,
+  _calculateInflation,
+  _handleGoalNavigation,
+  _productNavigation,
+  _calculateSip,
+  _calculateCompoundInterest,
+};

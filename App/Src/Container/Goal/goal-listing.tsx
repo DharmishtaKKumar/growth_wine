@@ -5,69 +5,20 @@
  * Version : v1.1
  */
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { View, Text, ScrollView, FlatList } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Styles } from '../../../Theme';
 import { Statusbar } from '../../Component/StatusBar';
 
 //manual imports
-import Images from '../../../Assets/Images';
 import { InvestGoalCard } from '../../Component/Cards';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { useNavigation } from '@react-navigation/native';
 import { CreateGoal } from '../../Component/Modal';
-
-const GOAL_CARD = [
-  {
-    id: 1,
-    name: 'Retirement goal',
-    invested_number: '5M',
-    content: 'people invested here',
-    icon: Images.goal_image,
-    recommended: true,
-  },
-  {
-    id: 2,
-    name: 'Dream Home',
-    invested_number: '5M',
-    content: 'people invested here',
-    icon: Images.house,
-    recommended: false,
-  },
-  {
-    id: 3,
-    name: 'Kids Education',
-    invested_number: '5M',
-    content: 'people invested here',
-    icon: Images.education,
-    recommended: false,
-  },
-  {
-    id: 4,
-    name: 'Dream Car',
-    invested_number: '5M',
-    content: 'people invested here',
-    icon: Images.car,
-    recommended: false,
-  },
-  {
-    id: 5,
-    name: 'Big-fat Wedding',
-    invested_number: '5M',
-    content: 'people invested here',
-    icon: Images.wedding,
-    recommended: false,
-  },
-  {
-    id: 6,
-    name: 'Custom goal',
-    invested_number: '5M',
-    content: 'people invested here',
-    icon: Images.custom,
-    recommended: false,
-  },
-];
+import { Service } from '../../../Service';
+import Toast from 'react-native-toast-message';
+import { _getGoalDetail, _handleGoalNavigation } from '../../../Helper';
 
 const numColumns = 2;
 
@@ -90,33 +41,30 @@ const GoalListing: React.FC = () => {
   const navigation = useNavigation<NavigationType>();
 
   // useState variables
+  const [goalList, setGoalList] = useState<any>([]);
+  const [goalId, setGoalId] = useState<number>(0);
   const [showCustomModal, setShowCustomModal] = useState<boolean>(false);
   const [customGoalName, setCustomGoalName] = useState<string>('');
 
-  // handling goal press
-  const _handleGoalDetail = async (id: number) => {
-    const goal_data = GOAL_CARD.filter((item) => item.id == id);
-    if (id == 1) {
-      navigation.navigate('retirement', { data: goal_data });
-    } else if (id == 2) {
-      navigation.navigate('house', { data: goal_data });
-    } else if (id == 3) {
-      navigation.navigate('child', { data: goal_data });
-    } else if (id == 4) {
-      navigation.navigate('car', { data: goal_data });
-    } else if (id == 5) {
-      navigation.navigate('wedding', { data: goal_data });
-    } else {
+  useEffect(() => {
+    _getGoalList();
+  }, []);
+
+  // Function - handle navigation
+  async function _handleNavigation(item: any) {
+    const navigation_goal = await _handleGoalNavigation(item.short_name);
+    if (navigation_goal == 'Custom') {
+      setGoalId(item.goal_type_id);
       setShowCustomModal(true);
+    } else if (navigation_goal != null) {
+      navigation.navigate(navigation_goal, { goal_type_id: item.investment_type_id });
     }
-    // navigation.navigate('goal-detail', { data: goal_data });
-  };
+  }
 
   // Function - handle continue
-  const _handleContinue = () => {
-    const goal_data = GOAL_CARD.filter((item) => item.id == 6);
+  const _handleContinue = (goal: string) => {
     setShowCustomModal(false);
-    navigation.navigate('custom', { name: customGoalName, data: goal_data });
+    _goalDetail(goalId, goal);
   };
 
   // Function - handle close modal
@@ -124,6 +72,49 @@ const GoalListing: React.FC = () => {
     setShowCustomModal(false);
   };
 
+  async function _goalDetail(goal_id: number, name: string) {
+    try {
+      const params = { goal_id: goal_id, is_invested: false, custom_goal_name: name };
+      const response = await _getGoalDetail(params);
+      // console.log('response :: ', JSON.stringify(response), params);
+      if (response.status_code == 200) {
+        setShowCustomModal(false);
+        navigation.navigate('custom-goal', { goal_name: name, goal_type_id: goalId });
+      } else {
+        Toast.show({ type: 'failure', text1: response.message });
+      }
+    } catch (err) {
+      console.log('Something went wrong while fetching data. ', err);
+    }
+  }
+
+  // API Function - get goal list
+  async function _getGoalList() {
+    const get = true;
+    const api = 'goal/list';
+    const token = null;
+    const params = null;
+    try {
+      const response = await Service(get, api, params, token);
+      console.log('Get Goal List Response:', JSON.stringify(response));
+      if (response.status_code == 200) {
+        if (response?.data?.is_custom_goal_set == true) {
+          setCustomGoalName(response?.data?.custom_goal_name);
+        }
+        setGoalList(response?.data.goal);
+      }
+      // else if (response.status_code == 401) {
+      //     // signOut();
+      // }
+      else {
+        Toast.show({ type: 'failure', text1: response.message });
+      }
+      // setApiLoading(false);
+    } catch (err) {
+      console.log('Something went wrong while fetching data. ', err);
+      // setApiLoading(false);
+    }
+  }
   return (
     <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorDark]} edges={['top']}>
       <View
@@ -155,7 +146,7 @@ const GoalListing: React.FC = () => {
             </Text>
 
             <FlatList
-              data={GOAL_CARD}
+              data={goalList}
               bounces={false}
               overScrollMode="never"
               horizontal={false}
@@ -168,14 +159,14 @@ const GoalListing: React.FC = () => {
                 return (
                   <View>
                     <InvestGoalCard
-                      id={item.id}
+                      id={item.investment_type_id}
                       name={item.name}
-                      content={item.content}
+                      content={item.description}
                       icon={item.icon}
-                      invested_number={item.invested_number}
-                      recommended={item.recommended}
+                      invested_number={'5M'}
+                      recommended={false}
                       type={1}
-                      onPress={() => _handleGoalDetail(item.id)}
+                      onPress={() => _handleNavigation(item)}
                     />
                   </View>
                 );

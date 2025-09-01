@@ -15,7 +15,7 @@ type CreateGoalProps = {
   name: string;
   onChangeName: (val: string) => void;
   onClose: () => void;
-  onContinue: () => void;
+  onContinue: (goal_name: string) => void;
 };
 
 const CHIP = [
@@ -64,7 +64,7 @@ const CreateGoal: React.FC<CreateGoalProps> = (props: CreateGoalProps) => {
   const _handleContinue = () => {
     const valid = _validation();
     if (valid == true) {
-      props.onContinue();
+      props.onContinue(name);
     }
   };
 

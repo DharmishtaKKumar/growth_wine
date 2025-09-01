@@ -50,7 +50,7 @@ const RiskBuildPortfolio: React.FC<RiskBuildProps> = (props: RiskBuildProps) => 
   useEffect(() => {
     if (props.route.params?.data) {
       if (props.route.params?.type) {
-        console.log('props.route.params?.type', props.route.params?.type);
+        // console.log('props.route.params?.type', props.route.params?.type);
         const timer = setTimeout(() => {
           navigation.replace('risk-growth', {
             data: props.route.params?.data,

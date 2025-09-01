@@ -44,7 +44,7 @@ const Service = async (
     auth_token = Store.getState().Reducer.USER_TOKEN;
   }
   console.log('Store :::', Store);
-  console.log('auth_token :::', Store.getState().Reducer.USER_TOKEN);
+  console.log('auth_token :::=====>', Store.getState().Reducer.USER_TOKEN);
 
   const API_URL = Config.API_URL_AUTH + api;
   console.log('api url:::', API_URL);

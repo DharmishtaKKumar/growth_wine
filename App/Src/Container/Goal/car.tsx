@@ -22,21 +22,22 @@ import { Styles } from '../../../Theme';
 import Images from '../../../Assets/Images';
 import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
-import { RouteProp, useNavigation } from '@react-navigation/native';
+import { RouteProp } from '@react-navigation/native';
 import { PrimaryButton } from '../../Component/Button';
 import { Statusbar } from '../../Component/StatusBar';
-import { StackNavigationProp } from '@react-navigation/stack';
+// import { StackNavigationProp } from '@react-navigation/stack';
 import { CustomNavBar } from '../../Component/Header';
 import { AmountInput, Slider } from '../../Component/FormElements';
 import { Animated } from 'react-native';
 import { _formatToRupees } from '../../../Helper/converter';
 import { CalculateInvestmentModal } from '../../Component/Modal';
+import { _getGoalDetail } from '../../../Helper';
 
 // define types
-type RootStackParamList = Record<string, undefined>;
+// type RootStackParamList = Record<string, undefined>;
 
 // define navigation type
-type NavigationType = StackNavigationProp<RootStackParamList>;
+// type NavigationType = StackNavigationProp<RootStackParamList>;
 
 // Define the parameter types for each screen in the stack
 type CarRouteProp = RouteProp<any, any>;
@@ -48,7 +49,7 @@ type CarRouteProps = {
 
 const Car: React.FC<CarRouteProps> = (props: CarRouteProps) => {
   // navigation declaration
-  const navigation = useNavigation<NavigationType>();
+  // const navigation = useNavigation<NavigationType>();
 
   //useRef variables
   const amountRef = useRef<TextInput>(null);
@@ -58,7 +59,9 @@ const Car: React.FC<CarRouteProps> = (props: CarRouteProps) => {
   const translateX = useRef(new Animated.Value(0)).current;
 
   // useState variables
-  const [goalData, setGoalData] = useState<any>(props.route.params?.data[0]);
+  const [goalId, setGoalId] = useState<number>(props.route.params?.goal_type_id);
+  // const [goalData, setGoalData] = useState<any>(props.route.params?.data[0]);
+  const [goalDetail, setGoalDetail] = useState<any>({});
   const [amount, setAmount] = useState<string>('');
   const [focusId, setFocusId] = useState<string>('');
   const [amountError, setAmountError] = useState<string>('');
@@ -70,9 +73,14 @@ const Car: React.FC<CarRouteProps> = (props: CarRouteProps) => {
   const [calculateModalStatus, setCalculateModalStatus] = useState<boolean>(false);
 
   useEffect(() => {
-    setGoalData(props.route.params?.data[0]);
-    console.log('goalData:::', goalData);
-  }, [props.route.params?.data]);
+    setGoalId(props.route.params?.goal_type_id);
+    console.log('goalData:::', goalId);
+  }, [props.route.params?.goal_type_id]);
+
+  useEffect(() => {
+    _goalDetail(goalId);
+    console.log(goalDetail);
+  }, [goalId]);
 
   useEffect(() => {
     setAmountError('');
@@ -142,10 +150,52 @@ const Car: React.FC<CarRouteProps> = (props: CarRouteProps) => {
       setCalculateModalStatus(true);
       setTimeout(() => {
         setCalculateModalStatus(false);
-        navigation.navigate('goal-investment-detail', { goal_data: goalData });
+        // navigation.navigate('goal-investment-detail', { goal_data: goalData });
       }, 2000);
     }
   };
+
+  // API Function - get goal detail
+  async function _goalDetail(goal_id: number) {
+    try {
+      const params = { goal_id: goal_id, is_invested: false };
+      const response = await _getGoalDetail(params);
+      console.log('response ::=>', JSON.stringify(response));
+      if (response.status_code == 200) {
+        setGoalDetail(response.data);
+        // let meta_data = response.data.admin_configured.meta_data;
+        // let user_configured = response.data.user_configured;
+
+        // setGoalData(response.data.admin_configured);
+        // setMetaData(response.data.admin_configured.meta_data);
+
+        // if (response.data.is_configured == true) {
+        //     setInflation(user_configured.inflation_rate);
+        //     setAmount(user_configured.corpus_amount_without_inflation);
+        //     setYear(user_configured.tenure);
+        //     if (user_configured.lumpsum > 0) {
+        //         setActiveLumpsum(true);
+        //     }
+        //     // safety check
+        //     if (isNaN(user_configured.lumpsum) == false) {
+        //         setLumpsum(user_configured.lumpsum);
+        //     }
+        //     setSip(user_configured.sip);
+        //     setSelectedBasket(response.data.investment_style);
+        // } else {
+        //     setInflation(meta_data.inflation_rate);
+        //     // setAmount(meta_data.expected_corpus.default);
+        //     setAmount(meta_data?.expected_corpus?.min);
+        //     setYear(meta_data.tenure.default);
+        //     setLumpsum(0);
+        // }
+        // setScreenLoader(false);
+      }
+    } catch (err) {
+      console.log('Something went wrong while fetching data. ', err);
+      // setScreenLoader(false);
+    }
+  }
   return (
     <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorDark]} edges={['top']}>
       <View style={[Styles.flexOne]}>

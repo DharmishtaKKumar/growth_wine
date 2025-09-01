@@ -97,6 +97,7 @@ const RiskGrowth: React.FC<RiskGrowthProps> = (props: RiskGrowthProps) => {
   const _handleSkip = () => {
     setShowContent(false);
     if (type == 1) {
+      console.log('clicked here');
       signIn();
     } else {
       navigation.navigate('DrawerScreen', {

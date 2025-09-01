@@ -535,6 +535,9 @@ export default StyleSheet.create({
   marginLeft10: {
     marginLeft: scaleWidth(10),
   },
+  marginLeft12: {
+    marginLeft: scaleWidth(12),
+  },
   marginLeft14: {
     marginLeft: scaleWidth(14),
   },
@@ -1682,6 +1685,9 @@ export default StyleSheet.create({
   },
   backgroundColorIvoryBlue: {
     backgroundColor: '#F4F4F4',
+  },
+  backgroundColoLightishLavendar: {
+    backgroundColor: COLOUR.LIGHTISH_LAVENDAR,
   },
   backgroundColorRed: {
     backgroundColor: COLOUR.ERROR_RED,

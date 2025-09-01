@@ -10,25 +10,31 @@ interface ApiResponse<T = any> {
   [key: string]: any;
 }
 
+// Input types
+export interface GoalDetailParams {
+  goalId: string;
+  [key: string]: unknown;
+}
+
 // Function API - Get goal detail
-// export async function _getGoalDetail(data: any) {
-//   return new Promise(async (resolve, reject) => {
-//     let get = false;
-//     let api = 'goal/get';
-//     let token = null;
-//     let params = data;
+export async function _getGoalDetail(data: GoalDetailParams): Promise<ApiResponse> {
+  try {
+    const get = false;
+    const api = 'goal/get';
+    const token = null;
+    const params = data;
+    const response: ApiResponse = await Service(get, api, params, token);
 
-//     try {
-//       let response = await Service(get, api, params, token);
+    if (response.status_code === 200) {
+      console.log('GOAL_DETAIL ::=>', JSON.stringify(response));
+    }
 
-//       if (response.status_code === 200) {
-//       }
-//       resolve(response);
-//     } catch (err) {
-//       resolve({ status: 'error' });
-//     }
-//   });
-// }
+    return response;
+  } catch (err) {
+    console.log('Something went wrong while fetching data.', err);
+    return { status_code: 500, message: 'error' };
+  }
+}
 
 // Function API - Get KYC signup progress
 export async function _getKYCStatus(): Promise<ApiResponse> {
