@@ -515,7 +515,7 @@ function SignIn() {
         }}
       />
       <Stack.Screen
-        name="child"
+        name="education"
         component={Education}
         options={{
           headerShown: false,
@@ -539,7 +539,7 @@ function SignIn() {
         }}
       />
       <Stack.Screen
-        name="custom"
+        name="custom-goal"
         component={CustomGoal}
         options={{
           headerShown: false,

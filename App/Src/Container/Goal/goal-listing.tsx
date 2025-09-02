@@ -19,6 +19,7 @@ import { CreateGoal } from '../../Component/Modal';
 import { Service } from '../../../Service';
 import Toast from 'react-native-toast-message';
 import { _getGoalDetail, _handleGoalNavigation } from '../../../Helper';
+import { ScreenLoader } from '../../Component/Others';
 
 const numColumns = 2;
 
@@ -45,6 +46,7 @@ const GoalListing: React.FC = () => {
   const [goalId, setGoalId] = useState<number>(0);
   const [showCustomModal, setShowCustomModal] = useState<boolean>(false);
   const [customGoalName, setCustomGoalName] = useState<string>('');
+  const [screenLoader, setScreenLoader] = useState<boolean>(true);
 
   useEffect(() => {
     _getGoalList();
@@ -53,8 +55,9 @@ const GoalListing: React.FC = () => {
   // Function - handle navigation
   async function _handleNavigation(item: any) {
     const navigation_goal = await _handleGoalNavigation(item.short_name);
-    if (navigation_goal == 'Custom') {
-      setGoalId(item.goal_type_id);
+    console.log('short name is::::', navigation_goal);
+    if (item.short_name === 'Custom') {
+      setGoalId(item.investment_type_id);
       setShowCustomModal(true);
     } else if (navigation_goal != null) {
       navigation.navigate(navigation_goal, { goal_type_id: item.investment_type_id });
@@ -72,9 +75,13 @@ const GoalListing: React.FC = () => {
     setShowCustomModal(false);
   };
 
-  async function _goalDetail(goal_id: number, name: string) {
+  async function _goalDetail(investment_type_id: number, name: string) {
     try {
-      const params = { goal_id: goal_id, is_invested: false, custom_goal_name: name };
+      const params = {
+        investment_type_id: investment_type_id,
+        is_invested: false,
+        custom_goal_name: name,
+      };
       const response = await _getGoalDetail(params);
       // console.log('response :: ', JSON.stringify(response), params);
       if (response.status_code == 200) {
@@ -107,12 +114,12 @@ const GoalListing: React.FC = () => {
       //     // signOut();
       // }
       else {
-        Toast.show({ type: 'failure', text1: response.message });
+        console.log('Something went wrong');
       }
-      // setApiLoading(false);
+      setScreenLoader(false);
     } catch (err) {
       console.log('Something went wrong while fetching data. ', err);
-      // setApiLoading(false);
+      setScreenLoader(false);
     }
   }
   return (
@@ -127,53 +134,57 @@ const GoalListing: React.FC = () => {
       >
         {/* status bar */}
         <Statusbar type={1} />
-        <ScrollView
-          keyboardShouldPersistTaps={'always'}
-          bounces={false}
-          overScrollMode="never"
-          showsVerticalScrollIndicator={false}
-        >
-          <View>
-            <Text
-              style={[
-                Styles.fontSize16,
-                Styles.lineHeight20,
-                Styles.poppinsSemiBold,
-                Styles.colorBlack,
-              ]}
-            >
-              Invest in goals
-            </Text>
+        {screenLoader == true ? (
+          <ScreenLoader type={2} />
+        ) : (
+          <ScrollView
+            keyboardShouldPersistTaps={'always'}
+            bounces={false}
+            overScrollMode="never"
+            showsVerticalScrollIndicator={false}
+          >
+            <View>
+              <Text
+                style={[
+                  Styles.fontSize16,
+                  Styles.lineHeight20,
+                  Styles.poppinsSemiBold,
+                  Styles.colorBlack,
+                ]}
+              >
+                Invest in goals
+              </Text>
 
-            <FlatList
-              data={goalList}
-              bounces={false}
-              overScrollMode="never"
-              horizontal={false}
-              numColumns={numColumns}
-              keyboardShouldPersistTaps="always"
-              showsVerticalScrollIndicator={false}
-              keyExtractor={(item, index) => `key-${index}`}
-              contentContainerStyle={[Styles.marginVertical16]}
-              renderItem={({ item }) => {
-                return (
-                  <View>
-                    <InvestGoalCard
-                      id={item.investment_type_id}
-                      name={item.name}
-                      content={item.description}
-                      icon={item.icon}
-                      invested_number={'5M'}
-                      recommended={false}
-                      type={1}
-                      onPress={() => _handleNavigation(item)}
-                    />
-                  </View>
-                );
-              }}
-            />
-          </View>
-        </ScrollView>
+              <FlatList
+                data={goalList}
+                bounces={false}
+                overScrollMode="never"
+                horizontal={false}
+                numColumns={numColumns}
+                keyboardShouldPersistTaps="always"
+                showsVerticalScrollIndicator={false}
+                keyExtractor={(item, index) => `key-${index}`}
+                contentContainerStyle={[Styles.marginVertical16]}
+                renderItem={({ item }) => {
+                  return (
+                    <View>
+                      <InvestGoalCard
+                        id={item.investment_type_id}
+                        name={item.name}
+                        content={item.description}
+                        icon={item.icon}
+                        invested_number={'5M'}
+                        recommended={false}
+                        type={1}
+                        onPress={() => _handleNavigation(item)}
+                      />
+                    </View>
+                  );
+                }}
+              />
+            </View>
+          </ScrollView>
+        )}
       </View>
       {showCustomModal && (
         <CreateGoal

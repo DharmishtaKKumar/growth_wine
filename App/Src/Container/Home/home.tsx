@@ -361,7 +361,12 @@ const Home: React.FC<HomeRouteProps> = (props: HomeRouteProps) => {
           overScrollMode="never"
           showsVerticalScrollIndicator={false}
         >
-          <HomeCard dashboardData={DASHBOARD} onOpenDrawer={_handleDrawer} />
+          <HomeCard
+            investorName={homeData?.home_customer_name}
+            dashboardData={DASHBOARD}
+            images={homeData?.amc_images}
+            onOpenDrawer={_handleDrawer}
+          />
 
           <View style={[Styles.marginTop4]}>
             <CarouselComponent height={scaleWidth(130)}>

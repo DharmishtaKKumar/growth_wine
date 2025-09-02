@@ -146,6 +146,7 @@ const Unlock: React.FC = () => {
   // API Function - get refresh token
   async function _getRefreshToken() {
     const refresh_token = await EncryptedStorage.getItem('@REFRESH_TOKEN');
+    console.log('refresh_token', refresh_token);
     const get = true;
     const api = 'auth/validate-refresh-token';
     const token = refresh_token;

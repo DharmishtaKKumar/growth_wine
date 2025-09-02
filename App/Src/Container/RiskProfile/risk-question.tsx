@@ -11,6 +11,7 @@ import { Service } from '../../../Service';
 import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
 import Toast from 'react-native-toast-message';
+import { ScreenLoader } from '../../Component/Others';
 
 // Define the parameter types for each screen in the stack
 type RootStackParamList = {
@@ -41,7 +42,8 @@ const RiskQuestion: React.FC<RiskQuestionProps> = (props: RiskQuestionProps) => 
   >([]);
   const [accessToken, setAccessToken] = useState<string>('');
   const [type, setType] = useState<number>(0);
-  // const [screenLoader, setScreenLoader] = useState<boolean>(true);
+  const [screenLoader, setScreenLoader] = useState<boolean>(true);
+  const [apiLoading, setApiLoading] = useState<boolean>(false);
 
   useEffect(() => {
     if (props.route.params?.access_token) {
@@ -79,8 +81,7 @@ const RiskQuestion: React.FC<RiskQuestionProps> = (props: RiskQuestionProps) => 
     if (currentIndex < questions.length - 1) {
       setCurrentIndex(currentIndex + 1);
     } else {
-      // navigation.navigate('risk-build-portfolio');
-      console.log('final answers:::', JSON.stringify(answers));
+      setApiLoading(true);
       _saveAnswers();
     }
   };
@@ -99,10 +100,10 @@ const RiskQuestion: React.FC<RiskQuestionProps> = (props: RiskQuestionProps) => 
       } else {
         setQuestions([]);
       }
-      // setScreenLoader(false);
+      setScreenLoader(false);
     } catch (err) {
       console.log('Something went wrong while fetching data.', err);
-      // setScreenLoader(false);
+      setScreenLoader(false);
     }
   }
 
@@ -122,8 +123,10 @@ const RiskQuestion: React.FC<RiskQuestionProps> = (props: RiskQuestionProps) => 
       } else {
         Toast.show({ type: 'failure', text1: response.message });
       }
+      setApiLoading(false);
     } catch (err) {
       console.log('Something went wrong.', err);
+      setApiLoading(false);
     }
   }
 
@@ -133,76 +136,79 @@ const RiskQuestion: React.FC<RiskQuestionProps> = (props: RiskQuestionProps) => 
       forceInset={CONSTANTS.forceInset}
     >
       <Statusbar type={1} />
-
-      <View style={[Styles.flexOne, Styles.paddingHorizontal16]}>
-        <ScrollView
-          keyboardShouldPersistTaps={'always'}
-          overScrollMode="never"
-          bounces={false}
-          showsVerticalScrollIndicator={false}
-        >
-          {/* navigation bar */}
-          <View style={[Styles.paddingTop16, Styles.paddingBottom12]}>
-            <CustomNavBar navigationEnabled={true} type={1} />
-          </View>
-
-          <Text
-            style={[
-              Styles.colorBlack,
-              Styles.poppinsMedium,
-              Styles.fontSize16,
-              Styles.lineHeight20,
-            ]}
-          >
-            Risk Profiling
-          </Text>
-          <View style={[Styles.marginTop16]}>
-            <Text
-              style={[
-                Styles.poppinsMedium,
-                Styles.colorBlack,
-                Styles.fontSize14,
-                Styles.lineHeight20,
-              ]}
+      {screenLoader == true ? (
+        <ScreenLoader type={2} />
+      ) : (
+        <>
+          <View style={[Styles.flexOne, Styles.paddingHorizontal16]}>
+            <ScrollView
+              keyboardShouldPersistTaps={'always'}
+              overScrollMode="never"
+              bounces={false}
+              showsVerticalScrollIndicator={false}
             >
-              {currentIndex + 1} of {questions.length}
-            </Text>
-          </View>
-          <View style={[Styles.rowSpaceCenter, Styles.marginTop8]}>
-            {questions.map((item, index) => {
-              return (
-                <View
-                  key={index}
+              {/* navigation bar */}
+              <View style={[Styles.paddingTop16, Styles.paddingBottom12]}>
+                <CustomNavBar navigationEnabled={true} type={1} />
+              </View>
+
+              <Text
+                style={[
+                  Styles.colorBlack,
+                  Styles.poppinsMedium,
+                  Styles.fontSize16,
+                  Styles.lineHeight20,
+                ]}
+              >
+                Risk Profiling
+              </Text>
+              <View style={[Styles.marginTop16]}>
+                <Text
                   style={[
-                    Styles.Height3,
-                    Styles.flexOne,
-                    Styles.Width78,
-                    Styles.borderRadius6,
-                    index < questions.length - 1 && Styles.marginRight4,
-                    index <= currentIndex
-                      ? Styles.backgroundPrimaryColor
-                      : Styles.backgroundColorLavenderBlue,
-                    // currentStep < item.step
-                    //   ? Styles.backgroundColorLavenderBlue
-                    //   : Styles.backgroundPrimaryColor,
+                    Styles.poppinsMedium,
+                    Styles.colorBlack,
+                    Styles.fontSize14,
+                    Styles.lineHeight20,
                   ]}
-                />
-              );
-            })}
-          </View>
+                >
+                  {currentIndex + 1} of {questions.length}
+                </Text>
+              </View>
+              <View style={[Styles.rowSpaceCenter, Styles.marginTop8]}>
+                {questions.map((item, index) => {
+                  return (
+                    <View
+                      key={index}
+                      style={[
+                        Styles.Height3,
+                        Styles.flexOne,
+                        Styles.Width78,
+                        Styles.borderRadius6,
+                        index < questions.length - 1 && Styles.marginRight4,
+                        index <= currentIndex
+                          ? Styles.backgroundPrimaryColor
+                          : Styles.backgroundColorLavenderBlue,
+                        // currentStep < item.step
+                        //   ? Styles.backgroundColorLavenderBlue
+                        //   : Styles.backgroundPrimaryColor,
+                      ]}
+                    />
+                  );
+                })}
+              </View>
 
-          <View style={[Styles.paddingTop32]}>
-            <Text
-              style={[
-                Styles.fontSize22,
-                Styles.lineHeight30,
-                Styles.poppinsSemiBold,
-                Styles.colorLightBlack,
-              ]}
-            >
-              {currentQuestion?.question}
-            </Text>
-            {/* <View style={[Styles.paddingTop8]}>
+              <View style={[Styles.paddingTop32]}>
+                <Text
+                  style={[
+                    Styles.fontSize22,
+                    Styles.lineHeight30,
+                    Styles.poppinsSemiBold,
+                    Styles.colorLightBlack,
+                  ]}
+                >
+                  {currentQuestion?.question}
+                </Text>
+                {/* <View style={[Styles.paddingTop8]}>
               <Text style={[
                 Styles.fontSize12,
                 Styles.lineHeight16,
@@ -210,66 +216,73 @@ const RiskQuestion: React.FC<RiskQuestionProps> = (props: RiskQuestionProps) => 
                 Styles.colorLightBlack,
               ]}>{currentQuestion.subContent}</Text>
             </View> */}
-          </View>
+              </View>
 
-          <View style={[Styles.marginTop24]}>
-            {currentQuestion?.answers.map((ans: any) => {
-              const isSelected = answers.some(
-                (a) =>
-                  a.question_id === String(currentQuestion.question_id) &&
-                  a.answer_id === String(ans.answer_id),
-              );
-              return (
-                <TouchableOpacity
-                  key={ans.answer_id}
-                  activeOpacity={0.9}
-                  style={[
-                    Styles.rowCenter,
-                    Styles.Height56,
-                    Styles.borderWidth1,
-                    Styles.borderRadius8,
-
-                    Styles.marginTop8,
-                    Styles.paddingHorizontal16,
-                    isSelected ? Styles.backgroundColorLavender : Styles.backgroundColorGhostWhite,
-                    isSelected ? Styles.borderColorLavender : Styles.borderColorPrimary,
-                  ]}
-                  onPress={() => _handleOptionSelect(ans)}
-                >
-                  <View style={[Styles.rowCenter]}>
-                    <Icon
-                      name={isSelected ? 'selected-circle' : 'unselected-radio'}
-                      size={isSelected ? scaleWidth(20) : scaleWidth(18)}
-                      color={isSelected ? COLORS.GHOST_WHITE : COLORS.LIGHT_GREYISH}
-                    />
-                    <Text
+              <View style={[Styles.marginTop24]}>
+                {currentQuestion?.answers.map((ans: any) => {
+                  const isSelected = answers.some(
+                    (a) =>
+                      a.question_id === String(currentQuestion.question_id) &&
+                      a.answer_id === String(ans.answer_id),
+                  );
+                  return (
+                    <TouchableOpacity
+                      key={ans.answer_id}
+                      activeOpacity={0.9}
                       style={[
-                        Styles.marginLeft8,
-                        Styles.fontSize14,
-                        Styles.lineHeight24,
-                        Styles.poppinsMedium,
-                        isSelected ? Styles.colorWhite : Styles.colorLightBlack,
+                        Styles.rowCenter,
+                        Styles.Height56,
+                        Styles.borderWidth1,
+                        Styles.borderRadius8,
+
+                        Styles.marginTop8,
+                        Styles.paddingHorizontal16,
+                        isSelected
+                          ? Styles.backgroundColorLavender
+                          : Styles.backgroundColorGhostWhite,
+                        isSelected ? Styles.borderColorLavender : Styles.borderColorPrimary,
                       ]}
+                      onPress={() => _handleOptionSelect(ans)}
                     >
-                      {ans.answer}
-                    </Text>
-                  </View>
-                </TouchableOpacity>
-              );
-            })}
+                      <View style={[Styles.rowCenter]}>
+                        <Icon
+                          name={isSelected ? 'selected-circle' : 'unselected-radio'}
+                          size={isSelected ? scaleWidth(20) : scaleWidth(18)}
+                          color={isSelected ? COLORS.GHOST_WHITE : COLORS.LIGHT_GREYISH}
+                        />
+                        <Text
+                          style={[
+                            Styles.marginLeft8,
+                            Styles.fontSize14,
+                            Styles.lineHeight24,
+                            Styles.poppinsMedium,
+                            isSelected ? Styles.colorWhite : Styles.colorLightBlack,
+                          ]}
+                        >
+                          {ans.answer}
+                        </Text>
+                      </View>
+                    </TouchableOpacity>
+                  );
+                })}
+              </View>
+            </ScrollView>
           </View>
-        </ScrollView>
-      </View>
-      <View style={[Styles.margin16]}>
-        <PrimaryButton
-          label={'Continue'}
-          type={1}
-          isDisabled={!answers.some((a) => a.question_id === String(currentQuestion?.question_id))}
-          loading={false}
-          card={false}
-          onPress={_handleContinue}
-        />
-      </View>
+          <View style={[Styles.margin16]}>
+            <PrimaryButton
+              label={'Continue'}
+              type={1}
+              isDisabled={
+                !answers.some((a) => a.question_id === String(currentQuestion?.question_id)) ||
+                apiLoading
+              }
+              loading={apiLoading}
+              card={false}
+              onPress={_handleContinue}
+            />
+          </View>
+        </>
+      )}
     </SafeAreaView>
   );
 };

@@ -10,7 +10,9 @@ import { AnimationBubble, HomeDashboardCard } from '../Cards';
 
 // props
 type HomeCardProps = {
+  investorName: string;
   dashboardData: any;
+  images: any;
   onOpenDrawer: () => void;
 };
 
@@ -111,7 +113,7 @@ const HomeCard: React.FC<HomeCardProps> = (props: HomeCardProps) => {
                 Styles.textAlignCenter,
               ]}
             >
-              Hi, Aman!
+              Hi, {props.investorName}!
             </Text>
 
             <Image
@@ -146,7 +148,7 @@ const HomeCard: React.FC<HomeCardProps> = (props: HomeCardProps) => {
         </View>
 
         <View style={[Styles.center, Styles.paddingTop14]}>
-          <AnimationBubble />
+          <AnimationBubble images={props.images} />
         </View>
 
         <View style={[Styles.paddingTop12, Styles.center]}>
