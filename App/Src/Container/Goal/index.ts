@@ -12,10 +12,10 @@ import GoalInvestmentDetail from './goal-investment-detail';
 import GoalBasketDetail from './goal-basket-detail';
 import GoalInvest from './goal-invest';
 import Retirement from './retirement';
-import Child from './child';
+import Education from './education';
 import Wedding from './wedding';
 import Car from './car';
-import CustomGoal from './custom';
+import CustomGoal from './custom-goal';
 
 export {
   GoalListing,
@@ -25,7 +25,7 @@ export {
   GoalInvestmentDetail,
   GoalBasketDetail,
   Retirement,
-  Child,
+  Education,
   Car,
   Wedding,
   CustomGoal,

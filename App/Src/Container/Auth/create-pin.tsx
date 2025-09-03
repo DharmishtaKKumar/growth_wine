@@ -24,6 +24,7 @@ import EncryptedStorage from 'react-native-encrypted-storage';
 import { AuthContext } from '../../../Navigator/router';
 import { Store } from '../../../Store';
 import { _getProfile } from '../../../Helper';
+import ReactNativeBiometrics, { BiometryTypes } from 'react-native-biometrics';
 
 // Define the parameter types for each screen in the stack
 type RootStackParamList = {
@@ -70,6 +71,7 @@ const CreatePin: React.FC<CreatePinRouteProps> = (props: CreatePinRouteProps) =>
   const [showSetBiometric, setShowSetBiometric] = useState<boolean>(false);
   const [sensor, setSensor] = useState<boolean>(false);
   const [apiLoading, setApiLoading] = useState<boolean>(false);
+  const [biometricLoading, setBiometricLoading] = useState<boolean>(false);
 
   useEffect(() => {
     if (props.route.params?.refresh_token) {
@@ -99,6 +101,25 @@ const CreatePin: React.FC<CreatePinRouteProps> = (props: CreatePinRouteProps) =>
   useEffect(() => {
     setConfirmPinError('');
   }, [confirmPin]);
+
+  // Function - check biometric
+  async function _checkBiometric() {
+    try {
+      const rnBiometrics = new ReactNativeBiometrics();
+      const { available, biometryType } = await rnBiometrics.isSensorAvailable();
+
+      if (
+        available &&
+        (biometryType === BiometryTypes.TouchID || biometryType === BiometryTypes.Biometrics)
+      ) {
+        return true;
+      }
+      return false;
+    } catch (err) {
+      console.log('Biometric check failed:', err);
+      return false;
+    }
+  }
 
   // Function - handle back
   const _handleBack = () => {
@@ -194,6 +215,8 @@ const CreatePin: React.FC<CreatePinRouteProps> = (props: CreatePinRouteProps) =>
 
   // Function handle verify biometric
   const _handleEnableBiometric = () => {
+    setApiLoading(true);
+    setBiometricLoading(true);
     _enableBiometric();
     // navigation.navigate('start-your-risk');
   };
@@ -235,7 +258,9 @@ const CreatePin: React.FC<CreatePinRouteProps> = (props: CreatePinRouteProps) =>
       return false;
     } else if (pin != confirmPin) {
       setConfirmPinError('PINs not matching');
-      confirmPinRef.current?.focus();
+      setCreatePin(false);
+      setPin('');
+      // confirmPinRef.current?.focus();
       return false;
     }
     return true;
@@ -264,9 +289,14 @@ const CreatePin: React.FC<CreatePinRouteProps> = (props: CreatePinRouteProps) =>
         console.log('profile data::', profile_data);
         Store.dispatch({ type: 'SIGN_IN', payload: response.data.access_token });
         Keyboard.dismiss();
-        setTimeout(() => {
-          setShowEnableBiometric(true);
-        }, 100);
+        const biometricAvailable = await _checkBiometric();
+        if (biometricAvailable) {
+          setTimeout(() => {
+            setShowEnableBiometric(true);
+          }, 100);
+        } else {
+          navigation.navigate('start-your-risk', { access_token: response?.data?.access_token });
+        }
       } else {
         Toast.show({ type: 'failure', text1: response.message });
       }
@@ -304,10 +334,13 @@ const CreatePin: React.FC<CreatePinRouteProps> = (props: CreatePinRouteProps) =>
           logIn();
           setShowSetBiometric(false);
         }
+        setApiLoading(false);
+        setBiometricLoading(false);
       }
     } catch (err) {
       console.log('Something went wrong', err);
       setApiLoading(false);
+      setBiometricLoading(false);
     }
   }
 
@@ -386,6 +419,7 @@ const CreatePin: React.FC<CreatePinRouteProps> = (props: CreatePinRouteProps) =>
           onClose={() => _handleCloseModal(2)}
           onVerify={_handleVerify}
           onSetBiometric={_handleEnableBiometric}
+          loading={biometricLoading}
         />
       )}
     </SafeAreaView>

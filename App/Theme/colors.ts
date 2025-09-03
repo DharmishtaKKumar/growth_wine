@@ -104,5 +104,6 @@ const COLOUR = {
   LIGHTISH_PINK: '#BDBDBD',
   LITE_GREEN: '#12B181',
   LITE_BLUE: '#F8F6FF',
+  LIGHTISH_LAVENDAR: '#C5B4FE',
 };
 export default COLOUR;

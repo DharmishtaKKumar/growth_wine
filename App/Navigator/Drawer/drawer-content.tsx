@@ -6,7 +6,7 @@
  *   Version : v1.1
  */
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { View, Text, TouchableOpacity, Image } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -18,6 +18,7 @@ import LinearGradient from 'react-native-linear-gradient';
 import { ScrollView } from 'react-native';
 import { ImageBackground } from 'react-native';
 import Images from '../../Assets/Images';
+import { useSelector } from 'react-redux';
 
 // Define drawer content props object type
 type DrawerContentProps = {
@@ -26,6 +27,19 @@ type DrawerContentProps = {
 };
 
 export default function DrawerContent({ navigation }: DrawerContentProps): React.JSX.Element {
+  // useSelector variable
+  const PROFILE_DATA = useSelector((state: any) => state.Reducer.USER_DATA);
+
+  // useState variable
+  const [isRiskCompleted, setIsRiskCompleted] = useState<boolean>(false);
+
+  useEffect(() => {
+    console.log('PROFILE_DATA:::', JSON.stringify(PROFILE_DATA));
+    if (PROFILE_DATA.risk_assessment_done == true) {
+      setIsRiskCompleted(true);
+    }
+  }, [PROFILE_DATA]);
+
   // Function - handling closing the drawer
   const _goBack = () => {
     navigation.closeDrawer();
@@ -35,7 +49,13 @@ export default function DrawerContent({ navigation }: DrawerContentProps): React
   const _navigateToScreen = (screen: string) => {
     navigation.closeDrawer();
     if (screen != null) {
-      navigation.navigate(screen);
+      if (screen === 'retake-risk') {
+        navigation.navigate(screen, { data: PROFILE_DATA?.risk_score });
+      } else if (screen === 'start-your-risk') {
+        navigation.navigate(screen, { type: 2 });
+      } else {
+        navigation.navigate(screen);
+      }
     }
   };
 
@@ -222,7 +242,11 @@ export default function DrawerContent({ navigation }: DrawerContentProps): React
         <View>
           <DrawerItem label={'Account Details'} screen={'profile'} icon={'account-icon'} />
           <DrawerItem label={'Manage Bank'} screen={'manage-bank'} icon={'bank-icon'} />
-          <DrawerItem label={'Manage Risk Profile'} screen={'start-your-risk'} icon={'risk-icon'} />
+          <DrawerItem
+            label={'Manage Risk Profile'}
+            screen={isRiskCompleted ? 'retake-risk' : 'start-your-risk'}
+            icon={'risk-icon'}
+          />
           <DrawerItem label={'Track/Import funds'} screen={'import-fund'} icon={'import-fund'} />
           <DrawerItem label={'SIPs'} screen={'manage-sip'} icon={'sip-icon'} />
           <DrawerItem label={'Orders'} screen={'order-list'} icon={'orders-icon'} />

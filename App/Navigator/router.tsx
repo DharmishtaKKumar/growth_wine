@@ -39,8 +39,11 @@ import {
   VerifyOtp,
   Login,
   Unlock,
+  ForgotPin,
+  ResetPin,
 } from '../Src/Container/Auth';
 import {
+  RetakeRisk,
   RiskBuildPortfolio,
   RiskGrowth,
   RiskQuestion,
@@ -54,8 +57,8 @@ import { Portfolio, PortfolioDetail, Redeem } from '../Src/Container/Portfolio';
 import { BasketDetail, BasketInvest, BasketList, BasketsBreakdown } from '../Src/Container/Baskets';
 import {
   Car,
-  Child,
   CustomGoal,
+  Education,
   GoalBasketDetail,
   GoalDetail,
   GoalInvest,
@@ -440,6 +443,22 @@ function LoginStack() {
         }}
       />
       <Stack.Screen
+        name="forgot-pin"
+        component={ForgotPin}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="reset-pin"
+        component={ResetPin}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
         name="verify-otp"
         component={VerifyOtp}
         options={{
@@ -472,22 +491,6 @@ function SignIn() {
         }}
       />
       <Stack.Screen
-        name="home"
-        component={Home}
-        options={{
-          headerShown: false,
-          ...TransitionPresets.ModalSlideFromBottomIOS,
-        }}
-      />
-      <Stack.Screen
-        name="portfolio"
-        component={Portfolio}
-        options={{
-          headerShown: false,
-          ...TransitionPresets.ModalSlideFromBottomIOS,
-        }}
-      />
-      <Stack.Screen
         name="goal-detail"
         component={GoalDetail}
         options={{
@@ -512,8 +515,8 @@ function SignIn() {
         }}
       />
       <Stack.Screen
-        name="child"
-        component={Child}
+        name="education"
+        component={Education}
         options={{
           headerShown: false,
           ...TransitionPresets.SlideFromRightIOS,
@@ -536,7 +539,7 @@ function SignIn() {
         }}
       />
       <Stack.Screen
-        name="custom"
+        name="custom-goal"
         component={CustomGoal}
         options={{
           headerShown: false,
@@ -914,6 +917,14 @@ function SignIn() {
         }}
       />
       <Stack.Screen
+        name="retake-risk"
+        component={RetakeRisk}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
         name="start-your-risk"
         component={StartYourRisk}
         options={{
@@ -1123,7 +1134,7 @@ const App: React.FC = () => {
     <ReduxProvider store={Store}>
       <SafeAreaProvider>
         <AuthContext.Provider value={authContext}>
-          <NavigationContainer>
+          <NavigationContainer key={state.userToken + '-' + state.unlock}>
             {state.isLoading == false && state.appInstallationStatus == null ? (
               <Introductions />
             ) : state.userToken == null ? (

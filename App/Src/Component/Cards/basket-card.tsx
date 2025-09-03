@@ -15,7 +15,15 @@ import { BasketChip } from '../Chips';
 import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
 
+const BASKET_COLORS = [
+  { id: 1, background_color: '#F8F2FF', border_color: '#DAC4E9' },
+  { id: 2, background_color: '#F0F6FF', border_color: '#CFD2ED' },
+  { id: 3, background_color: '#EEFFFA', border_color: '#D1EBE1' },
+  { id: 4, background_color: '#FEFFF2', border_color: '#E7E9C4' },
+];
+
 type BasketCardProps = {
+  index: number;
   name: string;
   image?: any;
   flag: string;
@@ -37,6 +45,10 @@ type BasketCardProps = {
 const BasketCard: React.FC<BasketCardProps> = (props: BasketCardProps) => {
   // useState variables
   const [chipData, setChipData] = useState<any>([]);
+
+  // pick colors by index
+  const colorIndex = props.index !== undefined ? props.index % BASKET_COLORS.length : 0;
+  const cardColors = BASKET_COLORS[colorIndex];
 
   useEffect(() => {
     if (props.chipData && Array.isArray(props.chipData)) {
@@ -70,8 +82,8 @@ const BasketCard: React.FC<BasketCardProps> = (props: BasketCardProps) => {
         style={[
           Styles.paddingTop12,
           Styles.marginVertical16,
-          { backgroundColor: props.bgColor },
-          { borderColor: props.borderColor },
+          { backgroundColor: cardColors.background_color },
+          { borderColor: cardColors.background_color },
           Styles.borderRadius16,
           Styles.borderWidth1,
         ]}

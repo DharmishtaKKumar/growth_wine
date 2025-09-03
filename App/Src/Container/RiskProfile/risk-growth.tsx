@@ -3,16 +3,27 @@ import { View, Text, ScrollView, Animated } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 //manual imports
-import { CONSTANTS, Styles } from '../../../Theme';
+import { COLORS, CONSTANTS, Styles } from '../../../Theme';
 import LinearGradient from 'react-native-linear-gradient';
-import { CustomNavBar } from '../../Component/Header';
 import { AnimatedPyramidBarGraph } from '../../Component/ProgressBar';
 // import COLOUR from '../../../Theme/colors';
 import { Statusbar } from '../../Component/StatusBar';
 import { RecommendedBasket } from '../../Component/Modal';
 import Images from '../../../Assets/Images';
 import { AuthContext } from '../../../Navigator/router';
-import { RouteProp } from '@react-navigation/native';
+import { RouteProp, useNavigation } from '@react-navigation/native';
+import { StackNavigationProp } from '@react-navigation/stack';
+import Icon from '../../../Assets/icon';
+import { scaleWidth } from '../../../Helper/responsive';
+
+// Define the parameter types for each screen in the stack
+type RootStackParamList = {
+  home: undefined;
+  'basket-list': undefined;
+};
+
+// Define the navigation prop type
+type NavigationType = StackNavigationProp<RootStackParamList>;
 
 interface AuthContextProps {
   logIn: () => void;
@@ -29,6 +40,9 @@ type RiskGrowthProps = {
 
 const RiskGrowth: React.FC<RiskGrowthProps> = (props: RiskGrowthProps) => {
   // navigation declaration
+  // navigation declaration
+  const navigation = useNavigation<NavigationType>();
+
   const { signIn } = useContext<AuthContextProps>(AuthContext);
 
   // const getColor = (value: number): string => {
@@ -42,6 +56,14 @@ const RiskGrowth: React.FC<RiskGrowthProps> = (props: RiskGrowthProps) => {
   const [content, setContent] = useState<any>({});
   const translateY = useRef(new Animated.Value(50)).current;
   const opacity = useRef(new Animated.Value(0)).current;
+  const [type, setType] = useState<number>(0);
+
+  useEffect(() => {
+    if (props.route.params?.type) {
+      setType(props.route.params?.type);
+      console.log('type :::', props.route.params?.type);
+    }
+  }, [props.route.params?.type]);
 
   useEffect(() => {
     if (props.route.params?.data) {
@@ -73,15 +95,38 @@ const RiskGrowth: React.FC<RiskGrowthProps> = (props: RiskGrowthProps) => {
   }, []);
 
   const _handleSkip = () => {
-    signIn();
+    setShowContent(false);
+    if (type == 1) {
+      console.log('clicked here');
+      signIn();
+    } else {
+      navigation.navigate('DrawerScreen', {
+        screen: 'Tabs',
+        params: { screen: 'home' },
+      });
+    }
   };
   const _handleViewBasket = () => {
-    signIn();
+    setShowContent(false);
+    if (type == 1) {
+      signIn();
+    } else {
+      navigation.navigate('DrawerScreen', {
+        screen: 'Tabs',
+        params: { screen: 'basket-list' },
+      });
+    }
+  };
+
+  // Function - go back
+  const _handleBack = () => {
+    setShowContent(false);
+    navigation.goBack();
   };
 
   return (
     <SafeAreaView
-      style={[Styles.flexOne, Styles.backgroundColorDark]}
+      style={[Styles.flexGrowOne, Styles.backgroundColorDark]}
       forceInset={CONSTANTS.forceInset}
       edges={['top']}
     >
@@ -104,7 +149,14 @@ const RiskGrowth: React.FC<RiskGrowthProps> = (props: RiskGrowthProps) => {
           >
             {/* navigation bar */}
             <View style={[Styles.paddingVertical16, Styles.paddingHorizontal16]}>
-              <CustomNavBar navigationEnabled={true} type={2} />
+              {
+                <Icon
+                  name={'back-arrow'}
+                  size={scaleWidth(20)}
+                  color={COLORS.WHITE}
+                  style={[Styles.alignSelfFlexStart]}
+                />
+              }
             </View>
 
             {showContent && (
@@ -190,7 +242,15 @@ const RiskGrowth: React.FC<RiskGrowthProps> = (props: RiskGrowthProps) => {
           </ScrollView>
         </View>
       </LinearGradient>
-      {showContent && <RecommendedBasket onSkip={_handleSkip} onView={_handleViewBasket} />}
+      {showContent && (
+        <RecommendedBasket
+          show={showContent}
+          onSkip={_handleSkip}
+          onView={_handleViewBasket}
+          type={1}
+          onPressBack={_handleBack}
+        />
+      )}
     </SafeAreaView>
   );
 };

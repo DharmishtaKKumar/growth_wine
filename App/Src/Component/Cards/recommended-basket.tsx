@@ -74,7 +74,13 @@ const RecommendedBasketCard: React.FC<RecommendedBasketProps> = (props: Recommen
           style={[Styles.paddingRight10]}
         >
           <Text
-            style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight24, Styles.underLine]}
+            style={[
+              Styles.poppinsMedium,
+              Styles.fontSize12,
+              Styles.lineHeight24,
+              Styles.underLine,
+              Styles.colorLavender,
+            ]}
           >
             Skip for now
           </Text>

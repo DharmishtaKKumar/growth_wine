@@ -6,6 +6,7 @@ import {
   TouchableOpacity,
   KeyboardAvoidingView,
   ScrollView,
+  Keyboard,
 } from 'react-native';
 import { Styles } from '../../../Theme';
 import { AuthBanner } from '../../Component/AuthBanner';
@@ -78,6 +79,7 @@ const Login: React.FC<LoginRouteProps> = (props: LoginRouteProps) => {
 
   // handle continue
   const _handleContinue = () => {
+    Keyboard.dismiss();
     const valid = _validate();
     if (valid == true) {
       setApiLoading(true);
@@ -186,7 +188,7 @@ const Login: React.FC<LoginRouteProps> = (props: LoginRouteProps) => {
               error={phoneError}
               onFocus={() => _onFocusAnimation('phone')}
               onBlur={() => _onBlurAnimation()}
-              onSubmitEditing={() => phoneRef.current?.focus()}
+              onSubmitEditing={() => Keyboard.dismiss()}
               onChangeText={(val: string) => setPhoneNumber(val)}
               onChangeCountryCode={(code) => _handleCountryCode(code)}
               autoCompleteType="off"

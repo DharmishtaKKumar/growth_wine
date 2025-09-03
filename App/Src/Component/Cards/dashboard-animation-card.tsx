@@ -1,13 +1,21 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { View, Animated } from 'react-native';
-import Images from '../../../Assets/Images';
 import { Styles } from '../../../Theme';
 
-const IMAGES = [Images.fund_1, Images.hdfc_fund, Images.fund_2, Images.fund_3];
+type AnimationBubbleProps = {
+  images: any[];
+};
 
-const AnimationBubble: React.FC = () => {
+const AnimationBubble: React.FC<AnimationBubbleProps> = ({ images: propImages }) => {
   const scaleAnimation = useRef(new Animated.Value(0.3)).current;
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [images, setImages] = useState<any[]>([]);
+
+  useEffect(() => {
+    if (propImages && propImages.length > 0) {
+      setImages(propImages);
+    }
+  }, [propImages]);
 
   const runAnimation = () => {
     Animated.sequence([
@@ -22,18 +30,20 @@ const AnimationBubble: React.FC = () => {
         useNativeDriver: true,
       }),
     ]).start(() => {
-      setCurrentIndex((prevIndex) => (prevIndex + 1) % IMAGES.length);
+      setCurrentIndex((prevIndex) => (prevIndex + 1) % images.length);
       runAnimation();
     });
   };
 
   useEffect(() => {
-    runAnimation();
+    if (images.length > 0) {
+      runAnimation();
+    }
 
     return () => {
       scaleAnimation.stopAnimation();
     };
-  }, []);
+  }, [images]);
 
   return (
     <View style={Styles.center}>
@@ -52,7 +62,7 @@ const AnimationBubble: React.FC = () => {
         ]}
       >
         <Animated.Image
-          source={IMAGES[currentIndex]}
+          source={{ uri: images[currentIndex] }}
           style={[
             Styles.HeightWidth40,
             Styles.borderRadius40,

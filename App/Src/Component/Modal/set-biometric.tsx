@@ -1,4 +1,4 @@
-import { Image, Modal, Text, TouchableOpacity, View } from 'react-native';
+import { ActivityIndicator, Image, Modal, Text, TouchableOpacity, View } from 'react-native';
 import React, { useEffect } from 'react';
 import ReactNativeBiometrics, { BiometryTypes } from 'react-native-biometrics';
 
@@ -12,6 +12,7 @@ import { PrimaryButton } from '../Button';
 type SetBiometricProp = {
   show: boolean;
   sensor: boolean;
+  loading: boolean;
   onVerify?: () => void;
   onSetBiometric?: () => void;
   onClose?: () => void;
@@ -94,54 +95,66 @@ const SetBiometric: React.FC<SetBiometricProp> = (props: SetBiometricProp) => {
             Styles.backgroundColorWhite,
           ]}
         >
-          <View style={[Styles.rowSpace]}>
-            {/* logo */}
-            <Image
-              source={Images.logo}
-              style={[Styles.Height36, Styles.Width30]}
-              resizeMode="contain"
-            />
-            <TouchableOpacity activeOpacity={0.8} onPress={_onClose}>
-              <Icon name={'close'} size={scaleWidth(16)} color={COLORS.TEXT_GREY} />
-            </TouchableOpacity>
-          </View>
-          <Text
-            style={[
-              Styles.poppinsBold,
-              Styles.fontSize18,
-              Styles.lineHeight28,
-              Styles.colorBlack,
-              Styles.marginVertical16,
-              props.sensor == true && Styles.marginBottom36,
-            ]}
-          >
-            Set Biometrics
-          </Text>
-          {props.sensor == false && (
-            <View style={[Styles.center, Styles.padding16, Styles.marginBottom16]}>
-              <View style={[Styles.marginBottom16]}>
-                <Icon name={'fingerprint'} size={scaleWidth(72)} color={COLORS.LAVENDER_LIGHT} />
+          {props.loading == true ? (
+            <View style={[Styles.center, Styles.Height254]}>
+              <ActivityIndicator size="small" color={COLORS.PRIMARY} />
+            </View>
+          ) : (
+            <>
+              <View style={[Styles.rowSpace]}>
+                {/* logo */}
+                <Image
+                  source={Images.logo}
+                  style={[Styles.Height36, Styles.Width30]}
+                  resizeMode="contain"
+                />
+                <TouchableOpacity activeOpacity={0.8} onPress={_onClose}>
+                  <Icon name={'close'} size={scaleWidth(16)} color={COLORS.TEXT_GREY} />
+                </TouchableOpacity>
               </View>
               <Text
                 style={[
-                  Styles.poppinsRegular,
-                  Styles.fontSize12,
+                  Styles.poppinsBold,
+                  Styles.fontSize18,
+                  Styles.lineHeight28,
                   Styles.colorBlack,
-                  { opacity: 0.5 },
+                  Styles.marginVertical16,
+                  props.sensor == true && Styles.marginBottom36,
                 ]}
               >
-                Touch the fingerprint sensor
+                Set Biometrics
               </Text>
-            </View>
+              {props.sensor == false && (
+                <View style={[Styles.center, Styles.padding16, Styles.marginBottom16]}>
+                  <View style={[Styles.marginBottom16]}>
+                    <Icon
+                      name={'fingerprint'}
+                      size={scaleWidth(72)}
+                      color={COLORS.LAVENDER_LIGHT}
+                    />
+                  </View>
+                  <Text
+                    style={[
+                      Styles.poppinsRegular,
+                      Styles.fontSize12,
+                      Styles.colorBlack,
+                      { opacity: 0.5 },
+                    ]}
+                  >
+                    Touch the fingerprint sensor
+                  </Text>
+                </View>
+              )}
+              <PrimaryButton
+                label="Verify"
+                type={1}
+                isDisabled={!props.sensor}
+                loading={false}
+                card={false}
+                onPress={_handleTouchSensor}
+              />
+            </>
           )}
-          <PrimaryButton
-            label="Verify"
-            type={1}
-            isDisabled={!props.sensor}
-            loading={false}
-            card={false}
-            onPress={_handleTouchSensor}
-          />
         </View>
       </View>
     </Modal>

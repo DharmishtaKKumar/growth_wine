@@ -1,4 +1,5 @@
 import {
+  Keyboard,
   KeyboardAvoidingView,
   ScrollView,
   Text,
@@ -19,7 +20,7 @@ import { Service } from '../../../Service';
 import Toast from 'react-native-toast-message';
 
 type RootStackParamList = {
-  unlock: { data: any };
+  'reset-pin': { temp_token: string };
 };
 
 type NavigationType = StackNavigationProp<RootStackParamList>;
@@ -87,18 +88,14 @@ const VerifyOtp: React.FC<VerifyOtpRouteProps> = (props: VerifyOtpRouteProps) =>
     }
   }
 
-  // Function - on submit otp
-  const _handleOnOtpSubmit = () => {};
-
   // Function - resend phone otp 1
   function _resendPhoneOtp() {
-    setSecond(30);
-    setOtp('');
-    setOtpError('');
+    _getOtp();
   }
 
   // function - handle continue
   const _handleContinue = () => {
+    Keyboard.dismiss();
     const valid = _validate();
     if (valid == true) {
       setApiLoading(true);
@@ -121,6 +118,31 @@ const VerifyOtp: React.FC<VerifyOtpRouteProps> = (props: VerifyOtpRouteProps) =>
     return true;
   };
 
+  // API Function - resend otp
+  async function _getOtp() {
+    const get = false;
+    const api = 'auth/send-otp';
+    const token = null;
+    const params = {
+      country_code: countryCode,
+      phone_number: phoneNumber,
+      otp_type: otpType,
+    };
+    try {
+      const response = await Service(get, api, params, token);
+      console.log(api, '===>', JSON.stringify(response), params);
+      if (response.status_code == 200) {
+        setSecond(30);
+        setOtp('');
+        setOtpError('');
+      } else {
+        Toast.show({ type: 'failure', text1: response.message });
+      }
+    } catch (err) {
+      console.log('Something went wrong while fetching data. ', err);
+    }
+  }
+
   // API Function - verify otp
   async function _verifyOtp() {
     const get = false;
@@ -136,10 +158,11 @@ const VerifyOtp: React.FC<VerifyOtpRouteProps> = (props: VerifyOtpRouteProps) =>
       const response = await Service(get, api, params, token);
       console.log(api, '===>', JSON.stringify(response), params);
       if (response.status_code == 200) {
-        navigation.navigate('unlock', { data: response?.data });
+        navigation.replace('reset-pin', { temp_token: response.data.temp_token });
       } else {
         Toast.show({ type: 'failure', text1: response.message });
       }
+      setApiLoading(false);
     } catch (err) {
       console.log('Something went wrong while fetching data. ', err);
       setApiLoading(false);
@@ -182,7 +205,7 @@ const VerifyOtp: React.FC<VerifyOtpRouteProps> = (props: VerifyOtpRouteProps) =>
               onFocus={() => _onFocusAnimation('phone-otp')}
               onBlur={() => _onBlurAnimation()}
               onChangeValue={_handleOtp}
-              onSubmit={() => _handleOnOtpSubmit()}
+              onSubmit={() => Keyboard.dismiss()}
             />
             {/* resend otp */}
             <View style={[Styles.rowCenter, Styles.marginBottom8, Styles.marginTop6]}>
@@ -201,12 +224,12 @@ const VerifyOtp: React.FC<VerifyOtpRouteProps> = (props: VerifyOtpRouteProps) =>
               <TouchableOpacity
                 activeOpacity={0.8}
                 disabled={second != 0}
-                style={[Styles.rowCenter]}
+                style={[Styles.rowCenter, second > 0 && Styles.opacity05]}
                 onPress={() => _resendPhoneOtp()}
               >
                 <Text
                   style={[
-                    Styles.poppinsRegular,
+                    Styles.poppinsMedium,
                     Styles.fontSize14,
                     Styles.lineHeight20,
                     Styles.colorPrimary,
@@ -218,7 +241,7 @@ const VerifyOtp: React.FC<VerifyOtpRouteProps> = (props: VerifyOtpRouteProps) =>
                 {second > 0 ? (
                   <Text
                     style={[
-                      Styles.poppinsRegular,
+                      Styles.poppinsMedium,
                       Styles.fontSize14,
                       Styles.lineHeight20,
                       Styles.colorPrimary,
@@ -238,7 +261,7 @@ const VerifyOtp: React.FC<VerifyOtpRouteProps> = (props: VerifyOtpRouteProps) =>
             <PrimaryButton
               type={1}
               label={'Verify'}
-              isDisabled={otp.length != 4}
+              isDisabled={otp.length != 4 || apiLoading}
               loading={apiLoading}
               card={false}
               onPress={_handleContinue}

@@ -11,7 +11,7 @@ import { RiskProfileCard } from '../../Component/Cards';
 
 // Define the parameter types for each screen in the stack
 type RootStackParamList = {
-  'risk-question': { access_token: string };
+  'risk-question': { access_token: string; type: number };
 };
 
 // Define the navigation prop type
@@ -31,6 +31,7 @@ const StartYourRisk: React.FC<StartRiskProps> = (props: StartRiskProps) => {
 
   // useState variables
   const [accessToken, setAccessToken] = useState<string>('');
+  const [type, setType] = useState<number>(1);
 
   useEffect(() => {
     if (props.route.params?.access_token) {
@@ -38,8 +39,15 @@ const StartYourRisk: React.FC<StartRiskProps> = (props: StartRiskProps) => {
     }
   }, [props.route.params?.access_token]);
 
+  useEffect(() => {
+    if (props.route.params?.type) {
+      setType(props.route.params?.type);
+      console.log('props.route.params?.type', props.route.params?.type);
+    }
+  }, [props.route.params?.type]);
+
   const _handleContinue = () => {
-    navigation.navigate('risk-question', { access_token: accessToken });
+    navigation.navigate('risk-question', { access_token: accessToken, type: type });
   };
 
   return (

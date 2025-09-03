@@ -27,7 +27,9 @@ import { _getProfile } from '../../../Helper';
 import Toast from 'react-native-toast-message';
 
 // Define the parameter types for each screen in the stack
-type RootStackParamList = Record<string, undefined>;
+type RootStackParamList = {
+  'forgot-pin': { phone_number: string; country_code: string };
+};
 
 // Define the navigation prop type
 type NavigationType = StackNavigationProp<RootStackParamList>;
@@ -53,6 +55,10 @@ const Unlock: React.FC = () => {
   const [focusId, setFocusId] = useState<string>('');
   const [showBiometricModal, setShowBiometricModal] = useState<boolean>(false);
   const [apiLoading, setApiLoading] = useState<boolean>(false);
+  const [secureString, setSecureString] = useState<string | null>('');
+  const [countryCode, setCountryCode] = useState<string>('');
+  const [phoneNumber, setPhoneNumber] = useState<string>('');
+  const [biometricLoading, setBiometricLoading] = useState<boolean>(false);
 
   useEffect(() => {
     _getRefreshToken();
@@ -108,8 +114,10 @@ const Unlock: React.FC = () => {
     }
   };
 
-  // Function - handle continue
-  // const _handleContinue = () => {};
+  // Function - handle forgot pin
+  const _handleForgotPin = () => {
+    navigation.navigate('forgot-pin', { phone_number: phoneNumber, country_code: countryCode });
+  };
 
   const _validatePin = () => {
     if (pin.length == 0) {
@@ -127,9 +135,18 @@ const Unlock: React.FC = () => {
     return true;
   };
 
+  // Function - handle biometric login
+  const _handleBiometricLogin = () => {
+    setApiLoading(true);
+    setBiometricLoading(true);
+    setShowBiometricModal(false);
+    _biometricLogin();
+  };
+
   // API Function - get refresh token
   async function _getRefreshToken() {
     const refresh_token = await EncryptedStorage.getItem('@REFRESH_TOKEN');
+    console.log('refresh_token', refresh_token);
     const get = true;
     const api = 'auth/validate-refresh-token';
     const token = refresh_token;
@@ -139,8 +156,11 @@ const Unlock: React.FC = () => {
       console.log(api, 'response ::=>', JSON.stringify(response), params, token);
       const secure_string = await EncryptedStorage.getItem('@BIOMETRIC');
       console.log('secure string:::', secure_string);
+      setSecureString(secure_string);
       if (response.status_code == 200) {
         refreshTokenRef.current = refresh_token;
+        setPhoneNumber(response.data.phone_number);
+        setCountryCode(response.data.country_code);
         if (secure_string != null) {
           Keyboard.dismiss();
           setShowBiometricModal(true);
@@ -173,11 +193,43 @@ const Unlock: React.FC = () => {
         signIn();
       } else {
         Toast.show({ type: 'failure', text1: response.message });
+        setPin('');
       }
       setApiLoading(false);
     } catch (err) {
       console.log('Something went wrong.', err);
       setApiLoading(false);
+    }
+  }
+
+  // API Function - biometric login
+  async function _biometricLogin() {
+    const get = false;
+    const api = 'auth/biometric-login';
+    const token = refreshTokenRef.current;
+    const params = {
+      secure_string: secureString,
+      refresh_token: refreshTokenRef.current,
+    };
+    try {
+      const response = await Service(get, api, params, token);
+      console.log(api, '==>', JSON.stringify(response), params);
+      if (response.status_code == 200) {
+        const { access_token } = response.data;
+        Store.dispatch({ type: 'SIGN_IN', payload: access_token });
+        const profile_data = await _getProfile(access_token);
+        console.log('profile data::', profile_data);
+        setShowBiometricModal(false);
+        signIn();
+      } else {
+        Toast.show({ type: 'failure', text1: response.message });
+      }
+      setApiLoading(false);
+      setBiometricLoading(false);
+    } catch (err) {
+      console.log('Something went wrong.', err);
+      setApiLoading(false);
+      setBiometricLoading(false);
     }
   }
 
@@ -224,7 +276,12 @@ const Unlock: React.FC = () => {
           {/* forgot pin */}
           <View style={[Styles.marginBottom8, Styles.marginTop6]}>
             {/* forgot pin button */}
-            <TouchableOpacity activeOpacity={0.9} disabled={false} style={[Styles.rowCenter]}>
+            <TouchableOpacity
+              activeOpacity={0.9}
+              disabled={false}
+              style={[Styles.rowCenter]}
+              onPress={_handleForgotPin}
+            >
               <Text
                 style={[
                   Styles.poppinsRegular,
@@ -251,7 +308,12 @@ const Unlock: React.FC = () => {
         </ScrollView>
       </KeyboardAvoidingView>
       {showBiometricModal && (
-        <BiometricLoginModal show={showBiometricModal} onClose={_handleClose} />
+        <BiometricLoginModal
+          show={showBiometricModal}
+          biometricLogin={_handleBiometricLogin}
+          onClose={_handleClose}
+          loading={biometricLoading}
+        />
       )}
     </SafeAreaView>
   );

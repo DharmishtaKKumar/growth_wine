@@ -10,5 +10,6 @@ import StartYourRisk from './start-your-risk';
 import RiskQuestion from './risk-question';
 import RiskBuildPortfolio from './risk-build-portfolio';
 import RiskGrowth from './risk-growth';
+import RetakeRisk from './retake-risk';
 
-export { StartYourRisk, RiskQuestion, RiskBuildPortfolio, RiskGrowth };
+export { StartYourRisk, RiskQuestion, RiskBuildPortfolio, RiskGrowth, RetakeRisk };

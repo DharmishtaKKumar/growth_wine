@@ -12,5 +12,7 @@ import CreatePin from './create-pin';
 import Login from './login';
 import VerifyOtp from './verify-otp';
 import Unlock from './unlock';
+import ForgotPin from './forgot-pin';
+import ResetPin from './reset-pin';
 
-export { SignUp, SignUpVerifyOtp, CreatePin, Login, VerifyOtp, Unlock };
+export { SignUp, SignUpVerifyOtp, CreatePin, Login, VerifyOtp, Unlock, ForgotPin, ResetPin };

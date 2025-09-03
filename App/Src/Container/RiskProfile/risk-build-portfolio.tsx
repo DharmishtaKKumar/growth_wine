@@ -5,7 +5,7 @@
  * Version : v1.1
  */
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import { View, Text, StatusBar, Image, ScrollView } from 'react-native';
 import { RouteProp, useNavigation } from '@react-navigation/native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -37,22 +37,39 @@ const RiskBuildPortfolio: React.FC<RiskBuildProps> = (props: RiskBuildProps) => 
   const navigation = useNavigation<NavigationType>();
 
   // useState variables
-  const [data, setData] = useState<any>({});
+  // const [data, setData] = useState<any>({});
+  // const [type, setType] = useState<number>(0);
+
+  // useEffect(() => {
+  //   if (props.route.params?.data) {
+  //     setData(props.route.params?.data);
+  //     console.log('data::::', props.route.params?.data);
+  //   }
+  // }, [props.route.params?.data]);
 
   useEffect(() => {
     if (props.route.params?.data) {
-      setData(props.route.params?.data);
-      console.log('data::::', props.route.params?.data);
+      if (props.route.params?.type) {
+        // console.log('props.route.params?.type', props.route.params?.type);
+        const timer = setTimeout(() => {
+          navigation.replace('risk-growth', {
+            data: props.route.params?.data,
+            type: props.route.params?.type,
+          });
+        }, 300); // 5,000 ms = 5 seconds
+
+        return () => clearTimeout(timer);
+      } else {
+        const timer = setTimeout(() => {
+          navigation.replace('risk-growth', {
+            data: props.route.params?.data,
+          });
+        }, 300); // 5,000 ms = 5 seconds
+
+        return () => clearTimeout(timer);
+      }
     }
   }, [props.route.params?.data]);
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      navigation.navigate('risk-growth', { data: data });
-    }, 300); // 5,000 ms = 5 seconds
-
-    return () => clearTimeout(timer);
-  }, []);
 
   return (
     <SafeAreaView
