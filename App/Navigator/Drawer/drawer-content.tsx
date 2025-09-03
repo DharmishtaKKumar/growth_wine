@@ -6,7 +6,7 @@
  *   Version : v1.1
  */
 
-import React, { useEffect, useState } from 'react';
+import React, { useContext, useEffect, useState } from 'react';
 import { View, Text, TouchableOpacity, Image } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -19,6 +19,7 @@ import { ScrollView } from 'react-native';
 import { ImageBackground } from 'react-native';
 import Images from '../../Assets/Images';
 import { useSelector } from 'react-redux';
+import { AuthContext } from '../router';
 
 // Define drawer content props object type
 type DrawerContentProps = {
@@ -26,7 +27,14 @@ type DrawerContentProps = {
   screen: any;
 };
 
+interface AuthContextProps {
+  signOut: () => void;
+}
+
 export default function DrawerContent({ navigation }: DrawerContentProps): React.JSX.Element {
+  // context declaration
+  const { signOut } = useContext<AuthContextProps>(AuthContext);
+
   // useSelector variable
   const PROFILE_DATA = useSelector((state: any) => state.Reducer.USER_DATA);
 
@@ -45,6 +53,10 @@ export default function DrawerContent({ navigation }: DrawerContentProps): React
     navigation.closeDrawer();
   };
 
+  // Function - logout
+  const _handlelogout = () => {
+    signOut();
+  };
   // Function - handling navigation
   const _navigateToScreen = (screen: string) => {
     navigation.closeDrawer();
@@ -53,6 +65,8 @@ export default function DrawerContent({ navigation }: DrawerContentProps): React
         navigation.navigate(screen, { data: PROFILE_DATA?.risk_score });
       } else if (screen === 'start-your-risk') {
         navigation.navigate(screen, { type: 2 });
+      } else if (screen === 'logout') {
+        _handlelogout();
       } else {
         navigation.navigate(screen);
       }
@@ -254,6 +268,7 @@ export default function DrawerContent({ navigation }: DrawerContentProps): React
           <DrawerItem label={'Settings'} screen={'settings'} icon={'settings'} />
           <DrawerItem label={'FAQ'} screen={'faq'} icon={'faq-icon'} />
           <DrawerItem label={'About Us'} screen={'about-us'} icon={'home'} />
+          <DrawerItem label={'Logout'} screen={'logout'} icon={'logout'} />
         </View>
 
         <View

@@ -5,7 +5,12 @@ import Images from '../../../Assets/Images';
 import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
 
-const FinanceCard: React.FC = () => {
+type FinanceCardProps = {
+  arn: string;
+  aum: string;
+};
+
+const FinanceCard: React.FC<FinanceCardProps> = (props: FinanceCardProps) => {
   return (
     <View>
       <ImageBackground
@@ -57,7 +62,7 @@ const FinanceCard: React.FC = () => {
                 Styles.marginLeft2,
               ]}
             >
-              ARN-19902
+              {props.arn}
             </Text>
           </View>
           <View style={[Styles.rowCenter]}>
@@ -71,7 +76,7 @@ const FinanceCard: React.FC = () => {
                 Styles.marginLeft2,
               ]}
             >
-              AUM: 13.2 Cr
+              AUM: {props.aum}
             </Text>
           </View>
         </View>

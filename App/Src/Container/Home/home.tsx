@@ -229,6 +229,7 @@ const Home: React.FC<HomeRouteProps> = (props: HomeRouteProps) => {
   const [fundData, setFundData] = useState<any>([]);
   const [filteredFundData, setFilteredFundData] = useState<any>([]);
   // const [basketData, setBasketData] = useState<any>([]);
+  const [nudgeCardData, setNudgeCardData] = useState<any>([]);
   const [xirrStatus, setXirrStatus] = useState<boolean>(true);
   const [selectedTab, setSelectedTab] = useState<number>(1);
   const [investedUser, setInvestedUser] = useState<boolean>(false);
@@ -327,6 +328,7 @@ const Home: React.FC<HomeRouteProps> = (props: HomeRouteProps) => {
         setGoalData(response.data.goal_data);
         setFundData(response.data.mutual_funds);
         setFilteredFundData(response.data.mutual_funds);
+        setNudgeCardData(response?.data?.nudge_card);
         // setBasketData(response.data.basket_data);
       }
     } catch (err) {
@@ -375,10 +377,10 @@ const Home: React.FC<HomeRouteProps> = (props: HomeRouteProps) => {
                 onPress={_handleKycStatus}
                 style={[Styles.marginTop8]}
               >
-                {[1].map((_, index) => {
+                {nudgeCardData.map((item: any, index) => {
                   return (
                     <Image
-                      source={Images.carousel_1}
+                      source={{ uri: item?.image }}
                       key={`carousel-item-${index}`}
                       resizeMode="contain"
                       style={[{ width: scaleWidth(360), height: scaleWidth(160) }]}
@@ -511,10 +513,10 @@ const Home: React.FC<HomeRouteProps> = (props: HomeRouteProps) => {
                       <InvestGoalCard
                         id={item.investment_type_id}
                         name={item.name}
-                        invested_number={item.invested_number}
+                        invested_number={item.invested_users}
                         content={item.description}
                         icon={item.icon}
-                        recommended={false}
+                        recommended={item.recommended}
                         type={2}
                         onPress={(item: any) => _handleGoalDetail(item)}
                       />
@@ -658,7 +660,10 @@ const Home: React.FC<HomeRouteProps> = (props: HomeRouteProps) => {
           </LinearGradient>
           <ImportCard isKycUser={investedUser} onPress={_handleKycStatus} />
           <View style={[Styles.marginTop16]}>
-            <FinanceCard />
+            <FinanceCard
+              arn={homeData?.customer_data?.arn_num}
+              aum={homeData?.customer_data?.AUM}
+            />
           </View>
         </ScrollView>
       </View>

@@ -173,8 +173,8 @@ const GoalListing: React.FC = () => {
                         name={item.name}
                         content={item.description}
                         icon={item.icon}
-                        invested_number={'5M'}
-                        recommended={false}
+                        invested_number={item.invested_users}
+                        recommended={item.recommended}
                         type={1}
                         onPress={() => _handleNavigation(item)}
                       />
