@@ -561,7 +561,7 @@ const Home: React.FC<HomeRouteProps> = (props: HomeRouteProps) => {
                 return (
                   <TouchableOpacity
                     activeOpacity={0.8}
-                    onPress={() => navigation.navigate('fund-detail', { data: fundData })}
+                    // onPress={() => navigation.navigate('fund-detail', { data: fundData })}
                   >
                     <View style={[Styles.rowSpace, Styles.alignItemsFlexStart]}>
                       <View style={[Styles.row]}>
