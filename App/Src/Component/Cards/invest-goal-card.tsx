@@ -243,8 +243,8 @@ const InvestGoalCard: React.FC<InvestGoalData> = (props: InvestGoalData) => {
                     Styles.colorOrange,
                   ]}
                 >
-                  {props.content}
-                  {/* 2M people invested here */}
+                  {/* {props.content} */}
+                  people invested here
                 </Text>
               </Text>
             </View>
