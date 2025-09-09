@@ -7,12 +7,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { View, Text, Image, ScrollView, TouchableOpacity, FlatList } from 'react-native';
-import {
-  useNavigation,
-  DrawerActions,
-  CompositeNavigationProp,
-  RouteProp,
-} from '@react-navigation/native';
+import { useNavigation, DrawerActions, CompositeNavigationProp } from '@react-navigation/native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { DrawerNavigationProp } from '@react-navigation/drawer';
@@ -212,15 +207,7 @@ type StackNavProp = StackNavigationProp<RootStackParamList>;
 
 type NavigationType = CompositeNavigationProp<StackNavProp, DrawerNavProp>;
 
-// Define the type for navigation props
-type HomeRouteProp = RouteProp<any, any>; // Adjust according to your navigation setup
-
-// Define the type for component props
-type HomeRouteProps = {
-  route: HomeRouteProp;
-};
-
-const Home: React.FC<HomeRouteProps> = (props: HomeRouteProps) => {
+const Home: React.FC = () => {
   // navigation declaration
   const navigation = useNavigation<NavigationType>();
 
@@ -240,12 +227,6 @@ const Home: React.FC<HomeRouteProps> = (props: HomeRouteProps) => {
     _getBanners();
     console.log(homeData);
   }, []);
-
-  useEffect(() => {
-    if (props.route.params?.invested) {
-      setInvestedUser(props.route.params?.invested);
-    }
-  }, [props.route.params?.invested]);
 
   useEffect(() => {
     console.log('basketData:::: => ', basketData);
@@ -325,6 +306,14 @@ const Home: React.FC<HomeRouteProps> = (props: HomeRouteProps) => {
       if (response.status_code == 200) {
         console.log(basketData);
         setHomeData(response.data);
+        if (
+          response.data.customer_data.kyc_status == 'ACCOUNT_CREATED' ||
+          response.data.customer_data.kyc_status == 'INVESTED'
+        ) {
+          setInvestedUser(true);
+        } else {
+          setInvestedUser(false);
+        }
         setGoalData(response.data.goal_data);
         setFundData(response.data.mutual_funds);
         setFilteredFundData(response.data.mutual_funds);
