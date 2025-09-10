@@ -12,6 +12,7 @@ import { AnimationBubble, HomeDashboardCard } from '../Cards';
 type HomeCardProps = {
   investorName: string;
   dashboardData: any;
+  shortName: string;
   images: any;
   onOpenDrawer: () => void;
 };
@@ -96,7 +97,7 @@ const HomeCard: React.FC<HomeCardProps> = (props: HomeCardProps) => {
                   // Styles.paddingTop2,
                 ]}
               >
-                A
+                {props.shortName}
               </Text>
             </TouchableOpacity>
           </View>
@@ -158,12 +159,12 @@ const HomeCard: React.FC<HomeCardProps> = (props: HomeCardProps) => {
         <View style={[Styles.padding16, Styles.center, { marginTop: -30 }, Styles.marginBottom8]}>
           <HomeDashboardCard
             type={1}
-            currentValue={dashboardData.current_amount}
-            oneDayReturn={dashboardData.one_day_returns_amount}
-            oneDayReturnPercentage={dashboardData.one_day_returns_per}
+            currentValue={dashboardData.current_value}
+            oneDayReturn={dashboardData.one_day_return_amount}
+            oneDayReturnPercentage={dashboardData.one_day_return_percentage}
             investedAmount={dashboardData.invested_amount}
-            returnAmount={dashboardData.returns_amount}
-            returnPercentage={dashboardData.returns_per}
+            returnAmount={dashboardData.returns}
+            returnPercentage={dashboardData.returns_percentage}
             xirrStatus={xirrStatus}
             onClick={_handleXirr}
           />

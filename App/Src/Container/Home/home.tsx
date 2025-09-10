@@ -26,14 +26,14 @@ import { HomeCard } from '../../Component/Others';
 import { _getKYCStatus } from '../../../Helper';
 import { Service } from '../../../Service';
 
-const DASHBOARD = {
-  current_amount: '10.32 Cr',
-  invested_amount: '9.80 Cr',
-  returns_amount: '5.10 L',
-  returns_per: '1.6%',
-  one_day_returns_amount: '5,930.50',
-  one_day_returns_per: '0.6%',
-};
+// const DASHBOARD = {
+//   current_amount: 100000,
+//   invested_amount: 98000000,
+//   returns_amount: 510000,
+//   returns_per: '1.6%',
+//   one_day_returns_amount: 5930.95,
+//   one_day_returns_per: '0.6%',
+// };
 
 const TAB_DATA = [
   {
@@ -215,6 +215,7 @@ const Home: React.FC = () => {
   const [goalData, setGoalData] = useState<any>([]);
   const [fundData, setFundData] = useState<any>([]);
   const [filteredFundData, setFilteredFundData] = useState<any>([]);
+  const [dashboardData, setDashboardData] = useState<any>({});
   // const [basketData, setBasketData] = useState<any>([]);
   const [nudgeCardData, setNudgeCardData] = useState<any>([]);
   const [xirrStatus, setXirrStatus] = useState<boolean>(true);
@@ -305,7 +306,8 @@ const Home: React.FC = () => {
       console.log(api, 'response ::=>', JSON.stringify(response));
       if (response.status_code == 200) {
         console.log(basketData);
-        setHomeData(response.data);
+        setHomeData(response?.data);
+        setDashboardData(response?.data?.portfolio_data);
         if (
           response.data.customer_data.kyc_status == 'ACCOUNT_CREATED' ||
           response.data.customer_data.kyc_status == 'INVESTED'
@@ -317,6 +319,7 @@ const Home: React.FC = () => {
         setGoalData(response.data.goal_data);
         setFundData(response.data.mutual_funds);
         setFilteredFundData(response.data.mutual_funds);
+
         setNudgeCardData(response?.data?.nudge_card);
         // setBasketData(response.data.basket_data);
       }
@@ -354,7 +357,8 @@ const Home: React.FC = () => {
         >
           <HomeCard
             investorName={homeData?.home_customer_name}
-            dashboardData={DASHBOARD}
+            shortName={homeData?.customer_data?.short_name}
+            dashboardData={dashboardData}
             images={homeData?.amc_images}
             onOpenDrawer={_handleDrawer}
           />
