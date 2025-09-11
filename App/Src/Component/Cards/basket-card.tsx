@@ -125,7 +125,7 @@ const BasketCard: React.FC<BasketCardProps> = (props: BasketCardProps) => {
           </View>
         )}
         <View style={[Styles.rowCenter, Styles.marginBottom12]}>
-          <Image source={props.image} style={[Styles.HeightWidth44]} />
+          <Image source={{ uri: props.image }} style={[Styles.HeightWidth44]} />
           <View>
             <Text
               style={[

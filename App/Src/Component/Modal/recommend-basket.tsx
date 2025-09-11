@@ -19,6 +19,7 @@ import { scaleWidth } from '../../../Helper/responsive';
 type RecommendedBasketModal = {
   show: boolean;
   type: number;
+  basketData: any;
   onSkip: () => void;
   onView: () => void;
   onRetake: () => void;
@@ -58,6 +59,7 @@ const RecommendedBasket: React.FC<RecommendedBasketModal> = (props: RecommendedB
         {props.type == 1 ? (
           <View style={[Styles.flexOne, Styles.alignItemsCenter, Styles.justifyFlexEnd]}>
             <RecommendedBasketCard
+              basketData={props.basketData}
               onSkip={() => props.onSkip()}
               onViewBasket={() => props.onView()}
             />

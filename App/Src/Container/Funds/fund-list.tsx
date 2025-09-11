@@ -3,7 +3,6 @@ import { View, Text, TouchableOpacity, FlatList } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { COLORS, Styles } from '../../../Theme';
 import { Statusbar } from '../../Component/StatusBar';
-import Images from '../../../Assets/Images';
 import { ScrollView } from 'react-native';
 import { CustomNavBar } from '../../Component/Header';
 import { Tabs } from '../../Component/Tabs';
@@ -42,100 +41,100 @@ const TABS = [
   },
 ];
 
-const FUND_LIST = [
-  {
-    id: 1,
-    name: 'Aditya Birla Sun Life PSU Equity Fund',
-    image: Images.fund_1,
-    returns_percentage: '36.44%',
-    min_sip: '500',
-    rating: '5',
-    recommended: true,
-    properties: [
-      {
-        id: 1,
-        name: 'Equity',
-      },
-      {
-        id: 2,
-        name: 'Small cap',
-      },
-      {
-        id: 3,
-        name: 'Aggressive',
-      },
-    ],
-  },
-  {
-    id: 2,
-    name: 'HDFC Flexi Cap Direct Plan Growth',
-    image: Images.fund_3,
-    returns_percentage: '30.33%',
-    min_sip: '500',
-    rating: '5',
-    recommended: false,
-    properties: [
-      {
-        id: 1,
-        name: 'Equity',
-      },
-      {
-        id: 2,
-        name: 'Flexi cap',
-      },
-      {
-        id: 3,
-        name: 'Moderate',
-      },
-    ],
-  },
-  {
-    id: 3,
-    name: 'Franklin India Opportunities Direct Fund Grow',
-    image: Images.fund_3,
-    returns_percentage: '30.33%',
-    min_sip: '500',
-    rating: '5',
-    recommended: false,
-    properties: [
-      {
-        id: 1,
-        name: 'Equity',
-      },
-      {
-        id: 2,
-        name: 'Flexi cap',
-      },
-      {
-        id: 3,
-        name: 'Balanced',
-      },
-    ],
-  },
-  {
-    id: 4,
-    name: 'Parag Parikh Flexi Cap Fund Direct Growth',
-    image: Images.fund_2,
-    returns_percentage: '36.89%',
-    min_sip: '500',
-    rating: '5',
-    recommended: false,
-    properties: [
-      {
-        id: 1,
-        name: 'Equity',
-      },
-      {
-        id: 2,
-        name: 'Flexi cap',
-      },
-      {
-        id: 3,
-        name: 'Balanced',
-      },
-    ],
-  },
-];
+// const FUND_LIST = [
+//   {
+//     id: 1,
+//     name: 'Aditya Birla Sun Life PSU Equity Fund',
+//     image: Images.fund_1,
+//     returns_percentage: '36.44%',
+//     min_sip: '500',
+//     rating: '5',
+//     recommended: true,
+//     properties: [
+//       {
+//         id: 1,
+//         name: 'Equity',
+//       },
+//       {
+//         id: 2,
+//         name: 'Small cap',
+//       },
+//       {
+//         id: 3,
+//         name: 'Aggressive',
+//       },
+//     ],
+//   },
+//   {
+//     id: 2,
+//     name: 'HDFC Flexi Cap Direct Plan Growth',
+//     image: Images.fund_3,
+//     returns_percentage: '30.33%',
+//     min_sip: '500',
+//     rating: '5',
+//     recommended: false,
+//     properties: [
+//       {
+//         id: 1,
+//         name: 'Equity',
+//       },
+//       {
+//         id: 2,
+//         name: 'Flexi cap',
+//       },
+//       {
+//         id: 3,
+//         name: 'Moderate',
+//       },
+//     ],
+//   },
+//   {
+//     id: 3,
+//     name: 'Franklin India Opportunities Direct Fund Grow',
+//     image: Images.fund_3,
+//     returns_percentage: '30.33%',
+//     min_sip: '500',
+//     rating: '5',
+//     recommended: false,
+//     properties: [
+//       {
+//         id: 1,
+//         name: 'Equity',
+//       },
+//       {
+//         id: 2,
+//         name: 'Flexi cap',
+//       },
+//       {
+//         id: 3,
+//         name: 'Balanced',
+//       },
+//     ],
+//   },
+//   {
+//     id: 4,
+//     name: 'Parag Parikh Flexi Cap Fund Direct Growth',
+//     image: Images.fund_2,
+//     returns_percentage: '36.89%',
+//     min_sip: '500',
+//     rating: '5',
+//     recommended: false,
+//     properties: [
+//       {
+//         id: 1,
+//         name: 'Equity',
+//       },
+//       {
+//         id: 2,
+//         name: 'Flexi cap',
+//       },
+//       {
+//         id: 3,
+//         name: 'Balanced',
+//       },
+//     ],
+//   },
+// ];
 
 const FILTER_DATA = [
   {
@@ -215,9 +214,11 @@ const FundList: React.FC = () => {
   const [selectedTab, setSelectedTab] = useState<number>(1);
   // const [filterData, setFilterData] = useState<any>([]);
   const [filterModal, setFilterModal] = useState<boolean>(false);
+  const [fundList, setFundList] = useState<any>([]);
 
   useEffect(() => {
     _getFilters();
+    _getFundList();
   }, []);
 
   // Function - handle Tabs
@@ -258,19 +259,26 @@ const FundList: React.FC = () => {
   // API Function - getBasketList
   async function _getFundList() {
     const get = false;
-    const api = 'mf/search';
+    const api = 'mf/list';
     const token = null;
     const params = {
       page_num: 1,
-      page_size: 10,
+      sort_by: 2,
+      amc: ['HDFC Mutual Fund', 'SBI Mutual Fund'],
+      risk: ['Low', 'Moderate'],
+      sub_category: 'Equity',
+      scheme_name: null,
+      mf_collection: 'Popularity',
+      fund_option: true,
+      rating: 4,
     };
     try {
       const response = await Service(get, api, params, token);
       console.log(api, '==>', JSON.stringify(response), JSON.stringify(params));
       if (response.status_code == 200) {
-        // setBasketList(response.data);
+        setFundList(response?.data?.data);
       } else {
-        // setBasketList([]);
+        setFundList([]);
       }
       // setScreenLoader(false);
     } catch (err) {
@@ -358,7 +366,7 @@ const FundList: React.FC = () => {
         </View>
         <View style={[]}>
           <FlatList
-            data={FUND_LIST}
+            data={fundList}
             bounces={false}
             overScrollMode="never"
             keyboardShouldPersistTaps="always"
