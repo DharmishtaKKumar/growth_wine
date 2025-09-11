@@ -5,7 +5,7 @@
  * Version : v1.1
  */
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { View, ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StackNavigationProp } from '@react-navigation/stack';
@@ -18,6 +18,8 @@ import { CustomNavBar } from '../../Component/Header';
 import { BasketCard } from '../../Component/Cards';
 import Images from '../../../Assets/Images';
 import { Statusbar } from '../../Component/StatusBar';
+import { Service } from '../../../Service';
+import { ScreenLoader } from '../../Component/Others';
 
 // define types
 type RootStackParamList = {
@@ -156,12 +158,41 @@ const BasketList: React.FC = () => {
   const navigation = useNavigation<NavigationType>();
 
   // useState variable
-  // const [data, setData] = useState(BASKET_LIST);
+  // const [basketList, setBasketList] = useState([]);
+  const [screenLoader, setScreenLoader] = useState<boolean>(true);
+
+  useEffect(() => {
+    _getBasketList();
+  }, []);
 
   // Function - handle view basket
   const _handleViewBasket = (item: any) => {
     navigation.navigate('basket-detail', { data: item });
   };
+
+  // API Function - getBasketList
+  async function _getBasketList() {
+    const get = false;
+    const api = 'goal/list-basket';
+    const token = null;
+    const params = {
+      page_num: 1,
+      page_size: 10,
+    };
+    try {
+      const response = await Service(get, api, params, token);
+      console.log(api, '==>', JSON.stringify(response), JSON.stringify(params));
+      if (response.status_code == 200) {
+        // setBasketList(response.data);
+      } else {
+        // setBasketList([]);
+      }
+      setScreenLoader(false);
+    } catch (err) {
+      console.log('Something went wrong while fetching data', err);
+      setScreenLoader(false);
+    }
+  }
 
   return (
     <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorDark]} edges={['top']}>
@@ -176,40 +207,47 @@ const BasketList: React.FC = () => {
           contentContainerStyle={[Styles.flexGrowOne]}
         >
           <CustomNavBar type={1} navigationEnabled={false} title="Invest in Baskets" />
-          {/* <BasketCard /> */}
-          <FlatList
-            data={BASKET_LIST}
-            bounces={false}
-            overScrollMode="never"
-            keyboardShouldPersistTaps="always"
-            showsVerticalScrollIndicator={false}
-            keyExtractor={(item, index) => `key-${index}`}
-            contentContainerStyle={[Styles.marginBottom16]}
-            renderItem={({ item, index }) => {
-              return (
-                <View style={[]}>
-                  <BasketCard
-                    index={index}
-                    name={item.name}
-                    image={item.image}
-                    description={item.description}
-                    showTag={item.is_flag}
-                    flag={item.flag}
-                    flagImage={item.flag_image}
-                    returnPercentage={item.returns_percentage}
-                    returnYear={item.return_year}
-                    chipData={item.properties}
-                    // bgColor={item.background_color}
-                    // borderColor={item.border_color}
-                    flagColor={item.flag_color}
-                    flagShadow={item.flag_shadow_color}
-                    flagTextColor={item.flag_text_color}
-                    onPress={() => _handleViewBasket(item)}
-                  />
-                </View>
-              );
-            }}
-          />
+
+          {screenLoader == true ? (
+            <ScreenLoader type={2} />
+          ) : (
+            <>
+              {/* <BasketCard /> */}
+              <FlatList
+                data={BASKET_LIST}
+                bounces={false}
+                overScrollMode="never"
+                keyboardShouldPersistTaps="always"
+                showsVerticalScrollIndicator={false}
+                keyExtractor={(item, index) => `key-${index}`}
+                contentContainerStyle={[Styles.marginBottom16]}
+                renderItem={({ item, index }) => {
+                  return (
+                    <View style={[]}>
+                      <BasketCard
+                        index={index}
+                        name={item.name}
+                        image={item.image}
+                        description={item.description}
+                        showTag={item.is_flag}
+                        flag={item.flag}
+                        flagImage={item.flag_image}
+                        returnPercentage={item.returns_percentage}
+                        returnYear={item.return_year}
+                        chipData={item.properties}
+                        // bgColor={item.background_color}
+                        // borderColor={item.border_color}
+                        flagColor={item.flag_color}
+                        flagShadow={item.flag_shadow_color}
+                        flagTextColor={item.flag_text_color}
+                        onPress={() => _handleViewBasket(item)}
+                      />
+                    </View>
+                  );
+                }}
+              />
+            </>
+          )}
         </ScrollView>
       </View>
     </SafeAreaView>

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { View, Text, TouchableOpacity, FlatList } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { COLORS, Styles } from '../../../Theme';
@@ -13,6 +13,7 @@ import { FundCard } from '../../Component/Cards';
 import { FundFilterModal } from '../../Component/Modal';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { useNavigation } from '@react-navigation/native';
+import { Service } from '../../../Service';
 
 // define types
 type RootStackParamList = {
@@ -212,7 +213,12 @@ const FundList: React.FC = () => {
   const navigation = useNavigation<NavigationType>();
   // useState variables
   const [selectedTab, setSelectedTab] = useState<number>(1);
+  // const [filterData, setFilterData] = useState<any>([]);
   const [filterModal, setFilterModal] = useState<boolean>(false);
+
+  useEffect(() => {
+    _getFilters();
+  }, []);
 
   // Function - handle Tabs
   const _handleTabs = (id: number) => {
@@ -227,6 +233,51 @@ const FundList: React.FC = () => {
   const _handleViewDetail = (data: any) => {
     navigation.navigate('fund-detail', { data: data });
   };
+
+  // API - get fund filters
+  async function _getFilters() {
+    const get = true;
+    const api = 'mf/filters';
+    const token = null;
+    const params = null;
+    try {
+      const response = await Service(get, api, params, token);
+      console.log(api, '==>', JSON.stringify(response), JSON.stringify(params));
+      if (response.status_code == 200) {
+        // setBasketList(response.data);
+      } else {
+        // setBasketList([]);
+      }
+      // setScreenLoader(false);
+    } catch (err) {
+      console.log('Something went wrong while fetching data', err);
+      // setScreenLoader(false);
+    }
+  }
+
+  // API Function - getBasketList
+  async function _getFundList() {
+    const get = false;
+    const api = 'mf/search';
+    const token = null;
+    const params = {
+      page_num: 1,
+      page_size: 10,
+    };
+    try {
+      const response = await Service(get, api, params, token);
+      console.log(api, '==>', JSON.stringify(response), JSON.stringify(params));
+      if (response.status_code == 200) {
+        // setBasketList(response.data);
+      } else {
+        // setBasketList([]);
+      }
+      // setScreenLoader(false);
+    } catch (err) {
+      console.log('Something went wrong while fetching data', err);
+      // setScreenLoader(false);
+    }
+  }
 
   return (
     <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]} edges={['top']}>

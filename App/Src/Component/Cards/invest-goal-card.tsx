@@ -100,7 +100,8 @@ const InvestGoalCard: React.FC<InvestGoalData> = (props: InvestGoalData) => {
                 ]}
                 numberOfLines={1}
               >
-                {props.invested_number}{' '}
+                {/* {props.invested_number}{' '} */}
+                2M{' '}
                 <Text
                   style={[
                     Styles.fontSize9,
@@ -109,12 +110,11 @@ const InvestGoalCard: React.FC<InvestGoalData> = (props: InvestGoalData) => {
                     Styles.colorPrimary,
                   ]}
                 >
-                  {props.content}
-                  {/* 2M people invested here */}
+                  {/* {props.content} */}
+                  people invested here
                 </Text>
               </Text>
             </View>
-
             <Image
               source={{ uri: props.icon }}
               style={[
@@ -244,7 +244,7 @@ const InvestGoalCard: React.FC<InvestGoalData> = (props: InvestGoalData) => {
                   ]}
                 >
                   {/* {props.content} */}
-                  people invested here
+                  {props.invested_number == '1' ? 'person invested here' : 'people invested here'}
                 </Text>
               </Text>
             </View>

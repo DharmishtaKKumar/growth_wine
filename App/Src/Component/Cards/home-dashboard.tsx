@@ -3,14 +3,15 @@ import React from 'react';
 import { COLORS, Styles } from '../../../Theme';
 import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
+import { _formatAmount, _formatToRupees } from '../../../Helper';
 
 type HomeDashboardProp = {
   type: number;
-  currentValue: string;
-  oneDayReturn: string;
+  currentValue: number;
+  oneDayReturn: number;
   oneDayReturnPercentage: string;
-  investedAmount: string;
-  returnAmount: string;
+  investedAmount: number;
+  returnAmount: number;
   returnPercentage: string;
   xirrStatus: boolean;
   onClick?: () => void;
@@ -59,7 +60,7 @@ const HomeDashboardCard: React.FC<HomeDashboardProp> = (props: HomeDashboardProp
             ]}
           >
             <Text style={[Styles.interSemiBold]}>₹</Text>
-            {props.currentValue}
+            {_formatAmount(props.currentValue ?? 0)}
           </Text>
           <View
             style={[
@@ -93,7 +94,7 @@ const HomeDashboardCard: React.FC<HomeDashboardProp> = (props: HomeDashboardProp
                 ]}
               >
                 <Text style={[Styles.interMedium]}>₹</Text>
-                {props.oneDayReturn}
+                {_formatToRupees(props.oneDayReturn)}
               </Text>
               <Icon
                 name={'graph-up'}
@@ -139,7 +140,7 @@ const HomeDashboardCard: React.FC<HomeDashboardProp> = (props: HomeDashboardProp
             ]}
           >
             <Text style={[Styles.interMedium]}>₹</Text>
-            {props.investedAmount}
+            {_formatAmount(props.investedAmount ?? 0)}
           </Text>
         </View>
         <View style={[Styles.alignItemsCenter]}>
@@ -163,7 +164,7 @@ const HomeDashboardCard: React.FC<HomeDashboardProp> = (props: HomeDashboardProp
             ]}
           >
             <Text style={[Styles.interMedium]}>₹</Text>
-            {props.returnAmount}
+            {_formatAmount(props.returnAmount ?? 0)}
           </Text>
         </View>
         <View style={[Styles.alignItemsCenter]}>
