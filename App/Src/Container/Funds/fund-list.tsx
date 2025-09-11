@@ -136,83 +136,83 @@ const TABS = [
 //   },
 // ];
 
-const FILTER_DATA = [
-  {
-    id: 1,
-    name: 'AMC',
-    filterType: 'checkbox',
-    filters: [
-      { id: 1, name: 'Axis Mutual fund' },
-      { id: 2, name: 'Bajaj Finserv Mutual Fund' },
-      { id: 3, name: 'Baroda Mutual Fund' },
-      { id: 4, name: 'HDFC Mutual Fund' },
-      { id: 5, name: 'Bank of India Mutual Fund' },
-      { id: 6, name: 'Axis Mutual fund' },
-      { id: 7, name: 'Bajaj Finserv Mutual Fund' },
-      { id: 8, name: 'Baroda Mutual Fund' },
-      { id: 9, name: 'HDFC Mutual Fund' },
-      { id: 10, name: 'Bank of India Mutual Fund' },
-      { id: 11, name: 'Axis Mutual fund' },
-      { id: 12, name: 'Bajaj Finserv Mutual Fund' },
-      { id: 13, name: 'Baroda Mutual Fund' },
-      { id: 14, name: 'HDFC Mutual Fund' },
-      { id: 15, name: 'Bank of India Mutual Fund' },
-    ],
-  },
-  {
-    id: 2,
-    name: 'Sub category',
-    filterType: 'radio',
-    filters: [
-      { id: 1, name: 'Index funds' },
-      { id: 2, name: 'Large cap' },
-      { id: 3, name: 'Mid cap' },
-      { id: 4, name: 'Small cap' },
-      { id: 5, name: 'Flexi cap' },
-    ],
-  },
-  {
-    id: 3,
-    name: 'Risk',
-    filterType: 'radio',
-    filters: [
-      { id: 1, name: 'Low' },
-      { id: 2, name: 'Balanced' },
-      { id: 3, name: 'Moderate' },
-      { id: 4, name: 'Aggressive' },
-      { id: 5, name: 'Very Aggressive' },
-    ],
-  },
-  {
-    id: 4,
-    name: 'Sort by',
-    filterType: 'radio',
-    filters: [
-      { id: 1, name: 'Popularity' },
-      { id: 2, name: 'Ratings - Low to High' },
-      { id: 3, name: '3Y Returns - High to Low' },
-      { id: 4, name: '3Y Returns - Low to High' },
-    ],
-  },
-  {
-    id: 5,
-    name: 'Ratings',
-    filterType: 'radio',
-    filters: [
-      { id: 1, name: '4' },
-      { id: 2, name: '4' },
-      { id: 3, name: '3' },
-      { id: 4, name: '2' },
-      { id: 5, name: '1' },
-    ],
-  },
-];
+// const FILTER_DATA = [
+//   {
+//     id: 1,
+//     name: 'AMC',
+//     filterType: 'checkbox',
+//     filters: [
+//       { id: 1, name: 'Axis Mutual fund' },
+//       { id: 2, name: 'Bajaj Finserv Mutual Fund' },
+//       { id: 3, name: 'Baroda Mutual Fund' },
+//       { id: 4, name: 'HDFC Mutual Fund' },
+//       { id: 5, name: 'Bank of India Mutual Fund' },
+//       { id: 6, name: 'Axis Mutual fund' },
+//       { id: 7, name: 'Bajaj Finserv Mutual Fund' },
+//       { id: 8, name: 'Baroda Mutual Fund' },
+//       { id: 9, name: 'HDFC Mutual Fund' },
+//       { id: 10, name: 'Bank of India Mutual Fund' },
+//       { id: 11, name: 'Axis Mutual fund' },
+//       { id: 12, name: 'Bajaj Finserv Mutual Fund' },
+//       { id: 13, name: 'Baroda Mutual Fund' },
+//       { id: 14, name: 'HDFC Mutual Fund' },
+//       { id: 15, name: 'Bank of India Mutual Fund' },
+//     ],
+//   },
+//   {
+//     id: 2,
+//     name: 'Sub category',
+//     filterType: 'radio',
+//     filters: [
+//       { id: 1, name: 'Index funds' },
+//       { id: 2, name: 'Large cap' },
+//       { id: 3, name: 'Mid cap' },
+//       { id: 4, name: 'Small cap' },
+//       { id: 5, name: 'Flexi cap' },
+//     ],
+//   },
+//   {
+//     id: 3,
+//     name: 'Risk',
+//     filterType: 'radio',
+//     filters: [
+//       { id: 1, name: 'Low' },
+//       { id: 2, name: 'Balanced' },
+//       { id: 3, name: 'Moderate' },
+//       { id: 4, name: 'Aggressive' },
+//       { id: 5, name: 'Very Aggressive' },
+//     ],
+//   },
+//   {
+//     id: 4,
+//     name: 'Sort by',
+//     filterType: 'radio',
+//     filters: [
+//       { id: 1, name: 'Popularity' },
+//       { id: 2, name: 'Ratings - Low to High' },
+//       { id: 3, name: '3Y Returns - High to Low' },
+//       { id: 4, name: '3Y Returns - Low to High' },
+//     ],
+//   },
+//   {
+//     id: 5,
+//     name: 'Ratings',
+//     filterType: 'radio',
+//     filters: [
+//       { id: 1, name: '4' },
+//       { id: 2, name: '4' },
+//       { id: 3, name: '3' },
+//       { id: 4, name: '2' },
+//       { id: 5, name: '1' },
+//     ],
+//   },
+// ];
 
 const FundList: React.FC = () => {
   const navigation = useNavigation<NavigationType>();
   // useState variables
   const [selectedTab, setSelectedTab] = useState<number>(1);
-  // const [filterData, setFilterData] = useState<any>([]);
+  const [filterData, setFilterData] = useState<any>([]);
   const [filterModal, setFilterModal] = useState<boolean>(false);
   const [fundList, setFundList] = useState<any>([]);
 
@@ -243,11 +243,27 @@ const FundList: React.FC = () => {
     const params = null;
     try {
       const response = await Service(get, api, params, token);
-      console.log(api, '==>', JSON.stringify(response), JSON.stringify(params));
+      console.log(api, '==>', JSON.stringify(response));
+      const result = Object.keys(response?.data).map((key, index) => {
+        const formattedName = key
+          .replace(/_/g, ' ')
+          .replace(/\w\S*/g, (word) => word.charAt(0).toUpperCase() + word.substr(1).toLowerCase());
+        return {
+          id: index + 1,
+          name: formattedName,
+          filterType: 'checkbox',
+          filters: response?.data[key]?.map((item) => ({
+            label: item.label,
+            value: item.value,
+          })),
+        };
+      });
       if (response.status_code == 200) {
         // setBasketList(response.data);
+        console.log('result formatted filters::::', JSON.stringify(result));
+        setFilterData(result);
       } else {
-        // setBasketList([]);
+        setFilterData([]);
       }
       // setScreenLoader(false);
     } catch (err) {
@@ -385,7 +401,7 @@ const FundList: React.FC = () => {
       </ScrollView>
       <FundFilterModal
         show={filterModal}
-        data={FILTER_DATA}
+        data={filterData}
         onClose={() => setFilterModal(false)}
         onPress={() => setFilterModal(false)}
       />

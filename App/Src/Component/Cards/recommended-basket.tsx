@@ -136,12 +136,12 @@ const RecommendedBasketCard: React.FC<RecommendedBasketProps> = (props: Recommen
         contentContainerStyle={[Styles.marginBottom16]}
         renderItem={({ item, index }) => {
           return (
-            <View style={[]}>
+            <View style={[Styles.Width328, Styles.marginRight8]}>
               <BasketCard
                 index={index}
                 name={item.title}
-                image={item.image} // image required
-                description={item.description} // description needed
+                image={item.basket_image}
+                description={item.basket_description}
                 showTag={item.is_flag}
                 flag={item.flag} // flag type specific required
                 flagImage={item.flag_image} // pending

@@ -108,20 +108,20 @@ const FUNDS = [
   },
 ];
 
-const CHIP_DATA = [
-  {
-    id: 1,
-    name: 'Tax saver',
-  },
-  {
-    id: 2,
-    name: 'Steady Returns',
-  },
-  {
-    id: 3,
-    name: 'Long Term',
-  },
-];
+// const CHIP_DATA = [
+//   {
+//     id: 1,
+//     name: 'Tax saver',
+//   },
+//   {
+//     id: 2,
+//     name: 'Steady Returns',
+//   },
+//   {
+//     id: 3,
+//     name: 'Long Term',
+//   },
+// ];
 
 // const BasketData = [
 //   {
@@ -437,9 +437,9 @@ const Home: React.FC = () => {
                           navigation.navigate('basket-detail', { data: item });
                         }}
                         index={index}
-                        name={item.basket__name}
+                        name={item.basket_name}
                         image={item.basket_image}
-                        chipData={CHIP_DATA}
+                        chipData={item.suitable_for}
                         showTag={item.is_flag}
                         description={item.basket_description}
                         returnPercentage={item.basket_returns}

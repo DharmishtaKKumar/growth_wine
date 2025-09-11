@@ -84,10 +84,23 @@ const FundCard: React.FC<FundCardProps> = (props: FundCardProps) => {
         <View style={[Styles.marginHorizontal16]}>
           <View style={[Styles.rowSpaceCenter]}>
             <View style={[Styles.rowCenter]}>
-              <Image
-                source={{ uri: data.logo }}
-                style={[Styles.HeightWidth38, Styles.marginRight8]}
-              />
+              <View
+                style={[
+                  Styles.center,
+                  Styles.HeightWidth40,
+                  Styles.backgroundColorWhite,
+                  Styles.borderRadius8,
+                  Styles.borderColorFundGrey,
+                  Styles.borderWidth05,
+                  Styles.marginRight8,
+                ]}
+              >
+                <Image
+                  source={{ uri: data.logo }}
+                  style={[Styles.HeightWidth28, Styles.resizeModeContain]}
+                />
+              </View>
+
               <Text
                 style={[
                   Styles.poppinsMedium,
@@ -98,7 +111,7 @@ const FundCard: React.FC<FundCardProps> = (props: FundCardProps) => {
                 ]}
                 numberOfLines={2}
               >
-                {data.scheme_name}
+                {data.scheme_name}mj
               </Text>
             </View>
             <View style={[Styles.alignItemsFlexEnd]}>
