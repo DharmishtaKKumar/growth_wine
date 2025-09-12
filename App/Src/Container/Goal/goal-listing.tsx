@@ -75,6 +75,7 @@ const GoalListing: React.FC = () => {
     setShowCustomModal(false);
   };
 
+  // API - get goal detail for custom goal
   async function _goalDetail(investment_type_id: number, name: string) {
     try {
       const params = {

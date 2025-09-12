@@ -79,14 +79,13 @@ const FundFilterModal: React.FC<FundFilterProps> = (props: FundFilterProps) => {
   };
   // Map filter group id -> API key
   const filterKeyMap: Record<number, string> = {
-    1: 'sub_category',
-    2: 'amc',
-    3: 'sort_by',
-    4: 'risk',
-    5: 'scheme_name', // "avail_to_invest" depending on API
-    6: 'rating', //  "returns_range"
-    7: 'mf_collection',
-    8: 'fund_option',
+    1: 'sub_category', // Asset Categories
+    2: 'amc', // Amc
+    3: 'sort_by', // Sort By
+    4: 'risk', // Risk
+    5: 'fund_option', // Fund Options
+    6: 'rating', // Rating
+    7: 'mf_collection', // Collections
   };
 
   // Function - convert selectedFilters into API format
@@ -100,11 +99,11 @@ const FundFilterModal: React.FC<FundFilterProps> = (props: FundFilterProps) => {
       const apiKey = filterKeyMap[Number(groupId)];
       if (!apiKey) return;
 
-      // multiple selections -> array
-      if (group.filterType === 'checkbox' && values.length > 1) {
+      if (group.filterType === 'checkbox') {
+        // array format for checkbox
         payload[apiKey] = values;
       } else {
-        // single selection -> scalar
+        // single scalar value for radio btn
         payload[apiKey] = values[0];
       }
     });
@@ -115,15 +114,8 @@ const FundFilterModal: React.FC<FundFilterProps> = (props: FundFilterProps) => {
   // inside _handleApply
   const _handleApply = () => {
     const transformed = _transformFilters(selectedFilters, data);
-    console.log('Payload:', transformed);
-    props.onPress(transformed);
+    props.onPress(transformed); // ✅ sends to FundList
   };
-
-  // Function - handle apply
-  // const _handleApply = () => {
-  //   console.log("Selected Filters:", JSON.stringify(selectedFilters));
-  //   props.onPress();
-  // };
 
   const _renderFilterItem = ({ item }: { item: any }) => {
     const groupId = activeTab.id;

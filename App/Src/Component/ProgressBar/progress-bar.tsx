@@ -62,9 +62,10 @@ const mapValue = (input: number): number => {
 };
 
 const generateHeights = (): number[] => {
-  const left = Array(40).fill(40);
+  const sideCount = Math.floor((TOTAL_BARS - 8) / 2); // 35 each side
+  const left = Array(sideCount).fill(40);
   const center = [50, 60, 70, 60, 50];
-  const right = Array(40).fill(40);
+  const right = Array(sideCount).fill(40);
   return [...left, ...center, ...right];
 };
 
@@ -101,16 +102,24 @@ const AnimatedPyramidBarGraph: React.FC<AnimatedPyramidBarGraphProps> = ({ targe
 
   return (
     <View style={[Styles.alignItemsCenter]}>
-      <View style={[Styles.Height50]}>
+      <View style={[Styles.alignItemsCenter]}>
         {isDone && (
           <Text
-            style={[Styles.fontSize40, Styles.poppinsBold, Styles.lineHeight56, Styles.colorWhite]}
+            style={[
+              Styles.fontSize40,
+              Styles.poppinsBold,
+              Styles.lineHeight56,
+              Styles.colorWhite,
+              Styles.marginRight18,
+            ]}
           >
             {targetValue}
           </Text>
         )}
       </View>
-      <View style={[Styles.row, Styles.justifyCenter, Styles.FullWidth, Styles.alignItemsFlexEnd]}>
+
+      {/* Graph container */}
+      <View style={[Styles.row, Styles.justifyCenter, Styles.alignItemsFlexEnd]}>
         {barHeights.map((height, index) => (
           <View
             key={index}

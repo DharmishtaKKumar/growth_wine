@@ -4,6 +4,7 @@ import { COLORS, Styles } from '../../../Theme';
 import Images from '../../../Assets/Images';
 import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
+import { _formatAmount, _formatToRupees } from '../../../Helper';
 
 type FundCardProps = {
   data: any;
@@ -111,7 +112,7 @@ const FundCard: React.FC<FundCardProps> = (props: FundCardProps) => {
                 ]}
                 numberOfLines={2}
               >
-                {data.scheme_name}mj
+                {data.scheme_name}
               </Text>
             </View>
             <View style={[Styles.alignItemsFlexEnd]}>
@@ -185,7 +186,7 @@ const FundCard: React.FC<FundCardProps> = (props: FundCardProps) => {
                 ]}
               >
                 <Text style={[Styles.interSemiBold]}>₹</Text>
-                {data.min_invest_sip}
+                {_formatToRupees(data.min_invest_sip)}
               </Text>
               <Text
                 style={[

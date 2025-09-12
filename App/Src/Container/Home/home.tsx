@@ -23,8 +23,10 @@ import { Tabs } from '../../Component/Tabs';
 import { Statusbar } from '../../Component/StatusBar';
 import StackCarousel from '../../Component/Plugins/Carousel/stack-carousel';
 import { HomeCard } from '../../Component/Others';
-import { _getKYCStatus } from '../../../Helper';
+import { _getGoalDetail, _getKYCStatus, _handleGoalNavigation } from '../../../Helper';
 import { Service } from '../../../Service';
+import Toast from 'react-native-toast-message';
+import { CreateGoal } from '../../Component/Modal';
 
 // const DASHBOARD = {
 //   current_amount: 100000,
@@ -222,6 +224,9 @@ const Home: React.FC = () => {
   const [xirrStatus, setXirrStatus] = useState<boolean>(true);
   const [selectedTab, setSelectedTab] = useState<number>(1);
   const [investedUser, setInvestedUser] = useState<boolean>(false);
+  const [goalId, setGoalId] = useState<number>(0);
+  const [showCustomModal, setShowCustomModal] = useState<boolean>(false);
+  const [customGoalName, setCustomGoalName] = useState<string>('');
 
   useEffect(() => {
     _getKYCStatus();
@@ -289,10 +294,53 @@ const Home: React.FC = () => {
     navigation.navigate('goal-detail', { data: goal_data });
   };
 
+  // Function - handle navigation
+  async function _handleNavigation(item: any) {
+    const navigation_goal = await _handleGoalNavigation(item.short_name);
+    console.log('short name is::::', navigation_goal);
+    if (item.short_name === 'Custom') {
+      setGoalId(item.investment_type_id);
+      setShowCustomModal(true);
+    } else if (navigation_goal != null) {
+      navigation.navigate(navigation_goal, { goal_type_id: item.investment_type_id });
+    }
+  }
+
+  // Function - handle continue
+  const _handleContinue = (goal: string) => {
+    setShowCustomModal(false);
+    _goalDetail(goalId, goal);
+  };
+
+  // Function - handle close modal
+  const _handleClose = () => {
+    setShowCustomModal(false);
+  };
   // Function - handle import/kyc status
   const _handleKycStatus = () => {
     navigation.navigate('complete-kyc');
   };
+
+  // API - get goal detail for custom goal
+  async function _goalDetail(investment_type_id: number, name: string) {
+    try {
+      const params = {
+        investment_type_id: investment_type_id,
+        is_invested: false,
+        custom_goal_name: name,
+      };
+      const response = await _getGoalDetail(params);
+      // console.log('response :: ', JSON.stringify(response), params);
+      if (response.status_code == 200) {
+        setShowCustomModal(false);
+        navigation.navigate('custom-goal', { goal_name: name, goal_type_id: goalId });
+      } else {
+        Toast.show({ type: 'failure', text1: response.message });
+      }
+    } catch (err) {
+      console.log('Something went wrong while fetching data. ', err);
+    }
+  }
 
   // API Function - get home
   async function _getHomeDetails() {
@@ -357,8 +405,16 @@ const Home: React.FC = () => {
           showsVerticalScrollIndicator={false}
         >
           <HomeCard
-            investorName={homeData?.home_customer_name}
-            shortName={homeData?.customer_data?.short_name}
+            investorName={
+              homeData?.customer_data?.customer_name.length == 0
+                ? homeData?.home_customer_name
+                : homeData?.customer_data?.customer_name
+            }
+            shortName={
+              homeData?.customer_data?.short_name?.length == 0
+                ? 'I'
+                : homeData?.customer_data?.short_name
+            }
             dashboardData={dashboardData}
             images={homeData?.amc_images}
             onOpenDrawer={_handleDrawer}
@@ -462,8 +518,8 @@ const Home: React.FC = () => {
           </View>
 
           {/* invest in goal */}
-          <View style={[Styles.paddingHorizontal16, Styles.paddingTop22]}>
-            <View style={[Styles.row, Styles.spaceBetween]}>
+          <View style={[Styles.paddingTop22]}>
+            <View style={[Styles.row, Styles.spaceBetween, Styles.paddingHorizontal16]}>
               <Text
                 style={[
                   Styles.fontSize14,
@@ -496,12 +552,17 @@ const Home: React.FC = () => {
                 showsHorizontalScrollIndicator={false}
                 overScrollMode="never"
               >
-                {goalData.map((item, index) => {
+                {goalData.map((item: any, index: number) => {
+                  const isFirstItem = index === 0;
+                  const isLastItem = index === goalData.length - 1;
                   return (
                     <TouchableOpacity
-                      onPress={() => _handleGoalDetail(item.id)}
+                      onPress={() => _handleNavigation(item)}
                       activeOpacity={0.8}
-                      style={[Styles.marginRight6]}
+                      style={[
+                        isFirstItem && Styles.marginLeft16,
+                        isLastItem && Styles.marginRight4,
+                      ]}
                       key={`carousel-item-${index}`}
                     >
                       <InvestGoalCard
@@ -512,7 +573,7 @@ const Home: React.FC = () => {
                         icon={item.icon}
                         recommended={item.recommended}
                         type={2}
-                        onPress={(item: any) => _handleGoalDetail(item)}
+                        onPress={(item: any) => _handleNavigation(item)}
                       />
                     </TouchableOpacity>
                   );
@@ -661,6 +722,15 @@ const Home: React.FC = () => {
           </View>
         </ScrollView>
       </View>
+      {showCustomModal && (
+        <CreateGoal
+          show={showCustomModal}
+          name={customGoalName}
+          onChangeName={(val: string) => setCustomGoalName(val)}
+          onClose={_handleClose}
+          onContinue={_handleContinue}
+        />
+      )}
     </SafeAreaView>
   );
 };
