@@ -6,35 +6,42 @@
  *   Version : v1.1
  */
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
 
 //manual import
 import { Styles } from '../../../Theme';
 import BasketCard from './basket-card';
-import Images from '../../../Assets/Images';
-const CHIP_DATA = [
-  {
-    id: 1,
-    name: 'Tax saver',
-  },
-  {
-    id: 2,
-    name: 'Steady Returns',
-  },
-  {
-    id: 3,
-    name: 'Long Term',
-  },
-];
+import { FlatList } from 'react-native';
+// const CHIP_DATA = [
+//   {
+//     id: 1,
+//     name: 'Tax saver',
+//   },
+//   {
+//     id: 2,
+//     name: 'Steady Returns',
+//   },
+//   {
+//     id: 3,
+//     name: 'Long Term',
+//   },
+// ];
 
 type RecommendedBasketProps = {
   onSkip: () => void;
   onViewBasket: () => void;
+  basketData: any;
 };
 
 // const RecommendedBasketCard: React.FC<RiskProfileCardProps> = (props: RiskProfileCardProps) => {
 const RecommendedBasketCard: React.FC<RecommendedBasketProps> = (props: RecommendedBasketProps) => {
+  const [basketData, setBasketData] = useState<any>([]);
+
+  useEffect(() => {
+    setBasketData(props.basketData);
+  }, [props.basketData]);
+
   const _handleSkip = () => {
     props.onSkip();
   };
@@ -99,9 +106,9 @@ const RecommendedBasketCard: React.FC<RecommendedBasketProps> = (props: Recommen
         We’ve curated an investment basket that aligns with your score.
       </Text>
 
-      <BasketCard
+      {/* <BasketCard
         type={1}
-        name="Tax Buster"
+        name={"Tax Buster"}
         image={Images.basket_icon}
         chipData={CHIP_DATA}
         showTag={true}
@@ -116,6 +123,41 @@ const RecommendedBasketCard: React.FC<RecommendedBasketProps> = (props: Recommen
         flagShadow="#EABF5C"
         flagTextColor="#CC5612"
         onPress={_handleViewBasket}
+      /> */}
+      {/* <BasketCard /> */}
+      <FlatList
+        data={basketData}
+        horizontal={true}
+        bounces={false}
+        overScrollMode="never"
+        keyboardShouldPersistTaps="always"
+        showsVerticalScrollIndicator={false}
+        keyExtractor={(item, index) => `key-${index}`}
+        contentContainerStyle={[Styles.marginBottom16]}
+        renderItem={({ item, index }) => {
+          return (
+            <View style={[Styles.Width328, Styles.marginRight8]}>
+              <BasketCard
+                index={index}
+                name={item.title}
+                image={item.basket_image}
+                description={item.basket_description}
+                showTag={item.is_flag}
+                flag={item.flag} // flag type specific required
+                flagImage={item.flag_image} // pending
+                returnPercentage={item.returns_percentage}
+                returnYear={item.return_year}
+                chipData={item.suitable_for}
+                // bgColor={item.background_color}
+                // borderColor={item.border_color}
+                flagColor={item.flag_color} // pending
+                flagShadow={item.flag_shadow_color} // pending
+                flagTextColor={item.flag_text_color} // pending
+                onPress={_handleViewBasket}
+              />
+            </View>
+          );
+        }}
       />
     </View>
   );

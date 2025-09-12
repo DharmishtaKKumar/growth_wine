@@ -57,6 +57,7 @@ const RiskGrowth: React.FC<RiskGrowthProps> = (props: RiskGrowthProps) => {
   const translateY = useRef(new Animated.Value(50)).current;
   const opacity = useRef(new Animated.Value(0)).current;
   const [type, setType] = useState<number>(0);
+  const [basketData, setBasketData] = useState<any>([]);
 
   useEffect(() => {
     if (props.route.params?.type) {
@@ -68,6 +69,7 @@ const RiskGrowth: React.FC<RiskGrowthProps> = (props: RiskGrowthProps) => {
   useEffect(() => {
     if (props.route.params?.data) {
       setContent(props.route.params?.data);
+      setBasketData(props.route?.params?.data?.basket_suggestion);
       console.log('props.route.params?.data', props.route.params?.data);
     }
   }, [props.route.params?.data]);
@@ -245,6 +247,7 @@ const RiskGrowth: React.FC<RiskGrowthProps> = (props: RiskGrowthProps) => {
       {showContent && (
         <RecommendedBasket
           show={showContent}
+          basketData={basketData}
           onSkip={_handleSkip}
           onView={_handleViewBasket}
           type={1}

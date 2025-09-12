@@ -17,14 +17,10 @@ type FundFilterProps = {
 const FundFilterModal: React.FC<FundFilterProps> = (props: FundFilterProps) => {
   const [activeTab, setActiveTab] = useState<any>(props.data[0]);
   const [data, setData] = useState<any>(props.data);
-  const [selectedAmc, setSelectedAmc] = useState<any>([]);
-  const [selectedSubCategory, setSelectedSubCategory] = useState<number | null>(null);
-  const [selectedRisk, setSelectedRisk] = useState<number | null>(null);
-  const [selectedSort, setSelectedSort] = useState<number | null>(null);
-  const [selectedRatings, setSelectedRatings] = useState<number | null>(null);
+  const [selectedFilters, setSelectedFilters] = useState<Record<number, any[]>>({});
   const [filteredList, setFilteredList] = useState<any[]>([]);
 
-  // Set initial tab
+  // Reset whenever props.data changes
   useEffect(() => {
     setData(props.data);
     setActiveTab(props.data[0]);
@@ -39,36 +35,30 @@ const FundFilterModal: React.FC<FundFilterProps> = (props: FundFilterProps) => {
     setActiveTab(tab);
   };
 
-  // Function - handle select filter
-  const _handleToggle = (groupId: number, id: number) => {
-    switch (groupId) {
-      case 1: // AMC
-        setSelectedAmc((prev: any) =>
-          prev.includes(id) ? prev.filter((v: any) => v !== id) : [...prev, id],
-        );
-        break;
-      case 2:
-        setSelectedSubCategory(id);
-        break;
-      case 3:
-        setSelectedRisk(id);
-        break;
-      case 4:
-        setSelectedSort(id);
-        break;
-      case 5:
-        setSelectedRatings(id);
-        break;
-    }
+  // Function - handle toggle
+  const _handleToggle = (groupId: number, value: any, filterType: string) => {
+    setSelectedFilters((prev) => {
+      const current = prev[groupId] || [];
+
+      if (filterType === 'checkbox') {
+        return {
+          ...prev,
+          [groupId]: current.includes(value)
+            ? current.filter((v: any) => v !== value)
+            : [...current, value],
+        };
+      } else {
+        return {
+          ...prev,
+          [groupId]: [value], // only one allowed
+        };
+      }
+    });
   };
 
   // Function - handle clear all
   const _handleClearAll = () => {
-    setSelectedAmc([]);
-    setSelectedSubCategory(null);
-    setSelectedRisk(null);
-    setSelectedSort(null);
-    setSelectedRatings(null);
+    setSelectedFilters({});
   };
 
   // Function - handle search
@@ -77,11 +67,9 @@ const FundFilterModal: React.FC<FundFilterProps> = (props: FundFilterProps) => {
       setFilteredList(activeTab?.filters || []);
       return;
     }
-
     const filtered = (activeTab?.filters || []).filter((item: any) =>
-      item.name.toLowerCase().includes(text.toLowerCase()),
+      item.label.toLowerCase().includes(text.toLowerCase()),
     );
-
     setFilteredList(filtered);
   };
 
@@ -89,44 +77,61 @@ const FundFilterModal: React.FC<FundFilterProps> = (props: FundFilterProps) => {
   const _handleCancel = () => {
     props.onClose();
   };
+  // Map filter group id -> API key
+  const filterKeyMap: Record<number, string> = {
+    1: 'sub_category',
+    2: 'amc',
+    3: 'sort_by',
+    4: 'risk',
+    5: 'scheme_name', // "avail_to_invest" depending on API
+    6: 'rating', //  "returns_range"
+    7: 'mf_collection',
+    8: 'fund_option',
+  };
+
+  // Function - convert selectedFilters into API format
+  const _transformFilters = (selectedFilters: Record<number, any[]>, filterData: any[]) => {
+    const payload: Record<string, any> = {};
+
+    Object.entries(selectedFilters).forEach(([groupId, values]) => {
+      const group = filterData.find((g) => g.id === Number(groupId));
+      if (!group) return;
+
+      const apiKey = filterKeyMap[Number(groupId)];
+      if (!apiKey) return;
+
+      // multiple selections -> array
+      if (group.filterType === 'checkbox' && values.length > 1) {
+        payload[apiKey] = values;
+      } else {
+        // single selection -> scalar
+        payload[apiKey] = values[0];
+      }
+    });
+
+    return payload;
+  };
+
+  // inside _handleApply
+  const _handleApply = () => {
+    const transformed = _transformFilters(selectedFilters, data);
+    console.log('Payload:', transformed);
+    props.onPress(transformed);
+  };
 
   // Function - handle apply
-  const _handleApply = () => {
-    console.log('Selected AMC:', selectedAmc);
-    console.log('Sub Category:', selectedSubCategory);
-    console.log('Risk:', selectedRisk);
-    console.log('Sort By:', selectedSort);
-    console.log('Ratings:', selectedRatings);
-    props.onPress();
-  };
+  // const _handleApply = () => {
+  //   console.log("Selected Filters:", JSON.stringify(selectedFilters));
+  //   props.onPress();
+  // };
 
   const _renderFilterItem = ({ item }: { item: any }) => {
     const groupId = activeTab.id;
     const filterType = activeTab.filterType || 'checkbox';
-
-    let selected: any;
-    switch (groupId) {
-      case 1:
-        selected = selectedAmc;
-        break;
-      case 2:
-        selected = selectedSubCategory;
-        break;
-      case 3:
-        selected = selectedRisk;
-        break;
-      case 4:
-        selected = selectedSort;
-        break;
-      case 5:
-        selected = selectedRatings;
-        break;
-      default:
-        selected = null;
-    }
+    const selected = selectedFilters[groupId] || [];
 
     const isSelected =
-      filterType === 'checkbox' ? (selected as number[]).includes(item.id) : selected === item.id;
+      filterType === 'checkbox' ? selected.includes(item.value) : selected[0] === item.value;
 
     const iconName =
       filterType === 'checkbox'
@@ -134,14 +139,14 @@ const FundFilterModal: React.FC<FundFilterProps> = (props: FundFilterProps) => {
           ? 'selected'
           : 'unselected'
         : isSelected
-        ? 'selected-circle'
+        ? 'selected-radio'
         : 'unselected-radio';
 
     return (
       <TouchableOpacity
         activeOpacity={0.8}
         style={[Styles.rowCenter, Styles.marginBottom16]}
-        onPress={() => _handleToggle(groupId, item.id, filterType)}
+        onPress={() => _handleToggle(groupId, item.value, filterType)}
       >
         <Icon
           name={iconName}
@@ -150,7 +155,7 @@ const FundFilterModal: React.FC<FundFilterProps> = (props: FundFilterProps) => {
           style={[Styles.marginRight8]}
         />
         <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.colorBlack]}>
-          {item.name}
+          {item.label}
         </Text>
       </TouchableOpacity>
     );
@@ -222,7 +227,7 @@ const FundFilterModal: React.FC<FundFilterProps> = (props: FundFilterProps) => {
                   Styles.FullHeight,
                 ]}
               >
-                {data.map((tab: any) => (
+                {data?.map((tab: any) => (
                   <TouchableOpacity
                     activeOpacity={0.8}
                     key={tab.id}
@@ -234,7 +239,7 @@ const FundFilterModal: React.FC<FundFilterProps> = (props: FundFilterProps) => {
                         Styles.poppinsMedium,
                         Styles.fontSize14,
                         Styles.lineHeight20,
-                        activeTab.id === tab.id ? Styles.colorLavender : Styles.colorBlack,
+                        activeTab?.id === tab.id ? Styles.colorLavender : Styles.colorBlack,
                       ]}
                     >
                       {tab.name}
@@ -245,7 +250,7 @@ const FundFilterModal: React.FC<FundFilterProps> = (props: FundFilterProps) => {
 
               {/* Filter Items */}
               <View style={[Styles.Width226]}>
-                {activeTab.filterType === 'checkbox' && (
+                {activeTab?.filterType === 'checkbox' && (
                   <View style={[Styles.paddingHorizontal16, Styles.marginTop8, Styles.Height46]}>
                     <SearchInput
                       type={1}
@@ -257,12 +262,12 @@ const FundFilterModal: React.FC<FundFilterProps> = (props: FundFilterProps) => {
                 )}
 
                 <FlatList
-                  data={activeTab?.filterType == 'radio' ? activeTab?.filters || [] : filteredList}
+                  data={activeTab?.filterType === 'radio' ? activeTab?.filters || [] : filteredList}
                   bounces={false}
                   overScrollMode="never"
                   keyboardShouldPersistTaps="always"
                   showsVerticalScrollIndicator={false}
-                  keyExtractor={(item) => item.id.toString()}
+                  keyExtractor={(item, index) => index.toString()}
                   contentContainerStyle={[Styles.paddingHorizontal16, Styles.paddingTop16]}
                   renderItem={_renderFilterItem}
                 />

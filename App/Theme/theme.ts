@@ -1008,6 +1008,9 @@ export default StyleSheet.create({
   borderColorPrimary: {
     borderColor: COLOUR.PRIMARY,
   },
+  borderColorFundGrey: {
+    borderColor: '#DDD9D9',
+  },
   borderColorLightGray: {
     borderColor: '#EBEBEB',
   },

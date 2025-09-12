@@ -108,85 +108,86 @@ const FUNDS = [
   },
 ];
 
-const CHIP_DATA = [
-  {
-    id: 1,
-    name: 'Tax saver',
-  },
-  {
-    id: 2,
-    name: 'Steady Returns',
-  },
-  {
-    id: 3,
-    name: 'Long Term',
-  },
-];
+// const CHIP_DATA = [
+//   {
+//     id: 1,
+//     name: 'Tax saver',
+//   },
+//   {
+//     id: 2,
+//     name: 'Steady Returns',
+//   },
+//   {
+//     id: 3,
+//     name: 'Long Term',
+//   },
+// ];
 
-const basketData = [
-  {
-    name: 'Tax Buster',
-    image: Images.basket_icon,
-    description: 'Designed for risk-takers aiming for higher returns with a long-term horizon.',
-    returnPercentage: '33.71%',
-    returnYear: '3Y',
-    flag: 'Trending',
-    flagImage: Images.fire,
-    bgColor: '#F8F2FF',
-    borderColor: '#DAC4E9',
-    flagColor: '#FFD77B',
-    flagShadow: '#EABF5C',
-    flagTextColor: '#CC5612',
-    is_flag: true,
-  },
-  {
-    name: 'Wealth Builder',
-    image: Images.basket_icon,
-    description: 'Designed for risk-takers aiming for higher returns with a long-term horizon.',
-    returnPercentage: '22.13%',
-    returnYear: '3Y',
-    flag: 'Popular',
-    flagImage: Images.fire,
-    bgColor: '#FFF7F0',
-    borderColor: '#FFDDC1',
-    flagColor: '#FFD700',
-    flagShadow: '#E5C100',
-    flagTextColor: '#B8860B',
-    is_flag: true,
-  },
-  {
-    name: 'Growth Maximizer',
-    image: Images.basket_icon,
-    description: 'Designed for risk-takers aiming for higher returns with a long-term horizon.',
-    returnPercentage: '27.85%',
-    returnYear: '3Y',
-    flag: 'Top Rated',
-    flagImage: Images.fire,
-    bgColor: '#E6F7FF',
-    borderColor: '#B3E0FF',
-    flagColor: '#7FDBFF',
-    flagShadow: '#66CCFF',
-    flagTextColor: '#005580',
-    is_flag: true,
-  },
-  {
-    name: 'Growth Maximizer',
-    image: Images.basket_icon,
-    description: 'Designed for risk-takers aiming for higher returns with a long-term horizon.',
-    returnPercentage: '27.85%',
-    returnYear: '3Y',
-    flag: 'Top Rated',
-    flagImage: Images.fire,
-    bgColor: '#E6F7FF',
-    borderColor: '#B3E0FF',
-    flagColor: '#7FDBFF',
-    flagShadow: '#66CCFF',
-    flagTextColor: '#005580',
-    is_flag: true,
-  },
-];
+// const BasketData = [
+//   {
+//     name: 'Tax Buster',
+//     image: Images.basket_icon,
+//     description: 'Designed for risk-takers aiming for higher returns with a long-term horizon.',
+//     returnPercentage: '33.71%',
+//     returnYear: '3Y',
+//     flag: 'Trending',
+//     flagImage: Images.fire,
+//     bgColor: '#F8F2FF',
+//     borderColor: '#DAC4E9',
+//     flagColor: '#FFD77B',
+//     flagShadow: '#EABF5C',
+//     flagTextColor: '#CC5612',
+//     is_flag: true,
+//   },
+//   {
+//     name: 'Wealth Builder',
+//     image: Images.basket_icon,
+//     description: 'Designed for risk-takers aiming for higher returns with a long-term horizon.',
+//     returnPercentage: '22.13%',
+//     returnYear: '3Y',
+//     flag: 'Popular',
+//     flagImage: Images.fire,
+//     bgColor: '#FFF7F0',
+//     borderColor: '#FFDDC1',
+//     flagColor: '#FFD700',
+//     flagShadow: '#E5C100',
+//     flagTextColor: '#B8860B',
+//     is_flag: true,
+//   },
+//   {
+//     name: 'Growth Maximizer',
+//     image: Images.basket_icon,
+//     description: 'Designed for risk-takers aiming for higher returns with a long-term horizon.',
+//     returnPercentage: '27.85%',
+//     returnYear: '3Y',
+//     flag: 'Top Rated',
+//     flagImage: Images.fire,
+//     bgColor: '#E6F7FF',
+//     borderColor: '#B3E0FF',
+//     flagColor: '#7FDBFF',
+//     flagShadow: '#66CCFF',
+//     flagTextColor: '#005580',
+//     is_flag: true,
+//   },
+//   {
+//     name: 'Growth Maximizer',
+//     image: Images.basket_icon,
+//     description: 'Designed for risk-takers aiming for higher returns with a long-term horizon.',
+//     returnPercentage: '27.85%',
+//     returnYear: '3Y',
+//     flag: 'Top Rated',
+//     flagImage: Images.fire,
+//     bgColor: '#E6F7FF',
+//     borderColor: '#B3E0FF',
+//     flagColor: '#7FDBFF',
+//     flagShadow: '#66CCFF',
+//     flagTextColor: '#005580',
+//     is_flag: true,
+//   },
+// ];
 
 // Define the parameter types for each screen in the stack
+
 type RootStackParamList = {
   'goal-detail': { data: any };
   home: undefined;
@@ -216,7 +217,7 @@ const Home: React.FC = () => {
   const [fundData, setFundData] = useState<any>([]);
   const [filteredFundData, setFilteredFundData] = useState<any>([]);
   const [dashboardData, setDashboardData] = useState<any>({});
-  // const [basketData, setBasketData] = useState<any>([]);
+  const [basketData, setBasketData] = useState<any>([]);
   const [nudgeCardData, setNudgeCardData] = useState<any>([]);
   const [xirrStatus, setXirrStatus] = useState<boolean>(true);
   const [selectedTab, setSelectedTab] = useState<number>(1);
@@ -321,7 +322,7 @@ const Home: React.FC = () => {
         setFilteredFundData(response.data.mutual_funds);
 
         setNudgeCardData(response?.data?.nudge_card);
-        // setBasketData(response.data.basket_data);
+        setBasketData(response?.data?.basket_data);
       }
     } catch (err) {
       console.log('Something went wrong while fetching data. ', err);
@@ -436,13 +437,13 @@ const Home: React.FC = () => {
                           navigation.navigate('basket-detail', { data: item });
                         }}
                         index={index}
-                        name={item.name}
-                        image={item.image}
-                        chipData={CHIP_DATA}
+                        name={item.basket_name}
+                        image={item.basket_image}
+                        chipData={item.suitable_for}
                         showTag={item.is_flag}
-                        description={item.description}
-                        returnPercentage={item.returnPercentage}
-                        returnYear={item.returnYear}
+                        description={item.basket_description}
+                        returnPercentage={item.basket_returns}
+                        returnYear={item.basket_returns_year}
                         flag={item.flag}
                         flagImage={item.flagImage}
                         // bgColor={item.bgColor}
