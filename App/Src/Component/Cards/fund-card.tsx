@@ -138,7 +138,7 @@ const FundCard: React.FC<FundCardProps> = (props: FundCardProps) => {
               </Text>
             </View>
           </View>
-          {/* {data.properties.length > 0 && (
+          {data.properties.length > 0 && (
             <View style={[Styles.rowCenter, Styles.marginTop12]}>
               {data.properties.map((item: any, index: number) => (
                 <View
@@ -161,12 +161,12 @@ const FundCard: React.FC<FundCardProps> = (props: FundCardProps) => {
                       Styles.colorSmokeGrey,
                     ]}
                   >
-                    {item.name}
+                    {item.asset_sub_category}
                   </Text>
                 </View>
               ))}
             </View>
-          )} */}
+          )}
           <View
             style={[
               Styles.backgroundColorGreyLight,
