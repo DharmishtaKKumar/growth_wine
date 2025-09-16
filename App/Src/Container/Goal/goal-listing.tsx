@@ -75,6 +75,7 @@ const GoalListing: React.FC = () => {
     setShowCustomModal(false);
   };
 
+  // API - get goal detail for custom goal
   async function _goalDetail(investment_type_id: number, name: string) {
     try {
       const params = {
@@ -134,6 +135,16 @@ const GoalListing: React.FC = () => {
       >
         {/* status bar */}
         <Statusbar type={1} />
+        <Text
+          style={[
+            Styles.fontSize16,
+            Styles.lineHeight20,
+            Styles.poppinsSemiBold,
+            Styles.colorBlack,
+          ]}
+        >
+          Invest in goals
+        </Text>
         {screenLoader == true ? (
           <ScreenLoader type={2} />
         ) : (
@@ -144,17 +155,6 @@ const GoalListing: React.FC = () => {
             showsVerticalScrollIndicator={false}
           >
             <View>
-              <Text
-                style={[
-                  Styles.fontSize16,
-                  Styles.lineHeight20,
-                  Styles.poppinsSemiBold,
-                  Styles.colorBlack,
-                ]}
-              >
-                Invest in goals
-              </Text>
-
               <FlatList
                 data={goalList}
                 bounces={false}

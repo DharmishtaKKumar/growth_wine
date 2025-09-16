@@ -119,7 +119,8 @@ const RiskQuestion: React.FC<RiskQuestionProps> = (props: RiskQuestionProps) => 
       const response = await Service(get, api, params, token);
       console.log(api, '==>', JSON.stringify(response), params);
       if (response.status_code == 200) {
-        navigation.navigate('risk-build-portfolio', { data: response.data, type: type });
+        // navigation.navigate('risk-build-portfolio', { data: response.data, type: type });
+        navigation.replace('risk-growth', { data: response.data, type: type });
       } else {
         Toast.show({ type: 'failure', text1: response.message });
       }

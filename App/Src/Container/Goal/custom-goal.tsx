@@ -33,6 +33,8 @@ import { _formatAmount, _formatToRupees } from '../../../Helper/converter';
 import { CalculateInvestmentModal } from '../../Component/Modal';
 import { _calculateInflation, _getGoalDetail } from '../../../Helper';
 import { ScreenLoader } from '../../Component/Others';
+import Toast from 'react-native-toast-message';
+import { Service } from '../../../Service';
 
 // define types
 // type RootStackParamList = Record<string, undefined>;
@@ -77,6 +79,7 @@ const CustomGoal: React.FC<CustomGoalRouteProps> = (props: CustomGoalRouteProps)
   const [isCheckBox, setIsCheckBox] = useState<boolean>(false);
   const [calculateModalStatus, setCalculateModalStatus] = useState<boolean>(false);
   const [screenLoader, setScreenLoader] = useState<boolean>(true);
+  const [apiLoading, setApiLoading] = useState<boolean>(false);
 
   useEffect(() => {
     setGoalName(props.route.params?.goal_name);
@@ -162,6 +165,8 @@ const CustomGoal: React.FC<CustomGoalRouteProps> = (props: CustomGoalRouteProps)
   const _handleContinue = () => {
     const is_valid = _validation();
     if (is_valid == true) {
+      setApiLoading(true);
+      // _setGoal();
       setCalculateModalStatus(true);
       setTimeout(() => {
         setCalculateModalStatus(false);
@@ -208,6 +213,39 @@ const CustomGoal: React.FC<CustomGoalRouteProps> = (props: CustomGoalRouteProps)
     } catch (err) {
       console.log('Something went wrong while fetching data. ', err);
       setScreenLoader(false);
+    }
+  }
+
+  // API Function - set goal
+  async function _setGoal() {
+    const get = false;
+    const api = 'goal/set';
+    const token = null;
+    const params = {
+      investment_type_id: goalId,
+      tenure: year,
+      target_value: amount,
+      initial_target_value: 500000,
+      existing_investment: false,
+      is_inflation_adjusted: isCheckBox,
+      investment_for: 'Self',
+    };
+    try {
+      const response = await Service(get, api, params, token);
+      console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
+      if (response.status_code == 200) {
+        setCalculateModalStatus(true);
+        setTimeout(() => {
+          setCalculateModalStatus(false);
+          // navigation.navigate('goal-investment-detail', { goal_data: goalData });
+        }, 2000);
+      } else {
+        Toast.show({ type: 'failure', text1: response.message });
+      }
+      setApiLoading(false);
+    } catch (err) {
+      console.log('Something went wrong while fetching data', err);
+      setApiLoading(false);
     }
   }
 
@@ -462,8 +500,8 @@ const CustomGoal: React.FC<CustomGoalRouteProps> = (props: CustomGoalRouteProps)
               <PrimaryButton
                 label="See my investment plan"
                 type={1}
-                isDisabled={false}
-                loading={false}
+                isDisabled={apiLoading}
+                loading={apiLoading}
                 card={false}
                 onPress={_handleContinue}
               />

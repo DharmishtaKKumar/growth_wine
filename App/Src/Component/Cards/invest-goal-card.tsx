@@ -49,7 +49,7 @@ const InvestGoalCard: React.FC<InvestGoalData> = (props: InvestGoalData) => {
             Styles.Width156,
             Styles.borderWidth1,
             Styles.marginBottom16,
-            Styles.marginRight16,
+            Styles.marginRight12,
             Styles.borderColorLavender,
           ]}
           onPress={() => _handleGoalDetail(props.id)}
@@ -180,7 +180,7 @@ const InvestGoalCard: React.FC<InvestGoalData> = (props: InvestGoalData) => {
             Styles.backgroundColorMacaroni,
             Styles.Width156,
             Styles.marginBottom16,
-            Styles.marginRight16,
+            Styles.marginRight12,
           ]}
         >
           <View

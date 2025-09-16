@@ -10,17 +10,17 @@ import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
 import { FundCard } from '../../Component/Cards';
 import { FundFilterModal } from '../../Component/Modal';
-import { StackNavigationProp } from '@react-navigation/stack';
-import { useNavigation } from '@react-navigation/native';
+// import { StackNavigationProp } from '@react-navigation/stack';
+// import { useNavigation } from '@react-navigation/native';
 import { Service } from '../../../Service';
 
 // define types
-type RootStackParamList = {
-  'fund-detail': { data: any };
-};
+// type RootStackParamList = {
+//   'fund-detail': { id: number };
+// };
 
 // define navigation type
-type NavigationType = StackNavigationProp<RootStackParamList>;
+// type NavigationType = StackNavigationProp<RootStackParamList>;
 
 const TABS = [
   {
@@ -209,12 +209,17 @@ const TABS = [
 // ];
 
 const FundList: React.FC = () => {
-  const navigation = useNavigation<NavigationType>();
+  // const navigation = useNavigation<NavigationType>();
   // useState variables
   const [selectedTab, setSelectedTab] = useState<number>(1);
   const [filterData, setFilterData] = useState<any>([]);
   const [filterModal, setFilterModal] = useState<boolean>(false);
   const [fundList, setFundList] = useState<any>([]);
+  // const [selectedFilters, setSelectedFilters] = useState<any>({});
+  // const [pageNum, setPageNum] = useState<number>(1);
+  // const [footerLoader, setFooterLoader] = useState<boolean>(false);
+  // const [endReached, setEndReached] = useState<boolean>(false);
+  // const [totalPage, setTotalPage] = useState<number>(1);
 
   useEffect(() => {
     _getFilters();
@@ -231,8 +236,9 @@ const FundList: React.FC = () => {
     setFilterModal(true);
   };
   // Function - handle view detail
-  const _handleViewDetail = (data: any) => {
-    navigation.navigate('fund-detail', { data: data });
+  const _handleViewDetail = (id: number) => {
+    // navigation.navigate('fund-detail', { id: id });
+    console.log(id);
   };
 
   // API - get fund filters
@@ -244,62 +250,82 @@ const FundList: React.FC = () => {
     try {
       const response = await Service(get, api, params, token);
       console.log(api, '==>', JSON.stringify(response));
+
+      const RADIO_TYPE = ['sort_by', 'asset_categories', 'collections', 'fund_options', 'rating'];
+
       const result = Object.keys(response?.data).map((key, index) => {
+        const value = response?.data[key];
+
+        const filterType = RADIO_TYPE.includes(key.toLowerCase()) ? 'radio' : 'checkbox';
+
         const formattedName = key
           .replace(/_/g, ' ')
           .replace(/\w\S*/g, (word) => word.charAt(0).toUpperCase() + word.substr(1).toLowerCase());
+
         return {
           id: index + 1,
           name: formattedName,
-          filterType: 'checkbox',
-          filters: response?.data[key]?.map((item) => ({
-            label: item.label,
-            value: item.value,
-          })),
+          filterType,
+          filters: Array.isArray(value)
+            ? value.map((item: any) => ({
+                label: item?.label ?? item,
+                value: item?.value ?? item,
+              }))
+            : [
+                {
+                  label: value?.label ?? value?.toString() ?? formattedName,
+                  value: value?.value ?? value,
+                },
+              ],
         };
       });
-      if (response.status_code == 200) {
-        // setBasketList(response.data);
-        console.log('result formatted filters::::', JSON.stringify(result));
+
+      if (response.status_code === 200) {
+        console.log('formatted filters::::', JSON.stringify(result));
         setFilterData(result);
       } else {
         setFilterData([]);
       }
-      // setScreenLoader(false);
     } catch (err) {
       console.log('Something went wrong while fetching data', err);
-      // setScreenLoader(false);
     }
   }
 
   // API Function - getBasketList
-  async function _getFundList() {
+  async function _getFundList(appliedFilters: any = {}) {
     const get = false;
     const api = 'mf/list';
     const token = null;
+
+    const defaultFilters = {
+      sort_by: null,
+      amc: null,
+      risk: null,
+      sub_category: null,
+      mf_collection: null,
+      fund_option: null,
+      rating: null,
+    };
+
     const params = {
       page_num: 1,
-      sort_by: 2,
-      amc: ['HDFC Mutual Fund', 'SBI Mutual Fund'],
-      risk: ['Low', 'Moderate'],
-      sub_category: 'Equity',
       scheme_name: null,
-      mf_collection: 'Popularity',
-      fund_option: true,
-      rating: 4,
+      ...defaultFilters,
+      ...appliedFilters,
     };
+
     try {
       const response = await Service(get, api, params, token);
-      console.log(api, '==>', JSON.stringify(response), JSON.stringify(params));
-      if (response.status_code == 200) {
+      console.log(api, '==> params:', JSON.stringify(params));
+      console.log(api, '==> response:', JSON.stringify(response), JSON.stringify(params));
+
+      if (response.status_code === 200) {
         setFundList(response?.data?.data);
       } else {
         setFundList([]);
       }
-      // setScreenLoader(false);
     } catch (err) {
       console.log('Something went wrong while fetching data', err);
-      // setScreenLoader(false);
     }
   }
 
@@ -392,7 +418,7 @@ const FundList: React.FC = () => {
             renderItem={({ item }) => {
               return (
                 <View>
-                  <FundCard data={item} onPress={() => _handleViewDetail(item)} />
+                  <FundCard data={item} onPress={() => _handleViewDetail(item?.id)} />
                 </View>
               );
             }}
@@ -403,7 +429,11 @@ const FundList: React.FC = () => {
         show={filterModal}
         data={filterData}
         onClose={() => setFilterModal(false)}
-        onPress={() => setFilterModal(false)}
+        onPress={(filters) => {
+          // setSelectedFilters(filters);
+          setFilterModal(false);
+          _getFundList(filters); // ✅ calls API with filters
+        }}
       />
     </SafeAreaView>
   );
