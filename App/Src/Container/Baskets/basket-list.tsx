@@ -8,8 +8,8 @@
 import React, { useEffect, useState } from 'react';
 import { View, ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { StackNavigationProp } from '@react-navigation/stack';
-import { useNavigation } from '@react-navigation/native';
+// import { StackNavigationProp } from '@react-navigation/stack';
+// import { useNavigation } from '@react-navigation/native';
 import { FlatList } from 'react-native';
 
 // manual import
@@ -21,12 +21,12 @@ import { Service } from '../../../Service';
 import { ScreenLoader } from '../../Component/Others';
 
 // define types
-type RootStackParamList = {
-  'basket-detail': { data: any };
-};
+// type RootStackParamList = {
+//   'basket-detail': { data: any };
+// };
 
 // define navigation type
-type NavigationType = StackNavigationProp<RootStackParamList>;
+// type NavigationType = StackNavigationProp<RootStackParamList>;
 
 // const BASKET_LIST = [
 //   {
@@ -154,7 +154,7 @@ type NavigationType = StackNavigationProp<RootStackParamList>;
 
 const BasketList: React.FC = () => {
   // useNavigation
-  const navigation = useNavigation<NavigationType>();
+  // const navigation = useNavigation<NavigationType>();
 
   // useState variable
   const [basketList, setBasketList] = useState([]);
@@ -166,7 +166,8 @@ const BasketList: React.FC = () => {
 
   // Function - handle view basket
   const _handleViewBasket = (item: any) => {
-    navigation.navigate('basket-detail', { data: item });
+    // navigation.navigate('basket-detail', { data: item });
+    console.log('item:::', item);
   };
 
   // API Function - getBasketList
