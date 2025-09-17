@@ -242,47 +242,66 @@ const FundList: React.FC = () => {
   };
 
   // API - get fund filters
+  // async function _getFilters() {
+  //   const get = true;
+  //   const api = 'mf/filters';
+  //   const token = null;
+  //   const params = null;
+  //   try {
+  //     const response = await Service(get, api, params, token);
+  //     console.log(api, '==>', JSON.stringify(response));
+
+  //     const RADIO_TYPE = ['sort_by', 'asset_categories', 'collections', 'fund_options', 'rating'];
+
+  //     const result = Object.keys(response?.data).map((key, index) => {
+  //       const value = response?.data[key];
+
+  //       const filterType = RADIO_TYPE.includes(key.toLowerCase()) ? 'radio' : 'checkbox';
+
+  //       const formattedName = key
+  //         .replace(/_/g, ' ')
+  //         .replace(/\w\S*/g, (word) => word.charAt(0).toUpperCase() + word.substr(1).toLowerCase());
+
+  //       return {
+  //         id: index + 1,
+  //         name: formattedName,
+  //         filterType,
+  //         filters: Array.isArray(value)
+  //           ? value.map((item: any) => ({
+  //               label: item?.label ?? item,
+  //               value: item?.value ?? item,
+  //             }))
+  //           : [
+  //               {
+  //                 label: value?.label ?? value?.toString() ?? formattedName,
+  //                 value: value?.value ?? value,
+  //               },
+  //             ],
+  //       };
+  //     });
+
+  //     if (response.status_code === 200) {
+  //       console.log('formatted filters::::', JSON.stringify(result));
+  //       setFilterData(result);
+  //     } else {
+  //       setFilterData([]);
+  //     }
+  //   } catch (err) {
+  //     console.log('Something went wrong while fetching data', err);
+  //   }
+  // }
   async function _getFilters() {
     const get = true;
-    const api = 'mf/filters';
+    const api = 'scheme/filters';
     const token = null;
     const params = null;
     try {
       const response = await Service(get, api, params, token);
       console.log(api, '==>', JSON.stringify(response));
 
-      const RADIO_TYPE = ['sort_by', 'asset_categories', 'collections', 'fund_options', 'rating'];
-
-      const result = Object.keys(response?.data).map((key, index) => {
-        const value = response?.data[key];
-
-        const filterType = RADIO_TYPE.includes(key.toLowerCase()) ? 'radio' : 'checkbox';
-
-        const formattedName = key
-          .replace(/_/g, ' ')
-          .replace(/\w\S*/g, (word) => word.charAt(0).toUpperCase() + word.substr(1).toLowerCase());
-
-        return {
-          id: index + 1,
-          name: formattedName,
-          filterType,
-          filters: Array.isArray(value)
-            ? value.map((item: any) => ({
-                label: item?.label ?? item,
-                value: item?.value ?? item,
-              }))
-            : [
-                {
-                  label: value?.label ?? value?.toString() ?? formattedName,
-                  value: value?.value ?? value,
-                },
-              ],
-        };
-      });
-
       if (response.status_code === 200) {
-        console.log('formatted filters::::', JSON.stringify(result));
-        setFilterData(result);
+        // console.log('formatted filters::::', JSON.stringify(re));
+        setFilterData(response?.data);
       } else {
         setFilterData([]);
       }
