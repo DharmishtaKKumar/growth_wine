@@ -31,6 +31,7 @@ import { Statusbar } from '../../Component/StatusBar';
 import { FundCalculator } from '../../Component/Calculators';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { AreaChart } from '../../Component/Chart';
+import { Service } from '../../../Service';
 
 const TAB_DATA = [
   {
@@ -145,15 +146,22 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
   const scrollRef = useRef<ScrollView>(null);
 
   // useState variables
-  const [data, setData] = useState<any>(props.route.params?.data);
+  const [data, setData] = useState<any>({});
+  const [mfId, setMfId] = useState<number>(props.route.params?.id);
   const [selectedTab, setSelectedTab] = useState<number>(1);
   const [activeSections, setActiveSections] = useState<any>([]);
   const [active, setActive] = useState<any>([]);
+  // const [screenLoader, setScreenLoader] = useState<boolean>(true);
 
   useEffect(() => {
-    console.log('data::', props.route.params?.data);
-    setData(props.route.params?.data);
-  }, [props.route.params?.data]);
+    console.log('mf id::', props.route.params?.id);
+    setMfId(props.route.params?.id);
+  }, [props.route.params?.id]);
+
+  useEffect(() => {
+    _getFundDetail();
+    console.log(data);
+  }, []);
 
   // Function - handle tab
   const _handleTab = (id: number) => {
@@ -197,6 +205,30 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
   const _handleBack = () => {
     navigation.goBack();
   };
+
+  // API Function - get fund details
+  async function _getFundDetail() {
+    const get = false;
+    const api = 'scheme/list';
+    const token = null;
+    const params = {
+      mf_id: mfId,
+    };
+
+    try {
+      const response = await Service(get, api, params, token);
+      console.log(api, '==> params:', JSON.stringify(params));
+      console.log(api, '==> response:', JSON.stringify(response), JSON.stringify(params));
+
+      if (response.status_code === 200) {
+        setData(response?.data);
+      }
+      // setScreenLoader(false);
+    } catch (err) {
+      console.log('Something went wrong while fetching data', err);
+      // setScreenLoader(false);
+    }
+  }
 
   // Function - render section header
   const _renderHeader = (content: any, index: number, is_active: boolean, section: any) => {

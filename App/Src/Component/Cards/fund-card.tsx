@@ -97,7 +97,7 @@ const FundCard: React.FC<FundCardProps> = (props: FundCardProps) => {
                 ]}
               >
                 <Image
-                  source={{ uri: data.logo }}
+                  source={{ uri: data.image }}
                   style={[Styles.HeightWidth28, Styles.resizeModeContain]}
                 />
               </View>
@@ -124,7 +124,7 @@ const FundCard: React.FC<FundCardProps> = (props: FundCardProps) => {
                   Styles.colorSuccessGreen,
                 ]}
               >
-                {data.returns}%
+                {data?.returns?.returns_percentage}%
               </Text>
               <Text
                 style={[
@@ -186,7 +186,7 @@ const FundCard: React.FC<FundCardProps> = (props: FundCardProps) => {
                 ]}
               >
                 <Text style={[Styles.interSemiBold]}>₹</Text>
-                {_formatToRupees(data.min_invest_sip)}
+                {_formatToRupees(data.min_sip)}
               </Text>
               <Text
                 style={[
@@ -210,7 +210,7 @@ const FundCard: React.FC<FundCardProps> = (props: FundCardProps) => {
                     Styles.marginRight4,
                   ]}
                 >
-                  {data.risk_rating}
+                  {data.rating}
                 </Text>
                 <Icon name="rating" size={scaleWidth(10)} color={COLORS.GOLD} />
               </View>
