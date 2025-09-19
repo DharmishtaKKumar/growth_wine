@@ -10,18 +10,18 @@ import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
 import { FundCard } from '../../Component/Cards';
 import { FundFilterModal } from '../../Component/Modal';
-// import { StackNavigationProp } from '@react-navigation/stack';
-// import { useNavigation } from '@react-navigation/native';
+import { StackNavigationProp } from '@react-navigation/stack';
+import { useNavigation } from '@react-navigation/native';
 import { Service } from '../../../Service';
 import { ScreenLoader } from '../../Component/Others';
 
 // define types
-// type RootStackParamList = {
-//   'fund-detail': { id: number };
-// };
+type RootStackParamList = {
+  'fund-detail': { id: number };
+};
 
 // define navigation type
-// type NavigationType = StackNavigationProp<RootStackParamList>;
+type NavigationType = StackNavigationProp<RootStackParamList>;
 
 const TABS = [
   {
@@ -210,7 +210,7 @@ const TABS = [
 // ];
 
 const FundList: React.FC = () => {
-  // const navigation = useNavigation<NavigationType>();
+  const navigation = useNavigation<NavigationType>();
   // useState variables
   const [selectedTab, setSelectedTab] = useState<number>(1);
   const [filterData, setFilterData] = useState<any>([]);
@@ -240,7 +240,7 @@ const FundList: React.FC = () => {
   // Function - handle view detail
   const _handleViewDetail = (id: number) => {
     navigation.navigate('fund-detail', { id: id });
-    console.log(id);
+    console.log('id ======>', id);
   };
 
   // API - get fund filters
@@ -448,7 +448,7 @@ const FundList: React.FC = () => {
                 renderItem={({ item }) => {
                   return (
                     <View>
-                      <FundCard data={item} onPress={() => _handleViewDetail(item?.id)} />
+                      <FundCard data={item} onPress={() => _handleViewDetail(item?.mf_id)} />
                     </View>
                   );
                 }}
