@@ -422,22 +422,23 @@ const Home: React.FC = () => {
 
           <View style={[Styles.marginTop4]}>
             <CarouselComponent height={scaleWidth(130)}>
-              <TouchableOpacity
-                activeOpacity={0.8}
-                onPress={_handleKycStatus}
-                style={[Styles.marginTop8]}
-              >
-                {nudgeCardData.map((item: any, index) => {
-                  return (
+              {nudgeCardData.map((item: any, index) => {
+                return (
+                  <TouchableOpacity
+                    key={`carousel-item-${index}`}
+                    activeOpacity={0.8}
+                    onPress={_handleKycStatus}
+                    style={[Styles.marginTop8]}
+                  >
                     <Image
                       source={{ uri: item?.image }}
                       key={`carousel-item-${index}`}
                       resizeMode="contain"
                       style={[{ width: scaleWidth(360), height: scaleWidth(160) }]}
                     />
-                  );
-                })}
-              </TouchableOpacity>
+                  </TouchableOpacity>
+                );
+              })}
             </CarouselComponent>
           </View>
           <View style={[Styles.marginTop16]}>

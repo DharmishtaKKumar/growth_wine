@@ -201,6 +201,7 @@ module.exports = {
           'arn',
           'aum',
           'handlelogout',
+          'mf',
         ],
         skipIfMatch: ['^[-\\w]+/[-\\w.]+$', '^http://[^s]*'],
         minLength: 3,

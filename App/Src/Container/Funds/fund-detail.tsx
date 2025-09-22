@@ -31,6 +31,7 @@ import { Statusbar } from '../../Component/StatusBar';
 import { FundCalculator } from '../../Component/Calculators';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { AreaChart } from '../../Component/Chart';
+import { Service } from '../../../Service';
 
 const TAB_DATA = [
   {
@@ -124,6 +125,26 @@ const SECTIONS = [
   },
 ];
 
+// fund management
+const FUND_MANAGEMENT = [
+  {
+    name: 'George Jacob',
+    duration: 'April 2023 - Present',
+  },
+  {
+    name: 'Mathew Jain',
+    duration: 'September 2022 - Present',
+  },
+];
+
+// properties
+const PROPERTIES = [
+  {
+    id: '1',
+    label: 'Equity',
+  },
+];
+
 // Define the parameter types for each screen in the stack
 type RootStackParamList = {
   'kyc-summary': { step: number };
@@ -145,15 +166,18 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
   const scrollRef = useRef<ScrollView>(null);
 
   // useState variables
-  const [data, setData] = useState<any>(props.route.params?.data);
+  const [data, setData] = useState<any>({});
+  // const [mfId, setMfId] = useState<number>(props.route.params?.id);
   const [selectedTab, setSelectedTab] = useState<number>(1);
   const [activeSections, setActiveSections] = useState<any>([]);
   const [active, setActive] = useState<any>([]);
+  // const [screenLoader, setScreenLoader] = useState<boolean>(true);
 
   useEffect(() => {
-    console.log('data::', props.route.params?.data);
-    setData(props.route.params?.data);
-  }, [props.route.params?.data]);
+    console.log('mf id::', props.route.params?.id);
+    // setMfId(props.route.params?.id);
+    _getFundDetail(props.route?.params?.id);
+  }, [props.route.params?.id]);
 
   // Function - handle tab
   const _handleTab = (id: number) => {
@@ -197,6 +221,30 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
   const _handleBack = () => {
     navigation.goBack();
   };
+
+  // API Function - get fund details
+  async function _getFundDetail(id: number) {
+    const get = false;
+    const api = 'scheme/detail';
+    const token = null;
+    const params = {
+      mf_id: id,
+    };
+
+    try {
+      const response = await Service(get, api, params, token);
+      console.log(api, '==> params:', JSON.stringify(params));
+      console.log(api, '==> response:', JSON.stringify(response), JSON.stringify(params));
+
+      if (response.status_code === 200) {
+        setData(response?.data);
+      }
+      // setScreenLoader(false);
+    } catch (err) {
+      console.log('Something went wrong while fetching data', err);
+      // setScreenLoader(false);
+    }
+  }
 
   // Function - render section header
   const _renderHeader = (content: any, index: number, is_active: boolean, section: any) => {
@@ -473,54 +521,34 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
           </View>
         ) : index == 1 ? (
           <View>
-            <View style={[Styles.alignItemsFlexStart, Styles.marginBottom16]}>
-              <Text
-                style={[
-                  Styles.poppinsSemiBold,
-                  Styles.fontSize12,
-                  Styles.lineHeight14,
+            {FUND_MANAGEMENT.map((item, index) => {
+              return (
+                <View style={[Styles.alignItemsFlexStart, Styles.marginBottom16]} key={index}>
+                  <Text
+                    style={[
+                      Styles.poppinsSemiBold,
+                      Styles.fontSize12,
+                      Styles.lineHeight14,
 
-                  Styles.colorBlack,
-                ]}
-              >
-                George Jacob
-              </Text>
-              <Text
-                style={[
-                  Styles.poppinsRegular,
-                  Styles.fontSize12,
-                  Styles.lineHeight14,
-                  Styles.colorGraniteGray,
-                  Styles.marginTop8,
-                ]}
-              >
-                April 2023 - Present
-              </Text>
-            </View>
-            <View style={[Styles.alignItemsFlexStart, Styles.marginBottom16]}>
-              <Text
-                style={[
-                  Styles.poppinsSemiBold,
-                  Styles.fontSize12,
-                  Styles.lineHeight16,
-
-                  Styles.colorBlack,
-                ]}
-              >
-                Mathew Jain
-              </Text>
-              <Text
-                style={[
-                  Styles.poppinsRegular,
-                  Styles.fontSize12,
-                  Styles.lineHeight16,
-                  Styles.colorGraniteGray,
-                  Styles.marginTop8,
-                ]}
-              >
-                September 2022 - Present
-              </Text>
-            </View>
+                      Styles.colorBlack,
+                    ]}
+                  >
+                    {item.name}
+                  </Text>
+                  <Text
+                    style={[
+                      Styles.poppinsRegular,
+                      Styles.fontSize12,
+                      Styles.lineHeight14,
+                      Styles.colorGraniteGray,
+                      Styles.marginTop8,
+                    ]}
+                  >
+                    {item.duration}
+                  </Text>
+                </View>
+              );
+            })}
           </View>
         ) : (
           <View style={[Styles.marginTop12]}>
@@ -655,7 +683,18 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
             </TouchableOpacity>
             <View style={[Styles.paddingHorizontal16, Styles.paddingBottom20]}>
               <View style={[Styles.marginVertical12, Styles.rowCenter]}>
-                <Image source={data.image} style={[Styles.HeightWidth44, Styles.marginRight8]} />
+                <View
+                  style={[
+                    Styles.Height40,
+                    Styles.Width40,
+                    Styles.backgroundColorWhite,
+                    Styles.marginRight8,
+                    Styles.borderRadius8,
+                  ]}
+                >
+                  <Image source={data.image} style={[Styles.HeightWidth44]} />
+                </View>
+
                 <View>
                   <Text
                     style={[
@@ -665,15 +704,12 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
                       Styles.colorWhite,
                     ]}
                   >
-                    {data.name}
+                    {data?.scheme_name_unique}
                   </Text>
-                  {data.properties.length > 0 && (
+                  {PROPERTIES.length > 0 && (
                     <View style={[Styles.rowCenter, Styles.marginTop6]}>
-                      {data.properties.map((item: any, index: number) => (
-                        <View
-                          key={index}
-                          style={[Styles.rowCenter, Styles.marginRight12, Styles.marginBottom8]}
-                        >
+                      {PROPERTIES.map((item: any, index: number) => (
+                        <View key={index} style={[Styles.rowCenter, Styles.marginRight12]}>
                           <View
                             style={[
                               Styles.HeightWidth4,
@@ -690,7 +726,7 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
                               Styles.colorWhite,
                             ]}
                           >
-                            {item.name}
+                            {item.label}
                           </Text>
                         </View>
                       ))}
@@ -763,7 +799,7 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
                         Styles.marginTop2,
                       ]}
                     >
-                      {data.returns_percentage}
+                      33.71%
                     </Text>
                   </View>
                   <View style={[Styles.alignItemsCenter]}>
@@ -787,7 +823,7 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
                           Styles.marginRight4,
                         ]}
                       >
-                        {data.rating}
+                        5
                       </Text>
                       <Icon name="rating" size={scaleWidth(10)} color={COLORS.GOLD} />
                     </View>
@@ -813,7 +849,7 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
                       ]}
                     >
                       <Text style={[Styles.interSemiBold]}>₹</Text>
-                      {data.min_sip}
+                      7,800
                     </Text>
                   </View>
                 </View>

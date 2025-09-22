@@ -10,17 +10,18 @@ import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
 import { FundCard } from '../../Component/Cards';
 import { FundFilterModal } from '../../Component/Modal';
-// import { StackNavigationProp } from '@react-navigation/stack';
-// import { useNavigation } from '@react-navigation/native';
+import { StackNavigationProp } from '@react-navigation/stack';
+import { useNavigation } from '@react-navigation/native';
 import { Service } from '../../../Service';
+import { ScreenLoader } from '../../Component/Others';
 
 // define types
-// type RootStackParamList = {
-//   'fund-detail': { id: number };
-// };
+type RootStackParamList = {
+  'fund-detail': { id: number };
+};
 
 // define navigation type
-// type NavigationType = StackNavigationProp<RootStackParamList>;
+type NavigationType = StackNavigationProp<RootStackParamList>;
 
 const TABS = [
   {
@@ -209,12 +210,13 @@ const TABS = [
 // ];
 
 const FundList: React.FC = () => {
-  // const navigation = useNavigation<NavigationType>();
+  const navigation = useNavigation<NavigationType>();
   // useState variables
   const [selectedTab, setSelectedTab] = useState<number>(1);
   const [filterData, setFilterData] = useState<any>([]);
   const [filterModal, setFilterModal] = useState<boolean>(false);
   const [fundList, setFundList] = useState<any>([]);
+  const [screenLoader, setScreenLoader] = useState<boolean>(true);
   // const [selectedFilters, setSelectedFilters] = useState<any>({});
   // const [pageNum, setPageNum] = useState<number>(1);
   // const [footerLoader, setFooterLoader] = useState<boolean>(false);
@@ -237,52 +239,71 @@ const FundList: React.FC = () => {
   };
   // Function - handle view detail
   const _handleViewDetail = (id: number) => {
-    // navigation.navigate('fund-detail', { id: id });
-    console.log(id);
+    navigation.navigate('fund-detail', { id: id });
+    console.log('id ======>', id);
   };
 
   // API - get fund filters
+  // async function _getFilters() {
+  //   const get = true;
+  //   const api = 'mf/filters';
+  //   const token = null;
+  //   const params = null;
+  //   try {
+  //     const response = await Service(get, api, params, token);
+  //     console.log(api, '==>', JSON.stringify(response));
+
+  //     const RADIO_TYPE = ['sort_by', 'asset_categories', 'collections', 'fund_options', 'rating'];
+
+  //     const result = Object.keys(response?.data).map((key, index) => {
+  //       const value = response?.data[key];
+
+  //       const filterType = RADIO_TYPE.includes(key.toLowerCase()) ? 'radio' : 'checkbox';
+
+  //       const formattedName = key
+  //         .replace(/_/g, ' ')
+  //         .replace(/\w\S*/g, (word) => word.charAt(0).toUpperCase() + word.substr(1).toLowerCase());
+
+  //       return {
+  //         id: index + 1,
+  //         name: formattedName,
+  //         filterType,
+  //         filters: Array.isArray(value)
+  //           ? value.map((item: any) => ({
+  //               label: item?.label ?? item,
+  //               value: item?.value ?? item,
+  //             }))
+  //           : [
+  //               {
+  //                 label: value?.label ?? value?.toString() ?? formattedName,
+  //                 value: value?.value ?? value,
+  //               },
+  //             ],
+  //       };
+  //     });
+
+  //     if (response.status_code === 200) {
+  //       console.log('formatted filters::::', JSON.stringify(result));
+  //       setFilterData(result);
+  //     } else {
+  //       setFilterData([]);
+  //     }
+  //   } catch (err) {
+  //     console.log('Something went wrong while fetching data', err);
+  //   }
+  // }
   async function _getFilters() {
     const get = true;
-    const api = 'mf/filters';
+    const api = 'scheme/filters';
     const token = null;
     const params = null;
     try {
       const response = await Service(get, api, params, token);
       console.log(api, '==>', JSON.stringify(response));
 
-      const RADIO_TYPE = ['sort_by', 'asset_categories', 'collections', 'fund_options', 'rating'];
-
-      const result = Object.keys(response?.data).map((key, index) => {
-        const value = response?.data[key];
-
-        const filterType = RADIO_TYPE.includes(key.toLowerCase()) ? 'radio' : 'checkbox';
-
-        const formattedName = key
-          .replace(/_/g, ' ')
-          .replace(/\w\S*/g, (word) => word.charAt(0).toUpperCase() + word.substr(1).toLowerCase());
-
-        return {
-          id: index + 1,
-          name: formattedName,
-          filterType,
-          filters: Array.isArray(value)
-            ? value.map((item: any) => ({
-                label: item?.label ?? item,
-                value: item?.value ?? item,
-              }))
-            : [
-                {
-                  label: value?.label ?? value?.toString() ?? formattedName,
-                  value: value?.value ?? value,
-                },
-              ],
-        };
-      });
-
       if (response.status_code === 200) {
-        console.log('formatted filters::::', JSON.stringify(result));
-        setFilterData(result);
+        // console.log('formatted filters::::', JSON.stringify(re));
+        setFilterData(response?.data);
       } else {
         setFilterData([]);
       }
@@ -291,10 +312,10 @@ const FundList: React.FC = () => {
     }
   }
 
-  // API Function - getBasketList
+  // API Function - get fund list
   async function _getFundList(appliedFilters: any = {}) {
     const get = false;
-    const api = 'mf/list';
+    const api = 'scheme/list';
     const token = null;
 
     const defaultFilters = {
@@ -320,111 +341,123 @@ const FundList: React.FC = () => {
       console.log(api, '==> response:', JSON.stringify(response), JSON.stringify(params));
 
       if (response.status_code === 200) {
-        setFundList(response?.data?.data);
+        setFundList(response?.data?.funds);
       } else {
         setFundList([]);
       }
+      setScreenLoader(false);
     } catch (err) {
       console.log('Something went wrong while fetching data', err);
+      setScreenLoader(false);
     }
   }
 
   return (
     <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]} edges={['top']}>
       <Statusbar type={1} />
-      <ScrollView
-        keyboardShouldPersistTaps={'always'}
-        bounces={false}
-        overScrollMode="never"
-        style={[Styles.paddingHorizontal16, Styles.paddingTop16]}
-        showsVerticalScrollIndicator={false}
-      >
-        <CustomNavBar type={1} navigationEnabled={true} title="Explore Funds" />
 
-        <TouchableOpacity
-          activeOpacity={0.8}
-          style={[
-            Styles.Height40,
-            Styles.justifyCenter,
-            Styles.paddingHorizontal12,
-            Styles.paddingVertical10,
-            Styles.borderRadius8,
-            Styles.borderWidth1,
-            Styles.borderColorLightishGrey,
-          ]}
-        >
-          <View style={[Styles.rowSpaceCenter]}>
-            <View style={[Styles.rowCenter]}>
-              <Icon
-                name="search"
-                size={scaleWidth(14)}
-                color={COLORS.PURE_BLACK}
-                style={[Styles.padding4, Styles.marginRight8]}
-              />
-              <Text
-                style={[
-                  Styles.poppinsRegular,
-                  Styles.fontSize14,
-                  Styles.lineHeight16,
-                  Styles.colorPlaceHolder,
-                ]}
-              >
-                Search funds
-              </Text>
-            </View>
-            <TouchableOpacity
-              activeOpacity={0.8}
-              hitSlop={{ right: 20, left: 20, bottom: 20, top: 20 }}
-              style={[Styles.padding4]}
-              onPress={_handleSort}
-            >
-              <Icon name="sort" size={scaleWidth(16)} color={COLORS.PURE_BLACK} />
-            </TouchableOpacity>
-          </View>
-        </TouchableOpacity>
-
-        <View style={[Styles.marginVertical16, Styles.marginTop20]}>
-          <Tabs type={1} data={TABS} selectedId={selectedTab} onSelect={_handleTabs} />
+      {screenLoader == true ? (
+        <View style={[Styles.flexOne, Styles.center]}>
+          <ScreenLoader type={2} />
         </View>
-        <View style={[Styles.alignItemsFlexEnd]}>
-          <TouchableOpacity activeOpacity={0.8} style={[Styles.rowCenter]}>
-            <Icon
-              name="up-down-arrow"
-              size={scaleWidth(12)}
-              color={COLORS.LAVENDER}
-              style={[Styles.marginRight4]}
-            />
-            <Text
-              style={[
-                Styles.poppinsRegular,
-                Styles.fontSize10,
-                Styles.lineHeight16,
-                Styles.colorTextGrey,
-              ]}
-            >
-              3Y returns
-            </Text>
-          </TouchableOpacity>
-        </View>
-        <View style={[]}>
-          <FlatList
-            data={fundList}
+      ) : (
+        <>
+          <ScrollView
+            keyboardShouldPersistTaps={'always'}
             bounces={false}
             overScrollMode="never"
-            keyboardShouldPersistTaps="always"
+            style={[Styles.paddingHorizontal16, Styles.paddingTop16]}
             showsVerticalScrollIndicator={false}
-            keyExtractor={(item, index) => `key-${index}`}
-            contentContainerStyle={[Styles.marginVertical16]}
-            renderItem={({ item }) => {
-              return (
-                <View>
-                  <FundCard data={item} onPress={() => _handleViewDetail(item?.id)} />
+          >
+            <CustomNavBar type={1} navigationEnabled={true} title="Explore Funds" />
+
+            <TouchableOpacity
+              activeOpacity={0.8}
+              style={[
+                Styles.Height40,
+                Styles.justifyCenter,
+                Styles.paddingHorizontal12,
+                Styles.paddingVertical10,
+                Styles.borderRadius8,
+                Styles.borderWidth1,
+                Styles.borderColorLightishGrey,
+              ]}
+            >
+              <View style={[Styles.rowSpaceCenter]}>
+                <View style={[Styles.rowCenter]}>
+                  <Icon
+                    name="search"
+                    size={scaleWidth(14)}
+                    color={COLORS.PURE_BLACK}
+                    style={[Styles.padding4, Styles.marginRight8]}
+                  />
+                  <Text
+                    style={[
+                      Styles.poppinsRegular,
+                      Styles.fontSize14,
+                      Styles.lineHeight16,
+                      Styles.colorPlaceHolder,
+                    ]}
+                  >
+                    Search funds
+                  </Text>
                 </View>
-              );
-            }}
-          />
-        </View>
-      </ScrollView>
+                <TouchableOpacity
+                  activeOpacity={0.8}
+                  hitSlop={{ right: 20, left: 20, bottom: 20, top: 20 }}
+                  style={[Styles.padding4]}
+                  onPress={_handleSort}
+                >
+                  <Icon name="sort" size={scaleWidth(16)} color={COLORS.PURE_BLACK} />
+                </TouchableOpacity>
+              </View>
+            </TouchableOpacity>
+
+            <View style={[Styles.marginVertical16, Styles.marginTop20]}>
+              <Tabs type={1} data={TABS} selectedId={selectedTab} onSelect={_handleTabs} />
+            </View>
+            <View style={[Styles.alignItemsFlexEnd]}>
+              <TouchableOpacity activeOpacity={0.8} style={[Styles.rowCenter]}>
+                <Icon
+                  name="up-down-arrow"
+                  size={scaleWidth(12)}
+                  color={COLORS.LAVENDER}
+                  style={[Styles.marginRight4]}
+                />
+                <Text
+                  style={[
+                    Styles.poppinsRegular,
+                    Styles.fontSize10,
+                    Styles.lineHeight16,
+                    Styles.colorTextGrey,
+                  ]}
+                >
+                  3Y returns
+                </Text>
+              </TouchableOpacity>
+            </View>
+            <View style={[]}>
+              <FlatList
+                data={fundList}
+                bounces={false}
+                overScrollMode="never"
+                keyboardShouldPersistTaps="always"
+                showsVerticalScrollIndicator={false}
+                keyExtractor={(item, index) => `key-${index}`}
+                contentContainerStyle={[Styles.marginVertical16]}
+                renderItem={({ item }) => {
+                  return (
+                    <View>
+                      <FundCard data={item} onPress={() => _handleViewDetail(item?.mf_id)} />
+                    </View>
+                  );
+                }}
+              />
+            </View>
+          </ScrollView>
+        </>
+      )}
+
       <FundFilterModal
         show={filterModal}
         data={filterData}

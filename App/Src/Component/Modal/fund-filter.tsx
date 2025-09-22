@@ -114,7 +114,8 @@ const FundFilterModal: React.FC<FundFilterProps> = (props: FundFilterProps) => {
   // inside _handleApply
   const _handleApply = () => {
     const transformed = _transformFilters(selectedFilters, data);
-    props.onPress(transformed); // ✅ sends to FundList
+    console.log('data sending::', JSON.stringify(transformed));
+    props.onPress(transformed);
   };
 
   const _renderFilterItem = ({ item }: { item: any }) => {
@@ -122,8 +123,11 @@ const FundFilterModal: React.FC<FundFilterProps> = (props: FundFilterProps) => {
     const filterType = activeTab.filterType || 'checkbox';
     const selected = selectedFilters[groupId] || [];
 
-    const isSelected =
-      filterType === 'checkbox' ? selected.includes(item.value) : selected[0] === item.value;
+    // 🔹 Normalize
+    const label = typeof item.name === 'string' ? item.name : item.name.label;
+    const value = typeof item.name === 'string' ? item.id : item.name.value; // use collection "value"
+
+    const isSelected = filterType === 'checkbox' ? selected.includes(value) : selected[0] === value;
 
     const iconName =
       filterType === 'checkbox'
@@ -138,7 +142,7 @@ const FundFilterModal: React.FC<FundFilterProps> = (props: FundFilterProps) => {
       <TouchableOpacity
         activeOpacity={0.8}
         style={[Styles.rowCenter, Styles.marginBottom16]}
-        onPress={() => _handleToggle(groupId, item.value, filterType)}
+        onPress={() => _handleToggle(groupId, value, filterType)} // ✅ pass normalized value
       >
         <Icon
           name={iconName}
@@ -146,9 +150,7 @@ const FundFilterModal: React.FC<FundFilterProps> = (props: FundFilterProps) => {
           color={isSelected ? COLORS.PRIMARY : '#CAC9CB'}
           style={[Styles.marginRight8]}
         />
-        <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.colorBlack]}>
-          {item.label}
-        </Text>
+        <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.colorBlack]}>{label}</Text>
       </TouchableOpacity>
     );
   };
