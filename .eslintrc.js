@@ -201,7 +201,13 @@ module.exports = {
           'arn',
           'aum',
           'handlelogout',
+          'Signin',
           'mf',
+          '3bnl80kfar1m04njlqkitrcem7a7v08v',
+          'googleusercontent',
+          'onttqmeomic4nlnhfecn6ksp613epj6s',
+          'paly',
+          '5mpuslvudvqoncgtd95c28com6kflsl4'
         ],
         skipIfMatch: ['^[-\\w]+/[-\\w.]+$', '^http://[^s]*'],
         minLength: 3,

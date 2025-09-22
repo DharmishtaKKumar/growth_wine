@@ -222,7 +222,12 @@ const SignUp: React.FC<SignUpRouteProps> = (props: SignUpRouteProps) => {
             <View style={[Styles.Height1, Styles.Width148, Styles.backgroundColorGrey]} />
           </View>
           <View style={[Styles.marginVertical8]}>
-            <SocialLoginButton loading={false} isDisabled={false} onPress={_handleContinue} />
+            <SocialLoginButton
+              type={1}
+              loading={false}
+              isDisabled={false}
+              onPress={_handleContinue}
+            />
           </View>
 
           <View style={[Styles.rowCenter, Styles.justifyCenter, Styles.paddingVertical12]}>

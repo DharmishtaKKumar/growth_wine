@@ -486,6 +486,7 @@ const Home: React.FC = () => {
                         Styles.marginTop20,
                         Styles.marginBottom16,
                         { width: scaleWidth(306) },
+                        Baskets.length === 1 && Styles.alignSelfCenter,
                         Styles.row,
                       ]}
                     >
@@ -493,6 +494,7 @@ const Home: React.FC = () => {
                         onPress={() => {
                           navigation.navigate('basket-detail', { data: item });
                         }}
+                        isStack={true}
                         index={index}
                         name={item.basket_name}
                         image={item.basket_image}
