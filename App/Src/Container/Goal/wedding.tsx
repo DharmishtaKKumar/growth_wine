@@ -323,7 +323,7 @@ const Wedding: React.FC<WeddingRouteProps> = (props: WeddingRouteProps) => {
                   <AmountInput
                     id="amount"
                     type={3}
-                    label={`Got a budget in mind for your big day?*`}
+                    label={`Got a budget in mind for your big day?`}
                     value={_formatToRupees(amount)}
                     placeHolder="70,00,000"
                     autoCapitalize="none"

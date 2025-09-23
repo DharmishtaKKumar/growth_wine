@@ -100,7 +100,7 @@ const FundCalculator: React.FC = () => {
           autoCapitalize="none"
           focusId={focusId}
           isMandatory={true}
-          frequency={selectedTab == 1 ? 'Monthly' : 'One-Time'}
+          frequency={selectedTab == 1 ? 'Monthly' : 'One-time'}
           editable={true}
           inputRef={selectedTab == 1 ? sipAmountRef : lumpsumAmountRef}
           returnKeyType="done"

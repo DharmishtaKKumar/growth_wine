@@ -14,6 +14,7 @@ import { scaleWidth } from '../../../Helper/responsive';
 import Icon from '../../../Assets/icon';
 import OtpInput from '../FormElements/otp-input';
 import { PrimaryButton } from '../Button';
+import { useSelector } from 'react-redux';
 
 // Define the type of data object
 type VerifyOTPModalProps = {
@@ -32,6 +33,9 @@ const VerifyOtpModal: React.FC<VerifyOTPModalProps> = (props: VerifyOTPModalProp
   // use reference variable
   const otpRef = useRef<TextInput | null>(null);
 
+  // useSelector variable
+  const PROFILE_DATA = useSelector((state: any) => state.Reducer.USER_DATA);
+
   // useState variables
   const [modalVisible, setModalVisible] = useState<boolean>(props.show);
   const [otp, setOtp] = useState<string>('');
@@ -44,6 +48,7 @@ const VerifyOtpModal: React.FC<VerifyOTPModalProps> = (props: VerifyOTPModalProp
 
   // Set email otp timer
   useEffect(() => {
+    console.log(JSON.stringify(PROFILE_DATA));
     if (second > 0) {
       setTimeout(() => setSecond(second - 1), 1000);
     }
@@ -188,7 +193,9 @@ const VerifyOtpModal: React.FC<VerifyOTPModalProps> = (props: VerifyOTPModalProp
                 ]}
               >
                 A 4-digit OTP has been sent to{' '}
-                <Text style={[Styles.poppinsMedium, Styles.colorBlack]}>+91 92883 38882,</Text>{' '}
+                <Text style={[Styles.poppinsMedium, Styles.colorBlack]}>
+                  {PROFILE_DATA?.phone?.phone_number},
+                </Text>{' '}
                 Please enter it below to redeem your fund
               </Text>
             ) : (

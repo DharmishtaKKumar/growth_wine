@@ -291,10 +291,10 @@ const Retirement: React.FC<RetirementProps> = (props: RetirementProps) => {
                 <Image
                   source={{ uri: goalDetail?.admin_configured?.image }}
                   style={[
-                    Styles.Height89,
-                    Styles.Width133,
+                    Styles.Height90,
+                    Styles.Width156,
                     Styles.resizeModeContain,
-                    { marginBottom: -9 },
+                    { marginBottom: -5 },
                   ]}
                 />
               </View>
@@ -321,7 +321,7 @@ const Retirement: React.FC<RetirementProps> = (props: RetirementProps) => {
                   <AmountInput
                     id="monthly-expense"
                     type={3}
-                    label={`What’s your Monthly expense?*`}
+                    label={`What’s your Monthly expense?`}
                     value={_formatToRupees(monthlyExpense)}
                     placeHolder="70,00,000"
                     autoCapitalize="none"

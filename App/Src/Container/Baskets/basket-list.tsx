@@ -206,7 +206,7 @@ const BasketList: React.FC = () => {
           showsVerticalScrollIndicator={false}
           contentContainerStyle={[Styles.flexGrowOne]}
         >
-          <CustomNavBar type={1} navigationEnabled={false} title="Invest in Baskets" />
+          <CustomNavBar type={1} navigationEnabled={false} title="Invest in Vines" />
 
           {screenLoader == true ? (
             <ScreenLoader type={2} />

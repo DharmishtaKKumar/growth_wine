@@ -458,7 +458,7 @@ const Home: React.FC = () => {
                       Styles.colorWhite,
                     ]}
                   >
-                    Pre-defined Baskets
+                    Pre-defined Vines
                   </Text>
 
                   <TouchableOpacity activeOpacity={0.6} onPress={() => _handleBasketViewAll()}>
@@ -486,7 +486,7 @@ const Home: React.FC = () => {
                         Styles.marginTop20,
                         Styles.marginBottom16,
                         { width: scaleWidth(306) },
-                        Baskets.length === 1 && Styles.alignSelfCenter,
+                        basketData.length === 1 && Styles.alignSelfCenter,
                         Styles.row,
                       ]}
                     >

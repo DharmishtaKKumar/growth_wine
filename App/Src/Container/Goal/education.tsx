@@ -317,7 +317,7 @@ const Education: React.FC<ChildProps> = (props: ChildProps) => {
                   <AmountInput
                     id="amount"
                     type={3}
-                    label={`What’s your expected education fee?*`}
+                    label={`What’s your expected education fee?`}
                     value={_formatToRupees(amount)}
                     placeHolder="70,00,000"
                     autoCapitalize="none"
