@@ -11,6 +11,7 @@ import { View, Text, ScrollView, Image, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { RouteProp, useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
+import Toast from 'react-native-toast-message';
 
 // manual imports
 import { COLORS, CONSTANTS, Styles } from '../../../Theme';
@@ -22,7 +23,6 @@ import { scaleHeight, scaleWidth } from '../../../Helper/responsive';
 import { PrimaryButton } from '../../Component/Button';
 import { BasketInfoModal, EditSipModal } from '../../Component/Modal';
 import { Statusbar } from '../../Component/StatusBar';
-import Toast from 'react-native-toast-message';
 
 const BASKET_CARDS = [
   {

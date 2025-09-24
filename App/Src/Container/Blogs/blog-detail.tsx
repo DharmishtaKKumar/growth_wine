@@ -18,6 +18,9 @@ import {
   TextInput,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { RouteProp, useNavigation } from '@react-navigation/native';
+import { StackNavigationProp } from '@react-navigation/stack';
+import LinearGradient from 'react-native-linear-gradient';
 
 // manual imports
 import { COLORS, CONSTANTS, Styles } from '../../../Theme';
@@ -25,11 +28,8 @@ import Images from '../../../Assets/Images';
 import { _formatToRupees } from '../../../Helper/converter';
 import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
-import { RouteProp, useNavigation } from '@react-navigation/native';
-import { StackNavigationProp } from '@react-navigation/stack';
 import { BlogCard } from '../../Component/Cards';
 import COLOUR from '../../../Theme/colors';
-import LinearGradient from 'react-native-linear-gradient';
 import { Statusbar } from '../../Component/StatusBar';
 
 const TABLE_CONTENT = [

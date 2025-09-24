@@ -1,4 +1,12 @@
+/*
+ *   File : unlock.tsx
+ *   Author URI : https://evoqins.com
+ *   Description : unlock screen
+ *   Integrations : nil
+ *   Version : v1.1
+ */
 import {
+  Text,
   Keyboard,
   KeyboardAvoidingView,
   ScrollView,
@@ -9,22 +17,22 @@ import {
 import React, { useContext, useEffect, useRef, useState } from 'react';
 import { useNavigation } from '@react-navigation/native';
 // import * as LocalAuthentication from 'expo-local-authentication';
+import EncryptedStorage from 'react-native-encrypted-storage';
+import Toast from 'react-native-toast-message';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { StackNavigationProp } from '@react-navigation/stack';
 
+// manual import
 import { Styles } from '../../../Theme';
 import { AuthBanner } from '../../Component/AuthBanner';
 import OtpInput from '../../Component/FormElements/otp-input';
 import { PrimaryButton } from '../../Component/Button';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { StackNavigationProp } from '@react-navigation/stack';
 import { BiometricLoginModal } from '../../Component/Modal';
-import { Text } from 'react-native';
 import { AuthContext } from '../../../Navigator/router';
 import { Statusbar } from '../../Component/StatusBar';
-import EncryptedStorage from 'react-native-encrypted-storage';
 import { Service } from '../../../Service';
 import { Store } from '../../../Store';
 import { _getProfile } from '../../../Helper';
-import Toast from 'react-native-toast-message';
 
 // Define the parameter types for each screen in the stack
 type RootStackParamList = {

@@ -1,3 +1,9 @@
+/* File : basket-breakdown.tsx
+ * Description :bakset breakdown screen
+ * Author URI : https://evoqins.com
+ * Integrations :NIL
+ * Version : v1.1
+ */
 import React, { useEffect, useState } from 'react';
 import { RouteProp, useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
@@ -12,6 +18,8 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import LinearGradient from 'react-native-linear-gradient';
+
+// manual import
 import { COLORS, Styles } from '../../../Theme';
 import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';

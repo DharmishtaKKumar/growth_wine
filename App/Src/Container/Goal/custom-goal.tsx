@@ -19,6 +19,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 // import { StackNavigationProp } from '@react-navigation/stack';
 import { RouteProp } from '@react-navigation/native';
+import Toast from 'react-native-toast-message';
 
 // manual import
 import { Styles } from '../../../Theme';
@@ -33,7 +34,6 @@ import { _formatAmount, _formatToRupees } from '../../../Helper/converter';
 import { CalculateInvestmentModal } from '../../Component/Modal';
 import { _calculateInflation, _getGoalDetail } from '../../../Helper';
 import { ScreenLoader } from '../../Component/Others';
-import Toast from 'react-native-toast-message';
 import { Service } from '../../../Service';
 
 // define types

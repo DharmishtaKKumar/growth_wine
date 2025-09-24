@@ -10,14 +10,14 @@ import { View, Text, ScrollView, FlatList } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Styles } from '../../../Theme';
 import { Statusbar } from '../../Component/StatusBar';
+import Toast from 'react-native-toast-message';
+import { StackNavigationProp } from '@react-navigation/stack';
+import { useNavigation } from '@react-navigation/native';
 
 //manual imports
 import { InvestGoalCard } from '../../Component/Cards';
-import { StackNavigationProp } from '@react-navigation/stack';
-import { useNavigation } from '@react-navigation/native';
 import { CreateGoal } from '../../Component/Modal';
 import { Service } from '../../../Service';
-import Toast from 'react-native-toast-message';
 import { _getGoalDetail, _handleGoalNavigation } from '../../../Helper';
 import { ScreenLoader } from '../../Component/Others';
 

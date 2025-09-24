@@ -20,6 +20,10 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import LinearGradient from 'react-native-linear-gradient';
+import moment from 'moment';
+import Accordion from 'react-native-collapsible/Accordion';
+import { RouteProp, useNavigation } from '@react-navigation/native';
+import { StackNavigationProp } from '@react-navigation/stack';
 
 // manual imports
 import { COLORS, CONSTANTS, Styles } from '../../../Theme';
@@ -28,16 +32,12 @@ import Images from '../../../Assets/Images';
 import { AmountInput } from '../../Component/FormElements';
 import { _formatToRupees } from '../../../Helper/converter';
 import { PrimaryButton } from '../../Component/Button';
-import { RouteProp, useNavigation } from '@react-navigation/native';
 import { Tabs } from '../../Component/Tabs';
 import { AmountChip } from '../../Component/Chips';
-import Accordion from 'react-native-collapsible/Accordion';
 import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
 import { PaymentMethodModal, SIPDateModal, SuccessModal } from '../../Component/Modal';
-import { StackNavigationProp } from '@react-navigation/stack';
 import Slider from '../../Component/FormElements/slider';
-import moment from 'moment';
 import { Statusbar } from '../../Component/StatusBar';
 
 // define types

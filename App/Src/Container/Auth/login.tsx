@@ -1,3 +1,11 @@
+/*
+ *   File : login.tsx
+ *   Author URI : https://evoqins.com
+ *   Description : login screen
+ *   Integrations : nil
+ *   Version : v1.1
+ */
+
 import React, { useEffect, useRef, useState } from 'react';
 import {
   View,
@@ -8,15 +16,17 @@ import {
   ScrollView,
   Keyboard,
 } from 'react-native';
-import { Styles } from '../../../Theme';
-import { AuthBanner } from '../../Component/AuthBanner';
+import Toast from 'react-native-toast-message';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { RouteProp, useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
+
+// manual import
+import { Styles } from '../../../Theme';
+import { AuthBanner } from '../../Component/AuthBanner';
 import { PhoneInput } from '../../Component/FormElements';
 import { PrimaryButton } from '../../Component/Button';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import { Statusbar } from '../../Component/StatusBar';
-import Toast from 'react-native-toast-message';
 import { Service } from '../../../Service';
 
 type RootStackParamList = {

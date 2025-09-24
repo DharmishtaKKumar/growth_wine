@@ -14,27 +14,27 @@ import {
   Image,
   TextInput,
   TouchableWithoutFeedback,
+  Animated,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { RouteProp } from '@react-navigation/native';
+// import { StackNavigationProp } from '@react-navigation/stack';
+import Toast from 'react-native-toast-message';
 
 // manual import
 import { Styles } from '../../../Theme';
 import Images from '../../../Assets/Images';
 import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
-import { RouteProp } from '@react-navigation/native';
 import { PrimaryButton } from '../../Component/Button';
 import { Statusbar } from '../../Component/StatusBar';
-// import { StackNavigationProp } from '@react-navigation/stack';
 import { CustomNavBar } from '../../Component/Header';
 import { AmountInput, Slider } from '../../Component/FormElements';
-import { Animated } from 'react-native';
 import { _formatAmount, _formatToRupees } from '../../../Helper/converter';
 import { CalculateInvestmentModal } from '../../Component/Modal';
 import { _calculateInflation, _getGoalDetail } from '../../../Helper';
 import { ScreenLoader } from '../../Component/Others';
 import { Service } from '../../../Service';
-import Toast from 'react-native-toast-message';
 
 // define types
 // type RootStackParamList = Record<string, undefined>;

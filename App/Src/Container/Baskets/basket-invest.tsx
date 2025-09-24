@@ -1,3 +1,9 @@
+/* File : basket-invest.tsx
+ * Description :bakset invest screen
+ * Author URI : https://evoqins.com
+ * Integrations :NIL
+ * Version : v1.1
+ */
 import React, { useEffect, useRef, useState } from 'react';
 import { RouteProp, useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
@@ -14,7 +20,11 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import LinearGradient from 'react-native-linear-gradient';
+import { SIPDateModal } from '../../Component/Modal';
 import Accordion from 'react-native-collapsible/Accordion';
+import moment from 'moment';
+
+// manual import
 import { COLORS, Styles } from '../../../Theme';
 import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
@@ -24,8 +34,6 @@ import { AmountInput, Slider } from '../../Component/FormElements';
 import { _formatToRupees } from '../../../Helper/converter';
 import { Tabs } from '../../Component/Tabs';
 import { PrimaryButton } from '../../Component/Button';
-import { SIPDateModal } from '../../Component/Modal';
-import moment from 'moment';
 import { Statusbar } from '../../Component/StatusBar';
 
 // define types

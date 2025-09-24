@@ -9,13 +9,13 @@
 import React from 'react';
 import { View, ScrollView, FlatList } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { RouteProp, useNavigation } from '@react-navigation/native';
+import { StackNavigationProp } from '@react-navigation/stack';
 
 // manual imports
 import { CONSTANTS, Styles } from '../../../Theme';
 import Images from '../../../Assets/Images';
 import { _formatToRupees } from '../../../Helper/converter';
-import { RouteProp, useNavigation } from '@react-navigation/native';
-import { StackNavigationProp } from '@react-navigation/stack';
 import { BlogCard } from '../../Component/Cards';
 import { CustomNavBar } from '../../Component/Header';
 

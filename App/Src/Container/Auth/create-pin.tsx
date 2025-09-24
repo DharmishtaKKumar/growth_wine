@@ -1,3 +1,11 @@
+/*
+ *   File : create-pin.tsx
+ *   Author URI : https://evoqins.com
+ *   Description : set pin screen
+ *   Integrations : nil
+ *   Version : v1.1
+ */
+
 import {
   BackHandler,
   Keyboard,
@@ -9,22 +17,22 @@ import {
 import React, { useContext, useEffect, useRef, useState } from 'react';
 import { RouteProp, useNavigation } from '@react-navigation/native';
 // import * as LocalAuthentication from 'expo-local-authentication';
+import ReactNativeBiometrics, { BiometryTypes } from 'react-native-biometrics';
+import EncryptedStorage from 'react-native-encrypted-storage';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { StackNavigationProp } from '@react-navigation/stack';
+import Toast from 'react-native-toast-message';
 
 import { Styles } from '../../../Theme';
 import { AuthBanner } from '../../Component/AuthBanner';
 import OtpInput from '../../Component/FormElements/otp-input';
 import { PrimaryButton } from '../../Component/Button';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { StackNavigationProp } from '@react-navigation/stack';
 import { EnableBiometricModal, SetBiometric } from '../../Component/Modal';
 import { Statusbar } from '../../Component/StatusBar';
 import { Service } from '../../../Service';
-import Toast from 'react-native-toast-message';
-import EncryptedStorage from 'react-native-encrypted-storage';
 import { AuthContext } from '../../../Navigator/router';
 import { Store } from '../../../Store';
 import { _getProfile } from '../../../Helper';
-import ReactNativeBiometrics, { BiometryTypes } from 'react-native-biometrics';
 
 // Define the parameter types for each screen in the stack
 type RootStackParamList = {

@@ -16,19 +16,19 @@ import {
   // ActivityIndicator,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { StackNavigationProp } from '@react-navigation/stack';
+import { RouteProp, useNavigation } from '@react-navigation/native';
 
 // manual import
 import { COLORS, Styles } from '../../../Theme';
 import Images from '../../../Assets/Images';
 import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
-import { RouteProp, useNavigation } from '@react-navigation/native';
 import { BasketChip } from '../../Component/Chips';
 import { Tabs } from '../../Component/Tabs';
 import { PrimaryButton } from '../../Component/Button';
 import { AboutBasket, Composition } from '../../Component/Others';
 import { Statusbar } from '../../Component/StatusBar';
-import { StackNavigationProp } from '@react-navigation/stack';
 import { AreaChart } from '../../Component/Chart';
 //import { AreaChart } from '../../Component/Chart';
 

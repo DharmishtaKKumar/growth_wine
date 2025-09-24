@@ -1,17 +1,24 @@
+/* File : fund-list.tsx
+ * Description :fund list screen
+ * Author URI : https://evoqins.com
+ * Integrations :NIL
+ * Version : v1.1
+ */
 import React, { useEffect, useState } from 'react';
-import { View, Text, TouchableOpacity, FlatList } from 'react-native';
+import { View, Text, TouchableOpacity, FlatList, ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { StackNavigationProp } from '@react-navigation/stack';
+import { useNavigation } from '@react-navigation/native';
+
+// manual import
 import { COLORS, Styles } from '../../../Theme';
 import { Statusbar } from '../../Component/StatusBar';
-import { ScrollView } from 'react-native';
 import { CustomNavBar } from '../../Component/Header';
 import { Tabs } from '../../Component/Tabs';
 import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
 import { FundCard } from '../../Component/Cards';
 import { FundFilterModal } from '../../Component/Modal';
-import { StackNavigationProp } from '@react-navigation/stack';
-import { useNavigation } from '@react-navigation/native';
 import { Service } from '../../../Service';
 import { ScreenLoader } from '../../Component/Others';
 

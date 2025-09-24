@@ -11,12 +11,13 @@ import { useNavigation, DrawerActions, CompositeNavigationProp } from '@react-na
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { DrawerNavigationProp } from '@react-navigation/drawer';
+import Toast from 'react-native-toast-message';
+import LinearGradient from 'react-native-linear-gradient';
 
 //manual imports
 import { Styles } from '../../../Theme';
 import Images from '../../../Assets/Images';
 import { scaleWidth } from '../../../Helper/responsive';
-import LinearGradient from 'react-native-linear-gradient';
 import { BasketCard, FinanceCard, ImportCard, InvestGoalCard } from '../../Component/Cards';
 import CarouselComponent from '../../Component/Plugins/Carousel/carousel';
 import { Tabs } from '../../Component/Tabs';
@@ -25,7 +26,6 @@ import StackCarousel from '../../Component/Plugins/Carousel/stack-carousel';
 import { HomeCard } from '../../Component/Others';
 import { _getGoalDetail, _getKYCStatus, _handleGoalNavigation } from '../../../Helper';
 import { Service } from '../../../Service';
-import Toast from 'react-native-toast-message';
 import { CreateGoal } from '../../Component/Modal';
 
 // const DASHBOARD = {
