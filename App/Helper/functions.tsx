@@ -68,15 +68,15 @@ export const _calculateCompoundInterest = (
 
 export const _handleGoalNavigation = (short_name: string): string | null => {
   switch (short_name) {
-    case 'Home':
+    case 'Dream Home':
       return 'house';
     case 'Wedding':
       return 'wedding';
     case 'Retirement':
       return 'retirement';
-    case 'Education':
+    case "Child's Future":
       return 'education';
-    case 'Car':
+    case 'Dream Car':
       return 'car';
     case 'Custom':
       return 'custom-goal';

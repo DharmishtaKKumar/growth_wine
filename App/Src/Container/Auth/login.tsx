@@ -109,7 +109,7 @@ const Login: React.FC<LoginRouteProps> = (props: LoginRouteProps) => {
       setPhoneError('Please enter a valid phone number');
       phoneRef.current?.focus();
       return false;
-    } else if (phoneNumber.length !== 10) {
+    } else if (phoneNumber.length !== 10 && countryCode === '+91') {
       setPhoneError('Phone number must be 10 digits');
       phoneRef.current?.focus();
       return false;

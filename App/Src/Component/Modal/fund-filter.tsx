@@ -67,9 +67,10 @@ const FundFilterModal: React.FC<FundFilterProps> = (props: FundFilterProps) => {
       setFilteredList(activeTab?.filters || []);
       return;
     }
-    const filtered = (activeTab?.filters || []).filter((item: any) =>
-      item.label.toLowerCase().includes(text.toLowerCase()),
-    );
+    const filtered = (activeTab?.filters || []).filter((item: any) => {
+      const label = typeof item.name === 'string' ? item.name : item?.name?.label || '';
+      return label.toLowerCase().includes(text.toLowerCase());
+    });
     setFilteredList(filtered);
   };
 

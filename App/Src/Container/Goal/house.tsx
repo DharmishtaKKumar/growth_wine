@@ -180,12 +180,11 @@ const House: React.FC<HouseGoalProps> = (props: HouseGoalProps) => {
         const meta_data = response.data.admin_configured.meta_data;
         const user_configured = response.data.user_configured;
 
-        setMetaData(response.data.admin_configured.meta_data);
-
         if (response.data.is_configured == true) {
-          setInflation(user_configured.inflation_rate);
-          setAmount(user_configured.corpus_amount_without_inflation);
-          setYear(user_configured.tenure);
+          setMetaData(response.data.user_configured.meta_data);
+          setInflation(user_configured.meta_data.inflation_rate);
+          setAmount(user_configured.meta_data.expected_corpus.default);
+          setYear(user_configured.meta_data.tenure.default);
           // if (user_configured.lumpsum > 0) {
           //     setActiveLumpsum(true);
           // }
@@ -196,6 +195,7 @@ const House: React.FC<HouseGoalProps> = (props: HouseGoalProps) => {
           // setSip(user_configured.sip);
           // setSelectedBasket(response.data.investment_style);
         } else {
+          setMetaData(response.data.admin_configured.meta_data);
           setInflation(meta_data.inflation_rate);
           setAmount(meta_data.expected_corpus.default);
           setAmount(meta_data?.expected_corpus?.min);

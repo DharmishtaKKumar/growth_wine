@@ -92,6 +92,7 @@ const Education: React.FC<ChildProps> = (props: ChildProps) => {
   useEffect(() => {
     const inflation_amount = _calculateInflation(amount, inflation, year);
     setTargetAmount(inflation_amount);
+    console.log('inflation_amount', inflation_amount);
   }, [amount, year]);
 
   useEffect(() => {
@@ -180,12 +181,11 @@ const Education: React.FC<ChildProps> = (props: ChildProps) => {
         const meta_data = response.data.admin_configured.meta_data;
         const user_configured = response.data.user_configured;
 
-        setMetaData(response.data.admin_configured.meta_data);
-
         if (response.data.is_configured == true) {
-          setInflation(user_configured.inflation_rate);
-          setAmount(user_configured.corpus_amount_without_inflation);
-          setYear(user_configured.tenure);
+          setMetaData(response.data.user_configured.meta_data);
+          setInflation(user_configured.meta_data.inflation_rate);
+          setAmount(user_configured.meta_data.expected_corpus.default);
+          setYear(user_configured.meta_data.tenure.default);
           // if (user_configured.lumpsum > 0) {
           //     setActiveLumpsum(true);
           // }
@@ -196,9 +196,10 @@ const Education: React.FC<ChildProps> = (props: ChildProps) => {
           // setSip(user_configured.sip);
           // setSelectedBasket(response.data.investment_style);
         } else {
+          setMetaData(response.data.admin_configured.meta_data);
           setInflation(meta_data.inflation_rate);
           setAmount(meta_data.expected_corpus.default);
-          setAmount(meta_data?.expected_corpus?.min);
+          // setAmount(meta_data?.expected_corpus?.min);
           setYear(meta_data.tenure.default);
           setLumpsum(0);
         }

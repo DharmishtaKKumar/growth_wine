@@ -13,6 +13,7 @@ type SearchInputProp = {
   editable: boolean;
   autoFocus: boolean;
   onPressItem: (value: string) => void;
+  onSort: () => void;
 };
 
 const SearchInput: React.FC<SearchInputProp> = (props: SearchInputProp) => {
@@ -20,7 +21,7 @@ const SearchInput: React.FC<SearchInputProp> = (props: SearchInputProp) => {
   const searchRef = useRef<any>('');
 
   // useState variables
-  // const [query, setQuery] = useState<string>('');
+  const [query, setQuery] = useState<string>('');
   const [type, setType] = useState<number | null>(null);
   const [focused, setFocused] = useState(false);
   // const [sortStatus, setSortStatus] = useState(props.sortFilterStatus);
@@ -36,7 +37,7 @@ const SearchInput: React.FC<SearchInputProp> = (props: SearchInputProp) => {
   // Function - clearing textInput
   const _handleClearInput = () => {
     searchRef.current = '';
-    // setQuery('');
+    setQuery('');
     props.onPressItem('');
   };
 
@@ -52,64 +53,70 @@ const SearchInput: React.FC<SearchInputProp> = (props: SearchInputProp) => {
 
   // Function - handle text change
   const _handleText = (value: string) => {
-    // console.log('value ::=>', value);
-    searchRef.current = value;
-    // setQuery(value);
+    console.log('value ::=>', value);
+    // searchRef.current = value;
+    setQuery(value);
     props.onPressItem(value);
   };
-
   const RenderTextInput = React.useCallback(
-    (props: TextInputProps) => (
-      <View style={[Styles.rowCenter, Styles.Height40, Styles.flexOne]}>
+    (inputProps: TextInputProps) => (
+      <View style={[Styles.rowCenter, Styles.flexOne]}>
+        {/* Search icon */}
         <Icon
           name={'search'}
-          size={scaleWidth(16)}
+          size={scaleWidth(14)}
           color={COLORS.CYAN_BLUE}
-          style={[Styles.marginRight4]}
+          style={[Styles.marginRight4, type == 3 && Styles.padding4]}
         />
 
-        <View style={[Styles.rowSpaceCenter, Styles.flexOne]}>
-          <TextInput
-            value={searchRef.current}
-            placeholder={'Search'}
-            style={[
-              Styles.flexOne,
-              Styles.Height40,
-              Styles.poppinsRegular,
-              Styles.fontSize14,
-              Styles.lineHeight16,
-              Styles.colorBlack,
-              Styles.paddingVertical10,
-              Styles.marginTop2,
-            ]}
-            ref={searchRef}
-            placeholderTextColor={type == 1 ? COLORS.TEXT_GREY : COLORS.AMERCIAN_SILVER}
-            selectionColor={COLORS.LAVENDER}
-            returnKeyType="done"
-            cursorColor={COLORS.LAVENDER}
-            autoFocus={props.autoFocus}
-            onFocus={() => onFocus()}
-            onBlur={() => onBlur()}
-            onChangeText={(val) => {
-              _handleText(val);
-            }}
-          />
-          <View>
-            {searchRef.current?.length > 0 && (
-              <TouchableOpacity
-                activeOpacity={0.8}
-                onPress={() => {
-                  _handleClearInput();
-                }}
-              >
-                <Icon name={'close'} size={scaleWidth(15)} color={COLORS.PURE_BLACK} />
-              </TouchableOpacity>
-            )}
-          </View>
-        </View>
+        {/* Text input */}
+        <TextInput
+          value={query}
+          placeholder={type == 3 ? 'Search funds' : 'Search'}
+          style={[
+            Styles.flexOne,
+            Styles.Height40,
+            Styles.poppinsRegular,
+            Styles.fontSize14,
+            Styles.lineHeight16,
+            Styles.colorBlack,
+            Styles.paddingVertical10,
+          ]}
+          ref={searchRef}
+          placeholderTextColor={type == 1 ? COLORS.TEXT_GREY : COLORS.AMERCIAN_SILVER}
+          selectionColor={COLORS.LAVENDER}
+          returnKeyType="done"
+          cursorColor={COLORS.LAVENDER}
+          autoFocus={inputProps.autoFocus}
+          onFocus={onFocus}
+          onBlur={onBlur}
+          onChangeText={(val) => _handleText(val)}
+        />
+
+        {/* Clear icon */}
+        {query?.length > 0 && (
+          <TouchableOpacity
+            activeOpacity={0.8}
+            onPress={_handleClearInput}
+            style={[Styles.marginLeft4]}
+          >
+            <Icon name={'close'} size={scaleWidth(15)} color={COLORS.PURE_BLACK} />
+          </TouchableOpacity>
+        )}
+
+        {type == 3 && (
+          <TouchableOpacity
+            activeOpacity={0.8}
+            hitSlop={{ right: 20, left: 20, bottom: 20, top: 20 }}
+            style={[Styles.padding4, Styles.marginLeft8]}
+            onPress={() => props.onSort()}
+          >
+            <Icon name="sort" size={scaleWidth(16)} color={COLORS.PURE_BLACK} />
+          </TouchableOpacity>
+        )}
       </View>
     ),
-    [],
+    [type, query, searchRef.current],
   );
 
   return (
@@ -117,7 +124,7 @@ const SearchInput: React.FC<SearchInputProp> = (props: SearchInputProp) => {
       <Autocomplete
         data={[]}
         hideResults={true}
-        value={searchRef.current}
+        value={query}
         autoFocus={props.autoFocus}
         editable={props.editable}
         style={[Styles.Height40]}

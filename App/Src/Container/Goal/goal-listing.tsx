@@ -58,6 +58,7 @@ const GoalListing: React.FC = () => {
     console.log('short name is::::', navigation_goal);
     if (item.short_name === 'Custom') {
       setGoalId(item.investment_type_id);
+      console.log('goal it::', item.investment_type_id);
       setShowCustomModal(true);
     } else if (navigation_goal != null) {
       navigation.navigate(navigation_goal, { goal_type_id: item.investment_type_id });
