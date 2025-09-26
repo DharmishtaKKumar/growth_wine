@@ -365,7 +365,7 @@ const FundList: React.FC = () => {
       const response = await Service(get, api, params, token);
       console.log(api, '==>', JSON.stringify(response));
 
-      if (response.status_code === 200) {
+      if (response?.status_code === 200) {
         // console.log('formatted filters::::', JSON.stringify(re));
         setFilterData(response?.data);
       } else {
@@ -404,7 +404,7 @@ const FundList: React.FC = () => {
       console.log(api, '==> params:', JSON.stringify(params));
       console.log(api, '==> response:', JSON.stringify(response), JSON.stringify(params));
 
-      if (response.status_code === 200) {
+      if (response?.status_code === 200) {
         setFundList(response?.data?.funds);
       } else {
         setFundList([]);

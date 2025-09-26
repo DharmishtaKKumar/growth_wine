@@ -181,31 +181,31 @@ const CustomGoal: React.FC<CustomGoalRouteProps> = (props: CustomGoalRouteProps)
       const params = { investment_type_id: investment_type_id, is_invested: false };
       const response = await _getGoalDetail(params);
       console.log('response ::=>', JSON.stringify(response), params);
-      if (response.status_code == 200) {
-        setGoalDetail(response.data);
-        const meta_data = response.data.admin_configured.meta_data;
-        const user_configured = response.data.user_configured;
+      if (response?.status_code == 200) {
+        setGoalDetail(response?.data);
+        const meta_data = response?.data?.admin_configured?.meta_data;
+        const user_configured = response?.data?.user_configured;
 
-        setMetaData(response.data.admin_configured.meta_data);
+        setMetaData(response?.data?.admin_configured?.meta_data);
 
-        if (response.data.is_configured == true) {
-          setInflation(user_configured.inflation_rate);
-          setAmount(user_configured.corpus_amount_without_inflation);
-          setYear(user_configured.tenure);
+        if (response?.data?.is_configured == true) {
+          setInflation(user_configured?.inflation_rate);
+          setAmount(user_configured?.corpus_amount_without_inflation);
+          setYear(user_configured?.tenure);
           // if (user_configured.lumpsum > 0) {
           //     setActiveLumpsum(true);
           // }
           // safety check
-          if (isNaN(user_configured.lumpsum) == false) {
-            setLumpsum(user_configured.lumpsum);
+          if (isNaN(user_configured?.lumpsum) == false) {
+            setLumpsum(user_configured?.lumpsum);
           }
           // setSip(user_configured.sip);
           // setSelectedBasket(response.data.investment_style);
         } else {
-          setInflation(meta_data.inflation_rate);
-          setAmount(meta_data.expected_corpus.default);
+          setInflation(meta_data?.inflation_rate);
+          setAmount(meta_data?.expected_corpus.default);
           setAmount(meta_data?.expected_corpus?.min);
-          setYear(meta_data.tenure.default);
+          setYear(meta_data?.tenure.default);
           setLumpsum(0);
         }
         setScreenLoader(false);

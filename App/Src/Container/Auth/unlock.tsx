@@ -165,10 +165,10 @@ const Unlock: React.FC = () => {
       const secure_string = await EncryptedStorage.getItem('@BIOMETRIC');
       console.log('secure string:::', secure_string);
       setSecureString(secure_string);
-      if (response.status_code == 200) {
+      if (response?.status_code == 200) {
         refreshTokenRef.current = refresh_token;
-        setPhoneNumber(response.data.phone_number);
-        setCountryCode(response.data.country_code);
+        setPhoneNumber(response?.data?.phone_number);
+        setCountryCode(response?.data?.country_code);
         if (secure_string != null) {
           Keyboard.dismiss();
           setShowBiometricModal(true);
@@ -193,14 +193,14 @@ const Unlock: React.FC = () => {
     try {
       const response = await Service(get, api, params, token);
       console.log(api, '==>', JSON.stringify(response), params);
-      if (response.status_code == 200) {
+      if (response?.status_code == 200) {
         const { access_token } = response.data;
         Store.dispatch({ type: 'SIGN_IN', payload: access_token });
         const profile_data = await _getProfile(access_token);
         console.log('profile data::', profile_data);
         signIn();
       } else {
-        Toast.show({ type: 'failure', text1: response.message });
+        Toast.show({ type: 'failure', text1: response?.message });
         setPin('');
       }
       setApiLoading(false);
@@ -222,7 +222,7 @@ const Unlock: React.FC = () => {
     try {
       const response = await Service(get, api, params, token);
       console.log(api, '==>', JSON.stringify(response), params);
-      if (response.status_code == 200) {
+      if (response?.status_code == 200) {
         const { access_token } = response.data;
         Store.dispatch({ type: 'SIGN_IN', payload: access_token });
         const profile_data = await _getProfile(access_token);
@@ -230,7 +230,7 @@ const Unlock: React.FC = () => {
         setShowBiometricModal(false);
         signIn();
       } else {
-        Toast.show({ type: 'failure', text1: response.message });
+        Toast.show({ type: 'failure', text1: response?.message });
       }
       setApiLoading(false);
       setBiometricLoading(false);

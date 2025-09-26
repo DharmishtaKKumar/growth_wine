@@ -18,8 +18,8 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Toast from 'react-native-toast-message';
-import { RouteProp } from '@react-navigation/native';
-// import { StackNavigationProp } from '@react-navigation/stack';
+import { RouteProp, useNavigation } from '@react-navigation/native';
+import { StackNavigationProp } from '@react-navigation/stack';
 
 // manual import
 import { Styles } from '../../../Theme';
@@ -37,10 +37,10 @@ import { ScreenLoader } from '../../Component/Others';
 import { Service } from '../../../Service';
 
 // define types
-// type RootStackParamList = Record<string, undefined>;
+type RootStackParamList = Record<string, undefined>;
 
 // define navigation type
-// type NavigationType = StackNavigationProp<RootStackParamList>;
+type NavigationType = StackNavigationProp<RootStackParamList>;
 
 // Define the parameter types for each screen in the stack
 type HouseGoalProp = RouteProp<any, any>;
@@ -52,7 +52,7 @@ type HouseGoalProps = {
 
 const House: React.FC<HouseGoalProps> = (props: HouseGoalProps) => {
   // navigation declaration
-  // const navigation = useNavigation<NavigationType>();
+  const navigation = useNavigation<NavigationType>();
 
   //useRef variables
   const amountRef = useRef<TextInput>(null);
@@ -160,12 +160,12 @@ const House: React.FC<HouseGoalProps> = (props: HouseGoalProps) => {
     const is_valid = _validation();
     if (is_valid == true) {
       setApiLoading(true);
-      // _setGoal();
       setCalculateModalStatus(true);
-      setTimeout(() => {
-        setCalculateModalStatus(false);
-        // navigation.navigate('goal-investment-detail', { goal_data: goalData });
-      }, 2000);
+      _setGoal();
+      // setTimeout(() => {
+      //   setCalculateModalStatus(false);
+      //   // navigation.navigate('goal-investment-detail', { goal_data: goalData });
+      // }, 2000);
     }
   };
 
@@ -175,31 +175,31 @@ const House: React.FC<HouseGoalProps> = (props: HouseGoalProps) => {
       const params = { investment_type_id: investment_type_id, is_invested: false };
       const response = await _getGoalDetail(params);
       console.log('response ::=>', JSON.stringify(response), params);
-      if (response.status_code == 200) {
-        setGoalDetail(response.data);
-        const meta_data = response.data.admin_configured.meta_data;
-        const user_configured = response.data.user_configured;
+      if (response?.status_code == 200) {
+        setGoalDetail(response?.data);
+        const meta_data = response?.data?.admin_configured?.meta_data;
+        const user_configured = response?.data?.user_configured;
 
-        if (response.data.is_configured == true) {
-          setMetaData(response.data.user_configured.meta_data);
-          setInflation(user_configured.meta_data.inflation_rate);
-          setAmount(user_configured.meta_data.expected_corpus.default);
-          setYear(user_configured.meta_data.tenure.default);
+        if (response?.data?.is_configured == true) {
+          setMetaData(response?.data?.user_configured?.meta_data);
+          setInflation(user_configured?.meta_data?.inflation_rate);
+          setAmount(user_configured?.meta_data?.expected_corpus?.default);
+          setYear(user_configured?.meta_data?.tenure?.default);
           // if (user_configured.lumpsum > 0) {
           //     setActiveLumpsum(true);
           // }
           // safety check
-          if (isNaN(user_configured.lumpsum) == false) {
-            setLumpsum(user_configured.lumpsum);
+          if (isNaN(user_configured?.lumpsum) == false) {
+            setLumpsum(user_configured?.lumpsum);
           }
           // setSip(user_configured.sip);
           // setSelectedBasket(response.data.investment_style);
         } else {
-          setMetaData(response.data.admin_configured.meta_data);
-          setInflation(meta_data.inflation_rate);
-          setAmount(meta_data.expected_corpus.default);
+          setMetaData(response?.data?.admin_configured?.meta_data);
+          setInflation(meta_data?.inflation_rate);
+          setAmount(meta_data?.expected_corpus.default);
           setAmount(meta_data?.expected_corpus?.min);
-          setYear(meta_data.tenure.default);
+          setYear(meta_data?.tenure.default);
           setLumpsum(0);
         }
         setScreenLoader(false);
@@ -219,22 +219,23 @@ const House: React.FC<HouseGoalProps> = (props: HouseGoalProps) => {
       investment_type_id: goalId,
       tenure: year,
       target_value: amount,
-      initial_target_value: 500000,
-      existing_investment: false,
+      initial_target_value: lumpsum,
+      existing_investment: isToggleYes,
       is_inflation_adjusted: isCheckBox,
       investment_for: 'Self',
     };
     try {
       const response = await Service(get, api, params, token);
       console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
-      if (response.status_code == 200) {
+      if (response?.status_code == 200) {
         setCalculateModalStatus(true);
         setTimeout(() => {
           setCalculateModalStatus(false);
-          // navigation.navigate('goal-investment-detail', { goal_data: goalData });
+          navigation.navigate('goal-investment-detail', { goal_data: response?.data });
         }, 2000);
       } else {
-        Toast.show({ type: 'failure', text1: response.message });
+        setCalculateModalStatus(false);
+        Toast.show({ type: 'failure', text1: response?.message });
       }
       setApiLoading(false);
     } catch (err) {
@@ -287,11 +288,17 @@ const House: React.FC<HouseGoalProps> = (props: HouseGoalProps) => {
                       Styles.colorWhite,
                     ]}
                   >
-                    {goalDetail?.admin_configured?.name}
+                    {goalDetail?.admin_configured?.name
+                      ? goalDetail?.admin_configured?.name
+                      : goalDetail?.user_configured?.name}
                   </Text>
                 </View>
                 <Image
-                  source={{ uri: goalDetail?.admin_configured?.image }}
+                  source={{
+                    uri: goalDetail?.admin_configured?.image
+                      ? goalDetail?.admin_configured?.image
+                      : goalDetail?.user_configured?.image,
+                  }}
                   style={[
                     Styles.Height89,
                     Styles.Width133,

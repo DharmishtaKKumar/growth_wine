@@ -175,31 +175,31 @@ const Car: React.FC<CarRouteProps> = (props: CarRouteProps) => {
       const params = { investment_type_id: investment_type_id, is_invested: false };
       const response = await _getGoalDetail(params);
       console.log('response ::=>', JSON.stringify(response), params);
-      if (response.status_code == 200) {
-        setGoalDetail(response.data);
-        const meta_data = response.data.admin_configured.meta_data;
-        const user_configured = response.data.user_configured;
+      if (response?.status_code == 200) {
+        setGoalDetail(response?.data);
+        const meta_data = response?.data?.admin_configured?.meta_data;
+        const user_configured = response?.data?.user_configured;
 
         if (response.data.is_configured == true) {
-          setMetaData(response.data.user_configured.meta_data);
-          setInflation(user_configured.meta_data.inflation_rate);
-          setAmount(user_configured.meta_data.expected_corpus.default);
-          setYear(user_configured.meta_data.tenure.default);
+          setMetaData(response?.data?.user_configured?.meta_data);
+          setInflation(user_configured?.meta_data?.inflation_rate);
+          setAmount(user_configured?.meta_data?.expected_corpus?.default);
+          setYear(user_configured?.meta_data?.tenure.default);
           // if (user_configured.lumpsum > 0) {
           //     setActiveLumpsum(true);
           // }
           // safety check
-          if (isNaN(user_configured.lumpsum) == false) {
-            setLumpsum(user_configured.lumpsum);
+          if (isNaN(user_configured?.lumpsum) == false) {
+            setLumpsum(user_configured?.lumpsum);
           }
           // setSip(user_configured.sip);
           // setSelectedBasket(response.data.investment_style);
         } else {
-          setMetaData(response.data.admin_configured.meta_data);
-          setInflation(meta_data.inflation_rate);
-          setAmount(meta_data.expected_corpus.default);
+          setMetaData(response?.data?.admin_configured?.meta_data);
+          setInflation(meta_data?.inflation_rate);
+          setAmount(meta_data?.expected_corpus.default);
           setAmount(meta_data?.expected_corpus?.min);
-          setYear(meta_data.tenure.default);
+          setYear(meta_data?.tenure.default);
           setLumpsum(0);
         }
         setScreenLoader(false);
@@ -287,11 +287,17 @@ const Car: React.FC<CarRouteProps> = (props: CarRouteProps) => {
                       Styles.colorWhite,
                     ]}
                   >
-                    {goalDetail?.admin_configured?.name}
+                    {goalDetail?.admin_configured?.name
+                      ? goalDetail?.admin_configured?.name
+                      : goalDetail?.user_configured?.name}
                   </Text>
                 </View>
                 <Image
-                  source={{ uri: goalDetail?.admin_configured?.image }}
+                  source={{
+                    uri: goalDetail?.admin_configured?.image
+                      ? goalDetail?.admin_configured?.image
+                      : goalDetail?.user_configured?.image,
+                  }}
                   style={[
                     Styles.Height89,
                     Styles.Width133,

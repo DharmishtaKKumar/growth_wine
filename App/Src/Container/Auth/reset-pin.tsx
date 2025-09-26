@@ -160,10 +160,10 @@ const ResetPin: React.FC<ResetPinProps> = (props: ResetPinProps) => {
     try {
       const response = await Service(get, api, params, token);
       console.log(api, '==>', JSON.stringify(response), 'params ==>', params);
-      if (response.status_code == 200) {
+      if (response?.status_code == 200) {
         navigation.replace('unlock');
       } else {
-        Toast.show({ type: 'failure', text1: response.message });
+        Toast.show({ type: 'failure', text1: response?.message });
       }
       setApiLoading(false);
     } catch (err) {

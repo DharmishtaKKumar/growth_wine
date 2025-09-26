@@ -126,14 +126,14 @@ const ForgotPin: React.FC<ForgotPinRouteProps> = (props: ForgotPinRouteProps) =>
     try {
       const response = await Service(get, api, params, token);
       console.log(api, '===>', JSON.stringify(response), JSON.stringify(params));
-      if (response.status_code == 200) {
+      if (response?.status_code == 200) {
         navigation.navigate('verify-otp', {
           phone: phoneNumber,
           country_code: countryCode,
           otp_type: 'RESET_PIN',
         });
       } else {
-        Toast.show({ type: 'failure', text1: response.message });
+        Toast.show({ type: 'failure', text1: response?.message });
       }
       setApiLoading(false);
     } catch (err) {

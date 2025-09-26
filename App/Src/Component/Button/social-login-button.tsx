@@ -50,7 +50,7 @@ const SocialLoginButton: React.FC<SocialLoginProp> = (props: SocialLoginProp) =>
         return;
       }
       if (userInfo) {
-        console.log('user data userInfo ::=>', userInfo);
+        console.log('user data userInfo ::=>', JSON.stringify(userInfo));
         props.onPress(userInfo.data);
       }
     } catch (error: any) {

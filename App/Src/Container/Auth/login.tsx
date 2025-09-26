@@ -145,11 +145,11 @@ const Login: React.FC<LoginRouteProps> = (props: LoginRouteProps) => {
           country_code: countryCode,
           otp_type: 'LOGIN',
         });
-      } else if (response.status_code == 400 && response.data.flow == 'SIGNUP') {
-        Toast.show({ type: 'failure', text1: response.message });
+      } else if (response?.status_code == 400 && response?.data?.flow == 'SIGNUP') {
+        Toast.show({ type: 'failure', text1: response?.message });
         navigation.navigate('sign-up', { phone: phoneNumber, country_code: countryCode });
       } else {
-        Toast.show({ type: 'failure', text1: response.message });
+        Toast.show({ type: 'failure', text1: response?.message });
       }
       setApiLoading(false);
     } catch (err) {
