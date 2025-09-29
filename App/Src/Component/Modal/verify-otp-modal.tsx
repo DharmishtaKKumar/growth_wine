@@ -25,7 +25,7 @@ type VerifyOTPModalProps = {
   invalidOtp: boolean;
   loader: boolean;
   description: string;
-  onPress: () => void;
+  onPress: (otp: string) => void;
   onClose: () => void;
 };
 

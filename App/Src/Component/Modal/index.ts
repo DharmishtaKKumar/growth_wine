@@ -29,6 +29,7 @@ import RecommendedBasket from './recommend-basket';
 import VerifyOtpModal from './verify-otp-modal';
 import CreateGoal from './create-goal';
 import OrderFilter from './order-filter';
+import AccountStatus from './account-status';
 
 export {
   CountryModal,
@@ -54,4 +55,5 @@ export {
   FingerPrintAuthModal,
   CreateGoal,
   OrderFilter,
+  AccountStatus,
 };

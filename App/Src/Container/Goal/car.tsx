@@ -17,9 +17,9 @@ import {
   Animated,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-// import { StackNavigationProp } from '@react-navigation/stack';
+import { StackNavigationProp } from '@react-navigation/stack';
 import Toast from 'react-native-toast-message';
-import { RouteProp } from '@react-navigation/native';
+import { RouteProp, useNavigation } from '@react-navigation/native';
 
 // manual import
 import { Styles } from '../../../Theme';
@@ -37,10 +37,10 @@ import { ScreenLoader } from '../../Component/Others';
 import { Service } from '../../../Service';
 
 // define types
-// type RootStackParamList = Record<string, undefined>;
+type RootStackParamList = Record<string, undefined>;
 
 // define navigation type
-// type NavigationType = StackNavigationProp<RootStackParamList>;
+type NavigationType = StackNavigationProp<RootStackParamList>;
 
 // Define the parameter types for each screen in the stack
 type CarRouteProp = RouteProp<any, any>;
@@ -52,7 +52,7 @@ type CarRouteProps = {
 
 const Car: React.FC<CarRouteProps> = (props: CarRouteProps) => {
   // navigation declaration
-  // const navigation = useNavigation<NavigationType>();
+  const navigation = useNavigation<NavigationType>();
 
   //useRef variables
   const amountRef = useRef<TextInput>(null);
@@ -160,12 +160,12 @@ const Car: React.FC<CarRouteProps> = (props: CarRouteProps) => {
     const is_valid = _validation();
     if (is_valid == true) {
       setApiLoading(true);
-      // _setGoal();
       setCalculateModalStatus(true);
-      setTimeout(() => {
-        setCalculateModalStatus(false);
-        // navigation.navigate('goal-investment-detail', { goal_data: goalData });
-      }, 2000);
+      _setGoal();
+      // setTimeout(() => {
+      //   setCalculateModalStatus(false);
+      //   // navigation.navigate('goal-investment-detail', { goal_data: goalData });
+      // }, 2000);
     }
   };
 
@@ -219,8 +219,9 @@ const Car: React.FC<CarRouteProps> = (props: CarRouteProps) => {
       investment_type_id: goalId,
       tenure: year,
       target_value: amount,
-      initial_target_value: 500000,
-      existing_investment: false,
+      initial_target_value: amount,
+      one_time_investment: lumpsum,
+      existing_investment: isToggleYes,
       is_inflation_adjusted: isCheckBox,
       investment_for: 'Self',
     };
@@ -231,7 +232,7 @@ const Car: React.FC<CarRouteProps> = (props: CarRouteProps) => {
         setCalculateModalStatus(true);
         setTimeout(() => {
           setCalculateModalStatus(false);
-          // navigation.navigate('goal-investment-detail', { goal_data: goalData });
+          navigation.navigate('goal-investment-detail', { goal_data: response?.data });
         }, 2000);
       } else {
         Toast.show({ type: 'failure', text1: response.message });

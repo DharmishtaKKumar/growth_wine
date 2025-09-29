@@ -36,9 +36,18 @@ import { Tabs } from '../../Component/Tabs';
 import { AmountChip } from '../../Component/Chips';
 import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
-import { PaymentMethodModal, SIPDateModal, SuccessModal } from '../../Component/Modal';
+import {
+  AccountStatus,
+  PaymentMethodModal,
+  SIPDateModal,
+  SuccessModal,
+  VerifyOtpModal,
+} from '../../Component/Modal';
 import Slider from '../../Component/FormElements/slider';
 import { Statusbar } from '../../Component/StatusBar';
+import { Service } from '../../../Service';
+import Toast from 'react-native-toast-message';
+import { useSelector } from 'react-redux';
 
 // define types
 type RootStackParamList = {
@@ -55,6 +64,19 @@ type GoalInvestRouteProps = RouteProp<any, any>; // Adjust according to your nav
 type GoalRouteProps = {
   route: GoalInvestRouteProps;
 };
+
+// const PAYMENT_METHOD = [
+//   {
+//     id: 1,
+//     name: 'UPI',
+//     image: Images.upi,
+//   },
+//   {
+//     id: 2,
+//     name: 'Net Banking',
+//     image: Images.net_banking,
+//   },
+// ];
 
 const TABS = [
   {
@@ -140,6 +162,9 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
   // useNavigation
   const navigation = useNavigation<NavigationType>();
 
+  // useSelector variable
+  const SIGNUP_PROGRESS_DATA = useSelector((state: any) => state.Reducer.SIGNUP_PROGRESS_DATA);
+
   // useRef variable
   const scrollRef = useRef<ScrollView>(null);
   const stepUpAmountRef = useRef<TextInput>(null);
@@ -166,16 +191,44 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
   const [selectedPaymentId, setSelectedPaymentId] = useState<number>(1);
   const [isSlider, setIsSlider] = useState<boolean>(false);
   const [percentageValue, setPercentageValue] = useState<number>(24);
-  const [stepUpAmount, setStepUpAmount] = useState<string>('');
+  const [stepUpAmount, setStepUpAmount] = useState<number>(0);
   const [stepUpAmountError, setStepUpAmountError] = useState<string>('');
   const [sipDateModal, setSipDateModal] = useState<boolean>(false);
-  const [sipDay, setSipDay] = useState<number>(null);
+  const [sipDay, setSipDay] = useState<number | null>(null);
   const [suffixes, setSuffixes] = useState<string>('');
+  const [selectedBasket, setSelectedBasket] = useState<any>(props.route.params?.selected_basket);
+  const [showOtpModal, setShowOtpModal] = useState<boolean>(false);
+  const [paymentMethods, setPaymentMethods] = useState<any>([]);
+  const [invalidOtp, setInvalidOtp] = useState<boolean>(false);
+  const [accountStatusModal, setAccountStatusModal] = useState<boolean>(false);
+  const [accountStatus, setAccountStatus] = useState<number>(1);
+
+  useEffect(() => {
+    _getPaymentMethods();
+  }, []);
+
+  // set kyc account status
+  useEffect(() => {
+    console.log('SIGNUP_PROGRESS_DATA:::::::', JSON.stringify(SIGNUP_PROGRESS_DATA));
+    if (
+      SIGNUP_PROGRESS_DATA.kyc_data.status == 'LOGGED_IN' ||
+      SIGNUP_PROGRESS_DATA.kyc_data.status == 'AUTH_CONFIGURED'
+    ) {
+      setAccountStatus(1);
+    } else if (SIGNUP_PROGRESS_DATA.kyc_data.status == 'KYC_REJECTED') {
+      setAccountStatus(2);
+    } else if (SIGNUP_PROGRESS_DATA.kyc_data.status === 'KYC_SUBMITTED') {
+      setAccountStatus(3);
+    } else {
+      setAccountStatus(4);
+    }
+  }, [SIGNUP_PROGRESS_DATA]);
 
   useEffect(() => {
     setGoalData(props.route.params?.goal_detail);
+    setSelectedBasket(props.route.params?.selected_basket);
     _setSuffixesDate();
-  }, [props.route.params?.goal_detail]);
+  }, [props.route.params?.goal_detail, props.route.params?.selected_basket]);
 
   useEffect(() => {
     console.log('tenureSlider:', tenureSlider);
@@ -304,7 +357,16 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
   const _handleModalPrimaryButton = () => {
     console.log('payment id ::', selectedPaymentId);
     setPaymentMethodModalStatus(false);
-    setSuccessModalStatus(true);
+    if (
+      SIGNUP_PROGRESS_DATA.kyc_data.status == 'ACCOUNT_CREATED' ||
+      SIGNUP_PROGRESS_DATA.kyc_data.status == 'INVESTED'
+    ) {
+      _confirmInvest();
+    } else {
+      setPaymentMethodModalStatus(false);
+      setAccountStatusModal(true);
+    }
+    // setAccountStatusModal(true);
   };
 
   // Function - handle accordion scroll
@@ -320,7 +382,7 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
     }
   };
 
-  const _handleCalendarDate = (date) => {
+  const _handleCalendarDate = (date: any) => {
     setSipDay(date);
     setSipDateModal(false);
   };
@@ -334,6 +396,118 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
   const _handleEdit = () => {
     setSipDateModal(true);
   };
+
+  // Function - handle create account
+  function _handleCreateAccount() {
+    setAccountStatusModal(false);
+    console.log('account status ::', accountStatus);
+    if (accountStatus == 1) {
+      navigation.navigate('add-pan');
+    } else if (accountStatus == 3) {
+      navigation.navigate('kyc-summary');
+    }
+  }
+
+  // Function - handle otp
+  const _handleOtp = (otp: string) => {
+    setInvalidOtp(false);
+    _goalInvest(otp);
+  };
+
+  // API Function - get payment methods
+  async function _getPaymentMethods() {
+    const get = true;
+    const api = 'goal/investment-payment-methods';
+    const token = null;
+    const params = null;
+    try {
+      const response = await Service(get, api, params, token);
+      console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
+      if (response.status_code == 200) {
+        setPaymentMethods(response?.data);
+      } else {
+        setPaymentMethods([]);
+      }
+    } catch (err) {
+      console.log('Something went wrong', err);
+    }
+  }
+
+  // API - confirm investment
+  async function _confirmInvest() {
+    const get = false;
+    const api = 'goal/confirm-investment';
+    const token = null;
+    const params = {
+      investment_id: goalData?.investment_id,
+      investment_type_id: goalData?.investment_type_id,
+      payment_type:
+        selectedPaymentId == 1 ? 'NETBANKING' : selectedPaymentId == 2 ? 'UPI' : 'BANK_MANDATE',
+      type: 'INVEST',
+      lumpsum: {
+        amount: lumpsumAmount,
+      },
+      sip: {
+        date: sipDay,
+        amount: sipAmount,
+        get_first_installment: true,
+        step_sip: stepUpAmount,
+      },
+      platform: 'mobile',
+    };
+    try {
+      const response = await Service(get, api, params, token);
+      console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
+      if (response.status_code == 200) {
+        setPaymentMethodModalStatus(false);
+        setShowOtpModal(true);
+      } else {
+        setPaymentMethodModalStatus(false);
+        Toast.show({ type: 'failure', text1: response?.message });
+      }
+    } catch (err) {
+      console.log('Something went wrong', err);
+    }
+  }
+
+  // API - goal invest
+  async function _goalInvest(otp: string) {
+    const get = false;
+    const api = 'goal/invest';
+    const token = null;
+    const params = {
+      investment_id: goalData?.investment_id,
+      investment_type_id: goalData?.investment_type_id,
+      payment_type:
+        selectedPaymentId == 1 ? 'NETBANKING' : selectedPaymentId == 2 ? 'UPI' : 'BANK_MANDATE',
+      type: 'INVEST',
+      otp: otp,
+      lumpsum: {
+        amount: lumpsumAmount,
+      },
+      sip: {
+        date: sipDay,
+        amount: sipAmount,
+        get_first_installment: true,
+        step_sip: stepUpAmount,
+      },
+      platform: 'mobile',
+      mandate_id: null,
+    };
+    try {
+      const response = await Service(get, api, params, token);
+      console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
+      if (response.status_code == 200) {
+        setShowOtpModal(false);
+        setSuccessModalStatus(true);
+      } else {
+        setShowOtpModal(false);
+        Toast.show({ type: 'failure', text1: response?.message });
+      }
+    } catch (err) {
+      console.log('Something went wrong', err);
+    }
+  }
 
   // render header
   const _renderHeader = (content: any, index: number, is_active: boolean, section: any) => {
@@ -464,7 +638,7 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
               onFocus={() => _onFocusAnimation('phone')}
               onBlur={() => _onBlurAnimation()}
               onSubmitEditing={() => stepUpAmountRef.current?.focus()}
-              onChangeText={(val: string) => setStepUpAmount(val)}
+              onChangeText={(val: any) => setStepUpAmount(val)}
               autoCompleteType="off"
             />
           </View>
@@ -569,7 +743,7 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
                       Styles.colorWhite,
                     ]}
                   >
-                    {goalData.name}
+                    {goalData.goal_name}
                   </Text>
                   <View style={Styles.marginTop8}>
                     <Text
@@ -589,7 +763,7 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
                           Styles.colorWhite,
                         ]}
                       >
-                        ₹1.75 Cr.{' '}
+                        {goalData?.target_amount_text}{' '}
                         <Text
                           style={[
                             Styles.fontSize12,
@@ -607,7 +781,7 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
                               Styles.colorWhite,
                             ]}
                           >
-                            15 years
+                            {goalData?.target_year}
                           </Text>
                         </Text>
                       </Text>
@@ -615,7 +789,7 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
                   </View>
                 </View>
                 <Image
-                  source={goalData.icon}
+                  source={{ uri: goalData.goal_image }}
                   style={[
                     Styles.Height74,
                     Styles.Width100,
@@ -635,7 +809,10 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
         </Text>
 
         <View style={[Styles.paddingTop8, Styles.row, Styles.alignItemsCenter]}>
-          <Image source={Images.upgrade_icon} style={[Styles.Height40, Styles.Width40]} />
+          <Image
+            source={{ uri: selectedBasket?.image }}
+            style={[Styles.Height40, Styles.Width40]}
+          />
           <Text
             style={[
               Styles.fontSize12,
@@ -644,7 +821,7 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
               Styles.colorBlack,
             ]}
           >
-            High Growth Edge
+            {selectedBasket.name}
           </Text>
         </View>
 
@@ -816,6 +993,7 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
       {paymentMethodModalStatus && (
         <PaymentMethodModal
           show={paymentMethodModalStatus}
+          payment_data={paymentMethods}
           onClose={() => _handleCloseModal()}
           onPress={(id) => setSelectedPaymentId(id)}
           onPrimaryButtonHandle={() => _handleModalPrimaryButton()}
@@ -839,6 +1017,30 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
           selected_date={sipDay}
           onClose={() => setSipDateModal(false)}
           onSelectDate={_handleCalendarDate}
+        />
+      )}
+
+      {showOtpModal == true && (
+        <VerifyOtpModal
+          type={2}
+          label="Enter OTP"
+          show={showOtpModal}
+          title="Verify your PAN via OTP"
+          description="Submit the OTP sent to your mobile number linked with Aadhaar to complete PAN verification."
+          invalidOtp={invalidOtp}
+          loader={false}
+          onPress={_handleOtp}
+          onClose={() => setShowOtpModal(false)}
+        />
+      )}
+
+      {/* account status modal */}
+      {accountStatusModal == true && (
+        <AccountStatus
+          visible={accountStatusModal}
+          type={4}
+          onClose={() => setAccountStatusModal(false)}
+          onProceed={_handleCreateAccount}
         />
       )}
     </SafeAreaView>

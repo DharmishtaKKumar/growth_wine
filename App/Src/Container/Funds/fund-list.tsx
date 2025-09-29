@@ -395,6 +395,7 @@ const FundList: React.FC = () => {
     const params = {
       page_num: 1,
       scheme_name: name ?? schemeName,
+      sort_by_returns: returns,
       ...defaultFilters,
       ...appliedFilters,
     };

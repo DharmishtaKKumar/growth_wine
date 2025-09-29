@@ -5,10 +5,9 @@
  *   Integrations : nil
  *   Version : v1.1
  */
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Image, Modal, Text, TouchableOpacity, View } from 'react-native';
 import { COLORS, Styles } from '../../../Theme';
-import Images from '../../../Assets/Images';
 import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
 import COLOUR from '../../../Theme/colors';
@@ -17,26 +16,19 @@ import { PrimaryButton } from '../Button';
 // props
 type SetPaymentProp = {
   show: boolean;
+  payment_data: any;
   onPrimaryButtonHandle?: () => void;
   onPress?: (id: any) => void;
   onClose?: () => void;
 };
 
-const PAYMENT_METHOD = [
-  {
-    id: 1,
-    name: 'UPI',
-    image: Images.upi,
-  },
-  {
-    id: 2,
-    name: 'Net Banking',
-    image: Images.net_banking,
-  },
-];
-
 const PaymentMethodModal: React.FC<SetPaymentProp> = (props: SetPaymentProp) => {
-  const [selectedPaymentId, setSelectedPaymentId] = useState<number>(1);
+  const [data, setData] = useState<any>(props.payment_data);
+  const [selectedPaymentId, setSelectedPaymentId] = useState<number>(data[0].id);
+
+  useEffect(() => {
+    setData(props.payment_data);
+  }, [props.payment_data]);
 
   // handle onClose
   const _onClose = () => {
@@ -108,7 +100,7 @@ const PaymentMethodModal: React.FC<SetPaymentProp> = (props: SetPaymentProp) => 
             ]}
           >
             <View>
-              {PAYMENT_METHOD?.map((item, index) => {
+              {data?.map((item, index) => {
                 return (
                   <>
                     <TouchableOpacity
@@ -123,7 +115,7 @@ const PaymentMethodModal: React.FC<SetPaymentProp> = (props: SetPaymentProp) => 
                     >
                       <View style={[Styles.row, Styles.alignItemsCenter]}>
                         <Image
-                          source={item.image}
+                          source={{ uri: item.image }}
                           style={[
                             Styles.Height32,
                             Styles.Width47,
@@ -139,7 +131,7 @@ const PaymentMethodModal: React.FC<SetPaymentProp> = (props: SetPaymentProp) => 
                             Styles.poppinsRegular,
                           ]}
                         >
-                          {item.name}
+                          {item.label}
                         </Text>
                       </View>
                       <View>
@@ -154,7 +146,7 @@ const PaymentMethodModal: React.FC<SetPaymentProp> = (props: SetPaymentProp) => 
                         />
                       </View>
                     </TouchableOpacity>
-                    {index != PAYMENT_METHOD.length - 1 && (
+                    {index != data.length - 1 && (
                       <View
                         style={[
                           Styles.Height1,
@@ -172,7 +164,7 @@ const PaymentMethodModal: React.FC<SetPaymentProp> = (props: SetPaymentProp) => 
             </View>
           </View>
 
-          <View style={[Styles.paddingHorizontal16, Styles.marginTop20]}>
+          <View style={[Styles.marginTop20]}>
             <PrimaryButton
               label={'Continue'}
               type={1}

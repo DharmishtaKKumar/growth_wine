@@ -207,7 +207,9 @@ module.exports = {
           'googleusercontent',
           'onttqmeomic4nlnhfecn6ksp613epj6s',
           'paly',
-          '5mpuslvudvqoncgtd95c28com6kflsl4'
+          '5mpuslvudvqoncgtd95c28com6kflsl4',
+          'couldn’t',
+          'We’ve'
         ],
         skipIfMatch: ['^[-\\w]+/[-\\w.]+$', '^http://[^s]*'],
         minLength: 3,
