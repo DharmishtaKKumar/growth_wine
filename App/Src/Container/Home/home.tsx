@@ -56,32 +56,32 @@ const TAB_DATA = [
   },
 ];
 
-const GOAL_DATA = [
-  {
-    id: 1,
-    name: 'Invest for your Retirement goal',
-    invested_number: '5M',
-    content: 'people invested here',
-    icon: Images.goal_image,
-    recommended: true,
-  },
-  {
-    id: 2,
-    name: 'Invest for your Home goal',
-    invested_number: '1.5M',
-    content: 'people invested here',
-    icon: Images.house,
-    recommended: false,
-  },
-  {
-    id: 3,
-    name: 'Invest for your Kids Education',
-    invested_number: '5M',
-    content: 'people invested here',
-    icon: Images.education,
-    recommended: false,
-  },
-];
+// const GOAL_DATA = [
+//   {
+//     id: 1,
+//     name: 'Invest for your Retirement goal',
+//     invested_number: '5M',
+//     content: 'people invested here',
+//     icon: Images.goal_image,
+//     recommended: true,
+//   },
+//   {
+//     id: 2,
+//     name: 'Invest for your Home goal',
+//     invested_number: '1.5M',
+//     content: 'people invested here',
+//     icon: Images.house,
+//     recommended: false,
+//   },
+//   {
+//     id: 3,
+//     name: 'Invest for your Kids Education',
+//     invested_number: '5M',
+//     content: 'people invested here',
+//     icon: Images.education,
+//     recommended: false,
+//   },
+// ];
 
 const FUNDS = [
   {
@@ -289,11 +289,6 @@ const Home: React.FC = () => {
     navigation.dispatch(DrawerActions.openDrawer());
   };
 
-  const _handleGoalDetail = (id: number) => {
-    const goal_data = GOAL_DATA.filter((item) => item.id == id);
-    navigation.navigate('goal-detail', { data: goal_data });
-  };
-
   // Function - handle navigation
   async function _handleNavigation(item: any) {
     const navigation_goal = await _handleGoalNavigation(item.short_name);
@@ -358,16 +353,16 @@ const Home: React.FC = () => {
         setHomeData(response?.data);
         setDashboardData(response?.data?.portfolio_data);
         if (
-          response.data.customer_data.kyc_status == 'ACCOUNT_CREATED' ||
-          response.data.customer_data.kyc_status == 'INVESTED'
+          response?.data.customer_data?.kyc_status == 'ACCOUNT_CREATED' ||
+          response?.data.customer_data?.kyc_status == 'INVESTED'
         ) {
           setInvestedUser(true);
         } else {
           setInvestedUser(false);
         }
-        setGoalData(response.data.goal_data);
-        setFundData(response.data.mutual_funds);
-        setFilteredFundData(response.data.mutual_funds);
+        setGoalData(response?.data?.goal_data);
+        setFundData(response?.data?.mutual_funds);
+        setFilteredFundData(response?.data?.mutual_funds);
 
         setNudgeCardData(response?.data?.nudge_card);
         setBasketData(response?.data?.basket_data);

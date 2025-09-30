@@ -1,3 +1,11 @@
+/*
+ *   File : account status modal.jsx
+ *   Author URI : https://evoqins.com
+ *   Description : account status modal modal
+ *   Integrations : nil
+ *   Version : v1.1
+ */
+
 import React, { useEffect, useState } from 'react';
 import { View, Text, Modal, ImageBackground, TouchableOpacity } from 'react-native';
 import { PrimaryButton } from '../Button';
