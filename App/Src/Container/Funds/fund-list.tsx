@@ -1,19 +1,27 @@
+/* File : fund-list.tsx
+ * Description :fund list screen
+ * Author URI : https://evoqins.com
+ * Integrations :NIL
+ * Version : v1.1
+ */
 import React, { useEffect, useState } from 'react';
-import { View, Text, TouchableOpacity, FlatList } from 'react-native';
+import { View, Text, TouchableOpacity, FlatList, ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { StackNavigationProp } from '@react-navigation/stack';
+import { useNavigation } from '@react-navigation/native';
+
+// manual import
 import { COLORS, Styles } from '../../../Theme';
 import { Statusbar } from '../../Component/StatusBar';
-import { ScrollView } from 'react-native';
 import { CustomNavBar } from '../../Component/Header';
 import { Tabs } from '../../Component/Tabs';
 import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
 import { FundCard } from '../../Component/Cards';
-import { FundFilterModal } from '../../Component/Modal';
-import { StackNavigationProp } from '@react-navigation/stack';
-import { useNavigation } from '@react-navigation/native';
+import { DropDownModal, FundFilterModal } from '../../Component/Modal';
 import { Service } from '../../../Service';
 import { ScreenLoader } from '../../Component/Others';
+import { SearchInput } from '../../Component/FormElements';
 
 // define types
 type RootStackParamList = {
@@ -39,6 +47,21 @@ const TABS = [
   {
     id: 4,
     name: 'Hybrid',
+  },
+];
+
+const RETURNS = [
+  {
+    id: 1,
+    label: '1Y returns',
+  },
+  {
+    id: 2,
+    label: '3Y returns',
+  },
+  {
+    id: 3,
+    label: '5Y returns',
   },
 ];
 
@@ -217,6 +240,10 @@ const FundList: React.FC = () => {
   const [filterModal, setFilterModal] = useState<boolean>(false);
   const [fundList, setFundList] = useState<any>([]);
   const [screenLoader, setScreenLoader] = useState<boolean>(true);
+  const [showReturnsModal, setShowReturnsModal] = useState<boolean>(false);
+  const [returns, setReturns] = useState<string>(RETURNS[0]?.label);
+  const [returnsId, setReturnsId] = useState<number | null>(RETURNS[0].id);
+  const [schemeName, setSchemeName] = useState<string | null>(null);
   // const [selectedFilters, setSelectedFilters] = useState<any>({});
   // const [pageNum, setPageNum] = useState<number>(1);
   // const [footerLoader, setFooterLoader] = useState<boolean>(false);
@@ -229,8 +256,21 @@ const FundList: React.FC = () => {
   }, []);
 
   // Function - handle Tabs
+  // Function - handle Tabs
   const _handleTabs = (id: number) => {
     setSelectedTab(id);
+    setScreenLoader(true);
+    // find the tab name
+    const selectedTabObj = TABS.find((tab) => tab.id === id);
+    if (selectedTabObj) {
+      if (selectedTabObj.name === 'All') {
+        // call API without sub_category filter
+        _getFundList();
+      } else {
+        // call API with sub_category = tab name
+        _getFundList({ sub_category: selectedTabObj.name });
+      }
+    }
   };
 
   // Function - handle sort
@@ -241,6 +281,30 @@ const FundList: React.FC = () => {
   const _handleViewDetail = (id: number) => {
     navigation.navigate('fund-detail', { id: id });
     console.log('id ======>', id);
+  };
+
+  // Function - handle select returns
+  const _handleSelectItem = (item: any) => {
+    setReturnsId(item.id);
+    setReturns(item.label);
+    setShowReturnsModal(false);
+  };
+
+  // Function - handle close
+  const _handleClose = () => {
+    setShowReturnsModal(false);
+  };
+
+  // Function - search scheme
+  const _handleSearchScheme = (value: string) => {
+    console.log('entered scheme name:::', value);
+    setSchemeName(value);
+    _getFundList(
+      {
+        sub_category: selectedTab !== 1 ? TABS.find((item) => item.id === selectedTab)?.name : null,
+      },
+      value,
+    );
   };
 
   // API - get fund filters
@@ -301,7 +365,7 @@ const FundList: React.FC = () => {
       const response = await Service(get, api, params, token);
       console.log(api, '==>', JSON.stringify(response));
 
-      if (response.status_code === 200) {
+      if (response?.status_code === 200) {
         // console.log('formatted filters::::', JSON.stringify(re));
         setFilterData(response?.data);
       } else {
@@ -313,7 +377,7 @@ const FundList: React.FC = () => {
   }
 
   // API Function - get fund list
-  async function _getFundList(appliedFilters: any = {}) {
+  async function _getFundList(appliedFilters: any = {}, name?: string) {
     const get = false;
     const api = 'scheme/list';
     const token = null;
@@ -330,7 +394,8 @@ const FundList: React.FC = () => {
 
     const params = {
       page_num: 1,
-      scheme_name: null,
+      scheme_name: name ?? schemeName,
+      sort_by_returns: returns,
       ...defaultFilters,
       ...appliedFilters,
     };
@@ -340,7 +405,7 @@ const FundList: React.FC = () => {
       console.log(api, '==> params:', JSON.stringify(params));
       console.log(api, '==> response:', JSON.stringify(response), JSON.stringify(params));
 
-      if (response.status_code === 200) {
+      if (response?.status_code === 200) {
         setFundList(response?.data?.funds);
       } else {
         setFundList([]);
@@ -371,7 +436,7 @@ const FundList: React.FC = () => {
           >
             <CustomNavBar type={1} navigationEnabled={true} title="Explore Funds" />
 
-            <TouchableOpacity
+            {/* <TouchableOpacity
               activeOpacity={0.8}
               style={[
                 Styles.Height40,
@@ -411,13 +476,24 @@ const FundList: React.FC = () => {
                   <Icon name="sort" size={scaleWidth(16)} color={COLORS.PURE_BLACK} />
                 </TouchableOpacity>
               </View>
-            </TouchableOpacity>
+            </TouchableOpacity> */}
+            <SearchInput
+              type={3}
+              editable={true}
+              autoFocus={false}
+              onSort={_handleSort}
+              onPressItem={_handleSearchScheme}
+            />
 
             <View style={[Styles.marginVertical16, Styles.marginTop20]}>
               <Tabs type={1} data={TABS} selectedId={selectedTab} onSelect={_handleTabs} />
             </View>
             <View style={[Styles.alignItemsFlexEnd]}>
-              <TouchableOpacity activeOpacity={0.8} style={[Styles.rowCenter]}>
+              <TouchableOpacity
+                activeOpacity={0.8}
+                style={[Styles.rowCenter]}
+                onPress={() => setShowReturnsModal(true)}
+              >
                 <Icon
                   name="up-down-arrow"
                   size={scaleWidth(12)}
@@ -432,7 +508,7 @@ const FundList: React.FC = () => {
                     Styles.colorTextGrey,
                   ]}
                 >
-                  3Y returns
+                  {returns}
                 </Text>
               </TouchableOpacity>
             </View>
@@ -468,6 +544,21 @@ const FundList: React.FC = () => {
           _getFundList(filters); // ✅ calls API with filters
         }}
       />
+
+      {showReturnsModal == true && (
+        <DropDownModal
+          show={showReturnsModal}
+          id={1}
+          label="Select returns year"
+          data={RETURNS}
+          type={2}
+          selectedId={returnsId}
+          searchInput={false}
+          loader={false}
+          onSelection={_handleSelectItem}
+          onClose={_handleClose}
+        />
+      )}
     </SafeAreaView>
   );
 };

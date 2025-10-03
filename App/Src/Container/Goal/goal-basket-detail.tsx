@@ -19,6 +19,8 @@ import {
   ViewStyle,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import LinearGradient from 'react-native-linear-gradient';
+import Accordion from 'react-native-collapsible/Accordion';
 
 // manual imports
 import { COLORS, CONSTANTS, Styles } from '../../../Theme';
@@ -27,8 +29,6 @@ import Images from '../../../Assets/Images';
 import { _formatToRupees } from '../../../Helper/converter';
 import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
-import LinearGradient from 'react-native-linear-gradient';
-import Accordion from 'react-native-collapsible/Accordion';
 import { Statusbar } from '../../Component/StatusBar';
 
 const HOLDINGS_DATA = [

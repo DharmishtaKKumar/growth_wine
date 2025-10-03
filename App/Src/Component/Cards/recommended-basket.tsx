@@ -71,7 +71,7 @@ const RecommendedBasketCard: React.FC<RecommendedBasketProps> = (props: Recommen
               Styles.colorBlack,
             ]}
           >
-            Recommended Baskets
+            Recommended Vines
           </Text>
         </View>
 

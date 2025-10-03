@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "696303893514",
+    "project_id": "growthvine-17216",
+    "storage_bucket": "growthvine-17216.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:696303893514:android:3262fc268fcb94697233f3",
+        "android_client_info": {
+          "package_name": "com.growthvine"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDMIdBwAZAqQe60VN-5T5LTzWZ6822shSI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

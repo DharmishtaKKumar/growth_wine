@@ -119,7 +119,7 @@ const HomeDashboardCard: React.FC<HomeDashboardProp> = (props: HomeDashboardProp
       </View>
 
       <View style={[Styles.rowSpaceCenter]}>
-        <View style={[Styles.alignItemsCenter]}>
+        <View style={[Styles.alignItemsFlexStart]}>
           <Text
             style={[
               Styles.poppinsRegular,

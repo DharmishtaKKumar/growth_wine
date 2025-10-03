@@ -1,3 +1,9 @@
+/* File : portfolio-detail.tsx
+ * Description : portfolio detail screen
+ * Author URI : https://evoqins.com
+ * Integrations : react-native-linear-gradient,react-native-swiper-flatlist,@react-navigation/stack,@react-navigation/native
+ * Version : v1.1
+ */
 import {
   View,
   Text,

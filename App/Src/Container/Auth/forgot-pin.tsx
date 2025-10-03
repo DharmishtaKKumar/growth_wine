@@ -1,14 +1,24 @@
+/*
+ *   File : forgot-pin.tsx
+ *   Author URI : https://evoqins.com
+ *   Description : forgot pin screen
+ *   Integrations : nil
+ *   Version : v1.1
+ */
+
 import React, { useEffect, useRef, useState } from 'react';
 import { View, TextInput, KeyboardAvoidingView, ScrollView, Keyboard } from 'react-native';
-import { Styles } from '../../../Theme';
-import { AuthBanner } from '../../Component/AuthBanner';
+import Toast from 'react-native-toast-message';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { RouteProp, useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
+
+// manual import
+import { Styles } from '../../../Theme';
+import { AuthBanner } from '../../Component/AuthBanner';
 import { PhoneInput } from '../../Component/FormElements';
 import { PrimaryButton } from '../../Component/Button';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import { Statusbar } from '../../Component/StatusBar';
-import Toast from 'react-native-toast-message';
 import { Service } from '../../../Service';
 
 type RootStackParamList = {
@@ -116,14 +126,14 @@ const ForgotPin: React.FC<ForgotPinRouteProps> = (props: ForgotPinRouteProps) =>
     try {
       const response = await Service(get, api, params, token);
       console.log(api, '===>', JSON.stringify(response), JSON.stringify(params));
-      if (response.status_code == 200) {
+      if (response?.status_code == 200) {
         navigation.navigate('verify-otp', {
           phone: phoneNumber,
           country_code: countryCode,
           otp_type: 'RESET_PIN',
         });
       } else {
-        Toast.show({ type: 'failure', text1: response.message });
+        Toast.show({ type: 'failure', text1: response?.message });
       }
       setApiLoading(false);
     } catch (err) {

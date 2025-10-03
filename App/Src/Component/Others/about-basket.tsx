@@ -51,7 +51,7 @@ const AboutBasket: React.FC = () => {
                 Styles.paddingTop6,
               ]}
             >
-              Low
+              Low risk
             </Text>
           </View>
           <Text

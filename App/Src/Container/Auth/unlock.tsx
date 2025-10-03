@@ -1,4 +1,12 @@
+/*
+ *   File : unlock.tsx
+ *   Author URI : https://evoqins.com
+ *   Description : unlock screen
+ *   Integrations : nil
+ *   Version : v1.1
+ */
 import {
+  Text,
   Keyboard,
   KeyboardAvoidingView,
   ScrollView,
@@ -9,22 +17,22 @@ import {
 import React, { useContext, useEffect, useRef, useState } from 'react';
 import { useNavigation } from '@react-navigation/native';
 // import * as LocalAuthentication from 'expo-local-authentication';
+import EncryptedStorage from 'react-native-encrypted-storage';
+import Toast from 'react-native-toast-message';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { StackNavigationProp } from '@react-navigation/stack';
 
+// manual import
 import { Styles } from '../../../Theme';
 import { AuthBanner } from '../../Component/AuthBanner';
 import OtpInput from '../../Component/FormElements/otp-input';
 import { PrimaryButton } from '../../Component/Button';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { StackNavigationProp } from '@react-navigation/stack';
 import { BiometricLoginModal } from '../../Component/Modal';
-import { Text } from 'react-native';
 import { AuthContext } from '../../../Navigator/router';
 import { Statusbar } from '../../Component/StatusBar';
-import EncryptedStorage from 'react-native-encrypted-storage';
 import { Service } from '../../../Service';
 import { Store } from '../../../Store';
 import { _getProfile } from '../../../Helper';
-import Toast from 'react-native-toast-message';
 
 // Define the parameter types for each screen in the stack
 type RootStackParamList = {
@@ -157,10 +165,10 @@ const Unlock: React.FC = () => {
       const secure_string = await EncryptedStorage.getItem('@BIOMETRIC');
       console.log('secure string:::', secure_string);
       setSecureString(secure_string);
-      if (response.status_code == 200) {
+      if (response?.status_code == 200) {
         refreshTokenRef.current = refresh_token;
-        setPhoneNumber(response.data.phone_number);
-        setCountryCode(response.data.country_code);
+        setPhoneNumber(response?.data?.phone_number);
+        setCountryCode(response?.data?.country_code);
         if (secure_string != null) {
           Keyboard.dismiss();
           setShowBiometricModal(true);
@@ -185,14 +193,14 @@ const Unlock: React.FC = () => {
     try {
       const response = await Service(get, api, params, token);
       console.log(api, '==>', JSON.stringify(response), params);
-      if (response.status_code == 200) {
+      if (response?.status_code == 200) {
         const { access_token } = response.data;
         Store.dispatch({ type: 'SIGN_IN', payload: access_token });
         const profile_data = await _getProfile(access_token);
         console.log('profile data::', profile_data);
         signIn();
       } else {
-        Toast.show({ type: 'failure', text1: response.message });
+        Toast.show({ type: 'failure', text1: response?.message });
         setPin('');
       }
       setApiLoading(false);
@@ -214,7 +222,7 @@ const Unlock: React.FC = () => {
     try {
       const response = await Service(get, api, params, token);
       console.log(api, '==>', JSON.stringify(response), params);
-      if (response.status_code == 200) {
+      if (response?.status_code == 200) {
         const { access_token } = response.data;
         Store.dispatch({ type: 'SIGN_IN', payload: access_token });
         const profile_data = await _getProfile(access_token);
@@ -222,7 +230,7 @@ const Unlock: React.FC = () => {
         setShowBiometricModal(false);
         signIn();
       } else {
-        Toast.show({ type: 'failure', text1: response.message });
+        Toast.show({ type: 'failure', text1: response?.message });
       }
       setApiLoading(false);
       setBiometricLoading(false);

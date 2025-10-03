@@ -17,8 +17,9 @@ import {
   Animated,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-// import { StackNavigationProp } from '@react-navigation/stack';
-import { RouteProp } from '@react-navigation/native';
+import { StackNavigationProp } from '@react-navigation/stack';
+import { RouteProp, useNavigation } from '@react-navigation/native';
+import Toast from 'react-native-toast-message';
 
 // manual import
 import { Styles } from '../../../Theme';
@@ -33,14 +34,13 @@ import { _formatAmount, _formatToRupees } from '../../../Helper/converter';
 import { CalculateInvestmentModal } from '../../Component/Modal';
 import { _calculateInflation, _getGoalDetail } from '../../../Helper';
 import { ScreenLoader } from '../../Component/Others';
-import Toast from 'react-native-toast-message';
 import { Service } from '../../../Service';
 
 // define types
-// type RootStackParamList = Record<string, undefined>;
+type RootStackParamList = Record<string, undefined>;
 
 // define navigation type
-// type NavigationType = StackNavigationProp<RootStackParamList>;
+type NavigationType = StackNavigationProp<RootStackParamList>;
 
 // Define the parameter types for each screen in the stack
 type CustomGoalRouteProp = RouteProp<any, any>;
@@ -52,7 +52,7 @@ type CustomGoalRouteProps = {
 
 const CustomGoal: React.FC<CustomGoalRouteProps> = (props: CustomGoalRouteProps) => {
   // navigation declaration
-  // const navigation = useNavigation<NavigationType>();
+  const navigation = useNavigation<NavigationType>();
 
   //useRef variables
   const amountRef = useRef<TextInput>(null);
@@ -166,12 +166,12 @@ const CustomGoal: React.FC<CustomGoalRouteProps> = (props: CustomGoalRouteProps)
     const is_valid = _validation();
     if (is_valid == true) {
       setApiLoading(true);
-      // _setGoal();
       setCalculateModalStatus(true);
-      setTimeout(() => {
-        setCalculateModalStatus(false);
-        // navigation.navigate('goal-investment-detail', { goal_data: goalData });
-      }, 2000);
+      _setGoal();
+      // setTimeout(() => {
+      //   setCalculateModalStatus(false);
+      //   // navigation.navigate('goal-investment-detail', { goal_data: goalData });
+      // }, 2000);
     }
   };
 
@@ -181,31 +181,31 @@ const CustomGoal: React.FC<CustomGoalRouteProps> = (props: CustomGoalRouteProps)
       const params = { investment_type_id: investment_type_id, is_invested: false };
       const response = await _getGoalDetail(params);
       console.log('response ::=>', JSON.stringify(response), params);
-      if (response.status_code == 200) {
-        setGoalDetail(response.data);
-        const meta_data = response.data.admin_configured.meta_data;
-        const user_configured = response.data.user_configured;
+      if (response?.status_code == 200) {
+        setGoalDetail(response?.data);
+        const meta_data = response?.data?.admin_configured?.meta_data;
+        const user_configured = response?.data?.user_configured;
 
-        setMetaData(response.data.admin_configured.meta_data);
+        setMetaData(response?.data?.admin_configured?.meta_data);
 
-        if (response.data.is_configured == true) {
-          setInflation(user_configured.inflation_rate);
-          setAmount(user_configured.corpus_amount_without_inflation);
-          setYear(user_configured.tenure);
+        if (response?.data?.is_configured == true) {
+          setInflation(user_configured?.inflation_rate);
+          setAmount(user_configured?.corpus_amount_without_inflation);
+          setYear(user_configured?.tenure);
           // if (user_configured.lumpsum > 0) {
           //     setActiveLumpsum(true);
           // }
           // safety check
-          if (isNaN(user_configured.lumpsum) == false) {
-            setLumpsum(user_configured.lumpsum);
+          if (isNaN(user_configured?.lumpsum) == false) {
+            setLumpsum(user_configured?.lumpsum);
           }
           // setSip(user_configured.sip);
           // setSelectedBasket(response.data.investment_style);
         } else {
-          setInflation(meta_data.inflation_rate);
-          setAmount(meta_data.expected_corpus.default);
+          setInflation(meta_data?.inflation_rate);
+          setAmount(meta_data?.expected_corpus.default);
           setAmount(meta_data?.expected_corpus?.min);
-          setYear(meta_data.tenure.default);
+          setYear(meta_data?.tenure?.default);
           setLumpsum(0);
         }
         setScreenLoader(false);
@@ -225,8 +225,9 @@ const CustomGoal: React.FC<CustomGoalRouteProps> = (props: CustomGoalRouteProps)
       investment_type_id: goalId,
       tenure: year,
       target_value: amount,
-      initial_target_value: 500000,
-      existing_investment: false,
+      initial_target_value: amount,
+      one_time_investment: lumpsum,
+      existing_investment: isToggleYes,
       is_inflation_adjusted: isCheckBox,
       investment_for: 'Self',
     };
@@ -237,7 +238,7 @@ const CustomGoal: React.FC<CustomGoalRouteProps> = (props: CustomGoalRouteProps)
         setCalculateModalStatus(true);
         setTimeout(() => {
           setCalculateModalStatus(false);
-          // navigation.navigate('goal-investment-detail', { goal_data: goalData });
+          navigation.navigate('goal-investment-detail', { goal_data: response?.data });
         }, 2000);
       } else {
         Toast.show({ type: 'failure', text1: response.message });

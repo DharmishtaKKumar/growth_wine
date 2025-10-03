@@ -18,16 +18,16 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Styles } from '../../../Theme';
 import { Statusbar } from '../../Component/StatusBar';
+import LinearGradient from 'react-native-linear-gradient';
+import { StackNavigationProp } from '@react-navigation/stack';
+import { useNavigation } from '@react-navigation/native';
 
 //manual imports
 import Images from '../../../Assets/Images';
 import { BlogCard } from '../../Component/Cards';
-import { StackNavigationProp } from '@react-navigation/stack';
-import { useNavigation } from '@react-navigation/native';
 import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
 import COLOUR from '../../../Theme/colors';
-import LinearGradient from 'react-native-linear-gradient';
 
 const BLOG_DATA = [
   {

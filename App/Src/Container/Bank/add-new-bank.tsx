@@ -8,6 +8,10 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { View, Text, ScrollView, TouchableOpacity, TextInput } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { StackNavigationProp } from '@react-navigation/stack';
+import { useNavigation } from '@react-navigation/native';
+
+// manual import
 import { COLORS, Styles } from '../../../Theme';
 import { CustomNavBar } from '../../Component/Header';
 import Icon from '../../../Assets/icon';
@@ -15,8 +19,6 @@ import { scaleWidth } from '../../../Helper/responsive';
 import { PrimaryButton } from '../../Component/Button';
 import { CustomTextInput, RadioGroup } from '../../Component/FormElements';
 import { PennyDrop, SuccessModal } from '../../Component/Modal';
-import { StackNavigationProp } from '@react-navigation/stack';
-import { useNavigation } from '@react-navigation/native';
 import { Statusbar } from '../../Component/StatusBar';
 
 // define types

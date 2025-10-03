@@ -206,7 +206,7 @@ const BasketList: React.FC = () => {
           showsVerticalScrollIndicator={false}
           contentContainerStyle={[Styles.flexGrowOne]}
         >
-          <CustomNavBar type={1} navigationEnabled={false} title="Invest in Baskets" />
+          <CustomNavBar type={1} navigationEnabled={false} title="Invest in Vines" />
 
           {screenLoader == true ? (
             <ScreenLoader type={2} />
@@ -226,20 +226,20 @@ const BasketList: React.FC = () => {
                     <View style={[]}>
                       <BasketCard
                         index={index}
-                        name={item.basket_name}
-                        image={item.basket_icon}
-                        description={item.basket_description}
+                        name={item?.basket_name}
+                        image={item?.basket_icon}
+                        description={item?.basket_description}
                         showTag={item.is_flag}
-                        flag={item.flag}
-                        flagImage={item.flag_image}
-                        returnPercentage={item.basket_returns}
+                        flag={item?.flag}
+                        flagImage={item?.flag_image}
+                        returnPercentage={item?.basket_returns}
                         returnYear={'Past'}
-                        chipData={item.suitable_for}
+                        chipData={item?.suitable_for}
                         // bgColor={item.background_color}
                         // borderColor={item.border_color}
-                        flagColor={item.flag_color}
-                        flagShadow={item.flag_shadow_color}
-                        flagTextColor={item.flag_text_color}
+                        flagColor={item?.flag_color}
+                        flagShadow={item?.flag_shadow_color}
+                        flagTextColor={item?.flag_text_color}
                         onPress={() => _handleViewBasket(item)}
                       />
                     </View>

@@ -1,3 +1,11 @@
+/*
+ *   File : login.tsx
+ *   Author URI : https://evoqins.com
+ *   Description : login screen
+ *   Integrations : nil
+ *   Version : v1.1
+ */
+
 import React, { useEffect, useRef, useState } from 'react';
 import {
   View,
@@ -8,15 +16,17 @@ import {
   ScrollView,
   Keyboard,
 } from 'react-native';
-import { Styles } from '../../../Theme';
-import { AuthBanner } from '../../Component/AuthBanner';
+import Toast from 'react-native-toast-message';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { RouteProp, useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
+
+// manual import
+import { Styles } from '../../../Theme';
+import { AuthBanner } from '../../Component/AuthBanner';
 import { PhoneInput } from '../../Component/FormElements';
 import { PrimaryButton } from '../../Component/Button';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import { Statusbar } from '../../Component/StatusBar';
-import Toast from 'react-native-toast-message';
 import { Service } from '../../../Service';
 
 type RootStackParamList = {
@@ -99,7 +109,7 @@ const Login: React.FC<LoginRouteProps> = (props: LoginRouteProps) => {
       setPhoneError('Please enter a valid phone number');
       phoneRef.current?.focus();
       return false;
-    } else if (phoneNumber.length !== 10) {
+    } else if (phoneNumber.length !== 10 && countryCode === '+91') {
       setPhoneError('Phone number must be 10 digits');
       phoneRef.current?.focus();
       return false;
@@ -135,11 +145,11 @@ const Login: React.FC<LoginRouteProps> = (props: LoginRouteProps) => {
           country_code: countryCode,
           otp_type: 'LOGIN',
         });
-      } else if (response.status_code == 400 && response.data.flow == 'SIGNUP') {
-        Toast.show({ type: 'failure', text1: response.message });
+      } else if (response?.status_code == 400 && response?.data?.flow == 'SIGNUP') {
+        Toast.show({ type: 'failure', text1: response?.message });
         navigation.navigate('sign-up', { phone: phoneNumber, country_code: countryCode });
       } else {
-        Toast.show({ type: 'failure', text1: response.message });
+        Toast.show({ type: 'failure', text1: response?.message });
       }
       setApiLoading(false);
     } catch (err) {

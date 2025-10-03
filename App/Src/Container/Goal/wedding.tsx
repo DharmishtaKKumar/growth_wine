@@ -160,12 +160,12 @@ const Wedding: React.FC<WeddingRouteProps> = (props: WeddingRouteProps) => {
     const is_valid = _validation();
     if (is_valid == true) {
       setApiLoading(true);
-      // _setGoal();
       setCalculateModalStatus(true);
-      setTimeout(() => {
-        setCalculateModalStatus(false);
-        navigation.navigate('goal-investment-detail', { goal_data: goalData });
-      }, 2000);
+      _setGoal();
+      // setTimeout(() => {
+      //   setCalculateModalStatus(false);
+      //   navigation.navigate('goal-investment-detail', { goal_data: goalData });
+      // }, 2000);
     }
   };
 
@@ -175,31 +175,31 @@ const Wedding: React.FC<WeddingRouteProps> = (props: WeddingRouteProps) => {
       const params = { investment_type_id: investment_type_id, is_invested: false };
       const response = await _getGoalDetail(params);
       console.log('response ::=>', JSON.stringify(response), params);
-      if (response.status_code == 200) {
-        setGoalDetail(response.data);
-        const meta_data = response.data.admin_configured.meta_data;
-        const user_configured = response.data.user_configured;
+      if (response?.status_code == 200) {
+        setGoalDetail(response?.data);
+        const meta_data = response?.data?.admin_configured?.meta_data;
+        const user_configured = response?.data?.user_configured;
 
-        setMetaData(response.data.admin_configured.meta_data);
-
-        if (response.data.is_configured == true) {
-          setInflation(user_configured.inflation_rate);
-          setAmount(user_configured.corpus_amount_without_inflation);
-          setYear(user_configured.tenure);
+        if (response?.data?.is_configured == true) {
+          setMetaData(response?.data.user_configured?.meta_data);
+          setInflation(user_configured?.meta_data?.inflation_rate);
+          setAmount(user_configured?.meta_data?.expected_corpus?.default);
+          setYear(user_configured?.meta_data?.tenure.default);
           // if (user_configured.lumpsum > 0) {
           //     setActiveLumpsum(true);
           // }
           // safety check
-          if (isNaN(user_configured.lumpsum) == false) {
-            setLumpsum(user_configured.lumpsum);
+          if (isNaN(user_configured?.lumpsum) == false) {
+            setLumpsum(user_configured?.lumpsum);
           }
           // setSip(user_configured.sip);
           // setSelectedBasket(response.data.investment_style);
         } else {
-          setInflation(meta_data.inflation_rate);
-          setAmount(meta_data.expected_corpus.default);
+          setMetaData(response?.data?.admin_configured?.meta_data);
+          setInflation(meta_data?.inflation_rate);
+          setAmount(meta_data?.expected_corpus?.default);
           setAmount(meta_data?.expected_corpus?.min);
-          setYear(meta_data.tenure.default);
+          setYear(meta_data?.tenure?.default);
           setLumpsum(0);
         }
         setScreenLoader(false);
@@ -219,8 +219,9 @@ const Wedding: React.FC<WeddingRouteProps> = (props: WeddingRouteProps) => {
       investment_type_id: goalId,
       tenure: year,
       target_value: amount,
-      initial_target_value: 500000,
-      existing_investment: false,
+      initial_target_value: amount,
+      one_time_investment: lumpsum,
+      existing_investment: isToggleYes,
       is_inflation_adjusted: isCheckBox,
       investment_for: 'Self',
     };
@@ -231,7 +232,7 @@ const Wedding: React.FC<WeddingRouteProps> = (props: WeddingRouteProps) => {
         setCalculateModalStatus(true);
         setTimeout(() => {
           setCalculateModalStatus(false);
-          // navigation.navigate('goal-investment-detail', { goal_data: goalData });
+          navigation.navigate('goal-investment-detail', { goal_data: response?.data });
         }, 2000);
       } else {
         Toast.show({ type: 'failure', text1: response.message });
@@ -287,11 +288,17 @@ const Wedding: React.FC<WeddingRouteProps> = (props: WeddingRouteProps) => {
                       Styles.colorWhite,
                     ]}
                   >
-                    {goalDetail?.admin_configured?.name}
+                    {goalDetail?.admin_configured?.name
+                      ? goalDetail?.admin_configured?.name
+                      : goalDetail?.user_configured?.name}
                   </Text>
                 </View>
                 <Image
-                  source={{ uri: goalDetail?.admin_configured?.image }}
+                  source={{
+                    uri: goalDetail?.admin_configured?.image
+                      ? goalDetail?.admin_configured?.image
+                      : goalDetail?.user_configured?.image,
+                  }}
                   style={[
                     Styles.Height86,
                     Styles.Width133,
@@ -323,7 +330,7 @@ const Wedding: React.FC<WeddingRouteProps> = (props: WeddingRouteProps) => {
                   <AmountInput
                     id="amount"
                     type={3}
-                    label={`Got a budget in mind for your big day?*`}
+                    label={`Got a budget in mind for your big day?`}
                     value={_formatToRupees(amount)}
                     placeHolder="70,00,000"
                     autoCapitalize="none"

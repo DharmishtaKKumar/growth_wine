@@ -1,3 +1,11 @@
+/*
+ *   File : verify-otp.tsx
+ *   Author URI : https://evoqins.com
+ *   Description : verify otp screen
+ *   Integrations : nil
+ *   Version : v1.1
+ */
+import React, { useEffect, useRef, useState } from 'react';
 import {
   Keyboard,
   KeyboardAvoidingView,
@@ -7,17 +15,18 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import React, { useEffect, useRef, useState } from 'react';
-import { AuthBanner } from '../../Component/AuthBanner';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { RouteProp, useNavigation } from '@react-navigation/native';
+import Toast from 'react-native-toast-message';
+import { SafeAreaView } from 'react-native-safe-area-context';
+
+// manual import
+import { AuthBanner } from '../../Component/AuthBanner';
 import OtpInput from '../../Component/FormElements/otp-input';
 import { Styles } from '../../../Theme';
 import { PrimaryButton } from '../../Component/Button';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import { Statusbar } from '../../Component/StatusBar';
 import { Service } from '../../../Service';
-import Toast from 'react-native-toast-message';
 
 type RootStackParamList = {
   'reset-pin': { temp_token: string };
@@ -131,12 +140,12 @@ const VerifyOtp: React.FC<VerifyOtpRouteProps> = (props: VerifyOtpRouteProps) =>
     try {
       const response = await Service(get, api, params, token);
       console.log(api, '===>', JSON.stringify(response), params);
-      if (response.status_code == 200) {
+      if (response?.status_code == 200) {
         setSecond(30);
         setOtp('');
         setOtpError('');
       } else {
-        Toast.show({ type: 'failure', text1: response.message });
+        Toast.show({ type: 'failure', text1: response?.message });
       }
     } catch (err) {
       console.log('Something went wrong while fetching data. ', err);

@@ -96,7 +96,7 @@ const RiskQuestion: React.FC<RiskQuestionProps> = (props: RiskQuestionProps) => 
       const response = await Service(get, api, params, token);
       console.log(api, '==>', JSON.stringify(response), params);
       if (response.status_code == 200) {
-        setQuestions(response.data);
+        setQuestions(response?.data);
       } else {
         setQuestions([]);
       }
@@ -117,12 +117,12 @@ const RiskQuestion: React.FC<RiskQuestionProps> = (props: RiskQuestionProps) => 
     };
     try {
       const response = await Service(get, api, params, token);
-      console.log(api, '==>', JSON.stringify(response), params);
+      console.log(api, '==>', JSON.stringify(response), JSON.stringify(params));
       if (response.status_code == 200) {
         // navigation.navigate('risk-build-portfolio', { data: response.data, type: type });
-        navigation.replace('risk-growth', { data: response.data, type: type });
+        navigation.replace('risk-growth', { data: response?.data, type: type });
       } else {
-        Toast.show({ type: 'failure', text1: response.message });
+        Toast.show({ type: 'failure', text1: response?.message });
       }
       setApiLoading(false);
     } catch (err) {

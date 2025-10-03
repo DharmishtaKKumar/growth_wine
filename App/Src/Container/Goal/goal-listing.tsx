@@ -10,14 +10,14 @@ import { View, Text, ScrollView, FlatList } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Styles } from '../../../Theme';
 import { Statusbar } from '../../Component/StatusBar';
+import Toast from 'react-native-toast-message';
+import { StackNavigationProp } from '@react-navigation/stack';
+import { useNavigation } from '@react-navigation/native';
 
 //manual imports
 import { InvestGoalCard } from '../../Component/Cards';
-import { StackNavigationProp } from '@react-navigation/stack';
-import { useNavigation } from '@react-navigation/native';
 import { CreateGoal } from '../../Component/Modal';
 import { Service } from '../../../Service';
-import Toast from 'react-native-toast-message';
 import { _getGoalDetail, _handleGoalNavigation } from '../../../Helper';
 import { ScreenLoader } from '../../Component/Others';
 
@@ -58,6 +58,7 @@ const GoalListing: React.FC = () => {
     console.log('short name is::::', navigation_goal);
     if (item.short_name === 'Custom') {
       setGoalId(item.investment_type_id);
+      console.log('goal it::', item.investment_type_id);
       setShowCustomModal(true);
     } else if (navigation_goal != null) {
       navigation.navigate(navigation_goal, { goal_type_id: item.investment_type_id });

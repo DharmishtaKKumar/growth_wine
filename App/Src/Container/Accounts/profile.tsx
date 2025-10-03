@@ -6,7 +6,7 @@
  *   Version : v1.1
  */
 
-import React from 'react';
+import React, { useEffect } from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -22,6 +22,7 @@ import { Statusbar } from '../../Component/StatusBar';
 import COLOUR from '../../../Theme/colors';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { useNavigation } from '@react-navigation/native';
+import { useSelector } from 'react-redux';
 
 // Define the parameter types for each screen in the stack
 type RootStackParamList = {
@@ -31,6 +32,13 @@ type RootStackParamList = {
 type NavigationType = StackNavigationProp<RootStackParamList>;
 
 const Profile: React.FC = () => {
+  // useSelector variable
+  const PROFILE_DATA = useSelector((state: any) => state.Reducer.USER_DATA);
+
+  useEffect(() => {
+    console.log('PROFILE_DATA:::', JSON.stringify(PROFILE_DATA));
+  }, [PROFILE_DATA]);
+
   // useNavigation variable
   const navigation = useNavigation<NavigationType>();
   // Function - handling closing the drawer
@@ -232,7 +240,7 @@ const Profile: React.FC = () => {
                     Styles.textAlignCenter,
                   ]}
                 >
-                  A
+                  {PROFILE_DATA?.short_name}
                 </Text>
               </View>
             </View>
@@ -264,10 +272,10 @@ const Profile: React.FC = () => {
         </LinearGradient>
 
         <View style={[Styles.marginBottom24]}>
-          <ProfileDetails title={'Full name'} data={'Ajith Varghese'} />
+          <ProfileDetails title={'Full name'} data={PROFILE_DATA?.name} />
           <ProfileDetails title={'Date of birth'} data={'12-05-1999'} />
-          <ProfileDetails title={'Mobile number'} data={'+91 98764 53210'} />
-          <ProfileDetails title={'Email'} data={'-'} email={true} />
+          <ProfileDetails title={'Mobile number'} data={PROFILE_DATA?.phone?.phone_number} />
+          <ProfileDetails title={'Email'} data={PROFILE_DATA?.email} email={true} />
           <ProfileDetails title={'PAN'} data={'XXXXXX545A'} />
           <ProfileDetails title={'Gender'} data={'Male'} />
           <ProfileDetails

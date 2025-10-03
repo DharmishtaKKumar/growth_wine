@@ -1,3 +1,11 @@
+/*
+ *   File : create-pin.tsx
+ *   Author URI : https://evoqins.com
+ *   Description : set pin screen
+ *   Integrations : nil
+ *   Version : v1.1
+ */
+
 import {
   BackHandler,
   Keyboard,
@@ -9,22 +17,23 @@ import {
 import React, { useContext, useEffect, useRef, useState } from 'react';
 import { RouteProp, useNavigation } from '@react-navigation/native';
 // import * as LocalAuthentication from 'expo-local-authentication';
+import ReactNativeBiometrics, { BiometryTypes } from 'react-native-biometrics';
+import EncryptedStorage from 'react-native-encrypted-storage';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { StackNavigationProp } from '@react-navigation/stack';
+import Toast from 'react-native-toast-message';
+import { GoogleSignin } from '@react-native-google-signin/google-signin';
 
 import { Styles } from '../../../Theme';
 import { AuthBanner } from '../../Component/AuthBanner';
 import OtpInput from '../../Component/FormElements/otp-input';
 import { PrimaryButton } from '../../Component/Button';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { StackNavigationProp } from '@react-navigation/stack';
 import { EnableBiometricModal, SetBiometric } from '../../Component/Modal';
 import { Statusbar } from '../../Component/StatusBar';
 import { Service } from '../../../Service';
-import Toast from 'react-native-toast-message';
-import EncryptedStorage from 'react-native-encrypted-storage';
 import { AuthContext } from '../../../Navigator/router';
 import { Store } from '../../../Store';
 import { _getProfile } from '../../../Helper';
-import ReactNativeBiometrics, { BiometryTypes } from 'react-native-biometrics';
 
 // Define the parameter types for each screen in the stack
 type RootStackParamList = {
@@ -84,8 +93,10 @@ const CreatePin: React.FC<CreatePinRouteProps> = (props: CreatePinRouteProps) =>
       if (createPin == true) {
         setCreatePin(false);
         return true;
+      } else {
+        _handleBackPress();
+        return false;
       }
-      return false;
     };
 
     const backHandler = BackHandler.addEventListener('hardwareBackPress', backAction);
@@ -101,6 +112,21 @@ const CreatePin: React.FC<CreatePinRouteProps> = (props: CreatePinRouteProps) =>
   useEffect(() => {
     setConfirmPinError('');
   }, [confirmPin]);
+
+  // Function - google signout on back press
+  const _handleBackPress = async () => {
+    console.log('google is signing out.......');
+    GoogleSignin.configure({
+      offlineAccess: true,
+      webClientId: '610587336140-3bnl80kfar1m04njlqkitrcem7a7v08v.apps.googleusercontent.com',
+      scopes: ['profile', 'email'],
+    });
+    try {
+      await GoogleSignin.signOut();
+    } catch (error) {
+      console.log('Google Sign-Out Error: ', error);
+    }
+  };
 
   // Function - check biometric
   async function _checkBiometric() {
@@ -284,10 +310,10 @@ const CreatePin: React.FC<CreatePinRouteProps> = (props: CreatePinRouteProps) =>
       console.log(api, '==>', JSON.stringify(response), 'params ==>', params);
       if (response.status_code == 200) {
         setAccessToken(response?.data?.access_token);
-        await EncryptedStorage.setItem('@REFRESH_TOKEN', response.data.refresh_token);
-        const profile_data = await _getProfile(response.data.access_token);
+        await EncryptedStorage.setItem('@REFRESH_TOKEN', response?.data?.refresh_token);
+        const profile_data = await _getProfile(response?.data?.access_token);
         console.log('profile data::', profile_data);
-        Store.dispatch({ type: 'SIGN_IN', payload: response.data.access_token });
+        Store.dispatch({ type: 'SIGN_IN', payload: response?.data?.access_token });
         Keyboard.dismiss();
         const biometricAvailable = await _checkBiometric();
         if (biometricAvailable) {
@@ -298,7 +324,7 @@ const CreatePin: React.FC<CreatePinRouteProps> = (props: CreatePinRouteProps) =>
           navigation.navigate('start-your-risk', { access_token: response?.data?.access_token });
         }
       } else {
-        Toast.show({ type: 'failure', text1: response.message });
+        Toast.show({ type: 'failure', text1: response?.message });
       }
       setApiLoading(false);
     } catch (err) {
@@ -323,10 +349,10 @@ const CreatePin: React.FC<CreatePinRouteProps> = (props: CreatePinRouteProps) =>
         params,
         token,
       );
-      if (response.status_code == 200) {
+      if (response?.status_code == 200) {
         setAccessToken(response?.data?.access_token);
-        await EncryptedStorage.setItem('@BIOMETRIC', response.data.secure_string);
-        if (response.data.is_risk_completed == false) {
+        await EncryptedStorage.setItem('@BIOMETRIC', response?.data?.secure_string);
+        if (response?.data?.is_risk_completed == false) {
           // navigation.navigate('start-your-risk');
           setSensor(true);
           // setShowSetBiometric(false);

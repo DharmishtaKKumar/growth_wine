@@ -39,6 +39,7 @@ type BasketCardProps = {
   flagShadow: string;
   type?: number;
   flagTextColor: any;
+  isStack: boolean;
   onPress: () => void;
 };
 
@@ -83,9 +84,10 @@ const BasketCard: React.FC<BasketCardProps> = (props: BasketCardProps) => {
           Styles.paddingTop12,
           Styles.marginVertical16,
           { backgroundColor: cardColors.background_color },
-          { borderColor: cardColors.background_color },
+          { borderColor: cardColors.border_color },
           Styles.borderRadius16,
           Styles.borderWidth1,
+          props.isStack && Styles.Width306,
         ]}
       >
         {props.showTag == true && (

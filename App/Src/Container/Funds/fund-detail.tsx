@@ -1,5 +1,5 @@
-/* File : basket-detail.tsx
- * Description :bakset detail screen
+/* File : fund-detail.tsx
+ * Description :fund detail screen
  * Author URI : https://evoqins.com
  * Integrations :NIL
  * Version : v1.1
@@ -17,19 +17,19 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Accordion from 'react-native-collapsible/Accordion';
+import { StackNavigationProp } from '@react-navigation/stack';
+import { RouteProp, useNavigation } from '@react-navigation/native';
 
 // manual import
 import { COLORS, Styles } from '../../../Theme';
 import Images from '../../../Assets/Images';
 import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
-import { RouteProp, useNavigation } from '@react-navigation/native';
 import { Tabs } from '../../Component/Tabs';
 import { PrimaryButton } from '../../Component/Button';
 import { Composition } from '../../Component/Others';
 import { Statusbar } from '../../Component/StatusBar';
 import { FundCalculator } from '../../Component/Calculators';
-import { StackNavigationProp } from '@react-navigation/stack';
 import { AreaChart } from '../../Component/Chart';
 import { Service } from '../../../Service';
 

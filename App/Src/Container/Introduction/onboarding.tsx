@@ -6,20 +6,19 @@
  */
 
 import React, { useState, useRef, useContext, useEffect } from 'react';
-import { View, Text, ScrollView, ImageBackground, TouchableOpacity } from 'react-native';
+import { View, Text, ScrollView, ImageBackground, TouchableOpacity, Image } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
 import { SwiperFlatList } from 'react-native-swiper-flatlist';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import EncryptedStorage from 'react-native-encrypted-storage';
 
 // manual import
 import { COLORS, Styles } from '../../../Theme';
 import { PrimaryButton } from '../../Component/Button';
 import Images from '../../../Assets/Images';
-import { Image } from 'react-native';
 import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
 import { AuthContext } from '../../../Navigator/router';
-import EncryptedStorage from 'react-native-encrypted-storage';
 
 // Define types for context values
 interface AuthContextProps {

@@ -185,8 +185,7 @@ const FundCard: React.FC<FundCardProps> = (props: FundCardProps) => {
                   Styles.colorBlack,
                 ]}
               >
-                <Text style={[Styles.interSemiBold]}>₹</Text>
-                {_formatToRupees(data.min_sip)}
+                ₹{_formatToRupees(data.min_sip)}
               </Text>
               <Text
                 style={[

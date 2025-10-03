@@ -173,30 +173,30 @@ const Retirement: React.FC<RetirementProps> = (props: RetirementProps) => {
       const params = { investment_type_id: investment_type_id, is_invested: false };
       const response = await _getGoalDetail(params);
       console.log('retirement response => ', JSON.stringify(response));
-      if (response.status_code == 200) {
-        setGoalDetail(response.data);
-        const meta_data = response.data.admin_configured.meta_data;
-        const user_configured = response.data.user_configured;
-        setMetaData(response.data.admin_configured.meta_data);
-        if (response.data.is_configured == true) {
-          setInflation(user_configured.inflation_rate);
-          setMonthlyExpense(user_configured.additional_data.monthly_expenses);
-          setRetirementAge(user_configured.additional_data.retirement_age);
-          setCurrentAge(user_configured.additional_data.current_age);
+      if (response?.status_code == 200) {
+        setGoalDetail(response?.data);
+        const meta_data = response?.data?.admin_configured?.meta_data;
+        const user_configured = response?.data?.user_configured;
+        setMetaData(response?.data?.admin_configured?.meta_data);
+        if (response?.data?.is_configured == true) {
+          setInflation(user_configured?.inflation_rate);
+          setMonthlyExpense(user_configured?.additional_data?.monthly_expenses);
+          setRetirementAge(user_configured?.additional_data?.retirement_age);
+          setCurrentAge(user_configured?.additional_data?.current_age);
           // safety check
-          if (isNaN(user_configured.lumpsum) == false) {
-            setLumpsum(user_configured.lumpsum);
+          if (isNaN(user_configured?.lumpsum) == false) {
+            setLumpsum(user_configured?.lumpsum);
           }
           // if (user_configured.lumpsum > 0) {
           //     setActiveLumpsum(true);
           // }
           // setSelectedBasket(response.data.investment_style);
         } else {
-          setInflation(meta_data.inflation_rate);
+          setInflation(meta_data?.inflation_rate);
           // setMonthlyExpense(meta_data.expected_corpus.default);
-          setMonthlyExpense(meta_data.expected_corpus?.min);
-          setRetirementAge(meta_data.tenure.default);
-          setCurrentAge(meta_data.current_age.default);
+          setMonthlyExpense(meta_data?.expected_corpus?.min);
+          setRetirementAge(meta_data?.tenure?.default);
+          setCurrentAge(meta_data?.current_age?.default);
           // setInvestAmount(meta_data.expected_corpus.default);
           setLumpsum(0);
         }
@@ -285,16 +285,22 @@ const Retirement: React.FC<RetirementProps> = (props: RetirementProps) => {
                       Styles.colorWhite,
                     ]}
                   >
-                    {goalDetail?.admin_configured?.name}
+                    {goalDetail?.admin_configured?.name
+                      ? goalDetail?.admin_configured?.name
+                      : goalDetail?.user_configured?.name}
                   </Text>
                 </View>
                 <Image
-                  source={{ uri: goalDetail?.admin_configured?.image }}
+                  source={{
+                    uri: goalDetail?.admin_configured?.image
+                      ? goalDetail?.admin_configured?.image
+                      : goalDetail?.user_configured?.image,
+                  }}
                   style={[
-                    Styles.Height89,
-                    Styles.Width133,
+                    Styles.Height90,
+                    Styles.Width156,
                     Styles.resizeModeContain,
-                    { marginBottom: -9 },
+                    { marginBottom: -5 },
                   ]}
                 />
               </View>
@@ -321,7 +327,7 @@ const Retirement: React.FC<RetirementProps> = (props: RetirementProps) => {
                   <AmountInput
                     id="monthly-expense"
                     type={3}
-                    label={`What’s your Monthly expense?*`}
+                    label={`What’s your Monthly expense?`}
                     value={_formatToRupees(monthlyExpense)}
                     placeHolder="70,00,000"
                     autoCapitalize="none"

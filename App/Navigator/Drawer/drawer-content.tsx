@@ -226,7 +226,7 @@ export default function DrawerContent({ navigation }: DrawerContentProps): React
                     Styles.colorWhite,
                   ]}
                 >
-                  Ajith Varghese
+                  {PROFILE_DATA?.name}
                 </Text>
                 <Text
                   style={[
@@ -245,7 +245,7 @@ export default function DrawerContent({ navigation }: DrawerContentProps): React
                       Styles.colorSilverFoil,
                     ]}
                   >
-                    GV23456
+                    {PROFILE_DATA?.gv_customer_id}
                   </Text>
                 </Text>
               </View>

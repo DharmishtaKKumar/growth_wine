@@ -1,17 +1,26 @@
+/*
+ *   File : reset-pin.tsx
+ *   Author URI : https://evoqins.com
+ *   Description : reset pin screen
+ *   Integrations : nil
+ *   Version : v1.1
+ */
+
 import { Keyboard, KeyboardAvoidingView, ScrollView, TextInput, View } from 'react-native';
 import React, { useEffect, useRef, useState } from 'react';
 import { RouteProp, useNavigation } from '@react-navigation/native';
 // import * as LocalAuthentication from 'expo-local-authentication';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { StackNavigationProp } from '@react-navigation/stack';
+import Toast from 'react-native-toast-message';
 
+// manual import
 import { Styles } from '../../../Theme';
 import { AuthBanner } from '../../Component/AuthBanner';
 import OtpInput from '../../Component/FormElements/otp-input';
 import { PrimaryButton } from '../../Component/Button';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { StackNavigationProp } from '@react-navigation/stack';
 import { Statusbar } from '../../Component/StatusBar';
 import { Service } from '../../../Service';
-import Toast from 'react-native-toast-message';
 import { _getProfile } from '../../../Helper';
 
 // Define the parameter types for each screen in the stack
@@ -151,10 +160,10 @@ const ResetPin: React.FC<ResetPinProps> = (props: ResetPinProps) => {
     try {
       const response = await Service(get, api, params, token);
       console.log(api, '==>', JSON.stringify(response), 'params ==>', params);
-      if (response.status_code == 200) {
+      if (response?.status_code == 200) {
         navigation.replace('unlock');
       } else {
-        Toast.show({ type: 'failure', text1: response.message });
+        Toast.show({ type: 'failure', text1: response?.message });
       }
       setApiLoading(false);
     } catch (err) {

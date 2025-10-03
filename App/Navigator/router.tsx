@@ -10,6 +10,7 @@ import { LogBox, NativeModules, Platform, Text } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import Orientation from 'react-native-orientation-locker';
 import Toast, { BaseToast, ToastProps } from 'react-native-toast-message';
+import { GoogleSignin } from '@react-native-google-signin/google-signin';
 
 // navigation import
 import { NavigationContainer } from '@react-navigation/native';
@@ -1093,6 +1094,7 @@ const App: React.FC = () => {
         dispatch({ type: 'SIGN_IN', token: 'dummy-auth-token', unlock: true });
       },
       signOut: async () => {
+        _handleGoogleLogout();
         _clearAll();
         dispatch({ type: 'SIGN_OUT', token: null, unlock: false });
       },
@@ -1127,6 +1129,20 @@ const App: React.FC = () => {
       await TokenBridge.saveToken('DUMMY-TOKEN'); // removes the saved token in the native side
     } catch (error) {
       console.log('error occur to clear EncryptedStorage and redux', error);
+    }
+  }
+
+  // Function - handle google logout
+  async function _handleGoogleLogout() {
+    GoogleSignin.configure({
+      offlineAccess: true,
+      webClientId: '696303893514-5mpuslvudvqoncgtd95c28com6kflsl4.apps.googleusercontent.com',
+      scopes: ['profile', 'email'],
+    });
+    try {
+      await GoogleSignin.signOut();
+    } catch (error) {
+      console.log('Google Sign-Out Error: ', error);
     }
   }
 

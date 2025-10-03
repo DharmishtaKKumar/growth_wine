@@ -1,4 +1,11 @@
-import React, { useEffect, useRef, useState } from 'react';
+/*
+ *   File : sign-up.tsx
+ *   Author URI : https://evoqins.com
+ *   Description : signup screen
+ *   Integrations : nil
+ *   Version : v1.1
+ */
+import React, { useContext, useEffect, useRef, useState } from 'react';
 import {
   View,
   Text,
@@ -7,16 +14,21 @@ import {
   KeyboardAvoidingView,
   ScrollView,
 } from 'react-native';
-import { Styles } from '../../../Theme';
-import { AuthBanner } from '../../Component/AuthBanner';
+import Toast from 'react-native-toast-message';
 import { RouteProp, useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { GoogleSignin } from '@react-native-google-signin/google-signin';
+import EncryptedStorage from 'react-native-encrypted-storage';
+
+// manual import
+import { Styles } from '../../../Theme';
+import { AuthBanner } from '../../Component/AuthBanner';
 import { PhoneInput } from '../../Component/FormElements';
 import { PrimaryButton, SocialLoginButton } from '../../Component/Button';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import { Statusbar } from '../../Component/StatusBar';
-import Toast from 'react-native-toast-message';
 import { Service } from '../../../Service';
+import { AuthContext } from '../../../Navigator/router';
 
 type RootStackParamList = {
   'signup-verify-otp': { phone: string; country_code: string; otp_type: string };
@@ -33,7 +45,12 @@ type SignUpRouteProps = {
   route: SignUpRouteProp;
 };
 
+interface AuthContextProps {
+  logIn: () => void;
+}
+
 const SignUp: React.FC<SignUpRouteProps> = (props: SignUpRouteProps) => {
+  const { logIn } = useContext<AuthContextProps>(AuthContext);
   const navigation = useNavigation<NavigationType>();
 
   const phoneRef = useRef<TextInput>(null);
@@ -43,6 +60,7 @@ const SignUp: React.FC<SignUpRouteProps> = (props: SignUpRouteProps) => {
   const [countryCode, setCountryCode] = useState<string>('+91');
   const [focusId, setFocusId] = useState<string>('');
   const [apiLoading, setApiLoading] = useState<boolean>(false);
+  const [googleApiLoading, setGoogleApiLoading] = useState<boolean>(false);
 
   useEffect(() => {
     if (props.route.params?.phone) {
@@ -55,8 +73,30 @@ const SignUp: React.FC<SignUpRouteProps> = (props: SignUpRouteProps) => {
     setPhoneError('');
   }, [phoneNumber]);
 
+  // handle back press
+  useEffect(() => {
+    const unsubscribe = navigation.addListener('focus', () => {
+      _handleBackPress();
+    });
+    return unsubscribe;
+  }, [navigation]);
+
+  // Function - google signout on back press
+  const _handleBackPress = async () => {
+    GoogleSignin.configure({
+      offlineAccess: true,
+      webClientId: '610587336140-3bnl80kfar1m04njlqkitrcem7a7v08v.apps.googleusercontent.com',
+      scopes: ['profile', 'email'],
+    });
+    try {
+      await GoogleSignin.signOut();
+    } catch (error) {
+      console.log('Google Sign-Out Error: ', error);
+    }
+  };
   // Function - handle back button
   const _handleBack = () => {
+    _handleBackPress();
     navigation.goBack();
   };
 
@@ -98,7 +138,7 @@ const SignUp: React.FC<SignUpRouteProps> = (props: SignUpRouteProps) => {
       setPhoneError('Please enter a valid phone number');
       phoneRef.current?.focus();
       return false;
-    } else if (phoneNumber.length !== 10) {
+    } else if (phoneNumber.length !== 10 && countryCode === '+91') {
       setPhoneError('Phone number must be 10 digits');
       phoneRef.current?.focus();
       return false;
@@ -115,6 +155,13 @@ const SignUp: React.FC<SignUpRouteProps> = (props: SignUpRouteProps) => {
     navigation.navigate('login');
   };
 
+  // Function - handle google log in
+  function _handleGoogleLogin(data: any) {
+    setGoogleApiLoading(true);
+    // console.log('google login ', data);
+    _googleSignIn(data);
+  }
+
   // API - Function - get otp
   async function _getOtp() {
     const get = false;
@@ -128,22 +175,58 @@ const SignUp: React.FC<SignUpRouteProps> = (props: SignUpRouteProps) => {
     try {
       const response = await Service(get, api, params, token);
       console.log(api, '===>', JSON.stringify(response), params);
-      if (response.status_code == 200) {
+      if (response?.status_code == 200) {
         navigation.navigate('signup-verify-otp', {
           phone: phoneNumber,
           country_code: countryCode,
           otp_type: 'SIGNUP',
         });
-      } else if (response.status_code == 400 && response.data.flow == 'LOGIN') {
-        Toast.show({ type: 'failure', text1: response.message });
+      } else if (response?.status_code == 400 && response?.data?.flow == 'LOGIN') {
+        Toast.show({ type: 'failure', text1: response?.message });
         navigation.navigate('login', { phone: phoneNumber, country_code: countryCode });
       } else {
-        Toast.show({ type: 'failure', text1: response.message });
+        Toast.show({ type: 'failure', text1: response?.message });
       }
       setApiLoading(false);
     } catch (err) {
       console.log('Something went wrong while fetching data. ', err);
       setApiLoading(false);
+    }
+  }
+
+  // API Function - google sign in
+  async function _googleSignIn(data: any) {
+    const get = false;
+    const api = 'auth/google-signin';
+    const token = null;
+    const params = data;
+    try {
+      const response = await Service(get, api, params, token);
+      console.log(api, '==>', JSON.stringify(response), 'params ::', JSON.stringify(data));
+      if (response?.status_code === 200) {
+        const refresh_token = response?.data?.refresh_token;
+        // let permission = await OneSignal.User.pushSubscription.getOptedInAsync();
+        // if (permission == false) {
+        //     OneSignal.User.pushSubscription.optIn();
+        // }
+        if (response?.data?.is_auth_configured == false) {
+          navigation.replace('create-pin', { refresh_token: refresh_token });
+        } else if (response?.data?.is_auth_configured) {
+          await EncryptedStorage.setItem('@REFRESH_TOKEN', refresh_token);
+          logIn();
+        }
+      } else {
+        Toast.show({ type: 'failure', text1: response?.message });
+        try {
+          await GoogleSignin.signOut();
+        } catch (error) {
+          console.log('Google Sign-Out Error: ', error);
+        }
+      }
+      setGoogleApiLoading(false);
+    } catch (err) {
+      console.log('Something went wrong!', err);
+      setGoogleApiLoading(false);
     }
   }
 
@@ -222,7 +305,12 @@ const SignUp: React.FC<SignUpRouteProps> = (props: SignUpRouteProps) => {
             <View style={[Styles.Height1, Styles.Width148, Styles.backgroundColorGrey]} />
           </View>
           <View style={[Styles.marginVertical8]}>
-            <SocialLoginButton loading={false} isDisabled={false} onPress={_handleContinue} />
+            <SocialLoginButton
+              type={1}
+              loading={googleApiLoading}
+              isDisabled={googleApiLoading}
+              onPress={_handleGoogleLogin}
+            />
           </View>
 
           <View style={[Styles.rowCenter, Styles.justifyCenter, Styles.paddingVertical12]}>

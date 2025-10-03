@@ -11,6 +11,7 @@ import { View, Text, ScrollView, Image, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { RouteProp, useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
+import Toast from 'react-native-toast-message';
 
 // manual imports
 import { COLORS, CONSTANTS, Styles } from '../../../Theme';
@@ -22,27 +23,13 @@ import { scaleHeight, scaleWidth } from '../../../Helper/responsive';
 import { PrimaryButton } from '../../Component/Button';
 import { BasketInfoModal, EditSipModal } from '../../Component/Modal';
 import { Statusbar } from '../../Component/StatusBar';
-import Toast from 'react-native-toast-message';
 
-const BASKET_CARDS = [
+const BASKET_COLOURS = [
   {
-    id: 1,
-    name: 'High Growth Edge',
-    icon: Images.upgrade_icon,
-    returns_year: '5',
-    returns_percentage: '47.80%',
-    min_investment: '10,000',
     color: '#EEFFFA',
     border: '#D1EBE1',
-    recommended: true,
   },
   {
-    id: 2,
-    name: 'Balanced Edge',
-    icon: Images.balanced_edges,
-    returns_year: '5',
-    returns_percentage: '47.80%',
-    min_investment: '10,000',
     color: '#F0F6FF',
     border: '#CFD2ED',
   },
@@ -70,9 +57,11 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
   const [selectedBasketId, setSelectedBasketId] = useState<number | null>(null);
   const [editSipModalStatus, setEditSipModalStatus] = useState<boolean>(false);
   const [basketInfoModalStatus, setBasketInfoModalStatus] = useState<boolean>(false);
+  const [baskets, setBaskets] = useState<any>(props.route.params?.goal_data?.baskets);
 
   useEffect(() => {
     setGoalData(props.route.params?.goal_data);
+    setBaskets(props.route.params?.goal_data?.baskets);
     console.log('goal_data', props.route.params?.goal_data);
   }, [props.route.params?.goal_data]);
 
@@ -81,8 +70,14 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
     console.log('button:::', props.route.params?.goal_data);
     const valid = _validation();
     if (valid == true) {
+      const selectedBasket = baskets.find((b: any) => b.basket_id === selectedBasketId);
       navigation.navigate('goal-invest', {
         goal_detail: goalData,
+        selected_basket: {
+          id: selectedBasket?.basket_id,
+          name: selectedBasket?.basket_name,
+          image: selectedBasket?.basket_image,
+        },
       });
     }
     // navigation.navigate('goal-invest', {
@@ -216,7 +211,7 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
                     Styles.colorBlack,
                   ]}
                 >
-                  {goalData.name}
+                  {goalData?.goal_name}
                 </Text>
                 <Text
                   style={[
@@ -235,7 +230,7 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
                       Styles.colorBlack,
                     ]}
                   >
-                    ₹1.75 Cr.{' '}
+                    {goalData?.target_amount_text}{' '}
                     <Text
                       style={[
                         Styles.fontSize12,
@@ -253,14 +248,17 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
                           Styles.colorBlack,
                         ]}
                       >
-                        15 years
+                        {goalData?.target_year}
                       </Text>
                     </Text>
                   </Text>
                 </Text>
               </View>
               <View style={[Styles.paddingBottom16]}>
-                <Image source={goalData.icon} style={[Styles.Height74, Styles.Width110]} />
+                <Image
+                  source={{ uri: goalData?.goal_image }}
+                  style={[Styles.Height74, Styles.Width110]}
+                />
               </View>
             </View>
 
@@ -294,7 +292,7 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
                       Styles.colorBlack,
                     ]}
                   >
-                    ₹1,00,000
+                    ₹{_formatToRupees(goalData?.lumpsum)}
                   </Text>
                   <TouchableOpacity
                     activeOpacity={0.7}
@@ -336,7 +334,7 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
                       Styles.colorBlack,
                     ]}
                   >
-                    ₹10,000/
+                    ₹{_formatToRupees(goalData?.required_sip)}/
                     <Text
                       style={[
                         Styles.fontSize14,
@@ -369,7 +367,8 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
             </View>
           </View>
 
-          {BASKET_CARDS.map((item) => {
+          {baskets.map((item: any, index: number) => {
+            const { color, border } = BASKET_COLOURS[index % BASKET_COLOURS.length];
             return (
               <>
                 {item.recommended && (
@@ -392,10 +391,10 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
                     item.recommended ? Styles.marginVertical16 : Styles.marginBottom16,
                     Styles.borderRadius16,
                     Styles.borderWidth1,
-                    { backgroundColor: item.color, borderColor: item.border },
+                    { backgroundColor: color, borderColor: border },
                   ]}
                 >
-                  {item.recommended && (
+                  {item?.recommended && (
                     <View
                       style={[
                         Styles.alignItemsFlexEnd,
@@ -437,18 +436,23 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
                   )}
                   <View style={[Styles.paddingHorizontal12]}>
                     <View style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter]}>
-                      <Image source={item.icon} style={[Styles.Height40, Styles.Width40]} />
+                      <Image
+                        source={{ uri: item?.basket_image }}
+                        style={[Styles.Height40, Styles.Width40]}
+                      />
                       <TouchableOpacity
                         activeOpacity={0.7}
-                        onPress={() => _handleSelectCard(item.id)}
+                        onPress={() => _handleSelectCard(item?.basket_id)}
                       >
                         <Icon
                           name={
-                            selectedBasketId === item.id ? 'selected-circle' : 'unselected-radio'
+                            selectedBasketId === item?.basket_id
+                              ? 'selected-circle'
+                              : 'unselected-radio'
                           }
                           size={scaleWidth(16)}
                           color={
-                            selectedBasketId === item.id
+                            selectedBasketId === item?.basket_id
                               ? COLORS.PRIMARY_COLOR
                               : COLORS.LIGHT_GREYISH
                           }
@@ -463,7 +467,7 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
                         Styles.colorBlack,
                       ]}
                     >
-                      {item.name}
+                      {item?.basket_name}
                     </Text>
                     <TouchableOpacity
                       activeOpacity={0.7}
@@ -492,8 +496,8 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
                       <View style={[Styles.flexTwo, Styles.row]}>
                         <View style={[Styles.flexOne]}>
                           <InlineComponent
-                            title={`${item.returns_year}Y returns`}
-                            value={item.returns_percentage}
+                            title={`${item.basket_returns_year} returns`}
+                            value={item.basket_returns}
                             type={1}
                           />
                         </View>
@@ -501,7 +505,7 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
                           <InlineComponent
                             title="Min. investment"
                             icon={true}
-                            value={item.min_investment}
+                            value={_formatToRupees(item.Minimum_Investment)}
                             type={2}
                           />
                         </View>
