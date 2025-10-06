@@ -7,23 +7,23 @@ import Images from '../../../Assets/Images';
 
 const AboutBasket: React.FC = () => {
   return (
-    <View style={[Styles.margin16]}>
+    <View style={[Styles.margin16, Styles.marginBottom42]}>
       <Text
         style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.colorBlack]}
       >
         At a glance
       </Text>
-      <View style={[Styles.rowSpaceCenter, Styles.marginVertical16]}>
+      <View style={[Styles.marginVertical16]}>
         <View
           style={[
-            Styles.Width156,
+            // Styles.Width156,
             Styles.Height114,
             Styles.paddingVertical12,
             Styles.paddingHorizontal6,
             Styles.paddingLeft12,
             Styles.backgroundColorWhitishBlue,
             Styles.borderRadius16,
-            Styles.marginRight4,
+            // Styles.marginRight4,
           ]}
         >
           <Text
@@ -68,7 +68,7 @@ const AboutBasket: React.FC = () => {
             Steady growth with lower risk
           </Text>
         </View>
-        <View
+        {/* <View
           style={[
             Styles.Width156,
             Styles.Height114,
@@ -113,9 +113,9 @@ const AboutBasket: React.FC = () => {
           >
             Growthvine inc.
           </Text>
-        </View>
+        </View> */}
       </View>
-      <View
+      {/* <View
         style={[
           Styles.padding12,
           Styles.backgroundColorWhitishBlue,
@@ -159,7 +159,7 @@ const AboutBasket: React.FC = () => {
         >
           Growthvine inc.
         </Text>
-      </View>
+      </View> */}
       <Text
         style={[
           Styles.poppinsSemiBold,

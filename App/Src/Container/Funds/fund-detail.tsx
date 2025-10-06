@@ -904,7 +904,7 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
                   </>
                 ) : selectedTab == 3 ? (
                   <View style={[Styles.marginTop12, Styles.paddingHorizontal16]}>
-                    <FundCalculator />
+                    <FundCalculator type={1} />
                   </View>
                 ) : (
                   <View style={[Styles.padding16]}>

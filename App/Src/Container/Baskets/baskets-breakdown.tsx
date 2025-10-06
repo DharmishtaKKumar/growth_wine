@@ -158,7 +158,21 @@ const BasketsBreakdown: React.FC<BasketBreakdownRouteProp> = (props: BasketBreak
             style={[Styles.padding12, Styles.Width328]}
           >
             <View style={[Styles.rowCenter]}>
-              <Image source={data.image} style={[Styles.HeightWidth44, Styles.marginRight8]} />
+              <View
+                style={[
+                  Styles.HeightWidth44,
+                  Styles.center,
+                  Styles.marginRight8,
+                  Styles.backgroundColorWhite,
+                  Styles.borderRadius40,
+                  Styles.padding2,
+                ]}
+              >
+                <Image
+                  source={{ uri: data.image }}
+                  style={[Styles.HeightWidth40, Styles.resizeModeContain]}
+                />
+              </View>
 
               <View>
                 <Text

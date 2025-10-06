@@ -7,6 +7,10 @@ import { TextInput } from 'react-native';
 import { _formatToRupees } from '../../../Helper/converter';
 import constants from '../../../Theme/constants';
 
+type CalculatorProps = {
+  type: number;
+};
+
 const TAB = [
   {
     id: 1,
@@ -18,7 +22,7 @@ const TAB = [
   },
 ];
 
-const FundCalculator: React.FC = () => {
+const FundCalculator: React.FC<CalculatorProps> = (props: CalculatorProps) => {
   // useRef variable
 
   const sipAmountRef = useRef<TextInput>(null);
@@ -88,7 +92,7 @@ const FundCalculator: React.FC = () => {
   };
 
   return (
-    <View style={[Styles.flexOne]}>
+    <View style={[Styles.flexOne, Styles.Width360, Styles.paddingHorizontal16]}>
       <Tabs type={5} data={TAB} selectedId={selectedTab} onSelect={_handleTabs} />
       <View style={[Styles.marginVertical16]}>
         <AmountInput
@@ -142,7 +146,7 @@ const FundCalculator: React.FC = () => {
             onValuesChange={(value: number) => _handleSipSlider(value)}
           />
         </View>
-        <View style={[Styles.marginVertical16]}>
+        <View style={[props.type == 1 && Styles.marginBottom16]}>
           <Text
             style={[
               Styles.poppinsRegular,
@@ -158,56 +162,58 @@ const FundCalculator: React.FC = () => {
             it would have turned into
           </Text>
         </View>
-        <View
-          style={[
-            Styles.backgroundColorWhitishBlue,
-            Styles.padding8,
-            Styles.borderRadius8,
-            Styles.rowSpaceCenter,
-            Styles.marginBottom16,
-          ]}
-        >
-          <View style={[Styles.rowCenter]}>
-            <View
-              style={[
-                Styles.HeightWidth7,
-                Styles.backgroundColorSmokeLavender,
-                Styles.borderRadius8,
-                Styles.marginRight8,
-              ]}
-            />
-            <Text
-              style={[
-                Styles.poppinsRegular,
-                Styles.fontSize12,
-                Styles.lineHeight14,
-                Styles.colorBlack,
-              ]}
-            >
-              Invested Amount
-            </Text>
+        {props.type == 1 && (
+          <View
+            style={[
+              Styles.backgroundColorWhitishBlue,
+              Styles.padding8,
+              Styles.borderRadius8,
+              Styles.rowSpaceCenter,
+              Styles.marginBottom16,
+            ]}
+          >
+            <View style={[Styles.rowCenter]}>
+              <View
+                style={[
+                  Styles.HeightWidth7,
+                  Styles.backgroundColorSmokeLavender,
+                  Styles.borderRadius8,
+                  Styles.marginRight8,
+                ]}
+              />
+              <Text
+                style={[
+                  Styles.poppinsRegular,
+                  Styles.fontSize12,
+                  Styles.lineHeight14,
+                  Styles.colorBlack,
+                ]}
+              >
+                Invested Amount
+              </Text>
+            </View>
+            <View style={[Styles.rowCenter]}>
+              <View
+                style={[
+                  Styles.HeightWidth7,
+                  Styles.backgroundPrimaryColor,
+                  Styles.borderRadius8,
+                  Styles.marginRight8,
+                ]}
+              />
+              <Text
+                style={[
+                  Styles.poppinsRegular,
+                  Styles.fontSize12,
+                  Styles.lineHeight14,
+                  Styles.colorBlack,
+                ]}
+              >
+                Profit Amount
+              </Text>
+            </View>
           </View>
-          <View style={[Styles.rowCenter]}>
-            <View
-              style={[
-                Styles.HeightWidth7,
-                Styles.backgroundPrimaryColor,
-                Styles.borderRadius8,
-                Styles.marginRight8,
-              ]}
-            />
-            <Text
-              style={[
-                Styles.poppinsRegular,
-                Styles.fontSize12,
-                Styles.lineHeight14,
-                Styles.colorBlack,
-              ]}
-            >
-              Profit Amount
-            </Text>
-          </View>
-        </View>
+        )}
       </View>
     </View>
   );

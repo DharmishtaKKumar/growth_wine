@@ -53,15 +53,15 @@ const TABS = [
 const RETURNS = [
   {
     id: 1,
-    label: '1Y returns',
+    label: '1Y',
   },
   {
     id: 2,
-    label: '3Y returns',
+    label: '3Y',
   },
   {
     id: 3,
-    label: '5Y returns',
+    label: '5Y',
   },
 ];
 
@@ -244,7 +244,7 @@ const FundList: React.FC = () => {
   const [returns, setReturns] = useState<string>(RETURNS[0]?.label);
   const [returnsId, setReturnsId] = useState<number | null>(RETURNS[0].id);
   const [schemeName, setSchemeName] = useState<string | null>(null);
-  // const [selectedFilters, setSelectedFilters] = useState<any>({});
+  const [selectedFilters, setSelectedFilters] = useState<any>({});
   // const [pageNum, setPageNum] = useState<number>(1);
   // const [footerLoader, setFooterLoader] = useState<boolean>(false);
   // const [endReached, setEndReached] = useState<boolean>(false);
@@ -288,6 +288,16 @@ const FundList: React.FC = () => {
     setReturnsId(item.id);
     setReturns(item.label);
     setShowReturnsModal(false);
+
+    // 🔁 Call API again with previous filters + selected tab + search
+    _getFundList(
+      {
+        ...selectedFilters,
+        sub_category: selectedTab !== 1 ? TABS.find((t) => t.id === selectedTab)?.name : null,
+      },
+      schemeName,
+      item.label, // selected returns
+    );
   };
 
   // Function - handle close
@@ -377,7 +387,7 @@ const FundList: React.FC = () => {
   }
 
   // API Function - get fund list
-  async function _getFundList(appliedFilters: any = {}, name?: string) {
+  async function _getFundList(appliedFilters: any = {}, name?: string, returnsOverride?: string) {
     const get = false;
     const api = 'scheme/list';
     const token = null;
@@ -395,7 +405,7 @@ const FundList: React.FC = () => {
     const params = {
       page_num: 1,
       scheme_name: name ?? schemeName,
-      sort_by_returns: returns,
+      sort_by_returns: returnsOverride ?? returns,
       ...defaultFilters,
       ...appliedFilters,
     };
@@ -508,7 +518,7 @@ const FundList: React.FC = () => {
                     Styles.colorTextGrey,
                   ]}
                 >
-                  {returns}
+                  {returns} returns
                 </Text>
               </TouchableOpacity>
             </View>
@@ -524,7 +534,11 @@ const FundList: React.FC = () => {
                 renderItem={({ item }) => {
                   return (
                     <View>
-                      <FundCard data={item} onPress={() => _handleViewDetail(item?.mf_id)} />
+                      <FundCard
+                        data={item}
+                        returns={returns}
+                        onPress={() => _handleViewDetail(item?.mf_id)}
+                      />
                     </View>
                   );
                 }}
@@ -539,9 +553,15 @@ const FundList: React.FC = () => {
         data={filterData}
         onClose={() => setFilterModal(false)}
         onPress={(filters) => {
-          // setSelectedFilters(filters);
+          setSelectedFilters(filters); // ✅ save selected filters
           setFilterModal(false);
-          _getFundList(filters); // ✅ calls API with filters
+          _getFundList(
+            {
+              ...filters,
+              sub_category: selectedTab !== 1 ? TABS.find((t) => t.id === selectedTab)?.name : null,
+            },
+            schemeName,
+          );
         }}
       />
 

@@ -30,6 +30,9 @@ import { PrimaryButton } from '../../Component/Button';
 import { AboutBasket, Composition } from '../../Component/Others';
 import { Statusbar } from '../../Component/StatusBar';
 import { AreaChart } from '../../Component/Chart';
+import { Service } from '../../../Service';
+import Toast from 'react-native-toast-message';
+import { FundCalculator } from '../../Component/Calculators';
 //import { AreaChart } from '../../Component/Chart';
 
 // define types
@@ -128,13 +131,15 @@ const BasketDetail: React.FC<BasketDetailRouteProps> = (props: BasketDetailRoute
   const scrollRef = useRef<ScrollView>(null);
 
   // useState variables
-  const [data, setData] = useState<any>(props.route.params?.data);
+  const [data, setData] = useState<any>({});
+  const [basketId, setBasketId] = useState<number>(props.route.params?.basketId);
   const [selectedTab, setSelectedTab] = useState<number>(1);
   const [activeSections, setActiveSections] = useState<any>([]);
 
   useEffect(() => {
-    setData(props.route.params?.data);
-  }, []);
+    setBasketId(props.route.params?.basketId);
+    _getBasketDetails();
+  }, [props.route.params?.basketId]);
 
   // Function - handle tab
   const _handleTab = (id: number) => {
@@ -155,14 +160,39 @@ const BasketDetail: React.FC<BasketDetailRouteProps> = (props: BasketDetailRoute
   };
 
   // Function - handle lumpsum
-  const _handleLumpsum = () => {
-    navigation.navigate('basket-invest', { type: 2, data: { name: data.name, image: data.image } });
-  };
+  // const _handleLumpsum = () => {
+  //   navigation.navigate('basket-invest', { type: 2, data: { name: data.name, image: data.image } });
+  // };
 
-  // Function - handle sip
-  const _handleSip = () => {
+  // Function - handle invest now
+  const _handleInvestNow = () => {
     navigation.navigate('basket-invest', { type: 1, data: { name: data.name, image: data.image } });
   };
+
+  // API Function - get basket details
+  async function _getBasketDetails() {
+    const get = false;
+    const api = 'basket/get';
+    const token = null;
+    const params = {
+      basket_id: basketId,
+    };
+    try {
+      const response = await Service(get, api, params, token);
+      console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
+      if (response.status_code == 200) {
+        if (response?.data?.is_configured == true) {
+          setData(response?.data?.user_configured);
+        } else {
+          setData(response?.data?.admin_configured);
+        }
+      } else {
+        Toast.show({ type: 'failure', text1: response?.message });
+      }
+    } catch (err) {
+      console.log('Something went wrong while fetching data', err);
+    }
+  }
 
   return (
     <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorDark]} edges={['top']}>
@@ -186,7 +216,22 @@ const BasketDetail: React.FC<BasketDetailRouteProps> = (props: BasketDetailRoute
             </TouchableOpacity>
             <View style={[Styles.paddingHorizontal16, Styles.paddingBottom20]}>
               <View style={[Styles.marginVertical12, Styles.rowCenter]}>
-                <Image source={data.image} style={[Styles.HeightWidth44, Styles.marginRight8]} />
+                <View
+                  style={[
+                    Styles.HeightWidth44,
+                    Styles.center,
+                    Styles.marginRight8,
+                    Styles.backgroundColorWhite,
+                    Styles.borderRadius40,
+                    Styles.padding2,
+                  ]}
+                >
+                  <Image
+                    source={{ uri: data.image }}
+                    style={[Styles.HeightWidth40, Styles.resizeModeContain]}
+                  />
+                </View>
+
                 <Text
                   style={[
                     Styles.poppinsSemiBold,
@@ -310,7 +355,13 @@ const BasketDetail: React.FC<BasketDetailRouteProps> = (props: BasketDetailRoute
                 <Tabs type={3} data={TAB_DATA} selectedId={selectedTab} onSelect={_handleTab} />
 
                 {selectedTab == 1 ? (
-                  <View style={[Styles.alignItemsCenter, Styles.paddingVertical16]}>
+                  <View
+                    style={[
+                      Styles.alignItemsCenter,
+                      Styles.paddingVertical16,
+                      Styles.marginBottom32,
+                    ]}
+                  >
                     {/* <AreaChart //data={require('../../../Assets/chart.json').datasets}
                         chartData={require('../../../Assets/chart.json')}
                         labels={require('../../../Assets/chart.json').labels}
@@ -321,6 +372,7 @@ const BasketDetail: React.FC<BasketDetailRouteProps> = (props: BasketDetailRoute
                         selectedId={1}
                         onChangeFilter={(item) => null} /> */}
                     {/* <ActivityIndicator size={'small'} color={COLORS.PRIMARY_COLOR} /> */}
+                    <FundCalculator type={2} />
                     <AreaChart type={1} />
                   </View>
                 ) : selectedTab == 2 ? (
@@ -352,8 +404,7 @@ const BasketDetail: React.FC<BasketDetailRouteProps> = (props: BasketDetailRoute
                   </>
                 )}
               </ScrollView>
-
-              <View
+              {/* <View
                 style={[
                   Styles.rowCenter,
                   Styles.marginHorizontal12,
@@ -381,9 +432,19 @@ const BasketDetail: React.FC<BasketDetailRouteProps> = (props: BasketDetailRoute
                     isDisabled={false}
                     card={false}
                     label="SIP"
-                    onPress={_handleSip}
+                    onPress={_handleInvestNow}
                   />
                 </View>
+              </View> */}
+              <View style={[Styles.marginHorizontal16, Styles.marginBottom8]}>
+                <PrimaryButton
+                  type={1}
+                  loading={false}
+                  isDisabled={false}
+                  card={false}
+                  label="Invest now"
+                  onPress={_handleInvestNow}
+                />
               </View>
             </View>
           </ScrollView>

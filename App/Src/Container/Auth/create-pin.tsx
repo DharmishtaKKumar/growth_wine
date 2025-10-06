@@ -283,19 +283,16 @@ const CreatePin: React.FC<CreatePinRouteProps> = (props: CreatePinRouteProps) =>
       setConfirmPinError('Invalid OTP'); // Special characters or letters found
       return false;
     } else if (pin != confirmPin) {
-      setConfirmPinError('PINs not matching');
-      setCreatePin(false);
+      // setConfirmPinError('PINs not matching')
       setPin('');
+      setConfirmPin('');
+      Toast.show({ type: 'failure', text1: 'PINs do not match' });
+      setCreatePin(false);
       // confirmPinRef.current?.focus();
       return false;
     }
     return true;
   };
-
-  // Function - open biometric
-  // const _openBiometric = async () => {
-  //   setShowSetBiometric(true);
-  // };
 
   // API Function - set pin
   async function _setPin() {

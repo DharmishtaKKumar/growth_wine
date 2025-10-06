@@ -8,6 +8,7 @@ import { _formatAmount, _formatToRupees } from '../../../Helper';
 
 type FundCardProps = {
   data: any;
+  returns: string;
   onPress: () => void;
 };
 
@@ -134,7 +135,7 @@ const FundCard: React.FC<FundCardProps> = (props: FundCardProps) => {
                   Styles.colorBlack,
                 ]}
               >
-                Past returns
+                {props.returns} Past returns
               </Text>
             </View>
           </View>
@@ -195,7 +196,7 @@ const FundCard: React.FC<FundCardProps> = (props: FundCardProps) => {
                   Styles.colorSmokeGrey,
                 ]}
               >
-                Min. sip
+                Min. SIP
               </Text>
             </View>
             <View style={[Styles.alignItemsCenter]}>
