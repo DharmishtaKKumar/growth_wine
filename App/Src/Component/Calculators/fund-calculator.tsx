@@ -9,6 +9,9 @@ import constants from '../../../Theme/constants';
 
 type CalculatorProps = {
   type: number;
+  minYear: number;
+  maxYear: number;
+  defaultYear: number;
 };
 
 const TAB = [
@@ -33,7 +36,7 @@ const FundCalculator: React.FC<CalculatorProps> = (props: CalculatorProps) => {
   const [sipAmountError, setSipAmountError] = useState<string>('');
   const [lumpsumAmount, setLumpsumAmount] = useState<number>(50000);
   const [lumpsumError, setLumpsumAmountError] = useState<string>('');
-  const [tenure, setTenure] = useState<number>(6);
+  const [tenure, setTenure] = useState<number>(props.type == 1 ? 1 : props.defaultYear);
   const [focusId, setFocusId] = useState<string>('');
   const [investedAmount, setInvestedAmount] = useState<number | null>(null);
 
@@ -134,8 +137,8 @@ const FundCalculator: React.FC<CalculatorProps> = (props: CalculatorProps) => {
         </View>
         <View style={[Styles.marginVertical16]}>
           <Slider
-            min={1}
-            max={25}
+            min={props.type == 1 ? 1 : props.minYear}
+            max={props.type == 1 ? 25 : props.maxYear}
             values={[tenure]}
             title={'Time period'}
             step={1}

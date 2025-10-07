@@ -209,7 +209,7 @@ const InvestGoalCard: React.FC<InvestGoalData> = (props: InvestGoalData) => {
                   Styles.marginBottom4,
                 ]}
               >
-                {props.name}
+                {`Invest for your \n${props.name}`}
               </Text>
 
               <Icon name="right-arrow" size={scaleWidth(14)} color={COLORS.PRIMARY} />

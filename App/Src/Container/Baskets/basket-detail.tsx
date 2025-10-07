@@ -33,6 +33,7 @@ import { AreaChart } from '../../Component/Chart';
 import { Service } from '../../../Service';
 import Toast from 'react-native-toast-message';
 import { FundCalculator } from '../../Component/Calculators';
+import { _formatToRupees } from '../../../Helper';
 //import { AreaChart } from '../../Component/Chart';
 
 // define types
@@ -66,62 +67,62 @@ const TAB_DATA = [
   },
 ];
 
-const BASKET_COMPOSITION = [
-  {
-    id: 1,
-    label: 'Equity',
-    value: 63.5,
-    color: '#7940E7',
-    funds: [
-      {
-        id: 1,
-        image: Images.fund_2,
-        name: 'Parag Parikh Flexi Cap Fund Direct Growth',
-        amount: '₹2,500',
-      },
-      {
-        id: 2,
-        image: Images.fund_1,
-        name: 'Zerodha Nifty 1D Rate Liquid ETF',
-        amount: '₹1,200',
-      },
-    ],
-  },
-  {
-    id: 2,
-    label: 'Debt',
-    value: 24.5,
-    color: '#4A3AFF',
-    funds: [
-      {
-        id: 1,
-        image: Images.fund_1,
-        name: 'Zerodha Nifty 1D Rate Liquid ETF',
-        amount: '₹1,200',
-      },
-      {
-        id: 2,
-        image: Images.fund_2,
-        name: 'UTI Nifty200 Momentum 30 Index Fund Direct Growth',
-        amount: '₹2,500',
-      },
-    ],
-  },
-  {
-    id: 3,
-    label: 'Others',
-    value: 12.3,
-    color: '#B89CFA',
-    funds: [
-      {
-        id: 1,
-        image: Images.fund_1,
-        name: 'Zerodha Nifty 1D Rate Liquid ETF',
-        amount: '₹1,200',
-      },
-    ],
-  },
-];
+// const BASKET_COMPOSITION = [
+//   {
+//     id: 1,
+//     label: 'Equity',
+//     value: 63.5,
+//     color: '#7940E7',
+//     funds: [
+//       {
+//         id: 1,
+//         image: Images.fund_2,
+//         name: 'Parag Parikh Flexi Cap Fund Direct Growth',
+//         amount: '₹2,500',
+//       },
+//       {
+//         id: 2,
+//         image: Images.fund_1,
+//         name: 'Zerodha Nifty 1D Rate Liquid ETF',
+//         amount: '₹1,200',
+//       },
+//     ],
+//   },
+//   {
+//     id: 2,
+//     label: 'Debt',
+//     value: 24.5,
+//     color: '#4A3AFF',
+//     funds: [
+//       {
+//         id: 1,
+//         image: Images.fund_1,
+//         name: 'Zerodha Nifty 1D Rate Liquid ETF',
+//         amount: '₹1,200',
+//       },
+//       {
+//         id: 2,
+//         image: Images.fund_2,
+//         name: 'UTI Nifty200 Momentum 30 Index Fund Direct Growth',
+//         amount: '₹2,500',
+//       },
+//     ],
+//   },
+//   {
+//     id: 3,
+//     label: 'Others',
+//     value: 12.3,
+//     color: '#B89CFA',
+//     funds: [
+//       {
+//         id: 1,
+//         image: Images.fund_1,
+//         name: 'Zerodha Nifty 1D Rate Liquid ETF',
+//         amount: '₹1,200',
+//       },
+//     ],
+//   },
+// ];
 
 const BasketDetail: React.FC<BasketDetailRouteProps> = (props: BasketDetailRouteProps) => {
   // useNavigation
@@ -132,6 +133,7 @@ const BasketDetail: React.FC<BasketDetailRouteProps> = (props: BasketDetailRoute
 
   // useState variables
   const [data, setData] = useState<any>({});
+  const [basketComposition, setBasketComposition] = useState<any>([]);
   const [basketId, setBasketId] = useState<number>(props.route.params?.basketId);
   const [selectedTab, setSelectedTab] = useState<number>(1);
   const [activeSections, setActiveSections] = useState<any>([]);
@@ -185,6 +187,7 @@ const BasketDetail: React.FC<BasketDetailRouteProps> = (props: BasketDetailRoute
           setData(response?.data?.user_configured);
         } else {
           setData(response?.data?.admin_configured);
+          setBasketComposition(response?.data?.basket_composition);
         }
       } else {
         Toast.show({ type: 'failure', text1: response?.message });
@@ -267,7 +270,7 @@ const BasketDetail: React.FC<BasketDetailRouteProps> = (props: BasketDetailRoute
                     </Text>
                     <View style={[Styles.rowCenter]}>
                       <Image
-                        source={Images.risk_meter_low}
+                        source={{ uri: data?.risk_image }}
                         style={[
                           Styles.Height15,
                           Styles.Width37,
@@ -277,14 +280,14 @@ const BasketDetail: React.FC<BasketDetailRouteProps> = (props: BasketDetailRoute
                       />
                       <Text
                         style={[
-                          Styles.poppinsSemiBold,
+                          Styles.poppinsRegular,
                           Styles.fontSize12,
                           Styles.lineHeight16,
                           Styles.colorBlack,
                           Styles.paddingTop4,
                         ]}
                       >
-                        Low
+                        {data?.risk}
                       </Text>
                     </View>
                   </View>
@@ -298,7 +301,7 @@ const BasketDetail: React.FC<BasketDetailRouteProps> = (props: BasketDetailRoute
                         Styles.colorBlack,
                       ]}
                     >
-                      3Y returns
+                      {data?.return_year} returns
                     </Text>
                     <Text
                       style={[
@@ -309,7 +312,7 @@ const BasketDetail: React.FC<BasketDetailRouteProps> = (props: BasketDetailRoute
                         Styles.marginTop2,
                       ]}
                     >
-                      33.71%
+                      {data?.return_percentage}
                     </Text>
                   </View>
 
@@ -333,7 +336,8 @@ const BasketDetail: React.FC<BasketDetailRouteProps> = (props: BasketDetailRoute
                         Styles.marginTop2,
                       ]}
                     >
-                      <Text style={[Styles.interSemiBold]}>₹</Text>7,800
+                      <Text style={[Styles.interSemiBold]}>₹</Text>
+                      {_formatToRupees(data?.min_investment)}
                     </Text>
                   </View>
                 </View>
@@ -372,7 +376,12 @@ const BasketDetail: React.FC<BasketDetailRouteProps> = (props: BasketDetailRoute
                         selectedId={1}
                         onChangeFilter={(item) => null} /> */}
                     {/* <ActivityIndicator size={'small'} color={COLORS.PRIMARY_COLOR} /> */}
-                    <FundCalculator type={2} />
+                    <FundCalculator
+                      type={2}
+                      minYear={data?.meta_data?.tenure?.min}
+                      maxYear={data?.meta_data?.tenure?.max}
+                      defaultYear={data?.meta_data?.tenure?.default}
+                    />
                     <AreaChart type={1} />
                   </View>
                 ) : selectedTab == 2 ? (
@@ -391,7 +400,7 @@ const BasketDetail: React.FC<BasketDetailRouteProps> = (props: BasketDetailRoute
                         Basket composition
                       </Text>
                       <Composition
-                        data={BASKET_COMPOSITION}
+                        data={basketComposition}
                         activeSections={activeSections}
                         onPress={_handleAccordion}
                       />
@@ -400,7 +409,12 @@ const BasketDetail: React.FC<BasketDetailRouteProps> = (props: BasketDetailRoute
                 ) : (
                   <>
                     {/* Basket About */}
-                    <AboutBasket />
+                    <AboutBasket
+                      risk={data?.meta_data?.risk}
+                      riskDec={data?.meta_data?.risk_description}
+                      about={data?.meta_data?.about_basket}
+                      riskImage={data?.risk_image}
+                    />
                   </>
                 )}
               </ScrollView>

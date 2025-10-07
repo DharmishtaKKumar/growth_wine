@@ -3,9 +3,15 @@ import { View, Text, Image } from 'react-native';
 
 // manual import
 import { Styles } from '../../../Theme';
-import Images from '../../../Assets/Images';
 
-const AboutBasket: React.FC = () => {
+type AboutBasketProps = {
+  risk: string;
+  riskImage: any;
+  riskDec: string;
+  about: string;
+};
+
+const AboutBasket: React.FC<AboutBasketProps> = (props: AboutBasketProps) => {
   return (
     <View style={[Styles.margin16, Styles.marginBottom42]}>
       <Text
@@ -17,7 +23,7 @@ const AboutBasket: React.FC = () => {
         <View
           style={[
             // Styles.Width156,
-            Styles.Height114,
+            // Styles.Height114,
             Styles.paddingVertical12,
             Styles.paddingHorizontal6,
             Styles.paddingLeft12,
@@ -39,7 +45,7 @@ const AboutBasket: React.FC = () => {
           </Text>
           <View style={[Styles.rowCenter]}>
             <Image
-              source={Images.risk_meter_low}
+              source={{ uri: props.riskImage }}
               style={[Styles.Height15, Styles.Width37, Styles.marginTop2, Styles.marginRight4]}
             />
             <Text
@@ -51,7 +57,7 @@ const AboutBasket: React.FC = () => {
                 Styles.paddingTop6,
               ]}
             >
-              Low risk
+              {props?.risk}
             </Text>
           </View>
           <Text
@@ -61,11 +67,10 @@ const AboutBasket: React.FC = () => {
               Styles.lineHeight16,
               Styles.colorTextBlack,
               Styles.marginTop4,
-              Styles.Width142,
               Styles.paddingTop2,
             ]}
           >
-            Steady growth with lower risk
+            {props.riskDec}
           </Text>
         </View>
         {/* <View
@@ -175,12 +180,7 @@ const AboutBasket: React.FC = () => {
         <Text
           style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight20, Styles.colorBlack]}
         >
-          Lorem ipsum dolor sit amet consectetur. Sed faucibus proin quam faucibus volutpat egestas
-          ut nibh amet. Tempus aliquet arcu id amet. Habitant donec ac iaculis proin massa. Semper
-          sed risus in enim morbi ipsum tellus in. Lobortis dictum in id semper massa enim. Ut et
-          sapien semper diam. Accumsan vel consectetur tortor egestas adipiscing sit sit eu eu. Nunc
-          dolor nulla nisl in odio pellentesque eu. Luctus et posuere fermentum magnis pulvinar
-          vehicula leo magna ornare.
+          {props.about}
         </Text>
       </View>
     </View>

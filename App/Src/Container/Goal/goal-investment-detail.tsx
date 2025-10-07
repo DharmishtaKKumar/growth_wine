@@ -257,7 +257,7 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
               <View style={[Styles.paddingBottom16]}>
                 <Image
                   source={{ uri: goalData?.goal_image }}
-                  style={[Styles.Height74, Styles.Width110]}
+                  style={[Styles.Height74, Styles.Width110, Styles.resizeModeContain]}
                 />
               </View>
             </View>
