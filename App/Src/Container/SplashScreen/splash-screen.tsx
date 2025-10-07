@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { View, Animated, Easing } from 'react-native';
+import { View, Animated, StyleSheet, Easing } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
 
 // Manual Import
@@ -8,14 +8,12 @@ import Images from '../../../Assets/Images';
 import { Styles } from '../../../Theme';
 
 const SplashScreen: React.FC = () => {
-  const scaleAnimation = useRef<Animated.Value>(new Animated.Value(16)).current;
-  const moveToLeft = useRef<Animated.Value>(new Animated.Value(50)).current;
-  const titleAnimation = useRef<Animated.Value>(new Animated.Value(20)).current;
-  const titleAnimationY = useRef<Animated.Value>(new Animated.Value(-10)).current;
-  const titleOpacity = useRef<Animated.Value>(new Animated.Value(0)).current;
-
-  const [loading, setLoading] = useState<boolean>(true);
-
+  const [loading, setLoading] = useState(true);
+  const scaleAnimation = useRef(new Animated.Value(16)).current;
+  const moveToLeft = useRef(new Animated.Value(50)).current;
+  const titleAnimation = useRef(new Animated.Value(20)).current;
+  const titleAnimationY = useRef(new Animated.Value(-10)).current;
+  const titleOpacity = useRef(new Animated.Value(0)).current;
   useEffect(() => {
     Animated.timing(scaleAnimation, {
       toValue: 1,
@@ -23,10 +21,8 @@ const SplashScreen: React.FC = () => {
       easing: Easing.out(Easing.exp),
       useNativeDriver: true,
     }).start();
-  }, [scaleAnimation]);
 
-  useEffect(() => {
-    const timeoutId = setTimeout(() => {
+    const timeout = setTimeout(() => {
       Animated.parallel([
         Animated.timing(titleOpacity, {
           toValue: 1,
@@ -64,71 +60,64 @@ const SplashScreen: React.FC = () => {
               easing: Easing.inOut(Easing.ease),
               useNativeDriver: true,
             }),
-          ]).start();
+          ]).start(() => {
+            setLoading(false);
+          });
         });
       });
     }, 1000);
 
-    return () => clearTimeout(timeoutId);
-  }, [titleOpacity, titleAnimation, titleAnimationY, moveToLeft]);
-
-  useEffect(() => {
-    const loader = setTimeout(() => {
-      setLoading(false);
-    }, 5000);
-
-    return () => clearTimeout(loader);
+    return () => clearTimeout(timeout);
   }, []);
 
-  if (!loading) {
-    return <App />;
-  }
-
   return (
-    <LinearGradient
-      colors={['#0F0F0F', '#41237A']}
-      start={{ x: 0.5, y: 0 }}
-      end={{ x: 0.5, y: 1 }}
-      style={[Styles.flexOne, Styles.justifyCenter, Styles.alignItemsCenter]}
-    >
-      <View style={[Styles.justifyCenter, Styles.alignItemsCenter]}>
-        <Animated.View
-          style={[
-            Styles.justifyCenter,
-            Styles.alignItemsCenter,
-            Styles.row,
-            {
-              transform: [{ translateX: moveToLeft }],
-            },
-          ]}
+    <View style={Styles.flexOne}>
+      {/* Main app mounted in background */}
+      <App />
+
+      {/* Splash overlay */}
+      {loading && (
+        <LinearGradient
+          colors={['#0F0F0F', '#41237A']}
+          start={{ x: 0.5, y: 0 }}
+          end={{ x: 0.5, y: 1 }}
+          style={[StyleSheet.absoluteFill, Styles.justifyCenter, Styles.alignItemsCenter]}
         >
-          <Animated.Image
-            source={Images.logo}
+          <Animated.View
             style={[
-              Styles.Height55,
-              Styles.Width55,
-              {
-                transform: [{ scale: scaleAnimation }, { translateX: scaleAnimation }],
-              },
+              Styles.justifyCenter,
+              Styles.alignItemsCenter,
+              Styles.row,
+              { transform: [{ translateX: moveToLeft }] },
             ]}
-            resizeMode="contain"
-          />
-          <Animated.Image
-            source={Images.textLogo}
-            resizeMode="contain"
-            style={[
-              Styles.Width175,
-              Styles.Height33,
-              Styles.marginLeft8,
-              {
-                opacity: titleOpacity,
-                transform: [{ translateX: titleAnimation }, { translateY: titleAnimationY }],
-              },
-            ]}
-          />
-        </Animated.View>
-      </View>
-    </LinearGradient>
+          >
+            <Animated.Image
+              source={Images.logo}
+              style={[
+                Styles.Height55,
+                Styles.Width55,
+                { transform: [{ scale: scaleAnimation }, { translateX: scaleAnimation }] },
+              ]}
+              resizeMode="contain"
+            />
+            <Animated.Image
+              source={Images.textLogo}
+              style={[
+                Styles.Width175,
+                Styles.Height33,
+                Styles.marginLeft8,
+                {
+                  opacity: titleOpacity,
+                  transform: [{ translateX: titleAnimation }, { translateY: titleAnimationY }],
+                },
+              ]}
+              resizeMode="contain"
+            />
+          </Animated.View>
+        </LinearGradient>
+      )}
+    </View>
   );
 };
+
 export default SplashScreen;

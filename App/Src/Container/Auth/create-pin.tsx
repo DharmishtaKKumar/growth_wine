@@ -286,6 +286,7 @@ const CreatePin: React.FC<CreatePinRouteProps> = (props: CreatePinRouteProps) =>
       // setConfirmPinError('PINs not matching')
       setPin('');
       setConfirmPin('');
+      Keyboard.dismiss();
       Toast.show({ type: 'failure', text1: 'PINs do not match' });
       setCreatePin(false);
       // confirmPinRef.current?.focus();

@@ -52,7 +52,7 @@ import {
 } from '../Src/Container/RiskProfile';
 // import { Onboarding } from '../Src/Container/Introduction';
 import { Home } from '../Src/Container/Home';
-import { Onboarding, Test } from '../Src/Container/Introduction';
+import { Onboarding } from '../Src/Container/Introduction';
 import { scaleWidth } from '../Helper/responsive';
 import { Portfolio, PortfolioDetail, Redeem } from '../Src/Container/Portfolio';
 import { BasketDetail, BasketInvest, BasketList, BasketsBreakdown } from '../Src/Container/Baskets';
@@ -347,14 +347,14 @@ function Introductions() {
           ...TransitionPresets.SlideFromRightIOS,
         }}
       />
-      <Stack.Screen
+      {/* <Stack.Screen
         name="test"
         component={Test}
         options={{
           headerShown: false,
           ...TransitionPresets.SlideFromRightIOS,
         }}
-      />
+      /> */}
     </Stack.Navigator>
   );
 }
@@ -986,6 +986,7 @@ function SignIn() {
 }
 
 const App: React.FC = () => {
+  console.log('router entry point');
   useEffect(() => {
     LogBox.ignoreAllLogs(true);
   }, []);
