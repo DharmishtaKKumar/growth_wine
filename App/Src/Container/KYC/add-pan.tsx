@@ -69,6 +69,7 @@ const AddPan: React.FC = () => {
 
   // Function - handle on press complete
   const _handleOnPress = () => {
+    Keyboard.dismiss();
     const valid = _validate();
     if (valid == true) {
       setShowOtpModal(true);
@@ -163,7 +164,7 @@ const AddPan: React.FC = () => {
               onBlur={() => _onBlurAnimation()}
               onFocus={() => _onFocusAnimation('pan')}
               autoCompleteType="none"
-              onSubmitEditing={() => panRef.current?.focus()}
+              onSubmitEditing={() => Keyboard.dismiss()}
             />
           </View>
 

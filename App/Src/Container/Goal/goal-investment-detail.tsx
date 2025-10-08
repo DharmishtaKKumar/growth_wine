@@ -248,7 +248,7 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
                           Styles.colorBlack,
                         ]}
                       >
-                        {goalData?.target_year}
+                        {goalData?.target_year} years
                       </Text>
                     </Text>
                   </Text>

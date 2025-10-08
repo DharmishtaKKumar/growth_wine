@@ -264,10 +264,8 @@ const FundList: React.FC = () => {
     const selectedTabObj = TABS.find((tab) => tab.id === id);
     if (selectedTabObj) {
       if (selectedTabObj.name === 'All') {
-        // call API without sub_category filter
         _getFundList();
       } else {
-        // call API with sub_category = tab name
         _getFundList({ sub_category: selectedTabObj.name });
       }
     }
@@ -288,8 +286,7 @@ const FundList: React.FC = () => {
     setReturnsId(item.id);
     setReturns(item.label);
     setShowReturnsModal(false);
-
-    // 🔁 Call API again with previous filters + selected tab + search
+    setScreenLoader(true);
     _getFundList(
       {
         ...selectedFilters,
@@ -309,6 +306,7 @@ const FundList: React.FC = () => {
   const _handleSearchScheme = (value: string) => {
     console.log('entered scheme name:::', value);
     setSchemeName(value);
+    setScreenLoader(true);
     _getFundList(
       {
         sub_category: selectedTab !== 1 ? TABS.find((item) => item.id === selectedTab)?.name : null,
@@ -431,22 +429,20 @@ const FundList: React.FC = () => {
     <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]} edges={['top']}>
       <Statusbar type={1} />
 
-      {screenLoader == true ? (
+      {/* {screenLoader == true ? (
         <View style={[Styles.flexOne, Styles.center]}>
           <ScreenLoader type={2} />
         </View>
-      ) : (
-        <>
-          <ScrollView
-            keyboardShouldPersistTaps={'always'}
-            bounces={false}
-            overScrollMode="never"
-            style={[Styles.paddingHorizontal16, Styles.paddingTop16]}
-            showsVerticalScrollIndicator={false}
-          >
-            <CustomNavBar type={1} navigationEnabled={true} title="Explore Funds" />
-
-            {/* <TouchableOpacity
+      ) : ( */}
+      <ScrollView
+        keyboardShouldPersistTaps={'always'}
+        bounces={false}
+        overScrollMode="never"
+        style={[Styles.paddingHorizontal16, Styles.paddingTop16]}
+        showsVerticalScrollIndicator={false}
+      >
+        <CustomNavBar type={1} navigationEnabled={true} title="Explore Funds" />
+        {/* <TouchableOpacity
               activeOpacity={0.8}
               style={[
                 Styles.Height40,
@@ -487,66 +483,70 @@ const FundList: React.FC = () => {
                 </TouchableOpacity>
               </View>
             </TouchableOpacity> */}
-            <SearchInput
-              type={3}
-              editable={true}
-              autoFocus={false}
-              onSort={_handleSort}
-              onPressItem={_handleSearchScheme}
-            />
+        <SearchInput
+          type={3}
+          editable={true}
+          autoFocus={false}
+          onSort={_handleSort}
+          onPressItem={_handleSearchScheme}
+        />
+        <View style={[Styles.marginVertical16, Styles.marginTop20]}>
+          <Tabs type={1} data={TABS} selectedId={selectedTab} onSelect={_handleTabs} />
+        </View>
 
-            <View style={[Styles.marginVertical16, Styles.marginTop20]}>
-              <Tabs type={1} data={TABS} selectedId={selectedTab} onSelect={_handleTabs} />
-            </View>
-            <View style={[Styles.alignItemsFlexEnd]}>
-              <TouchableOpacity
-                activeOpacity={0.8}
-                style={[Styles.rowCenter]}
-                onPress={() => setShowReturnsModal(true)}
-              >
-                <Icon
-                  name="up-down-arrow"
-                  size={scaleWidth(12)}
-                  color={COLORS.LAVENDER}
-                  style={[Styles.marginRight4]}
-                />
-                <Text
-                  style={[
-                    Styles.poppinsRegular,
-                    Styles.fontSize10,
-                    Styles.lineHeight16,
-                    Styles.colorTextGrey,
-                  ]}
-                >
-                  {returns} returns
-                </Text>
-              </TouchableOpacity>
-            </View>
-            <View style={[]}>
-              <FlatList
-                data={fundList}
-                bounces={false}
-                overScrollMode="never"
-                keyboardShouldPersistTaps="always"
-                showsVerticalScrollIndicator={false}
-                keyExtractor={(item, index) => `key-${index}`}
-                contentContainerStyle={[Styles.marginVertical16]}
-                renderItem={({ item }) => {
-                  return (
-                    <View>
-                      <FundCard
-                        data={item}
-                        returns={returns}
-                        onPress={() => _handleViewDetail(item?.mf_id)}
-                      />
-                    </View>
-                  );
-                }}
-              />
-            </View>
-          </ScrollView>
-        </>
-      )}
+        <View style={[Styles.alignItemsFlexEnd]}>
+          <TouchableOpacity
+            activeOpacity={0.8}
+            style={[Styles.rowCenter]}
+            onPress={() => setShowReturnsModal(true)}
+          >
+            <Icon
+              name="up-down-arrow"
+              size={scaleWidth(12)}
+              color={COLORS.LAVENDER}
+              style={[Styles.marginRight4]}
+            />
+            <Text
+              style={[
+                Styles.poppinsRegular,
+                Styles.fontSize10,
+                Styles.lineHeight16,
+                Styles.colorTextGrey,
+              ]}
+            >
+              {returns} returns
+            </Text>
+          </TouchableOpacity>
+        </View>
+        {screenLoader == true ? (
+          <View style={[Styles.flexOne, Styles.center]}>
+            <ScreenLoader type={2} />
+          </View>
+        ) : (
+          <View style={[]}>
+            <FlatList
+              data={fundList}
+              bounces={false}
+              overScrollMode="never"
+              keyboardShouldPersistTaps="always"
+              showsVerticalScrollIndicator={false}
+              keyExtractor={(item, index) => `key-${index}`}
+              contentContainerStyle={[Styles.marginVertical16]}
+              renderItem={({ item }) => {
+                return (
+                  <View>
+                    <FundCard
+                      data={item}
+                      returns={returns}
+                      onPress={() => _handleViewDetail(item?.mf_id)}
+                    />
+                  </View>
+                );
+              }}
+            />
+          </View>
+        )}
+      </ScrollView>
 
       <FundFilterModal
         show={filterModal}
@@ -555,6 +555,7 @@ const FundList: React.FC = () => {
         onPress={(filters) => {
           setSelectedFilters(filters); // ✅ save selected filters
           setFilterModal(false);
+          setScreenLoader(true);
           _getFundList(
             {
               ...filters,

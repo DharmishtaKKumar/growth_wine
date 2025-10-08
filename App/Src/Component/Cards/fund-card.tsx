@@ -109,7 +109,7 @@ const FundCard: React.FC<FundCardProps> = (props: FundCardProps) => {
                   Styles.fontSize14,
                   Styles.lineHeight20,
                   Styles.colorBlack,
-                  Styles.Width188,
+                  Styles.Width172,
                 ]}
                 numberOfLines={2}
               >

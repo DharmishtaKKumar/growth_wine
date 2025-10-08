@@ -600,7 +600,9 @@ const AddNomineeDetails: React.FC = () => {
     if (step == 1) {
       if (nomineeName == null || nomineeName.length == 0) {
         setNomineeNameError('Please enter nominee name.');
-
+        return false;
+      } else if (!/^[A-Za-z\s]+$/.test(nomineeName)) {
+        setNomineeNameError('Name should contain only letters and spaces.');
         return false;
       } else if (relation == null || relation.length == 0) {
         setRelationError('Please select nominee relation');
@@ -616,8 +618,8 @@ const AddNomineeDetails: React.FC = () => {
       if (nomineeIdentityNumber == null || nomineeIdentityNumber.length == 0) {
         setNomineeIdentityNumberError('Please enter ID number.');
         return false;
-      } else if (/[ ,.]/.test(nomineeIdentityNumber)) {
-        setNomineeIdentityNumberError('ID number should not contain spaces, commas, or dots.');
+      } else if (/[^A-Za-z0-9]/.test(nomineeIdentityNumber)) {
+        setNomineeIdentityNumberError('ID number should not contain spaces or special characters.');
         return false;
       } else if (nomineeDocument == null || nomineeDocument.length == 0) {
         setNomineeDocumentError('Please add nominee ID proof.');
