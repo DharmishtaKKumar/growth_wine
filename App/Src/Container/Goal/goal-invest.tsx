@@ -168,10 +168,9 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
   // useRef variable
   const scrollRef = useRef<ScrollView>(null);
   const stepUpAmountRef = useRef<TextInput>(null);
-
-  //useRef variables
   const sipAmountRef = useRef<TextInput>(null);
   const lumpsumAmountRef = useRef<TextInput>(null);
+  const oneTimeAmountRef = useRef<TextInput>(null);
 
   //useState variables
   const [goalData, setGoalData] = useState<any>(props.route.params?.goal_detail);
@@ -179,6 +178,7 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
   const [activeSections, setActiveSections] = useState<any>([]);
   const [sipAmount, setSIPAmount] = useState<number | null>(null);
   const [sipAmountError, setSipAmountError] = useState<string>('');
+  const [oneTimeAmount, setOneTimeAmount] = useState<number | null>(null);
   const [lumpsumAmount, setLumpsumAmount] = useState<number | null>(null);
   const [lumpsumError, setLumpsumAmountError] = useState<string>('');
   const [focusId, setFocusId] = useState<string>('');
@@ -920,6 +920,31 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
 
           {selectedTabId == 1 && (
             <View>
+              <View style={[Styles.marginTop16]}>
+                <AmountInput
+                  // type={1}
+                  id="oneTimeAmount"
+                  label={'Have funds ready for a one-time investment?'}
+                  value={_formatToRupees(oneTimeAmount)}
+                  placeHolder="10,00,000"
+                  autoCapitalize="none"
+                  focusId={focusId}
+                  isMandatory={false}
+                  editable={true}
+                  inputRef={oneTimeAmountRef}
+                  returnKeyType="done"
+                  secureTextEntry={false}
+                  maxLength={15}
+                  error={''}
+                  onFocus={() => _onFocusAnimation('oneTimeAmount')}
+                  onBlur={() => _onBlurAnimation()}
+                  onSubmitEditing={() => oneTimeAmountRef.current?.focus()}
+                  onChangeText={(val: string) => {
+                    setOneTimeAmount(Number(val));
+                  }}
+                  autoCompleteType="off"
+                />
+              </View>
               <View
                 style={[
                   Styles.Height1,

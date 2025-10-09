@@ -553,7 +553,7 @@ const FundList: React.FC = () => {
         data={filterData}
         onClose={() => setFilterModal(false)}
         onPress={(filters) => {
-          setSelectedFilters(filters); // ✅ save selected filters
+          setSelectedFilters(filters);
           setFilterModal(false);
           setScreenLoader(true);
           _getFundList(

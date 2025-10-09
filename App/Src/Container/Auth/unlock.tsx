@@ -271,7 +271,7 @@ const Unlock: React.FC = () => {
               isPin={true}
               value={pin}
               error={pinError}
-              autoFocus={true}
+              autoFocus={false}
               pinInvalid={invalidPin}
               inputRef={pinRef}
               focusId={focusId}

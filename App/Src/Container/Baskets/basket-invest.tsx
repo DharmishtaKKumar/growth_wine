@@ -139,6 +139,7 @@ const BasketInvest: React.FC<BasketRouteProps> = (props: BasketRouteProps) => {
   //useRef variables
   const scrollRef = useRef<ScrollView>(null);
   const sipAmountRef = useRef<TextInput>(null);
+  const oneTimeAmountRef = useRef<TextInput>(null);
   const lumpsumAmountRef = useRef<TextInput>(null);
   const stepUpAmountRef = useRef<TextInput>(null);
 
@@ -146,8 +147,9 @@ const BasketInvest: React.FC<BasketRouteProps> = (props: BasketRouteProps) => {
   const [selectedTabId, setSelectedTabId] = useState<number>(1);
   const [sipAmount, setSIPAmount] = useState<number | null>(null);
   const [sipAmountError, setSipAmountError] = useState<string>('');
+  const [oneTimeAmount, setOneTimeAmount] = useState<number | null>(null);
   const [lumpsumAmount, setLumpsumAmount] = useState<number | null>(null);
-  const [LumpsumError, setLumpsumAmountError] = useState<string>('');
+  const [lumpsumError, setLumpsumAmountError] = useState<string>('');
   const [focusId, setFocusId] = useState<string>('');
   const [data, setData] = useState<any>(props.route.params?.data);
   const [activeSections, setActiveSections] = useState<any>([]);
@@ -579,7 +581,7 @@ const BasketInvest: React.FC<BasketRouteProps> = (props: BasketRouteProps) => {
                   secureTextEntry={false}
                   maxLength={15}
                   error={sipAmountError}
-                  onFocus={() => _onFocusAnimation('phone')}
+                  onFocus={() => _onFocusAnimation('sipAmount')}
                   onBlur={() => _onBlurAnimation()}
                   minSip={'Min SIP ₹500'}
                   onSubmitEditing={() => sipAmountRef.current?.focus()}
@@ -603,7 +605,7 @@ const BasketInvest: React.FC<BasketRouteProps> = (props: BasketRouteProps) => {
                   returnKeyType="done"
                   secureTextEntry={false}
                   maxLength={15}
-                  error={LumpsumError}
+                  error={lumpsumError}
                   onFocus={() => _onFocusAnimation('phone')}
                   onBlur={() => _onBlurAnimation()}
                   onSubmitEditing={() => lumpsumAmountRef.current?.focus()}
@@ -635,6 +637,32 @@ const BasketInvest: React.FC<BasketRouteProps> = (props: BasketRouteProps) => {
 
             {selectedTabId == 1 && (
               <View>
+                <View style={[Styles.marginTop16]}>
+                  <AmountInput
+                    // type={1}
+                    id="oneTimeAmount"
+                    label={'Have funds ready for a one-time investment?'}
+                    value={_formatToRupees(oneTimeAmount)}
+                    placeHolder="10,00,000"
+                    autoCapitalize="none"
+                    focusId={focusId}
+                    isMandatory={false}
+                    editable={true}
+                    inputRef={oneTimeAmountRef}
+                    returnKeyType="done"
+                    secureTextEntry={false}
+                    maxLength={15}
+                    error={''}
+                    onFocus={() => _onFocusAnimation('oneTimeAmount')}
+                    onBlur={() => _onBlurAnimation()}
+                    onSubmitEditing={() => oneTimeAmountRef.current?.focus()}
+                    onChangeText={(val: string) => {
+                      setOneTimeAmount(Number(val));
+                    }}
+                    autoCompleteType="off"
+                  />
+                </View>
+
                 <View
                   style={[
                     Styles.Height1,

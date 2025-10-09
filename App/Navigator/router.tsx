@@ -17,6 +17,7 @@ import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator, TransitionPresets } from '@react-navigation/stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createDrawerNavigator } from '@react-navigation/drawer';
+import { attachInterceptor } from '../Service/service';
 
 // custom navigation
 import TabElement from './Tabs/tab-element';
@@ -1146,6 +1147,10 @@ const App: React.FC = () => {
       console.log('Google Sign-Out Error: ', error);
     }
   }
+
+  useEffect(() => {
+    attachInterceptor(authContext.signOut);
+  }, []);
 
   return (
     <ReduxProvider store={Store}>

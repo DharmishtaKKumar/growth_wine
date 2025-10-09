@@ -235,14 +235,15 @@ const Home: React.FC = () => {
     console.log(homeData);
   }, []);
 
-  useEffect(() => {
-    console.log('basketData:::: => ', basketData);
-    const timer = setTimeout(() => {
-      navigation.navigate('home');
-    }, 5000); // 5,000 ms = 5 seconds
+  // useEffect(() => {
+  //   console.log('getting back to home screen::::  ');
+  //   const timer = setTimeout(() => {
+  //   console.log('getting back to home screen2 again!!!!!!  ');
+  //     navigation.navigate('home');
+  //   }, 5000); // 5,000 ms = 5 seconds
 
-    return () => clearTimeout(timer);
-  }, []);
+  //   return () => clearTimeout(timer);
+  // }, []);
 
   const _handleXirr = () => {
     setXirrStatus(!xirrStatus);

@@ -233,7 +233,7 @@ const BasketList: React.FC = () => {
                         flag={item?.flag}
                         flagImage={item?.flag_image}
                         returnPercentage={item?.basket_returns}
-                        returnYear={'Past'}
+                        returnYear={`${item?.basket_returns_year} Past`}
                         chipData={item?.suitable_for}
                         // bgColor={item.background_color}
                         // borderColor={item.border_color}

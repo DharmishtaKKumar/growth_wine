@@ -17,7 +17,7 @@ type CalculatorProps = {
 const TAB = [
   {
     id: 1,
-    name: 'Sip',
+    name: 'SIP',
   },
   {
     id: 2,

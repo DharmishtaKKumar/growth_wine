@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { View, Animated, StyleSheet, Easing } from 'react-native';
+import { View, Animated, StyleSheet, Easing, StatusBar } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
 
 // Manual Import
@@ -14,6 +14,12 @@ const SplashScreen: React.FC = () => {
   const titleAnimation = useRef(new Animated.Value(20)).current;
   const titleAnimationY = useRef(new Animated.Value(-10)).current;
   const titleOpacity = useRef(new Animated.Value(0)).current;
+
+  useEffect(() => {
+    StatusBar.setBarStyle('light-content', true);
+    // StatusBar.setBackgroundColor('#0F0F0F');
+  }, []);
+
   useEffect(() => {
     Animated.timing(scaleAnimation, {
       toValue: 1,
@@ -61,6 +67,8 @@ const SplashScreen: React.FC = () => {
               useNativeDriver: true,
             }),
           ]).start(() => {
+            StatusBar.setBarStyle('dark-content', true);
+            // StatusBar.setBackgroundColor('#0F0F0F');
             setLoading(false);
           });
         });
