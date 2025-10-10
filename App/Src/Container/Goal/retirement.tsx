@@ -366,7 +366,7 @@ const Retirement: React.FC<RetirementProps> = (props: RetirementProps) => {
                     min={metaData?.tenure?.min}
                     max={metaData?.tenure?.max}
                     values={[retirementAge]}
-                    title={'Planning to retire at*'}
+                    title={'Planning to retire at'}
                     step={metaData?.tenure?.step}
                     valueType={'year'}
                     type={1}

@@ -67,7 +67,7 @@ const DualLineChart: React.FC = () => {
             </Text>
           </Text>
         </View>
-        <View style={[Styles.rowCenter]}>
+        {/* <View style={[Styles.rowCenter]}>
           <View
             style={[
               Styles.HeightWidth7,
@@ -89,14 +89,14 @@ const DualLineChart: React.FC = () => {
               <Text style={[Styles.interMedium]}>₹</Text>10,900
             </Text>
           </Text>
-        </View>
+        </View> */}
       </View>
 
       <LineChart
         data={portfolioData}
         data2={niftyData}
         areaChart
-        curved
+        curved={false}
         color={COLORS.PRIMARY}
         color2={COLORS.MACARONI}
         startFillColor="#7940E733"
