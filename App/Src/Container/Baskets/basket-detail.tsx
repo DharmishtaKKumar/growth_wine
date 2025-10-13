@@ -31,7 +31,7 @@ import { AboutBasket, Composition, ScreenLoader } from '../../Component/Others';
 import { Statusbar } from '../../Component/StatusBar';
 import { AreaChart } from '../../Component/Chart';
 import { Service } from '../../../Service';
-import Toast from 'react-native-toast-message';
+// import Toast from 'react-native-toast-message';
 import { FundCalculator } from '../../Component/Calculators';
 import { _formatToRupees } from '../../../Helper';
 //import { AreaChart } from '../../Component/Chart';

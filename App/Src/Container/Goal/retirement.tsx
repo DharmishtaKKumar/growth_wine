@@ -177,8 +177,9 @@ const Retirement: React.FC<RetirementProps> = (props: RetirementProps) => {
         setGoalDetail(response?.data);
         const meta_data = response?.data?.admin_configured?.meta_data;
         const user_configured = response?.data?.user_configured;
-        setMetaData(response?.data?.admin_configured?.meta_data);
+
         if (response?.data?.is_configured == true) {
+          setMetaData(response?.data?.user_configured?.meta_data);
           setInflation(user_configured?.inflation_rate);
           setMonthlyExpense(user_configured?.additional_data?.monthly_expenses);
           setRetirementAge(user_configured?.additional_data?.retirement_age);
@@ -192,6 +193,7 @@ const Retirement: React.FC<RetirementProps> = (props: RetirementProps) => {
           // }
           // setSelectedBasket(response.data.investment_style);
         } else {
+          setMetaData(response?.data?.admin_configured?.meta_data);
           setInflation(meta_data?.inflation_rate);
           // setMonthlyExpense(meta_data.expected_corpus.default);
           setMonthlyExpense(meta_data?.expected_corpus?.min);

@@ -25,6 +25,8 @@ import {
   VerifyOtpModal,
 } from '../../Component/Modal';
 import { Statusbar } from '../../Component/StatusBar';
+import { Service } from '../../../Service';
+import { ScreenLoader } from '../../Component/Others';
 
 const ACTIVE_MANDATES = [
   {
@@ -57,6 +59,7 @@ const BankDetail: React.FC<BankRouteProps> = (props: BankRouteProps) => {
   const navigation = useNavigation<NavigationType>();
 
   // useState variables
+  const [bankId, setBankId] = useState<number>(props.route.params?.id);
   const [bankDetail, setBankDetail] = useState<any>({});
   const [setAsPrimary, setSetAsPrimary] = useState<boolean>(false);
   const [showDeleteBank, setShowDeleteBank] = useState<boolean>(false);
@@ -74,12 +77,17 @@ const BankDetail: React.FC<BankRouteProps> = (props: BankRouteProps) => {
   const [invalidOtp, setInvalidOtp] = useState<boolean>(false);
   const [showLimitSuccess, setShowLimitSuccess] = useState<boolean>(false);
   const [showMandateCreateSuccess, setShowMandateCreateSuccess] = useState<boolean>(false);
+  const [screenLoader, setScreenLoader] = useState<boolean>(true);
 
   useEffect(() => {
-    if (props.route.params?.data) {
-      setBankDetail(props.route.params?.data);
+    if (props.route.params?.id) {
+      setBankId(props.route.params?.id);
     }
-  }, [props.route.params?.data]);
+  }, [props.route.params?.id]);
+
+  useEffect(() => {
+    _getBankDetails();
+  }, []);
 
   // Function - handle back
   const _handleBack = () => {
@@ -194,6 +202,27 @@ const BankDetail: React.FC<BankRouteProps> = (props: BankRouteProps) => {
     setShowPauseAutoPay(false);
     setShowPauseSuccessModal(true);
   };
+
+  // API Function - get bank details
+  async function _getBankDetails() {
+    const get = false;
+    const api = 'profile/bank/detail';
+    const token = null;
+    const params = {
+      bank_id: bankId,
+    };
+    try {
+      const response = await Service(get, api, params, token);
+      console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
+      if (response.status_code == 200) {
+        setBankDetail(response?.data);
+      }
+      setScreenLoader(false);
+    } catch (err) {
+      console.log('Something went wrong', err);
+      setScreenLoader(false);
+    }
+  }
 
   // COMPONENT - active Mandate Card
   const ActiveMandateCard = (props: any) => {
@@ -363,233 +392,250 @@ const BankDetail: React.FC<BankRouteProps> = (props: BankRouteProps) => {
   return (
     <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]} edges={['top']}>
       <Statusbar type={1} />
-      <ScrollView
-        style={[Styles.flexOne, Styles.paddingVertical16]}
-        keyboardShouldPersistTaps={'always'}
-        bounces={false}
-        overScrollMode="never"
-        showsVerticalScrollIndicator={false}
-        contentContainerStyle={[Styles.paddingBottom50]}
-      >
-        <View style={[Styles.rowSpaceCenter, Styles.paddingHorizontal16]}>
-          <View style={[Styles.rowCenter]}>
-            <TouchableOpacity
-              activeOpacity={0.8}
-              hitSlop={{ right: 10, left: 10, bottom: 10, top: 10 }}
-              style={[Styles.marginRight16]}
-              onPress={_handleBack}
-            >
-              <Icon name={'back-arrow'} size={scaleWidth(20)} color={COLORS.PURE_BLACK} />
-            </TouchableOpacity>
-            <Text
-              style={[
-                Styles.poppinsMedium,
-                Styles.fontSize16,
-                Styles.lineHeight24,
-                Styles.colorPureBlack,
-              ]}
-            >
-              Manage Bank
-            </Text>
-          </View>
-          <TouchableOpacity
-            activeOpacity={0.8}
-            hitSlop={{ right: 10, left: 10, bottom: 10, top: 10 }}
-            onPress={() => _handleDelete(1)}
-          >
-            <Icon name={'delete'} size={scaleWidth(18)} color={COLORS.ERROR_RED} />
-          </TouchableOpacity>
+
+      {screenLoader == true ? (
+        <View style={[Styles.flexOne, Styles.center]}>
+          <ScreenLoader type={2} />
         </View>
-        <View style={[Styles.backgroundColorPinkishGrey, Styles.padding24, Styles.marginTop32]}>
-          <View style={[Styles.rowSpaceCenter, Styles.marginBottom32]}>
-            <View>
-              <Text
-                style={[
-                  Styles.poppinsMedium,
-                  Styles.fontSize18,
-                  Styles.lineHeight20,
-                  Styles.colorPureBlack,
-                  Styles.marginBottom8,
-                ]}
-              >
-                Federal Bank
-              </Text>
-              <Text
-                style={[
-                  Styles.poppinsRegular,
-                  Styles.fontSize12,
-                  Styles.lineHeight20,
-                  Styles.colorPureBlack,
-                ]}
-              >
-                Savings account
-              </Text>
-            </View>
-            <Image source={bankDetail.image} style={[Styles.HeightWidth28]} />
-          </View>
-          <View style={[Styles.rowSpaceCenter, Styles.marginBottom24]}>
-            <View style={[Styles.alignItemsFlexStart]}>
-              <Text
-                style={[
-                  Styles.poppinsRegular,
-                  Styles.fontSize12,
-                  Styles.lineHeight16,
-                  Styles.colorGraniteGray,
-                  Styles.marginBottom8,
-                ]}
-              >
-                Holder name
-              </Text>
-              <Text
-                style={[
-                  Styles.poppinsRegular,
-                  Styles.fontSize14,
-                  Styles.lineHeight18,
-                  Styles.colorBlack,
-                ]}
-              >
-                Varghese Mathew
-              </Text>
-            </View>
-            <View style={[Styles.alignItemsFlexEnd]}>
-              <Text
-                style={[
-                  Styles.poppinsRegular,
-                  Styles.fontSize12,
-                  Styles.lineHeight16,
-                  Styles.colorGraniteGray,
-                  Styles.marginBottom8,
-                ]}
-              >
-                IFSC code
-              </Text>
-              <Text
-                style={[
-                  Styles.poppinsRegular,
-                  Styles.fontSize14,
-                  Styles.lineHeight18,
-                  Styles.colorBlack,
-                ]}
-              >
-                FDRL89900
-              </Text>
-            </View>
-          </View>
-          <View style={[]}>
-            <Text
-              style={[
-                Styles.poppinsRegular,
-                Styles.fontSize12,
-                Styles.lineHeight16,
-                Styles.colorGraniteGray,
-                Styles.marginBottom8,
-              ]}
-            >
-              Account number
-            </Text>
-            <View style={[Styles.rowSpaceCenter]}>
+      ) : (
+        <>
+          <ScrollView
+            style={[Styles.flexOne, Styles.paddingVertical16]}
+            keyboardShouldPersistTaps={'always'}
+            bounces={false}
+            overScrollMode="never"
+            showsVerticalScrollIndicator={false}
+            contentContainerStyle={[Styles.paddingBottom50]}
+          >
+            <View style={[Styles.rowSpaceCenter, Styles.paddingHorizontal16]}>
               <View style={[Styles.rowCenter]}>
-                <Text
-                  style={[
-                    Styles.poppinsRegular,
-                    Styles.fontSize14,
-                    Styles.lineHeight16,
-                    Styles.colorBlack,
-                  ]}
-                >
-                  XXXX XXXX XXXX 1234
-                </Text>
-                {bankDetail.is_primary && (
-                  <View
-                    style={[
-                      Styles.paddingHorizontal4,
-                      Styles.backgroundColorMacaroni,
-                      Styles.borderRadius4,
-                      Styles.marginLeft8,
-                    ]}
-                  >
-                    <Text
-                      style={[
-                        Styles.poppinsMedium,
-                        Styles.fontSize10,
-                        Styles.lineHeight16,
-                        Styles.colorBlack,
-                      ]}
-                    >
-                      Primary
-                    </Text>
-                  </View>
-                )}
-              </View>
-              {!bankDetail.is_primary && (
                 <TouchableOpacity
                   activeOpacity={0.8}
-                  style={[Styles.rowCenter]}
-                  onPress={_setAsPrimary}
+                  hitSlop={{ right: 10, left: 10, bottom: 10, top: 10 }}
+                  style={[Styles.marginRight16]}
+                  onPress={_handleBack}
                 >
-                  <Icon
-                    name={setAsPrimary == true ? 'radio-checked' : 'unselected-radio'}
-                    size={scaleWidth(24)}
-                    color={setAsPrimary == true ? COLORS.PRIMARY : '#CAC9CB'}
-                  />
+                  <Icon name={'back-arrow'} size={scaleWidth(20)} color={COLORS.PURE_BLACK} />
+                </TouchableOpacity>
+                <Text
+                  style={[
+                    Styles.poppinsMedium,
+                    Styles.fontSize16,
+                    Styles.lineHeight24,
+                    Styles.colorPureBlack,
+                  ]}
+                >
+                  Manage Bank
+                </Text>
+              </View>
+              <TouchableOpacity
+                activeOpacity={0.8}
+                hitSlop={{ right: 10, left: 10, bottom: 10, top: 10 }}
+                onPress={() => _handleDelete(1)}
+              >
+                <Icon name={'delete'} size={scaleWidth(18)} color={COLORS.ERROR_RED} />
+              </TouchableOpacity>
+            </View>
+
+            <View style={[Styles.backgroundColorPinkishGrey, Styles.padding24, Styles.marginTop32]}>
+              <View style={[Styles.rowSpaceCenter, Styles.marginBottom32]}>
+                <View>
+                  <Text
+                    style={[
+                      Styles.poppinsMedium,
+                      Styles.fontSize18,
+                      Styles.lineHeight20,
+                      Styles.colorPureBlack,
+                      Styles.marginBottom8,
+                    ]}
+                  >
+                    {bankDetail?.name}
+                  </Text>
+                  <Text
+                    style={[
+                      Styles.poppinsRegular,
+                      Styles.fontSize12,
+                      Styles.lineHeight20,
+                      Styles.colorPureBlack,
+                    ]}
+                  >
+                    {bankDetail?.account_type}
+                  </Text>
+                </View>
+                <Image
+                  source={{ uri: bankDetail.image }}
+                  style={[Styles.HeightWidth28, Styles.borderRadius32]}
+                />
+              </View>
+              <View style={[Styles.rowSpaceCenter, Styles.marginBottom24]}>
+                <View style={[Styles.alignItemsFlexStart]}>
                   <Text
                     style={[
                       Styles.poppinsRegular,
                       Styles.fontSize12,
                       Styles.lineHeight16,
-                      Styles.colorBlack,
-                      Styles.marginLeft8,
+                      Styles.colorGraniteGray,
+                      Styles.marginBottom8,
                     ]}
                   >
-                    Set as Primary
+                    Holder name
                   </Text>
-                </TouchableOpacity>
-              )}
-            </View>
-          </View>
-        </View>
-        <Text
-          style={[
-            Styles.poppinsMedium,
-            Styles.fontSize16,
-            Styles.lineHeight20,
-            Styles.colorPureBlack,
-            Styles.marginVertical16,
-            Styles.paddingHorizontal16,
-          ]}
-        >
-          Active Mandates
-        </Text>
-        <FlatList
-          data={ACTIVE_MANDATES}
-          showsVerticalScrollIndicator={false}
-          bounces={false}
-          keyExtractor={(item, i) => `key-${i}`}
-          contentContainerStyle={[Styles.paddingHorizontal16]}
-          renderItem={({ item }) => {
-            return (
-              <View style={[Styles.marginBottom16]}>
-                <ActiveMandateCard
-                  data={item}
-                  onDelete={() => _handleDelete(2)}
-                  onPauseAutopay={_handlePauseAutoPay}
-                  increaseLimit={_handleIncreaseLimit}
-                />
+                  <Text
+                    style={[
+                      Styles.poppinsRegular,
+                      Styles.fontSize14,
+                      Styles.lineHeight18,
+                      Styles.colorBlack,
+                    ]}
+                  >
+                    {bankDetail?.account_holder}
+                  </Text>
+                </View>
+                <View style={[Styles.alignItemsFlexEnd]}>
+                  <Text
+                    style={[
+                      Styles.poppinsRegular,
+                      Styles.fontSize12,
+                      Styles.lineHeight16,
+                      Styles.colorGraniteGray,
+                      Styles.marginBottom8,
+                    ]}
+                  >
+                    IFSC code
+                  </Text>
+                  <Text
+                    style={[
+                      Styles.poppinsRegular,
+                      Styles.fontSize14,
+                      Styles.lineHeight18,
+                      Styles.colorBlack,
+                    ]}
+                  >
+                    {bankDetail?.ifsc_code}
+                  </Text>
+                </View>
               </View>
-            );
-          }}
-        />
-        <View style={[Styles.marginHorizontal16, Styles.marginVertical8]}>
-          <PrimaryButton
-            type={1}
-            loading={false}
-            isDisabled={false}
-            card={false}
-            label="Add new mandate"
-            onPress={_handleAddNewMandate}
-          />
-        </View>
-      </ScrollView>
+              <View style={[]}>
+                <Text
+                  style={[
+                    Styles.poppinsRegular,
+                    Styles.fontSize12,
+                    Styles.lineHeight16,
+                    Styles.colorGraniteGray,
+                    Styles.marginBottom8,
+                  ]}
+                >
+                  Account number
+                </Text>
+                <View style={[Styles.rowSpaceCenter]}>
+                  <View style={[Styles.rowCenter]}>
+                    <Text
+                      style={[
+                        Styles.poppinsRegular,
+                        Styles.fontSize14,
+                        Styles.lineHeight16,
+                        Styles.colorBlack,
+                      ]}
+                    >
+                      {bankDetail?.masked_account_number}
+                    </Text>
+                    {bankDetail.primary && (
+                      <View
+                        style={[
+                          Styles.paddingHorizontal4,
+                          Styles.backgroundColorMacaroni,
+                          Styles.borderRadius4,
+                          Styles.marginLeft8,
+                        ]}
+                      >
+                        <Text
+                          style={[
+                            Styles.poppinsMedium,
+                            Styles.fontSize10,
+                            Styles.lineHeight16,
+                            Styles.colorBlack,
+                          ]}
+                        >
+                          Primary
+                        </Text>
+                      </View>
+                    )}
+                  </View>
+                  {!bankDetail.primary && (
+                    <TouchableOpacity
+                      activeOpacity={0.8}
+                      style={[Styles.rowCenter]}
+                      onPress={_setAsPrimary}
+                    >
+                      <Icon
+                        name={setAsPrimary == true ? 'radio-checked' : 'unselected-radio'}
+                        size={scaleWidth(24)}
+                        color={setAsPrimary == true ? COLORS.PRIMARY : '#CAC9CB'}
+                      />
+                      <Text
+                        style={[
+                          Styles.poppinsRegular,
+                          Styles.fontSize12,
+                          Styles.lineHeight16,
+                          Styles.colorBlack,
+                          Styles.marginLeft8,
+                        ]}
+                      >
+                        Set as Primary
+                      </Text>
+                    </TouchableOpacity>
+                  )}
+                </View>
+              </View>
+            </View>
+            {bankDetail?.mandates?.length > 0 && (
+              <>
+                <Text
+                  style={[
+                    Styles.poppinsMedium,
+                    Styles.fontSize16,
+                    Styles.lineHeight20,
+                    Styles.colorPureBlack,
+                    Styles.marginVertical16,
+                    Styles.paddingHorizontal16,
+                  ]}
+                >
+                  Active Mandates
+                </Text>
+                <FlatList
+                  data={ACTIVE_MANDATES}
+                  showsVerticalScrollIndicator={false}
+                  bounces={false}
+                  keyExtractor={(item, i) => `key-${i}`}
+                  contentContainerStyle={[Styles.paddingHorizontal16]}
+                  renderItem={({ item }) => {
+                    return (
+                      <View style={[Styles.marginBottom16]}>
+                        <ActiveMandateCard
+                          data={item}
+                          onDelete={() => _handleDelete(2)}
+                          onPauseAutopay={_handlePauseAutoPay}
+                          increaseLimit={_handleIncreaseLimit}
+                        />
+                      </View>
+                    );
+                  }}
+                />
+                <View style={[Styles.marginHorizontal16, Styles.marginVertical8]}>
+                  <PrimaryButton
+                    type={1}
+                    loading={false}
+                    isDisabled={false}
+                    card={false}
+                    label="Add new mandate"
+                    onPress={_handleAddNewMandate}
+                  />
+                </View>
+              </>
+            )}
+          </ScrollView>
+        </>
+      )}
 
       {/* delete bank modal */}
       {showDeleteBank && (
