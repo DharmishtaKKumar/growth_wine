@@ -22,25 +22,25 @@ import { Styles } from '../../../Theme';
 import Images from '../../../Assets/Images';
 import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
-import { RouteProp } from '@react-navigation/native';
+import { RouteProp, useNavigation } from '@react-navigation/native';
 import { PrimaryButton } from '../../Component/Button';
 import { Statusbar } from '../../Component/StatusBar';
-// import { StackNavigationProp } from '@react-navigation/stack';
+import { StackNavigationProp } from '@react-navigation/stack';
 import { CustomNavBar } from '../../Component/Header';
 import { AmountInput, Slider } from '../../Component/FormElements';
 import { Animated } from 'react-native';
 import { _formatAmount, _formatToRupees } from '../../../Helper/converter';
 import { CalculateInvestmentModal } from '../../Component/Modal';
-import { _getGoalDetail } from '../../../Helper';
+import { _calculateInflation, _getGoalDetail } from '../../../Helper';
 import { ScreenLoader } from '../../Component/Others';
-// import Toast from 'react-native-toast-message';
-// import { Service } from '../../../Service';
+import { Service } from '../../../Service';
+import Toast from 'react-native-toast-message';
 
 // define types
-// type RootStackParamList = Record<string, undefined>;
+type RootStackParamList = Record<string, undefined>;
 
 // define navigation type
-// type NavigationType = StackNavigationProp<RootStackParamList>;
+type NavigationType = StackNavigationProp<RootStackParamList>;
 
 // Define the parameter types for each screen in the stack
 type RetirementProp = RouteProp<any, any>;
@@ -52,7 +52,7 @@ type RetirementProps = {
 
 const Retirement: React.FC<RetirementProps> = (props: RetirementProps) => {
   // navigation declaration
-  // const navigation = useNavigation<NavigationType>();
+  const navigation = useNavigation<NavigationType>();
 
   //useRef variables
   const monthlyExpenseRef = useRef<TextInput>(null);
@@ -66,7 +66,7 @@ const Retirement: React.FC<RetirementProps> = (props: RetirementProps) => {
   const [goalDetail, setGoalDetail] = useState<any>({});
   const [metaData, setMetaData] = useState<any>({});
   const [inflation, setInflation] = useState<number>(0);
-  // const [targetAmount, setTargetAmount] = useState<number>(0);
+  const [corpusAmount, setCorpusAmount] = useState<number>(0);
   const [monthlyExpense, setMonthlyExpense] = useState<number>(0);
   const [focusId, setFocusId] = useState<string>('');
   const [amountError, setAmountError] = useState<string>('');
@@ -78,7 +78,9 @@ const Retirement: React.FC<RetirementProps> = (props: RetirementProps) => {
   const [isCheckBox, setIsCheckBox] = useState<boolean>(false);
   const [calculateModalStatus, setCalculateModalStatus] = useState<boolean>(false);
   const [screenLoader, setScreenLoader] = useState<boolean>(true);
-  // const [apiLoading, setApiLoading] = useState<boolean>(false);
+  const [tenure, setTenure] = useState<number>(0);
+  const [targetAmount, setTargetAmount] = useState<number>(0);
+  const [apiLoading, setApiLoading] = useState<boolean>(false);
 
   useEffect(() => {
     setGoalId(props.route.params?.goal_type_id);
@@ -96,6 +98,57 @@ const Retirement: React.FC<RetirementProps> = (props: RetirementProps) => {
   useEffect(() => {
     setLumpsumError('');
   }, [lumpsum]);
+
+  useEffect(() => {
+    Toast.hide();
+    const investment_year = retirementAge - currentAge;
+    if (!screenLoader) {
+      if (
+        monthlyExpense >= metaData.expected_corpus?.min &&
+        investment_year > 0 &&
+        currentAge >= metaData.current_age.min &&
+        retirementAge >= metaData.tenure?.min &&
+        inflation
+      ) {
+        setTenure(investment_year);
+        _calculateCorpus();
+      } else {
+        // console.log('retirementAge ::=>', metaData.expected_corpus?.max);
+        if (retirementAge < metaData.tenure?.min) {
+          Toast.show({
+            type: 'failure',
+            text1: 'Retirement age should not be less than the minimum retirement age.',
+          });
+        } else if (retirementAge == currentAge) {
+          Toast.show({
+            type: 'failure',
+            text1: 'Retirement age and current age should not be the same.',
+          });
+        } else if (currentAge < metaData.current_age?.min) {
+          Toast.show({
+            type: 'failure',
+            text1: 'Current age should not be less than the minimum current age.',
+          });
+        } else if (retirementAge < currentAge) {
+          Toast.show({
+            type: 'failure',
+            text1: 'Current age should not be greater than the retirement age.',
+          });
+        }
+        setCorpusAmount(0);
+        setTenure(0);
+      }
+    }
+  }, [retirementAge, monthlyExpense, currentAge, metaData, screenLoader]);
+
+  // calculate reach amount
+  useEffect(() => {
+    if (Object.keys(metaData).length != 0 && tenure > 0 && inflation) {
+      const corpus_amount = corpusAmount;
+      const inflation_amount = _calculateInflation(corpus_amount, inflation, tenure);
+      setTargetAmount(inflation_amount);
+    }
+  }, [corpusAmount]);
 
   // Function - focus
   const _onFocusAnimation = (val: string) => {
@@ -158,12 +211,9 @@ const Retirement: React.FC<RetirementProps> = (props: RetirementProps) => {
   const _handleContinue = () => {
     const is_valid = _validation();
     if (is_valid == true) {
-      // setApiLoading(true);
+      setApiLoading(true);
       setCalculateModalStatus(true);
-      setTimeout(() => {
-        setCalculateModalStatus(false);
-        // navigation.navigate('goal-investment-detail', { goal_data: goalData });
-      }, 2000);
+      _setGoal();
     }
   };
 
@@ -180,7 +230,7 @@ const Retirement: React.FC<RetirementProps> = (props: RetirementProps) => {
 
         if (response?.data?.is_configured == true) {
           setMetaData(response?.data?.user_configured?.meta_data);
-          setInflation(user_configured?.inflation_rate);
+          setInflation(user_configured?.meta_data?.inflation_rate);
           setMonthlyExpense(user_configured?.additional_data?.monthly_expenses);
           setRetirementAge(user_configured?.additional_data?.retirement_age);
           setCurrentAge(user_configured?.additional_data?.current_age);
@@ -210,38 +260,64 @@ const Retirement: React.FC<RetirementProps> = (props: RetirementProps) => {
     }
   }
 
+  async function _calculateCorpus() {
+    const get = false;
+    const api = 'goal/calculate-corpus';
+    const token = null;
+    const params = {
+      current_age: currentAge,
+      retirement_age: retirementAge,
+      monthly_expenses: monthlyExpense,
+      inflation: inflation,
+      goal_id: goalId,
+    };
+    try {
+      const response = await Service(get, api, params, token);
+      console.log(api, '==>', JSON.stringify(response), params);
+      if (response.status_code == 200) {
+        setCorpusAmount(response.data.corpus_amount);
+      } else {
+        Toast.show({ type: 'failure', text1: response.message });
+      }
+      setScreenLoader(false);
+    } catch (err) {
+      console.log('Something went wrong while fetching data. ', err);
+      setScreenLoader(false);
+    }
+  }
+
   // API Function - set goal
-  // async function _setGoal() {
-  //   const get = false;
-  //   const api = 'goal/set';
-  //   const token = null;
-  //   const params = {
-  //     investment_type_id: goalId,
-  //     tenure: year,
-  //     target_value: amount,
-  //     initial_target_value: 500000,
-  //     existing_investment: false,
-  //     is_inflation_adjusted: isCheckBox,
-  //     investment_for: 'Self',
-  //   };
-  //   try {
-  //     const response = await Service(get, api, params, token);
-  //     console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
-  //     if (response.status_code == 200) {
-  //       setCalculateModalStatus(true);
-  //       setTimeout(() => {
-  //         setCalculateModalStatus(false);
-  //         // navigation.navigate('goal-investment-detail', { goal_data: goalData });
-  //       }, 2000);
-  //     } else {
-  //       Toast.show({ type: 'failure', text1: response.message });
-  //     }
-  //     setApiLoading(false);
-  //   } catch (err) {
-  //     console.log('Something went wrong while fetching data', err);
-  //     setApiLoading(false);
-  //   }
-  // }
+  async function _setGoal() {
+    const get = false;
+    const api = 'goal/set';
+    const token = null;
+    const params = {
+      investment_type_id: goalId,
+      tenure: retirementAge,
+      target_value: isCheckBox ? targetAmount : corpusAmount,
+      initial_target_value: isCheckBox ? targetAmount : corpusAmount,
+      existing_investment: isToggleYes,
+      is_inflation_adjusted: isCheckBox,
+      investment_for: 'Self',
+    };
+    try {
+      const response = await Service(get, api, params, token);
+      console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
+      if (response.status_code == 200) {
+        setCalculateModalStatus(true);
+        setTimeout(() => {
+          setCalculateModalStatus(false);
+          navigation.navigate('goal-investment-detail', { goal_data: response?.data });
+        }, 2000);
+      } else {
+        Toast.show({ type: 'failure', text1: response.message });
+      }
+      setApiLoading(false);
+    } catch (err) {
+      console.log('Something went wrong while fetching data', err);
+      setApiLoading(false);
+    }
+  }
 
   return (
     <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorDark]} edges={['top']}>
@@ -478,7 +554,7 @@ const Retirement: React.FC<RetirementProps> = (props: RetirementProps) => {
                             Styles.colorBlack,
                           ]}
                         >
-                          ₹{_formatAmount(3100000)}
+                          ₹{_formatAmount(isCheckBox ? targetAmount : corpusAmount)}
                         </Text>{' '}
                         after {retirementAge} {retirementAge > 1 ? 'years' : 'year'}
                       </Text>
@@ -524,8 +600,8 @@ const Retirement: React.FC<RetirementProps> = (props: RetirementProps) => {
               <PrimaryButton
                 label="See my investment plan"
                 type={1}
-                isDisabled={false}
-                loading={false}
+                isDisabled={apiLoading}
+                loading={apiLoading}
                 card={false}
                 onPress={_handleContinue}
               />

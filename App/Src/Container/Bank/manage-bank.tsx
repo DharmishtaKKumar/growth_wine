@@ -137,11 +137,11 @@ const ManageBank: React.FC = () => {
                     <TouchableOpacity
                       activeOpacity={0.8}
                       style={[Styles.rowSpaceCenter]}
-                      onPress={() => _handleBankDetail(item.id)}
+                      onPress={() => _handleBankDetail(item?.id)}
                     >
                       <View style={[Styles.rowCenter]}>
                         <Image
-                          source={{ uri: item.image }}
+                          source={{ uri: item?.image }}
                           style={[
                             Styles.HeightWidth28,
                             Styles.borderRadius82,
@@ -157,9 +157,9 @@ const ManageBank: React.FC = () => {
                             Styles.marginRight8,
                           ]}
                         >
-                          {item.name}
+                          {item?.name}
                         </Text>
-                        {item.primary && (
+                        {item?.primary && (
                           <View
                             style={[
                               Styles.paddingHorizontal4,

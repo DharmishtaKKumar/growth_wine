@@ -463,7 +463,7 @@ const BankDetail: React.FC<BankRouteProps> = (props: BankRouteProps) => {
                   </Text>
                 </View>
                 <Image
-                  source={{ uri: bankDetail.image }}
+                  source={{ uri: bankDetail?.image }}
                   style={[Styles.HeightWidth28, Styles.borderRadius32]}
                 />
               </View>
@@ -539,7 +539,7 @@ const BankDetail: React.FC<BankRouteProps> = (props: BankRouteProps) => {
                     >
                       {bankDetail?.masked_account_number}
                     </Text>
-                    {bankDetail.primary && (
+                    {bankDetail?.primary && (
                       <View
                         style={[
                           Styles.paddingHorizontal4,
@@ -561,7 +561,7 @@ const BankDetail: React.FC<BankRouteProps> = (props: BankRouteProps) => {
                       </View>
                     )}
                   </View>
-                  {!bankDetail.primary && (
+                  {!bankDetail?.primary && (
                     <TouchableOpacity
                       activeOpacity={0.8}
                       style={[Styles.rowCenter]}
