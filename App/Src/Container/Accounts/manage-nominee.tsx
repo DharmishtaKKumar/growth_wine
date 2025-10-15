@@ -19,6 +19,9 @@ import { scaleWidth } from '../../../Helper/responsive';
 import Icon from '../../../Assets/icon';
 import Images from '../../../Assets/Images';
 import { DeleteModal, SuccessModal } from '../../Component/Modal';
+import { Service } from '../../../Service';
+import { ScreenLoader } from '../../Component/Others';
+import Toast from 'react-native-toast-message';
 
 const NOMINEE_LIST = [
   {
@@ -65,9 +68,12 @@ const ManageNominee: React.FC = () => {
   const [nomineeList, setNomineeList] = useState<any>([]);
   const [deleteModal, setDeleteModal] = useState<boolean>(false);
   const [successModal, setSuccessModal] = useState<boolean>(false);
+  const [screenLoader, setScreenLoader] = useState<boolean>(true);
+  const [selectedNomineeId, setSelectedNomineeId] = useState<number | null>(null);
 
   useEffect(() => {
     setNomineeList(NOMINEE_LIST);
+    _listNominee();
   }, []);
 
   // Function - handle edit nominee
@@ -76,7 +82,10 @@ const ManageNominee: React.FC = () => {
   };
 
   // Function - handle delete nominee
-  const _handleDeleteNominee = () => {};
+  const _handleDeleteNominee = (id: number) => {
+    setSelectedNomineeId(id);
+    setDeleteModal(true);
+  };
 
   // Function - handle add new nominee
   const _handleAddNominee = () => {
@@ -87,12 +96,55 @@ const ManageNominee: React.FC = () => {
   const _confirmDelete = () => {
     setDeleteModal(false);
     setSuccessModal(true);
+    // _deleteNominee();
   };
 
   // Function - handle continue
   const _handleContinue = () => {
     setSuccessModal(false);
   };
+
+  // API Function - list nominee
+  async function _listNominee() {
+    const get = true;
+    const api = 'profile/list-nominee';
+    const token = null;
+    const params = null;
+    try {
+      const response = await Service(get, api, params, token);
+      console.log(api, '==>', JSON.stringify(response));
+      if (response.status_code == 200) {
+        // setNomineeList(response?.data);
+        console.log('data', '==>', JSON.stringify(response?.data));
+      }
+      setScreenLoader(false);
+    } catch (err) {
+      console.log('Something went wrong while fetching data', err);
+      setScreenLoader(false);
+    }
+  }
+
+  // API Function - delete nominee
+  async function _deleteNominee() {
+    const get = false;
+    const api = 'profile/delete-nominee';
+    const token = null;
+    const params = {
+      nominee_id: selectedNomineeId,
+    };
+    try {
+      const response = await Service(get, api, params, token);
+      console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
+      if (response.status_code == 200) {
+        setDeleteModal(false);
+        setSuccessModal(true);
+      } else {
+        Toast.show({ type: 'failure', text1: response?.message });
+      }
+    } catch (err) {
+      console.log('Something went wrong', err);
+    }
+  }
 
   // COMPONENT - Manage nominee Detail card
   const DetailComponent = (props: any) => {
@@ -242,64 +294,70 @@ const ManageNominee: React.FC = () => {
   return (
     <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]} edges={['top']}>
       <Statusbar type={1} />
-      <ScrollView
-        keyboardShouldPersistTaps={'always'}
-        bounces={false}
-        overScrollMode="never"
-        showsVerticalScrollIndicator={false}
-        contentContainerStyle={[Styles.padding16]}
-      >
-        <CustomNavBar navigationEnabled={true} type={1} title="Manage Nominee" />
-        <View style={[Styles.rowCenter]}>
-          <TouchableOpacity activeOpacity={0.7} style={[Styles.marginRight12]}>
-            <Image source={Images.opt_out} style={[Styles.Height20, Styles.Width36]} />
-          </TouchableOpacity>
-          <Text
-            style={[
-              Styles.poppinsRegular,
-              Styles.fontSize16,
-              Styles.lineHeight26,
-              Styles.colorPureBlack,
-            ]}
-          >
-            Opt out nominee
-          </Text>
+      {screenLoader == true ? (
+        <View style={[Styles.flexOne, Styles.center]}>
+          <ScreenLoader type={2} />
         </View>
-        <FlatList
-          data={nomineeList}
-          bounces={false}
+      ) : (
+        <ScrollView
           keyboardShouldPersistTaps={'always'}
+          bounces={false}
           overScrollMode="never"
           showsVerticalScrollIndicator={false}
-          keyExtractor={(item, index) => `key-${index}`}
-          contentContainerStyle={[Styles.marginTop16, Styles.marginBottom8]}
-          renderItem={({ item }) => {
-            return (
-              <View style={[Styles.marginBottom16]}>
-                <DetailComponent
-                  data={item}
-                  onEdit={() => _handleEditNominee(item)}
-                  onDelete={() => _handleDeleteNominee(item.id)}
-                />
-              </View>
-            );
-          }}
-        />
-        <PrimaryButton
-          type={1}
-          loading={false}
-          isDisabled={false}
-          card={false}
-          label="Add new nominee"
-          onPress={_handleAddNominee}
-        />
-      </ScrollView>
+          contentContainerStyle={[Styles.padding16]}
+        >
+          <CustomNavBar navigationEnabled={true} type={1} title="Manage Nominee" />
+          <View style={[Styles.rowCenter]}>
+            <TouchableOpacity activeOpacity={0.7} style={[Styles.marginRight12]}>
+              <Image source={Images.opt_out} style={[Styles.Height20, Styles.Width36]} />
+            </TouchableOpacity>
+            <Text
+              style={[
+                Styles.poppinsRegular,
+                Styles.fontSize16,
+                Styles.lineHeight26,
+                Styles.colorPureBlack,
+              ]}
+            >
+              Opt out nominee
+            </Text>
+          </View>
+          <FlatList
+            data={nomineeList}
+            bounces={false}
+            keyboardShouldPersistTaps={'always'}
+            overScrollMode="never"
+            showsVerticalScrollIndicator={false}
+            keyExtractor={(item, index) => `key-${index}`}
+            contentContainerStyle={[Styles.marginTop16, Styles.marginBottom8]}
+            renderItem={({ item }) => {
+              return (
+                <View style={[Styles.marginBottom16]}>
+                  <DetailComponent
+                    data={item}
+                    onEdit={() => _handleEditNominee(item)}
+                    onDelete={() => _handleDeleteNominee(item.id)}
+                  />
+                </View>
+              );
+            }}
+          />
+          <PrimaryButton
+            type={1}
+            loading={false}
+            isDisabled={false}
+            card={false}
+            label="Add new nominee"
+            onPress={_handleAddNominee}
+          />
+        </ScrollView>
+      )}
 
       {deleteModal && (
         <DeleteModal
           show={deleteModal}
           image={Images.caution_2}
-          message="You’re about to change nominee details. Do you want to proceed?"
+          message="This action will remove the nominee permanently. Do you want to continue?"
           cancelLabel="Cancel"
           label="Proceed"
           onCancel={() => setDeleteModal(false)}

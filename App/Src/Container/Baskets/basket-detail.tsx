@@ -184,11 +184,11 @@ const BasketDetail: React.FC<BasketDetailRouteProps> = (props: BasketDetailRoute
       const response = await Service(get, api, params, token);
       console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
       if (response.status_code == 200) {
+        setBasketComposition(response?.data?.basket_composition);
         if (response?.data?.is_configured == true) {
           setData(response?.data?.user_configured);
         } else {
           setData(response?.data?.admin_configured);
-          setBasketComposition(response?.data?.basket_composition);
         }
       } else {
         console.log('error:::==>', response?.message);
@@ -196,6 +196,7 @@ const BasketDetail: React.FC<BasketDetailRouteProps> = (props: BasketDetailRoute
       setScreenLoader(false);
     } catch (err) {
       console.log('Something went wrong while fetching data', err);
+      setScreenLoader(false);
     }
   }
 

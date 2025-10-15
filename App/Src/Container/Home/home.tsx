@@ -24,7 +24,12 @@ import { Tabs } from '../../Component/Tabs';
 import { Statusbar } from '../../Component/StatusBar';
 import StackCarousel from '../../Component/Plugins/Carousel/stack-carousel';
 import { HomeCard } from '../../Component/Others';
-import { _getGoalDetail, _getKYCStatus, _handleGoalNavigation } from '../../../Helper';
+import {
+  _getGeneralData,
+  _getGoalDetail,
+  _getKYCStatus,
+  _handleGoalNavigation,
+} from '../../../Helper';
 import { Service } from '../../../Service';
 import { CreateGoal } from '../../Component/Modal';
 
@@ -230,6 +235,7 @@ const Home: React.FC = () => {
 
   useEffect(() => {
     _getKYCStatus();
+    _getGeneralData();
     _getHomeDetails();
     _getBanners();
     console.log(homeData);

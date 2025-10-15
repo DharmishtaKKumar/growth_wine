@@ -78,6 +78,26 @@ export async function _getProfile(refresh_token: string): Promise<ApiResponse> {
   }
 }
 
+// Function API - Get general data progress
+export async function _getGeneralData(): Promise<ApiResponse> {
+  try {
+    const get = true;
+    const api = 'general/get';
+    const token = null;
+    const params = null;
+
+    const response: ApiResponse = await Service(get, api, params, token);
+    if (response.status_code === 200) {
+      Store.dispatch({ type: 'GENERAL_DATA', data: response?.data });
+      console.log('GENERAL_DATA ::=>', JSON.stringify(response));
+    }
+    return response;
+  } catch (err) {
+    console.log('Something went wrong while fetching data.', err);
+    return { status_code: 500, message: 'error' };
+  }
+}
+
 // Function - get otp based on type
 export async function _getOTP(data: Record<string, unknown>): Promise<ApiResponse> {
   try {

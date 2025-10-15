@@ -48,7 +48,7 @@ const Reducer = (state = initialState, action: AnyAction): typeof initialState =
         SIGNUP_PROGRESS_DATA: action.data,
       };
     }
-    case 'GENERAL_ITEMS': {
+    case 'GENERAL_DATA': {
       return {
         ...state,
         GENERAL_DATA: action.data,
