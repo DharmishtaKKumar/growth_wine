@@ -304,7 +304,7 @@ const AddAddress: React.FC = () => {
   const [city, setCity] = useState<string>('');
   const [cityId, setCityId] = useState<number | null>(null);
   const [cityError, setCityError] = useState<string>('');
-  const [pinCode, setPinCode] = useState<number | null>(null);
+  const [pinCode, setPinCode] = useState<string | null>(null);
   const [pinCodeError, setPinCodeError] = useState<string>('');
 
   // correspondence address
@@ -324,7 +324,7 @@ const AddAddress: React.FC = () => {
   const [corressCity, setCorressCity] = useState<string>('');
   const [corressCityId, setCorressCityId] = useState<number | null>(null);
   const [corressCityError, setCorressCityError] = useState<string>('');
-  const [corressPinCode, setCorressPinCode] = useState<number | null>(null);
+  const [corressPinCode, setCorressPinCode] = useState<string | null>(null);
   const [corressPinCodeError, setCorressPinCodeError] = useState<string>('');
 
   const [sameAsPermanentAddress, setSameAsPermanentAddress] = useState<boolean>(false);
@@ -492,6 +492,9 @@ const AddAddress: React.FC = () => {
     } else if (!pinCode || pinCode.length === 0) {
       setPinCodeError('Please enter pin code.');
       return false;
+    } else if (!/^[0-9]+$/.test(pinCode)) {
+      setPinCodeError('Pin code should contain only numbers.');
+      return false;
     }
 
     if (!sameAsPermanentAddress) {
@@ -510,8 +513,11 @@ const AddAddress: React.FC = () => {
       } else if (!corressCity || corressCity.length === 0) {
         setCorressCityError('Please enter city.');
         return false;
-      } else if (corressPinCode == null) {
+      } else if (!corressPinCode || corressPinCode.length === 0) {
         setCorressPinCodeError('Please enter pin code.');
+        return false;
+      } else if (!/^[0-9]+$/.test(corressPinCode)) {
+        setCorressPinCodeError('Pin code should contain only numbers.');
         return false;
       }
     }

@@ -30,7 +30,7 @@ import { FlatList } from 'react-native';
 
 type RecommendedBasketProps = {
   onSkip: () => void;
-  onViewBasket: () => void;
+  onViewBasket: (id: number) => void;
   basketData: any;
 };
 
@@ -45,8 +45,8 @@ const RecommendedBasketCard: React.FC<RecommendedBasketProps> = (props: Recommen
   const _handleSkip = () => {
     props.onSkip();
   };
-  const _handleViewBasket = () => {
-    props.onViewBasket();
+  const _handleViewBasket = (id: number) => {
+    props.onViewBasket(id);
   };
 
   return (
@@ -153,7 +153,7 @@ const RecommendedBasketCard: React.FC<RecommendedBasketProps> = (props: Recommen
                 flagColor={item.flag_color} // pending
                 flagShadow={item.flag_shadow_color} // pending
                 flagTextColor={item.flag_text_color} // pending
-                onPress={_handleViewBasket}
+                onPress={() => _handleViewBasket(item.basket_id)}
               />
             </View>
           );

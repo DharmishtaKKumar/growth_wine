@@ -31,7 +31,8 @@ import {
   _handleGoalNavigation,
 } from '../../../Helper';
 import { Service } from '../../../Service';
-import { CreateGoal } from '../../Component/Modal';
+import { CreateGoal, ResumeKycModal } from '../../Component/Modal';
+// import { PrimaryButton } from '../../Component/Button';
 
 // const DASHBOARD = {
 //   current_amount: 100000,
@@ -232,6 +233,7 @@ const Home: React.FC = () => {
   const [goalId, setGoalId] = useState<number>(0);
   const [showCustomModal, setShowCustomModal] = useState<boolean>(false);
   const [customGoalName, setCustomGoalName] = useState<string>('');
+  const [showKycModal, setShowKycModal] = useState<boolean>(false);
 
   useEffect(() => {
     _getKYCStatus();
@@ -320,7 +322,12 @@ const Home: React.FC = () => {
   };
   // Function - handle import/kyc status
   const _handleKycStatus = () => {
+    // if (homeData?.customer_data?.kyc_status_id == 0) {
     navigation.navigate('complete-kyc');
+    // } else {
+    //   setShowKycModal(true)
+    // }
+    // setShowKycModal(true);
   };
 
   // API - get goal detail for custom goal
@@ -421,6 +428,8 @@ const Home: React.FC = () => {
             images={homeData?.amc_images}
             onOpenDrawer={_handleDrawer}
           />
+
+          {/* <PrimaryButton type={1} onPress={_handleKycStatus} /> */}
 
           <View style={[Styles.marginTop4]}>
             <CarouselComponent height={scaleWidth(130)}>
@@ -734,6 +743,13 @@ const Home: React.FC = () => {
           onChangeName={(val: string) => setCustomGoalName(val)}
           onClose={_handleClose}
           onContinue={_handleContinue}
+        />
+      )}
+      {showKycModal && (
+        <ResumeKycModal
+          show={showKycModal}
+          step={homeData?.customer_data?.kyc_status_id}
+          onClose={() => setShowKycModal(false)}
         />
       )}
     </SafeAreaView>

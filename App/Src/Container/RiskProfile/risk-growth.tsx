@@ -11,10 +11,11 @@ import { Statusbar } from '../../Component/StatusBar';
 import { RecommendedBasket } from '../../Component/Modal';
 import Images from '../../../Assets/Images';
 import { AuthContext } from '../../../Navigator/router';
-import { RouteProp, useNavigation } from '@react-navigation/native';
+import { CommonActions, RouteProp, useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
 import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
+import { Store } from '../../../Store';
 
 // Define the parameter types for each screen in the stack
 type RootStackParamList = {
@@ -108,18 +109,32 @@ const RiskGrowth: React.FC<RiskGrowthProps> = (props: RiskGrowthProps) => {
       });
     }
   };
-  const _handleViewBasket = () => {
+
+  //Function handle view basket
+  const _handleViewBasket = (basketId: number) => {
     setShowContent(false);
-    if (type == 1) {
+
+    if (type === 1) {
+      Store.dispatch({
+        type: 'SET_BASKET_NAV_INTENT',
+        payload: { basketId },
+      });
       signIn();
     } else {
-      navigation.navigate('DrawerScreen', {
-        screen: 'Tabs',
-        params: { screen: 'basket-list' },
-      });
+      navigation.dispatch(
+        CommonActions.navigate({
+          name: 'DrawerScreen',
+          params: {
+            screen: 'Tabs',
+            params: {
+              screen: 'basket-detail',
+              params: { basketId },
+            },
+          },
+        }),
+      );
     }
   };
-
   // Function - go back
   const _handleBack = () => {
     setShowContent(false);

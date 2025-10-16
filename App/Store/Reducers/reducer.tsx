@@ -25,6 +25,10 @@ const initialState = {
   },
   NOTIFICATION_COUNT: null,
   FUND_FILTER_DATA: null,
+  BASKET_NAV_INTENT: {
+    navigate: false,
+    basketId: null,
+  },
 };
 
 // reducers
@@ -48,6 +52,26 @@ const Reducer = (state = initialState, action: AnyAction): typeof initialState =
         SIGNUP_PROGRESS_DATA: action.data,
       };
     }
+    case 'SET_BASKET_NAV_INTENT': {
+      return {
+        ...state,
+        BASKET_NAV_INTENT: {
+          navigate: true,
+          basketId: action.payload.basketId,
+        },
+      };
+    }
+
+    case 'CLEAR_BASKET_NAV_INTENT': {
+      return {
+        ...state,
+        BASKET_NAV_INTENT: {
+          navigate: false,
+          basketId: null,
+        },
+      };
+    }
+
     case 'GENERAL_DATA': {
       return {
         ...state,

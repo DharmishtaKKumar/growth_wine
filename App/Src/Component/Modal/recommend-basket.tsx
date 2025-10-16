@@ -21,7 +21,7 @@ type RecommendedBasketModal = {
   type: number;
   basketData: any;
   onSkip: () => void;
-  onView: () => void;
+  onView: (id: number) => void;
   onRetake: () => void;
   onPressBack: () => void;
 };
@@ -61,7 +61,7 @@ const RecommendedBasket: React.FC<RecommendedBasketModal> = (props: RecommendedB
             <RecommendedBasketCard
               basketData={props.basketData}
               onSkip={() => props.onSkip()}
-              onViewBasket={() => props.onView()}
+              onViewBasket={(id: number) => props.onView(id)}
             />
           </View>
         ) : (

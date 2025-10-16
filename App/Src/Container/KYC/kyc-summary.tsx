@@ -4,8 +4,8 @@
  * Integrations :NIL
  * Version : v1.1
  */
-import React, { useEffect, useState } from 'react';
-import { View, Text, ScrollView, Image, TouchableOpacity } from 'react-native';
+import React, { useEffect, useRef, useState } from 'react';
+import { View, Text, ScrollView, Image, TouchableOpacity, BackHandler } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { RouteProp, useNavigation } from '@react-navigation/native';
@@ -13,7 +13,6 @@ import { RouteProp, useNavigation } from '@react-navigation/native';
 // manual import
 import { COLORS, Styles } from '../../../Theme';
 import { Statusbar } from '../../Component/StatusBar';
-import { CustomNavBar } from '../../Component/Header';
 import { PrimaryButton } from '../../Component/Button';
 import Images from '../../../Assets/Images';
 import Icon from '../../../Assets/icon';
@@ -41,6 +40,8 @@ const KycSummary: React.FC<KycSummaryRouteProps> = (props: KycSummaryRouteProps)
   // useNavigation variable
   const navigation = useNavigation<NavigationType>();
 
+  const backTimeout = useRef(null);
+
   // useState variables
   const [step, setStep] = useState<number>(1);
 
@@ -49,6 +50,25 @@ const KycSummary: React.FC<KycSummaryRouteProps> = (props: KycSummaryRouteProps)
       setStep(props.route.params?.step);
     }
   }, [props.route.params?.step]);
+
+  // back button press
+  useEffect(() => {
+    const backHandler = BackHandler.addEventListener('hardwareBackPress', _handleBack);
+    return () => backHandler.remove();
+  }, []);
+
+  // Function - handle back
+  const _handleBack = () => {
+    if (backTimeout.current) {
+      clearTimeout(backTimeout.current);
+    }
+
+    backTimeout.current = setTimeout(() => {
+      navigation.replace('DrawerScreen');
+      backTimeout.current = null;
+    }, 1000);
+    return true;
+  };
 
   // Function - handle proceed
   const _handleProceed = () => {
@@ -85,7 +105,17 @@ const KycSummary: React.FC<KycSummaryRouteProps> = (props: KycSummaryRouteProps)
         showsVerticalScrollIndicator={false}
         contentContainerStyle={[Styles.padding16]}
       >
-        <CustomNavBar navigationEnabled={true} type={1} />
+        <View style={[Styles.marginRight16]}>
+          <TouchableOpacity
+            activeOpacity={0.8}
+            onPress={_handleBack}
+            hitSlop={{ top: 10, left: 10, right: 10, bottom: 10 }}
+            style={[]}
+          >
+            <Icon name={'back-arrow'} size={scaleWidth(20)} color={COLORS.PURE_BLACK} />
+          </TouchableOpacity>
+        </View>
+        {/* <CustomNavBar navigationEnabled={true} type={1} /> */}
 
         <View style={[Styles.marginTop24, Styles.alignItemsCenter, Styles.marginBottom12]}>
           <Image source={Images.assurance} style={[Styles.HeightWidth64, Styles.marginBottom16]} />

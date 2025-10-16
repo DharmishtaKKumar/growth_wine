@@ -62,15 +62,16 @@ export default function DrawerContent({ navigation }: DrawerContentProps): React
     navigation.closeDrawer();
     if (screen != null) {
       if (screen === 'retake-risk') {
-        navigation.navigate(screen, { data: PROFILE_DATA?.risk_score });
+        navigation.navigate(screen);
       } else if (screen === 'start-your-risk') {
-        navigation.navigate(screen, { type: 2 });
+        navigation.navigate(screen, { type: 1 });
       } else if (screen === 'logout') {
         _handlelogout();
       } else {
         navigation.navigate(screen);
       }
     }
+    navigation.closeDrawer();
   };
 
   // Define drawer item props object type

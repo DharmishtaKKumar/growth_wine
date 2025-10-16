@@ -10,10 +10,11 @@ import { AnimatedPyramidBarGraph } from '../../Component/ProgressBar';
 import { Statusbar } from '../../Component/StatusBar';
 import { RecommendedBasket } from '../../Component/Modal';
 import Images from '../../../Assets/Images';
-import { RouteProp, useNavigation } from '@react-navigation/native';
+import { useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { scaleWidth } from '../../../Helper/responsive';
 import Icon from '../../../Assets/icon';
+import { useSelector } from 'react-redux';
 
 // Define the parameter types for each screen in the stack
 type RootStackParamList = {
@@ -23,17 +24,9 @@ type RootStackParamList = {
 // Define the navigation prop type
 type NavigationType = StackNavigationProp<RootStackParamList>;
 
-// Define the type for navigation props
-type RetakeRiskProp = RouteProp<any, any>; // Adjust according to your navigation setup
-
-// Define the type for component props
-type RetakeRiskProps = {
-  route: RetakeRiskProp;
-};
-
-const RetakeRisk: React.FC<RetakeRiskProps> = (props: RetakeRiskProps) => {
+const RetakeRisk: React.FC = () => {
   const navigation = useNavigation<NavigationType>();
-
+  const PROFILE_DATA = useSelector((state: any) => state.Reducer.USER_DATA);
   const [selectedValue, setSelectedValue] = useState<number | null>(null);
   const [showContent, setShowContent] = useState(false);
   const [content, setContent] = useState<any>({});
@@ -41,11 +34,11 @@ const RetakeRisk: React.FC<RetakeRiskProps> = (props: RetakeRiskProps) => {
   const opacity = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
-    if (props.route.params?.data) {
-      setContent(props.route.params?.data);
-      console.log('props.route.params?.data', props.route.params?.data);
+    if (PROFILE_DATA?.risk_score) {
+      setContent(PROFILE_DATA?.risk_score);
+      console.log(' PROFILE_DATA?.risk_score', PROFILE_DATA?.risk_score);
     }
-  }, [props.route.params?.data]);
+  }, [PROFILE_DATA?.risk_score]);
 
   useEffect(() => {
     setSelectedValue(4);

@@ -7,7 +7,7 @@
  */
 
 import React from 'react';
-import { View, Text, Image, TouchableOpacity } from 'react-native';
+import { View, Text, Image } from 'react-native';
 
 //manual import
 import { Styles } from '../../../Theme';
@@ -25,18 +25,11 @@ type BlogCardProps = {
   user_image: string;
   blog_image: string;
   content: string;
-  onPress: () => void;
 };
 
 const BlogCard: React.FC<BlogCardProps> = (props: BlogCardProps) => {
-  //Function to handle the select card
-  const _handlePress = (id: number) => {
-    props.onPress(id);
-  };
-
   return (
-    <TouchableOpacity
-      activeOpacity={0.6}
+    <View
       style={[
         Styles.paddingVertical10,
         Styles.paddingHorizontal8,
@@ -48,12 +41,11 @@ const BlogCard: React.FC<BlogCardProps> = (props: BlogCardProps) => {
         ],
         Styles.marginBottom8,
       ]}
-      onPress={() => _handlePress(props.id)}
     >
       <View style={[Styles.row]}>
         <Image
-          source={props.blog_image}
-          style={[Styles.Height80, Styles.Width80, Styles.borderRadius8]}
+          source={{ uri: props.blog_image }}
+          style={[Styles.Height80, Styles.Width80, Styles.borderRadius8, Styles.resizeModeContain]}
         />
 
         <View style={[Styles.flexOne, Styles.marginLeft8]}>
@@ -77,8 +69,15 @@ const BlogCard: React.FC<BlogCardProps> = (props: BlogCardProps) => {
             <>
               <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginVertical8]}>
                 <Image
-                  source={props.user_image}
-                  style={[Styles.Height14, Styles.Width14, Styles.marginRight2]}
+                  source={{ uri: props.user_image }}
+                  style={[
+                    Styles.Height14,
+                    Styles.Width14,
+                    Styles.marginRight2,
+                    Styles.borderRadius32,
+                    Styles.borderRadius32,
+                    Styles.resizeModeContain,
+                  ]}
                 />
                 <Text
                   style={[
@@ -139,8 +138,14 @@ const BlogCard: React.FC<BlogCardProps> = (props: BlogCardProps) => {
 
               <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginVertical8]}>
                 <Image
-                  source={props.user_image}
-                  style={[Styles.Height14, Styles.Width14, Styles.marginRight2]}
+                  source={{ uri: props.user_image }}
+                  style={[
+                    Styles.Height14,
+                    Styles.Width14,
+                    Styles.marginRight2,
+                    Styles.resizeModeContain,
+                    Styles.borderRadius32,
+                  ]}
                 />
                 <Text
                   style={[
@@ -176,7 +181,7 @@ const BlogCard: React.FC<BlogCardProps> = (props: BlogCardProps) => {
           )}
         </View>
       </View>
-    </TouchableOpacity>
+    </View>
   );
 };
 export default BlogCard;

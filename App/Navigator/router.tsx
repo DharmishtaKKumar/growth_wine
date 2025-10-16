@@ -13,7 +13,7 @@ import Toast, { BaseToast, ToastProps } from 'react-native-toast-message';
 import { GoogleSignin } from '@react-native-google-signin/google-signin';
 
 // navigation import
-import { NavigationContainer } from '@react-navigation/native';
+import { NavigationContainer, useNavigation } from '@react-navigation/native';
 import { createStackNavigator, TransitionPresets } from '@react-navigation/stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createDrawerNavigator } from '@react-navigation/drawer';
@@ -111,7 +111,7 @@ import { OrderDetail, OrderList } from '../Src/Container/Orders';
 import { View } from 'react-native';
 import Icon from '../Assets/icon';
 
-import { Provider as ReduxProvider } from 'react-redux';
+import { Provider as ReduxProvider, useSelector } from 'react-redux';
 import { Store } from '../Store';
 
 // screen import
@@ -247,31 +247,52 @@ export const toastConfig: Record<string, (props: ToastProps) => JSX.Element> = {
     />
   ),
 };
+function DrawerIntentHandler() {
+  const navigation = useNavigation();
+
+  // Replace 'Reducer' and 'BASKET_NAV_INTENT' with your actual reducer/state key
+  const basketIntent = useSelector((state: any) => state.Reducer.BASKET_NAV_INTENT);
+
+  useEffect(() => {
+    if (basketIntent?.basketId) {
+      // Navigate to basket-detail with basketId
+      navigation.navigate('basket-detail', { basketId: basketIntent.basketId });
+
+      // Clear intent after navigation
+      Store.dispatch({ type: 'CLEAR_BASKET_NAV_INTENT' });
+    }
+  }, [basketIntent]);
+
+  return null; // just a listener
+}
 
 //INLINE COMPONENT - drawer component
 function DrawerScreen() {
   return (
-    <Drawer.Navigator
-      drawerPosition="right"
-      drawerType="front"
-      drawerContent={(props) => <DrawerContent {...props} />}
-      screenOptions={{
-        drawerStyle: {
-          width: scaleWidth(360),
-          overflow: 'hidden',
-        },
-        headerShown: false, // hide drawer header if needed
-      }}
-    >
-      <Drawer.Screen
-        name="Tabs"
-        component={Tabs}
-        options={{
-          headerShown: false,
-          ...TransitionPresets.SlideFromLeftIOS,
+    <>
+      <DrawerIntentHandler />
+      <Drawer.Navigator
+        drawerPosition="right"
+        drawerType="front"
+        drawerContent={(props) => <DrawerContent {...props} />}
+        screenOptions={{
+          drawerStyle: {
+            width: scaleWidth(360),
+            overflow: 'hidden',
+          },
+          headerShown: false, // hide drawer header if needed
         }}
-      />
-    </Drawer.Navigator>
+      >
+        <Drawer.Screen
+          name="Tabs"
+          component={Tabs}
+          options={{
+            headerShown: false,
+            ...TransitionPresets.SlideFromLeftIOS,
+          }}
+        />
+      </Drawer.Navigator>
+    </>
   );
 }
 
