@@ -31,6 +31,8 @@ import CreateGoal from './create-goal';
 import OrderFilter from './order-filter';
 import AccountStatus from './account-status';
 import ResumeKycModal from './resume-kyc';
+import ImageSelector from './image-selector';
+import ImagePreviewModal from './image-preview';
 
 export {
   CountryModal,
@@ -58,4 +60,6 @@ export {
   OrderFilter,
   AccountStatus,
   ResumeKycModal,
+  ImageSelector,
+  ImagePreviewModal,
 };

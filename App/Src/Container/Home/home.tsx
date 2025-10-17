@@ -32,7 +32,6 @@ import {
 } from '../../../Helper';
 import { Service } from '../../../Service';
 import { CreateGoal, ResumeKycModal } from '../../Component/Modal';
-// import { PrimaryButton } from '../../Component/Button';
 
 // const DASHBOARD = {
 //   current_amount: 100000,
@@ -322,12 +321,11 @@ const Home: React.FC = () => {
   };
   // Function - handle import/kyc status
   const _handleKycStatus = () => {
-    // if (homeData?.customer_data?.kyc_status_id == 0) {
-    navigation.navigate('complete-kyc');
-    // } else {
-    //   setShowKycModal(true)
-    // }
-    // setShowKycModal(true);
+    if (homeData?.customer_data?.kyc_status_id == 0) {
+      navigation.navigate('complete-kyc');
+    } else {
+      setShowKycModal(true);
+    }
   };
 
   // API - get goal detail for custom goal
@@ -428,8 +426,6 @@ const Home: React.FC = () => {
             images={homeData?.amc_images}
             onOpenDrawer={_handleDrawer}
           />
-
-          {/* <PrimaryButton type={1} onPress={_handleKycStatus} /> */}
 
           <View style={[Styles.marginTop4]}>
             <CarouselComponent height={scaleWidth(130)}>

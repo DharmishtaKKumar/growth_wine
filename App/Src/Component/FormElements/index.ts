@@ -15,6 +15,7 @@ import CustomTextInput from './text-input';
 import CustomDatePicker from './date-picker';
 import CustomDropDown from './drop-down';
 import RadioGroup from './radio-group';
+import FileSelector from './file-selector';
 
 export {
   PhoneInput,
@@ -26,4 +27,5 @@ export {
   CustomDropDown,
   RadioGroup,
   OtpInput,
+  FileSelector,
 };

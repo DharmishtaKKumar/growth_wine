@@ -6,8 +6,8 @@
  *   Version : v1.1
  */
 
-import React, { useEffect } from 'react';
-import { View, Text, TouchableOpacity } from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { View, Text, TouchableOpacity, Image } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 // manual imports
@@ -23,6 +23,11 @@ import COLOUR from '../../../Theme/colors';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { useNavigation } from '@react-navigation/native';
 import { useSelector } from 'react-redux';
+import Toast from 'react-native-toast-message';
+import { launchCamera, launchImageLibrary } from 'react-native-image-picker';
+import { ImageSelector } from '../../Component/Modal';
+import { Service } from '../../../Service';
+import { ScreenLoader } from '../../Component/Others';
 
 // Define the parameter types for each screen in the stack
 type RootStackParamList = {
@@ -35,31 +40,115 @@ const Profile: React.FC = () => {
   // useSelector variable
   const PROFILE_DATA = useSelector((state: any) => state.Reducer.USER_DATA);
 
+  const navigation = useNavigation<NavigationType>();
+
+  // useState variables
+  const [profileData, setProfileData] = useState<any>({});
+  // const [previewImage, setPreviewImage] = useState<string>();
+  // const [showImagePreview, setShowImagePreview] = useState<boolean>(false);
+  // const [fileName, setFileName] = useState<string>('');
+  const [fileLoading, setFileLoading] = useState<boolean>(false);
+  // const [error, setError] = useState<string>('');
+  const [selectorModalVisible, setSelectorModalVisible] = useState<boolean>(false);
+
   useEffect(() => {
     console.log('PROFILE_DATA:::', JSON.stringify(PROFILE_DATA));
+    setProfileData(PROFILE_DATA);
   }, [PROFILE_DATA]);
 
-  // useNavigation variable
-  const navigation = useNavigation<NavigationType>();
-  // Function - handling closing the drawer
-  const _goBack = () => {
-    navigation.goBack();
-  };
-
-  //Function to edit the photo
-  const _handlePhotoEdit = () => {
-    console.log('photo');
-  };
+  const _goBack = () => navigation.goBack();
 
   // Function - handling navigation
   const _handleAddEmail = () => {
     console.log('add email');
   };
 
-  //Function to handle the edit button
-  const _handleEditButton = (id: number) => {
-    navigation.navigate('update-address', { type: id });
-  };
+  // handle image selector open
+  function _handlePhotoEdit() {
+    setSelectorModalVisible(true);
+  }
+
+  // handle image modal close
+  function _handleCloseImageSelector() {
+    setSelectorModalVisible(false);
+    // setFileName('');
+  }
+
+  // handle image select action (camera or gallery)
+  function _handleImageSelect(id: number) {
+    setSelectorModalVisible(false);
+    if (id === 1) {
+      _handleCamera();
+    } else {
+      _handleFileSelection();
+    }
+  }
+
+  // handle camera capture
+  async function _handleCamera() {
+    const options = {
+      saveToPhotos: true,
+      mediaType: 'photo',
+      includeBase64: false,
+    };
+
+    try {
+      const document = await launchCamera(options);
+      if (!document || document.didCancel || !document.assets?.length) return;
+
+      const asset = document.assets[0];
+      if (asset.fileSize && asset.fileSize > 5000000) {
+        Toast.show({ type: 'failure', text1: 'Image should not be greater than 5MB' });
+        return;
+      }
+
+      const file = {
+        name: asset.fileName ?? 'photo.jpg',
+        uri: asset.uri ?? '',
+        type: asset.type ?? 'image/jpeg',
+      };
+
+      setFileLoading(true);
+      await _uploadProfileImage(file);
+    } catch (error) {
+      console.log('Camera error:', error);
+      Toast.show({ type: 'failure', text1: 'Failed to open camera' });
+    }
+  }
+
+  // handle file selection (gallery)
+  async function _handleFileSelection() {
+    const options = {
+      mediaType: 'photo',
+      includeBase64: false,
+    };
+
+    try {
+      const document = await launchImageLibrary(options);
+      if (!document || document.didCancel || !document.assets?.length) return;
+
+      const asset = document.assets[0];
+      if (asset.fileSize && asset.fileSize > 5000000) {
+        Toast.show({ type: 'failure', text1: 'Image should not be greater than 5MB' });
+        return;
+      }
+
+      const file = {
+        name: asset.fileName ?? 'photo.jpg',
+        uri: asset.uri ?? '',
+        type: asset.type ?? 'image/jpeg',
+      };
+
+      setFileLoading(true);
+      await _uploadProfileImage(file);
+    } catch (error) {
+      console.log('File picker error:', error);
+      Toast.show({ type: 'failure', text1: 'Failed to select image' });
+    }
+  }
+
+  // handle navigation
+  const _handleEditButton = (id: number) => navigation.navigate('update-address', { type: id });
 
   // Define drawer item props object type
   type ProfileItemProps = {
@@ -151,6 +240,49 @@ const Profile: React.FC = () => {
     );
   };
 
+  // API - get profile
+  async function _getProfile() {
+    const get = true;
+    const api = 'profile/get';
+    const token = null;
+    const params = null;
+    try {
+      const response = await Service(get, api, params, token);
+      console.log('profile updated::', JSON.stringify(response));
+      if (response.status_code == 200) {
+        setProfileData(response.data);
+      }
+    } catch (err) {
+      console.log('Something went wrong', err);
+    }
+  }
+  // API Function - upload image
+  const _uploadProfileImage = async () => {
+    setFileLoading(true);
+    const dummyImageUrl = 'https://growthvine-dev.s3.amazonaws.com/sample-profile.jpg';
+    const api = 'profile/update-image';
+    const isGet = false;
+    const token = null;
+    const params = {
+      image_url: dummyImageUrl,
+    };
+
+    try {
+      const response = await Service(isGet, api, params, token);
+      console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
+      if (response.status_code === 200) {
+        Toast.show({ type: 'success', text1: 'Profile image updated successfully' });
+        _getProfile();
+      } else {
+        Toast.show({ type: 'failure', text1: response?.message });
+      }
+      setFileLoading(false);
+    } catch (error) {
+      console.log('Upload error |', error);
+      setFileLoading(false);
+    }
+  };
+
   return (
     <SafeAreaView style={[Styles.flexGrowOne, { backgroundColor: '#0F0F0F' }]} edges={['top']}>
       <ScrollView
@@ -160,6 +292,8 @@ const Profile: React.FC = () => {
         overScrollMode="never"
         showsVerticalScrollIndicator={false}
       >
+        {/* status bar */}
+        <Statusbar type={3} />
         <LinearGradient
           colors={['#0F0F0F', '#251641', '#572FA4']}
           start={{ x: 0.5, y: 0 }}
@@ -179,9 +313,6 @@ const Profile: React.FC = () => {
               { overflow: 'hidden' },
             ]}
           >
-            {/* status bar */}
-            <Statusbar type={2} />
-
             {/* navigation bar */}
             <View
               style={[
@@ -222,27 +353,52 @@ const Profile: React.FC = () => {
                 Styles.paddingHorizontal16,
               ]}
             >
-              <View
-                style={[
-                  Styles.center,
-                  Styles.HeightWidth56,
-                  Styles.backgroundColorMagicMint,
-                  Styles.borderRadius48,
-                  Styles.marginRight24,
-                ]}
-              >
-                <Text
+              {PROFILE_DATA?.profile_image ? (
+                <View
                   style={[
-                    Styles.fontSize32,
-                    Styles.lineHeight30,
-                    Styles.poppinsBold,
-                    Styles.colorLightBlack,
-                    Styles.textAlignCenter,
+                    Styles.center,
+                    Styles.HeightWidth56,
+                    Styles.backgroundColorMagicMint,
+                    Styles.borderRadius48,
+                    Styles.marginRight24,
                   ]}
                 >
-                  {PROFILE_DATA?.short_name}
-                </Text>
-              </View>
+                  {fileLoading == true ? (
+                    <ScreenLoader type={2} />
+                  ) : (
+                    <Image
+                      source={PROFILE_DATA?.profile_image}
+                      style={[Styles.borderRadius48, Styles.HeightWidth56]}
+                    />
+                  )}
+                </View>
+              ) : (
+                <View
+                  style={[
+                    Styles.center,
+                    Styles.HeightWidth56,
+                    Styles.backgroundColorMagicMint,
+                    Styles.borderRadius48,
+                    Styles.marginRight24,
+                  ]}
+                >
+                  {fileLoading == true ? (
+                    <ScreenLoader type={2} />
+                  ) : (
+                    <Text
+                      style={[
+                        Styles.fontSize32,
+                        Styles.lineHeight30,
+                        Styles.poppinsBold,
+                        Styles.colorLightBlack,
+                        Styles.textAlignCenter,
+                      ]}
+                    >
+                      {PROFILE_DATA?.short_name}
+                    </Text>
+                  )}
+                </View>
+              )}
             </View>
             <TouchableOpacity
               activeOpacity={0.8}
@@ -272,27 +428,55 @@ const Profile: React.FC = () => {
         </LinearGradient>
 
         <View style={[Styles.marginBottom24]}>
-          <ProfileDetails title={'Full name'} data={PROFILE_DATA?.name} />
-          <ProfileDetails title={'Date of birth'} data={'12-05-1999'} />
-          <ProfileDetails title={'Mobile number'} data={PROFILE_DATA?.phone?.phone_number} />
-          <ProfileDetails title={'Email'} data={PROFILE_DATA?.email} email={true} />
-          <ProfileDetails title={'PAN'} data={'XXXXXX545A'} />
-          <ProfileDetails title={'Gender'} data={'Male'} />
+          <ProfileDetails title={'Full name'} data={profileData?.name ? profileData?.name : '-'} />
+          <ProfileDetails
+            title={'Date of birth'}
+            data={profileData?.formated_dob ? profileData?.formated_dob : '-'}
+          />
+          <ProfileDetails
+            title={'Mobile number'}
+            data={profileData?.phone?.phone_number ? profileData?.phone?.phone_number : '-'}
+          />
+          <ProfileDetails
+            title={'Email'}
+            data={profileData?.email ? profileData?.email : '-'}
+            email={true}
+          />
+          <ProfileDetails
+            title={'PAN'}
+            data={profileData?.masked_pan ? profileData?.masked_pan : '-'}
+          />
+          <ProfileDetails title={'Gender'} data={profileData?.gender ? profileData?.gender : '-'} />
           <ProfileDetails
             title={'Permanent address'}
-            data={'123, Maple Residency, Sector 5, HSR Layout, Bangalore, Karnataka –560102,India'}
+            data={profileData?.permanent_address ? profileData?.permanent_address : '-'}
             edit={true}
             onEdit={() => _handleEditButton(1)}
           />
           <ProfileDetails
             title={'Communication address'}
-            data={'123, Maple Residency, Sector 5, HSR Layout, Bangalore, Karnataka –560102,India'}
+            data={profileData?.communication_address ? profileData?.communication_address : '-'}
             edit={true}
             onEdit={() => _handleEditButton(2)}
           />
-          <ProfileDetails title={'Marital status'} data={'Married'} />
+          <ProfileDetails
+            title={'Marital status'}
+            data={profileData?.marital_status ? profileData?.marital_status : '-'}
+          />
         </View>
       </ScrollView>
+      {/* image preview modal */}
+      {/* {showImagePreview && (
+        <ImagePreviewModal show={showImagePreview} image={previewImage} onClose={_handleOnClose} />
+      )} */}
+      {/* image selector modal */}
+      {selectorModalVisible && (
+        <ImageSelector
+          show={selectorModalVisible}
+          onSelect={_handleImageSelect}
+          onClose={_handleCloseImageSelector}
+        />
+      )}
     </SafeAreaView>
   );
 };
