@@ -331,7 +331,7 @@ const Blogs: React.FC = () => {
                         id={item.blog_id}
                         name={item.author}
                         date={item.published_on}
-                        content={item.content}
+                        content={item.title}
                         image={item.image}
                         authorImage={item?.author_image}
                         recommended={item.recommended}
@@ -421,7 +421,7 @@ const Blogs: React.FC = () => {
                         user_name={item.author}
                         user_image={item.author_image}
                         blog_image={item.image}
-                        content={item.content}
+                        content={item.title}
                       />
                     </TouchableOpacity>
                   );

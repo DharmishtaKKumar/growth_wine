@@ -302,7 +302,7 @@ const BlogDetail: React.FC<BlogDetailRouteProps> = (props: BlogDetailRouteProps)
                         Styles.poppinsSemiBold,
                       ]}
                     >
-                      {blogData?.content}
+                      {blogData?.title}
                     </Text>
                   </View>
                   <View style={[Styles.row, Styles.alignItemsCenter]}>
@@ -584,7 +584,7 @@ const BlogDetail: React.FC<BlogDetailRouteProps> = (props: BlogDetailRouteProps)
                         user_name={item?.author}
                         user_image={item?.author_image}
                         blog_image={item.image}
-                        content={item.content}
+                        content={item.title}
                       />
                     </TouchableOpacity>
                   );

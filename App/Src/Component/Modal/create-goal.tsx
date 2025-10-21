@@ -9,6 +9,8 @@ import React, { useEffect, useRef, useState } from 'react';
 import { View, Text, Modal, TextInput, Keyboard, TouchableOpacity } from 'react-native';
 import { COLORS, Styles } from '../../../Theme';
 import { PrimaryButton } from '../Button';
+import Icon from '../../../Assets/icon';
+import { scaleWidth } from '../../../Helper/responsive';
 // Define the type of data object
 type CreateGoalProps = {
   show: boolean;
@@ -102,16 +104,26 @@ const CreateGoal: React.FC<CreateGoalProps> = (props: CreateGoalProps) => {
             Styles.backgroundColorWhite,
           ]}
         >
-          <Text
-            style={[
-              Styles.poppinsSemiBold,
-              Styles.fontSize14,
-              Styles.lineHeight28,
-              Styles.colorBlack,
-            ]}
-          >
-            Create Custom Goal
-          </Text>
+          <View style={[Styles.rowSpaceCenter]}>
+            <Text
+              style={[
+                Styles.poppinsSemiBold,
+                Styles.fontSize14,
+                Styles.lineHeight28,
+                Styles.colorBlack,
+              ]}
+            >
+              Create Custom Goal
+            </Text>
+            <TouchableOpacity
+              activeOpacity={0.8}
+              hitSlop={{ right: 10, left: 10, bottom: 10, top: 10 }}
+              onPress={_onClose}
+            >
+              <Icon name="close" size={scaleWidth(14)} color={COLORS.BLACK} />
+            </TouchableOpacity>
+          </View>
+
           <View
             style={[
               Styles.paddingVertical8,

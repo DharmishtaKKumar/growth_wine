@@ -4,7 +4,7 @@
  * Integrations :NIL
  * Version : v1.1
  */
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { View, Text, ScrollView, TouchableOpacity, Dimensions } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { COLORS, Styles } from '../../../Theme';
@@ -14,56 +14,87 @@ import { SearchInput } from '../../Component/FormElements';
 import Accordion from 'react-native-collapsible/Accordion';
 import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
+import { RouteProp } from '@react-navigation/native';
+import { Service } from '../../../Service';
+import { ScreenLoader } from '../../Component/Others';
 
-const POPULAR_FAQ = [
-  {
-    id: 1,
-    question: 'What is Growthvine?',
-    answer:
-      'Growthvine is a smart investing app that helps you grow your wealth by investing in mutual funds. You can set financial goals, explore curated investment baskets, and track your progress—all in one place.',
-  },
-  {
-    id: 2,
-    question: 'Who can use the Growthvine app?',
-    answer:
-      'Growthvine is a smart investing app that helps you grow your wealth by investing in mutual funds. You can set financial goals, explore curated investment baskets, and track your progress—all in one place.',
-  },
-  {
-    id: 3,
-    question: 'Is my money safe with Growthvine?',
-    answer:
-      'Growthvine is a smart investing app that helps you grow your wealth by investing in mutual funds. You can set financial goals, explore curated investment baskets, and track your progress—all in one place.',
-  },
-  {
-    id: 4,
-    question: 'Is there a minimum investment amount?',
-    answer:
-      'Growthvine is a smart investing app that helps you grow your wealth by investing in mutual funds. You can set financial goals, explore curated investment baskets, and track your progress—all in one place.',
-  },
-  {
-    id: 5,
-    question: 'Are there any fees or commissions?',
-    answer:
-      'Growthvine is a smart investing app that helps you grow your wealth by investing in mutual funds. You can set financial goals, explore curated investment baskets, and track your progress—all in one place.',
-  },
-  {
-    id: 6,
-    question: 'How are the baskets created?',
-    answer:
-      'Growthvine is a smart investing app that helps you grow your wealth by investing in mutual funds. You can set financial goals, explore curated investment baskets, and track your progress—all in one place.',
-  },
-];
+// const POPULAR_FAQ = [
+//   {
+//     id: 1,
+//     question: 'What is Growthvine?',
+//     answer:
+//       'Growthvine is a smart investing app that helps you grow your wealth by investing in mutual funds. You can set financial goals, explore curated investment baskets, and track your progress—all in one place.',
+//   },
+//   {
+//     id: 2,
+//     question: 'Who can use the Growthvine app?',
+//     answer:
+//       'Growthvine is a smart investing app that helps you grow your wealth by investing in mutual funds. You can set financial goals, explore curated investment baskets, and track your progress—all in one place.',
+//   },
+//   {
+//     id: 3,
+//     question: 'Is my money safe with Growthvine?',
+//     answer:
+//       'Growthvine is a smart investing app that helps you grow your wealth by investing in mutual funds. You can set financial goals, explore curated investment baskets, and track your progress—all in one place.',
+//   },
+//   {
+//     id: 4,
+//     question: 'Is there a minimum investment amount?',
+//     answer:
+//       'Growthvine is a smart investing app that helps you grow your wealth by investing in mutual funds. You can set financial goals, explore curated investment baskets, and track your progress—all in one place.',
+//   },
+//   {
+//     id: 5,
+//     question: 'Are there any fees or commissions?',
+//     answer:
+//       'Growthvine is a smart investing app that helps you grow your wealth by investing in mutual funds. You can set financial goals, explore curated investment baskets, and track your progress—all in one place.',
+//   },
+//   {
+//     id: 6,
+//     question: 'How are the baskets created?',
+//     answer:
+//       'Growthvine is a smart investing app that helps you grow your wealth by investing in mutual funds. You can set financial goals, explore curated investment baskets, and track your progress—all in one place.',
+//   },
+// ];
 
-const FaqDetail: React.FC = () => {
+// Define the parameter types for each screen in the stack
+type FaqParamList = RouteProp<any, any>;
+
+// Define the type for component props
+type FaqRouteProps = {
+  route: FaqParamList;
+};
+
+const FaqDetail: React.FC<FaqRouteProps> = (props: FaqRouteProps) => {
   // useRef variable
   const scrollRef = useRef<ScrollView>(null);
 
   // useState variables
   const [activeSections, setActiveSections] = useState<any>([]);
+  const [faqList, setFaqList] = useState<any>([]);
+  const [categoryId, setCategoryId] = useState<number>(props?.route?.params?.faq_category_id);
+  const [screenLoader, setScreenLoader] = useState<boolean>(true);
+  const [searchQuery, setSearchQuery] = useState<string | null>('');
+
+  useEffect(() => {
+    if (props?.route?.params?.faq_category_id) {
+      setCategoryId(props?.route?.params?.faq_category_id);
+    }
+  }, [props?.route?.params?.faq_category_id]);
+
+  useEffect(() => {
+    _getFaqs(searchQuery);
+  }, [categoryId]);
 
   // Function - handle search
-  const _handleSearch = () => {};
-
+  const _handleSearch = async (text: string) => {
+    setSearchQuery(text);
+    if (text.trim().length > 0) {
+      await _getFaqs(text.trim());
+    } else {
+      setFaqList([]); // clear faqList
+    }
+  };
   // Function - handle section accordion
   const _handleAccordion = (index: number, is_active: boolean) => {
     if (is_active == false) {
@@ -142,9 +173,35 @@ const FaqDetail: React.FC = () => {
     );
   };
 
+  // API Function - get faqs
+  async function _getFaqs(query: string | null) {
+    setScreenLoader(true);
+    const get = false;
+    const api = 'faq/list';
+    const token = null;
+    const params = {
+      faq_category_id: categoryId,
+      query: query,
+    };
+    try {
+      const response = await Service(get, api, params, token);
+      console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
+      if (response.status_code == 200) {
+        setFaqList(response?.data);
+      } else {
+        setFaqList([]);
+      }
+      setScreenLoader(false);
+    } catch (err) {
+      console.log('Something went wrong while fetching data', err);
+      setScreenLoader(false);
+    }
+  }
+
   return (
     <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]} edges={['top']}>
       <Statusbar type={1} />
+
       <ScrollView
         ref={scrollRef}
         keyboardShouldPersistTaps={'always'}
@@ -160,14 +217,20 @@ const FaqDetail: React.FC = () => {
         <View style={[Styles.marginTop16, Styles.marginBottom8, Styles.paddingHorizontal16]}>
           <SearchInput type={2} editable={true} onPressItem={_handleSearch} autoFocus={false} />
         </View>
-        <Accordion
-          activeSections={activeSections}
-          sections={POPULAR_FAQ}
-          touchableProps={{ activeOpacity: 0.8 }}
-          underlayColor={null}
-          renderHeader={_renderHeader}
-          renderContent={_renderContent}
-        />
+        {screenLoader == true ? (
+          <View style={[Styles.Height545, Styles.center]}>
+            <ScreenLoader type={2} />
+          </View>
+        ) : (
+          <Accordion
+            activeSections={activeSections}
+            sections={faqList}
+            touchableProps={{ activeOpacity: 0.8 }}
+            underlayColor={null}
+            renderHeader={_renderHeader}
+            renderContent={_renderContent}
+          />
+        )}
       </ScrollView>
     </SafeAreaView>
   );
