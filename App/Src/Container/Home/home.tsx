@@ -499,7 +499,7 @@ const Home: React.FC = () => {
                     >
                       <BasketCard
                         onPress={() => {
-                          navigation.navigate('basket-detail', { data: item });
+                          navigation.navigate('basket-detail', { basketId: item?.basket_id });
                         }}
                         isStack={true}
                         index={index}

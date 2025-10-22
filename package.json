@@ -47,6 +47,7 @@
     "react-native-radial-gradient": "^1.2.1",
     "react-native-reanimated": "^3.18.0",
     "react-native-reanimated-carousel": "^4.0.2",
+    "react-native-render-html": "^6.3.4",
     "react-native-responsive-linechart": "^5.7.1",
     "react-native-safe-area-context": "^5.5.2",
     "react-native-screens": "^4.11.1",

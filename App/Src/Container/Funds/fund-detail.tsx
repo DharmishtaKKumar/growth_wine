@@ -32,6 +32,7 @@ import { Statusbar } from '../../Component/StatusBar';
 import { FundCalculator } from '../../Component/Calculators';
 import { AreaChart } from '../../Component/Chart';
 import { Service } from '../../../Service';
+import { _formatAmount, _formatToRupees } from '../../../Helper';
 
 const TAB_DATA = [
   {
@@ -122,18 +123,6 @@ const SECTIONS = [
   {
     index: 2,
     title: 'Fund house',
-  },
-];
-
-// fund management
-const FUND_MANAGEMENT = [
-  {
-    name: 'George Jacob',
-    duration: 'April 2023 - Present',
-  },
-  {
-    name: 'Mathew Jain',
-    duration: 'September 2022 - Present',
   },
 ];
 
@@ -321,7 +310,7 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
                     Styles.marginTop8,
                   ]}
                 >
-                  ₹50,000 <Text style={[Styles.colorGreen]}>+1.12% </Text>{' '}
+                  ₹{_formatToRupees(data?.nav)} <Text style={[Styles.colorGreen]}>+1.12% </Text>{' '}
                   <Text style={[Styles.poppinsRegular]}>(1 day)</Text>
                 </Text>
               </View>
@@ -345,7 +334,7 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
                     Styles.marginTop8,
                   ]}
                 >
-                  ₹1200 Cr
+                  ₹{_formatAmount(data?.fund_size)}
                 </Text>
               </View>
             </View>
@@ -370,7 +359,7 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
                     Styles.marginTop8,
                   ]}
                 >
-                  ₹500
+                  ₹{_formatToRupees(data?.min_investment?.min_invest_sip)}
                 </Text>
               </View>
               <View style={[Styles.alignItemsFlexEnd]}>
@@ -393,7 +382,7 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
                     Styles.marginTop8,
                   ]}
                 >
-                  ₹5000
+                  ₹{_formatToRupees(data?.min_lumpsum)}
                 </Text>
               </View>
             </View>
@@ -418,7 +407,7 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
                     Styles.marginTop8,
                   ]}
                 >
-                  No lock-in
+                  {data?.lock_in_period}
                 </Text>
               </View>
               <View style={[Styles.alignItemsFlexEnd]}>
@@ -466,7 +455,7 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
                     Styles.marginTop8,
                   ]}
                 >
-                  High risk
+                  {data?.risk}
                 </Text>
               </View>
               <View style={[Styles.alignItemsFlexEnd]}>
@@ -489,7 +478,7 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
                     Styles.marginTop8,
                   ]}
                 >
-                  0.05% <Text style={[Styles.poppinsRegular]}>(from 1 Apr 2025)</Text>
+                  {data?.stamp_duty} <Text style={[Styles.poppinsRegular]}>(from 1 Apr 2025)</Text>
                 </Text>
               </View>
             </View>
@@ -514,14 +503,14 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
                     Styles.marginTop8,
                   ]}
                 >
-                  19 Mar 2001
+                  {data?.fund_inception_date}
                 </Text>
               </View>
             </View>
           </View>
         ) : index == 1 ? (
           <View>
-            {FUND_MANAGEMENT.map((item, index) => {
+            {data?.fund_manager?.map((item, index) => {
               return (
                 <View style={[Styles.alignItemsFlexStart, Styles.marginBottom16]} key={index}>
                   <Text
@@ -544,7 +533,7 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
                       Styles.marginTop8,
                     ]}
                   >
-                    {item.duration}
+                    {item.start_date}
                   </Text>
                 </View>
               );
@@ -572,7 +561,7 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
                   Styles.marginTop8,
                 ]}
               >
-                Adithya Birla Sun life digital india fund direct growth
+                {data?.fund_house_name}
               </Text>
             </View>
             <View style={[Styles.rowSpaceCenter, Styles.marginBottom16]}>
@@ -643,9 +632,7 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
                   Styles.marginTop8,
                 ]}
               >
-                The scheme seeks to generate long-term capital appreciation by investing in a
-                diversified portfolio of equity and equity-related instruments of companies that are
-                driving or benefiting from advancements in India’s digital and technology sectors.
+                {data?.fund_house_description}
               </Text>
             </View>
           </View>
@@ -692,7 +679,10 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
                     Styles.borderRadius8,
                   ]}
                 >
-                  <Image source={data.image} style={[Styles.HeightWidth44]} />
+                  <Image
+                    source={{ uri: data?.image }}
+                    style={[Styles.HeightWidth44, Styles.resizeModeContain]}
+                  />
                 </View>
 
                 <View>
@@ -704,7 +694,7 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
                       Styles.colorWhite,
                     ]}
                   >
-                    {data?.scheme_name_unique}
+                    {data?.scheme_name}
                   </Text>
                   {PROPERTIES.length > 0 && (
                     <View style={[Styles.rowCenter, Styles.marginTop6]}>
@@ -757,7 +747,7 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
                     </Text>
                     <View style={[Styles.rowCenter]}>
                       <Image
-                        source={Images.risk_meter_low}
+                        source={{ uri: data?.risk_image }}
                         style={[
                           Styles.Height15,
                           Styles.Width37,
@@ -774,7 +764,7 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
                           Styles.paddingTop4,
                         ]}
                       >
-                        Low
+                        {data?.risk_profile}
                       </Text>
                     </View>
                   </View>
@@ -849,7 +839,7 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
                       ]}
                     >
                       <Text style={[Styles.interSemiBold]}>₹</Text>
-                      7,800
+                      {_formatToRupees(data?.min_investment?.min_invest_sip)}
                     </Text>
                   </View>
                 </View>
@@ -903,7 +893,7 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
                     </View>
                   </>
                 ) : selectedTab == 3 ? (
-                  <View style={[Styles.marginTop12, Styles.paddingHorizontal16]}>
+                  <View style={[Styles.marginTop12]}>
                     <FundCalculator type={1} />
                   </View>
                 ) : (

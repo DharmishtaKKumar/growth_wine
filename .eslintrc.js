@@ -207,6 +207,7 @@ module.exports = {
           'handlelogout',
           'formated',
           'jpg',
+          'selectable',
           'Signin',
           'mf',
           '3bnl80kfar1m04njlqkitrcem7a7v08v',

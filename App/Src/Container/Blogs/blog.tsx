@@ -20,7 +20,7 @@ import { Styles } from '../../../Theme';
 import { Statusbar } from '../../Component/StatusBar';
 import LinearGradient from 'react-native-linear-gradient';
 import { StackNavigationProp } from '@react-navigation/stack';
-import { useNavigation } from '@react-navigation/native';
+import { useIsFocused, useNavigation } from '@react-navigation/native';
 
 //manual imports
 import Images from '../../../Assets/Images';
@@ -43,6 +43,8 @@ const Blogs: React.FC = () => {
   // navigation declaration
   const navigation = useNavigation<NavigationType>();
 
+  const isFocused = useIsFocused();
+
   //useState variables
   // const [isBookMark, setIsBookMark] = useState<boolean>(false);
   const [filterData, setFilterData] = useState<any>([]);
@@ -50,11 +52,14 @@ const Blogs: React.FC = () => {
   const [blogListData, setBlogListData] = useState<any>([]);
   const [blogList, setBlogList] = useState<any>([]);
   const [screenLoader, setScreenLoader] = useState<boolean>(true);
+  const [listLoading, setListLoading] = useState<boolean>(false);
 
   useEffect(() => {
-    _getBlogList();
-    _getFilteredList(filterId);
-  }, [filterId]);
+    if (isFocused) {
+      _getBlogList();
+      _getFilteredList(filterId);
+    }
+  }, [isFocused, filterId]);
 
   // useEffect(() => {
   //   const filter_name = filterData.find((item: any) => item?.value == filterId);
@@ -113,6 +118,7 @@ const Blogs: React.FC = () => {
 
   // API Function - get filtered list
   async function _getFilteredList(id: number) {
+    setListLoading(true);
     const get = false;
     const api = 'blog/list';
     const token = null;
@@ -128,9 +134,11 @@ const Blogs: React.FC = () => {
         setBlogListData(response?.data?.blog[0]);
       }
       setScreenLoader(false);
+      setListLoading(false);
     } catch (err) {
       console.log('Something went wrong while fetching data', err);
       setScreenLoader(false);
+      setListLoading(false);
     }
   }
 
@@ -398,35 +406,41 @@ const Blogs: React.FC = () => {
             </View>
 
             <View style={[Styles.paddingTop16]}>
-              <FlatList
-                data={blogListData}
-                bounces={false}
-                overScrollMode={'never'}
-                keyboardShouldPersistTaps="always"
-                showsVerticalScrollIndicator={false}
-                style={[Styles.flexGrowOne]}
-                keyExtractor={(item, i) => `key-${i}`}
-                renderItem={({ item }) => {
-                  return (
-                    <TouchableOpacity
-                      activeOpacity={0.7}
-                      onPress={() => _handleBlogCard(item?.blog_id)}
-                    >
-                      <BlogCard
-                        border_radius={true}
-                        id={item.blog_id}
-                        book_mark_icon={false}
-                        category={item.blog_category}
-                        date={item.published_on}
-                        user_name={item.author}
-                        user_image={item.author_image}
-                        blog_image={item.image}
-                        content={item.title}
-                      />
-                    </TouchableOpacity>
-                  );
-                }}
-              />
+              {listLoading == true ? (
+                <View style={[Styles.center]}>
+                  <ScreenLoader type={2} />
+                </View>
+              ) : (
+                <FlatList
+                  data={blogListData}
+                  bounces={false}
+                  overScrollMode={'never'}
+                  keyboardShouldPersistTaps="always"
+                  showsVerticalScrollIndicator={false}
+                  style={[Styles.flexGrowOne]}
+                  keyExtractor={(item, i) => `key-${i}`}
+                  renderItem={({ item }) => {
+                    return (
+                      <TouchableOpacity
+                        activeOpacity={0.7}
+                        onPress={() => _handleBlogCard(item?.blog_id)}
+                      >
+                        <BlogCard
+                          border_radius={true}
+                          id={item.blog_id}
+                          book_mark_icon={false}
+                          category={item.blog_category}
+                          date={item.published_on}
+                          user_name={item.author}
+                          user_image={item.author_image}
+                          blog_image={item.image}
+                          content={item.title}
+                        />
+                      </TouchableOpacity>
+                    );
+                  }}
+                />
+              )}
             </View>
           </ScrollView>
         )}
