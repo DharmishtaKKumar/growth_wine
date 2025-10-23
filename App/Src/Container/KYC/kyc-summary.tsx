@@ -12,7 +12,7 @@ import { RouteProp, useNavigation } from '@react-navigation/native';
 
 // manual import
 import { COLORS, Styles } from '../../../Theme';
-import { Statusbar } from '../../Component/StatusBar';
+import { Statusbar } from '../../Component/Statusbar';
 import { PrimaryButton } from '../../Component/Button';
 import Images from '../../../Assets/Images';
 import Icon from '../../../Assets/icon';

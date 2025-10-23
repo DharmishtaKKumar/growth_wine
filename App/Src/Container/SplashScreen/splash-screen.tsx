@@ -17,7 +17,6 @@ const SplashScreen: React.FC = () => {
 
   useEffect(() => {
     StatusBar.setBarStyle('light-content', true);
-    // StatusBar.setBackgroundColor('#0F0F0F');
   }, []);
 
   useEffect(() => {
@@ -68,7 +67,6 @@ const SplashScreen: React.FC = () => {
             }),
           ]).start(() => {
             StatusBar.setBarStyle('dark-content', true);
-            // StatusBar.setBackgroundColor('#0F0F0F');
             setLoading(false);
           });
         });

@@ -30,7 +30,7 @@ import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
 import { BlogCard } from '../../Component/Cards';
 import COLOUR from '../../../Theme/colors';
-import { Statusbar } from '../../Component/StatusBar';
+import { Statusbar } from '../../Component/Statusbar';
 import { Service } from '../../../Service';
 import { ScreenLoader } from '../../Component/Others';
 import Toast from 'react-native-toast-message';

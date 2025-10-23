@@ -26,7 +26,7 @@ import { Styles } from '../../../Theme';
 import { AuthBanner } from '../../Component/AuthBanner';
 import { PhoneInput } from '../../Component/FormElements';
 import { PrimaryButton, SocialLoginButton } from '../../Component/Button';
-import { Statusbar } from '../../Component/StatusBar';
+import { Statusbar } from '../../Component/Statusbar';
 import { Service } from '../../../Service';
 import { AuthContext } from '../../../Navigator/router';
 

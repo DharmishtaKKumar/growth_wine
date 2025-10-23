@@ -6,7 +6,7 @@ import { CustomNavBar } from '../../Component/Header';
 import { PrimaryButton } from '../../Component/Button';
 import { RouteProp, useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
-import { Statusbar } from '../../Component/StatusBar';
+import { Statusbar } from '../../Component/Statusbar';
 import { Service } from '../../../Service';
 import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';

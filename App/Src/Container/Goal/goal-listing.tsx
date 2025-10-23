@@ -9,10 +9,10 @@ import React, { useEffect, useState } from 'react';
 import { View, Text, ScrollView, FlatList } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Styles } from '../../../Theme';
-import { Statusbar } from '../../Component/StatusBar';
+import { Statusbar } from '../../Component/Statusbar';
 import Toast from 'react-native-toast-message';
 import { StackNavigationProp } from '@react-navigation/stack';
-import { useNavigation } from '@react-navigation/native';
+import { useIsFocused, useNavigation } from '@react-navigation/native';
 
 //manual imports
 import { InvestGoalCard } from '../../Component/Cards';
@@ -41,6 +41,8 @@ const GoalListing: React.FC = () => {
   // navigation declaration
   const navigation = useNavigation<NavigationType>();
 
+  const isFocused = useIsFocused();
+
   // useState variables
   const [goalList, setGoalList] = useState<any>([]);
   const [goalId, setGoalId] = useState<number>(0);
@@ -50,7 +52,7 @@ const GoalListing: React.FC = () => {
 
   useEffect(() => {
     _getGoalList();
-  }, []);
+  }, [isFocused]);
 
   // Function - handle navigation
   async function _handleNavigation(item: any) {
@@ -130,22 +132,13 @@ const GoalListing: React.FC = () => {
         style={[
           Styles.flexGrowOne,
           Styles.backgroundColorWhite,
-          Styles.paddingTop24,
+          // Styles.paddingTop24,
           Styles.paddingHorizontal16,
         ]}
       >
         {/* status bar */}
         <Statusbar type={1} />
-        <Text
-          style={[
-            Styles.fontSize16,
-            Styles.lineHeight20,
-            Styles.poppinsSemiBold,
-            Styles.colorBlack,
-          ]}
-        >
-          Invest in goals
-        </Text>
+
         {screenLoader == true ? (
           <ScreenLoader type={2} />
         ) : (
@@ -154,7 +147,19 @@ const GoalListing: React.FC = () => {
             bounces={false}
             overScrollMode="never"
             showsVerticalScrollIndicator={false}
+            style={[]}
           >
+            <Text
+              style={[
+                Styles.paddingTop24,
+                Styles.fontSize16,
+                Styles.lineHeight20,
+                Styles.poppinsSemiBold,
+                Styles.colorBlack,
+              ]}
+            >
+              Invest in goals
+            </Text>
             <View>
               <FlatList
                 data={goalList}

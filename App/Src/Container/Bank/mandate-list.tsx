@@ -15,7 +15,7 @@ import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
 import { PrimaryButton } from '../../Component/Button';
 import { CustomNavBar } from '../../Component/Header';
-import { Statusbar } from '../../Component/StatusBar';
+import { Statusbar } from '../../Component/Statusbar';
 
 const ACTIVE_MANDATES = [
   {

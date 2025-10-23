@@ -25,7 +25,7 @@ import { AuthBanner } from '../../Component/AuthBanner';
 import OtpInput from '../../Component/FormElements/otp-input';
 import { Styles } from '../../../Theme';
 import { PrimaryButton } from '../../Component/Button';
-import { Statusbar } from '../../Component/StatusBar';
+import { Statusbar } from '../../Component/Statusbar';
 import { Service } from '../../../Service';
 
 type RootStackParamList = {

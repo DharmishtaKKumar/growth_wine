@@ -24,7 +24,7 @@ import { ManageSipCard } from '../../Component/Cards';
 import { useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { ProceedCancelledModal, SuccessModal } from '../../Component/Modal';
-import { Statusbar } from '../../Component/StatusBar';
+import { Statusbar } from '../../Component/Statusbar';
 
 const TABS = [
   {

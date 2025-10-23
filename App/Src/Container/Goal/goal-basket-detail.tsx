@@ -29,7 +29,7 @@ import Images from '../../../Assets/Images';
 import { _formatToRupees } from '../../../Helper/converter';
 import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
-import { Statusbar } from '../../Component/StatusBar';
+import { Statusbar } from '../../Component/Statusbar';
 
 const HOLDINGS_DATA = [
   {

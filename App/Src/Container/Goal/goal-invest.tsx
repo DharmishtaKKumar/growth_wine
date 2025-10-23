@@ -44,7 +44,7 @@ import {
   VerifyOtpModal,
 } from '../../Component/Modal';
 import Slider from '../../Component/FormElements/slider';
-import { Statusbar } from '../../Component/StatusBar';
+import { Statusbar } from '../../Component/Statusbar';
 import { Service } from '../../../Service';
 import Toast from 'react-native-toast-message';
 import { useSelector } from 'react-redux';

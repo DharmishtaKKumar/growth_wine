@@ -17,6 +17,7 @@ const initialState = {
   GENERAL_DATA: {
     pep_details: [],
   },
+  ORDER_FILTERS: {},
   FILTER_DATA: {
     data: {
       status: false,
@@ -71,11 +72,16 @@ const Reducer = (state = initialState, action: AnyAction): typeof initialState =
         },
       };
     }
-
     case 'GENERAL_DATA': {
       return {
         ...state,
         GENERAL_DATA: action.data,
+      };
+    }
+    case 'ORDER_FILTERS': {
+      return {
+        ...state,
+        ORDER_FILTERS: action.data,
       };
     }
     case 'NOMINEE_SELECTED': {

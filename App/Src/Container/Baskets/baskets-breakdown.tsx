@@ -26,7 +26,7 @@ import { scaleWidth } from '../../../Helper/responsive';
 import Images from '../../../Assets/Images';
 import { PrimaryButton } from '../../Component/Button';
 import { PaymentMethodModal, SuccessModal } from '../../Component/Modal';
-import { Statusbar } from '../../Component/StatusBar';
+import { Statusbar } from '../../Component/Statusbar';
 
 const BASKETS = [
   {

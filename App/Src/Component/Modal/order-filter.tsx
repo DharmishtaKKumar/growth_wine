@@ -14,88 +14,95 @@ import { PrimaryButton } from '../Button';
 import { Chips } from '../Chips';
 import { CustomDatePicker } from '../FormElements';
 
-const ORDER_FILTER_DATA = {
-  date_range: [
-    {
-      id: null,
-      name: 'All',
-    },
-    {
-      id: 1,
-      name: 'Last 3 months',
-    },
-    {
-      id: 2,
-      name: 'Last 6 months',
-    },
-    {
-      id: 3,
-      name: 'Last 1 year',
-    },
-    {
-      id: 4,
-      name: 'Custom date',
-    },
-  ],
-  order_status: [
-    {
-      id: null,
-      name: 'Completed',
-    },
-    {
-      id: 1,
-      name: 'Partially completed',
-    },
-    {
-      id: 2,
-      name: 'Pending',
-    },
-    {
-      id: 3,
-      name: 'Failed',
-    },
-  ],
-  order_type: [
-    {
-      id: null,
-      name: 'All',
-    },
-    {
-      id: 1,
-      name: 'Lumpsum',
-    },
-    {
-      id: 2,
-      name: 'SIP',
-    },
-    {
-      id: 3,
-      name: 'Withdraw',
-    },
-  ],
-};
+// const ORDER_FILTER_DATA = {
+//   date_range: [
+//     {
+//       id: null,
+//       name: 'All',
+//     },
+//     {
+//       id: 1,
+//       name: 'Last 3 months',
+//     },
+//     {
+//       id: 2,
+//       name: 'Last 6 months',
+//     },
+//     {
+//       id: 3,
+//       name: 'Last 1 year',
+//     },
+//     {
+//       id: 4,
+//       name: 'Custom date',
+//     },
+//   ],
+//   order_status: [
+//     {
+//       id: null,
+//       name: 'Completed',
+//     },
+//     {
+//       id: 1,
+//       name: 'Partially completed',
+//     },
+//     {
+//       id: 2,
+//       name: 'Pending',
+//     },
+//     {
+//       id: 3,
+//       name: 'Failed',
+//     },
+//   ],
+//   order_type: [
+//     {
+//       id: null,
+//       name: 'All',
+//     },
+//     {
+//       id: 1,
+//       name: 'Lumpsum',
+//     },
+//     {
+//       id: 2,
+//       name: 'SIP',
+//     },
+//     {
+//       id: 3,
+//       name: 'Withdraw',
+//     },
+//   ],
+// };
 
 // props
 type OrderFilterProps = {
   show: boolean;
-  onApplyFilter?: () => void;
+  filterData: any;
+  onApplyFilter?: (filterData: any) => void;
   onPress?: (id: any) => void;
   onClose?: () => void;
 };
 
 const OrderFilter: React.FC<OrderFilterProps> = (props: OrderFilterProps) => {
   // useState variable
-  const [filterData, setFilterData] = useState<any>({});
-  const [selectedOrderType, setSelectedOrderType] = useState<number | null>(null);
-  const [selectedOrderStatus, setSelectedOrderStatus] = useState<number | null>(null);
-  const [selectedDateRange, setSelectedDateRange] = useState<number | null>(null);
+  const [filterData, setFilterData] = useState<any>(props?.filterData);
+  const [selectedOrderType, setSelectedOrderType] = useState<number | null>(
+    filterData?.order_type[0]?.id,
+  );
+  const [selectedOrderStatus, setSelectedOrderStatus] = useState<number | null>(
+    filterData?.order_status[0]?.id,
+  );
+  const [selectedDateRange, setSelectedDateRange] = useState<number | null>(
+    filterData?.date_range[0]?.id,
+  );
   const [fromDate, setFromDate] = useState<Date | null>(null);
   // const [fromDateError, setFromDateError] = useState<string>('');
   const [toDate, setToDate] = useState<Date | null>(null);
   // const [toDateError, setToDateError] = useState<string>('');
 
   useEffect(() => {
-    setFilterData(ORDER_FILTER_DATA);
+    setFilterData(props?.filterData);
   }, []);
 
   // handle onClose
@@ -121,7 +128,18 @@ const OrderFilter: React.FC<OrderFilterProps> = (props: OrderFilterProps) => {
 
   // Function - handle apply filter
   const _handleApply = () => {
-    props.onApplyFilter?.();
+    // const selectedDateObj = filterData.date_range.find(
+    //   (item: any) => item.id === selectedDateRange,
+    // );
+
+    const filterPayload = {
+      date_range: selectedDateRange,
+      order_status: selectedOrderStatus,
+      order_type: selectedOrderType,
+    };
+
+    props.onApplyFilter?.(filterPayload); // pass filter data to parent
+    _onClose(); // close modal after applying
   };
 
   // Function clear all
@@ -248,7 +266,7 @@ const OrderFilter: React.FC<OrderFilterProps> = (props: OrderFilterProps) => {
                           Styles.colorBlack,
                         ]}
                       >
-                        {item.name}
+                        {item.label}
                       </Text>
                     </TouchableOpacity>
                   </View>
@@ -300,7 +318,7 @@ const OrderFilter: React.FC<OrderFilterProps> = (props: OrderFilterProps) => {
                 isDisabled={false}
                 card={false}
                 label="Apply"
-                onPress={_onClose}
+                onPress={_handleApply}
               />
             </View>
           </View>

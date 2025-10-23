@@ -27,8 +27,8 @@ import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
 import { Tabs } from '../../Component/Tabs';
 import { PrimaryButton } from '../../Component/Button';
-import { Composition } from '../../Component/Others';
-import { Statusbar } from '../../Component/StatusBar';
+import { Composition, ScreenLoader } from '../../Component/Others';
+import { Statusbar } from '../../Component/Statusbar';
 import { FundCalculator } from '../../Component/Calculators';
 import { AreaChart } from '../../Component/Chart';
 import { Service } from '../../../Service';
@@ -127,12 +127,12 @@ const SECTIONS = [
 ];
 
 // properties
-const PROPERTIES = [
-  {
-    id: '1',
-    label: 'Equity',
-  },
-];
+// const PROPERTIES = [
+//   {
+//     id: '1',
+//     label: 'Equity',
+//   },
+// ];
 
 // Define the parameter types for each screen in the stack
 type RootStackParamList = {
@@ -160,7 +160,7 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
   const [selectedTab, setSelectedTab] = useState<number>(1);
   const [activeSections, setActiveSections] = useState<any>([]);
   const [active, setActive] = useState<any>([]);
-  // const [screenLoader, setScreenLoader] = useState<boolean>(true);
+  const [screenLoader, setScreenLoader] = useState<boolean>(true);
 
   useEffect(() => {
     console.log('mf id::', props.route.params?.id);
@@ -201,10 +201,7 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
   };
 
   // Function - handle lumpsum
-  const _handleLumpsum = () => {};
-
-  // Function - handle sip
-  const _handleSip = () => {};
+  const _handleInvestMore = () => {};
 
   // Function - handle back
   const _handleBack = () => {
@@ -228,16 +225,16 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
       if (response.status_code === 200) {
         setData(response?.data);
       }
-      // setScreenLoader(false);
+      setScreenLoader(false);
     } catch (err) {
       console.log('Something went wrong while fetching data', err);
-      // setScreenLoader(false);
+      setScreenLoader(false);
     }
   }
 
   // Function - render section header
   const _renderHeader = (content: any, index: number, is_active: boolean, section: any) => {
-    const isLastItem = index === section.length - 1;
+    const isLastItem = index === section?.length - 1;
     return (
       <TouchableOpacity
         activeOpacity={0.8}
@@ -279,7 +276,7 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
 
   // Function - render section content
   const _renderContent = (content: any, index: number, is_active: boolean, sections: any) => {
-    const isLastItem = index === sections.length - 1;
+    const isLastItem = index === sections?.length - 1;
     return (
       <View
         style={[
@@ -533,7 +530,7 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
                       Styles.marginTop8,
                     ]}
                   >
-                    {item.start_date}
+                    {item.start_date} - Present
                   </Text>
                 </View>
               );
@@ -646,153 +643,158 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
       <View style={[Styles.flexOne]}>
         <Statusbar type={3} />
         <ImageBackground source={Images.basket_detail_bg} style={[Styles.Width360, Styles.flexOne]}>
-          <ScrollView
-            ref={scrollRef}
-            style={[Styles.flexOne]}
-            keyboardShouldPersistTaps={'always'}
-            bounces={false}
-            overScrollMode="never"
-            showsVerticalScrollIndicator={false}
-            contentContainerStyle={[Styles.flexGrowOne]}
-          >
-            <TouchableOpacity
-              style={[
-                Styles.alignSelfFlexStart,
-                Styles.marginLeft16,
-                Styles.marginTop16,
-                Styles.marginBottom16,
-              ]}
-              activeOpacity={0.8}
-              hitSlop={{ right: 10, left: 10, top: 10, bottom: 10 }}
-              onPress={_handleBack}
+          {screenLoader == true ? (
+            <View style={[Styles.flexOne, Styles.center]}>
+              <ScreenLoader type={1} />
+            </View>
+          ) : (
+            <ScrollView
+              ref={scrollRef}
+              style={[Styles.flexOne]}
+              keyboardShouldPersistTaps={'always'}
+              bounces={false}
+              overScrollMode="never"
+              showsVerticalScrollIndicator={false}
+              contentContainerStyle={[Styles.flexGrowOne]}
             >
-              <Icon name="back-arrow" size={scaleWidth(20)} color={COLORS.WHITE} />
-            </TouchableOpacity>
-            <View style={[Styles.paddingHorizontal16, Styles.paddingBottom20]}>
-              <View style={[Styles.marginVertical12, Styles.rowCenter]}>
-                <View
-                  style={[
-                    Styles.Height40,
-                    Styles.Width40,
-                    Styles.backgroundColorWhite,
-                    Styles.marginRight8,
-                    Styles.borderRadius8,
-                  ]}
-                >
-                  <Image
-                    source={{ uri: data?.image }}
-                    style={[Styles.HeightWidth44, Styles.resizeModeContain]}
-                  />
-                </View>
-
-                <View>
-                  <Text
+              <TouchableOpacity
+                style={[
+                  Styles.alignSelfFlexStart,
+                  Styles.marginLeft16,
+                  Styles.marginTop16,
+                  Styles.marginBottom16,
+                ]}
+                activeOpacity={0.8}
+                hitSlop={{ right: 10, left: 10, top: 10, bottom: 10 }}
+                onPress={_handleBack}
+              >
+                <Icon name="back-arrow" size={scaleWidth(20)} color={COLORS.WHITE} />
+              </TouchableOpacity>
+              <View style={[Styles.paddingHorizontal16, Styles.paddingBottom20]}>
+                <View style={[Styles.marginVertical12, Styles.rowCenter]}>
+                  <View
                     style={[
-                      Styles.poppinsSemiBold,
-                      Styles.fontSize14,
-                      Styles.lineHeight16,
-                      Styles.colorWhite,
+                      Styles.Height40,
+                      Styles.Width40,
+                      Styles.backgroundColorWhite,
+                      Styles.marginRight8,
+                      Styles.borderRadius8,
                     ]}
                   >
-                    {data?.scheme_name}
-                  </Text>
-                  {PROPERTIES.length > 0 && (
-                    <View style={[Styles.rowCenter, Styles.marginTop6]}>
-                      {PROPERTIES.map((item: any, index: number) => (
-                        <View key={index} style={[Styles.rowCenter, Styles.marginRight12]}>
-                          <View
-                            style={[
-                              Styles.HeightWidth4,
-                              Styles.backgroundColorWhite,
-                              Styles.borderRadius20,
-                              Styles.marginRight4,
-                            ]}
-                          />
-                          <Text
-                            style={[
-                              Styles.poppinsRegular,
-                              Styles.fontSize12,
-                              Styles.lineHeight16,
-                              Styles.colorWhite,
-                            ]}
-                          >
-                            {item.label}
-                          </Text>
-                        </View>
-                      ))}
-                    </View>
-                  )}
-                </View>
-              </View>
-              <View style={[Styles.marginVertical8]}>
-                <View
-                  style={[
-                    Styles.paddingHorizontal8,
-                    Styles.paddingVertical12,
-                    Styles.backgroundColorWhite,
-                    Styles.borderRadius12,
-                    Styles.rowSpaceCenter,
-                  ]}
-                >
-                  <View style={[Styles.alignItemsFlexStart]}>
-                    <Text
-                      style={[
-                        Styles.poppinsMedium,
-                        Styles.fontSize10,
-                        Styles.lineHeight12,
-                        Styles.colorBlack,
-                      ]}
-                    >
-                      Risk
-                    </Text>
-                    <View style={[Styles.rowCenter]}>
-                      <Image
-                        source={{ uri: data?.risk_image }}
-                        style={[
-                          Styles.Height15,
-                          Styles.Width37,
-                          Styles.marginTop2,
-                          Styles.marginRight4,
-                        ]}
-                      />
-                      <Text
-                        style={[
-                          Styles.poppinsSemiBold,
-                          Styles.fontSize12,
-                          Styles.lineHeight16,
-                          Styles.colorBlack,
-                          Styles.paddingTop4,
-                        ]}
-                      >
-                        {data?.risk_profile}
-                      </Text>
-                    </View>
+                    <Image
+                      source={{ uri: data?.image }}
+                      style={[Styles.HeightWidth44, Styles.resizeModeContain]}
+                    />
                   </View>
 
-                  <View style={[Styles.alignItemsCenter]}>
-                    <Text
-                      style={[
-                        Styles.poppinsMedium,
-                        Styles.fontSize10,
-                        Styles.lineHeight12,
-                        Styles.colorBlack,
-                      ]}
-                    >
-                      3Y returns
-                    </Text>
+                  <View>
                     <Text
                       style={[
                         Styles.poppinsSemiBold,
-                        Styles.fontSize16,
-                        Styles.lineHeight20,
-                        Styles.colorSuccessGreen,
-                        Styles.marginTop2,
+                        Styles.fontSize14,
+                        Styles.lineHeight16,
+                        Styles.colorWhite,
                       ]}
                     >
-                      33.71%
+                      {data?.scheme_name}
                     </Text>
+                    {data?.properties?.length > 0 && (
+                      <View style={[Styles.rowCenter, Styles.marginTop6]}>
+                        {data?.properties.map((item: any, index: number) => (
+                          <View key={index} style={[Styles.rowCenter, Styles.marginRight12]}>
+                            <View
+                              style={[
+                                Styles.HeightWidth4,
+                                Styles.backgroundColorWhite,
+                                Styles.borderRadius20,
+                                Styles.marginRight4,
+                              ]}
+                            />
+                            <Text
+                              style={[
+                                Styles.poppinsRegular,
+                                Styles.fontSize12,
+                                Styles.lineHeight16,
+                                Styles.colorWhite,
+                              ]}
+                            >
+                              {item.value}
+                            </Text>
+                          </View>
+                        ))}
+                      </View>
+                    )}
                   </View>
-                  <View style={[Styles.alignItemsCenter]}>
+                </View>
+                <View style={[Styles.marginVertical8]}>
+                  <View
+                    style={[
+                      Styles.paddingHorizontal8,
+                      Styles.paddingVertical12,
+                      Styles.backgroundColorWhite,
+                      Styles.borderRadius12,
+                      Styles.rowSpaceCenter,
+                    ]}
+                  >
+                    <View style={[Styles.alignItemsFlexStart]}>
+                      <Text
+                        style={[
+                          Styles.poppinsMedium,
+                          Styles.fontSize10,
+                          Styles.lineHeight12,
+                          Styles.colorBlack,
+                        ]}
+                      >
+                        Risk
+                      </Text>
+                      <View style={[Styles.rowCenter]}>
+                        <Image
+                          source={{ uri: data?.risk_image }}
+                          style={[
+                            Styles.Height15,
+                            Styles.Width37,
+                            Styles.marginTop2,
+                            Styles.marginRight4,
+                          ]}
+                        />
+                        <Text
+                          style={[
+                            Styles.poppinsSemiBold,
+                            Styles.fontSize12,
+                            Styles.lineHeight16,
+                            Styles.colorBlack,
+                            Styles.paddingTop4,
+                          ]}
+                        >
+                          {data?.risk_profile}
+                        </Text>
+                      </View>
+                    </View>
+
+                    <View style={[Styles.alignItemsCenter]}>
+                      <Text
+                        style={[
+                          Styles.poppinsMedium,
+                          Styles.fontSize10,
+                          Styles.lineHeight12,
+                          Styles.colorBlack,
+                        ]}
+                      >
+                        3Y returns
+                      </Text>
+                      <Text
+                        style={[
+                          Styles.poppinsSemiBold,
+                          Styles.fontSize16,
+                          Styles.lineHeight20,
+                          Styles.colorSuccessGreen,
+                          Styles.marginTop2,
+                        ]}
+                      >
+                        33.71%
+                      </Text>
+                    </View>
+                    {/* <View style={[Styles.alignItemsCenter]}>
                     <Text
                       style={[
                         Styles.poppinsMedium,
@@ -817,48 +819,48 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
                       </Text>
                       <Icon name="rating" size={scaleWidth(10)} color={COLORS.GOLD} />
                     </View>
-                  </View>
-                  <View style={[Styles.alignItemsFlexEnd]}>
-                    <Text
-                      style={[
-                        Styles.poppinsMedium,
-                        Styles.fontSize10,
-                        Styles.lineHeight12,
-                        Styles.colorBlack,
-                      ]}
-                    >
-                      Min. SIP
-                    </Text>
-                    <Text
-                      style={[
-                        Styles.poppinsSemiBold,
-                        Styles.fontSize16,
-                        Styles.lineHeight20,
-                        Styles.colorBlack,
-                        Styles.marginTop2,
-                      ]}
-                    >
-                      <Text style={[Styles.interSemiBold]}>₹</Text>
-                      {_formatToRupees(data?.min_investment?.min_invest_sip)}
-                    </Text>
+                  </View> */}
+                    <View style={[Styles.alignItemsFlexEnd]}>
+                      <Text
+                        style={[
+                          Styles.poppinsMedium,
+                          Styles.fontSize10,
+                          Styles.lineHeight12,
+                          Styles.colorBlack,
+                        ]}
+                      >
+                        Min. SIP
+                      </Text>
+                      <Text
+                        style={[
+                          Styles.poppinsSemiBold,
+                          Styles.fontSize16,
+                          Styles.lineHeight20,
+                          Styles.colorBlack,
+                          Styles.marginTop2,
+                        ]}
+                      >
+                        <Text style={[Styles.interSemiBold]}>₹</Text>
+                        {_formatToRupees(data?.min_investment?.min_invest_sip)}
+                      </Text>
+                    </View>
                   </View>
                 </View>
               </View>
-            </View>
-            <View
-              style={[
-                Styles.backgroundColorWhite,
-                Styles.paddingVertical8,
-                Styles.flexOne,
-                Styles.borderTopLeftRadius16,
-                Styles.borderTopRightRadius16,
-              ]}
-            >
-              <ScrollView overScrollMode="never">
-                <Tabs type={3} data={TAB_DATA} selectedId={selectedTab} onSelect={_handleTab} />
-                {selectedTab == 1 ? (
-                  <View style={[Styles.alignItemsCenter, Styles.paddingVertical16]}>
-                    {/* <AreaChart //data={require('../../../Assets/chart.json').datasets}
+              <View
+                style={[
+                  Styles.backgroundColorWhite,
+                  Styles.paddingVertical8,
+                  Styles.flexOne,
+                  Styles.borderTopLeftRadius16,
+                  Styles.borderTopRightRadius16,
+                ]}
+              >
+                <ScrollView overScrollMode="never">
+                  <Tabs type={3} data={TAB_DATA} selectedId={selectedTab} onSelect={_handleTab} />
+                  {selectedTab == 1 ? (
+                    <View style={[Styles.alignItemsCenter, Styles.paddingVertical16]}>
+                      {/* <AreaChart //data={require('../../../Assets/chart.json').datasets}
                         chartData={require('../../../Assets/chart.json')}
                         labels={require('../../../Assets/chart.json').labels}
                         apiLoading={false}
@@ -867,86 +869,102 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
                         yAxisValues={[]}
                         selectedId={1}
                         onChangeFilter={(item) => null} /> */}
-                    <AreaChart type={2} />
-                    {/* <ActivityIndicator size={'small'} color={COLORS.PRIMARY_COLOR} /> */}
-                  </View>
-                ) : selectedTab == 2 ? (
-                  <>
-                    {/* Holdings Breakdown */}
-                    <View style={[Styles.margin16]}>
-                      <Text
-                        style={[
-                          Styles.poppinsSemiBold,
-                          Styles.fontSize12,
-                          Styles.lineHeight20,
-                          Styles.colorBlack,
-                          Styles.marginBottom4,
-                        ]}
-                      >
-                        Holdings Breakdown
-                      </Text>
-                      <Composition
-                        data={HOLDINGS_DATA}
-                        activeSections={activeSections}
-                        onPress={_handleAccordion}
+                      <AreaChart type={2} />
+                      {/* <ActivityIndicator size={'small'} color={COLORS.PRIMARY_COLOR} /> */}
+                    </View>
+                  ) : selectedTab == 2 ? (
+                    <>
+                      {/* Holdings Breakdown */}
+                      <View style={[Styles.margin16]}>
+                        <Text
+                          style={[
+                            Styles.poppinsSemiBold,
+                            Styles.fontSize12,
+                            Styles.lineHeight20,
+                            Styles.colorBlack,
+                            Styles.marginBottom4,
+                          ]}
+                        >
+                          Holdings Breakdown
+                        </Text>
+                        <Composition
+                          data={HOLDINGS_DATA}
+                          activeSections={activeSections}
+                          onPress={_handleAccordion}
+                        />
+                      </View>
+                    </>
+                  ) : selectedTab == 3 ? (
+                    <View style={[Styles.marginTop12]}>
+                      <FundCalculator
+                        type={2}
+                        minYear={data?.time_period?.min_years}
+                        maxYear={data?.time_period?.max_years}
+                        defaultYear={data?.time_period?.default_years}
                       />
                     </View>
-                  </>
-                ) : selectedTab == 3 ? (
-                  <View style={[Styles.marginTop12]}>
-                    <FundCalculator type={1} />
+                  ) : (
+                    <View style={[Styles.padding16]}>
+                      {/* Fund overview */}
+                      {/* accordion */}
+                      <Accordion
+                        activeSections={active}
+                        sections={SECTIONS}
+                        initialNumToRender={10}
+                        touchableProps={{ activeOpacity: 0.8 }}
+                        renderHeader={_renderHeader}
+                        renderContent={_renderContent}
+                      />
+                    </View>
+                  )}
+                </ScrollView>
+                {/* {selectedTab != 4 && (
+                  <View
+                    style={[
+                      Styles.rowCenter,
+                      Styles.marginHorizontal12,
+                      Styles.paddingVertical12,
+                      Styles.paddingHorizontal16,
+                      Styles.backgroundColorWhitishBlue,
+                      Styles.borderRadius72,
+                      Styles.marginBottom16,
+                    ]}
+                  >
+                    <View style={[Styles.flexOne, Styles.marginRight4]}>
+                      <PrimaryButton
+                        type={2}
+                        loading={false}
+                        isDisabled={false}
+                        card={false}
+                        label="Lumpsum"
+                        onPress={_handleLumpsum}
+                      />
+                    </View>
+                    <View style={[Styles.flexOne, Styles.marginLeft4]}>
+                      <PrimaryButton
+                        type={1}
+                        loading={false}
+                        isDisabled={false}
+                        card={false}
+                        label="SIP"
+                        onPress={_handleSip}
+                      />
+                    </View>
                   </View>
-                ) : (
-                  <View style={[Styles.padding16]}>
-                    {/* Fund overview */}
-                    {/* accordion */}
-                    <Accordion
-                      activeSections={active}
-                      sections={SECTIONS}
-                      initialNumToRender={10}
-                      touchableProps={{ activeOpacity: 0.8 }}
-                      renderHeader={_renderHeader}
-                      renderContent={_renderContent}
-                    />
-                  </View>
-                )}
-              </ScrollView>
-              {selectedTab != 4 && (
-                <View
-                  style={[
-                    Styles.rowCenter,
-                    Styles.marginHorizontal12,
-                    Styles.paddingVertical12,
-                    Styles.paddingHorizontal16,
-                    Styles.backgroundColorWhitishBlue,
-                    Styles.borderRadius72,
-                    Styles.marginBottom16,
-                  ]}
-                >
-                  <View style={[Styles.flexOne, Styles.marginRight4]}>
-                    <PrimaryButton
-                      type={2}
-                      loading={false}
-                      isDisabled={false}
-                      card={false}
-                      label="Lumpsum"
-                      onPress={_handleLumpsum}
-                    />
-                  </View>
-                  <View style={[Styles.flexOne, Styles.marginLeft4]}>
-                    <PrimaryButton
-                      type={1}
-                      loading={false}
-                      isDisabled={false}
-                      card={false}
-                      label="SIP"
-                      onPress={_handleSip}
-                    />
-                  </View>
+                )} */}
+                <View style={[Styles.marginHorizontal16, Styles.marginBottom16]}>
+                  <PrimaryButton
+                    type={1}
+                    loading={false}
+                    isDisabled={false}
+                    card={false}
+                    label="Invest now"
+                    onPress={_handleInvestMore}
+                  />
                 </View>
-              )}
-            </View>
-          </ScrollView>
+              </View>
+            </ScrollView>
+          )}
         </ImageBackground>
       </View>
     </SafeAreaView>

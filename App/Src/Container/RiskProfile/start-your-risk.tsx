@@ -1,13 +1,14 @@
 import React, { useEffect, useState } from 'react';
-import { View, Text, StatusBar, SafeAreaView, Image, ImageBackground } from 'react-native';
+import { View, Text, SafeAreaView, Image, ImageBackground } from 'react-native';
 import { RouteProp, useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
 
 //manual imports
-import { COLORS, CONSTANTS, Styles } from '../../../Theme';
+import { CONSTANTS, Styles } from '../../../Theme';
 import LinearGradient from 'react-native-linear-gradient';
 import Images from '../../../Assets/Images';
 import { RiskProfileCard } from '../../Component/Cards';
+import { Statusbar } from '../../Component/Statusbar';
 
 // Define the parameter types for each screen in the stack
 type RootStackParamList = {
@@ -60,7 +61,7 @@ const StartYourRisk: React.FC<StartRiskProps> = (props: StartRiskProps) => {
       >
         <ImageBackground source={Images.screen_background} style={[Styles.flexOne]}>
           {/* status bar */}
-          <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.PRIMARY_COLOR} />
+          <Statusbar type={1} />
 
           <View style={[Styles.margin16]}>
             <Text

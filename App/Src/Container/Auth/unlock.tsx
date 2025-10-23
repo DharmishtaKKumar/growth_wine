@@ -29,7 +29,7 @@ import OtpInput from '../../Component/FormElements/otp-input';
 import { PrimaryButton } from '../../Component/Button';
 import { BiometricLoginModal } from '../../Component/Modal';
 import { AuthContext } from '../../../Navigator/router';
-import { Statusbar } from '../../Component/StatusBar';
+import { Statusbar } from '../../Component/Statusbar';
 import { Service } from '../../../Service';
 import { Store } from '../../../Store';
 import { _getProfile } from '../../../Helper';

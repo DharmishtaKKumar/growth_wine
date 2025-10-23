@@ -19,7 +19,7 @@ import { BlogCard } from '../../Component/Cards';
 import { CustomNavBar } from '../../Component/Header';
 import { Service } from '../../../Service';
 import { ScreenLoader } from '../../Component/Others';
-import { Statusbar } from '../../Component/StatusBar';
+import { Statusbar } from '../../Component/Statusbar';
 
 // const BLOG_LIST = [
 //   {

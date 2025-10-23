@@ -28,7 +28,7 @@ import { BasketChip } from '../../Component/Chips';
 import { Tabs } from '../../Component/Tabs';
 import { PrimaryButton } from '../../Component/Button';
 import { AboutBasket, Composition, ScreenLoader } from '../../Component/Others';
-import { Statusbar } from '../../Component/StatusBar';
+import { Statusbar } from '../../Component/Statusbar';
 import { AreaChart } from '../../Component/Chart';
 import { Service } from '../../../Service';
 // import Toast from 'react-native-toast-message';

@@ -6,8 +6,13 @@
  */
 
 import React, { useEffect, useState } from 'react';
-import { View, Text, Image, ScrollView, TouchableOpacity, FlatList } from 'react-native';
-import { useNavigation, DrawerActions, CompositeNavigationProp } from '@react-navigation/native';
+import { View, Text, Image, ScrollView, TouchableOpacity, FlatList, StatusBar } from 'react-native';
+import {
+  useNavigation,
+  DrawerActions,
+  CompositeNavigationProp,
+  useIsFocused,
+} from '@react-navigation/native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { DrawerNavigationProp } from '@react-navigation/drawer';
@@ -15,19 +20,18 @@ import Toast from 'react-native-toast-message';
 import LinearGradient from 'react-native-linear-gradient';
 
 //manual imports
-import { Styles } from '../../../Theme';
-import Images from '../../../Assets/Images';
+import { COLORS, Styles } from '../../../Theme';
 import { scaleWidth } from '../../../Helper/responsive';
 import { BasketCard, FinanceCard, ImportCard, InvestGoalCard } from '../../Component/Cards';
 import CarouselComponent from '../../Component/Plugins/Carousel/carousel';
 import { Tabs } from '../../Component/Tabs';
-import { Statusbar } from '../../Component/StatusBar';
 import StackCarousel from '../../Component/Plugins/Carousel/stack-carousel';
 import { HomeCard } from '../../Component/Others';
 import {
   _getGeneralData,
   _getGoalDetail,
   _getKYCStatus,
+  _getOrderFilter,
   _handleGoalNavigation,
 } from '../../../Helper';
 import { Service } from '../../../Service';
@@ -88,32 +92,32 @@ const TAB_DATA = [
 //   },
 // ];
 
-const FUNDS = [
-  {
-    id: 1,
-    image: Images.fund_1,
-    fund_name: 'Aditya Birla Sun Life PSU Equity Fund',
-    returns_percentage: '39.32%',
-    returns_year: '3Y',
-    fund_type: 'Equity',
-  },
-  {
-    id: 2,
-    image: Images.fund_2,
-    fund_name: 'Parag Parikh Flexi Cap Fund Direct Growth',
-    returns_percentage: '13.60%',
-    returns_year: '3Y',
-    fund_type: 'Debt',
-  },
-  {
-    id: 1,
-    image: Images.fund_1,
-    fund_name: 'HDFC Flexi Cap Direct Plan Growth',
-    returns_percentage: '23.40%',
-    returns_year: '3Y',
-    fund_type: 'Hybrid',
-  },
-];
+// const FUNDS = [
+//   {
+//     id: 1,
+//     image: Images.fund_1,
+//     fund_name: 'Aditya Birla Sun Life PSU Equity Fund',
+//     returns_percentage: '39.32%',
+//     returns_year: '3Y',
+//     fund_type: 'Equity',
+//   },
+//   {
+//     id: 2,
+//     image: Images.fund_2,
+//     fund_name: 'Parag Parikh Flexi Cap Fund Direct Growth',
+//     returns_percentage: '13.60%',
+//     returns_year: '3Y',
+//     fund_type: 'Debt',
+//   },
+//   {
+//     id: 1,
+//     image: Images.fund_1,
+//     fund_name: 'HDFC Flexi Cap Direct Plan Growth',
+//     returns_percentage: '23.40%',
+//     returns_year: '3Y',
+//     fund_type: 'Hybrid',
+//   },
+// ];
 
 // const CHIP_DATA = [
 //   {
@@ -219,6 +223,8 @@ const Home: React.FC = () => {
   // navigation declaration
   const navigation = useNavigation<NavigationType>();
 
+  const isFocused = useIsFocused();
+
   const [homeData, setHomeData] = useState<any>({});
   const [goalData, setGoalData] = useState<any>([]);
   const [fundData, setFundData] = useState<any>([]);
@@ -237,10 +243,11 @@ const Home: React.FC = () => {
   useEffect(() => {
     _getKYCStatus();
     _getGeneralData();
+    _getOrderFilter();
     _getHomeDetails();
     _getBanners();
     console.log(homeData);
-  }, []);
+  }, [isFocused]);
 
   // useEffect(() => {
   //   console.log('getting back to home screen::::  ');
@@ -266,7 +273,7 @@ const Home: React.FC = () => {
       selectedTabName === 'All'
         ? fundData
         : fundData.filter((fund: any) => fund.asset_class_name === selectedTabName);
-    console.log('filteredFunds', filteredFunds);
+    console.log('filteredFunds', JSON.stringify(filteredFunds));
     setFilteredFundData(filteredFunds);
   }
 
@@ -290,6 +297,12 @@ const Home: React.FC = () => {
   // Function - view all funds
   const _handleFundsViewAll = () => {
     navigation.navigate('fund-list');
+  };
+
+  // Function - handle fund detail
+  const _handleFundDetail = (id: number) => {
+    console.log('id is::', id);
+    navigation.navigate('fund-detail', { id: id });
   };
 
   //Function to handle the drawer
@@ -402,7 +415,7 @@ const Home: React.FC = () => {
   }
   return (
     <SafeAreaView style={[Styles.flexGrowOne, { backgroundColor: '#0F0F0F' }]} edges={['top']}>
-      <Statusbar type={3} />
+      <StatusBar barStyle={'light-content'} backgroundColor={COLORS.DARK_PURPLE} />
 
       <View style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}>
         <ScrollView
@@ -614,7 +627,7 @@ const Home: React.FC = () => {
               <Tabs data={TAB_DATA} selectedId={selectedTab} onSelect={_handleTab} />
             </View>
             <FlatList
-              data={filteredFundData ?? []}
+              data={filteredFundData}
               bounces={false}
               overScrollMode="never"
               keyboardShouldPersistTaps="always"
@@ -622,11 +635,11 @@ const Home: React.FC = () => {
               keyExtractor={(item, index) => `key-${index}`}
               contentContainerStyle={[Styles.marginVertical16]}
               renderItem={({ item, index }) => {
-                const isLastItem = index === FUNDS.length - 1;
+                const isLastItem = index === filteredFundData.length - 1;
                 return (
                   <TouchableOpacity
                     activeOpacity={0.8}
-                    // onPress={() => navigation.navigate('fund-detail', { data: fundData })}
+                    onPress={() => _handleFundDetail(item?.mutual_fund_id)}
                   >
                     <View style={[Styles.rowSpace, Styles.alignItemsFlexStart]}>
                       <View style={[Styles.row]}>

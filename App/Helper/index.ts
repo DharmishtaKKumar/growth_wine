@@ -14,7 +14,13 @@ import {
   _calculateSip,
   _calculateCompoundInterest,
 } from './functions';
-import { _getProfile, _getKYCStatus, _getGoalDetail, _getGeneralData } from './api';
+import {
+  _getProfile,
+  _getKYCStatus,
+  _getGoalDetail,
+  _getGeneralData,
+  _getOrderFilter,
+} from './api';
 
 export {
   _formatToRupees,
@@ -33,4 +39,5 @@ export {
   _calculateSip,
   _calculateCompoundInterest,
   _getGeneralData,
+  _getOrderFilter,
 };

@@ -19,7 +19,7 @@ import { Styles } from '../../../Theme';
 import { AuthBanner } from '../../Component/AuthBanner';
 import OtpInput from '../../Component/FormElements/otp-input';
 import { PrimaryButton } from '../../Component/Button';
-import { Statusbar } from '../../Component/StatusBar';
+import { Statusbar } from '../../Component/Statusbar';
 import { Service } from '../../../Service';
 import { _getProfile } from '../../../Helper';
 

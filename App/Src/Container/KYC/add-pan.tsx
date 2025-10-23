@@ -12,7 +12,7 @@ import { useNavigation } from '@react-navigation/native';
 
 // manual import
 import { Styles } from '../../../Theme';
-import { Statusbar } from '../../Component/StatusBar';
+import { Statusbar } from '../../Component/Statusbar';
 import { CustomNavBar } from '../../Component/Header';
 import { PrimaryButton } from '../../Component/Button';
 import { CustomDatePicker, CustomTextInput } from '../../Component/FormElements';

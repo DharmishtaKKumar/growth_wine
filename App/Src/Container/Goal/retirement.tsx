@@ -24,7 +24,7 @@ import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
 import { RouteProp, useNavigation } from '@react-navigation/native';
 import { PrimaryButton } from '../../Component/Button';
-import { Statusbar } from '../../Component/StatusBar';
+import { Statusbar } from '../../Component/Statusbar';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { CustomNavBar } from '../../Component/Header';
 import { AmountInput, Slider } from '../../Component/FormElements';
@@ -273,7 +273,7 @@ const Retirement: React.FC<RetirementProps> = (props: RetirementProps) => {
     };
     try {
       const response = await Service(get, api, params, token);
-      console.log(api, '==>', JSON.stringify(response), params);
+      console.log(api, '==>', JSON.stringify(response), 'params ==> ', JSON.stringify(params));
       if (response.status_code == 200) {
         setCorpusAmount(response.data.corpus_amount);
       } else {
@@ -298,6 +298,7 @@ const Retirement: React.FC<RetirementProps> = (props: RetirementProps) => {
       initial_target_value: isCheckBox ? targetAmount : corpusAmount,
       existing_investment: isToggleYes,
       is_inflation_adjusted: isCheckBox,
+      current_age: currentAge,
       investment_for: 'Self',
     };
     try {

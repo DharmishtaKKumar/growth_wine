@@ -13,7 +13,7 @@ import { RouteProp, useNavigation } from '@react-navigation/native';
 // manual import
 import { Styles } from '../../../Theme';
 import { PrimaryButton } from '../../Component/Button';
-import { Statusbar } from '../../Component/StatusBar';
+import { Statusbar } from '../../Component/Statusbar';
 import { CustomNavBar } from '../../Component/Header';
 import { AddNomineeCard } from '../../Component/Cards';
 import { _formatDate } from '../../../Helper/converter';

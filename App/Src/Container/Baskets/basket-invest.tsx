@@ -34,7 +34,7 @@ import { AmountInput, Slider } from '../../Component/FormElements';
 import { _formatToRupees } from '../../../Helper/converter';
 import { Tabs } from '../../Component/Tabs';
 import { PrimaryButton } from '../../Component/Button';
-import { Statusbar } from '../../Component/StatusBar';
+import { Statusbar } from '../../Component/Statusbar';
 
 // define types
 type RootStackParamList = {

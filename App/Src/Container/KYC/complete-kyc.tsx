@@ -12,7 +12,7 @@ import { useNavigation } from '@react-navigation/native';
 
 // manual import
 import { COLORS, Styles } from '../../../Theme';
-import { Statusbar } from '../../Component/StatusBar';
+import { Statusbar } from '../../Component/Statusbar';
 import { CustomNavBar } from '../../Component/Header';
 import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';

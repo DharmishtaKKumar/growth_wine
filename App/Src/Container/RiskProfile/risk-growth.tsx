@@ -7,7 +7,7 @@ import { COLORS, CONSTANTS, Styles } from '../../../Theme';
 import LinearGradient from 'react-native-linear-gradient';
 import { AnimatedPyramidBarGraph } from '../../Component/ProgressBar';
 // import COLOUR from '../../../Theme/colors';
-import { Statusbar } from '../../Component/StatusBar';
+import { Statusbar } from '../../Component/Statusbar';
 import { RecommendedBasket } from '../../Component/Modal';
 import Images from '../../../Assets/Images';
 import { AuthContext } from '../../../Navigator/router';

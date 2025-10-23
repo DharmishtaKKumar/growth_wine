@@ -20,7 +20,7 @@ import { HomeDashboardCard } from '../../Component/Cards';
 import { Tabs } from '../../Component/Tabs';
 import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
-import { Statusbar } from '../../Component/StatusBar';
+import { Statusbar } from '../../Component/Statusbar';
 
 // define types
 type RootStackParamList = {

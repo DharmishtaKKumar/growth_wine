@@ -24,7 +24,7 @@ import {
   SuccessModal,
   VerifyOtpModal,
 } from '../../Component/Modal';
-import { Statusbar } from '../../Component/StatusBar';
+import { Statusbar } from '../../Component/Statusbar';
 import { Service } from '../../../Service';
 import { ScreenLoader } from '../../Component/Others';
 

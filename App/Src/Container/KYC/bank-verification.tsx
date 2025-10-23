@@ -14,7 +14,7 @@ import { useNavigation } from '@react-navigation/native';
 import { Styles } from '../../../Theme';
 import { PrimaryButton } from '../../Component/Button';
 import Images from '../../../Assets/Images';
-import { Statusbar } from '../../Component/StatusBar';
+import { Statusbar } from '../../Component/Statusbar';
 import { CustomNavBar } from '../../Component/Header';
 
 // Define the parameter types for each screen in the stack

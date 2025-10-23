@@ -21,8 +21,11 @@ import { OrderInfoCard } from '../../Component/Cards';
 import { OrderFilter } from '../../Component/Modal';
 import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
-import { Statusbar } from '../../Component/StatusBar';
+import { Statusbar } from '../../Component/Statusbar';
 import { Tabs } from '../../Component/Tabs';
+import { Service } from '../../../Service';
+import { ScreenLoader } from '../../Component/Others';
+import { useSelector } from 'react-redux';
 
 const FILTER_LIST = [
   {
@@ -37,7 +40,7 @@ const FILTER_LIST = [
   },
   {
     id: 3,
-    name: 'Baskets',
+    name: 'Vines',
     title: 'Basket',
   },
   {
@@ -47,52 +50,52 @@ const FILTER_LIST = [
   },
 ];
 
-const ORDER_DETAILS = [
-  {
-    id: 1,
-    name: 'Slow & Sure',
-    order_date: '02',
-    order_amount: '22789',
-    order_status: 'Success',
-    payment_status: 'Success',
-    investment_name: 'SIP',
-    investment_type: 'Basket',
-  },
-  {
-    id: 2,
-    name: 'Home Goal',
-    order_date: '22',
-    order_amount: '20789',
-    order_status: 'Success',
-    payment_status: 'Success',
-    investment_name: 'Lumpsum',
-    investment_type: 'Goal',
-  },
-  {
-    id: 1,
-    name: 'Aditya Birla Sun Life PSU Equity Funds',
-    order_date: '15',
-    order_amount: '32789',
-    order_status: 'Success',
-    payment_status: 'Success',
-    investment_name: 'Lumpsum',
-    investment_type: 'Fund',
-  },
-  {
-    id: 1,
-    name: 'Dream House',
-    order_date: '27',
-    order_amount: '92789',
-    order_status: 'Success',
-    payment_status: 'Success',
-    investment_name: 'SIP',
-    investment_type: 'Goal',
-  },
-];
+// const ORDER_LIST = [
+//   {
+//     id: 1,
+//     name: 'Slow & Sure',
+//     order_date: '02',
+//     order_amount: '22789',
+//     order_status: 'Success',
+//     payment_status: 'Success',
+//     investment_name: 'SIP',
+//     investment_type: 'Basket',
+//   },
+//   {
+//     id: 2,
+//     name: 'Home Goal',
+//     order_date: '22',
+//     order_amount: '20789',
+//     order_status: 'Success',
+//     payment_status: 'Success',
+//     investment_name: 'Lumpsum',
+//     investment_type: 'Goal',
+//   },
+//   {
+//     id: 1,
+//     name: 'Aditya Birla Sun Life PSU Equity Funds',
+//     order_date: '15',
+//     order_amount: '32789',
+//     order_status: 'Success',
+//     payment_status: 'Success',
+//     investment_name: 'Lumpsum',
+//     investment_type: 'Fund',
+//   },
+//   {
+//     id: 1,
+//     name: 'Dream House',
+//     order_date: '27',
+//     order_amount: '92789',
+//     order_status: 'Success',
+//     payment_status: 'Success',
+//     investment_name: 'SIP',
+//     investment_type: 'Goal',
+//   },
+// ];
 
 // define types
 type RootStackParamList = {
-  'order-detail': { data: any };
+  'order-detail': { id: number };
 };
 
 // define navigation type
@@ -102,10 +105,27 @@ const OrderList: React.FC = () => {
   // useNavigation variable
   const navigation = useNavigation<NavigationType>();
 
+  const defaultFilter = {
+    date_range: null,
+    order_status: null,
+    order_type: null,
+  };
+
+  // useSelector variable
+  const ORDER_FILTERS = useSelector((state: any) => state.Reducer.ORDER_FILTERS);
+
   // useState variables
   const [selectedTab, setSelectedTab] = useState<number>(1);
-  const [orderFilterData, setOrderFilterData] = useState<any>([]);
+  const [orderList, setOrderList] = useState<any>([]);
+  const [filteredOrderList, setFilteredOrderList] = useState<any>([]);
   const [filterModal, setFilterModal] = useState<boolean>(false);
+  const [screenLoader, setScreenLoader] = useState<boolean>(true);
+  const [appliedFilter, setAppliedFilter] = useState<any>(defaultFilter);
+
+  useEffect(() => {
+    _getOrderList(appliedFilter);
+    console.log('ORDER_FILTERS:::::', ORDER_FILTERS);
+  }, [ORDER_FILTERS]);
 
   useEffect(() => {
     const selectedFilter = FILTER_LIST.find((item) => item.id === selectedTab);
@@ -113,14 +133,14 @@ const OrderList: React.FC = () => {
     if (!selectedFilter) return;
 
     if (selectedFilter.name === 'All') {
-      setOrderFilterData(ORDER_DETAILS);
+      setFilteredOrderList(orderList);
     } else {
-      const filtered = ORDER_DETAILS.filter(
-        (item) => item.investment_type === selectedFilter.title,
+      const filtered = orderList.filter(
+        (item) => item.investment_type_text === selectedFilter.title,
       );
-      setOrderFilterData(filtered);
+      setFilteredOrderList(filtered);
     }
-  }, [selectedTab]);
+  }, [selectedTab, orderList]);
 
   //Function to select the filter
   const _handleFilterOption = (id: number) => {
@@ -133,9 +153,41 @@ const OrderList: React.FC = () => {
   };
 
   // Function - handle order details
-  const _handleOrderDetail = (item: any) => {
-    navigation.navigate('order-detail', { data: item });
+  const _handleOrderDetail = (id: any) => {
+    navigation.navigate('order-detail', { id: id });
   };
+
+  // Function - handleApplyFilter
+  const _handleApplyFilter = (filterData: any) => {
+    setAppliedFilter(filterData);
+    setFilterModal(false);
+    _getOrderList(filterData);
+  };
+
+  // API Function - get order list
+  async function _getOrderList(filterParams: any = {}) {
+    const get = false;
+    const api = 'order/list-order';
+    const token = null;
+    const params = {
+      page_num: 1,
+      page_size: 10,
+      ...filterParams,
+    };
+    try {
+      const response = await Service(get, api, params, token);
+      console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
+      if (response.status_code == 200) {
+        setOrderList(response?.data?.orders);
+      } else {
+        setOrderList([]);
+      }
+      setScreenLoader(false);
+    } catch (err) {
+      console.log('Something went wrong while fetching data', err);
+      setScreenLoader(false);
+    }
+  }
 
   return (
     <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]} edges={['top']}>
@@ -168,20 +220,35 @@ const OrderList: React.FC = () => {
             </TouchableOpacity>
           </View>
 
-          <View style={[Styles.paddingTop24]}>
-            {orderFilterData.map((item: any, index: number) => {
-              return (
-                <View key={`${item.name}-${index}`} style={[Styles.marginBottom16]}>
-                  <OrderInfoCard data={item} sip={false} onPress={() => _handleOrderDetail(item)} />
-                </View>
-              );
-            })}
-          </View>
+          {screenLoader == true ? (
+            <View style={[Styles.Height545, Styles.center]}>
+              <ScreenLoader type={2} />
+            </View>
+          ) : (
+            <View style={[Styles.paddingTop24]}>
+              {filteredOrderList.map((item: any, index: number) => {
+                return (
+                  <View key={`${item.name}-${index}`} style={[Styles.marginBottom16]}>
+                    <OrderInfoCard
+                      data={item}
+                      sip={false}
+                      onPress={() => _handleOrderDetail(item?.order_id)}
+                    />
+                  </View>
+                );
+              })}
+            </View>
+          )}
         </View>
       </ScrollView>
 
       {/* Filter modal */}
-      <OrderFilter show={filterModal} onClose={() => setFilterModal(false)} />
+      <OrderFilter
+        show={filterModal}
+        filterData={ORDER_FILTERS}
+        onClose={() => setFilterModal(false)}
+        onApplyFilter={_handleApplyFilter}
+      />
     </SafeAreaView>
   );
 };

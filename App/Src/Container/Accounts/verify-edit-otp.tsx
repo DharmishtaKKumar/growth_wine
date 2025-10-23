@@ -11,7 +11,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { View, Text, ScrollView, TextInput, Keyboard, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Styles } from '../../../Theme';
-import { Statusbar } from '../../Component/StatusBar';
+import { Statusbar } from '../../Component/Statusbar';
 import { CustomNavBar } from '../../Component/Header';
 import { OtpInput } from '../../Component/FormElements';
 import { PrimaryButton } from '../../Component/Button';

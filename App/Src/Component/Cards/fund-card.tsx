@@ -199,7 +199,7 @@ const FundCard: React.FC<FundCardProps> = (props: FundCardProps) => {
                 Min. SIP
               </Text>
             </View>
-            <View style={[Styles.alignItemsCenter]}>
+            {/* <View style={[Styles.alignItemsCenter]}>
               <View style={[Styles.rowCenter]}>
                 <Text
                   style={[
@@ -224,7 +224,7 @@ const FundCard: React.FC<FundCardProps> = (props: FundCardProps) => {
               >
                 Rating
               </Text>
-            </View>
+            </View> */}
             <View>
               <TouchableOpacity
                 activeOpacity={0.8}

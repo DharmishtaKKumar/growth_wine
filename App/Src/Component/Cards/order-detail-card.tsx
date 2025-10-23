@@ -34,11 +34,11 @@ const OrderDetailCard: React.FC<OrderDetailProps> = (props: OrderDetailProps) =>
   // Function - get status
   function _getStatus(status: string) {
     switch (status) {
-      case 'SUCCESS':
+      case 'Success':
         return { icon: 'right-square', color: '#04B488', backgroundColor: '#7BDAC2' }; // Example color for successful
-      case 'FAILED':
+      case 'Failed':
         return { icon: 'close-square', color: '#F04438', backgroundColor: '#F04438' }; // Example color for "Failed"
-      case 'PENDING':
+      case 'Pending':
         return { icon: 'pending', color: '#FF9653', backgroundColor: '#FF9653' }; // Example color for "Pending"
       default:
         return { icon: 'right-square', color: '#12B76A', backgroundColor: '#D1FADF' }; // Default icon and color for unknown status
@@ -177,16 +177,20 @@ const OrderDetailCard: React.FC<OrderDetailProps> = (props: OrderDetailProps) =>
                 <View style={[Styles.marginLeft8]}>
                   <Text
                     style={[
-                      Styles.poppinsRegular,
+                      Styles.poppinsMedium,
                       Styles.fontSize12,
                       Styles.lineHeight20,
-                      Styles.colorBlack,
+                      item?.status == 'Success'
+                        ? Styles.colorBlack
+                        : item?.status == 'Pending'
+                        ? Styles.colorProgress
+                        : Styles.colorErrorRed,
                       Styles.marginBottom4,
                     ]}
                   >
                     {item.label}
                   </Text>
-                  {item.status == 'SUCCESS' && (
+                  {item.status == 'Success' && (
                     <Text
                       style={[
                         Styles.poppinsRegular,
@@ -200,12 +204,12 @@ const OrderDetailCard: React.FC<OrderDetailProps> = (props: OrderDetailProps) =>
                   )}
                 </View>
               </View>
-              {item.status != 'SUCCESS' && (
+              {/* {item.status != 'Success' && (
                 <View
                   style={[
                     Styles.rowCenter,
                     Styles.padding8,
-                    item.status == 'PENDING'
+                    item.status == 'Pending'
                       ? Styles.backgroundColorLightBeige
                       : Styles.backgroundColorPinkishRed,
                     Styles.borderRadius16,
@@ -215,7 +219,7 @@ const OrderDetailCard: React.FC<OrderDetailProps> = (props: OrderDetailProps) =>
                   <Icon
                     name="info-filled"
                     size={scaleWidth(20)}
-                    color={item.status == 'PENDING' ? '#FF9653' : '#F04438'}
+                    color={item.status == 'Pending' ? '#FF9653' : '#F04438'}
                     style={[Styles.marginRight8]}
                   />
                   <View style={[Styles.flexOne]}>
@@ -224,10 +228,10 @@ const OrderDetailCard: React.FC<OrderDetailProps> = (props: OrderDetailProps) =>
                         Styles.poppinsSemiBold,
                         Styles.fontSize12,
                         Styles.lineHeight14,
-                        item.status == 'PENDING' ? Styles.colorProgress : Styles.colorErrorRed,
+                        item.status == 'Pending' ? Styles.colorProgress : Styles.colorErrorRed,
                       ]}
                     >
-                      {item.title}
+                      {item.status == 'Pending' ? 'Payment Failed' : 'Order failed'}
                     </Text>
                     <Text
                       style={[
@@ -238,11 +242,13 @@ const OrderDetailCard: React.FC<OrderDetailProps> = (props: OrderDetailProps) =>
                         Styles.marginTop2,
                       ]}
                     >
-                      {item.description}
+                      {item.status == 'Pending'
+                        ? 'Please try again using a different method or contact support.'
+                        : 'A refund has been initiated and will reflect in 5–7 business days.'}
                     </Text>
                   </View>
                 </View>
-              )}
+              )} */}
             </View>
           );
         }}
@@ -268,16 +274,20 @@ const OrderDetailCard: React.FC<OrderDetailProps> = (props: OrderDetailProps) =>
       >
         <View style={[Styles.rowSpaceCenter]}>
           <View style={[Styles.rowCenter]}>
-            <Image
-              source={data.image}
+            <View
               style={[
                 Styles.Height32,
                 Styles.Width32,
                 Styles.marginRight8,
+                Styles.backgroundColorWhite,
                 Styles.borderRadius8,
-                Styles.resizeModeContain,
               ]}
-            />
+            >
+              <Image
+                source={{ uri: data?.icon }}
+                style={[Styles.FullHeight, Styles.FullWidth, Styles.resizeModeContain]}
+              />
+            </View>
 
             <Text
               style={[
@@ -289,7 +299,7 @@ const OrderDetailCard: React.FC<OrderDetailProps> = (props: OrderDetailProps) =>
               ]}
               numberOfLines={2}
             >
-              {data.fund_name}
+              {data?.fund_name}
             </Text>
           </View>
         </View>
@@ -297,15 +307,19 @@ const OrderDetailCard: React.FC<OrderDetailProps> = (props: OrderDetailProps) =>
       <View>
         <View style={[Styles.paddingHorizontal16]}>
           <View style={[Styles.row, Styles.spaceBetween]}>
-            <OrderDetails title={'Amount'} data={data.amount} />
-            <OrderDetails title={'Units'} data={data.units} flex_end={true} />
+            <OrderDetails title={'Amount'} data={data?.amount_text} />
+            <OrderDetails title={'Units'} data={data?.units} flex_end={true} />
           </View>
           <View style={[Styles.row, Styles.spaceBetween]}>
-            <OrderDetails title={'NAV'} data={data.nav} />
-            <OrderDetails title={'Allocated Date'} data={data.allocated_date} flex_end={true} />
+            <OrderDetails title={'NAV'} data={data?.nav} />
+            <OrderDetails
+              title={'Allocated Date'}
+              data={data?.units_allocated_at}
+              flex_end={true}
+            />
           </View>
           <View style={[Styles.rowSpaceCenter, Styles.marginBottom16]}>
-            <OrderDetails title={'Transaction ID'} data={data.transaction_id} />
+            <OrderDetails title={'Transaction ID'} data={data?.transaction_id} />
             <TouchableOpacity activeOpacity={0.8} onPress={_handleViewDetails}>
               <Text
                 style={[
@@ -336,7 +350,7 @@ const OrderDetailCard: React.FC<OrderDetailProps> = (props: OrderDetailProps) =>
               >
                 Transaction Status
               </Text>
-              <Transaction data={data.transaction_status} />
+              <Transaction data={data?.transaction_status} />
             </View>
           </>
         )}

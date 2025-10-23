@@ -9,14 +9,14 @@ import React, { useEffect, useState } from 'react';
 import { View, ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StackNavigationProp } from '@react-navigation/stack';
-import { useNavigation } from '@react-navigation/native';
+import { useIsFocused, useNavigation } from '@react-navigation/native';
 import { FlatList } from 'react-native';
 
 // manual import
 import { Styles } from '../../../Theme';
 import { CustomNavBar } from '../../Component/Header';
 import { BasketCard } from '../../Component/Cards';
-import { Statusbar } from '../../Component/StatusBar';
+import { Statusbar } from '../../Component/Statusbar';
 import { Service } from '../../../Service';
 import { ScreenLoader } from '../../Component/Others';
 
@@ -156,13 +156,15 @@ const BasketList: React.FC = () => {
   // useNavigation
   const navigation = useNavigation<NavigationType>();
 
+  const isFocused = useIsFocused();
+
   // useState variable
   const [basketList, setBasketList] = useState([]);
   const [screenLoader, setScreenLoader] = useState<boolean>(true);
 
   useEffect(() => {
     _getBasketList();
-  }, []);
+  }, [isFocused]);
 
   // Function - handle view basket
   const _handleViewBasket = (item: any) => {

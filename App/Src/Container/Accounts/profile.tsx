@@ -18,7 +18,7 @@ import LinearGradient from 'react-native-linear-gradient';
 import { ScrollView } from 'react-native';
 import { ImageBackground } from 'react-native';
 import Images from '../../../Assets/Images';
-import { Statusbar } from '../../Component/StatusBar';
+import { Statusbar } from '../../Component/Statusbar';
 import COLOUR from '../../../Theme/colors';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { useNavigation } from '@react-navigation/native';

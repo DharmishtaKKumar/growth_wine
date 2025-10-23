@@ -98,6 +98,25 @@ export async function _getGeneralData(): Promise<ApiResponse> {
   }
 }
 
+export async function _getOrderFilter(): Promise<ApiResponse> {
+  try {
+    const get = true;
+    const api = 'order/filter-data';
+    const token = null;
+    const params = null;
+
+    const response: ApiResponse = await Service(get, api, params, token);
+    if (response.status_code === 200) {
+      Store.dispatch({ type: 'ORDER_FILTERS', data: response?.data });
+      console.log('ORDER_FILTERS ::=>', JSON.stringify(response?.data));
+    }
+    return response;
+  } catch (err) {
+    console.log('Something went wrong while fetching data.', err);
+    return { status_code: 500, message: 'error' };
+  }
+}
+
 // Function - get otp based on type
 export async function _getOTP(data: Record<string, unknown>): Promise<ApiResponse> {
   try {

@@ -1,7 +1,6 @@
 import {
   View,
   Text,
-  StatusBar,
   ScrollView,
   ImageBackground,
   Image,
@@ -25,6 +24,7 @@ import { scaleWidth } from '../../../Helper/responsive';
 import { PrimaryButton } from '../../Component/Button';
 import { SuccessModal, VerifyOtpModal } from '../../Component/Modal';
 import { StackNavigationProp } from '@react-navigation/stack';
+import { Statusbar } from '../../Component/Statusbar';
 
 // define types
 type RootStackParamList = {
@@ -121,7 +121,7 @@ const Redeem: React.FC<RedeemRouteProps> = (props: RedeemRouteProps) => {
 
   return (
     <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]} edges={['top']}>
-      <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.WHITE} />
+      <Statusbar type={1} />
       <ScrollView
         style={[Styles.flexOne, Styles.paddingVertical16]}
         keyboardShouldPersistTaps={'always'}

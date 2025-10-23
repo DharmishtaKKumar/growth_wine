@@ -19,7 +19,7 @@ import { scaleWidth } from '../../../Helper/responsive';
 import { PrimaryButton } from '../../Component/Button';
 import { CustomTextInput, RadioGroup } from '../../Component/FormElements';
 import { PennyDrop, SuccessModal } from '../../Component/Modal';
-import { Statusbar } from '../../Component/StatusBar';
+import { Statusbar } from '../../Component/Statusbar';
 
 // define types
 type RootStackParamList = {

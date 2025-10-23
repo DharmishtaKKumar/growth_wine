@@ -8,7 +8,6 @@ const App: React.FC = () => {
 
   return (
     <View style={styles.container}>
-      {/* <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} /> */}
       <NewAppScreen templateFileName="App" />
     </View>
   );
