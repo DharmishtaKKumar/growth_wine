@@ -23,36 +23,6 @@ import { Service } from '../../../Service';
 import { ScreenLoader } from '../../Component/Others';
 import Toast from 'react-native-toast-message';
 
-const NOMINEE_LIST = [
-  {
-    nominee_id: 1,
-    name: 'Varghese Mathew',
-    relation_id: 5,
-    relation: 'Father',
-    dob: '12-05-1980',
-    dob_str: null,
-    allocation: 100,
-    identity_proof_type: 1,
-    identity_proof_type_text: 'Aadhaar Card',
-    identity_proof_number: '12345678',
-    nominee_address: {
-      address_line1: 'Bangalore',
-      state_id: 11,
-      state_name: 'Karnataka',
-      city_id: 1,
-      city: 'Bengaluru',
-      pincode: '576457',
-      country_id: 3,
-      country: 'India',
-    },
-    contact_detail: {
-      email: 'varghese@gmail.com',
-      country_code: null,
-      phone_number: '9938919111',
-    },
-  },
-];
-
 // Define the parameter types for each screen in the stack
 type RootStackParamList = {
   'add-new-nominee': { nomineeData: any };
@@ -70,9 +40,10 @@ const ManageNominee: React.FC = () => {
   const [successModal, setSuccessModal] = useState<boolean>(false);
   const [screenLoader, setScreenLoader] = useState<boolean>(true);
   const [selectedNomineeId, setSelectedNomineeId] = useState<number | null>(null);
+  const [optOut, setOptOut] = useState<boolean>(true);
 
   useEffect(() => {
-    setNomineeList(NOMINEE_LIST);
+    // setNomineeList(NOMINEE_LIST);
     _listNominee();
   }, []);
 
@@ -87,6 +58,11 @@ const ManageNominee: React.FC = () => {
     setDeleteModal(true);
   };
 
+  // Function - handle opt out
+  const _handleOptOut = () => {
+    setOptOut(!optOut);
+  };
+
   // Function - handle add new nominee
   const _handleAddNominee = () => {
     navigation.navigate('add-new-nominee');
@@ -94,9 +70,9 @@ const ManageNominee: React.FC = () => {
 
   // Function - handle confirm delete
   const _confirmDelete = () => {
-    setDeleteModal(false);
-    setSuccessModal(true);
-    // _deleteNominee();
+    // setDeleteModal(false);
+    // setSuccessModal(true);
+    _deleteNominee();
   };
 
   // Function - handle continue
@@ -114,7 +90,7 @@ const ManageNominee: React.FC = () => {
       const response = await Service(get, api, params, token);
       console.log(api, '==>', JSON.stringify(response));
       if (response.status_code == 200) {
-        // setNomineeList(response?.data);
+        setNomineeList(response?.data);
         console.log('data', '==>', JSON.stringify(response?.data));
       }
       setScreenLoader(false);
@@ -211,7 +187,7 @@ const ManageNominee: React.FC = () => {
                   Styles.colorPureBlack,
                 ]}
               >
-                {props.data.name}
+                {props.data.nominee_name}
               </Text>
             </View>
             <View style={[Styles.alignItemsFlexEnd]}>
@@ -234,7 +210,7 @@ const ManageNominee: React.FC = () => {
                   Styles.colorPureBlack,
                 ]}
               >
-                {props.data.relation}
+                {props.data.relation ? props.data.relation : '-'}
               </Text>
             </View>
           </View>
@@ -259,7 +235,7 @@ const ManageNominee: React.FC = () => {
                   Styles.colorPureBlack,
                 ]}
               >
-                {props.data.allocation}
+                {props.data.nominee_allocation ? props.data.nominee_allocation : '-'}
               </Text>
             </View>
             <View style={[Styles.alignItemsFlexEnd]}>
@@ -282,7 +258,7 @@ const ManageNominee: React.FC = () => {
                   Styles.colorPureBlack,
                 ]}
               >
-                {props.data.dob}
+                {props.data.nominee_dob ? props.data.nominee_dob : '-'}
               </Text>
             </View>
           </View>
@@ -308,8 +284,15 @@ const ManageNominee: React.FC = () => {
         >
           <CustomNavBar navigationEnabled={true} type={1} title="Manage Nominee" />
           <View style={[Styles.rowCenter]}>
-            <TouchableOpacity activeOpacity={0.7} style={[Styles.marginRight12]}>
-              <Image source={Images.opt_out} style={[Styles.Height20, Styles.Width36]} />
+            <TouchableOpacity
+              activeOpacity={0.7}
+              style={[Styles.marginRight12]}
+              onPress={_handleOptOut}
+            >
+              <Image
+                source={optOut == true ? Images.opt_out : Images.switch_on}
+                style={[Styles.Height20, Styles.Width36, Styles.resizeModeContain]}
+              />
             </TouchableOpacity>
             <Text
               style={[
@@ -322,34 +305,38 @@ const ManageNominee: React.FC = () => {
               Opt out nominee
             </Text>
           </View>
-          <FlatList
-            data={nomineeList}
-            bounces={false}
-            keyboardShouldPersistTaps={'always'}
-            overScrollMode="never"
-            showsVerticalScrollIndicator={false}
-            keyExtractor={(item, index) => `key-${index}`}
-            contentContainerStyle={[Styles.marginTop16, Styles.marginBottom8]}
-            renderItem={({ item }) => {
-              return (
-                <View style={[Styles.marginBottom16]}>
-                  <DetailComponent
-                    data={item}
-                    onEdit={() => _handleEditNominee(item)}
-                    onDelete={() => _handleDeleteNominee(item.id)}
-                  />
-                </View>
-              );
-            }}
-          />
-          <PrimaryButton
-            type={1}
-            loading={false}
-            isDisabled={false}
-            card={false}
-            label="Add new nominee"
-            onPress={_handleAddNominee}
-          />
+          {optOut == true && (
+            <FlatList
+              data={nomineeList}
+              bounces={false}
+              keyboardShouldPersistTaps={'always'}
+              overScrollMode="never"
+              showsVerticalScrollIndicator={false}
+              keyExtractor={(item, index) => `key-${index}`}
+              contentContainerStyle={[Styles.marginTop16, Styles.marginBottom8]}
+              renderItem={({ item }) => {
+                return (
+                  <View style={[Styles.marginBottom16]}>
+                    <DetailComponent
+                      data={item}
+                      onEdit={() => _handleEditNominee(item)}
+                      onDelete={() => _handleDeleteNominee(item.nominee_id)}
+                    />
+                  </View>
+                );
+              }}
+            />
+          )}
+          <View style={[optOut == false && Styles.marginTop16]}>
+            <PrimaryButton
+              type={1}
+              loading={false}
+              isDisabled={false}
+              card={false}
+              label="Add new nominee"
+              onPress={_handleAddNominee}
+            />
+          </View>
         </ScrollView>
       )}
 

@@ -4,9 +4,8 @@
  *   Description : radio group component
  *   Integrations : NA
  *   Version : v1.1
- */
-import React, { useEffect, useState } from 'react';
-import { View, Text, FlatList, TouchableOpacity } from 'react-native';
+ */ import React, { useEffect, useState } from 'react';
+import { View, Text, TouchableOpacity } from 'react-native';
 import { COLORS, Styles } from '../../../Theme';
 import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
@@ -33,6 +32,7 @@ const RadioGroup: React.FC<RadioGroupProps> = (props: RadioGroupProps) => {
   function _handleSelection(id: number) {
     props.onSelectItem(id);
   }
+
   return (
     <View style={[Styles.flexOne]}>
       {props.label && (
@@ -49,47 +49,40 @@ const RadioGroup: React.FC<RadioGroupProps> = (props: RadioGroupProps) => {
           {props.isMandatory && <Text style={[Styles.colorErrorRed]}> *</Text>}
         </Text>
       )}
-      <FlatList
-        data={data}
-        keyExtractor={(item, index) => `radio-${index}`}
-        horizontal={true}
-        bounces={false}
-        scrollEnabled={false}
-        overScrollMode={'never'}
-        contentContainerStyle={[Styles.flexOne]}
-        showsVerticalScrollIndicator={false}
-        showsHorizontalScrollIndicator={false}
-        keyboardShouldPersistTaps={'always'}
-        renderItem={({ item }) => {
-          return (
-            <TouchableOpacity
-              activeOpacity={0.8}
-              disabled={item?.isDisabled ?? false}
-              style={[Styles.rowCenter, Styles.marginRight16, item.isDisabled && Styles.opacity48]}
-              onPress={() => {
-                _handleSelection(item.id);
-              }}
+
+      {/* Use View with flexWrap to allow wrapping to next line */}
+      <View style={[Styles.rowCenter, { flexWrap: 'wrap' }]}>
+        {data.map((item: any, index: number) => (
+          <TouchableOpacity
+            key={`radio-${index}`}
+            activeOpacity={0.8}
+            disabled={item?.isDisabled ?? false}
+            style={[
+              Styles.rowCenter,
+              { marginRight: scaleWidth(16), marginBottom: scaleWidth(8) },
+              item.isDisabled && Styles.opacity48,
+            ]}
+            onPress={() => _handleSelection(item.id)}
+          >
+            <Icon
+              name={props.selectedItem == item.id ? 'selected-radio' : 'unselected-radio'}
+              color={props.selectedItem == item.id ? COLORS.PRIMARY : COLORS.GRANITE_GRAY}
+              size={scaleWidth(20)}
+            />
+            <Text
+              style={[
+                Styles.poppinsRegular,
+                Styles.fontSize14,
+                Styles.lineHeight18,
+                { marginLeft: scaleWidth(8) },
+                Styles.colorBlack,
+              ]}
             >
-              <Icon
-                name={props.selectedItem == item.id ? 'selected-radio' : 'unselected-radio'}
-                color={props.selectedItem == item.id ? COLORS.PRIMARY : COLORS.GRANITE_GRAY}
-                size={scaleWidth(20)}
-              />
-              <Text
-                style={[
-                  Styles.poppinsRegular,
-                  Styles.fontSize14,
-                  Styles.lineHeight18,
-                  Styles.marginLeft8,
-                  Styles.colorBlack,
-                ]}
-              >
-                {item.label ? item.label : item.display_name}
-              </Text>
-            </TouchableOpacity>
-          );
-        }}
-      />
+              {item.label ? item.label : item.display_name}
+            </Text>
+          </TouchableOpacity>
+        ))}
+      </View>
     </View>
   );
 };

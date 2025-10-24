@@ -226,7 +226,7 @@ const OrderList: React.FC = () => {
             </View>
           ) : (
             <View style={[Styles.paddingTop24]}>
-              {filteredOrderList.map((item: any, index: number) => {
+              {filteredOrderList?.map((item: any, index: number) => {
                 return (
                   <View key={`${item.name}-${index}`} style={[Styles.marginBottom16]}>
                     <OrderInfoCard

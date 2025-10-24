@@ -156,6 +156,13 @@ const OrderDetailCard: React.FC<OrderDetailProps> = (props: OrderDetailProps) =>
           const icon_color = order_status.color;
           const nextItem = props.data[index + 1];
           const background_color = nextItem ? _getStatus(nextItem.status).backgroundColor : null;
+          if (
+            index != 0 &&
+            (props?.data[index - 1]?.status == 'Pending' ||
+              props?.data[index - 1]?.status == 'Failed')
+          ) {
+            return;
+          }
           return (
             <View>
               <View style={[Styles.row]}>
@@ -164,8 +171,8 @@ const OrderDetailCard: React.FC<OrderDetailProps> = (props: OrderDetailProps) =>
                   {background_color && (
                     <View
                       style={[
-                        Styles.Height48,
-                        {
+                        item?.status == 'Success' && Styles.Height48,
+                        item?.status == 'Success' && {
                           borderRightWidth: 1,
                           borderStyle: 'dashed',
                           borderColor: background_color,
@@ -204,7 +211,7 @@ const OrderDetailCard: React.FC<OrderDetailProps> = (props: OrderDetailProps) =>
                   )}
                 </View>
               </View>
-              {/* {item.status != 'Success' && (
+              {item.status != 'Success' && (
                 <View
                   style={[
                     Styles.rowCenter,
@@ -248,7 +255,7 @@ const OrderDetailCard: React.FC<OrderDetailProps> = (props: OrderDetailProps) =>
                     </Text>
                   </View>
                 </View>
-              )} */}
+              )}
             </View>
           );
         }}

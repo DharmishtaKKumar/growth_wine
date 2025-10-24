@@ -209,7 +209,7 @@ const CalendarModal: React.FC<CalendarProps> = (props: CalendarProps) => {
             <PrimaryButton
               type={1}
               loading={false}
-              isDisabled={false}
+              isDisabled={!dateSelected || !(dateSelected instanceof Date)}
               card={false}
               label="Confirm date"
               onPress={_handleOnPress}

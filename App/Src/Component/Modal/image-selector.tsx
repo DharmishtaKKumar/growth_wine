@@ -62,7 +62,7 @@ const ImageSelector: React.FC<ImageSelectorProps> = (props: ImageSelectorProps) 
               Styles.paddingHorizontal16,
             ]}
           >
-            “Rayi” Would like to access your photos
+            “Growthvine” Would like to access your photos
           </Text>
           <Text
             style={[

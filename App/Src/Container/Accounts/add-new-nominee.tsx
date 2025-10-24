@@ -19,222 +19,10 @@ import { AddNomineeCard } from '../../Component/Cards';
 import { _formatDate } from '../../../Helper/converter';
 import { DeleteModal, SuccessModal, VerifyOtpModal } from '../../Component/Modal';
 import Images from '../../../Assets/Images';
-
-const NOMINEE_RELATION = [
-  {
-    id: 1,
-    name: 'Wife',
-  },
-  {
-    id: 2,
-    name: 'Husband',
-  },
-  {
-    id: 3,
-    name: 'Son',
-  },
-  {
-    id: 4,
-    name: 'Daughter',
-  },
-  {
-    id: 5,
-    name: 'Father',
-  },
-  {
-    id: 6,
-    name: 'Mother',
-  },
-  {
-    id: 7,
-    name: 'Brother',
-  },
-  {
-    id: 8,
-    name: 'Sister',
-  },
-];
-
-const ID_PROOF = [
-  {
-    id: 1,
-    name: 'Aadhaar Card',
-  },
-  {
-    id: 2,
-    name: 'PAN Card',
-  },
-  {
-    id: 3,
-    name: 'Passport',
-  },
-  {
-    id: 4,
-    name: 'Voter ID',
-  },
-  {
-    id: 5,
-    name: 'Driving License',
-  },
-];
-
-const COUNTRIES = [
-  {
-    id: 1,
-    name: 'United States',
-  },
-  {
-    id: 2,
-    name: 'United Kingdom',
-  },
-  {
-    id: 3,
-    name: 'India',
-  },
-  {
-    id: 4,
-    name: 'Germany',
-  },
-  {
-    id: 5,
-    name: 'France',
-  },
-  {
-    id: 6,
-    name: 'Canada',
-  },
-  {
-    id: 7,
-    name: 'Australia',
-  },
-  {
-    id: 8,
-    name: 'China',
-  },
-  {
-    id: 9,
-    name: 'Japan',
-  },
-  {
-    id: 10,
-    name: 'Brazil',
-  },
-];
-
-const STATES = [
-  {
-    id: 1,
-    name: 'Andhra Pradesh',
-  },
-  {
-    id: 2,
-    name: 'Arunachal Pradesh',
-  },
-  {
-    id: 3,
-    name: 'Assam',
-  },
-  {
-    id: 4,
-    name: 'Bihar',
-  },
-  {
-    id: 5,
-    name: 'Chhattisgarh',
-  },
-  {
-    id: 6,
-    name: 'Goa',
-  },
-  {
-    id: 7,
-    name: 'Gujarat',
-  },
-  {
-    id: 8,
-    name: 'Haryana',
-  },
-  {
-    id: 9,
-    name: 'Himachal Pradesh',
-  },
-  {
-    id: 10,
-    name: 'Jharkhand',
-  },
-  {
-    id: 11,
-    name: 'Karnataka',
-  },
-  {
-    id: 12,
-    name: 'Kerala',
-  },
-  {
-    id: 13,
-    name: 'Madhya Pradesh',
-  },
-  {
-    id: 14,
-    name: 'Maharashtra',
-  },
-  {
-    id: 15,
-    name: 'Manipur',
-  },
-  {
-    id: 16,
-    name: 'Meghalaya',
-  },
-  {
-    id: 17,
-    name: 'Mizoram',
-  },
-  {
-    id: 18,
-    name: 'Nagaland',
-  },
-  {
-    id: 19,
-    name: 'Odisha',
-  },
-  {
-    id: 20,
-    name: 'Punjab',
-  },
-  {
-    id: 21,
-    name: 'Rajasthan',
-  },
-  {
-    id: 22,
-    name: 'Sikkim',
-  },
-  {
-    id: 23,
-    name: 'Tamil Nadu',
-  },
-  {
-    id: 24,
-    name: 'Telangana',
-  },
-  {
-    id: 25,
-    name: 'Tripura',
-  },
-  {
-    id: 26,
-    name: 'Uttar Pradesh',
-  },
-  {
-    id: 27,
-    name: 'Uttarakhand',
-  },
-  {
-    id: 28,
-    name: 'West Bengal',
-  },
-];
+import { Service } from '../../../Service';
+import { useSelector } from 'react-redux';
+import Toast from 'react-native-toast-message';
+import { RadioGroup } from '../../Component/FormElements';
 
 const CITIES = [
   {
@@ -322,10 +110,10 @@ const CITIES = [
 const EMPTY_NOMINEE = [
   {
     nominee_id: null,
-    name: null,
-    relation_id: null,
+    nominee_name: null,
+    nominee_relation: null,
     relation: null,
-    dob: null,
+    nominee_dob: null,
     dob_str: null,
     allocation: 100,
     identity_proof_type: null,
@@ -345,6 +133,28 @@ const EMPTY_NOMINEE = [
       email: null,
       country_code: null,
       phone_number: null,
+    },
+    guardian_name: null,
+    guardian_dob: null,
+    guardian_relationship_id: null,
+    guardian_relationship: null,
+    guardian_id_proof_type: null,
+    guardian_id_proof_type_text: null,
+    guardian_id_proof_number: null,
+    guardian_contact_detail: {
+      email: null,
+      country_code: null,
+      phone_number: null,
+    },
+    guardian_address: {
+      address_line_1: null,
+      state_id: null,
+      state_name: null,
+      city_id: null,
+      city: null,
+      pincode: null,
+      country_id: null,
+      country: null,
     },
   },
 ];
@@ -368,6 +178,9 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
   // useNavigation variable
   const navigation = useNavigation<NavigationType>();
 
+  // useSelector variable
+  const GENERAL_DATA = useSelector((state: any) => state.Reducer.GENERAL_DATA);
+
   // useState variables
   const [nomineeData, setNomineeData] = useState<any>([]);
   const [nomineeStatus, setNomineeStatus] = useState<number>(1); // 1 - add nominee, 2 - update nominee
@@ -376,8 +189,14 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
   const [showOtpModal, setShowOtpModal] = useState<boolean>(false);
   const [confirmModal, setConfirmModal] = useState<boolean>(false);
   const [successModal, setSuccessModal] = useState<boolean>(false);
+  const [states, setStates] = useState<any>([]);
+  const [statementVisibility, setStatusVisibility] = useState<number>(
+    GENERAL_DATA?.general_data?.nominations_info_visibility[0]?.id,
+  );
 
   useEffect(() => {
+    console.log('General data::', GENERAL_DATA);
+    _getStates();
     if (props.route.params?.nomineeData) {
       setNomineeStatus(2);
       setNomineeData(props.route.params?.nomineeData);
@@ -389,7 +208,7 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
         setNomineeData([...nomineeData]);
       }
     }
-  }, [props.route.params?.nomineeData]);
+  }, [props.route.params?.nomineeData, GENERAL_DATA]);
 
   // Function - validating nominee input details
   const _validateNomineeData = () => {
@@ -407,25 +226,28 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
       nominee_errors = {};
       //   let nominee_age = null;
 
-      if (local_nominees[i]['dob'] != null) {
-        let new_date = _formatDate(local_nominees[i]['dob']);
+      if (local_nominees[i]['nominee_dob'] != null) {
+        let new_date = _formatDate(local_nominees[i]['nominee_dob']);
         new_date = new Date(new_date);
         // nominee_age = _getAge(new_date);
       }
 
-      if (local_nominees[i]['name'] == null || local_nominees[i]['name'].length == 0) {
+      if (
+        local_nominees[i]['nominee_name'] == null ||
+        local_nominees[i]['nominee_name'].length == 0
+      ) {
         nominee_errors = {
           index: i,
           name: 'Name is required',
         };
-      } else if (local_nominees[i]['dob'] == null) {
+      } else if (local_nominees[i]['nominee_dob'] == null) {
         nominee_errors = {
           index: i,
           dateOfBirth: 'Date of birth is required',
         };
       } else if (
-        local_nominees[i]['relation_id'] == '' ||
-        local_nominees[i]['relation_id'] == null
+        local_nominees[i]['nominee_relation'] == '' ||
+        local_nominees[i]['nominee_relation'] == null
       ) {
         nominee_errors = {
           index: i,
@@ -641,12 +463,21 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
     return validation_status;
   };
 
+  // Function handle state visibility
+  const _handleSelectStatementVisibility = (id: number) => {
+    setStatusVisibility(id);
+  };
+
   // Function - handle add new nominee
   const _handleAddNominee = () => {
     const validation = _validateNomineeData();
+    console.log('adding....');
+    console.log('adding....', validation);
     if (validation == true) {
-      Keyboard.dismiss();
-      setShowOtpModal(true);
+      console.log('adding....');
+      // Keyboard.dismiss();
+      // setShowOtpModal(true);
+      _updateNominee();
     }
   };
 
@@ -682,6 +513,86 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
     navigation.replace('manage-nominee');
   };
 
+  // API Function - get states
+  async function _getStates() {
+    const get = true;
+    const api = 'general/states';
+    const token = null;
+    const params = null;
+    try {
+      const response = await Service(get, api, params, token);
+      console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
+
+      if (response.status_code == 200) {
+        setStates(response?.data);
+      }
+    } catch (err) {
+      console.log('Something went wrong', err);
+    }
+  }
+
+  // API Function - update nominee
+  async function _updateNominee() {
+    const formattedNominee = nomineeData.map((item: any) => ({
+      nominee_id: item.nominee_id ?? null,
+      nominee_name: item.nominee_name,
+      nominee_relation: item.nominee_relation,
+      relation: item.relation,
+      nominee_dob: item.nominee_dob,
+      allocation: item.allocation,
+      identity_proof_type: item.identity_proof_type,
+      identity_proof_type_text: item.identity_proof_type_text,
+      identity_proof_number: item.identity_proof_number,
+      contact_detail: {
+        email: item.contact_detail.email,
+        country_code: item.contact_detail.country_code,
+        phone_number: item.contact_detail.phone_number,
+      },
+      nominee_address: {
+        address_line_1: item.nominee_address.address_line1,
+        state_id: item.nominee_address.state_id,
+        state_name: item.nominee_address.state_name,
+        city_id: item.nominee_address.city_id,
+        city: item.nominee_address.city,
+        pincode: item.nominee_address.pincode,
+        country_id: item.nominee_address.country_id,
+        country: item.nominee_address.country,
+      },
+      guardian_name: item.guardian_name,
+      guardian_dob: item.guardian_dob,
+      guardian_relationship_id: item.guardian_relationship_id,
+      guardian_relationship: item.guardian_relationship,
+      guardian_id_proof_type: item.guardian_id_proof_type,
+      guardian_id_proof_type_text: item.guardian_id_proof_type_text,
+      guardian_id_proof_number: item.guardian_id_proof_number,
+      guardian_contact_detail: item.guardian_contact_detail,
+      guardian_address: item.guardian_address,
+      opt_in: item.opt_in ?? true,
+    }));
+    const get = false;
+    const api = 'profile/upsert-nominee';
+    const token = null;
+    const params = {
+      is_nominee_available: nomineeStatus == 2 ? true : false,
+      nominations_info_visibility: statementVisibility,
+      nominee: formattedNominee,
+    };
+
+    try {
+      const response = await Service(get, api, params, token);
+      console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
+
+      if (response.status_code == 200) {
+        Keyboard.dismiss();
+        setShowOtpModal(true);
+      } else {
+        Toast.show({ type: 'failure', text1: response?.message });
+      }
+    } catch (err) {
+      console.log('Something went wrong', err);
+    }
+  }
+
   return (
     <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]} edges={['top']}>
       <Statusbar type={1} />
@@ -699,10 +610,10 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
               <View style={[]} key={index}>
                 <AddNomineeCard
                   data={item}
-                  relationData={NOMINEE_RELATION}
-                  documentType={ID_PROOF}
-                  countries={COUNTRIES}
-                  states={STATES}
+                  relationData={GENERAL_DATA?.general_data?.nominee_relation}
+                  documentType={GENERAL_DATA?.general_data?.nominee_identity_proof}
+                  countries={GENERAL_DATA?.country_data}
+                  states={states}
                   cities={CITIES}
                   error={nomineeErrors}
                   index={index}
@@ -711,6 +622,15 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
               </View>
             );
           })}
+        </View>
+        <View style={[Styles.marginBottom20]}>
+          <RadioGroup
+            data={GENERAL_DATA?.general_data?.nominations_info_visibility}
+            isMandatory={true}
+            label={'Nominee visibility on account statement'}
+            selectedItem={statementVisibility}
+            onSelectItem={_handleSelectStatementVisibility}
+          />
         </View>
         <View style={[Styles.marginTop24]}>
           <PrimaryButton

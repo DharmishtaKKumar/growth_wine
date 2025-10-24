@@ -167,10 +167,10 @@ const AddNomineeCard: React.FC<NomineeCardProps> = (props: NomineeCardProps) => 
     console.log('updated data nominee ::=> ', props.data);
     if (props.data != undefined) {
       const data = props.data;
-      setNomineeName(data.name ? data.name : null);
+      setNomineeName(data.nominee_name ? data.nominee_name : null);
       setRelation(data.relation ? data.relation : null);
-      setRelationId(data.relation_id ? data.relation_id : null);
-      setDob(data.dob ? data.dob : null);
+      setRelationId(data.nominee_relation ? data.nominee_relation : null);
+      setDob(data.nominee_dob ? data.nominee_dob : null);
       setAllocation(data.allocation ? data.allocation.toString() : null);
       setNomineeIdentityNumber(data?.identity_proof_number ? data?.identity_proof_number : null);
       setNomineeDocument(data?.identity_proof_type_text ? data?.identity_proof_type_text : null);
@@ -490,10 +490,10 @@ const AddNomineeCard: React.FC<NomineeCardProps> = (props: NomineeCardProps) => 
   const _updateNomineeData = () => {
     const data = {
       nominee_id: null,
-      name: nomineeName,
-      relation_id: relationId,
+      nominee_name: nomineeName,
+      nominee_relation: relationId,
       relation: relation,
-      dob: dob,
+      nominee_dob: dob,
       dob_str: null,
       allocation: props.type == 1 ? 100 : Number(allocation),
       // guardian_name: guardianName,
