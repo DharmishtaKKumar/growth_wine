@@ -17,6 +17,7 @@ import { scaleWidth } from '../../../Helper/responsive';
 import { RouteProp } from '@react-navigation/native';
 import { Service } from '../../../Service';
 import { ScreenLoader } from '../../Component/Others';
+import RenderHTML from 'react-native-render-html';
 
 // const POPULAR_FAQ = [
 //   {
@@ -108,6 +109,30 @@ const FaqDetail: React.FC<FaqRouteProps> = (props: FaqRouteProps) => {
     }
   };
 
+  // HTML tag styles
+  const tagsStyles = {
+    p: {
+      color: COLORS.BLACK,
+      fontFamily: 'Poppins-Regular',
+      fontSize: scaleWidth(12),
+      lineHeight: scaleWidth(18),
+      marginBottom: scaleWidth(6),
+    },
+    strong: { fontFamily: 'Poppins-Medium', fontWeight: '600' },
+    b: { fontFamily: 'Poppins-Medium', fontWeight: '600' },
+    ul: { paddingLeft: scaleWidth(14), marginBottom: scaleWidth(6) },
+    li: {
+      fontFamily: 'Poppins-Regular',
+      fontSize: scaleWidth(12),
+      color: COLORS.BLACK,
+      lineHeight: scaleWidth(18),
+      marginBottom: scaleWidth(4),
+    },
+    br: { height: 4 },
+  };
+
+  const system_fonts = ['Poppins-Regular', 'Poppins-Medium', 'Poppins-SemiBold'];
+
   // Function - render section header
   const _renderHeader = (content: any, index: number, is_active: boolean) => {
     const isFirstItem = index == 0;
@@ -156,6 +181,7 @@ const FaqDetail: React.FC<FaqRouteProps> = (props: FaqRouteProps) => {
 
   // Function - render section content
   const _renderContent = (content: any, index: number, is_active: boolean) => {
+    const htmlContent = content?.answer_html || content?.answer || '';
     return (
       <View
         style={[
@@ -164,11 +190,27 @@ const FaqDetail: React.FC<FaqRouteProps> = (props: FaqRouteProps) => {
           is_active && Styles.backgroundColorAntiFlashWhite2,
         ]}
       >
-        <Text
+        {/* <Text
           style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight18, Styles.colorBlack]}
         >
           {content.answer}
-        </Text>
+        </Text> */}
+        <RenderHTML
+          contentWidth={Dimensions.get('window').width - 40}
+          source={{ html: htmlContent }}
+          tagsStyles={tagsStyles}
+          systemFonts={system_fonts}
+          enableCSSInlineProcessing={false}
+          defaultTextProps={{
+            allowFontScaling: false,
+            selectable: true,
+          }}
+          renderersProps={{
+            p: { ignoredStyles: ['margin', 'padding'] },
+            ul: { ignoredStyles: ['margin'] },
+            ol: { ignoredStyles: ['margin'] },
+          }}
+        />
       </View>
     );
   };

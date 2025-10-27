@@ -13,6 +13,7 @@ import { CustomTextInput, CustomDropDown, CustomDatePicker } from '../FormElemen
 import { Styles } from '../../../Theme';
 import { DropDownModal } from '../Modal';
 import { _formatDate, _getAge } from '../../../Helper/converter';
+import { Service } from '../../../Service';
 
 // Define nominee card props object data type
 type NomineeCardProps = {
@@ -22,7 +23,6 @@ type NomineeCardProps = {
   nominationInfo: any;
   countries: any;
   states: any;
-  cities: any;
   countryCode: string;
   error: any;
   index: number;
@@ -93,6 +93,7 @@ const AddNomineeCard: React.FC<NomineeCardProps> = (props: NomineeCardProps) => 
   const [nomineeState, setNomineeState] = useState<string | null>(null);
   const [nomineeStateError, setNomineeStateError] = useState<string>('');
 
+  const [cities, setCities] = useState<any>([]);
   const [showNomineeCityModal, setShowNomineeCityModal] = useState<boolean>(false);
   const [nomineeCityId, setNomineeCityId] = useState<number | null>(null);
   const [nomineeCity, setNomineeCity] = useState<string | null>(null);
@@ -180,7 +181,7 @@ const AddNomineeCard: React.FC<NomineeCardProps> = (props: NomineeCardProps) => 
       );
       setNomineeEmail(data.contact_detail?.email ? data.contact_detail?.email : null);
       setNomineeAddressLineOne(
-        data.nominee_address?.address_line1 ? data.nominee_address?.address_line1 : null,
+        data.nominee_address?.address_line_1 ? data.nominee_address?.address_line_1 : null,
       );
       setNomineeCountry(data.nominee_address?.country ? data.nominee_address?.country : null);
       setNomineeCountryId(
@@ -204,7 +205,7 @@ const AddNomineeCard: React.FC<NomineeCardProps> = (props: NomineeCardProps) => 
       // setGuardianDocumentId(data.guardian_id_proof_type ? data.guardian_id_proof_type : null);
       // setGuardianPhone(data.guardian_contact_detail?.phone_number ? data.guardian_contact_detail?.phone_number : null);
       // setGuardianEmail(data.guardian_contact_detail?.email ? data.guardian_contact_detail?.email : null);
-      // setGuardianAddress(data.guardian_address?.address_line1 ? data.guardian_address?.address_line1 : null);
+      // setGuardianAddress(data.guardian_address?.address_line_1 ? data.guardian_address?.address_line_1 : null);
       // setGuardianCountry(data.guardian_address?.country ? data.guardian_address?.country : null);
       // setGuardianCountryId(data.guardian_address?.country_id ? data.guardian_address?.country_id : null);
       // setGuardianState(data.guardian_address?.state_name ? data.guardian_address?.state_name : null);
@@ -350,24 +351,25 @@ const AddNomineeCard: React.FC<NomineeCardProps> = (props: NomineeCardProps) => 
 
   const _handleSelectItem = (item: any, id: number) => {
     if (id == 1) {
-      setRelation(item.name);
-      setRelationId(item.id);
+      setRelation(item?.name);
+      setRelationId(item?.id);
       setShowRelationModal(false);
     } else if (id == 2) {
-      setNomineeDocument(item.name);
-      setNomineeDocumentId(item.id);
+      setNomineeDocument(item?.name);
+      setNomineeDocumentId(item?.id);
       setShowNomineeDocumentModal(false);
     } else if (id == 3) {
-      setNomineeCountry(item.name);
-      setNomineeCountryId(item.id);
+      setNomineeCountry(item?.name);
+      setNomineeCountryId(item?.id);
       setShowNomineeCountryModal(false);
     } else if (id == 4) {
-      setNomineeState(item.name);
-      setNomineeStateId(item.id);
+      setNomineeState(item?.name);
+      setNomineeStateId(item?.id);
       setShowNomineeStateModal(false);
+      _getCities(item?.id);
     } else if (id == 5) {
-      setNomineeCity(item.name);
-      setNomineeCityId(item.id);
+      setNomineeCity(item?.name);
+      setNomineeCityId(item?.id);
       setShowNomineeCityModal(false);
     }
   };
@@ -503,7 +505,7 @@ const AddNomineeCard: React.FC<NomineeCardProps> = (props: NomineeCardProps) => 
       // guardian_id_proof_type_text: guardianDocument,
       // guardian_id_proof_number: guardianIdentityNumber,
       // guardian_address: {
-      //   address_line1: guardianAddress,
+      //   address_line_1: guardianAddress,
       //   state_id: guardianStateId,
       //   state_name: guardianState,
       //   city_id: guardianCityId,
@@ -521,7 +523,7 @@ const AddNomineeCard: React.FC<NomineeCardProps> = (props: NomineeCardProps) => 
       identity_proof_type_text: nomineeDocument,
       identity_proof_number: nomineeIdentityNumber,
       nominee_address: {
-        address_line1: nomineeAddressLineOne,
+        address_line_1: nomineeAddressLineOne,
         state_id: nomineeStateId,
         state_name: nomineeState,
         city_id: nomineeCityId,
@@ -539,6 +541,25 @@ const AddNomineeCard: React.FC<NomineeCardProps> = (props: NomineeCardProps) => 
     props.updatedData(data, props.index);
     console.log('nominee data updated ::::', data);
   };
+
+  // API Function - get cities
+  async function _getCities(id: number) {
+    const get = false;
+    const api = 'general/cities';
+    const token = null;
+    const params = {
+      state_id: id,
+    };
+    try {
+      const response = await Service(get, api, params, token);
+      console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
+      if (response.status_code == 200) {
+        setCities(response?.data);
+      }
+    } catch (err) {
+      console.log('Something went wrong', err);
+    }
+  }
 
   return (
     <View>
@@ -940,7 +961,7 @@ const AddNomineeCard: React.FC<NomineeCardProps> = (props: NomineeCardProps) => 
           show={showNomineeCityModal}
           id={1}
           label="Please select city"
-          data={props.cities}
+          data={cities}
           type={1}
           selectedId={nomineeCityId}
           searchInput={false}

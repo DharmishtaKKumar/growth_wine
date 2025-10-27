@@ -25,7 +25,7 @@ import Toast from 'react-native-toast-message';
 
 // Define the parameter types for each screen in the stack
 type RootStackParamList = {
-  'add-new-nominee': { nomineeData: any };
+  'add-new-nominee': { nomineeData: any; visibility: number };
 };
 
 type NavigationType = StackNavigationProp<RootStackParamList>;
@@ -41,6 +41,7 @@ const ManageNominee: React.FC = () => {
   const [screenLoader, setScreenLoader] = useState<boolean>(true);
   const [selectedNomineeId, setSelectedNomineeId] = useState<number | null>(null);
   const [optOut, setOptOut] = useState<boolean>(true);
+  const [nominationVisibility, setNominationVisibility] = useState<number | null>(null);
 
   useEffect(() => {
     // setNomineeList(NOMINEE_LIST);
@@ -49,7 +50,10 @@ const ManageNominee: React.FC = () => {
 
   // Function - handle edit nominee
   const _handleEditNominee = (data: any) => {
-    navigation.navigate('add-new-nominee', { nomineeData: [data] });
+    navigation.navigate('add-new-nominee', {
+      nomineeData: [data],
+      visibility: nominationVisibility,
+    });
   };
 
   // Function - handle delete nominee
@@ -90,7 +94,8 @@ const ManageNominee: React.FC = () => {
       const response = await Service(get, api, params, token);
       console.log(api, '==>', JSON.stringify(response));
       if (response.status_code == 200) {
-        setNomineeList(response?.data);
+        setNomineeList(response?.data?.nominees);
+        setNominationVisibility(response?.data?.nominations_info_visibility);
         console.log('data', '==>', JSON.stringify(response?.data));
       }
       setScreenLoader(false);
@@ -143,7 +148,7 @@ const ManageNominee: React.FC = () => {
               Styles.marginLeft4,
             ]}
           >
-            Nominee {props.data.nominee_id}
+            Nominee {props?.data?.nominee_id}
           </Text>
           <View style={[Styles.rowCenter]}>
             <TouchableOpacity
@@ -187,7 +192,7 @@ const ManageNominee: React.FC = () => {
                   Styles.colorPureBlack,
                 ]}
               >
-                {props.data.nominee_name}
+                {props?.data?.nominee_name}
               </Text>
             </View>
             <View style={[Styles.alignItemsFlexEnd]}>
@@ -210,7 +215,7 @@ const ManageNominee: React.FC = () => {
                   Styles.colorPureBlack,
                 ]}
               >
-                {props.data.relation ? props.data.relation : '-'}
+                {props?.data?.relation ? props?.data?.relation : '-'}
               </Text>
             </View>
           </View>
@@ -235,7 +240,7 @@ const ManageNominee: React.FC = () => {
                   Styles.colorPureBlack,
                 ]}
               >
-                {props.data.nominee_allocation ? props.data.nominee_allocation : '-'}
+                {props?.data?.nominee_allocation ? props?.data?.nominee_allocation : '-'}
               </Text>
             </View>
             <View style={[Styles.alignItemsFlexEnd]}>
@@ -258,7 +263,7 @@ const ManageNominee: React.FC = () => {
                   Styles.colorPureBlack,
                 ]}
               >
-                {props.data.nominee_dob ? props.data.nominee_dob : '-'}
+                {props?.data?.nominee_dob ? props?.data?.nominee_dob : '-'}
               </Text>
             </View>
           </View>

@@ -9,7 +9,7 @@ import React, { useEffect, useState } from 'react';
 import { View, Text, ScrollView, FlatList, TouchableOpacity, Image } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StackNavigationProp } from '@react-navigation/stack';
-import { useNavigation } from '@react-navigation/native';
+import { useIsFocused, useNavigation } from '@react-navigation/native';
 
 // manual import
 import { COLORS, Styles } from '../../../Theme';
@@ -23,7 +23,7 @@ import { ScreenLoader } from '../../Component/Others';
 
 // define types
 type RootStackParamList = {
-  'bank-detail': { data: any };
+  'bank-detail': { id: number };
   'add-new-bank': undefined;
 };
 
@@ -53,13 +53,16 @@ const ManageBank: React.FC = () => {
   // useNavigation variable
   const navigation = useNavigation<NavigationType>();
 
+  // useIsFocused variable
+  const isFocused = useIsFocused();
+
   // useState variables
   const [bankList, setBankList] = useState<any>([]);
   const [screenLoader, setScreenLoader] = useState<boolean>(true);
 
   useEffect(() => {
     _listBank();
-  }, []);
+  }, [isFocused]);
 
   // Function - handle bank detail
   const _handleBankDetail = (id: number) => {

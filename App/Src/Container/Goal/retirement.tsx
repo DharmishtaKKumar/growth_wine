@@ -222,7 +222,7 @@ const Retirement: React.FC<RetirementProps> = (props: RetirementProps) => {
     try {
       const params = { investment_type_id: investment_type_id, is_invested: false };
       const response = await _getGoalDetail(params);
-      console.log('retirement response => ', JSON.stringify(response));
+      console.log('retirement response => ', JSON.stringify(response), JSON.stringify(params));
       if (response?.status_code == 200) {
         setGoalDetail(response?.data);
         const meta_data = response?.data?.admin_configured?.meta_data;

@@ -6,7 +6,7 @@
  *   Version : v1.1
  */
 import React, { useEffect, useRef, useState } from 'react';
-import { View, Text, ScrollView, TouchableOpacity, TextInput } from 'react-native';
+import { View, Text, ScrollView, TouchableOpacity, TextInput, Keyboard } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { useNavigation } from '@react-navigation/native';
@@ -20,6 +20,8 @@ import { PrimaryButton } from '../../Component/Button';
 import { CustomTextInput, RadioGroup } from '../../Component/FormElements';
 import { PennyDrop, SuccessModal } from '../../Component/Modal';
 import { Statusbar } from '../../Component/Statusbar';
+import { Service } from '../../../Service';
+import Toast from 'react-native-toast-message';
 
 // define types
 type RootStackParamList = {
@@ -61,6 +63,7 @@ const AddNewBank: React.FC = () => {
   const [focusId, setFocusId] = useState<string>('');
   const [showPennyDrop, setShowPennyDrop] = useState<boolean>(false);
   const [showSuccessModal, setShowSuccessModal] = useState<boolean>(false);
+  const [apiLoading, setApiLoading] = useState<boolean>(false);
 
   // reset errors
   useEffect(() => {
@@ -98,19 +101,22 @@ const AddNewBank: React.FC = () => {
   // Function - handle verify
   const _handleVerify = () => {
     const valid = _validation();
+    Keyboard.dismiss();
+    setApiLoading(true);
     if (valid === true) {
-      setShowPennyDrop(true);
-      setTimeout(() => {
-        setShowPennyDrop(false);
-        setShowSuccessModal(true);
-      }, 1000);
+      // setShowPennyDrop(true);
+      // setTimeout(() => {
+      //   setShowPennyDrop(false);
+      //   setShowSuccessModal(true);
+      // }, 1000);
+      _addNewBank();
     }
   };
 
   // Function - handle view details
   const _handleViewDetails = () => {
     setShowSuccessModal(false);
-    navigation.navigate('manage-bank');
+    navigation.replace('manage-bank');
   };
 
   // Function - validation
@@ -127,6 +133,38 @@ const AddNewBank: React.FC = () => {
     }
     return true;
   };
+
+  // API Function - add new bank
+  async function _addNewBank() {
+    const get = false;
+    const api = 'profile/bank/add-bank';
+    const token = null;
+    const params = {
+      bank_id: null,
+      account_number: accountNumber,
+      account_holder_name: name,
+      account_type: accountType,
+      ifsc: ifscCode,
+      primary: setAsPrimary,
+    };
+    try {
+      const response = await Service(get, api, params, token);
+      console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
+      if (response.status_code == 200) {
+        setShowPennyDrop(true);
+        setTimeout(() => {
+          setShowPennyDrop(false);
+          setShowSuccessModal(true);
+        }, 1000);
+      } else {
+        Toast.show({ type: 'failure', text1: response?.message });
+      }
+      setApiLoading(false);
+    } catch (err) {
+      console.log('Something went wrong.', err);
+      setApiLoading(false);
+    }
+  }
 
   return (
     <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]} edges={['top']}>
@@ -159,7 +197,7 @@ const AddNewBank: React.FC = () => {
               focusId={focusId}
               secureTextEntry={false}
               returnKeyType="done"
-              keyboardType="default"
+              keyboardType="number-pad"
               autoCapitalize="none"
               autoFocus={false}
               onChangeText={(val) => setAccountNumber(val)}
@@ -223,7 +261,7 @@ const AddNewBank: React.FC = () => {
               onBlur={() => _onBlurAnimation()}
               onFocus={() => _onFocusAnimation('ifsc')}
               autoCompleteType="none"
-              onSubmitEditing={() => ifscRef.current?.focus()}
+              onSubmitEditing={() => Keyboard.dismiss()}
             />
           </View>
           <TouchableOpacity
@@ -279,8 +317,8 @@ const AddNewBank: React.FC = () => {
         </View>
         <PrimaryButton
           type={1}
-          loading={false}
-          isDisabled={false}
+          loading={apiLoading}
+          isDisabled={apiLoading}
           card={false}
           label="Verify"
           onPress={_handleVerify}
@@ -292,8 +330,8 @@ const AddNewBank: React.FC = () => {
         <SuccessModal
           show={showSuccessModal}
           btnType={1}
-          content={'Mandate Created'}
-          message={'Your payment mandate has been set up successfully and is ready to use.'}
+          content={'Bank Verified'}
+          message={'Your bank account is verified. You can now proceed to set up a mandate.'}
           label="View Details"
           onClose={() => setShowSuccessModal(false)}
           onPress={_handleViewDetails}

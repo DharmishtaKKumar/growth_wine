@@ -142,7 +142,7 @@ const Faq: React.FC = () => {
     );
   };
 
-  // ✅ render content (HTML inside)
+  // render content (HTML inside)
   const _renderContent = (content: any, index: number, is_active: boolean) => {
     const htmlContent = content?.answer_html || content?.answer || '';
 

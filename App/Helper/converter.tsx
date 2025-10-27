@@ -6,7 +6,7 @@
  *   Version : v1.1
  */
 
-// ✅ Function to format number to Indian Rupees format
+// Function to format number to Indian Rupees format
 export const _formatToRupees = (val: string | number): string => {
   if (val === null || val === undefined) return '';
   if (val === '.') return '0.';
@@ -30,12 +30,12 @@ export const _formatToRupees = (val: string | number): string => {
   return formatted;
 };
 
-// ✅ Reverse a date from DD-MM-YYYY to YYYY-MM-DD
+// Reverse a date from DD-MM-YYYY to YYYY-MM-DD
 export const _formatDate = (dateString: string): string => {
   return dateString.split('-').reverse().join('-');
 };
 
-// ✅ Calculate age from birth date
+// Calculate age from birth date
 export const _getAge = (dateString: string): string => {
   const today = new Date();
   const birthDate = new Date(dateString);
@@ -47,7 +47,7 @@ export const _getAge = (dateString: string): string => {
   return age.toString(); // Return string since function is typed to return string
 };
 
-// ✅ Format amount with suffix (K, Lakh, Cr)
+// Format amount with suffix (K, Lakh, Cr)
 export const _formatAmount = (amount: number): string => {
   if (amount >= 10000000) {
     return (amount / 10000000).toFixed(2) + ' Cr';
@@ -60,7 +60,7 @@ export const _formatAmount = (amount: number): string => {
   }
 };
 
-// ✅ Get suffix (st, nd, rd, th) for dates
+// Get suffix (st, nd, rd, th) for dates
 export function _getSuffixesDate(day: string): string {
   if (day === '1' || day === '21' || day === '31') {
     return 'st';

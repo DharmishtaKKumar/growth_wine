@@ -26,7 +26,7 @@ export async function _getGoalDetail(data: GoalDetailParams): Promise<ApiRespons
     const response: ApiResponse = await Service(get, api, params, token);
 
     if (response.status_code === 200) {
-      console.log('GOAL_DETAIL ::=>', JSON.stringify(response), JSON.stringify(params));
+      console.log(api, '::=>', JSON.stringify(response), JSON.stringify(params));
     }
 
     return response;

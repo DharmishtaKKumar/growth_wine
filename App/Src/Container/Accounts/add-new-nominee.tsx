@@ -24,88 +24,88 @@ import { useSelector } from 'react-redux';
 import Toast from 'react-native-toast-message';
 import { RadioGroup } from '../../Component/FormElements';
 
-const CITIES = [
-  {
-    id: 1,
-    name: 'Bengaluru',
-  },
-  {
-    id: 2,
-    name: 'Mysuru',
-  },
-  {
-    id: 3,
-    name: 'Mangaluru',
-  },
-  {
-    id: 4,
-    name: 'Hubballi',
-  },
-  {
-    id: 5,
-    name: 'Dharwad',
-  },
-  {
-    id: 6,
-    name: 'Belagavi',
-  },
-  {
-    id: 7,
-    name: 'Ballari',
-  },
-  {
-    id: 8,
-    name: 'Tumakuru',
-  },
-  {
-    id: 9,
-    name: 'Shivamogga',
-  },
-  {
-    id: 10,
-    name: 'Davangere',
-  },
-  {
-    id: 11,
-    name: 'Hassan',
-  },
-  {
-    id: 12,
-    name: 'Bagalkot',
-  },
-  {
-    id: 13,
-    name: 'Bidar',
-  },
-  {
-    id: 14,
-    name: 'Chikkamagaluru',
-  },
-  {
-    id: 15,
-    name: 'Raichur',
-  },
-  {
-    id: 16,
-    name: 'Gadag',
-  },
-  {
-    id: 17,
-    name: 'Kolar',
-  },
-  {
-    id: 18,
-    name: 'Vijayapura',
-  },
-  {
-    id: 19,
-    name: 'Karwar',
-  },
-  {
-    id: 20,
-    name: 'Chitradurga',
-  },
-];
+// const CITIES = [
+//   {
+//     id: 1,
+//     name: 'Bengaluru',
+//   },
+//   {
+//     id: 2,
+//     name: 'Mysuru',
+//   },
+//   {
+//     id: 3,
+//     name: 'Mangaluru',
+//   },
+//   {
+//     id: 4,
+//     name: 'Hubballi',
+//   },
+//   {
+//     id: 5,
+//     name: 'Dharwad',
+//   },
+//   {
+//     id: 6,
+//     name: 'Belagavi',
+//   },
+//   {
+//     id: 7,
+//     name: 'Ballari',
+//   },
+//   {
+//     id: 8,
+//     name: 'Tumakuru',
+//   },
+//   {
+//     id: 9,
+//     name: 'Shivamogga',
+//   },
+//   {
+//     id: 10,
+//     name: 'Davangere',
+//   },
+//   {
+//     id: 11,
+//     name: 'Hassan',
+//   },
+//   {
+//     id: 12,
+//     name: 'Bagalkot',
+//   },
+//   {
+//     id: 13,
+//     name: 'Bidar',
+//   },
+//   {
+//     id: 14,
+//     name: 'Chikkamagaluru',
+//   },
+//   {
+//     id: 15,
+//     name: 'Raichur',
+//   },
+//   {
+//     id: 16,
+//     name: 'Gadag',
+//   },
+//   {
+//     id: 17,
+//     name: 'Kolar',
+//   },
+//   {
+//     id: 18,
+//     name: 'Vijayapura',
+//   },
+//   {
+//     id: 19,
+//     name: 'Karwar',
+//   },
+//   {
+//     id: 20,
+//     name: 'Chitradurga',
+//   },
+// ];
 
 const EMPTY_NOMINEE = [
   {
@@ -120,7 +120,7 @@ const EMPTY_NOMINEE = [
     identity_proof_type_text: null,
     identity_proof_number: null,
     nominee_address: {
-      address_line1: null,
+      address_line_1: null,
       state_id: null,
       state_name: null,
       city_id: null,
@@ -193,6 +193,7 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
   const [statementVisibility, setStatusVisibility] = useState<number>(
     GENERAL_DATA?.general_data?.nominations_info_visibility[0]?.id,
   );
+  const [apiLoading, setApiLoading] = useState<boolean>(false);
 
   useEffect(() => {
     console.log('General data::', GENERAL_DATA);
@@ -200,8 +201,10 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
     if (props.route.params?.nomineeData) {
       setNomineeStatus(2);
       setNomineeData(props.route.params?.nomineeData);
+      setStatusVisibility(props?.route?.params?.visibility);
     } else {
       setNomineeStatus(1);
+      setStatusVisibility(GENERAL_DATA?.general_data?.nominations_info_visibility[0]?.id);
       if (nomineeData.length == 0) {
         setNomineeData(EMPTY_NOMINEE);
       } else {
@@ -323,8 +326,8 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
       //         email: 'Email is not valid',
       //       };
       //     } else if (
-      //       local_nominees[i].guardian_address.address_line1 == null ||
-      //       local_nominees[i].guardian_address.address_line1 == ''
+      //       local_nominees[i].guardian_address.address_line_1 == null ||
+      //       local_nominees[i].guardian_address.address_line_1 == ''
       //     ) {
       //       nominee_errors = {
       //         index: i,
@@ -411,8 +414,8 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
             nomineeEmail: 'Email is not valid',
           };
         } else if (
-          local_nominees[i].nominee_address.address_line1 == null ||
-          local_nominees[i].nominee_address.address_line1 == ''
+          local_nominees[i].nominee_address.address_line_1 == null ||
+          local_nominees[i].nominee_address.address_line_1 == ''
         ) {
           nominee_errors = {
             index: i,
@@ -473,6 +476,7 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
     const validation = _validateNomineeData();
     console.log('adding....');
     console.log('adding....', validation);
+    setApiLoading(true);
     if (validation == true) {
       console.log('adding....');
       // Keyboard.dismiss();
@@ -483,7 +487,7 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
 
   // Function handle nominee data
   const _handleNomineeData = (data: any, index: any) => {
-    console.log('data:::::==>', data);
+    console.log('data:::::==>', JSON.stringify(data));
     const temp_data = [...nomineeData];
     temp_data[index] = data;
     setNomineeData(temp_data);
@@ -549,7 +553,7 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
         phone_number: item.contact_detail.phone_number,
       },
       nominee_address: {
-        address_line_1: item.nominee_address.address_line1,
+        address_line_1: item.nominee_address.address_line_1,
         state_id: item.nominee_address.state_id,
         state_name: item.nominee_address.state_name,
         city_id: item.nominee_address.city_id,
@@ -588,8 +592,10 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
       } else {
         Toast.show({ type: 'failure', text1: response?.message });
       }
+      setApiLoading(false);
     } catch (err) {
       console.log('Something went wrong', err);
+      setApiLoading(false);
     }
   }
 
@@ -614,7 +620,6 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
                   documentType={GENERAL_DATA?.general_data?.nominee_identity_proof}
                   countries={GENERAL_DATA?.country_data}
                   states={states}
-                  cities={CITIES}
                   error={nomineeErrors}
                   index={index}
                   updatedData={_handleNomineeData}
@@ -635,8 +640,8 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
         <View style={[Styles.marginTop24]}>
           <PrimaryButton
             type={1}
-            loading={false}
-            isDisabled={false}
+            loading={apiLoading}
+            isDisabled={apiLoading}
             card={false}
             label="Add new nominee"
             onPress={_handleAddNominee}
