@@ -18,6 +18,9 @@ import { PrimaryButton } from '../../Component/Button';
 import { CustomDatePicker, CustomTextInput } from '../../Component/FormElements';
 import { _formatDate } from '../../../Helper/converter';
 import { VerifyOtpModal } from '../../Component/Modal';
+import { Service } from '../../../Service';
+import Toast from 'react-native-toast-message';
+import { useSelector } from 'react-redux';
 
 // Define the parameter types for each screen in the stack
 type RootStackParamList = {
@@ -29,6 +32,9 @@ type NavigationType = StackNavigationProp<RootStackParamList>;
 const AddPan: React.FC = () => {
   // useNavigation variable
   const navigation = useNavigation<NavigationType>();
+
+  // useSelector variable
+  const PROFILE_DATA = useSelector((state: any) => state.Reducer.USER_DATA);
 
   // useRef variable
   const panRef = useRef<TextInput>(null);
@@ -42,6 +48,15 @@ const AddPan: React.FC = () => {
   const [showOtpModal, setShowOtpModal] = useState<boolean>(false);
   const [invalidOtp, setInvalidOtp] = useState<boolean>(false);
   const [maxDate, setMaxDate] = useState<Date>();
+  const [panData, setPanData] = useState<any>({});
+  const [apiLoading, setApiLoading] = useState<boolean>(false);
+  const [phoneNumber, setPhoneNumber] = useState<string>('');
+  const [otpLoader, setOtpLoader] = useState<boolean>(false);
+
+  useEffect(() => {
+    console.log('PROFILE_DATA :: ==>', PROFILE_DATA);
+    setPhoneNumber(PROFILE_DATA?.phone?.number);
+  }, [PROFILE_DATA]);
 
   useEffect(() => {
     setPanError('');
@@ -70,9 +85,12 @@ const AddPan: React.FC = () => {
   // Function - handle on press complete
   const _handleOnPress = () => {
     Keyboard.dismiss();
+
     const valid = _validate();
     if (valid == true) {
-      setShowOtpModal(true);
+      setApiLoading(true);
+      // setShowOtpModal(true);
+      _verifyPan();
     }
   };
 
@@ -103,12 +121,84 @@ const AddPan: React.FC = () => {
   };
 
   // Function - handle otp
-  const _handleOtp = () => {
+  const _handleOtp = (otp: string) => {
     Keyboard.dismiss();
+    setOtpLoader(true);
     setInvalidOtp(false);
-    setShowOtpModal(false);
-    navigation.replace('confirm-pan');
+    _verifyOtp(otp);
+    // setShowOtpModal(false);
+    // navigation.replace('confirm-pan');
   };
+
+  // API Function - send otp
+  async function _sendOtp() {
+    const get = false;
+    const api = 'kyc/send-mobile-otp';
+    const token = null;
+    const params = {
+      mobile: phoneNumber,
+    };
+    try {
+      const response = await Service(get, api, params, token);
+      console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
+      if (response.status_code == 200) {
+        setShowOtpModal(true);
+      }
+    } catch (err) {
+      console.log('Something went wrong', err);
+    }
+  }
+
+  // API Function - verify pan
+  async function _verifyPan() {
+    const formattedDob = dob ? dob.replaceAll('-', '/') : '';
+    const get = false;
+    const api = 'kyc/verify-pan';
+    const token = null;
+    const params = {
+      pan: pan,
+      dob: formattedDob,
+    };
+    try {
+      const response = await Service(get, api, params, token);
+      console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
+      if (response.status_code == 200) {
+        setPanData(response?.data);
+        _sendOtp();
+      } else {
+        Toast.show({ type: 'failure', text1: response?.message });
+      }
+      setApiLoading(false);
+    } catch (err) {
+      console.log('Something went wrong', err);
+      setApiLoading(false);
+    }
+  }
+
+  // API - verify otp
+  async function _verifyOtp(otp: string) {
+    const get = false;
+    const api = 'kyc/verify-mobile-otp';
+    const token = null;
+    const params = {
+      mobile: phoneNumber,
+      otp: otp,
+    };
+    try {
+      const response = await Service(get, api, params, token);
+      console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
+      if (response.status_code == 200) {
+        setShowOtpModal(false);
+        navigation.replace('confirm-pan', { data: panData });
+      } else {
+        Toast.show({ type: 'failure', text1: response?.message });
+      }
+      setOtpLoader(false);
+    } catch (err) {
+      console.log('Something went wrong', err);
+      setOtpLoader(false);
+    }
+  }
 
   return (
     <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]} edges={['top']}>
@@ -200,8 +290,8 @@ const AddPan: React.FC = () => {
       <View style={[Styles.margin16]}>
         <PrimaryButton
           type={1}
-          loading={false}
-          isDisabled={false}
+          loading={apiLoading}
+          isDisabled={apiLoading}
           card={false}
           label="Proceed to verify KYC"
           onPress={_handleOnPress}
@@ -215,7 +305,7 @@ const AddPan: React.FC = () => {
           title="Verify your PAN via OTP"
           description="Submit the OTP sent to your mobile number linked with Aadhaar to complete PAN verification."
           invalidOtp={invalidOtp}
-          loader={false}
+          loader={otpLoader}
           onPress={_handleOtp}
           onClose={() => setShowOtpModal(false)}
         />

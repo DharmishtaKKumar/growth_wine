@@ -20,6 +20,7 @@ import { ImageBackground } from 'react-native';
 import Images from '../../Assets/Images';
 import { useSelector } from 'react-redux';
 import { AuthContext } from '../router';
+import { useIsFocused } from '@react-navigation/native';
 
 // Define drawer content props object type
 type DrawerContentProps = {
@@ -35,6 +36,8 @@ export default function DrawerContent({ navigation }: DrawerContentProps): React
   // context declaration
   const { signOut } = useContext<AuthContextProps>(AuthContext);
 
+  const isFocused = useIsFocused();
+
   // useSelector variable
   const PROFILE_DATA = useSelector((state: any) => state.Reducer.USER_DATA);
 
@@ -46,7 +49,7 @@ export default function DrawerContent({ navigation }: DrawerContentProps): React
     if (PROFILE_DATA.risk_assessment_done == true) {
       setIsRiskCompleted(true);
     }
-  }, [PROFILE_DATA]);
+  }, [PROFILE_DATA, isFocused]);
 
   // Function - handling closing the drawer
   const _goBack = () => {

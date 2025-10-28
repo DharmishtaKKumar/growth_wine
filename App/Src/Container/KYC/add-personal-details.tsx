@@ -4,8 +4,8 @@
  * Integrations :NIL
  * Version : v1.1
  */
-import React, { useEffect, useRef, useState } from 'react';
-import { View, Text, ScrollView, TextInput } from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { View, Text, ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { useNavigation } from '@react-navigation/native';
@@ -16,8 +16,11 @@ import { Statusbar } from '../../Component/Statusbar';
 import { CustomNavBar } from '../../Component/Header';
 import { PrimaryButton } from '../../Component/Button';
 import { Chips } from '../../Component/Chips';
-import { CustomDropDown, CustomTextInput } from '../../Component/FormElements';
+import { CustomDropDown } from '../../Component/FormElements';
 import { DropDownModal } from '../../Component/Modal';
+import { useSelector } from 'react-redux';
+import { Service } from '../../../Service';
+import Toast from 'react-native-toast-message';
 
 // Define the parameter types for each screen in the stack
 type RootStackParamList = {
@@ -25,17 +28,6 @@ type RootStackParamList = {
 };
 
 type NavigationType = StackNavigationProp<RootStackParamList>;
-
-const MARITAL_STATUS = [
-  {
-    id: 1,
-    name: 'Single',
-  },
-  {
-    id: 2,
-    name: 'Married',
-  },
-];
 
 const TAX_RESIDENT = [
   {
@@ -48,98 +40,30 @@ const TAX_RESIDENT = [
   },
 ];
 
-const POLITICALLY_EXPOSED = [
-  {
-    id: 1,
-    name: 'Yes',
-  },
-  {
-    id: 2,
-    name: 'No',
-  },
-];
-
-const ANNUAL_INCOME = [
-  {
-    id: 1,
-    name: 'Below ₹1L',
-  },
-  {
-    id: 2,
-    name: '₹1L - ₹5L',
-  },
-  {
-    id: 3,
-    name: '₹5L - ₹10L',
-  },
-  {
-    id: 4,
-    name: '₹10L - ₹25L',
-  },
-  {
-    id: 5,
-    name: 'Above ₹25L',
-  },
-];
-
-const OCCUPATION = [
-  {
-    id: 1,
-    name: 'Salaried',
-  },
-  {
-    id: 2,
-    name: 'Self-Employed',
-  },
-  {
-    id: 3,
-    name: 'Business Owner',
-  },
-  {
-    id: 4,
-    name: 'Professional',
-  },
-  {
-    id: 5,
-    name: 'Government Employee',
-  },
-  {
-    id: 6,
-    name: 'Private Sector Employee',
-  },
-  {
-    id: 7,
-    name: 'Retired',
-  },
-  {
-    id: 8,
-    name: 'Student',
-  },
-  {
-    id: 9,
-    name: 'Housewife / Homemaker',
-  },
-  {
-    id: 10,
-    name: 'Unemployed',
-  },
-];
-
 const AddPersonalDetails: React.FC = () => {
   // useNavigation variable
   const navigation = useNavigation<NavigationType>();
 
   // useRef variables
-  const citizenshipRef = useRef<TextInput>(null);
   // const occupationRef = useRef<TextInput>(null);
 
+  const GENERAL_DATA = useSelector((state: any) => state.Reducer.GENERAL_DATA);
+
   // useState variables
+  const [genderId, setGenderId] = useState<number | null>(null);
+  const [genderError, setGenderError] = useState<string>('');
   const [maritalStatus, setMaritalStatus] = useState<number | null>(null);
   const [maritalStatusError, setMaritalStatusError] = useState<string>('');
+  const [citizenshipModal, setCitizenshipModal] = useState<boolean>(false);
+  const [citizenshipId, setCitizenshipId] = useState<number | null>(null);
   const [citizenship, setCitizenship] = useState<string>('');
   const [citizenshipError, setCitizenshipError] = useState<string>('');
   const [taxPayingResident, setTaxPayingResident] = useState<number | null>(null);
   const [taxPayingResidentError, setTaxPayingResidentError] = useState<string>('');
+  const [birthCountryModal, setBirthCountryModal] = useState<boolean>(false);
+  const [birthCountryId, setBirthCountryId] = useState<number | null>(null);
+  const [birthCountry, setBirthCountry] = useState<string>('');
+  const [birthCountryError, setBirthCountryError] = useState<string>('');
   const [politicallyExposed, setPoliticallyExposed] = useState<number | null>(null);
   const [politicallyExposedError, setPoliticallyExposedError] = useState<string>('');
   const [annualIncome, setAnnualIncome] = useState<number | null>(null);
@@ -147,10 +71,14 @@ const AddPersonalDetails: React.FC = () => {
   const [occupation, setOccupation] = useState<string>('');
   const [occupationId, setOccupationId] = useState<number | null>(null);
   const [occupationError, setOccupationError] = useState<string>('');
-  const [focusId, setFocusId] = useState<string>('');
   const [occupationModal, setOccupationModal] = useState<boolean>(false);
+  const [apiLoading, setApiLoading] = useState<boolean>(false);
 
   // reset errors
+  useEffect(() => {
+    setGenderError('');
+  }, [genderId]);
+
   useEffect(() => {
     setMaritalStatusError('');
   }, [maritalStatus]);
@@ -158,6 +86,10 @@ const AddPersonalDetails: React.FC = () => {
   useEffect(() => {
     setCitizenshipError('');
   }, [citizenship]);
+
+  useEffect(() => {
+    setBirthCountryError('');
+  }, [birthCountryId]);
 
   useEffect(() => {
     setTaxPayingResidentError('');
@@ -175,26 +107,18 @@ const AddPersonalDetails: React.FC = () => {
     setAnnualIncomeError('');
   }, [annualIncome]);
 
-  // Function - focus
-  const _onFocusAnimation = (val: string) => {
-    setFocusId(val);
-  };
-
-  // Function - handle blur
-  const _onBlurAnimation = () => {
-    setFocusId('');
-  };
-
   // Function - handle select
   const _handleSelect = (id: number, type: number) => {
     console.log('selected id :::', id);
     if (type == 1) {
-      setMaritalStatus(id);
+      setGenderId(id);
     } else if (type == 2) {
-      setTaxPayingResident(id);
+      setMaritalStatus(id);
     } else if (type == 3) {
+      setTaxPayingResident(id);
+    } else if (type == 4) {
       setPoliticallyExposed(id);
-    } else {
+    } else if (type == 5) {
       setAnnualIncome(id);
     }
   };
@@ -203,16 +127,24 @@ const AddPersonalDetails: React.FC = () => {
   const _handleContinue = () => {
     const valid = _validation();
     if (valid == true) {
-      navigation.replace('kyc-summary', { step: 2 });
+      setApiLoading(true);
+      // navigation.replace('kyc-summary', { step: 2 });
+      _saveCustomerDetails();
     }
   };
 
   // Function - validation function
   const _validation = () => {
-    if (maritalStatus == null) {
+    if (genderId == null) {
+      setGenderError('Please specify your gender.');
+      return false;
+    } else if (maritalStatus == null) {
       setMaritalStatusError('Please specify your marital status.');
       return false;
-    } else if (citizenship.length == 0 || citizenship == null) {
+    } else if (birthCountryId == null) {
+      setBirthCountryError('Please enter your birth country.');
+      return false;
+    } else if (citizenshipId == null) {
       setCitizenshipError('Please enter your citizenship.');
       return false;
     } else if (taxPayingResident == null) {
@@ -234,21 +166,77 @@ const AddPersonalDetails: React.FC = () => {
   };
 
   // Function - handle drop down
-  const _handleDropDown = () => {
-    setOccupationModal(true);
+  const _handleDropDown = (id: number) => {
+    if (id == 1) {
+      setCitizenshipModal(true);
+    } else if (id == 2) {
+      setOccupationModal(true);
+    } else if (id == 3) {
+      setBirthCountryModal(true);
+    }
   };
 
   // Function - handle close
-  const _handleClose = () => {
-    setOccupationModal(false);
+  const _handleClose = (id: number) => {
+    if (id == 1) {
+      setCitizenshipModal(false);
+    } else if (id == 2) {
+      setOccupationModal(false);
+    } else if (id == 3) {
+      setBirthCountryModal(false);
+    }
   };
 
   // Function - handle select occupation
-  const _handleSelectItem = (item: any) => {
-    setOccupationId(item.id);
-    setOccupation(item.name);
-    setOccupationModal(false);
+  const _handleSelectItem = (item: any, id: number) => {
+    if (id == 1) {
+      setCitizenshipId(item?.id);
+      setCitizenship(item?.name);
+      setCitizenshipModal(false);
+    } else if (id == 2) {
+      setOccupationId(item?.id);
+      setOccupation(item?.name);
+      setOccupationModal(false);
+    } else if (id == 3) {
+      setBirthCountryId(item?.id);
+      setBirthCountry(item?.name);
+      setBirthCountryModal(false);
+    }
   };
+
+  // API Function - save customer details
+  async function _saveCustomerDetails() {
+    const get = false;
+    const api = 'kyc/save-customer-details';
+    const token = null;
+    const params = {
+      pep: politicallyExposed,
+      birth_country: birthCountryId,
+      birth_country_other: null,
+      birth_city: null,
+      occupation: occupationId,
+      citizenship: citizenshipId,
+      citizenship_other: null,
+      nationality: null,
+      nationality_other: null,
+      anual_income: annualIncome,
+      tax_resident: taxPayingResident == 2 ? true : false,
+    };
+    try {
+      const response = await Service(get, api, params, token);
+      console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
+      if (response.status_code == 200) {
+        navigation.replace('kyc-summary', { step: 2 });
+      } else {
+        Toast.show({ type: 'failure', text1: response?.message });
+      }
+      setApiLoading(false);
+    } catch (err) {
+      console.log('Something went wrong', err);
+      setApiLoading(false);
+    }
+  }
+
   return (
     <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]} edges={['top']}>
       <Statusbar type={1} />
@@ -287,12 +275,23 @@ const AddPersonalDetails: React.FC = () => {
           <View style={[Styles.marginVertical8]}>
             <Chips
               type={1}
-              data={MARITAL_STATUS}
+              data={GENERAL_DATA?.general_data?.genders}
+              title="What is your Gender?"
+              selectedId={genderId}
+              isMandatory={true}
+              error={genderError}
+              onPress={(id) => _handleSelect(id, 1)}
+            />
+          </View>
+          <View style={[Styles.marginVertical8]}>
+            <Chips
+              type={1}
+              data={GENERAL_DATA?.general_data?.marital_status}
               title="What is your marital status?"
               selectedId={maritalStatus}
               isMandatory={true}
               error={maritalStatusError}
-              onPress={(id) => _handleSelect(id, 1)}
+              onPress={(id) => _handleSelect(id, 2)}
             />
           </View>
           <Text
@@ -307,6 +306,33 @@ const AddPersonalDetails: React.FC = () => {
             Nationality & tax
           </Text>
           <View style={[Styles.marginBottom16]}>
+            <CustomDropDown
+              type={2}
+              label={'Birth Country'}
+              placeHolder={'Add birth country'}
+              isMandatory={true}
+              loader={false}
+              isDisabled={false}
+              data={birthCountry}
+              error={birthCountryError}
+              onPress={() => _handleDropDown(3)}
+            />
+          </View>
+
+          <View style={[Styles.marginBottom16]}>
+            <CustomDropDown
+              type={2}
+              label={'Citizenship'}
+              placeHolder={'Add citizenship'}
+              isMandatory={true}
+              loader={false}
+              isDisabled={false}
+              data={citizenship}
+              error={citizenshipError}
+              onPress={() => _handleDropDown(1)}
+            />
+          </View>
+          {/* <View style={[Styles.marginBottom16]}>
             <CustomTextInput
               id="citizenship"
               type={2}
@@ -329,7 +355,7 @@ const AddPersonalDetails: React.FC = () => {
               autoCompleteType="none"
               onSubmitEditing={() => citizenshipRef.current?.focus()}
             />
-          </View>
+          </View> */}
           <View style={[Styles.marginBottom16]}>
             <Chips
               type={2}
@@ -338,19 +364,19 @@ const AddPersonalDetails: React.FC = () => {
               error={taxPayingResidentError}
               title="Are you a tax-paying resident in any other country?"
               selectedId={taxPayingResident}
-              onPress={(id) => _handleSelect(id, 2)}
+              onPress={(id) => _handleSelect(id, 3)}
             />
           </View>
 
           <View style={[Styles.marginBottom8]}>
             <Chips
               type={2}
-              data={POLITICALLY_EXPOSED}
+              data={GENERAL_DATA?.general_data?.politically_exposed_type}
               isMandatory={true}
               error={politicallyExposedError}
               title="Are you a politically exposed person?"
               selectedId={politicallyExposed}
-              onPress={(id) => _handleSelect(id, 3)}
+              onPress={(id) => _handleSelect(id, 4)}
             />
           </View>
 
@@ -375,27 +401,27 @@ const AddPersonalDetails: React.FC = () => {
               isDisabled={false}
               data={occupation}
               error={occupationError}
-              onPress={_handleDropDown}
+              onPress={() => _handleDropDown(2)}
             />
           </View>
 
           <View style={[Styles.marginBottom16]}>
             <Chips
               type={1}
-              data={ANNUAL_INCOME}
+              data={GENERAL_DATA?.general_data?.annual_income}
               isMandatory={true}
               error={annualIncomeError}
               title="What is your annual income?"
               selectedId={annualIncome}
-              onPress={(id) => _handleSelect(id, 4)}
+              onPress={(id) => _handleSelect(id, 5)}
             />
           </View>
         </ScrollView>
         <View style={[Styles.margin16]}>
           <PrimaryButton
             type={1}
-            loading={false}
-            isDisabled={false}
+            loading={apiLoading}
+            isDisabled={apiLoading}
             card={false}
             label="Continue"
             onPress={_handleContinue}
@@ -408,13 +434,44 @@ const AddPersonalDetails: React.FC = () => {
             show={occupationModal}
             id={1}
             label="Please select occupation"
-            data={OCCUPATION}
+            data={GENERAL_DATA?.general_data?.occupation}
             type={1}
             selectedId={occupationId}
             searchInput={false}
             loader={false}
-            onSelection={_handleSelectItem}
-            onClose={_handleClose}
+            onSelection={(item) => _handleSelectItem(item, 2)}
+            onClose={() => _handleClose(2)}
+          />
+        )}
+        {/* drop down modal */}
+        {citizenshipModal == true && (
+          <DropDownModal
+            show={citizenshipModal}
+            id={1}
+            label="Please select citizenship country"
+            data={GENERAL_DATA?.country_data}
+            type={1}
+            selectedId={citizenshipId}
+            searchInput={false}
+            loader={false}
+            onSelection={(item) => _handleSelectItem(item, 1)}
+            onClose={() => _handleClose(1)}
+          />
+        )}
+
+        {/* drop down modal */}
+        {birthCountryModal == true && (
+          <DropDownModal
+            show={birthCountryModal}
+            id={1}
+            label="Please select birth country"
+            data={GENERAL_DATA?.country_data}
+            type={1}
+            selectedId={birthCountryId}
+            searchInput={false}
+            loader={false}
+            onSelection={(item) => _handleSelectItem(item, 3)}
+            onClose={() => _handleClose(3)}
           />
         )}
       </View>

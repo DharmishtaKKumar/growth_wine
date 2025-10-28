@@ -53,6 +53,7 @@ const StartYourRisk: React.FC<StartRiskProps> = (props: StartRiskProps) => {
 
   return (
     <SafeAreaView style={[Styles.flexOne]} forceInset={CONSTANTS.forceInset}>
+      <Statusbar type={3} />
       <LinearGradient
         colors={['#0F0F0F', '#251641', '#572FA4']}
         start={{ x: 0.5, y: 0 }}
@@ -60,9 +61,6 @@ const StartYourRisk: React.FC<StartRiskProps> = (props: StartRiskProps) => {
         style={[Styles.flexOne]}
       >
         <ImageBackground source={Images.screen_background} style={[Styles.flexOne]}>
-          {/* status bar */}
-          <Statusbar type={1} />
-
           <View style={[Styles.margin16]}>
             <Text
               style={[

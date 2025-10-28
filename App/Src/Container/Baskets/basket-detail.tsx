@@ -169,7 +169,10 @@ const BasketDetail: React.FC<BasketDetailRouteProps> = (props: BasketDetailRoute
 
   // Function - handle invest now
   const _handleInvestNow = () => {
-    navigation.navigate('basket-invest', { type: 1, data: { name: data.name, image: data.image } });
+    navigation.navigate('basket-invest', {
+      type: 1,
+      data: { name: data.name, image: data?.image },
+    });
   };
 
   // API Function - get basket details
@@ -238,7 +241,7 @@ const BasketDetail: React.FC<BasketDetailRouteProps> = (props: BasketDetailRoute
                     ]}
                   >
                     <Image
-                      source={{ uri: data.image }}
+                      source={{ uri: data?.image }}
                       style={[Styles.HeightWidth40, Styles.resizeModeContain]}
                     />
                   </View>
@@ -252,7 +255,7 @@ const BasketDetail: React.FC<BasketDetailRouteProps> = (props: BasketDetailRoute
                       Styles.marginTopMinus6,
                     ]}
                   >
-                    {data.name}
+                    {data?.name}
                   </Text>
                 </View>
                 <View style={[Styles.marginVertical8]}>
@@ -351,7 +354,7 @@ const BasketDetail: React.FC<BasketDetailRouteProps> = (props: BasketDetailRoute
                   </View>
                 </View>
                 <View style={[Styles.marginTop8]}>
-                  <BasketChip data={data.properties} type={1} />
+                  <BasketChip data={data?.properties} type={1} />
                 </View>
               </View>
               <View

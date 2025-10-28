@@ -8,7 +8,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { View, Text, ScrollView, Image, TouchableOpacity, BackHandler } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StackNavigationProp } from '@react-navigation/stack';
-import { RouteProp, useNavigation } from '@react-navigation/native';
+import { useIsFocused, useNavigation } from '@react-navigation/native';
 
 // manual import
 import { COLORS, Styles } from '../../../Theme';
@@ -17,6 +17,7 @@ import { PrimaryButton } from '../../Component/Button';
 import Images from '../../../Assets/Images';
 import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
+import { useSelector } from 'react-redux';
 
 // Define the parameter types for each screen in the stack
 type RootStackParamList = {
@@ -28,28 +29,24 @@ type RootStackParamList = {
 
 type NavigationType = StackNavigationProp<RootStackParamList>;
 
-// Define the type for navigation props
-type KycSummaryRouteProp = RouteProp<any, any>; // Adjust according to your navigation setup
-
-// Define the type for component props
-type KycSummaryRouteProps = {
-  route: KycSummaryRouteProp;
-};
-
-const KycSummary: React.FC<KycSummaryRouteProps> = (props: KycSummaryRouteProps) => {
+const KycSummary: React.FC = () => {
   // useNavigation variable
   const navigation = useNavigation<NavigationType>();
+
+  // useSelector variable
+  const SIGNUP_PROGRESS_DATA = useSelector((state: any) => state.Reducer.SIGNUP_PROGRESS_DATA);
+
+  const isFocused = useIsFocused();
 
   const backTimeout = useRef(null);
 
   // useState variables
-  const [step, setStep] = useState<number>(1);
+  const [step, setStep] = useState<number>(0);
 
   useEffect(() => {
-    if (props.route.params?.step) {
-      setStep(props.route.params?.step);
-    }
-  }, [props.route.params?.step]);
+    console.log('SIGNUP_PROGRESS_DATA ==>', SIGNUP_PROGRESS_DATA);
+    setStep(SIGNUP_PROGRESS_DATA?.current_step);
+  }, [SIGNUP_PROGRESS_DATA, isFocused]);
 
   // back button press
   useEffect(() => {
@@ -72,11 +69,11 @@ const KycSummary: React.FC<KycSummaryRouteProps> = (props: KycSummaryRouteProps)
 
   // Function - handle proceed
   const _handleProceed = () => {
-    if (step == 1) {
+    if (step == 0) {
       navigation.navigate('add-personal-details');
-    } else if (step == 2) {
+    } else if (step == 1) {
       navigation.navigate('add-bank');
-    } else if (step == 3) {
+    } else if (step == 2) {
       navigation.navigate('add-nominee');
     } else {
       navigation.navigate('add-address');
@@ -138,9 +135,9 @@ const KycSummary: React.FC<KycSummaryRouteProps> = (props: KycSummaryRouteProps)
               Styles.borderWidth1,
               Styles.padding12,
               Styles.borderRadius16,
-              step === 1
+              step === 0
                 ? Styles.borderColorPrimary
-                : step > 1
+                : step > 0
                 ? Styles.borderColorGreen
                 : Styles.borderColorLight,
               Styles.marginBottom12,
@@ -159,9 +156,9 @@ const KycSummary: React.FC<KycSummaryRouteProps> = (props: KycSummaryRouteProps)
             <View style={[Styles.rowSpace, Styles.alignItemsFlexEnd]}>
               <View style={[Styles.marginTop8, Styles.rowCenter]}>
                 <Icon
-                  name={step > 1 ? 'check-filled' : 'user-id'}
+                  name={step > 0 ? 'check-filled' : 'user-id'}
                   size={scaleWidth(24)}
-                  color={step > 1 ? COLORS.SUCCESS_GREEN : COLORS.PURE_BLACK}
+                  color={step > 0 ? COLORS.SUCCESS_GREEN : COLORS.PURE_BLACK}
                   style={[Styles.marginRight12]}
                 />
                 <Text
@@ -175,11 +172,79 @@ const KycSummary: React.FC<KycSummaryRouteProps> = (props: KycSummaryRouteProps)
                   Enter personal details
                 </Text>
               </View>
-              {step > 1 && (
+              {step > 0 && (
                 <TouchableOpacity
                   activeOpacity={0.8}
                   style={[Styles.rowCenter]}
                   onPress={() => _handleEdit(1)}
+                >
+                  <Icon
+                    name={'edit'}
+                    size={scaleWidth(16)}
+                    color={COLORS.PRIMARY}
+                    style={[Styles.marginRight4]}
+                  />
+                  <Text
+                    style={[
+                      Styles.poppinsRegular,
+                      Styles.fontSize10,
+                      Styles.lineHeight16,
+                      Styles.colorPrimary,
+                    ]}
+                  >
+                    Edit
+                  </Text>
+                </TouchableOpacity>
+              )}
+            </View>
+          </View>
+          <View
+            style={[
+              Styles.borderWidth1,
+              Styles.padding12,
+              Styles.borderRadius16,
+              step === 1
+                ? Styles.borderColorPrimary
+                : step > 1
+                ? Styles.borderColorGreen
+                : Styles.borderColorLight,
+              Styles.marginBottom12,
+            ]}
+          >
+            <Text
+              style={[
+                Styles.poppinsRegular,
+                Styles.fontSize10,
+                Styles.lineHeight14,
+                Styles.colorLavender,
+              ]}
+            >
+              Step 2
+            </Text>
+            <View style={[Styles.rowSpace, Styles.alignItemsFlexEnd]}>
+              <View style={[Styles.marginTop8, Styles.rowCenter]}>
+                <Icon
+                  name={step > 1 ? 'check-filled' : 'bank'}
+                  size={scaleWidth(24)}
+                  color={step > 1 ? COLORS.SUCCESS_GREEN : COLORS.PURE_BLACK}
+                  style={[Styles.marginRight12]}
+                />
+                <Text
+                  style={[
+                    Styles.poppinsMedium,
+                    Styles.fontSize16,
+                    Styles.lineHeight16,
+                    Styles.colorBlack,
+                  ]}
+                >
+                  Verify & link your bank
+                </Text>
+              </View>
+              {step > 1 && (
+                <TouchableOpacity
+                  activeOpacity={0.8}
+                  style={[Styles.rowCenter]}
+                  onPress={() => _handleEdit(2)}
                 >
                   <Icon
                     name={'edit'}
@@ -222,12 +287,12 @@ const KycSummary: React.FC<KycSummaryRouteProps> = (props: KycSummaryRouteProps)
                 Styles.colorLavender,
               ]}
             >
-              Step 2
+              Step 3
             </Text>
             <View style={[Styles.rowSpace, Styles.alignItemsFlexEnd]}>
               <View style={[Styles.marginTop8, Styles.rowCenter]}>
                 <Icon
-                  name={step > 2 ? 'check-filled' : 'bank'}
+                  name={step > 2 ? 'check-filled' : 'user-fav'}
                   size={scaleWidth(24)}
                   color={step > 2 ? COLORS.SUCCESS_GREEN : COLORS.PURE_BLACK}
                   style={[Styles.marginRight12]}
@@ -240,14 +305,14 @@ const KycSummary: React.FC<KycSummaryRouteProps> = (props: KycSummaryRouteProps)
                     Styles.colorBlack,
                   ]}
                 >
-                  Verify & link your bank
+                  Link nominee
                 </Text>
               </View>
               {step > 2 && (
                 <TouchableOpacity
                   activeOpacity={0.8}
                   style={[Styles.rowCenter]}
-                  onPress={() => _handleEdit(2)}
+                  onPress={() => _handleEdit(3)}
                 >
                   <Icon
                     name={'edit'}
@@ -290,82 +355,14 @@ const KycSummary: React.FC<KycSummaryRouteProps> = (props: KycSummaryRouteProps)
                 Styles.colorLavender,
               ]}
             >
-              Step 3
-            </Text>
-            <View style={[Styles.rowSpace, Styles.alignItemsFlexEnd]}>
-              <View style={[Styles.marginTop8, Styles.rowCenter]}>
-                <Icon
-                  name={step > 3 ? 'check-filled' : 'user-fav'}
-                  size={scaleWidth(24)}
-                  color={step > 3 ? COLORS.SUCCESS_GREEN : COLORS.PURE_BLACK}
-                  style={[Styles.marginRight12]}
-                />
-                <Text
-                  style={[
-                    Styles.poppinsMedium,
-                    Styles.fontSize16,
-                    Styles.lineHeight16,
-                    Styles.colorBlack,
-                  ]}
-                >
-                  Link nominee
-                </Text>
-              </View>
-              {step > 3 && (
-                <TouchableOpacity
-                  activeOpacity={0.8}
-                  style={[Styles.rowCenter]}
-                  onPress={() => _handleEdit(3)}
-                >
-                  <Icon
-                    name={'edit'}
-                    size={scaleWidth(16)}
-                    color={COLORS.PRIMARY}
-                    style={[Styles.marginRight4]}
-                  />
-                  <Text
-                    style={[
-                      Styles.poppinsRegular,
-                      Styles.fontSize10,
-                      Styles.lineHeight16,
-                      Styles.colorPrimary,
-                    ]}
-                  >
-                    Edit
-                  </Text>
-                </TouchableOpacity>
-              )}
-            </View>
-          </View>
-          <View
-            style={[
-              Styles.borderWidth1,
-              Styles.padding12,
-              Styles.borderRadius16,
-              step === 4
-                ? Styles.borderColorPrimary
-                : step > 4
-                ? Styles.borderColorGreen
-                : Styles.borderColorLight,
-              Styles.marginBottom12,
-            ]}
-          >
-            <Text
-              style={[
-                Styles.poppinsRegular,
-                Styles.fontSize10,
-                Styles.lineHeight14,
-                Styles.colorLavender,
-              ]}
-            >
               Step 4
             </Text>
             <View style={[Styles.rowSpace, Styles.alignItemsFlexEnd]}>
               <View style={[Styles.marginTop8, Styles.rowCenter]}>
                 <Icon
-                  name={step > 4 ? 'check-filled' : 'document'}
+                  name={step > 3 ? 'check-filled' : 'document'}
                   size={scaleWidth(24)}
-                  color={step > 4 ? COLORS.SUCCESS_GREEN : COLORS.PURE_BLACK}
+                  color={step > 3 ? COLORS.SUCCESS_GREEN : COLORS.PURE_BLACK}
                   style={[Styles.marginRight12]}
                 />
                 <Text

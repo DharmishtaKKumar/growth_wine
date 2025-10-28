@@ -27,6 +27,7 @@ import Images from '../../../Assets/Images';
 import { PrimaryButton } from '../../Component/Button';
 import { PaymentMethodModal, SuccessModal } from '../../Component/Modal';
 import { Statusbar } from '../../Component/Statusbar';
+import { Service } from '../../../Service';
 
 const BASKETS = [
   {
@@ -76,8 +77,10 @@ const BasketsBreakdown: React.FC<BasketBreakdownRouteProp> = (props: BasketBreak
   const [data, setData] = useState<any>(props.route.params?.data);
   const [paymentMethodModalStatus, setPaymentMethodModalStatus] = useState<boolean>(false);
   const [successModalStatus, setSuccessModalStatus] = useState<boolean>(false);
+  const [paymentMethods, setPaymentMethods] = useState<any>([]);
 
   useEffect(() => {
+    _getPaymentMethods();
     setData(props.route.params?.data);
   }, []);
 
@@ -112,6 +115,22 @@ const BasketsBreakdown: React.FC<BasketBreakdownRouteProp> = (props: BasketBreak
     setSuccessModalStatus(false);
     navigation.popToTop();
   };
+
+  // API  Function - get payment methods
+  async function _getPaymentMethods() {
+    const get = true;
+    const api = 'goal/investment-payment-methods';
+    const token = null;
+    const params = null;
+    try {
+      const response = await Service(get, api, params, token);
+      if (response.status_code == 200) {
+        setPaymentMethods(response?.data);
+      }
+    } catch (err) {
+      console.log('Something went wrong', err);
+    }
+  }
 
   return (
     <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]} edges={['top']}>
@@ -321,6 +340,7 @@ const BasketsBreakdown: React.FC<BasketBreakdownRouteProp> = (props: BasketBreak
       {/* payment method modal */}
       {paymentMethodModalStatus && (
         <PaymentMethodModal
+          payment_data={paymentMethods}
           show={paymentMethodModalStatus}
           onClose={_handleCloseModal}
           onPrimaryButtonHandle={_handleModalPrimaryButton}

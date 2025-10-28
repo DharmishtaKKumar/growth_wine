@@ -65,7 +65,7 @@ const RetakeRisk: React.FC = () => {
   // Function - handle retake risk
   const _handleRetakeRisk = () => {
     setShowContent(false);
-    navigation.navigate('risk-question', { type: 2 });
+    navigation.replace('risk-question', { type: 2 });
   };
 
   // Function - go back

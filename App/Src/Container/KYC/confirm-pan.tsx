@@ -24,9 +24,26 @@ type RootStackParamList = {
 
 type NavigationType = StackNavigationProp<RootStackParamList>;
 
+// // Define the type for navigation props
+// type PanDataProp = RouteProp<any, any>; // Adjust according to your navigation setup
+
+// // Define the type for component props
+// type PanDataRouteProps = {
+//   route: PanDataProp;
+// };
+
 const ConfirmPan: React.FC = () => {
   // useNavigation variable
   const navigation = useNavigation<NavigationType>();
+
+  // useState variables
+  // const [data, setData] = useState<any>({});
+
+  // useEffect(() => {
+  //   if (props?.route?.params?.data) {
+  //     setData(props?.route?.params?.data);
+  //   }
+  // }, [props?.route?.params?.data]);
 
   // Function - handle next
   const _handleNext = () => {

@@ -96,7 +96,7 @@ const Chips: React.FC<ChipsProps> = (props: ChipsProps) => {
                         : Styles.colorGray2,
                     ]}
                   >
-                    {item.name ? item.name : item.label}
+                    {item.display_name ? item.display_name : item.name ? item.name : item.label}
                   </Text>
                 </View>
               </TouchableOpacity>

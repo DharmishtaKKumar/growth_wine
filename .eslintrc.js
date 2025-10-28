@@ -202,6 +202,7 @@ module.exports = {
           'typeof',
           'pdf',
           'msg',
+          'anual',
           'arn',
           'aum',
           'handlelogout',
