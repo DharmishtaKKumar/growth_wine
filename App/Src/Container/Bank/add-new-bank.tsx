@@ -22,6 +22,7 @@ import { PennyDrop, SuccessModal } from '../../Component/Modal';
 import { Statusbar } from '../../Component/Statusbar';
 import { Service } from '../../../Service';
 import Toast from 'react-native-toast-message';
+import { useSelector } from 'react-redux';
 
 // define types
 type RootStackParamList = {
@@ -31,20 +32,11 @@ type RootStackParamList = {
 // define navigation type
 type NavigationType = StackNavigationProp<RootStackParamList>;
 
-const ACCOUNT_TYPES = [
-  {
-    id: 1,
-    label: 'Savings',
-  },
-  {
-    id: 2,
-    label: 'Current',
-  },
-];
-
 const AddNewBank: React.FC = () => {
   // useNavigation variable
   const navigation = useNavigation<NavigationType>();
+
+  const GENERAL_DATA = useSelector((state: any) => state.Reducer.GENERAL_DATA);
 
   // useRef variables
   const accountNumberRef = useRef<TextInput | null>(null);
@@ -64,6 +56,7 @@ const AddNewBank: React.FC = () => {
   const [showPennyDrop, setShowPennyDrop] = useState<boolean>(false);
   const [showSuccessModal, setShowSuccessModal] = useState<boolean>(false);
   const [apiLoading, setApiLoading] = useState<boolean>(false);
+  const [bankId, setBankId] = useState<any>('');
 
   // reset errors
   useEffect(() => {
@@ -116,7 +109,7 @@ const AddNewBank: React.FC = () => {
   // Function - handle view details
   const _handleViewDetails = () => {
     setShowSuccessModal(false);
-    navigation.replace('manage-bank');
+    navigation.replace('bank-detail', { id: bankId });
   };
 
   // Function - validation
@@ -140,7 +133,7 @@ const AddNewBank: React.FC = () => {
     const api = 'profile/bank/add-bank';
     const token = null;
     const params = {
-      bank_id: null,
+      // bank_id: null,
       account_number: accountNumber,
       account_holder_name: name,
       account_type: accountType,
@@ -153,6 +146,7 @@ const AddNewBank: React.FC = () => {
       if (response.status_code == 200) {
         setShowPennyDrop(true);
         setTimeout(() => {
+          setBankId(response?.data?.id);
           setShowPennyDrop(false);
           setShowSuccessModal(true);
         }, 1000);
@@ -233,7 +227,7 @@ const AddNewBank: React.FC = () => {
           </View>
           <View style={[Styles.marginBottom20]}>
             <RadioGroup
-              data={ACCOUNT_TYPES}
+              data={GENERAL_DATA?.general_data?.bank_account_types}
               label={'Account type'}
               isMandatory={true}
               selectedItem={accountType}

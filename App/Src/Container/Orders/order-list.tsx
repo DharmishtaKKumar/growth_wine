@@ -128,15 +128,15 @@ const OrderList: React.FC = () => {
   }, [ORDER_FILTERS]);
 
   useEffect(() => {
-    const selectedFilter = FILTER_LIST.find((item) => item.id === selectedTab);
+    const selectedFilter = FILTER_LIST.find((item) => item?.id === selectedTab);
 
     if (!selectedFilter) return;
 
-    if (selectedFilter.name === 'All') {
+    if (selectedFilter?.name === 'All') {
       setFilteredOrderList(orderList);
     } else {
-      const filtered = orderList.filter(
-        (item) => item.investment_type_text === selectedFilter.title,
+      const filtered = orderList?.filter(
+        (item) => item?.investment_type_text === selectedFilter?.title,
       );
       setFilteredOrderList(filtered);
     }

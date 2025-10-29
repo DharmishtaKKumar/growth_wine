@@ -94,6 +94,7 @@ const Images = {
   faq_5: require('./faq_5.png'),
   faq_6: require('./faq_6.png'),
   kyc_required: require('./kyc-status.png'),
+  pdf: require('./pdf.png'),
   // Add more image imports here
 };
 

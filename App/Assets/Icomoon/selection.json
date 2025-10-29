@@ -4,19 +4,73 @@
     {
       "icon": {
         "paths": [
+          "M248.182 0h366.218l307.2 307.2v583.491c0 73.69-63.775 133.309-142.328 133.309h-534.272c-78.827 0-142.6-59.62-142.6-133.309v-757.383c-0.001-73.691 66.954-133.308 145.782-133.308z",
+          "M615.058 208.896v-208.896l306.542 307.2h-204.362c-91.963 0-106.44-65.536-102.18-98.304z",
+          "M430.961 709.53c0 9.37-2.15 17.971-6.451 25.805-4.301 7.68-10.906 13.901-19.814 18.662s-19.968 7.142-33.178 7.142h-24.422v58.061h-39.398v-161.741h63.821c12.902 0 23.808 2.227 32.717 6.682s15.59 10.598 20.045 18.432c4.454 7.834 6.682 16.819 6.682 26.957zM368.522 729.805c7.526 0 13.133-1.766 16.819-5.299s5.53-8.525 5.53-14.976c0-6.451-1.843-11.443-5.53-14.976s-9.293-5.299-16.819-5.299h-21.427v40.55h21.427zM512.067 657.459c17.050 0 31.949 3.379 44.698 10.138s22.579 16.282 29.491 28.57c7.066 12.134 10.598 26.189 10.598 42.163 0 15.821-3.533 29.875-10.598 42.163-6.912 12.288-16.819 21.811-29.722 28.57-12.749 6.758-27.571 10.138-44.467 10.138h-60.595v-161.741h60.595zM509.532 785.101c14.899 0 26.496-4.070 34.79-12.211s12.442-19.661 12.442-34.56c0-14.899-4.147-26.496-12.442-34.79s-19.891-12.442-34.79-12.442h-18.662v94.003h18.662zM724.165 657.459v31.565h-65.894v34.099h49.306v30.643h-49.306v65.434h-39.398v-161.741h105.293z"
+        ],
+        "attrs": [
+          { "fill": "rgb(217, 45, 32)" },
+          { "fill": "rgb(255, 255, 255)", "opacity": 0.3 },
+          { "fill": "rgb(255, 255, 255)" }
+        ],
+        "isMulticolor": true,
+        "isMulticolor2": true,
+        "grid": 0,
+        "tags": ["File type icon"],
+        "colorPermutations": { "217453212552552551": [{ "f": 0 }, { "f": 1 }, { "f": 1 }] }
+      },
+      "attrs": [
+        { "fill": "rgb(217, 45, 32)" },
+        { "fill": "rgb(255, 255, 255)", "opacity": 0.3 },
+        { "fill": "rgb(255, 255, 255)" }
+      ],
+      "properties": {
+        "order": 3407,
+        "id": 65,
+        "name": "pdf",
+        "prevSize": 32,
+        "code": 59708,
+        "codes": [59708, 59709, 59710]
+      },
+      "setIdx": 0,
+      "setId": 0,
+      "iconIdx": 0
+    },
+    {
+      "icon": {
+        "paths": [
+          "M600.16 227.92v227.2c0 8.32-6.72 15.040-14.72 15.040h-146.56c-8.32 0-15.040-6.72-15.040-15.040v-227.2c0-4.8-3.84-8.96-8.96-8.96h-31.36c-19.84 0-30.4-23.68-16.96-38.4l128.64-141.12c9.28-9.92 24.96-9.92 33.92 0l128.32 141.12c13.44 14.72 2.88 38.4-16.96 38.4h-31.36c-4.8 0-8.96 3.84-8.96 8.96z",
+          "M262.72 196.238h65.743c0.324 28.131 22.521 54.722 55.057 54.722h8.32v9.278h-129.12c-56.64 0-102.72 46.080-102.72 102.72v330.559c0 56.64 46.080 102.72 102.72 102.72h107.2c8 0 15.68 3.84 20.16 10.24 28.16 40.32 74.88 66.88 128 66.88s99.84-26.56 128-66.88c4.48-6.4 12.16-10.24 20.16-10.24h107.2c56.602 0 102.656-46.016 102.72-102.605v-330.674c-0.64-56.64-46.4-102.72-103.36-102.72h-140.64v-9.278h8.32c32.538 0 54.733-26.591 55.059-54.722h77.261c92.57 0 166.323 74.845 167.354 165.997l0.006 0.362v460.84c0 92.013-74.784 166.72-166.765 166.72h-510.629c-91.985 0-166.766-74.707-166.766-166.72v-460.479c0-91.986 74.734-166.72 166.72-166.72z",
+          "M321.28 341.84h70.56v32h-70.56c-25.846 0-47.040 21.193-47.040 47.040v217.92c0 25.846 21.194 47.037 47.040 47.037h98.56c27.204 0 48.703 18.95 54.967 43.136 5.098 19.366 22.511 33.344 42.953 33.344 20.674 0 38.114-14.176 42.893-33.107l0.035-0.141c6.232-24.23 27.752-43.232 54.992-43.232h98.56c25.85 0 47.040-21.19 47.040-47.037v-217.92c0-25.932-20.96-47.040-47.040-47.040h-82.080v-32h82.080c43.84 0 79.040 35.52 79.040 79.040v217.92c0 43.517-35.52 79.037-79.040 79.037h-98.56c-11.52 0-21.12 8-24 19.2-8.32 32.96-38.4 57.28-73.92 57.28s-65.28-24.32-73.92-57.28c-2.88-11.2-12.48-19.2-24-19.2h-98.56c-43.52 0-79.040-35.52-79.040-79.037v-217.92c0-43.52 35.52-79.040 79.040-79.040z"
+        ],
+        "attrs": [],
+        "grid": 0,
+        "tags": ["File Types"],
+        "colorPermutations": { "217453212552552551": [] }
+      },
+      "attrs": [],
+      "properties": { "order": 3405, "id": 64, "name": "upload", "prevSize": 32, "code": 59707 },
+      "setIdx": 0,
+      "setId": 0,
+      "iconIdx": 1
+    },
+    {
+      "icon": {
+        "paths": [
           "M650.24 950.208h-5.547c-189.44 0-280.746-74.667-296.532-241.92-1.707-17.493 11.093-33.28 29.013-34.987 17.067-1.707 33.28 11.52 34.987 29.013 12.373 133.973 75.519 183.893 232.959 183.893h5.547c173.653 0 235.093-61.44 235.093-235.093v-278.188c0-173.653-61.44-235.093-235.093-235.093h-5.547c-158.293 0-221.439 50.773-232.959 187.307-2.133 17.493-17.067 30.72-34.987 29.013-17.92-1.28-30.72-17.067-29.44-34.56 14.507-169.813 106.24-245.76 296.96-245.76h5.547c209.493 0 299.093 89.6 299.093 299.093v278.188c0 209.493-89.6 299.093-299.093 299.093z",
           "M640.004 544h-485.546c-17.493 0-32-14.507-32-32s14.507-32 32-32h485.546c17.493 0 32 14.507 32 32s-14.507 32-32 32z",
           "M249.597 686.925c-8.107 0-16.213-2.987-22.613-9.387l-142.933-142.933c-12.373-12.373-12.373-32.853 0-45.227l142.933-142.932c12.373-12.373 32.853-12.373 45.227 0s12.373 32.853 0 45.227l-120.32 120.318 120.32 120.32c12.373 12.373 12.373 32.853 0 45.227-5.973 6.4-14.507 9.387-22.613 9.387z"
         ],
         "attrs": [],
         "grid": 0,
-        "tags": ["logout-02 (1)"]
+        "tags": ["logout-02 (1)"],
+        "colorPermutations": { "217453212552552551": [] }
       },
       "attrs": [],
       "properties": { "order": 3404, "id": 63, "name": "logout", "prevSize": 32, "code": 59706 },
       "setIdx": 0,
       "setId": 0,
-      "iconIdx": 0
+      "iconIdx": 2
     },
     {
       "icon": {
@@ -26,13 +80,14 @@
         ],
         "attrs": [],
         "grid": 0,
-        "tags": ["close-square 2"]
+        "tags": ["close-square 2"],
+        "colorPermutations": { "217453212552552551": [] }
       },
       "attrs": [],
       "properties": { "order": 3401, "id": 62, "name": "pending", "prevSize": 32, "code": 59703 },
       "setIdx": 0,
       "setId": 0,
-      "iconIdx": 1
+      "iconIdx": 3
     },
     {
       "icon": {
@@ -43,7 +98,8 @@
         ],
         "attrs": [],
         "grid": 0,
-        "tags": ["Group (1)"]
+        "tags": ["Group (1)"],
+        "colorPermutations": { "217453212552552551": [] }
       },
       "attrs": [],
       "properties": {
@@ -55,7 +111,7 @@
       },
       "setIdx": 0,
       "setId": 0,
-      "iconIdx": 2
+      "iconIdx": 4
     },
     {
       "icon": {
@@ -65,7 +121,8 @@
         ],
         "attrs": [],
         "grid": 0,
-        "tags": ["Group"]
+        "tags": ["Group"],
+        "colorPermutations": { "217453212552552551": [] }
       },
       "attrs": [],
       "properties": {
@@ -77,7 +134,7 @@
       },
       "setIdx": 0,
       "setId": 0,
-      "iconIdx": 3
+      "iconIdx": 5
     },
     {
       "icon": {
@@ -86,7 +143,8 @@
         ],
         "attrs": [],
         "grid": 0,
-        "tags": ["info-circle"]
+        "tags": ["info-circle"],
+        "colorPermutations": { "217453212552552551": [] }
       },
       "attrs": [],
       "properties": {
@@ -98,7 +156,7 @@
       },
       "setIdx": 0,
       "setId": 0,
-      "iconIdx": 4
+      "iconIdx": 6
     },
     {
       "icon": {
@@ -111,13 +169,14 @@
         ],
         "attrs": [],
         "grid": 0,
-        "tags": ["Group (2)"]
+        "tags": ["Group (2)"],
+        "colorPermutations": { "217453212552552551": [] }
       },
       "attrs": [],
       "properties": { "order": 3394, "id": 58, "name": "biometric", "prevSize": 32, "code": 59701 },
       "setIdx": 0,
       "setId": 0,
-      "iconIdx": 5
+      "iconIdx": 7
     },
     {
       "icon": {
@@ -127,13 +186,14 @@
         "attrs": [],
         "width": 967,
         "grid": 0,
-        "tags": ["Group (1)"]
+        "tags": ["Group (1)"],
+        "colorPermutations": { "217453212552552551": [] }
       },
       "attrs": [],
       "properties": { "order": 3392, "id": 57, "name": "alert", "prevSize": 32, "code": 59699 },
       "setIdx": 0,
       "setId": 0,
-      "iconIdx": 6
+      "iconIdx": 8
     },
     {
       "icon": {
@@ -144,13 +204,14 @@
         ],
         "attrs": [],
         "grid": 0,
-        "tags": ["Group"]
+        "tags": ["Group"],
+        "colorPermutations": { "217453212552552551": [] }
       },
       "attrs": [],
       "properties": { "order": 3393, "id": 56, "name": "pin", "prevSize": 32, "code": 59700 },
       "setIdx": 0,
       "setId": 0,
-      "iconIdx": 7
+      "iconIdx": 9
     },
     {
       "icon": {
@@ -164,13 +225,14 @@
         ],
         "attrs": [],
         "grid": 0,
-        "tags": ["Vector"]
+        "tags": ["Vector"],
+        "colorPermutations": { "217453212552552551": [] }
       },
       "attrs": [],
       "properties": { "order": 3391, "id": 55, "name": "pencil", "prevSize": 32, "code": 59659 },
       "setIdx": 0,
       "setId": 0,
-      "iconIdx": 8
+      "iconIdx": 10
     },
     {
       "icon": {
@@ -183,13 +245,14 @@
         ],
         "attrs": [],
         "grid": 0,
-        "tags": ["Group 1686551395"]
+        "tags": ["Group 1686551395"],
+        "colorPermutations": { "217453212552552551": [] }
       },
       "attrs": [],
       "properties": { "order": 3388, "id": 54, "name": "basket", "prevSize": 32, "code": 59698 },
       "setIdx": 0,
       "setId": 0,
-      "iconIdx": 9
+      "iconIdx": 11
     },
     {
       "icon": {
@@ -198,7 +261,8 @@
         ],
         "attrs": [],
         "grid": 0,
-        "tags": ["Vector"]
+        "tags": ["Vector"],
+        "colorPermutations": { "217453212552552551": [] }
       },
       "attrs": [],
       "properties": {
@@ -210,7 +274,7 @@
       },
       "setIdx": 0,
       "setId": 0,
-      "iconIdx": 10
+      "iconIdx": 12
     },
     {
       "icon": {
@@ -221,13 +285,14 @@
         "attrs": [],
         "width": 951,
         "grid": 0,
-        "tags": ["Group"]
+        "tags": ["Group"],
+        "colorPermutations": { "217453212552552551": [] }
       },
       "attrs": [],
       "properties": { "order": 3382, "id": 52, "name": "pause", "prevSize": 32, "code": 59697 },
       "setIdx": 0,
       "setId": 0,
-      "iconIdx": 11
+      "iconIdx": 13
     },
     {
       "icon": {
@@ -237,13 +302,14 @@
         "attrs": [],
         "width": 951,
         "grid": 0,
-        "tags": ["Group"]
+        "tags": ["Group"],
+        "colorPermutations": { "217453212552552551": [] }
       },
       "attrs": [],
       "properties": { "order": 3381, "id": 51, "name": "delete", "prevSize": 32, "code": 59696 },
       "setIdx": 0,
       "setId": 0,
-      "iconIdx": 12
+      "iconIdx": 14
     },
     {
       "icon": {
@@ -254,13 +320,14 @@
         ],
         "attrs": [],
         "grid": 0,
-        "tags": ["Group (7)"]
+        "tags": ["Group (7)"],
+        "colorPermutations": { "217453212552552551": [] }
       },
       "attrs": [],
       "properties": { "order": 3380, "id": 50, "name": "faq-icon", "prevSize": 32, "code": 59687 },
       "setIdx": 0,
       "setId": 0,
-      "iconIdx": 13
+      "iconIdx": 15
     },
     {
       "icon": {
@@ -270,13 +337,14 @@
         ],
         "attrs": [],
         "grid": 0,
-        "tags": ["Group (6)"]
+        "tags": ["Group (6)"],
+        "colorPermutations": { "217453212552552551": [] }
       },
       "attrs": [],
       "properties": { "order": 3379, "id": 49, "name": "settings", "prevSize": 32, "code": 59688 },
       "setIdx": 0,
       "setId": 0,
-      "iconIdx": 14
+      "iconIdx": 16
     },
     {
       "icon": {
@@ -288,7 +356,8 @@
         "attrs": [],
         "width": 1265,
         "grid": 0,
-        "tags": ["Group (5)"]
+        "tags": ["Group (5)"],
+        "colorPermutations": { "217453212552552551": [] }
       },
       "attrs": [],
       "properties": {
@@ -300,7 +369,7 @@
       },
       "setIdx": 0,
       "setId": 0,
-      "iconIdx": 15
+      "iconIdx": 17
     },
     {
       "icon": {
@@ -311,7 +380,8 @@
         "attrs": [],
         "width": 931,
         "grid": 0,
-        "tags": ["Group (4)"]
+        "tags": ["Group (4)"],
+        "colorPermutations": { "217453212552552551": [] }
       },
       "attrs": [],
       "properties": {
@@ -323,7 +393,7 @@
       },
       "setIdx": 0,
       "setId": 0,
-      "iconIdx": 16
+      "iconIdx": 18
     },
     {
       "icon": {
@@ -334,13 +404,14 @@
         "attrs": [],
         "width": 1078,
         "grid": 0,
-        "tags": ["Group (3)"]
+        "tags": ["Group (3)"],
+        "colorPermutations": { "217453212552552551": [] }
       },
       "attrs": [],
       "properties": { "order": 3376, "id": 46, "name": "sip-icon", "prevSize": 32, "code": 59691 },
       "setIdx": 0,
       "setId": 0,
-      "iconIdx": 17
+      "iconIdx": 19
     },
     {
       "icon": {
@@ -367,7 +438,8 @@
         ],
         "attrs": [],
         "grid": 0,
-        "tags": ["Group (2)"]
+        "tags": ["Group (2)"],
+        "colorPermutations": { "217453212552552551": [] }
       },
       "attrs": [],
       "properties": {
@@ -379,7 +451,7 @@
       },
       "setIdx": 0,
       "setId": 0,
-      "iconIdx": 18
+      "iconIdx": 20
     },
     {
       "icon": {
@@ -390,13 +462,14 @@
         "attrs": [],
         "width": 1325,
         "grid": 0,
-        "tags": ["Group (1)"]
+        "tags": ["Group (1)"],
+        "colorPermutations": { "217453212552552551": [] }
       },
       "attrs": [],
       "properties": { "order": 3374, "id": 44, "name": "risk-icon", "prevSize": 32, "code": 59693 },
       "setIdx": 0,
       "setId": 0,
-      "iconIdx": 19
+      "iconIdx": 21
     },
     {
       "icon": {
@@ -408,13 +481,14 @@
         "attrs": [],
         "width": 1126,
         "grid": 0,
-        "tags": ["Group"]
+        "tags": ["Group"],
+        "colorPermutations": { "217453212552552551": [] }
       },
       "attrs": [],
       "properties": { "order": 3373, "id": 43, "name": "bank-icon", "prevSize": 32, "code": 59694 },
       "setIdx": 0,
       "setId": 0,
-      "iconIdx": 20
+      "iconIdx": 22
     },
     {
       "icon": {
@@ -423,7 +497,8 @@
         ],
         "attrs": [],
         "grid": 0,
-        "tags": ["Vector"]
+        "tags": ["Vector"],
+        "colorPermutations": { "217453212552552551": [] }
       },
       "attrs": [],
       "properties": {
@@ -435,7 +510,7 @@
       },
       "setIdx": 0,
       "setId": 0,
-      "iconIdx": 21
+      "iconIdx": 23
     },
     {
       "icon": {
@@ -445,7 +520,8 @@
         ],
         "attrs": [],
         "grid": 0,
-        "tags": ["radio-button--checked 2"]
+        "tags": ["radio-button--checked 2"],
+        "colorPermutations": { "217453212552552551": [] }
       },
       "attrs": [],
       "properties": {
@@ -457,7 +533,7 @@
       },
       "setIdx": 0,
       "setId": 0,
-      "iconIdx": 22
+      "iconIdx": 24
     },
     {
       "icon": {
@@ -467,13 +543,14 @@
         ],
         "attrs": [],
         "grid": 0,
-        "tags": ["edit 1"]
+        "tags": ["edit 1"],
+        "colorPermutations": { "217453212552552551": [] }
       },
       "attrs": [],
       "properties": { "order": 3370, "id": 40, "name": "edit", "prevSize": 32, "code": 59685 },
       "setIdx": 0,
       "setId": 0,
-      "iconIdx": 23
+      "iconIdx": 25
     },
     {
       "icon": {
@@ -482,7 +559,8 @@
         ],
         "attrs": [],
         "grid": 0,
-        "tags": ["checkmark--filled 1"]
+        "tags": ["checkmark--filled 1"],
+        "colorPermutations": { "217453212552552551": [] }
       },
       "attrs": [],
       "properties": {
@@ -494,7 +572,7 @@
       },
       "setIdx": 0,
       "setId": 0,
-      "iconIdx": 24
+      "iconIdx": 26
     },
     {
       "icon": {
@@ -503,7 +581,8 @@
         ],
         "attrs": [],
         "grid": 0,
-        "tags": ["radio-button 2"]
+        "tags": ["radio-button 2"],
+        "colorPermutations": { "217453212552552551": [] }
       },
       "attrs": [],
       "properties": {
@@ -515,7 +594,7 @@
       },
       "setIdx": 0,
       "setId": 0,
-      "iconIdx": 25
+      "iconIdx": 27
     },
     {
       "icon": {
@@ -525,13 +604,14 @@
         ],
         "attrs": [],
         "grid": 0,
-        "tags": ["document--horizontal 1"]
+        "tags": ["document--horizontal 1"],
+        "colorPermutations": { "217453212552552551": [] }
       },
       "attrs": [],
       "properties": { "order": 3361, "id": 37, "name": "document", "prevSize": 32, "code": 59680 },
       "setIdx": 0,
       "setId": 0,
-      "iconIdx": 26
+      "iconIdx": 28
     },
     {
       "icon": {
@@ -541,13 +621,14 @@
         ],
         "attrs": [],
         "grid": 0,
-        "tags": ["finance 1"]
+        "tags": ["finance 1"],
+        "colorPermutations": { "217453212552552551": [] }
       },
       "attrs": [],
       "properties": { "order": 3362, "id": 36, "name": "bank", "prevSize": 32, "code": 59681 },
       "setIdx": 0,
       "setId": 0,
-      "iconIdx": 27
+      "iconIdx": 29
     },
     {
       "icon": {
@@ -558,13 +639,14 @@
         ],
         "attrs": [],
         "grid": 0,
-        "tags": ["user--favorite--alt 1"]
+        "tags": ["user--favorite--alt 1"],
+        "colorPermutations": { "217453212552552551": [] }
       },
       "attrs": [],
       "properties": { "order": 3363, "id": 35, "name": "user-fav", "prevSize": 32, "code": 59682 },
       "setIdx": 0,
       "setId": 0,
-      "iconIdx": 28
+      "iconIdx": 30
     },
     {
       "icon": {
@@ -577,13 +659,14 @@
         ],
         "attrs": [],
         "grid": 0,
-        "tags": ["user--identification 1 (1)"]
+        "tags": ["user--identification 1 (1)"],
+        "colorPermutations": { "217453212552552551": [] }
       },
       "attrs": [],
       "properties": { "order": 3364, "id": 34, "name": "user-id", "prevSize": 32, "code": 59683 },
       "setIdx": 0,
       "setId": 0,
-      "iconIdx": 29
+      "iconIdx": 31
     },
     {
       "icon": {
@@ -601,13 +684,14 @@
         ],
         "attrs": [],
         "grid": 0,
-        "tags": ["Calendar"]
+        "tags": ["Calendar"],
+        "colorPermutations": { "217453212552552551": [] }
       },
       "attrs": [],
       "properties": { "order": 3360, "id": 33, "name": "dob", "prevSize": 32, "code": 59679 },
       "setIdx": 0,
       "setId": 0,
-      "iconIdx": 30
+      "iconIdx": 32
     },
     {
       "icon": {
@@ -617,13 +701,14 @@
         "attrs": [],
         "width": 1365,
         "grid": 0,
-        "tags": ["Vector"]
+        "tags": ["Vector"],
+        "colorPermutations": { "217453212552552551": [] }
       },
       "attrs": [],
       "properties": { "order": 3359, "id": 32, "name": "check", "prevSize": 32, "code": 59678 },
       "setIdx": 0,
       "setId": 0,
-      "iconIdx": 31
+      "iconIdx": 33
     },
     {
       "icon": {
@@ -632,13 +717,14 @@
         ],
         "attrs": [],
         "grid": 0,
-        "tags": ["Group"]
+        "tags": ["Group"],
+        "colorPermutations": { "217453212552552551": [] }
       },
       "attrs": [],
       "properties": { "order": 3329, "id": 31, "name": "search", "prevSize": 32, "code": 59677 },
       "setIdx": 0,
       "setId": 0,
-      "iconIdx": 32
+      "iconIdx": 34
     },
     {
       "icon": {
@@ -647,13 +733,14 @@
         ],
         "attrs": [],
         "grid": 0,
-        "tags": ["book-mark 1"]
+        "tags": ["book-mark 1"],
+        "colorPermutations": { "217453212552552551": [] }
       },
       "attrs": [],
       "properties": { "order": 3330, "id": 30, "name": "bookmark", "prevSize": 32, "code": 59672 },
       "setIdx": 0,
       "setId": 0,
-      "iconIdx": 33
+      "iconIdx": 35
     },
     {
       "icon": {
@@ -664,13 +751,14 @@
         ],
         "attrs": [],
         "grid": 0,
-        "tags": ["copy--link 1"]
+        "tags": ["copy--link 1"],
+        "colorPermutations": { "217453212552552551": [] }
       },
       "attrs": [],
       "properties": { "order": 3331, "id": 29, "name": "link", "prevSize": 32, "code": 59673 },
       "setIdx": 0,
       "setId": 0,
-      "iconIdx": 34
+      "iconIdx": 36
     },
     {
       "icon": {
@@ -680,7 +768,8 @@
         "attrs": [],
         "width": 731,
         "grid": 0,
-        "tags": ["Vector (1)"]
+        "tags": ["Vector (1)"],
+        "colorPermutations": { "217453212552552551": [] }
       },
       "attrs": [],
       "properties": {
@@ -692,7 +781,7 @@
       },
       "setIdx": 0,
       "setId": 0,
-      "iconIdx": 35
+      "iconIdx": 37
     },
     {
       "icon": {
@@ -701,13 +790,14 @@
         ],
         "attrs": [],
         "grid": 0,
-        "tags": ["Frame 2147224207"]
+        "tags": ["Frame 2147224207"],
+        "colorPermutations": { "217453212552552551": [] }
       },
       "attrs": [],
       "properties": { "order": 3333, "id": 27, "name": "sort", "prevSize": 32, "code": 59675 },
       "setIdx": 0,
       "setId": 0,
-      "iconIdx": 36
+      "iconIdx": 38
     },
     {
       "icon": {
@@ -717,13 +807,14 @@
         "attrs": [],
         "width": 931,
         "grid": 0,
-        "tags": ["Vector"]
+        "tags": ["Vector"],
+        "colorPermutations": { "217453212552552551": [] }
       },
       "attrs": [],
       "properties": { "order": 3334, "id": 26, "name": "rating", "prevSize": 32, "code": 59676 },
       "setIdx": 0,
       "setId": 0,
-      "iconIdx": 37
+      "iconIdx": 39
     },
     {
       "icon": {
@@ -732,7 +823,8 @@
         ],
         "attrs": [],
         "grid": 0,
-        "tags": ["Radio Button"]
+        "tags": ["Radio Button"],
+        "colorPermutations": { "217453212552552551": [] }
       },
       "attrs": [],
       "properties": {
@@ -744,7 +836,7 @@
       },
       "setIdx": 0,
       "setId": 0,
-      "iconIdx": 38
+      "iconIdx": 40
     },
     {
       "icon": {
@@ -754,7 +846,8 @@
         ],
         "attrs": [],
         "grid": 0,
-        "tags": ["ant-design_info-circle-outlined"]
+        "tags": ["ant-design_info-circle-outlined"],
+        "colorPermutations": { "217453212552552551": [] }
       },
       "attrs": [],
       "properties": {
@@ -766,7 +859,7 @@
       },
       "setIdx": 0,
       "setId": 0,
-      "iconIdx": 39
+      "iconIdx": 41
     },
     {
       "icon": {
@@ -775,7 +868,8 @@
         ],
         "attrs": [],
         "grid": 0,
-        "tags": ["checkbox 1"]
+        "tags": ["checkbox 1"],
+        "colorPermutations": { "217453212552552551": [] }
       },
       "attrs": [],
       "properties": {
@@ -787,7 +881,7 @@
       },
       "setIdx": 0,
       "setId": 0,
-      "iconIdx": 40
+      "iconIdx": 42
     },
     {
       "icon": {
@@ -797,13 +891,14 @@
         "attrs": [],
         "width": 256,
         "grid": 0,
-        "tags": ["note"]
+        "tags": ["note"],
+        "colorPermutations": { "217453212552552551": [] }
       },
       "attrs": [],
       "properties": { "order": 3338, "id": 22, "name": "note", "prevSize": 32, "code": 59666 },
       "setIdx": 0,
       "setId": 0,
-      "iconIdx": 41
+      "iconIdx": 43
     },
     {
       "icon": {
@@ -813,13 +908,14 @@
         "attrs": [],
         "width": 745,
         "grid": 0,
-        "tags": ["rupee"]
+        "tags": ["rupee"],
+        "colorPermutations": { "217453212552552551": [] }
       },
       "attrs": [],
       "properties": { "order": 3339, "id": 21, "name": "rupee", "prevSize": 32, "code": 59667 },
       "setIdx": 0,
       "setId": 0,
-      "iconIdx": 42
+      "iconIdx": 44
     },
     {
       "icon": {
@@ -829,13 +925,14 @@
         ],
         "attrs": [],
         "grid": 0,
-        "tags": ["selected"]
+        "tags": ["selected"],
+        "colorPermutations": { "217453212552552551": [] }
       },
       "attrs": [],
       "properties": { "order": 3340, "id": 20, "name": "selected", "prevSize": 32, "code": 59668 },
       "setIdx": 0,
       "setId": 0,
-      "iconIdx": 43
+      "iconIdx": 45
     },
     {
       "icon": {
@@ -844,7 +941,8 @@
         ],
         "attrs": [],
         "grid": 0,
-        "tags": ["fi_2685114"]
+        "tags": ["fi_2685114"],
+        "colorPermutations": { "217453212552552551": [] }
       },
       "attrs": [],
       "properties": {
@@ -856,7 +954,7 @@
       },
       "setIdx": 0,
       "setId": 0,
-      "iconIdx": 44
+      "iconIdx": 46
     },
     {
       "icon": {
@@ -865,13 +963,14 @@
         ],
         "attrs": [],
         "grid": 0,
-        "tags": ["Secure (1)"]
+        "tags": ["Secure (1)"],
+        "colorPermutations": { "217453212552552551": [] }
       },
       "attrs": [],
       "properties": { "order": 3342, "id": 18, "name": "verified", "prevSize": 32, "code": 59665 },
       "setIdx": 0,
       "setId": 0,
-      "iconIdx": 45
+      "iconIdx": 47
     },
     {
       "icon": {
@@ -882,7 +981,8 @@
         "attrs": [],
         "width": 1067,
         "grid": 0,
-        "tags": ["graph"]
+        "tags": ["graph"],
+        "colorPermutations": { "217453212552552551": [] }
       },
       "attrs": [],
       "properties": {
@@ -894,7 +994,7 @@
       },
       "setIdx": 0,
       "setId": 0,
-      "iconIdx": 46
+      "iconIdx": 48
     },
     {
       "icon": {
@@ -907,13 +1007,14 @@
         "attrs": [],
         "width": 838,
         "grid": 0,
-        "tags": ["Group"]
+        "tags": ["Group"],
+        "colorPermutations": { "217453212552552551": [] }
       },
       "attrs": [],
       "properties": { "order": 3354, "id": 15, "name": "goals", "prevSize": 32, "code": 59661 },
       "setIdx": 0,
       "setId": 0,
-      "iconIdx": 47
+      "iconIdx": 49
     },
     {
       "icon": {
@@ -928,13 +1029,14 @@
         "attrs": [],
         "width": 896,
         "grid": 0,
-        "tags": ["Group (1)"]
+        "tags": ["Group (1)"],
+        "colorPermutations": { "217453212552552551": [] }
       },
       "attrs": [],
       "properties": { "order": 3355, "id": 14, "name": "home", "prevSize": 32, "code": 59662 },
       "setIdx": 0,
       "setId": 0,
-      "iconIdx": 48
+      "iconIdx": 50
     },
     {
       "icon": {
@@ -947,13 +1049,14 @@
         ],
         "attrs": [],
         "grid": 0,
-        "tags": ["Group 1686551410"]
+        "tags": ["Group 1686551410"],
+        "colorPermutations": { "217453212552552551": [] }
       },
       "attrs": [],
       "properties": { "order": 3358, "id": 13, "name": "blogs", "prevSize": 32, "code": 59663 },
       "setIdx": 0,
       "setId": 0,
-      "iconIdx": 49
+      "iconIdx": 51
     },
     {
       "icon": {
@@ -962,7 +1065,8 @@
         ],
         "attrs": [],
         "grid": 0,
-        "tags": ["up-and-down-arrow 1"]
+        "tags": ["up-and-down-arrow 1"],
+        "colorPermutations": { "217453212552552551": [] }
       },
       "attrs": [],
       "properties": {
@@ -974,7 +1078,7 @@
       },
       "setIdx": 0,
       "setId": 0,
-      "iconIdx": 50
+      "iconIdx": 52
     },
     {
       "icon": {
@@ -984,7 +1088,8 @@
         ],
         "attrs": [],
         "grid": 0,
-        "tags": ["fi_10520559 (1)"]
+        "tags": ["fi_10520559 (1)"],
+        "colorPermutations": { "217453212552552551": [] }
       },
       "attrs": [],
       "properties": {
@@ -996,7 +1101,7 @@
       },
       "setIdx": 0,
       "setId": 0,
-      "iconIdx": 51
+      "iconIdx": 53
     },
     {
       "icon": {
@@ -1005,13 +1110,14 @@
         ],
         "attrs": [],
         "grid": 0,
-        "tags": ["fi_4939683"]
+        "tags": ["fi_4939683"],
+        "colorPermutations": { "217453212552552551": [] }
       },
       "attrs": [],
       "properties": { "order": 3348, "id": 9, "name": "graph-up", "prevSize": 32, "code": 59657 },
       "setIdx": 0,
       "setId": 0,
-      "iconIdx": 52
+      "iconIdx": 54
     },
     {
       "icon": {
@@ -1020,7 +1126,8 @@
         ],
         "attrs": [],
         "grid": 0,
-        "tags": ["fi_130884"]
+        "tags": ["fi_130884"],
+        "colorPermutations": { "217453212552552551": [] }
       },
       "attrs": [],
       "properties": {
@@ -1032,7 +1139,7 @@
       },
       "setIdx": 0,
       "setId": 0,
-      "iconIdx": 53
+      "iconIdx": 55
     },
     {
       "icon": {
@@ -1041,13 +1148,14 @@
         ],
         "attrs": [],
         "grid": 0,
-        "tags": ["close"]
+        "tags": ["close"],
+        "colorPermutations": { "217453212552552551": [] }
       },
       "attrs": [],
       "properties": { "order": 3346, "id": 7, "name": "close", "prevSize": 32, "code": 59653 },
       "setIdx": 0,
       "setId": 0,
-      "iconIdx": 54
+      "iconIdx": 56
     },
     {
       "icon": {
@@ -1056,7 +1164,8 @@
         ],
         "attrs": [],
         "grid": 0,
-        "tags": ["fingerprint"]
+        "tags": ["fingerprint"],
+        "colorPermutations": { "217453212552552551": [] }
       },
       "attrs": [],
       "properties": {
@@ -1068,7 +1177,7 @@
       },
       "setIdx": 0,
       "setId": 0,
-      "iconIdx": 55
+      "iconIdx": 57
     },
     {
       "icon": {
@@ -1077,7 +1186,8 @@
         ],
         "attrs": [],
         "grid": 0,
-        "tags": ["right-arrow"]
+        "tags": ["right-arrow"],
+        "colorPermutations": { "217453212552552551": [] }
       },
       "attrs": [],
       "properties": {
@@ -1089,7 +1199,7 @@
       },
       "setIdx": 0,
       "setId": 0,
-      "iconIdx": 56
+      "iconIdx": 58
     },
     {
       "icon": {
@@ -1098,13 +1208,14 @@
         ],
         "attrs": [],
         "grid": 0,
-        "tags": ["fi_2985150 (1)"]
+        "tags": ["fi_2985150 (1)"],
+        "colorPermutations": { "217453212552552551": [] }
       },
       "attrs": [],
       "properties": { "order": 3356, "id": 1, "name": "down-arrow", "prevSize": 32, "code": 59648 },
       "setIdx": 0,
       "setId": 0,
-      "iconIdx": 57
+      "iconIdx": 59
     },
     {
       "icon": {
@@ -1113,13 +1224,14 @@
         ],
         "attrs": [],
         "grid": 0,
-        "tags": ["fi_545680"]
+        "tags": ["fi_545680"],
+        "colorPermutations": { "217453212552552551": [] }
       },
       "attrs": [],
       "properties": { "order": 3357, "id": 0, "name": "back-arrow", "prevSize": 32, "code": 59649 },
       "setIdx": 0,
       "setId": 0,
-      "iconIdx": 58
+      "iconIdx": 60
     }
   ],
   "height": 1024,
@@ -1148,7 +1260,7 @@
     },
     "historySize": 50,
     "quickUsageToken": {
-      "UntitledProject": "MjIyMmUxNTVjMyMxNzU0NDc3MTU3I0tPTStZbVhVa0IyRzRRbkljY3ZTbnY3UE9tRy93d0xEeHNzU1pnUk0xU3VL"
+      "UntitledProject": "NjQ2ZWJlMTNjZiMxNzYxNzIyMTU4I3pnSU50dy9JTlpjclVVVlAzSDVaZzJtVSs5ZnhBekRlN1JPcGZlYUl3ZUo4"
     },
     "gridSize": 16,
     "showGrid": true

@@ -416,6 +416,7 @@ const AddPersonalDetails: React.FC = () => {
               onPress={(id) => _handleSelect(id, 5)}
             />
           </View>
+          {/* <FileSelector label='PAN'/> */}
         </ScrollView>
         <View style={[Styles.margin16]}>
           <PrimaryButton

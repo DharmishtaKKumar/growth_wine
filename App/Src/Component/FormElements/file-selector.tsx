@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { View, Text, TouchableOpacity, Platform, Keyboard } from 'react-native';
+import { View, Text, TouchableOpacity, Keyboard, Image } from 'react-native';
 import { launchImageLibrary, launchCamera } from 'react-native-image-picker';
 import { AwsService, Service } from '../../../Service';
 import { COLORS, Styles } from '../../../Theme';
@@ -7,8 +7,8 @@ import { scaleWidth } from '../../../Helper/responsive';
 import Icon from '../../../Assets/icon';
 import { ScreenLoader } from '../Others';
 import { ImageSelector } from '../Modal';
+import Images from '../../../Assets/Images';
 
-// Define order card props object data type
 type FileSelectorProps = {
   type: number;
   docType: string;
@@ -23,20 +23,19 @@ type FileSelectorProps = {
   onPress: () => void;
 };
 
-const FileSelector: React.FC<FileSelectorProps> = (props: FileSelectorProps) => {
+const FileSelector: React.FC<FileSelectorProps> = (props) => {
   const [type, setType] = useState(props.type);
   const [label, setLabel] = useState(props.label);
-  const [description, setDescription] = useState(props.description);
   const [fileName, setFileName] = useState<string>('');
+  const [fileSize, setFileSize] = useState<string>(''); // ✅ NEW: store file size
   const [fileLoading, setFileLoading] = useState<boolean>(false);
   const [error, setError] = useState<string>('');
   const [selectorModalVisible, setSelectorModalVisible] = useState<boolean>(false);
 
-  // Update states from props
+  // Sync props
   useEffect(() => {
     setType(props.type);
     setLabel(props.label);
-    setDescription(props.description);
   }, [props.type, props.label, props.description]);
 
   useEffect(() => setError(props.error), [props.error]);
@@ -44,6 +43,7 @@ const FileSelector: React.FC<FileSelectorProps> = (props: FileSelectorProps) => 
   useEffect(() => {
     if (!props.fileName) {
       setFileName('');
+      setFileSize('');
     } else {
       const defaultUrl = props.fileName;
       setFileName(
@@ -54,6 +54,14 @@ const FileSelector: React.FC<FileSelectorProps> = (props: FileSelectorProps) => 
       );
     }
   }, [props.fileName]);
+
+  // ✅ Helper: Convert bytes → readable format
+  const _formatFileSize = (bytes: number) => {
+    if (!bytes) return '';
+    const mb = bytes / (1024 * 1024);
+    if (mb < 1) return `${(bytes / 1024).toFixed(1)} KB`;
+    return `${mb.toFixed(1)} MB`;
+  };
 
   const _handleImageSelector = () => {
     Keyboard.dismiss();
@@ -83,6 +91,8 @@ const FileSelector: React.FC<FileSelectorProps> = (props: FileSelectorProps) => 
         return;
       }
 
+      // ✅ Set size in state
+      setFileSize(_formatFileSize(asset.fileSize));
       setFileLoading(true);
       _uploadFile(file);
     } catch (error) {
@@ -92,34 +102,43 @@ const FileSelector: React.FC<FileSelectorProps> = (props: FileSelectorProps) => 
   };
 
   const _handleFileSelection = async () => {
-    const options = { saveToPhotos: true, mediaType: 'photo', includeBase64: false };
+    try {
+      setSelectorModalVisible(false);
 
-    if (props.docType === 'image') {
-      try {
-        setTimeout(
-          async () => {
-            const document = await launchImageLibrary(options);
-            if (!document.assets?.length) return;
+      const options = {
+        mediaType: 'photo',
+        includeBase64: false,
+        selectionLimit: 1,
+        quality: 1,
+      };
 
-            const asset = document.assets[0];
-            const file = { name: asset.fileName, uri: asset.uri, type: asset.type };
+      const result = await launchImageLibrary(options);
 
-            if (asset.fileSize > 5242880) {
-              props.onToastError('Image should not be greater than 5MB');
-              return;
-            }
-
-            setFileLoading(true);
-            _uploadFile(file);
-          },
-          Platform.OS === 'android' ? 0 : 1000,
-        );
-      } catch (error) {
-        console.log('Image picker error:', error);
-        props.onToastError('Failed to select image');
+      if (result.didCancel) {
+        console.log('User cancelled image picker');
+        return;
       }
-    } else {
-      // PDF upload (placeholder for your DocumentPicker logic)
+
+      if (!result.assets?.length) {
+        props.onToastError('No image selected');
+        return;
+      }
+
+      const asset = result.assets[0];
+      const file = { name: asset.fileName, uri: asset.uri, type: asset.type };
+
+      if (asset.fileSize && asset.fileSize > 5 * 1024 * 1024) {
+        props.onToastError('Image should not be greater than 5MB');
+        return;
+      }
+
+      // ✅ Store formatted file size
+      setFileSize(_formatFileSize(asset.fileSize || 0));
+      setFileLoading(true);
+      await _uploadFile(file);
+    } catch (error) {
+      console.log('Image picker error:', error);
+      props.onToastError('Failed to open gallery');
     }
   };
 
@@ -160,127 +179,160 @@ const FileSelector: React.FC<FileSelectorProps> = (props: FileSelectorProps) => 
 
   const _handleRemove = () => {
     setFileName('');
+    setFileSize('');
     props.onRemoveDoc();
   };
 
   return (
     <View>
-      <View style={[Styles.row, Styles.padding12]}>
-        <View
+      <View>
+        <Text
           style={[
-            Styles.HeightWidth38,
-            Styles.borderRadius32,
-            Styles.borderWidth4,
-            Styles.borderBottomColorGrey,
-            Styles.marginRight8,
-            Styles.marginTop4,
-            Styles.center,
+            Styles.poppinsMedium,
+            Styles.fontSize12,
+            Styles.lineHeight14,
+            Styles.colorBlack,
+            Styles.marginBottom8,
           ]}
         >
-          <Icon
-            name={'cloud-add'}
-            size={scaleWidth(16)}
-            color={fileName ? COLORS.SUCCESS_GREEN : COLORS.BLACK}
-          />
-        </View>
+          Upload your {label}
+          {props.mandatory && <Text style={[Styles.colorErrorRed]}>*</Text>}
+        </Text>
 
-        <View>
-          <Text
+        {!fileName ? (
+          <TouchableOpacity
+            activeOpacity={0.8}
+            onPress={_handleImageSelector}
             style={[
-              Styles.poppinsRegular,
-              Styles.fontSize14,
-              Styles.lineHeight20,
-              Styles.colorBlack,
+              Styles.paddingHorizontal16,
+              Styles.paddingVertical10,
+              Styles.borderRadius12,
+              Styles.borderWidth2,
+              Styles.borderStyleDashed,
+              Styles.borderColorLavender,
+              Styles.alignItemsCenter,
             ]}
           >
-            {label}
-            {props.mandatory && <Text style={[Styles.colorErrorRed]}>*</Text>}
-          </Text>
-          <Text
-            style={[
-              Styles.Width254,
-              Styles.poppinsRegular,
-              Styles.fontSize10,
-              Styles.lineHeight14,
-              Styles.colorTextGrey,
-              Styles.marginTop6,
-            ]}
-          >
-            {description}
-          </Text>
-
-          {!fileName && !fileLoading ? (
-            <TouchableOpacity style={[Styles.marginTop16]} onPress={_handleImageSelector}>
-              <Text
-                style={[
-                  Styles.poppinsSemiBold,
-                  Styles.fontSize12,
-                  Styles.lineHeight16,
-                  Styles.colorPrimary,
-                ]}
-              >
-                Upload file
-              </Text>
-            </TouchableOpacity>
-          ) : fileLoading ? (
-            <View style={[Styles.marginTop32, Styles.flexOne]}>
-              <ScreenLoader type={2} />
-            </View>
-          ) : (
-            <View style={[Styles.marginTop6]}>
-              <View style={[Styles.rowCenter]}>
+            <View>
+              {fileLoading ? (
+                <ScreenLoader type={1} />
+              ) : (
                 <View
                   style={[
-                    Styles.HeightWidth22,
-                    Styles.borderRadius20,
-                    Styles.borderWidth2,
-                    Styles.borderColorGreen,
-                    Styles.marginRight8,
+                    Styles.Height24,
+                    Styles.Width24,
+                    Styles.backgroundColorMagnoliaLight,
                     Styles.center,
+                    Styles.borderRadius16,
+                    Styles.marginBottom8,
                   ]}
                 >
-                  <Icon name={'click'} size={scaleWidth(8)} color={COLORS.SUCCESS_GREEN} />
+                  <Icon name="upload" size={scaleWidth(16)} color={COLORS.LAVENDER} />
                 </View>
-                <View
-                  style={[
-                    Styles.flexOne,
-                    Styles.Height4,
-                    Styles.backgroundColorLeafGreen,
-                    Styles.borderRadius8,
-                  ]}
-                />
-              </View>
-              <View style={[Styles.rowSpaceCenter, Styles.marginTop4]}>
-                <Text
-                  style={[
-                    Styles.Width200,
-                    Styles.poppinsRegular,
-                    Styles.fontSize10,
-                    Styles.lineHeight14,
-                    Styles.colorBlack,
-                  ]}
-                >
-                  {fileName} added successfully
-                </Text>
-                <TouchableOpacity style={[Styles.alignSelfFlexEnd]} onPress={_handleRemove}>
+              )}
+            </View>
+
+            <Text
+              style={[
+                Styles.colorPrimary,
+                Styles.poppinsSemiBold,
+                Styles.fontSize14,
+                Styles.lineHeight16,
+                Styles.marginBottom8,
+              ]}
+            >
+              Click to upload
+            </Text>
+            <Text
+              style={[
+                Styles.colorGraniteGray,
+                Styles.poppinsRegular,
+                Styles.fontSize10,
+                Styles.lineHeight14,
+              ]}
+            >
+              PNG, JPG or PDF (max. 5MB)
+            </Text>
+          </TouchableOpacity>
+        ) : (
+          // ✅ Uploaded File View
+          <View
+            style={[
+              Styles.paddingHorizontal16,
+              Styles.paddingVertical10,
+              Styles.borderRadius12,
+              Styles.borderWidth2,
+              Styles.borderColorLavender,
+            ]}
+          >
+            <View style={[Styles.rowSpaceCenter]}>
+              <View style={[Styles.rowCenter]}>
+                <Image source={Images.pdf} style={[Styles.HeightWidth40, Styles.marginRight12]} />
+                <View>
                   <Text
                     style={[
-                      Styles.poppinsSemiBold,
-                      Styles.fontSize12,
+                      Styles.poppinsMedium,
+                      Styles.fontSize14,
                       Styles.lineHeight16,
-                      Styles.colorErrorRed,
+                      Styles.colorBlack,
                     ]}
                   >
-                    Remove
+                    {fileName}
                   </Text>
+                  {/* ✅ Display file size instead of 100% */}
+                  <Text
+                    style={[
+                      Styles.poppinsRegular,
+                      Styles.fontSize12,
+                      Styles.lineHeight14,
+                      Styles.colorGraniteGray,
+                    ]}
+                  >
+                    {fileSize || '—'}
+                  </Text>
+                </View>
+              </View>
+              <View style={[Styles.rowCenter]}>
+                <View style={[Styles.Height36, Styles.Width36, Styles.center, Styles.marginRight4]}>
+                  <Icon name="check-filled" size={scaleWidth(20)} color={COLORS.SUCCESS_GREEN} />
+                </View>
+                <TouchableOpacity
+                  activeOpacity={0.8}
+                  onPress={_handleRemove}
+                  hitSlop={{ right: 10, left: 10, bottom: 10, top: 10 }}
+                  style={[Styles.Height36, Styles.center]}
+                >
+                  <Icon name="delete" size={scaleWidth(16)} color={COLORS.GRANITE_GRAY} />
                 </TouchableOpacity>
               </View>
             </View>
-          )}
-        </View>
+
+            {/* Progress bar remains as 100% */}
+            <View style={[Styles.marginTop8, Styles.rowCenter]}>
+              <View
+                style={[
+                  Styles.Height6,
+                  Styles.flexOne,
+                  Styles.borderRadius8,
+                  Styles.backgroundColorSuccessGreen,
+                ]}
+              />
+              <Text
+                style={[
+                  Styles.poppinsMedium,
+                  Styles.colorBlack,
+                  Styles.fontSize14,
+                  Styles.lineHeight16,
+                  Styles.marginLeft8,
+                ]}
+              >
+                100%
+              </Text>
+            </View>
+          </View>
+        )}
       </View>
 
-      {/* text input error */}
       {error ? (
         <Text
           style={[
@@ -296,10 +348,6 @@ const FileSelector: React.FC<FileSelectorProps> = (props: FileSelectorProps) => 
         </Text>
       ) : null}
 
-      {/* divider */}
-      <View style={[Styles.Height1, Styles.backgroundLavenderLite, Styles.marginVertical8]} />
-
-      {/* image selector modal */}
       {selectorModalVisible && (
         <ImageSelector
           show={selectorModalVisible}
