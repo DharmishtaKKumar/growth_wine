@@ -323,7 +323,7 @@ const BasketDetail: React.FC<BasketDetailRouteProps> = (props: BasketDetailRoute
                           Styles.marginTop2,
                         ]}
                       >
-                        {data?.return_percentage}
+                        {data?.return_percentage}%
                       </Text>
                     </View>
 

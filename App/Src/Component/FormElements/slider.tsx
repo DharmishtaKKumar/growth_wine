@@ -15,6 +15,7 @@ import { COLORS, Styles } from '../../../Theme';
 import Images from '../../../Assets/Images';
 import { _formatAmount, _formatToRupees } from '../../../Helper/converter';
 import { TextInput } from 'react-native';
+import { scaleWidth } from '../../../Helper/responsive';
 // import { _amountInWords } from "../../../Helper/converter";
 
 // Define slider props data object
@@ -92,10 +93,10 @@ export default function Slider(props: SliderProps): React.JSX.Element {
     return (
       <View
         style={[
-          props.type == 4 ? Styles.Height40 : Styles.Height20,
-          props.type == 4 ? Styles.Width40 : Styles.Width20,
+          props.type == 4 ? Styles.HeightWidth40 : Styles.HeightWidth20,
           Styles.marginLeft10,
           props.max == props.values && Styles.marginRight24,
+          { margin: scaleWidth(2) },
         ]}
       >
         <Image
@@ -126,32 +127,43 @@ export default function Slider(props: SliderProps): React.JSX.Element {
           </Text>
           <View
             style={[
-              Styles.row,
+              Styles.rowCenter,
               props.type == 2 ? Styles.Width294 : Styles.Width114,
               Styles.spaceBetween,
               Styles.borderWidth1,
               Styles.borderRadius8,
               Styles.borderColorGrey,
               props.type == 2 && Styles.backgroundColorWhite,
-              Styles.padding8,
+              Styles.paddingHorizontal8,
+              // Styles.paddingVertical4
+              Styles.Height32,
             ]}
           >
-            <Text
+            <TextInput
               style={[
                 Styles.fontSize12,
                 Styles.lineHeight16,
                 props.type == 1 ? Styles.poppinsSemiBold : Styles.poppinsRegular,
                 props.type == 1 ? Styles.colorBlack : Styles.colorLightGrey,
+                // Styles.Height32,
+                { padding: 0 },
               ]}
-            >
-              {props.values}
-            </Text>
+              value={String(inputValue)}
+              placeholder="0"
+              keyboardType="numeric"
+              onChangeText={_handleOnChangeText}
+              onFocus={() => _onFocusAnimation('value')}
+              onBlur={_onBlurAnimation}
+              cursorColor={COLORS.PRIMARY_COLOR}
+              maxLength={10}
+            />
             <Text
               style={[
                 Styles.fontSize12,
                 Styles.lineHeight16,
                 Styles.poppinsMedium,
                 Styles.colorBlack,
+                { marginLeft: 4 },
               ]}
             >
               {props.valueType == 'year' ? (props.values <= 1 ? 'year' : 'years') : '%'}

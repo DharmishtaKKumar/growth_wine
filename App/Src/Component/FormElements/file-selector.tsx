@@ -13,21 +13,19 @@ type FileSelectorProps = {
   type: number;
   docType: string;
   label: string;
-  description: string;
   error: string;
   fileName: string;
   mandatory: boolean;
   onToastError: (msg: string) => void;
   onRemoveDoc: () => void;
   onSelect: (fileUrl: string, type: number) => void;
-  onPress: () => void;
 };
 
 const FileSelector: React.FC<FileSelectorProps> = (props) => {
   const [type, setType] = useState(props.type);
   const [label, setLabel] = useState(props.label);
   const [fileName, setFileName] = useState<string>('');
-  const [fileSize, setFileSize] = useState<string>(''); // ✅ NEW: store file size
+  const [fileSize, setFileSize] = useState<string>(''); // store file size
   const [fileLoading, setFileLoading] = useState<boolean>(false);
   const [error, setError] = useState<string>('');
   const [selectorModalVisible, setSelectorModalVisible] = useState<boolean>(false);
@@ -36,7 +34,7 @@ const FileSelector: React.FC<FileSelectorProps> = (props) => {
   useEffect(() => {
     setType(props.type);
     setLabel(props.label);
-  }, [props.type, props.label, props.description]);
+  }, [props.type, props.label]);
 
   useEffect(() => setError(props.error), [props.error]);
 

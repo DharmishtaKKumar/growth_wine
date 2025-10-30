@@ -4,8 +4,8 @@
  * Integrations :NIL
  * Version : v1.1
  */
-import React, { useEffect, useState } from 'react';
-import { View, Text, ScrollView } from 'react-native';
+import React, { useEffect, useRef, useState } from 'react';
+import { View, Text, ScrollView, Keyboard, TextInput } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { useNavigation } from '@react-navigation/native';
@@ -16,7 +16,7 @@ import { Statusbar } from '../../Component/Statusbar';
 import { CustomNavBar } from '../../Component/Header';
 import { PrimaryButton } from '../../Component/Button';
 import { Chips } from '../../Component/Chips';
-import { CustomDropDown } from '../../Component/FormElements';
+import { CustomDropDown, CustomTextInput, FileSelector } from '../../Component/FormElements';
 import { DropDownModal } from '../../Component/Modal';
 import { useSelector } from 'react-redux';
 import { Service } from '../../../Service';
@@ -29,7 +29,7 @@ type RootStackParamList = {
 
 type NavigationType = StackNavigationProp<RootStackParamList>;
 
-const TAX_RESIDENT = [
+const QUESTION_DATA = [
   {
     id: 1,
     name: 'Yes',
@@ -45,34 +45,140 @@ const AddPersonalDetails: React.FC = () => {
   const navigation = useNavigation<NavigationType>();
 
   // useRef variables
-  // const occupationRef = useRef<TextInput>(null);
+  const taxReferenceNumRef = useRef<TextInput>(null);
+  const fatherNameRef = useRef<TextInput>(null);
 
   const GENERAL_DATA = useSelector((state: any) => state.Reducer.GENERAL_DATA);
+
+  const SIGNUP_PROGRESS_DATA = useSelector((state: any) =>
+    state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null,
+  );
 
   // useState variables
   const [genderId, setGenderId] = useState<number | null>(null);
   const [genderError, setGenderError] = useState<string>('');
   const [maritalStatus, setMaritalStatus] = useState<number | null>(null);
   const [maritalStatusError, setMaritalStatusError] = useState<string>('');
+  const [isIndianCitizen, setIsIndianCitizen] = useState<number | null>(null);
+  const [citizenError, setCitizenError] = useState<string>('');
   const [citizenshipModal, setCitizenshipModal] = useState<boolean>(false);
   const [citizenshipId, setCitizenshipId] = useState<number | null>(null);
   const [citizenship, setCitizenship] = useState<string>('');
   const [citizenshipError, setCitizenshipError] = useState<string>('');
-  const [taxPayingResident, setTaxPayingResident] = useState<number | null>(null);
+  const [isIndianTaxPayer, setIsIndianTaxPayer] = useState<number | null>(null);
   const [taxPayingResidentError, setTaxPayingResidentError] = useState<string>('');
+  const [showTaxPayingCountryModal, setTaxPayingCountryModal] = useState<boolean>(false);
+  const [taxPayingCountryId, setTaxPayingCountryId] = useState<number | null>(null);
+  const [taxPayingCountry, setTaxPayingCountry] = useState<string>('');
+  const [taxPayingCountryIdError, setTaxPayingCountryIdError] = useState<string>('');
+  const [referenceProofModal, setReferenceProofModal] = useState<boolean>(false);
+  const [referenceProofId, setReferenceProofId] = useState<number | null>(null);
+  const [referenceProof, setReferenceProof] = useState<string>('');
+  const [referenceProofError, setReferenceProofError] = useState<string>('');
+  const [referenceNumber, setReferenceNumber] = useState<string>('');
+  const [referenceNumberError, setReferenceNumberError] = useState<string>('');
   const [birthCountryModal, setBirthCountryModal] = useState<boolean>(false);
   const [birthCountryId, setBirthCountryId] = useState<number | null>(null);
   const [birthCountry, setBirthCountry] = useState<string>('');
   const [birthCountryError, setBirthCountryError] = useState<string>('');
   const [politicallyExposed, setPoliticallyExposed] = useState<number | null>(null);
   const [politicallyExposedError, setPoliticallyExposedError] = useState<string>('');
+  const [incomeSourceModal, setIncomeSourceModal] = useState<boolean>(false);
+  const [selectedIncomeSourceId, setSelectedIncomeSourceId] = useState<number | null>(null);
+  const [selectedIncomeSource, setSelectedIncomeSource] = useState<string>('');
+  const [selectedIncomeSourceError, setSelectedIncomeSourceError] = useState<string>('');
   const [annualIncome, setAnnualIncome] = useState<number | null>(null);
   const [annualIncomeError, setAnnualIncomeError] = useState<string>('');
   const [occupation, setOccupation] = useState<string>('');
   const [occupationId, setOccupationId] = useState<number | null>(null);
   const [occupationError, setOccupationError] = useState<string>('');
   const [occupationModal, setOccupationModal] = useState<boolean>(false);
+  const [fatherName, setFatherName] = useState<string | null>(null);
+  const [fatherNameError, setFatherNameError] = useState<string>('');
+  const [panImage, setPanImage] = useState<string>('');
+  const [panImageError, setPanImageError] = useState<string>('');
+  const [userImage, setUserImage] = useState<string>('');
+  const [userImageError, setUserImageError] = useState<string>('');
+  const [signatureImage, setSignatureImage] = useState<string>('');
+  const [signatureImageError, setSignatureImageError] = useState<string>('');
+  const [passportImage, setPassportImage] = useState<string>('');
+  const [passportImageError, setPassportImageError] = useState<string>('');
+  const [addressProofModal, setAddressProofModal] = useState<boolean>(false);
+  const [addressProofId, setAddressProofId] = useState<number | null>(null);
+  const [addressProof, setAddressProof] = useState<string>('');
+  const [addressProofError, setAddressProofError] = useState<string>('');
+  const [addressProofImage, setAddressProofImage] = useState<string>('');
+  const [addressProofImageError, setAddressProofImageError] = useState<string>('');
   const [apiLoading, setApiLoading] = useState<boolean>(false);
+  const [focusId, setFocusId] = useState<string>('');
+
+  // const [signupProgressData, setSignUpProgressData] = useState<any>({});
+  const [isKycCompliant, setIsKycCompliant] = useState<boolean>(false);
+  const [isNri, setIsNri] = useState<boolean>(false);
+  // const [kycRejected, setKycRejected] = useState<boolean>(false);
+
+  useEffect(() => {
+    // setSignUpProgressData(SIGNUP_PROGRESS_DATA);
+    setIsKycCompliant(SIGNUP_PROGRESS_DATA.kyc_user);
+    setIsNri(SIGNUP_PROGRESS_DATA.kyc_data.is_nri);
+
+    if (SIGNUP_PROGRESS_DATA.kyc_data.is_nri == true) {
+      setIsIndianCitizen(2);
+      setIsIndianTaxPayer(2);
+    }
+
+    // if (SIGNUP_PROGRESS_DATA.kyc_data.status == 'KYC_REJECTED') {
+    //   setKycRejected(true);
+    // }
+    if (SIGNUP_PROGRESS_DATA.current_step > 1) {
+      // console.log("kyc personal data added", SIGNUP_PROGRESS_DATA);
+      setGenderId(SIGNUP_PROGRESS_DATA.kyc_data.gender_id);
+      setMaritalStatus(SIGNUP_PROGRESS_DATA.kyc_data.marital_status_id);
+      setBirthCountryId(SIGNUP_PROGRESS_DATA.kyc_data.birth_country_id);
+      setBirthCountry(SIGNUP_PROGRESS_DATA.kyc_data.birth_country);
+      if (SIGNUP_PROGRESS_DATA.kyc_user == false) {
+        setFatherName(SIGNUP_PROGRESS_DATA.kyc_data.father_name);
+        // setPanImage(SIGNUP_PROGRESS_DATA.kyc_data.identity_proof_url);
+        // setUserImage(SIGNUP_PROGRESS_DATA.kyc_data.photo_proof_url);
+        // setSignatureImage(SIGNUP_PROGRESS_DATA.kyc_data.signature_proof_url);
+        // if (SIGNUP_PROGRESS_DATA.kyc_data.is_nri == true) {
+        // setPassportImage(SIGNUP_PROGRESS_DATA.kyc_data.passport_proof_url);
+        // }
+      }
+      if (SIGNUP_PROGRESS_DATA.kyc_data.is_indian_citizen == true) {
+        setIsIndianCitizen(1);
+      } else if (SIGNUP_PROGRESS_DATA.kyc_data.is_indian_citizen == false) {
+        setIsIndianCitizen(2);
+        setCitizenship(SIGNUP_PROGRESS_DATA.kyc_data.country);
+        setCitizenshipId(SIGNUP_PROGRESS_DATA.kyc_data.country_code);
+      }
+      if (SIGNUP_PROGRESS_DATA.kyc_data.is_indian_tax_payer == true) {
+        setIsIndianTaxPayer(1);
+      } else if (SIGNUP_PROGRESS_DATA.kyc_data.is_indian_tax_payer == false) {
+        setIsIndianTaxPayer(2);
+        setTaxPayingCountry(SIGNUP_PROGRESS_DATA.kyc_data.tax_country);
+        setTaxPayingCountryId(SIGNUP_PROGRESS_DATA.kyc_data.tax_country_id);
+        setReferenceProof(SIGNUP_PROGRESS_DATA.kyc_data.reference_proof);
+        setReferenceProofId(SIGNUP_PROGRESS_DATA.kyc_data.reference_proof_id);
+        setReferenceNumber(SIGNUP_PROGRESS_DATA.kyc_data.tax_reference_number);
+      } else if (SIGNUP_PROGRESS_DATA.kyc_data.is_nri == true) {
+        setIsIndianTaxPayer(2);
+      }
+      setOccupationId(SIGNUP_PROGRESS_DATA.kyc_data.occupation_id);
+      setOccupation(SIGNUP_PROGRESS_DATA.kyc_data.occupation);
+      setSelectedIncomeSourceId(SIGNUP_PROGRESS_DATA.kyc_data.income_source_id);
+      setSelectedIncomeSource(SIGNUP_PROGRESS_DATA.kyc_data.income_source);
+      setAnnualIncome(SIGNUP_PROGRESS_DATA.kyc_data.annual_income_id);
+      // setSelectedAnnualIncome(SIGNUP_PROGRESS_DATA.kyc_data.annual_income);
+      // if (SIGNUP_PROGRESS_DATA.kyc_data.is_nri == true) {
+      // setAddressProofId(SIGNUP_PROGRESS_DATA.kyc_data.nri_address_proof_id);
+      // setAddressProofImage(SIGNUP_PROGRESS_DATA.kyc_data.nri_address_proof_url);
+      // setAddressProof(SIGNUP_PROGRESS_DATA.kyc_data.nri_address_proof);
+      // }
+    } else {
+      console.log('kyc personal data not added', SIGNUP_PROGRESS_DATA);
+    }
+  }, [SIGNUP_PROGRESS_DATA]);
 
   // reset errors
   useEffect(() => {
@@ -84,16 +190,32 @@ const AddPersonalDetails: React.FC = () => {
   }, [maritalStatus]);
 
   useEffect(() => {
-    setCitizenshipError('');
-  }, [citizenship]);
-
-  useEffect(() => {
     setBirthCountryError('');
   }, [birthCountryId]);
 
   useEffect(() => {
+    setCitizenError('');
+  }, [isIndianCitizen]);
+
+  useEffect(() => {
+    setCitizenshipError('');
+  }, [citizenship]);
+
+  useEffect(() => {
     setTaxPayingResidentError('');
-  }, [taxPayingResident]);
+  }, [isIndianTaxPayer]);
+
+  useEffect(() => {
+    setTaxPayingCountryIdError('');
+  }, [taxPayingCountryId]);
+
+  useEffect(() => {
+    setReferenceProofError('');
+  }, [referenceProofId]);
+
+  useEffect(() => {
+    setReferenceNumberError('');
+  }, [referenceNumber]);
 
   useEffect(() => {
     setPoliticallyExposedError('');
@@ -107,6 +229,36 @@ const AddPersonalDetails: React.FC = () => {
     setAnnualIncomeError('');
   }, [annualIncome]);
 
+  useEffect(() => {
+    setPanImageError('');
+  }, [panImage]);
+
+  useEffect(() => {
+    setUserImageError('');
+  }, [userImage]);
+
+  useEffect(() => {
+    setSignatureImageError('');
+  }, [signatureImage]);
+
+  useEffect(() => {
+    setPassportImageError('');
+  }, [passportImage]);
+
+  useEffect(() => {
+    setAddressProofError('');
+  }, [addressProofId]);
+
+  // Function - focus
+  const _onFocusAnimation = (val: string) => {
+    setFocusId(val);
+  };
+
+  // Function - handle blur
+  const _onBlurAnimation = () => {
+    setFocusId('');
+  };
+
   // Function - handle select
   const _handleSelect = (id: number, type: number) => {
     console.log('selected id :::', id);
@@ -115,11 +267,13 @@ const AddPersonalDetails: React.FC = () => {
     } else if (type == 2) {
       setMaritalStatus(id);
     } else if (type == 3) {
-      setTaxPayingResident(id);
+      setIsIndianTaxPayer(id);
     } else if (type == 4) {
       setPoliticallyExposed(id);
     } else if (type == 5) {
       setAnnualIncome(id);
+    } else if (type == 6) {
+      setIsIndianCitizen(id);
     }
   };
 
@@ -134,32 +288,91 @@ const AddPersonalDetails: React.FC = () => {
   };
 
   // Function - validation function
+  // validation
   const _validation = () => {
     if (genderId == null) {
-      setGenderError('Please specify your gender.');
+      setGenderError('Please specify your gender');
       return false;
     } else if (maritalStatus == null) {
-      setMaritalStatusError('Please specify your marital status.');
+      setMaritalStatusError('Please select your marital status');
       return false;
     } else if (birthCountryId == null) {
-      setBirthCountryError('Please enter your birth country.');
+      setBirthCountryError('Please select your birth country');
       return false;
-    } else if (citizenshipId == null) {
-      setCitizenshipError('Please enter your citizenship.');
+    } else if (isIndianCitizen === null) {
+      setCitizenError('Please confirm whether you are an Indian citizen.');
       return false;
-    } else if (taxPayingResident == null) {
-      setTaxPayingResidentError(
-        'Please specify whether you are a tax-paying resident in any other country.',
-      );
+    } else if (citizenshipId == null && isIndianCitizen === 2) {
+      setCitizenshipError('Please select your country.');
+      return false;
+    } else if (isIndianTaxPayer === null) {
+      setTaxPayingResidentError('Please confirm whether you are an Indian tax payer.');
+      return false;
+    } else if (isIndianCitizen == 2 && isIndianTaxPayer == 2 && taxPayingCountryId == null) {
+      setTaxPayingCountryIdError('Please select your country of residence');
+      return false;
+    } else if (isIndianCitizen == 2 && isIndianTaxPayer == 2 && referenceProofId == null) {
+      setReferenceProofError('Please select a proof id');
+      return false;
+    } else if (
+      isIndianCitizen == 2 &&
+      isIndianTaxPayer == 2 &&
+      (referenceNumber == '' || referenceNumber == null)
+    ) {
+      setReferenceNumberError('Please enter the tax reference number');
+      if (taxReferenceNumRef.current) {
+        taxReferenceNumRef.current.focus();
+      }
+      return false;
+    } else if (isKycCompliant == false && (fatherName == '' || fatherName == null)) {
+      setFatherNameError('Please enter your father name');
+      if (fatherNameRef.current) {
+        fatherNameRef.current.focus();
+      }
       return false;
     } else if (politicallyExposed == null) {
-      setPoliticallyExposedError('Please specify whether you are politically exposed.');
+      setPoliticallyExposedError('Please confirm whether you are a politically exposed person.');
       return false;
-    } else if (occupation == null || occupation.length == 0) {
-      setOccupationError('Please add your occupation.');
+    } else if (occupation.length == 0) {
+      setOccupationError('Please select your occupation');
+      return false;
+    } else if (selectedIncomeSource.length == 0) {
+      setSelectedIncomeSourceError('Please select your income source');
       return false;
     } else if (annualIncome == null) {
-      setAnnualIncomeError('Please mention your annual income.');
+      setAnnualIncomeError('Please enter your annual income');
+      return false;
+    } else if (addressProofId == null && isNri == true) {
+      setAddressProofError('Please select the address proof');
+      return false;
+    } else if ((addressProofImage?.length == 0 || addressProofImage == null) && isNri == true) {
+      setAddressProofImageError('Please upload address proof image');
+      return false;
+    }
+
+    if (isKycCompliant == false) {
+      if (panImage.length == 0) {
+        setPanImageError('Please upload pan image');
+        return false;
+      } else if (userImage.length == 0) {
+        setUserImageError('Please upload user image');
+        return false;
+      } else if (signatureImage.length == 0) {
+        setSignatureImageError('Please upload signature image');
+        return false;
+      } else if (isNri == true) {
+        if (passportImage.length == 0) {
+          setPassportImageError('Please upload passport image');
+          return false;
+        }
+      }
+    }
+    if (addressProofId == null && isNri == true) {
+      setAddressProofError('Please select the address proof');
+      return false;
+    }
+    if ((addressProofImage?.length == 0 || addressProofImage == null) && isNri == true) {
+      setAddressProofImageError('Please upload address proof image');
       return false;
     }
     return true;
@@ -173,6 +386,14 @@ const AddPersonalDetails: React.FC = () => {
       setOccupationModal(true);
     } else if (id == 3) {
       setBirthCountryModal(true);
+    } else if (id == 4) {
+      setTaxPayingCountryModal(true);
+    } else if (id == 5) {
+      setReferenceProofModal(true);
+    } else if (id == 6) {
+      setIncomeSourceModal(true);
+    } else if (id == 7) {
+      setAddressProofModal(true);
     }
   };
 
@@ -184,6 +405,14 @@ const AddPersonalDetails: React.FC = () => {
       setOccupationModal(false);
     } else if (id == 3) {
       setBirthCountryModal(false);
+    } else if (id == 4) {
+      setTaxPayingCountryModal(false);
+    } else if (id == 5) {
+      setReferenceProofModal(false);
+    } else if (id == 6) {
+      setIncomeSourceModal(false);
+    } else if (id == 7) {
+      setAddressProofModal(false);
     }
   };
 
@@ -195,14 +424,54 @@ const AddPersonalDetails: React.FC = () => {
       setCitizenshipModal(false);
     } else if (id == 2) {
       setOccupationId(item?.id);
-      setOccupation(item?.name);
+      setOccupation(item?.display_name);
       setOccupationModal(false);
     } else if (id == 3) {
       setBirthCountryId(item?.id);
       setBirthCountry(item?.name);
       setBirthCountryModal(false);
+    } else if (id == 4) {
+      setTaxPayingCountryId(item?.id);
+      setTaxPayingCountry(item?.name);
+      setTaxPayingCountryModal(false);
+    } else if (id == 5) {
+      setReferenceProofId(item?.id);
+      setReferenceProof(item?.display_name);
+      setReferenceProofModal(false);
+    } else if (id == 6) {
+      setSelectedIncomeSourceId(item?.id);
+      setSelectedIncomeSource(item?.display_name);
+      setIncomeSourceModal(false);
+    } else if (id == 7) {
+      setAddressProofId(item?.id);
+      setAddressProof(item?.display_name);
+      setAddressProofModal(false);
     }
   };
+
+  const _handleErrorToast = (message: string) => {
+    Toast.show({ type: 'failure', text1: message });
+  };
+
+  // handle file select
+  function _handleFileSelect(data: any, type: number) {
+    console.log('file selector', data, type);
+
+    if (type == 1) {
+      setPanImage(data);
+      // setPanImageUri(data);
+    } else if (type == 2) {
+      setUserImage(data);
+      // setUserImageUri(data);
+    } else if (type == 3) {
+      setSignatureImage(data);
+      // setSignatureImageUri(data);
+    } else if (type == 4) {
+      setAddressProofImage(data);
+    } else if (type == 5) {
+      setPassportImage(data);
+    }
+  }
 
   // API Function - save customer details
   async function _saveCustomerDetails() {
@@ -210,17 +479,17 @@ const AddPersonalDetails: React.FC = () => {
     const api = 'kyc/save-customer-details';
     const token = null;
     const params = {
-      pep: politicallyExposed,
-      birth_country: birthCountryId,
-      birth_country_other: null,
-      birth_city: null,
+      gender_id: genderId,
+      marital_status_id: maritalStatus,
+      father_name: null,
+      birth_country_id: birthCountryId,
+      citizenship_country: isIndianCitizen == 1 ? null : citizenshipId,
       occupation: occupationId,
-      citizenship: citizenshipId,
-      citizenship_other: null,
-      nationality: null,
-      nationality_other: null,
-      anual_income: annualIncome,
-      tax_resident: taxPayingResident == 2 ? true : false,
+      wealth_source: selectedIncomeSourceId,
+      annual_income_id: annualIncome,
+      pan_document: null,
+      photo_document: null,
+      signature_document: null,
     };
     try {
       const response = await Service(get, api, params, token);
@@ -294,6 +563,33 @@ const AddPersonalDetails: React.FC = () => {
               onPress={(id) => _handleSelect(id, 2)}
             />
           </View>
+          {isKycCompliant == false && (
+            <View style={[Styles.marginTop8]}>
+              <CustomTextInput
+                id={'father-name'}
+                type={1}
+                label="Father name"
+                value={fatherName}
+                // inputRef={nomineeIdentityNumberRef}
+                error={fatherNameError}
+                placeHolder="Enter father name"
+                isMandatory={true}
+                editable={true}
+                focusId={focusId}
+                secureTextEntry={false}
+                returnKeyType="done"
+                keyboardType="default"
+                autoCapitalize="none"
+                autoFocus={false}
+                onChangeText={(val) => setFatherName(val)}
+                onBlur={() => _onBlurAnimation()}
+                onFocus={() => _onFocusAnimation('father-name')}
+                autoCompleteType="none"
+                onSubmitEditing={() => Keyboard.dismiss()}
+              />
+            </View>
+          )}
+
           <Text
             style={[
               Styles.marginVertical16,
@@ -320,53 +616,99 @@ const AddPersonalDetails: React.FC = () => {
           </View>
 
           <View style={[Styles.marginBottom16]}>
-            <CustomDropDown
+            <Chips
               type={2}
-              label={'Citizenship'}
-              placeHolder={'Add citizenship'}
+              data={QUESTION_DATA}
               isMandatory={true}
-              loader={false}
-              isDisabled={false}
-              data={citizenship}
-              error={citizenshipError}
-              onPress={() => _handleDropDown(1)}
+              error={citizenError}
+              title="Are you an Indian citizen?"
+              selectedId={isIndianCitizen}
+              onPress={(id) => _handleSelect(id, 6)}
             />
           </View>
-          {/* <View style={[Styles.marginBottom16]}>
-            <CustomTextInput
-              id="citizenship"
-              type={2}
-              label="Citizenship"
-              isMandatory={true}
-              value={citizenship}
-              inputRef={citizenshipRef}
-              error={citizenshipError}
-              placeHolder="Add citizenship"
-              editable={true}
-              focusId={focusId}
-              secureTextEntry={false}
-              returnKeyType="done"
-              keyboardType="default"
-              autoCapitalize="words"
-              autoFocus={false}
-              onChangeText={(val) => setCitizenship(val)}
-              onBlur={() => _onBlurAnimation()}
-              onFocus={() => _onFocusAnimation('citizenship')}
-              autoCompleteType="none"
-              onSubmitEditing={() => citizenshipRef.current?.focus()}
-            />
-          </View> */}
+
+          {isIndianCitizen == 2 && (
+            <View style={[Styles.marginBottom16]}>
+              <CustomDropDown
+                type={2}
+                label={'Citizenship'}
+                placeHolder={'Add citizenship'}
+                isMandatory={true}
+                loader={false}
+                isDisabled={false}
+                data={citizenship}
+                error={citizenshipError}
+                onPress={() => _handleDropDown(1)}
+              />
+            </View>
+          )}
+
           <View style={[Styles.marginBottom16]}>
             <Chips
               type={2}
-              data={TAX_RESIDENT}
+              data={QUESTION_DATA}
               isMandatory={true}
               error={taxPayingResidentError}
               title="Are you a tax-paying resident in any other country?"
-              selectedId={taxPayingResident}
+              selectedId={isIndianTaxPayer}
               onPress={(id) => _handleSelect(id, 3)}
             />
           </View>
+
+          {isIndianTaxPayer == 2 && (
+            <>
+              <View style={[Styles.marginBottom16]}>
+                <CustomDropDown
+                  type={2}
+                  label={'Tax paying country'}
+                  placeHolder={'Add tax paying country'}
+                  isMandatory={true}
+                  loader={false}
+                  isDisabled={false}
+                  data={taxPayingCountry}
+                  error={taxPayingCountryIdError}
+                  onPress={() => _handleDropDown(4)}
+                />
+              </View>
+              <View style={[Styles.marginBottom16]}>
+                <CustomDropDown
+                  type={2}
+                  label={'Tax reference proof id'}
+                  placeHolder={'Add tax reference proof id'}
+                  isMandatory={true}
+                  loader={false}
+                  isDisabled={false}
+                  data={referenceProof}
+                  error={referenceProofError}
+                  onPress={() => _handleDropDown(5)}
+                />
+              </View>
+              <View style={[Styles.marginBottom16]}>
+                <CustomTextInput
+                  id={'reference-number'}
+                  type={2}
+                  label="Tax reference number"
+                  value={referenceNumber}
+                  inputRef={taxReferenceNumRef}
+                  error={referenceNumberError}
+                  placeHolder="Enter tax reference number"
+                  isMandatory={true}
+                  editable={true}
+                  focusId={focusId}
+                  secureTextEntry={false}
+                  returnKeyType="done"
+                  keyboardType="default"
+                  autoCapitalize="none"
+                  autoFocus={false}
+                  onChangeText={(val) => setReferenceNumber(val)}
+                  onBlur={() => _onBlurAnimation()}
+                  onFocus={() => _onFocusAnimation('reference-number')}
+                  autoCompleteType="none"
+                  onSubmitEditing={() => Keyboard.dismiss()}
+                />
+              </View>
+            </>
+          )}
 
           <View style={[Styles.marginBottom8]}>
             <Chips
@@ -406,6 +748,20 @@ const AddPersonalDetails: React.FC = () => {
           </View>
 
           <View style={[Styles.marginBottom16]}>
+            <CustomDropDown
+              type={1}
+              label={'What is your income source?'}
+              placeHolder={'Add income source'}
+              isMandatory={true}
+              loader={false}
+              isDisabled={false}
+              data={selectedIncomeSource}
+              error={selectedIncomeSourceError}
+              onPress={() => _handleDropDown(6)}
+            />
+          </View>
+
+          <View style={[Styles.marginBottom16]}>
             <Chips
               type={1}
               data={GENERAL_DATA?.general_data?.annual_income}
@@ -416,7 +772,115 @@ const AddPersonalDetails: React.FC = () => {
               onPress={(id) => _handleSelect(id, 5)}
             />
           </View>
-          {/* <FileSelector label='PAN'/> */}
+
+          {isKycCompliant == false && (
+            <View style={[Styles.marginTop16]}>
+              <Text
+                style={[
+                  Styles.poppinsMedium,
+                  Styles.fontSize16,
+                  Styles.lineHeight20,
+                  Styles.colorTextBlack,
+                  Styles.marginBottom4,
+                ]}
+              >
+                Attach your documents
+              </Text>
+              <Text
+                style={[
+                  Styles.poppinsRegular,
+                  Styles.fontSize12,
+                  Styles.lineHeight18,
+                  Styles.colorGraniteGray,
+                  Styles.marginBottom16,
+                ]}
+              >
+                Add your documents here and you can upload only JPG, PNG, PDF with max 5MB
+              </Text>
+              <View style={[Styles.marginBottom16]}>
+                <FileSelector
+                  type={1}
+                  docType={'image'}
+                  label={'PAN'}
+                  fileName={panImage}
+                  error={panImageError}
+                  mandatory={true}
+                  onRemoveDoc={() => setPanImage('')}
+                  onToastError={_handleErrorToast}
+                  onSelect={_handleFileSelect}
+                />
+              </View>
+
+              <View style={[Styles.marginBottom16]}>
+                <FileSelector
+                  type={2}
+                  docType={'image'}
+                  label={'photo'}
+                  fileName={userImage}
+                  error={userImageError}
+                  mandatory={true}
+                  onRemoveDoc={() => setUserImage('')}
+                  onToastError={_handleErrorToast}
+                  onSelect={_handleFileSelect}
+                />
+              </View>
+
+              <View style={[Styles.marginBottom16]}>
+                <FileSelector
+                  type={3}
+                  docType={'image'}
+                  label={'signature'}
+                  fileName={signatureImage}
+                  error={signatureImageError}
+                  mandatory={true}
+                  onRemoveDoc={() => setSignatureImage('')}
+                  onToastError={_handleErrorToast}
+                  onSelect={_handleFileSelect}
+                />
+              </View>
+
+              {isNri == true && (
+                <FileSelector
+                  type={5}
+                  docType={'image'}
+                  label={'Attach your Passport'}
+                  fileName={passportImage}
+                  error={passportImageError}
+                  mandatory={true}
+                  onRemoveDoc={() => setPassportImage('')}
+                  onToastError={_handleErrorToast}
+                  onSelect={_handleFileSelect}
+                />
+              )}
+            </View>
+          )}
+
+          {isNri == true && (
+            <View style={[isKycCompliant == false && Styles.marginTop16]}>
+              <CustomDropDown
+                type={1}
+                label={'Select address proof'}
+                placeHolder={'Select your address proof'}
+                isMandatory={true}
+                loader={false}
+                isDisabled={false}
+                data={addressProof}
+                error={addressProofError}
+                onPress={() => _handleDropDown(7)}
+              />
+              <FileSelector
+                type={4}
+                docType={'image'}
+                label={'Attach your address proof'}
+                fileName={addressProofImage}
+                error={addressProofImageError}
+                mandatory={true}
+                onRemoveDoc={() => setAddressProofImage('')}
+                onToastError={_handleErrorToast}
+                onSelect={_handleFileSelect}
+              />
+            </View>
+          )}
         </ScrollView>
         <View style={[Styles.margin16]}>
           <PrimaryButton
@@ -433,7 +897,7 @@ const AddPersonalDetails: React.FC = () => {
         {occupationModal == true && (
           <DropDownModal
             show={occupationModal}
-            id={1}
+            id={2}
             label="Please select occupation"
             data={GENERAL_DATA?.general_data?.occupation}
             type={1}
@@ -464,7 +928,7 @@ const AddPersonalDetails: React.FC = () => {
         {birthCountryModal == true && (
           <DropDownModal
             show={birthCountryModal}
-            id={1}
+            id={3}
             label="Please select birth country"
             data={GENERAL_DATA?.country_data}
             type={1}
@@ -473,6 +937,70 @@ const AddPersonalDetails: React.FC = () => {
             loader={false}
             onSelection={(item) => _handleSelectItem(item, 3)}
             onClose={() => _handleClose(3)}
+          />
+        )}
+
+        {/* drop down modal */}
+        {showTaxPayingCountryModal == true && (
+          <DropDownModal
+            show={showTaxPayingCountryModal}
+            id={4}
+            label="Please select tax paying country"
+            data={GENERAL_DATA?.country_data}
+            type={1}
+            selectedId={taxPayingCountryId}
+            searchInput={false}
+            loader={false}
+            onSelection={(item) => _handleSelectItem(item, 4)}
+            onClose={() => _handleClose(4)}
+          />
+        )}
+
+        {/* drop down modal */}
+        {referenceProofModal == true && (
+          <DropDownModal
+            show={referenceProofModal}
+            id={5}
+            label="Please select tax reference proof"
+            data={GENERAL_DATA?.general_data?.fatca_verification}
+            type={1}
+            selectedId={referenceProofId}
+            searchInput={false}
+            loader={false}
+            onSelection={(item) => _handleSelectItem(item, 5)}
+            onClose={() => _handleClose(5)}
+          />
+        )}
+
+        {/* drop down modal */}
+        {incomeSourceModal == true && (
+          <DropDownModal
+            show={incomeSourceModal}
+            id={6}
+            label="Please select income source"
+            data={GENERAL_DATA?.general_data?.source_of_wealths}
+            type={1}
+            selectedId={selectedIncomeSourceId}
+            searchInput={false}
+            loader={false}
+            onSelection={(item) => _handleSelectItem(item, 6)}
+            onClose={() => _handleClose(6)}
+          />
+        )}
+
+        {/* drop down modal */}
+        {addressProofModal == true && (
+          <DropDownModal
+            show={addressProofModal}
+            id={7}
+            label="Please select address proof"
+            data={GENERAL_DATA?.general_data?.fatca_verification}
+            type={1}
+            selectedId={addressProofId}
+            searchInput={false}
+            loader={false}
+            onSelection={(item) => _handleSelectItem(item, 7)}
+            onClose={() => _handleClose(7)}
           />
         )}
       </View>
