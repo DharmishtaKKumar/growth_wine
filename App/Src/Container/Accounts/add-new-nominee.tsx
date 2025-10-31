@@ -194,6 +194,7 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
     GENERAL_DATA?.general_data?.nominations_info_visibility[0]?.id,
   );
   const [apiLoading, setApiLoading] = useState<boolean>(false);
+  const [formattedNominee, setFormattedNominee] = useState<any>([]);
 
   useEffect(() => {
     console.log('General data::', GENERAL_DATA);
@@ -494,15 +495,16 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
   };
 
   // Function - handle otp
-  const _handleOtp = () => {
+  const _handleOtp = (otp: string) => {
     Keyboard.dismiss();
     setInvalidOtp(false);
     setShowOtpModal(false);
-    if (nomineeStatus == 1) {
-      setSuccessModal(true);
-    } else {
-      setConfirmModal(true);
-    }
+    // if (nomineeStatus == 1) {
+    //   setSuccessModal(true);
+    // } else {
+    //   setConfirmModal(true);
+    // }
+    _confirmUpdateNominee(otp);
   };
 
   // Function - confirm modal
@@ -537,7 +539,7 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
 
   // API Function - update nominee
   async function _updateNominee() {
-    const formattedNominee = nomineeData.map((item: any) => ({
+    const formatted_nominee = nomineeData.map((item: any) => ({
       nominee_id: item.nominee_id ?? null,
       nominee_name: item.nominee_name,
       nominee_relation: item.nominee_relation,
@@ -579,8 +581,9 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
     const params = {
       is_nominee_available: nomineeStatus == 2 ? true : false,
       nominations_info_visibility: statementVisibility,
-      nominee: formattedNominee,
+      nominee: formatted_nominee,
     };
+    setFormattedNominee(formattedNominee);
 
     try {
       const response = await Service(get, api, params, token);
@@ -596,6 +599,35 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
     } catch (err) {
       console.log('Something went wrong', err);
       setApiLoading(false);
+    }
+  }
+
+  // API Function - confirm save nominee
+  async function _confirmUpdateNominee(otp: string) {
+    const get = false;
+    const api = 'profile/confirm-nominee';
+    const token = null;
+    const params = {
+      is_nominee_available: true,
+      nominations_info_visibility: 1,
+      otp: otp,
+      nominee: formattedNominee,
+    };
+    try {
+      const response = await Service(get, api, params, token);
+      console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
+
+      if (response.status_code == 200) {
+        if (nomineeStatus == 1) {
+          setSuccessModal(true);
+        } else {
+          setConfirmModal(true);
+        }
+      } else {
+        Toast.show({ type: 'failure', text1: response.message });
+      }
+    } catch (err) {
+      console.log('Something went wrong', err);
     }
   }
 
