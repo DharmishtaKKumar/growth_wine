@@ -260,7 +260,7 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
 
   // function to set the suffixes after the date
   const _setSuffixesDate = () => {
-    if (sipDay == 1 || sipDay == 21) {
+    if (sipDay == 1 || sipDay == 21 || sipDay == 31) {
       setSuffixes('st');
     } else if (sipDay == 2 || sipDay == 22) {
       setSuffixes('nd');

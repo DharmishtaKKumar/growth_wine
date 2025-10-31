@@ -18,7 +18,7 @@ import { _formatToRupees } from '../../../Helper/converter';
 import { BlogCard } from '../../Component/Cards';
 import { CustomNavBar } from '../../Component/Header';
 import { Service } from '../../../Service';
-import { ScreenLoader } from '../../Component/Others';
+import { EmptyList, ScreenLoader } from '../../Component/Others';
 import { Statusbar } from '../../Component/Statusbar';
 
 // const BLOG_LIST = [
@@ -140,35 +140,41 @@ const BlogBookMark: React.FC<BlogBookMarkRouteProps> = () => {
           </View>
 
           <View>
-            <FlatList
-              data={bookmarkList}
-              bounces={false}
-              overScrollMode={'never'}
-              keyboardShouldPersistTaps="always"
-              showsVerticalScrollIndicator={false}
-              style={[Styles.flexGrowOne]}
-              keyExtractor={(item, i) => `key-${i}`}
-              renderItem={({ item }) => {
-                return (
-                  <TouchableOpacity
-                    activeOpacity={0.8}
-                    onPress={() => _handleBlogCard(item?.blog_id)}
-                  >
-                    <BlogCard
-                      border_radius={true}
-                      id={item?.blog_id}
-                      book_mark_icon={true}
-                      category={item?.category?.name}
-                      date={item?.published_on}
-                      user_name={item?.author}
-                      user_image={item?.author_image}
-                      blog_image={item?.image}
-                      content={item?.content}
-                    />
-                  </TouchableOpacity>
-                );
-              }}
-            />
+            {bookmarkList?.length > 0 ? (
+              <FlatList
+                data={bookmarkList}
+                bounces={false}
+                overScrollMode={'never'}
+                keyboardShouldPersistTaps="always"
+                showsVerticalScrollIndicator={false}
+                style={[Styles.flexGrowOne]}
+                keyExtractor={(item, i) => `key-${i}`}
+                renderItem={({ item }) => {
+                  return (
+                    <TouchableOpacity
+                      activeOpacity={0.8}
+                      onPress={() => _handleBlogCard(item?.blog_id)}
+                    >
+                      <BlogCard
+                        border_radius={true}
+                        id={item?.blog_id}
+                        book_mark_icon={true}
+                        category={item?.category?.name}
+                        date={item?.published_on}
+                        user_name={item?.author}
+                        user_image={item?.author_image}
+                        blog_image={item?.image}
+                        content={item?.content}
+                      />
+                    </TouchableOpacity>
+                  );
+                }}
+              />
+            ) : (
+              <View style={[Styles.FullHeight]}>
+                <EmptyList title="No data found" />
+              </View>
+            )}
           </View>
         </ScrollView>
       )}

@@ -20,7 +20,7 @@ import Icon from '../../../Assets/icon';
 import Images from '../../../Assets/Images';
 import { DeleteModal, SuccessModal } from '../../Component/Modal';
 import { Service } from '../../../Service';
-import { ScreenLoader } from '../../Component/Others';
+import { EmptyList, ScreenLoader } from '../../Component/Others';
 import Toast from 'react-native-toast-message';
 
 // Define the parameter types for each screen in the stack
@@ -280,59 +280,69 @@ const ManageNominee: React.FC = () => {
           <ScreenLoader type={2} />
         </View>
       ) : (
-        <ScrollView
-          keyboardShouldPersistTaps={'always'}
-          bounces={false}
-          overScrollMode="never"
-          showsVerticalScrollIndicator={false}
-          contentContainerStyle={[Styles.padding16]}
-        >
-          <CustomNavBar navigationEnabled={true} type={1} title="Manage Nominee" />
-          <View style={[Styles.rowCenter]}>
-            <TouchableOpacity
-              activeOpacity={0.7}
-              style={[Styles.marginRight12]}
-              onPress={_handleOptOut}
-            >
-              <Image
-                source={optOut == true ? Images.opt_out : Images.switch_on}
-                style={[Styles.Height20, Styles.Width36, Styles.resizeModeContain]}
-              />
-            </TouchableOpacity>
-            <Text
-              style={[
-                Styles.poppinsRegular,
-                Styles.fontSize16,
-                Styles.lineHeight26,
-                Styles.colorPureBlack,
-              ]}
-            >
-              Opt out nominee
-            </Text>
-          </View>
-          {optOut == true && (
-            <FlatList
-              data={nomineeList}
-              bounces={false}
-              keyboardShouldPersistTaps={'always'}
-              overScrollMode="never"
-              showsVerticalScrollIndicator={false}
-              keyExtractor={(item, index) => `key-${index}`}
-              contentContainerStyle={[Styles.marginTop16, Styles.marginBottom8]}
-              renderItem={({ item }) => {
-                return (
-                  <View style={[Styles.marginBottom16]}>
-                    <DetailComponent
-                      data={item}
-                      onEdit={() => _handleEditNominee(item)}
-                      onDelete={() => _handleDeleteNominee(item.nominee_id)}
-                    />
-                  </View>
-                );
-              }}
-            />
-          )}
-          <View style={[optOut == false && Styles.marginTop16]}>
+        <View style={[Styles.flexGrowOne]}>
+          <ScrollView
+            keyboardShouldPersistTaps={'always'}
+            bounces={false}
+            overScrollMode="never"
+            showsVerticalScrollIndicator={false}
+            contentContainerStyle={[Styles.padding16]}
+          >
+            <CustomNavBar navigationEnabled={true} type={1} title="Manage Nominee" />
+            <View style={[Styles.rowCenter]}>
+              <TouchableOpacity
+                activeOpacity={0.7}
+                style={[Styles.marginRight12]}
+                onPress={_handleOptOut}
+              >
+                <Image
+                  source={optOut == true ? Images.opt_out : Images.switch_on}
+                  style={[Styles.Height20, Styles.Width36, Styles.resizeModeContain]}
+                />
+              </TouchableOpacity>
+              <Text
+                style={[
+                  Styles.poppinsRegular,
+                  Styles.fontSize16,
+                  Styles.lineHeight26,
+                  Styles.colorPureBlack,
+                ]}
+              >
+                Opt out nominee
+              </Text>
+            </View>
+            {nomineeList.length > 0 ? (
+              <View>
+                {optOut == true && (
+                  <FlatList
+                    data={nomineeList}
+                    bounces={false}
+                    keyboardShouldPersistTaps={'always'}
+                    overScrollMode="never"
+                    showsVerticalScrollIndicator={false}
+                    keyExtractor={(item, index) => `key-${index}`}
+                    contentContainerStyle={[Styles.marginTop16, Styles.marginBottom8]}
+                    renderItem={({ item }) => {
+                      return (
+                        <View style={[Styles.marginBottom16]}>
+                          <DetailComponent
+                            data={item}
+                            onEdit={() => _handleEditNominee(item)}
+                            onDelete={() => _handleDeleteNominee(item.nominee_id)}
+                          />
+                        </View>
+                      );
+                    }}
+                  />
+                )}
+              </View>
+            ) : (
+              <View style={[Styles.Height545]}>
+                <EmptyList title="No nominees found" />
+              </View>
+            )}
+          </ScrollView>
+          <View style={[Styles.margin16]}>
             <PrimaryButton
               type={1}
               loading={false}
@@ -342,7 +352,7 @@ const ManageNominee: React.FC = () => {
               onPress={_handleAddNominee}
             />
           </View>
-        </ScrollView>
+        </View>
       )}
 
       {deleteModal && (

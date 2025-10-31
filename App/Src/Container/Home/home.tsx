@@ -521,7 +521,7 @@ const Home: React.FC = () => {
                         chipData={item.suitable_for}
                         showTag={item.is_flag}
                         description={item.basket_description}
-                        returnPercentage={item.basket_returns}
+                        returnPercentage={`${item.basket_returns}%`}
                         returnYear={item.basket_returns_year}
                         flag={item.flag}
                         flagImage={item.flagImage}

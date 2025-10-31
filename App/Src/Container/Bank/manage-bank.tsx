@@ -19,7 +19,7 @@ import { scaleWidth } from '../../../Helper/responsive';
 import { PrimaryButton } from '../../Component/Button';
 import { Statusbar } from '../../Component/Statusbar';
 import { Service } from '../../../Service';
-import { ScreenLoader } from '../../Component/Others';
+import { EmptyList, ScreenLoader } from '../../Component/Others';
 
 // define types
 type RootStackParamList = {
@@ -117,89 +117,110 @@ const ManageBank: React.FC = () => {
           </View>
         ) : (
           <View>
-            <FlatList
-              data={bankList}
-              bounces={false}
-              overScrollMode="never"
-              keyboardShouldPersistTaps="always"
-              showsVerticalScrollIndicator={false}
-              keyExtractor={(item, index) => `key-${index}`}
-              contentContainerStyle={[Styles.marginTop16, Styles.marginBottom8]}
-              renderItem={({ item }) => {
-                return (
-                  <View
-                    style={[
-                      Styles.padding16,
-                      Styles.paddingVertical18,
-                      Styles.borderWidth1,
-                      Styles.borderRadius16,
-                      Styles.borderColorAmericanSilver,
-                      Styles.marginBottom16,
-                    ]}
-                  >
-                    <TouchableOpacity
-                      activeOpacity={0.8}
-                      style={[Styles.rowSpaceCenter]}
-                      onPress={() => _handleBankDetail(item?.id)}
+            {bankList?.length > 0 ? (
+              <FlatList
+                data={bankList}
+                bounces={false}
+                overScrollMode="never"
+                keyboardShouldPersistTaps="always"
+                showsVerticalScrollIndicator={false}
+                keyExtractor={(item, index) => `key-${index}`}
+                contentContainerStyle={[Styles.marginTop16, Styles.marginBottom8]}
+                renderItem={({ item }) => {
+                  return (
+                    <View
+                      style={[
+                        Styles.padding16,
+                        Styles.paddingVertical18,
+                        Styles.borderWidth1,
+                        Styles.borderRadius16,
+                        Styles.borderColorAmericanSilver,
+                        Styles.marginBottom16,
+                      ]}
                     >
-                      <View style={[Styles.rowCenter]}>
-                        <Image
-                          source={{ uri: item?.image }}
-                          style={[
-                            Styles.HeightWidth28,
-                            Styles.borderRadius82,
-                            Styles.marginRight18,
-                          ]}
-                        />
-                        <Text
-                          style={[
-                            Styles.poppinsRegular,
-                            Styles.fontSize12,
-                            Styles.lineHeight16,
-                            Styles.colorPureBlack,
-                            Styles.marginRight8,
-                          ]}
-                        >
-                          {item?.name}
-                        </Text>
-                        {item?.primary && (
-                          <View
+                      <TouchableOpacity
+                        activeOpacity={0.8}
+                        style={[Styles.rowSpaceCenter]}
+                        onPress={() => _handleBankDetail(item?.id)}
+                      >
+                        <View style={[Styles.rowCenter]}>
+                          <Image
+                            source={{ uri: item?.image }}
                             style={[
-                              Styles.paddingHorizontal4,
-                              Styles.backgroundColorMacaroni,
-                              Styles.borderRadius4,
+                              Styles.HeightWidth28,
+                              Styles.borderRadius82,
+                              Styles.marginRight18,
+                            ]}
+                          />
+                          <Text
+                            style={[
+                              Styles.poppinsRegular,
+                              Styles.fontSize12,
+                              Styles.lineHeight16,
+                              Styles.colorPureBlack,
+                              Styles.marginRight8,
                             ]}
                           >
-                            <Text
+                            {item?.name}
+                          </Text>
+                          {item?.primary && (
+                            <View
                               style={[
-                                Styles.poppinsMedium,
-                                Styles.fontSize10,
-                                Styles.lineHeight16,
-                                Styles.colorBlack,
+                                Styles.paddingHorizontal4,
+                                Styles.backgroundColorMacaroni,
+                                Styles.borderRadius4,
                               ]}
                             >
-                              Primary
-                            </Text>
-                          </View>
-                        )}
-                      </View>
-                      <Icon name="right-arrow" size={scaleWidth(20)} color={COLORS.PRIMARY} />
-                    </TouchableOpacity>
-                  </View>
-                );
-              }}
-            />
-            <PrimaryButton
-              type={1}
-              isDisabled={false}
-              loading={false}
-              card={false}
-              label="Add bank account"
-              onPress={_handleAddBank}
-            />
+                              <Text
+                                style={[
+                                  Styles.poppinsMedium,
+                                  Styles.fontSize10,
+                                  Styles.lineHeight16,
+                                  Styles.colorBlack,
+                                ]}
+                              >
+                                Primary
+                              </Text>
+                            </View>
+                          )}
+                        </View>
+                        <Icon name="right-arrow" size={scaleWidth(20)} color={COLORS.PRIMARY} />
+                      </TouchableOpacity>
+                    </View>
+                  );
+                }}
+              />
+            ) : (
+              <View style={[Styles.Height545]}>
+                <EmptyList title="No nominees found" />
+              </View>
+            )}
+
+            {bankList?.length > 0 && (
+              <PrimaryButton
+                type={1}
+                isDisabled={false}
+                loading={false}
+                card={false}
+                label="Add bank account"
+                onPress={_handleAddBank}
+              />
+            )}
           </View>
         )}
       </ScrollView>
+      <View style={[Styles.margin16]}>
+        {bankList?.length == 0 && (
+          <PrimaryButton
+            type={1}
+            isDisabled={false}
+            loading={false}
+            card={false}
+            label="Add bank account"
+            onPress={_handleAddBank}
+          />
+        )}
+      </View>
     </SafeAreaView>
   );
 };

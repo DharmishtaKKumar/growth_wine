@@ -497,7 +497,7 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
                         <View style={[Styles.flexOne]}>
                           <InlineComponent
                             title={`${item.basket_returns_year} returns`}
-                            value={item.basket_returns}
+                            value={`${item.basket_returns}%`}
                             type={1}
                           />
                         </View>

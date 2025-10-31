@@ -1396,6 +1396,9 @@ export default StyleSheet.create({
   FullHeight: {
     height: '100%',
   },
+  FullHeight90: {
+    height: '90%',
+  },
   Height1: {
     height: scaleWidth(1),
   },

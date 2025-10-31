@@ -279,7 +279,7 @@ const BasketInvest: React.FC<BasketRouteProps> = (props: BasketRouteProps) => {
   // function to set the suffixes after the date
   const _setSuffixesDate = (date: string) => {
     console.log('entered sip day:::', sipDay);
-    if (date == '1' || date == '21') {
+    if (date == '1' || date == '21' || date == '31') {
       setSuffixes('st');
     } else if (date == '2' || date == '22') {
       setSuffixes('nd');

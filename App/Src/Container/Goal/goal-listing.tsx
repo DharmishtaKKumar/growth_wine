@@ -19,7 +19,7 @@ import { InvestGoalCard } from '../../Component/Cards';
 import { CreateGoal } from '../../Component/Modal';
 import { Service } from '../../../Service';
 import { _getGoalDetail, _handleGoalNavigation } from '../../../Helper';
-import { ScreenLoader } from '../../Component/Others';
+import { EmptyList, ScreenLoader } from '../../Component/Others';
 
 const numColumns = 2;
 
@@ -161,33 +161,39 @@ const GoalListing: React.FC = () => {
               Invest in goals
             </Text>
             <View>
-              <FlatList
-                data={goalList}
-                bounces={false}
-                overScrollMode="never"
-                horizontal={false}
-                numColumns={numColumns}
-                keyboardShouldPersistTaps="always"
-                showsVerticalScrollIndicator={false}
-                keyExtractor={(item, index) => `key-${index}`}
-                contentContainerStyle={[Styles.marginVertical16]}
-                renderItem={({ item }) => {
-                  return (
-                    <View>
-                      <InvestGoalCard
-                        id={item.investment_type_id}
-                        name={item.name}
-                        content={item.description}
-                        icon={item.icon}
-                        invested_number={item.invested_users}
-                        recommended={item.recommended}
-                        type={1}
-                        onPress={() => _handleNavigation(item)}
-                      />
-                    </View>
-                  );
-                }}
-              />
+              {goalList?.length > 0 ? (
+                <FlatList
+                  data={goalList}
+                  bounces={false}
+                  overScrollMode="never"
+                  horizontal={false}
+                  numColumns={numColumns}
+                  keyboardShouldPersistTaps="always"
+                  showsVerticalScrollIndicator={false}
+                  keyExtractor={(item, index) => `key-${index}`}
+                  contentContainerStyle={[Styles.marginVertical16]}
+                  renderItem={({ item }) => {
+                    return (
+                      <View>
+                        <InvestGoalCard
+                          id={item.investment_type_id}
+                          name={item.name}
+                          content={item.description}
+                          icon={item.icon}
+                          invested_number={item.invested_users}
+                          recommended={item.recommended}
+                          type={1}
+                          onPress={() => _handleNavigation(item)}
+                        />
+                      </View>
+                    );
+                  }}
+                />
+              ) : (
+                <View style={[Styles.FullHeight]}>
+                  <EmptyList title="No data found" />
+                </View>
+              )}
             </View>
           </ScrollView>
         )}

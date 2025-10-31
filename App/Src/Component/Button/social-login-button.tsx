@@ -40,6 +40,7 @@ const SocialLoginButton: React.FC<SocialLoginProp> = (props: SocialLoginProp) =>
       webClientId: '696303893514-5mpuslvudvqoncgtd95c28com6kflsl4.apps.googleusercontent.com', // TODO  we need to change in production
       // androidClientId: '477724491197-onttqmeomic4nlnhfecn6ksp613epj6s.apps.googleusercontent.com', // TODO  we need to change in production
       scopes: ['profile', 'email'],
+      forceCodeForRefreshToken: true,
     });
 
     try {

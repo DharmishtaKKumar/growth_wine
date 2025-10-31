@@ -24,7 +24,7 @@ import { scaleWidth } from '../../../Helper/responsive';
 import { Statusbar } from '../../Component/Statusbar';
 import { Tabs } from '../../Component/Tabs';
 import { Service } from '../../../Service';
-import { ScreenLoader } from '../../Component/Others';
+import { EmptyList, ScreenLoader } from '../../Component/Others';
 import { useSelector } from 'react-redux';
 
 const FILTER_LIST = [
@@ -198,6 +198,7 @@ const OrderList: React.FC = () => {
         style={[Styles.backgroundColorWhite, Styles.flexOne]}
         overScrollMode="never"
         showsVerticalScrollIndicator={false}
+        contentContainerStyle={{ flexGrow: 1 }}
       >
         <View style={[Styles.paddingHorizontal16, Styles.paddingTop16]}>
           <CustomNavBar type={1} navigationEnabled={true} title={'Orders'} />
@@ -225,19 +226,27 @@ const OrderList: React.FC = () => {
               <ScreenLoader type={2} />
             </View>
           ) : (
-            <View style={[Styles.paddingTop24]}>
-              {filteredOrderList?.map((item: any, index: number) => {
-                return (
-                  <View key={`${item.name}-${index}`} style={[Styles.marginBottom16]}>
-                    <OrderInfoCard
-                      data={item}
-                      sip={false}
-                      onPress={() => _handleOrderDetail(item?.order_id)}
-                    />
-                  </View>
-                );
-              })}
-            </View>
+            <>
+              {filteredOrderList.length > 0 ? (
+                <View style={[Styles.paddingTop24]}>
+                  {filteredOrderList?.map((item: any, index: number) => {
+                    return (
+                      <View key={`${item.name}-${index}`} style={[Styles.marginBottom16]}>
+                        <OrderInfoCard
+                          data={item}
+                          sip={false}
+                          onPress={() => _handleOrderDetail(item?.order_id)}
+                        />
+                      </View>
+                    );
+                  })}
+                </View>
+              ) : (
+                <View style={[{ height: '90%' }, Styles.center]}>
+                  <EmptyList title="No orders found" />
+                </View>
+              )}
+            </>
           )}
         </View>
       </ScrollView>

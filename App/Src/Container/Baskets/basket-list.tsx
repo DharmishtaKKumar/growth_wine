@@ -18,7 +18,7 @@ import { CustomNavBar } from '../../Component/Header';
 import { BasketCard } from '../../Component/Cards';
 import { Statusbar } from '../../Component/Statusbar';
 import { Service } from '../../../Service';
-import { ScreenLoader } from '../../Component/Others';
+import { EmptyList, ScreenLoader } from '../../Component/Others';
 
 // define types
 type RootStackParamList = {
@@ -215,39 +215,45 @@ const BasketList: React.FC = () => {
           ) : (
             <>
               {/* <BasketCard /> */}
-              <FlatList
-                data={basketList}
-                bounces={false}
-                overScrollMode="never"
-                keyboardShouldPersistTaps="always"
-                showsVerticalScrollIndicator={false}
-                keyExtractor={(item, index) => `key-${index}`}
-                contentContainerStyle={[Styles.marginBottom16]}
-                renderItem={({ item, index }) => {
-                  return (
-                    <View style={[]}>
-                      <BasketCard
-                        index={index}
-                        name={item?.basket_name}
-                        image={item?.basket_icon}
-                        description={item?.basket_description}
-                        showTag={item.is_flag}
-                        flag={item?.flag}
-                        flagImage={item?.flag_image}
-                        returnPercentage={`${item?.basket_returns}%`}
-                        returnYear={`${item?.basket_returns_year} Past`}
-                        chipData={item?.suitable_for}
-                        // bgColor={item.background_color}
-                        // borderColor={item.border_color}
-                        flagColor={item?.flag_color}
-                        flagShadow={item?.flag_shadow_color}
-                        flagTextColor={item?.flag_text_color}
-                        onPress={() => _handleViewBasket(item)}
-                      />
-                    </View>
-                  );
-                }}
-              />
+              {basketList?.length > 0 ? (
+                <FlatList
+                  data={basketList}
+                  bounces={false}
+                  overScrollMode="never"
+                  keyboardShouldPersistTaps="always"
+                  showsVerticalScrollIndicator={false}
+                  keyExtractor={(item, index) => `key-${index}`}
+                  contentContainerStyle={[Styles.marginBottom16]}
+                  renderItem={({ item, index }) => {
+                    return (
+                      <View style={[]}>
+                        <BasketCard
+                          index={index}
+                          name={item?.basket_name}
+                          image={item?.basket_icon}
+                          description={item?.basket_description}
+                          showTag={item.is_flag}
+                          flag={item?.flag}
+                          flagImage={item?.flag_image}
+                          returnPercentage={`${item?.basket_returns}%`}
+                          returnYear={`${item?.basket_returns_year} Past`}
+                          chipData={item?.suitable_for}
+                          // bgColor={item.background_color}
+                          // borderColor={item.border_color}
+                          flagColor={item?.flag_color}
+                          flagShadow={item?.flag_shadow_color}
+                          flagTextColor={item?.flag_text_color}
+                          onPress={() => _handleViewBasket(item)}
+                        />
+                      </View>
+                    );
+                  }}
+                />
+              ) : (
+                <View style={[Styles.FullHeight]}>
+                  <EmptyList title="No data found" />
+                </View>
+              )}
             </>
           )}
         </ScrollView>

@@ -20,7 +20,7 @@ import { scaleWidth } from '../../../Helper/responsive';
 import { FundCard } from '../../Component/Cards';
 import { DropDownModal, FundFilterModal } from '../../Component/Modal';
 import { Service } from '../../../Service';
-import { ScreenLoader } from '../../Component/Others';
+import { EmptyList, ScreenLoader } from '../../Component/Others';
 import { SearchInput } from '../../Component/FormElements';
 
 // define types
@@ -524,26 +524,32 @@ const FundList: React.FC = () => {
           </View>
         ) : (
           <View style={[]}>
-            <FlatList
-              data={fundList}
-              bounces={false}
-              overScrollMode="never"
-              keyboardShouldPersistTaps="always"
-              showsVerticalScrollIndicator={false}
-              keyExtractor={(item, index) => `key-${index}`}
-              contentContainerStyle={[Styles.marginVertical16]}
-              renderItem={({ item }) => {
-                return (
-                  <View>
-                    <FundCard
-                      data={item}
-                      returns={returns}
-                      onPress={() => _handleViewDetail(item?.mf_id)}
-                    />
-                  </View>
-                );
-              }}
-            />
+            {fundList?.length > 0 ? (
+              <FlatList
+                data={fundList}
+                bounces={false}
+                overScrollMode="never"
+                keyboardShouldPersistTaps="always"
+                showsVerticalScrollIndicator={false}
+                keyExtractor={(item, index) => `key-${index}`}
+                contentContainerStyle={[Styles.marginVertical16]}
+                renderItem={({ item }) => {
+                  return (
+                    <View>
+                      <FundCard
+                        data={item}
+                        returns={returns}
+                        onPress={() => _handleViewDetail(item?.mf_id)}
+                      />
+                    </View>
+                  );
+                }}
+              />
+            ) : (
+              <View style={[Styles.FullHeight]}>
+                <EmptyList title="No data found" />
+              </View>
+            )}
           </View>
         )}
       </ScrollView>

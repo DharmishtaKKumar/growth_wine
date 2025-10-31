@@ -29,7 +29,7 @@ import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
 import COLOUR from '../../../Theme/colors';
 import { Service } from '../../../Service';
-import { ScreenLoader } from '../../Component/Others';
+import { EmptyList, ScreenLoader } from '../../Component/Others';
 
 // Define the parameter types for each screen in the stack
 type RootStackParamList = {
@@ -411,35 +411,43 @@ const Blogs: React.FC = () => {
                   <ScreenLoader type={2} />
                 </View>
               ) : (
-                <FlatList
-                  data={blogListData}
-                  bounces={false}
-                  overScrollMode={'never'}
-                  keyboardShouldPersistTaps="always"
-                  showsVerticalScrollIndicator={false}
-                  style={[Styles.flexGrowOne]}
-                  keyExtractor={(item, i) => `key-${i}`}
-                  renderItem={({ item }) => {
-                    return (
-                      <TouchableOpacity
-                        activeOpacity={0.7}
-                        onPress={() => _handleBlogCard(item?.blog_id)}
-                      >
-                        <BlogCard
-                          border_radius={true}
-                          id={item.blog_id}
-                          book_mark_icon={false}
-                          category={item.blog_category}
-                          date={item.published_on}
-                          user_name={item.author}
-                          user_image={item.author_image}
-                          blog_image={item.image}
-                          content={item.title}
-                        />
-                      </TouchableOpacity>
-                    );
-                  }}
-                />
+                <>
+                  {blogListData?.length > 0 ? (
+                    <FlatList
+                      data={blogListData}
+                      bounces={false}
+                      overScrollMode={'never'}
+                      keyboardShouldPersistTaps="always"
+                      showsVerticalScrollIndicator={false}
+                      style={[Styles.flexGrowOne]}
+                      keyExtractor={(item, i) => `key-${i}`}
+                      renderItem={({ item }) => {
+                        return (
+                          <TouchableOpacity
+                            activeOpacity={0.7}
+                            onPress={() => _handleBlogCard(item?.blog_id)}
+                          >
+                            <BlogCard
+                              border_radius={true}
+                              id={item.blog_id}
+                              book_mark_icon={false}
+                              category={item.blog_category}
+                              date={item.published_on}
+                              user_name={item.author}
+                              user_image={item.author_image}
+                              blog_image={item.image}
+                              content={item.title}
+                            />
+                          </TouchableOpacity>
+                        );
+                      }}
+                    />
+                  ) : (
+                    <View>
+                      <EmptyList title="No data found" />
+                    </View>
+                  )}
+                </>
               )}
             </View>
           </ScrollView>
