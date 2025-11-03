@@ -227,7 +227,7 @@ const OrderList: React.FC = () => {
             </View>
           ) : (
             <>
-              {filteredOrderList.length > 0 ? (
+              {filteredOrderList?.length > 0 ? (
                 <View style={[Styles.paddingTop24]}>
                   {filteredOrderList?.map((item: any, index: number) => {
                     return (

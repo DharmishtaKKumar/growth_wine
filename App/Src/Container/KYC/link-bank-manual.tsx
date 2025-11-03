@@ -15,10 +15,12 @@ import { Styles } from '../../../Theme';
 import { PrimaryButton } from '../../Component/Button';
 import { CustomTextInput } from '../../Component/FormElements';
 import { Chips } from '../../Component/Chips';
+import { Service } from '../../../Service';
+import Toast from 'react-native-toast-message';
 
 // Define the parameter types for each screen in the stack
 type RootStackParamList = {
-  'bank-verification': undefined;
+  'kyc-summary': undefined;
 };
 
 type NavigationType = StackNavigationProp<RootStackParamList>;
@@ -52,6 +54,7 @@ const LinkBankManual: React.FC = () => {
   const [focusId, setFocusId] = useState<string>('');
   const [accountType, setAccountType] = useState<number | null>(null);
   const [accountTypeError, setAccountTypeError] = useState<string>('');
+  const [apiLoading, setApiLoading] = useState<boolean>(false);
 
   // reset errors
   useEffect(() => {
@@ -89,7 +92,9 @@ const LinkBankManual: React.FC = () => {
   const _linkBank = () => {
     const valid = _validation();
     if (valid == true) {
-      navigation.replace('bank-verification');
+      // navigation.replace('bank-verification');
+      setApiLoading(true);
+      _saveBankManual();
     }
   };
 
@@ -119,6 +124,31 @@ const LinkBankManual: React.FC = () => {
     }
     return true;
   };
+
+  // API Function - save bank manual
+  async function _saveBankManual() {
+    const get = false;
+    const api = 'kyc/save-bank-details';
+    const token = null;
+    const params = {
+      account_type: accountType,
+      account_number: accountNumber,
+      ifsc_code: ifscCode,
+      account_holder_name: name,
+    };
+    try {
+      const response = await Service(get, api, params, token);
+      console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
+      if (response?.status_code == 200) {
+        navigation.replace('kyc-summary');
+      } else {
+        Toast.show({ type: 'failure', text1: response?.message });
+      }
+      setApiLoading(false);
+    } catch (err) {
+      console.log('Something went wrong', err);
+    }
+  }
 
   return (
     <SafeAreaView style={[Styles.flexGrowOne]} edges={[]}>
@@ -242,8 +272,8 @@ const LinkBankManual: React.FC = () => {
           <View style={[Styles.marginVertical16]}>
             <PrimaryButton
               type={1}
-              loading={false}
-              isDisabled={false}
+              loading={apiLoading}
+              isDisabled={apiLoading}
               card={false}
               label="Link bank"
               onPress={_linkBank}

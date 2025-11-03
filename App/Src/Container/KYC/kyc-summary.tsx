@@ -4,8 +4,8 @@
  * Integrations :NIL
  * Version : v1.1
  */
-import React, { useEffect, useRef, useState } from 'react';
-import { View, Text, ScrollView, Image, TouchableOpacity, BackHandler } from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { View, Text, ScrollView, Image, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { useIsFocused, useNavigation } from '@react-navigation/native';
@@ -18,6 +18,7 @@ import Images from '../../../Assets/Images';
 import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
 import { useSelector } from 'react-redux';
+import { _getKYCStatus } from '../../../Helper';
 
 // Define the parameter types for each screen in the stack
 type RootStackParamList = {
@@ -29,6 +30,75 @@ type RootStackParamList = {
 
 type NavigationType = StackNavigationProp<RootStackParamList>;
 
+const KYC_DATA = [
+  {
+    id: 1,
+    title: 'Enter personal details',
+    icon: 'user-id',
+    activeIcon: 'check-filled',
+    button_title: 'Proceed to add personal details',
+  },
+  {
+    id: 2,
+    title: 'Verify & link your bank',
+    icon: 'bank',
+    activeIcon: 'check-filled',
+    button_title: 'Proceed to link bank',
+  },
+  {
+    id: 3,
+    title: 'Link nominee',
+    icon: 'user-fav',
+    activeIcon: 'check-filled',
+    button_title: 'Proceed to link nominee',
+  },
+  {
+    id: 4,
+    title: 'Link address',
+    icon: 'document',
+    activeIcon: 'check-filled',
+    button_title: 'Proceed to link address',
+  },
+];
+
+const NON_KYC_DATA = [
+  {
+    id: 1,
+    title: 'Enter personal details',
+    icon: 'user-id',
+    activeIcon: 'check-filled',
+    button_title: 'Proceed to add personal details',
+  },
+  {
+    id: 2,
+    title: 'Verify & link your bank',
+    icon: 'bank',
+    activeIcon: 'check-filled',
+    button_title: 'Proceed to link bank',
+  },
+  {
+    id: 3,
+    title: 'Link nominee',
+    icon: 'user-fav',
+    activeIcon: 'check-filled',
+    button_title: 'Proceed to link nominee',
+  },
+  {
+    id: 4,
+    title: 'Link address with aadhaar',
+    icon: 'document',
+    activeIcon: 'check-filled',
+    button_title: 'Proceed to add address',
+  },
+  {
+    id: 5,
+    title: 'E-sign document',
+    icon: 'document',
+    activeIcon: 'check-filled',
+    button_title: 'Proceed to e-sign',
+  },
+];
+
 const KycSummary: React.FC = () => {
   // useNavigation variable
   const navigation = useNavigation<NavigationType>();
@@ -38,45 +108,60 @@ const KycSummary: React.FC = () => {
 
   const isFocused = useIsFocused();
 
-  const backTimeout = useRef(null);
+  // const backTimeout = useRef(null);
 
   // useState variables
+  const [stepData, setStepData] = useState<any>([]);
   const [step, setStep] = useState<number>(0);
+  const [isKycUser, setIsKycUser] = useState<boolean>(false);
+  const [isNri, setIsNri] = useState<boolean>(false);
+  // const [update, setUpdate] = useState(null);Z
+
+  useEffect(() => {
+    if (isFocused == true) {
+      _getKycData();
+    }
+  }, [isFocused]);
 
   useEffect(() => {
     console.log('SIGNUP_PROGRESS_DATA ==>', SIGNUP_PROGRESS_DATA);
-    setStep(SIGNUP_PROGRESS_DATA?.current_step);
+    setStep(SIGNUP_PROGRESS_DATA.current_step);
+    setIsKycUser(SIGNUP_PROGRESS_DATA.kyc_user);
+    setIsNri(SIGNUP_PROGRESS_DATA.kyc_data?.is_nri);
   }, [SIGNUP_PROGRESS_DATA, isFocused]);
 
-  // back button press
   useEffect(() => {
-    const backHandler = BackHandler.addEventListener('hardwareBackPress', _handleBack);
-    return () => backHandler.remove();
-  }, []);
+    if (isKycUser == true || isNri == true) {
+      setStepData(KYC_DATA);
+    } else {
+      setStepData(NON_KYC_DATA);
+    }
+  }, [isKycUser, isNri]);
+
+  // back button press
+  // useEffect(() => {
+  //   const backHandler = BackHandler.addEventListener('hardwareBackPress', _handleBack);
+  //   return () => backHandler.remove();
+  // }, []);
+
+  // const _handleBack = () => {
+  //   if (backTimeout.current) {
+  //     clearTimeout(backTimeout.current);
+  //   }
+
+  //   backTimeout.current = setTimeout(() => {
+  //     navigation.replace('DrawerScreen');
+  //     backTimeout.current = null;
+  //   }, 1000);
+  //   return true;
+  // };
 
   // Function - handle back
   const _handleBack = () => {
-    if (backTimeout.current) {
-      clearTimeout(backTimeout.current);
-    }
-
-    backTimeout.current = setTimeout(() => {
-      navigation.replace('DrawerScreen');
-      backTimeout.current = null;
-    }, 1000);
-    return true;
-  };
-
-  // Function - handle proceed
-  const _handleProceed = () => {
-    if (step == 0) {
-      navigation.navigate('add-personal-details');
-    } else if (step == 1) {
-      navigation.navigate('add-bank');
-    } else if (step == 2) {
-      navigation.navigate('add-nominee');
+    if (navigation.canGoBack()) {
+      navigation.goBack();
     } else {
-      navigation.navigate('add-address');
+      navigation.replace('DrawerScreen');
     }
   };
 
@@ -87,10 +172,17 @@ const KycSummary: React.FC = () => {
       navigation.navigate('add-bank');
     } else if (id == 3) {
       navigation.navigate('add-nominee');
-    } else {
+    } else if (id == 4) {
       console.log('edit address');
     }
   };
+
+  // updating data
+  async function _getKycData() {
+    const response = await _getKYCStatus();
+    console.log(response);
+    // setUpdate(new Date());
+  }
 
   return (
     <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]} edges={['top']}>
@@ -130,278 +222,79 @@ const KycSummary: React.FC = () => {
           </Text>
         </View>
         <View style={[Styles.flexOne]}>
-          <View
-            style={[
-              Styles.borderWidth1,
-              Styles.padding12,
-              Styles.borderRadius16,
-              step === 0
-                ? Styles.borderColorPrimary
-                : step > 0
-                ? Styles.borderColorGreen
-                : Styles.borderColorLight,
-              Styles.marginBottom12,
-            ]}
-          >
-            <Text
-              style={[
-                Styles.poppinsRegular,
-                Styles.fontSize10,
-                Styles.lineHeight14,
-                Styles.colorLavender,
-              ]}
-            >
-              Step 1
-            </Text>
-            <View style={[Styles.rowSpace, Styles.alignItemsFlexEnd]}>
-              <View style={[Styles.marginTop8, Styles.rowCenter]}>
-                <Icon
-                  name={step > 0 ? 'check-filled' : 'user-id'}
-                  size={scaleWidth(24)}
-                  color={step > 0 ? COLORS.SUCCESS_GREEN : COLORS.PURE_BLACK}
-                  style={[Styles.marginRight12]}
-                />
+          {stepData?.map((item: any, index: number) => {
+            return (
+              <View
+                key={item.id?.toString() || index?.toString()}
+                style={[
+                  Styles.borderWidth1,
+                  Styles.padding12,
+                  Styles.borderRadius16,
+                  step === item?.id
+                    ? Styles.borderColorPrimary
+                    : step > item?.id
+                    ? Styles.borderColorGreen
+                    : Styles.borderColorLight,
+                  Styles.marginBottom12,
+                ]}
+              >
                 <Text
                   style={[
-                    Styles.poppinsMedium,
-                    Styles.fontSize16,
-                    Styles.lineHeight16,
-                    Styles.colorBlack,
+                    Styles.poppinsRegular,
+                    Styles.fontSize10,
+                    Styles.lineHeight14,
+                    Styles.colorLavender,
                   ]}
                 >
-                  Enter personal details
+                  Step {item?.id}
                 </Text>
+                <View style={[Styles.rowSpace, Styles.alignItemsFlexEnd]}>
+                  <View style={[Styles.marginTop8, Styles.rowCenter]}>
+                    <Icon
+                      name={step > item?.id ? item?.activeIcon : item?.icon}
+                      size={scaleWidth(24)}
+                      color={step > item?.id ? COLORS.SUCCESS_GREEN : COLORS.PURE_BLACK}
+                      style={[Styles.marginRight12]}
+                    />
+                    <Text
+                      style={[
+                        Styles.poppinsMedium,
+                        Styles.fontSize16,
+                        Styles.lineHeight16,
+                        Styles.colorBlack,
+                      ]}
+                    >
+                      {item?.title}
+                    </Text>
+                  </View>
+                  {step > item?.id && (
+                    <TouchableOpacity
+                      activeOpacity={0.8}
+                      style={[Styles.rowCenter]}
+                      onPress={() => _handleEdit(item?.id)}
+                    >
+                      <Icon
+                        name={'edit'}
+                        size={scaleWidth(16)}
+                        color={COLORS.PRIMARY}
+                        style={[Styles.marginRight4]}
+                      />
+                      <Text
+                        style={[
+                          Styles.poppinsRegular,
+                          Styles.fontSize10,
+                          Styles.lineHeight16,
+                          Styles.colorPrimary,
+                        ]}
+                      >
+                        Edit
+                      </Text>
+                    </TouchableOpacity>
+                  )}
+                </View>
               </View>
-              {step > 0 && (
-                <TouchableOpacity
-                  activeOpacity={0.8}
-                  style={[Styles.rowCenter]}
-                  onPress={() => _handleEdit(1)}
-                >
-                  <Icon
-                    name={'edit'}
-                    size={scaleWidth(16)}
-                    color={COLORS.PRIMARY}
-                    style={[Styles.marginRight4]}
-                  />
-                  <Text
-                    style={[
-                      Styles.poppinsRegular,
-                      Styles.fontSize10,
-                      Styles.lineHeight16,
-                      Styles.colorPrimary,
-                    ]}
-                  >
-                    Edit
-                  </Text>
-                </TouchableOpacity>
-              )}
-            </View>
-          </View>
-          <View
-            style={[
-              Styles.borderWidth1,
-              Styles.padding12,
-              Styles.borderRadius16,
-              step === 1
-                ? Styles.borderColorPrimary
-                : step > 1
-                ? Styles.borderColorGreen
-                : Styles.borderColorLight,
-              Styles.marginBottom12,
-            ]}
-          >
-            <Text
-              style={[
-                Styles.poppinsRegular,
-                Styles.fontSize10,
-                Styles.lineHeight14,
-                Styles.colorLavender,
-              ]}
-            >
-              Step 2
-            </Text>
-            <View style={[Styles.rowSpace, Styles.alignItemsFlexEnd]}>
-              <View style={[Styles.marginTop8, Styles.rowCenter]}>
-                <Icon
-                  name={step > 1 ? 'check-filled' : 'bank'}
-                  size={scaleWidth(24)}
-                  color={step > 1 ? COLORS.SUCCESS_GREEN : COLORS.PURE_BLACK}
-                  style={[Styles.marginRight12]}
-                />
-                <Text
-                  style={[
-                    Styles.poppinsMedium,
-                    Styles.fontSize16,
-                    Styles.lineHeight16,
-                    Styles.colorBlack,
-                  ]}
-                >
-                  Verify & link your bank
-                </Text>
-              </View>
-              {step > 1 && (
-                <TouchableOpacity
-                  activeOpacity={0.8}
-                  style={[Styles.rowCenter]}
-                  onPress={() => _handleEdit(2)}
-                >
-                  <Icon
-                    name={'edit'}
-                    size={scaleWidth(16)}
-                    color={COLORS.PRIMARY}
-                    style={[Styles.marginRight4]}
-                  />
-                  <Text
-                    style={[
-                      Styles.poppinsRegular,
-                      Styles.fontSize10,
-                      Styles.lineHeight16,
-                      Styles.colorPrimary,
-                    ]}
-                  >
-                    Edit
-                  </Text>
-                </TouchableOpacity>
-              )}
-            </View>
-          </View>
-          <View
-            style={[
-              Styles.borderWidth1,
-              Styles.padding12,
-              Styles.borderRadius16,
-              step === 2
-                ? Styles.borderColorPrimary
-                : step > 2
-                ? Styles.borderColorGreen
-                : Styles.borderColorLight,
-              Styles.marginBottom12,
-            ]}
-          >
-            <Text
-              style={[
-                Styles.poppinsRegular,
-                Styles.fontSize10,
-                Styles.lineHeight14,
-                Styles.colorLavender,
-              ]}
-            >
-              Step 3
-            </Text>
-            <View style={[Styles.rowSpace, Styles.alignItemsFlexEnd]}>
-              <View style={[Styles.marginTop8, Styles.rowCenter]}>
-                <Icon
-                  name={step > 2 ? 'check-filled' : 'user-fav'}
-                  size={scaleWidth(24)}
-                  color={step > 2 ? COLORS.SUCCESS_GREEN : COLORS.PURE_BLACK}
-                  style={[Styles.marginRight12]}
-                />
-                <Text
-                  style={[
-                    Styles.poppinsMedium,
-                    Styles.fontSize16,
-                    Styles.lineHeight16,
-                    Styles.colorBlack,
-                  ]}
-                >
-                  Link nominee
-                </Text>
-              </View>
-              {step > 2 && (
-                <TouchableOpacity
-                  activeOpacity={0.8}
-                  style={[Styles.rowCenter]}
-                  onPress={() => _handleEdit(3)}
-                >
-                  <Icon
-                    name={'edit'}
-                    size={scaleWidth(16)}
-                    color={COLORS.PRIMARY}
-                    style={[Styles.marginRight4]}
-                  />
-                  <Text
-                    style={[
-                      Styles.poppinsRegular,
-                      Styles.fontSize10,
-                      Styles.lineHeight16,
-                      Styles.colorPrimary,
-                    ]}
-                  >
-                    Edit
-                  </Text>
-                </TouchableOpacity>
-              )}
-            </View>
-          </View>
-          <View
-            style={[
-              Styles.borderWidth1,
-              Styles.padding12,
-              Styles.borderRadius16,
-              step === 3
-                ? Styles.borderColorPrimary
-                : step > 3
-                ? Styles.borderColorGreen
-                : Styles.borderColorLight,
-              Styles.marginBottom12,
-            ]}
-          >
-            <Text
-              style={[
-                Styles.poppinsRegular,
-                Styles.fontSize10,
-                Styles.lineHeight14,
-                Styles.colorLavender,
-              ]}
-            >
-              Step 4
-            </Text>
-            <View style={[Styles.rowSpace, Styles.alignItemsFlexEnd]}>
-              <View style={[Styles.marginTop8, Styles.rowCenter]}>
-                <Icon
-                  name={step > 3 ? 'check-filled' : 'document'}
-                  size={scaleWidth(24)}
-                  color={step > 3 ? COLORS.SUCCESS_GREEN : COLORS.PURE_BLACK}
-                  style={[Styles.marginRight12]}
-                />
-                <Text
-                  style={[
-                    Styles.poppinsMedium,
-                    Styles.fontSize16,
-                    Styles.lineHeight16,
-                    Styles.colorBlack,
-                  ]}
-                >
-                  Link address
-                </Text>
-              </View>
-              {step > 4 && (
-                <TouchableOpacity
-                  activeOpacity={0.8}
-                  style={[Styles.rowCenter]}
-                  onPress={() => _handleEdit(4)}
-                >
-                  <Icon
-                    name={'edit'}
-                    size={scaleWidth(16)}
-                    color={COLORS.PRIMARY}
-                    style={[Styles.marginRight4]}
-                  />
-                  <Text
-                    style={[
-                      Styles.poppinsRegular,
-                      Styles.fontSize10,
-                      Styles.lineHeight16,
-                      Styles.colorPrimary,
-                    ]}
-                  >
-                    Edit
-                  </Text>
-                </TouchableOpacity>
-              )}
-            </View>
-          </View>
+            );
+          })}
         </View>
       </ScrollView>
       <View style={[Styles.margin16]}>
@@ -410,16 +303,8 @@ const KycSummary: React.FC = () => {
           loading={false}
           isDisabled={false}
           card={false}
-          label={
-            step == 1
-              ? 'Proceed to add personal details'
-              : step == 2
-              ? 'Proceed to link bank account'
-              : step == 3
-              ? 'Proceed to link nominee'
-              : 'Proceed to link address'
-          }
-          onPress={_handleProceed}
+          label={stepData[step - 1]?.button_title}
+          onPress={() => _handleEdit(step)}
         />
       </View>
     </SafeAreaView>

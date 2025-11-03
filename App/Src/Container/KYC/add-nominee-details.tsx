@@ -5,6 +5,7 @@
  * Version : v1.1
  */
 import React, { useEffect, useRef, useState } from 'react';
+// import { useSelector } from 'react-redux';
 import { View, Text, ScrollView, TouchableOpacity, BackHandler, Keyboard } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StackNavigationProp } from '@react-navigation/stack';
@@ -325,9 +326,64 @@ const CITIES = [
   },
 ];
 
+// const EMPTY_NOMINEE = [
+//   {
+//     nominee_id: null,
+//     nominee_name: null,
+//     nominee_relation: null,
+//     relation: null,
+//     nominee_dob: null,
+//     dob_str: null,
+//     allocation: 100,
+//     identity_proof_type: null,
+//     identity_proof_type_text: null,
+//     identity_proof_number: null,
+//     nominee_address: {
+//       address_line_1: null,
+//       state_id: null,
+//       state_name: null,
+//       city_id: null,
+//       city: null,
+//       pincode: null,
+//       country_id: null,
+//       country: null,
+//     },
+//     contact_detail: {
+//       email: null,
+//       country_code: null,
+//       phone_number: null,
+//     },
+//     guardian_name: null,
+//     guardian_dob: null,
+//     guardian_relationship_id: null,
+//     guardian_relationship: null,
+//     guardian_id_proof_type: null,
+//     guardian_id_proof_type_text: null,
+//     guardian_id_proof_number: null,
+//     guardian_contact_detail: {
+//       email: null,
+//       country_code: null,
+//       phone_number: null,
+//     },
+//     guardian_address: {
+//       address_line_1: null,
+//       state_id: null,
+//       state_name: null,
+//       city_id: null,
+//       city: null,
+//       pincode: null,
+//       country_id: null,
+//       country: null,
+//     },
+//   },
+// ];
+
 const AddNomineeDetails: React.FC = () => {
   // useNavigation variable
   const navigation = useNavigation<NavigationType>();
+
+  // useSelector variable
+  // const GENERAL_DATA = useSelector((state: any) => state.Reducer.GENERAL_DATA);
 
   // useRef variables
   const nomineeNameRef = useRef<TextInput>(null);
@@ -497,10 +553,10 @@ const AddNomineeDetails: React.FC = () => {
 
   // Function - handle next
   const _handleNext = () => {
-    const valid = _validation(); // ✅ First validate the inputs
+    const valid = _validation();
 
     if (valid) {
-      _updateNomineeData(); // ✅ Only update if data is valid
+      _updateNomineeData();
 
       if (step < 3) {
         const new_step = step + 1;

@@ -213,6 +213,7 @@ module.exports = {
           'jpg',
           'selectable',
           'indian',
+          'refrence',
           'Signin',
           'mf',
           '3bnl80kfar1m04njlqkitrcem7a7v08v',

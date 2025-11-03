@@ -24,7 +24,7 @@ import Toast from 'react-native-toast-message';
 
 // Define the parameter types for each screen in the stack
 type RootStackParamList = {
-  'kyc-summary': { step: number };
+  'kyc-summary': undefined;
 };
 
 type NavigationType = StackNavigationProp<RootStackParamList>;
@@ -63,19 +63,19 @@ const AddPersonalDetails: React.FC = () => {
   const [citizenError, setCitizenError] = useState<string>('');
   const [citizenshipModal, setCitizenshipModal] = useState<boolean>(false);
   const [citizenshipId, setCitizenshipId] = useState<number | null>(null);
-  const [citizenship, setCitizenship] = useState<string>('');
+  const [citizenship, setCitizenship] = useState<string | null>(null);
   const [citizenshipError, setCitizenshipError] = useState<string>('');
   const [isIndianTaxPayer, setIsIndianTaxPayer] = useState<number | null>(null);
   const [taxPayingResidentError, setTaxPayingResidentError] = useState<string>('');
   const [showTaxPayingCountryModal, setTaxPayingCountryModal] = useState<boolean>(false);
   const [taxPayingCountryId, setTaxPayingCountryId] = useState<number | null>(null);
-  const [taxPayingCountry, setTaxPayingCountry] = useState<string>('');
+  const [taxPayingCountry, setTaxPayingCountry] = useState<string | null>(null);
   const [taxPayingCountryIdError, setTaxPayingCountryIdError] = useState<string>('');
   const [referenceProofModal, setReferenceProofModal] = useState<boolean>(false);
   const [referenceProofId, setReferenceProofId] = useState<number | null>(null);
-  const [referenceProof, setReferenceProof] = useState<string>('');
+  const [referenceProof, setReferenceProof] = useState<string | null>(null);
   const [referenceProofError, setReferenceProofError] = useState<string>('');
-  const [referenceNumber, setReferenceNumber] = useState<string>('');
+  const [referenceNumber, setReferenceNumber] = useState<string | null>(null);
   const [referenceNumberError, setReferenceNumberError] = useState<string>('');
   const [birthCountryModal, setBirthCountryModal] = useState<boolean>(false);
   const [birthCountryId, setBirthCountryId] = useState<number | null>(null);
@@ -113,13 +113,14 @@ const AddPersonalDetails: React.FC = () => {
   const [focusId, setFocusId] = useState<string>('');
 
   // const [signupProgressData, setSignUpProgressData] = useState<any>({});
-  const [isKycCompliant, setIsKycCompliant] = useState<boolean>(false);
+  const [isKycCompliant, setIsKycCompliant] = useState<boolean>(true);
   const [isNri, setIsNri] = useState<boolean>(false);
   // const [kycRejected, setKycRejected] = useState<boolean>(false);
 
   useEffect(() => {
+    console.log('data:::', JSON.stringify(SIGNUP_PROGRESS_DATA));
     // setSignUpProgressData(SIGNUP_PROGRESS_DATA);
-    setIsKycCompliant(SIGNUP_PROGRESS_DATA.kyc_user);
+    setIsKycCompliant(SIGNUP_PROGRESS_DATA.kyc_data?.is_kyc_compliant);
     setIsNri(SIGNUP_PROGRESS_DATA.kyc_data.is_nri);
 
     if (SIGNUP_PROGRESS_DATA.kyc_data.is_nri == true) {
@@ -130,20 +131,21 @@ const AddPersonalDetails: React.FC = () => {
     // if (SIGNUP_PROGRESS_DATA.kyc_data.status == 'KYC_REJECTED') {
     //   setKycRejected(true);
     // }
-    if (SIGNUP_PROGRESS_DATA.current_step > 1) {
+    if (SIGNUP_PROGRESS_DATA.current_step > 0) {
       // console.log("kyc personal data added", SIGNUP_PROGRESS_DATA);
       setGenderId(SIGNUP_PROGRESS_DATA.kyc_data.gender_id);
       setMaritalStatus(SIGNUP_PROGRESS_DATA.kyc_data.marital_status_id);
       setBirthCountryId(SIGNUP_PROGRESS_DATA.kyc_data.birth_country_id);
       setBirthCountry(SIGNUP_PROGRESS_DATA.kyc_data.birth_country);
+      setPoliticallyExposed(SIGNUP_PROGRESS_DATA?.kyc_data?.pep_type_id);
       if (SIGNUP_PROGRESS_DATA.kyc_user == false) {
         setFatherName(SIGNUP_PROGRESS_DATA.kyc_data.father_name);
-        // setPanImage(SIGNUP_PROGRESS_DATA.kyc_data.identity_proof_url);
-        // setUserImage(SIGNUP_PROGRESS_DATA.kyc_data.photo_proof_url);
-        // setSignatureImage(SIGNUP_PROGRESS_DATA.kyc_data.signature_proof_url);
-        // if (SIGNUP_PROGRESS_DATA.kyc_data.is_nri == true) {
-        // setPassportImage(SIGNUP_PROGRESS_DATA.kyc_data.passport_proof_url);
-        // }
+        setPanImage(SIGNUP_PROGRESS_DATA.kyc_data.identity_proof_url);
+        setUserImage(SIGNUP_PROGRESS_DATA.kyc_data.photo_proof_url);
+        setSignatureImage(SIGNUP_PROGRESS_DATA.kyc_data.signature_proof_url);
+        if (SIGNUP_PROGRESS_DATA.kyc_data.is_nri == true) {
+          setPassportImage(SIGNUP_PROGRESS_DATA.kyc_data.passport_proof_url);
+        }
       }
       if (SIGNUP_PROGRESS_DATA.kyc_data.is_indian_citizen == true) {
         setIsIndianCitizen(1);
@@ -153,7 +155,7 @@ const AddPersonalDetails: React.FC = () => {
         setCitizenshipId(SIGNUP_PROGRESS_DATA.kyc_data.country_code);
       }
       if (SIGNUP_PROGRESS_DATA.kyc_data.is_indian_tax_payer == true) {
-        setIsIndianTaxPayer(1);
+        setIsIndianTaxPayer(2);
       } else if (SIGNUP_PROGRESS_DATA.kyc_data.is_indian_tax_payer == false) {
         setIsIndianTaxPayer(2);
         setTaxPayingCountry(SIGNUP_PROGRESS_DATA.kyc_data.tax_country);
@@ -170,11 +172,11 @@ const AddPersonalDetails: React.FC = () => {
       setSelectedIncomeSource(SIGNUP_PROGRESS_DATA.kyc_data.income_source);
       setAnnualIncome(SIGNUP_PROGRESS_DATA.kyc_data.annual_income_id);
       // setSelectedAnnualIncome(SIGNUP_PROGRESS_DATA.kyc_data.annual_income);
-      // if (SIGNUP_PROGRESS_DATA.kyc_data.is_nri == true) {
-      // setAddressProofId(SIGNUP_PROGRESS_DATA.kyc_data.nri_address_proof_id);
-      // setAddressProofImage(SIGNUP_PROGRESS_DATA.kyc_data.nri_address_proof_url);
-      // setAddressProof(SIGNUP_PROGRESS_DATA.kyc_data.nri_address_proof);
-      // }
+      if (SIGNUP_PROGRESS_DATA.kyc_data.is_nri == true) {
+        setAddressProofId(SIGNUP_PROGRESS_DATA.kyc_data.nri_address_proof_id);
+        setAddressProofImage(SIGNUP_PROGRESS_DATA.kyc_data.nri_address_proof_url);
+        setAddressProof(SIGNUP_PROGRESS_DATA.kyc_data.nri_address_proof);
+      }
     } else {
       console.log('kyc personal data not added', SIGNUP_PROGRESS_DATA);
     }
@@ -481,21 +483,33 @@ const AddPersonalDetails: React.FC = () => {
     const params = {
       gender_id: genderId,
       marital_status_id: maritalStatus,
-      father_name: null,
+      father_name: fatherName,
       birth_country_id: birthCountryId,
-      citizenship_country: isIndianCitizen == 1 ? null : citizenshipId,
-      occupation: occupationId,
-      wealth_source: selectedIncomeSourceId,
+      birth_country: birthCountry,
+      is_indian_citizen: isIndianCitizen == 1 ? true : false,
+      citizenship_country_id: citizenship,
+      citizenship_country: citizenshipId,
+      is_tax_payer_other_country: isIndianTaxPayer == 1 ? true : false,
+      tax_country_id: taxPayingCountryId,
+      tax_paying_country: taxPayingCountry,
+      reference_proof_id: referenceProofId,
+      reference_proof: referenceProof,
+      refrence_proof_number: referenceNumber,
+      pep_id: politicallyExposed,
+      occupation_id: occupationId,
+      occupation: occupation,
+      wealth_source_id: selectedIncomeSourceId,
+      wealth_source: selectedIncomeSource,
       annual_income_id: annualIncome,
-      pan_document: null,
-      photo_document: null,
-      signature_document: null,
+      pan_document: panImage,
+      photo_document: userImage,
+      signature_document: signatureImage,
     };
     try {
       const response = await Service(get, api, params, token);
       console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
       if (response.status_code == 200) {
-        navigation.replace('kyc-summary', { step: 2 });
+        navigation.replace('kyc-summary');
       } else {
         Toast.show({ type: 'failure', text1: response?.message });
       }
@@ -655,7 +669,7 @@ const AddPersonalDetails: React.FC = () => {
             />
           </View>
 
-          {isIndianTaxPayer == 2 && (
+          {isIndianTaxPayer == 1 && (
             <>
               <View style={[Styles.marginBottom16]}>
                 <CustomDropDown

@@ -608,8 +608,8 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
     const api = 'profile/confirm-nominee';
     const token = null;
     const params = {
-      is_nominee_available: true,
-      nominations_info_visibility: 1,
+      is_nominee_available: nomineeStatus == 2 ? true : false,
+      nominations_info_visibility: statementVisibility,
       otp: otp,
       nominee: formattedNominee,
     };

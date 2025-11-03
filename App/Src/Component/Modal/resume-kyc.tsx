@@ -4,13 +4,18 @@
  * Integrations : NA
  * Version : v1.1
  */
-import React, { useEffect, useState } from 'react';
-import { Modal, Text, TouchableOpacity, View } from 'react-native';
+import React, { useEffect, useRef, useState } from 'react';
+import { BackHandler, Modal, Text, TouchableOpacity, View } from 'react-native';
 
 // manual import
 import { COLORS, Styles } from '../../../Theme';
 import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
+import { _getKYCStatus } from '../../../Helper';
+import { useSelector } from 'react-redux';
+import { useIsFocused, useNavigation } from '@react-navigation/native';
+import { StackNavigationProp } from '@react-navigation/stack';
+import { PrimaryButton } from '../Button';
 
 type ResumeKycModalProps = {
   show: boolean;
@@ -19,10 +24,106 @@ type ResumeKycModalProps = {
   onClose: () => void;
 };
 
+const KYC_DATA = [
+  {
+    id: 1,
+    title: 'Enter personal details',
+    icon: 'user-id',
+    activeIcon: 'check-filled',
+    button_title: 'Proceed to add personal details',
+  },
+  {
+    id: 2,
+    title: 'Verify & link your bank',
+    icon: 'bank',
+    activeIcon: 'check-filled',
+    button_title: 'Proceed to link bank',
+  },
+  {
+    id: 3,
+    title: 'Link nominee',
+    icon: 'user-fav',
+    activeIcon: 'check-filled',
+    button_title: 'Proceed to link nominee',
+  },
+  {
+    id: 4,
+    title: 'Link address',
+    icon: 'document',
+    activeIcon: 'check-filled',
+    button_title: 'Proceed to link address',
+  },
+];
+
+const NON_KYC_DATA = [
+  {
+    id: 1,
+    title: 'Enter personal details',
+    icon: 'user-id',
+    activeIcon: 'check-filled',
+    button_title: 'Proceed to add personal details',
+  },
+  {
+    id: 2,
+    title: 'Verify & link your bank',
+    icon: 'bank',
+    activeIcon: 'check-filled',
+    button_title: 'Proceed to link bank',
+  },
+  {
+    id: 3,
+    title: 'Link nominee',
+    icon: 'user-fav',
+    activeIcon: 'check-filled',
+    button_title: 'Proceed to link nominee',
+  },
+  {
+    id: 4,
+    title: 'Link address with aadhaar',
+    icon: 'document',
+    activeIcon: 'check-filled',
+    button_title: 'Proceed to add address',
+  },
+  {
+    id: 5,
+    title: 'E-sign document',
+    icon: 'document',
+    activeIcon: 'check-filled',
+    button_title: 'Proceed to e-sign',
+  },
+];
+
+// Define the parameter types for each screen in the stack
+type RootStackParamList = {
+  'add-personal-details': undefined;
+  'add-bank': undefined;
+  'add-nominee': undefined;
+  'add-address': undefined;
+};
+
+type NavigationType = StackNavigationProp<RootStackParamList>;
+
 const ResumeKycModal: React.FC<ResumeKycModalProps> = (props: ResumeKycModalProps) => {
-  // useState variable
-  // const [visible, setVisible] = useState<boolean>(props.show);
-  const [step, setStep] = useState<number>(3);
+  // useNavigation variable
+  const navigation = useNavigation<NavigationType>();
+
+  // useSelector variable
+  const SIGNUP_PROGRESS_DATA = useSelector((state: any) => state.Reducer.SIGNUP_PROGRESS_DATA);
+
+  const isFocused = useIsFocused();
+
+  const backTimeout = useRef(null);
+
+  const [stepData, setStepData] = useState<any>([]);
+  const [step, setStep] = useState<number>(0);
+  const [isKycUser, setIsKycUser] = useState<boolean>(false);
+  const [isNri, setIsNri] = useState<boolean>(false);
+
+  useEffect(() => {
+    if (isFocused == true) {
+      _getKycData();
+    }
+  }, [isFocused]);
 
   useEffect(() => {
     if (props.step) {
@@ -32,6 +133,60 @@ const ResumeKycModal: React.FC<ResumeKycModalProps> = (props: ResumeKycModalProp
 
   const _handleClose = () => {
     props.onClose();
+  };
+
+  // updating data
+  async function _getKycData() {
+    const response = await _getKYCStatus();
+    console.log(response);
+    // setUpdate(new Date());
+  }
+
+  useEffect(() => {
+    console.log('SIGNUP_PROGRESS_DATA ==>', SIGNUP_PROGRESS_DATA);
+    setStep(SIGNUP_PROGRESS_DATA.current_step);
+    setIsKycUser(SIGNUP_PROGRESS_DATA.kyc_user);
+    setIsNri(SIGNUP_PROGRESS_DATA.kyc_data?.is_nri);
+  }, [SIGNUP_PROGRESS_DATA, isFocused]);
+
+  useEffect(() => {
+    if (isKycUser == true || isNri == true) {
+      setStepData(KYC_DATA);
+    } else {
+      setStepData(NON_KYC_DATA);
+    }
+  }, [isKycUser, isNri]);
+
+  // back button press
+  useEffect(() => {
+    const backHandler = BackHandler.addEventListener('hardwareBackPress', _handleBack);
+    return () => backHandler.remove();
+  }, []);
+
+  // Function - handle back
+  const _handleBack = () => {
+    if (backTimeout.current) {
+      clearTimeout(backTimeout.current);
+    }
+
+    backTimeout.current = setTimeout(() => {
+      _handleClose();
+      backTimeout.current = null;
+    }, 1000);
+    return true;
+  };
+
+  const _handleEdit = (id: number) => {
+    _handleClose();
+    if (id == 1) {
+      navigation.navigate('add-personal-details');
+    } else if (id == 2) {
+      navigation.navigate('add-bank');
+    } else if (id == 3) {
+      navigation.navigate('add-nominee');
+    } else if (id == 4) {
+      console.log('edit address');
+    }
   };
 
   return (
@@ -82,166 +237,55 @@ const ResumeKycModal: React.FC<ResumeKycModalProps> = (props: ResumeKycModalProp
             Get a personalised experience and easy setup across growthvine app.
           </Text>
           <View>
-            <View style={[Styles.marginBottom16]}>
-              <Text
-                style={[
-                  Styles.poppinsRegular,
-                  Styles.fontSize10,
-                  Styles.lineHeight14,
-                  step > 1 ? Styles.colorSuccessGreen : Styles.colorLavender,
-                ]}
-              >
-                Step 1
-              </Text>
-              <View style={[Styles.rowSpace, Styles.alignItemsFlexEnd]}>
-                <View style={[Styles.marginTop8, Styles.rowCenter]}>
-                  <Icon
-                    name={step > 1 ? 'check-filled' : 'user-id'}
-                    size={scaleWidth(24)}
-                    color={step > 1 ? COLORS.SUCCESS_GREEN : COLORS.PURE_BLACK}
-                    style={[Styles.marginRight12]}
-                  />
+            {stepData?.map((item: any, index: number) => {
+              return (
+                <View
+                  key={item.id?.toString() || index?.toString()}
+                  style={[Styles.marginBottom16]}
+                >
                   <Text
                     style={[
-                      Styles.poppinsMedium,
-                      Styles.fontSize16,
-                      Styles.lineHeight22,
-                      Styles.colorBlack,
+                      Styles.poppinsRegular,
+                      Styles.fontSize10,
+                      Styles.lineHeight14,
+                      step > index ? Styles.colorSuccessGreen : Styles.colorLavender,
                     ]}
                   >
-                    Enter personal details
+                    Step {item?.id}
                   </Text>
+                  <View style={[Styles.rowSpace, Styles.alignItemsFlexEnd]}>
+                    <View style={[Styles.marginTop8, Styles.rowCenter]}>
+                      <Icon
+                        name={step > index ? item?.activeIcon : item?.icon}
+                        size={scaleWidth(24)}
+                        color={step > index ? COLORS.SUCCESS_GREEN : COLORS.PURE_BLACK}
+                        style={[Styles.marginRight12]}
+                      />
+                      <Text
+                        style={[
+                          Styles.poppinsMedium,
+                          Styles.fontSize16,
+                          Styles.lineHeight22,
+                          Styles.colorBlack,
+                        ]}
+                      >
+                        {item?.title}
+                      </Text>
+                    </View>
+                  </View>
                 </View>
-              </View>
-            </View>
-            <View style={[Styles.marginBottom16]}>
-              <Text
-                style={[
-                  Styles.poppinsRegular,
-                  Styles.fontSize10,
-                  Styles.lineHeight14,
-                  step > 2 ? Styles.colorSuccessGreen : Styles.colorLavender,
-                ]}
-              >
-                Step 2
-              </Text>
-              <View style={[Styles.rowSpace, Styles.alignItemsFlexEnd]}>
-                <View style={[Styles.marginTop8, Styles.rowCenter]}>
-                  <Icon
-                    name={step > 2 ? 'check-filled' : 'bank'}
-                    size={scaleWidth(24)}
-                    color={step > 2 ? COLORS.SUCCESS_GREEN : COLORS.PURE_BLACK}
-                    style={[Styles.marginRight12]}
-                  />
-                  <Text
-                    style={[
-                      Styles.poppinsMedium,
-                      Styles.fontSize16,
-                      Styles.lineHeight22,
-                      Styles.colorBlack,
-                    ]}
-                  >
-                    Verify & link your bank
-                  </Text>
-                </View>
-              </View>
-            </View>
-            <View style={[Styles.marginBottom16]}>
-              <Text
-                style={[
-                  Styles.poppinsRegular,
-                  Styles.fontSize10,
-                  Styles.lineHeight14,
-                  step > 3 ? Styles.colorSuccessGreen : Styles.colorLavender,
-                ]}
-              >
-                Step 3
-              </Text>
-              <View style={[Styles.rowSpace, Styles.alignItemsFlexEnd]}>
-                <View style={[Styles.marginTop8, Styles.rowCenter]}>
-                  <Icon
-                    name={step > 3 ? 'check-filled' : 'user-fav'}
-                    size={scaleWidth(24)}
-                    color={step > 3 ? COLORS.SUCCESS_GREEN : COLORS.PURE_BLACK}
-                    style={[Styles.marginRight12]}
-                  />
-                  <Text
-                    style={[
-                      Styles.poppinsMedium,
-                      Styles.fontSize16,
-                      Styles.lineHeight22,
-                      Styles.colorBlack,
-                    ]}
-                  >
-                    Link nominee
-                  </Text>
-                </View>
-              </View>
-            </View>
-            <View style={[Styles.marginBottom16]}>
-              <Text
-                style={[
-                  Styles.poppinsRegular,
-                  Styles.fontSize10,
-                  Styles.lineHeight14,
-                  step > 4 ? Styles.colorSuccessGreen : Styles.colorLavender,
-                ]}
-              >
-                Step 4
-              </Text>
-              <View style={[Styles.rowSpace, Styles.alignItemsFlexEnd]}>
-                <View style={[Styles.marginTop8, Styles.rowCenter]}>
-                  <Icon
-                    name={step > 4 ? 'check-filled' : 'document'}
-                    size={scaleWidth(24)}
-                    color={step > 3 ? COLORS.SUCCESS_GREEN : COLORS.PURE_BLACK}
-                    style={[Styles.marginRight12]}
-                  />
-                  <Text
-                    style={[
-                      Styles.poppinsMedium,
-                      Styles.fontSize16,
-                      Styles.lineHeight22,
-                      Styles.colorBlack,
-                    ]}
-                  >
-                    Link address with aadhaar
-                  </Text>
-                </View>
-              </View>
-            </View>
-            <View style={[Styles.marginBottom16]}>
-              <Text
-                style={[
-                  Styles.poppinsRegular,
-                  Styles.fontSize10,
-                  Styles.lineHeight14,
-                  step > 5 ? Styles.colorSuccessGreen : Styles.colorLavender,
-                ]}
-              >
-                Step 5
-              </Text>
-              <View style={[Styles.rowSpace, Styles.alignItemsFlexEnd]}>
-                <View style={[Styles.marginTop8, Styles.rowCenter]}>
-                  <Icon
-                    name={step > 5 ? 'check-filled' : 'document'}
-                    size={scaleWidth(24)}
-                    color={step > 3 ? COLORS.SUCCESS_GREEN : COLORS.PURE_BLACK}
-                    style={[Styles.marginRight12]}
-                  />
-                  <Text
-                    style={[
-                      Styles.poppinsMedium,
-                      Styles.fontSize16,
-                      Styles.lineHeight22,
-                      Styles.colorBlack,
-                    ]}
-                  >
-                    E-sign document
-                  </Text>
-                </View>
-              </View>
-            </View>
+              );
+            })}
+          </View>
+          <View style={[Styles.marginTop8]}>
+            <PrimaryButton
+              type={1}
+              loading={false}
+              isDisabled={false}
+              card={false}
+              label={stepData?.[step]?.button_title}
+              onPress={() => _handleEdit(step + 1)}
+            />
           </View>
         </View>
       </View>

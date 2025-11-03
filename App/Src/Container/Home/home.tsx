@@ -6,6 +6,7 @@
  */
 
 import React, { useEffect, useState } from 'react';
+import { useSelector } from 'react-redux';
 import { View, Text, Image, ScrollView, TouchableOpacity, FlatList, StatusBar } from 'react-native';
 import {
   useNavigation,
@@ -225,6 +226,8 @@ const Home: React.FC = () => {
 
   const isFocused = useIsFocused();
 
+  const SIGNUP_PROGRESS_DATA = useSelector((state: any) => state.Reducer.SIGNUP_PROGRESS_DATA);
+
   const [homeData, setHomeData] = useState<any>({});
   const [goalData, setGoalData] = useState<any>([]);
   const [fundData, setFundData] = useState<any>([]);
@@ -334,10 +337,11 @@ const Home: React.FC = () => {
   };
   // Function - handle import/kyc status
   const _handleKycStatus = () => {
-    if (homeData?.customer_data?.kyc_status_id == 0) {
-      navigation.navigate('complete-kyc');
+    if (SIGNUP_PROGRESS_DATA?.current_step > 0) {
+      navigation.navigate('kyc-summary');
+      // setShowKycModal(true);
     } else {
-      setShowKycModal(true);
+      navigation.navigate('complete-kyc');
     }
   };
 
@@ -757,7 +761,7 @@ const Home: React.FC = () => {
       {showKycModal && (
         <ResumeKycModal
           show={showKycModal}
-          step={homeData?.customer_data?.kyc_status_id}
+          step={SIGNUP_PROGRESS_DATA?.current_step}
           onClose={() => setShowKycModal(false)}
         />
       )}
