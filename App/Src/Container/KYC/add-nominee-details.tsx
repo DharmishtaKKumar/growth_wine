@@ -5,11 +5,11 @@
  * Version : v1.1
  */
 import React, { useEffect, useRef, useState } from 'react';
-// import { useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
 import { View, Text, ScrollView, TouchableOpacity, BackHandler, Keyboard } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StackNavigationProp } from '@react-navigation/stack';
-import { useNavigation } from '@react-navigation/native';
+import { useIsFocused, useNavigation } from '@react-navigation/native';
 
 // manual import
 import { COLORS, Styles } from '../../../Theme';
@@ -19,312 +19,15 @@ import { scaleWidth } from '../../../Helper/responsive';
 import { TextInput } from 'react-native';
 import { CustomDatePicker, CustomDropDown, CustomTextInput } from '../../Component/FormElements';
 import { DropDownModal } from '../../Component/Modal';
+import { Service } from '../../../Service';
+import Toast from 'react-native-toast-message';
 
 // Define the parameter types for each screen in the stack
 type RootStackParamList = {
-  'kyc-summary': { step: number };
+  'kyc-summary': undefined;
 };
 
 type NavigationType = StackNavigationProp<RootStackParamList>;
-
-const NOMINEE_RELATION = [
-  {
-    id: 1,
-    name: 'Wife',
-  },
-  {
-    id: 2,
-    name: 'Husband',
-  },
-  {
-    id: 3,
-    name: 'Son',
-  },
-  {
-    id: 4,
-    name: 'Daughter',
-  },
-  {
-    id: 5,
-    name: 'Father',
-  },
-  {
-    id: 6,
-    name: 'Mother',
-  },
-  {
-    id: 7,
-    name: 'Brother',
-  },
-  {
-    id: 8,
-    name: 'Sister',
-  },
-];
-
-const ID_PROOF = [
-  {
-    id: 1,
-    name: 'Aadhaar Card',
-  },
-  {
-    id: 2,
-    name: 'PAN Card',
-  },
-  {
-    id: 3,
-    name: 'Passport',
-  },
-  {
-    id: 4,
-    name: 'Voter ID',
-  },
-  {
-    id: 5,
-    name: 'Driving License',
-  },
-];
-
-const COUNTRIES = [
-  {
-    id: 1,
-    name: 'United States',
-  },
-  {
-    id: 2,
-    name: 'United Kingdom',
-  },
-  {
-    id: 3,
-    name: 'India',
-  },
-  {
-    id: 4,
-    name: 'Germany',
-  },
-  {
-    id: 5,
-    name: 'France',
-  },
-  {
-    id: 6,
-    name: 'Canada',
-  },
-  {
-    id: 7,
-    name: 'Australia',
-  },
-  {
-    id: 8,
-    name: 'China',
-  },
-  {
-    id: 9,
-    name: 'Japan',
-  },
-  {
-    id: 10,
-    name: 'Brazil',
-  },
-];
-
-const STATES = [
-  {
-    id: 1,
-    name: 'Andhra Pradesh',
-  },
-  {
-    id: 2,
-    name: 'Arunachal Pradesh',
-  },
-  {
-    id: 3,
-    name: 'Assam',
-  },
-  {
-    id: 4,
-    name: 'Bihar',
-  },
-  {
-    id: 5,
-    name: 'Chhattisgarh',
-  },
-  {
-    id: 6,
-    name: 'Goa',
-  },
-  {
-    id: 7,
-    name: 'Gujarat',
-  },
-  {
-    id: 8,
-    name: 'Haryana',
-  },
-  {
-    id: 9,
-    name: 'Himachal Pradesh',
-  },
-  {
-    id: 10,
-    name: 'Jharkhand',
-  },
-  {
-    id: 11,
-    name: 'Karnataka',
-  },
-  {
-    id: 12,
-    name: 'Kerala',
-  },
-  {
-    id: 13,
-    name: 'Madhya Pradesh',
-  },
-  {
-    id: 14,
-    name: 'Maharashtra',
-  },
-  {
-    id: 15,
-    name: 'Manipur',
-  },
-  {
-    id: 16,
-    name: 'Meghalaya',
-  },
-  {
-    id: 17,
-    name: 'Mizoram',
-  },
-  {
-    id: 18,
-    name: 'Nagaland',
-  },
-  {
-    id: 19,
-    name: 'Odisha',
-  },
-  {
-    id: 20,
-    name: 'Punjab',
-  },
-  {
-    id: 21,
-    name: 'Rajasthan',
-  },
-  {
-    id: 22,
-    name: 'Sikkim',
-  },
-  {
-    id: 23,
-    name: 'Tamil Nadu',
-  },
-  {
-    id: 24,
-    name: 'Telangana',
-  },
-  {
-    id: 25,
-    name: 'Tripura',
-  },
-  {
-    id: 26,
-    name: 'Uttar Pradesh',
-  },
-  {
-    id: 27,
-    name: 'Uttarakhand',
-  },
-  {
-    id: 28,
-    name: 'West Bengal',
-  },
-];
-
-const CITIES = [
-  {
-    id: 1,
-    name: 'Bengaluru',
-  },
-  {
-    id: 2,
-    name: 'Mysuru',
-  },
-  {
-    id: 3,
-    name: 'Mangaluru',
-  },
-  {
-    id: 4,
-    name: 'Hubballi',
-  },
-  {
-    id: 5,
-    name: 'Dharwad',
-  },
-  {
-    id: 6,
-    name: 'Belagavi',
-  },
-  {
-    id: 7,
-    name: 'Ballari',
-  },
-  {
-    id: 8,
-    name: 'Tumakuru',
-  },
-  {
-    id: 9,
-    name: 'Shivamogga',
-  },
-  {
-    id: 10,
-    name: 'Davangere',
-  },
-  {
-    id: 11,
-    name: 'Hassan',
-  },
-  {
-    id: 12,
-    name: 'Bagalkot',
-  },
-  {
-    id: 13,
-    name: 'Bidar',
-  },
-  {
-    id: 14,
-    name: 'Chikkamagaluru',
-  },
-  {
-    id: 15,
-    name: 'Raichur',
-  },
-  {
-    id: 16,
-    name: 'Gadag',
-  },
-  {
-    id: 17,
-    name: 'Kolar',
-  },
-  {
-    id: 18,
-    name: 'Vijayapura',
-  },
-  {
-    id: 19,
-    name: 'Karwar',
-  },
-  {
-    id: 20,
-    name: 'Chitradurga',
-  },
-];
 
 // const EMPTY_NOMINEE = [
 //   {
@@ -382,8 +85,10 @@ const AddNomineeDetails: React.FC = () => {
   // useNavigation variable
   const navigation = useNavigation<NavigationType>();
 
+  const isFocused = useIsFocused();
+
   // useSelector variable
-  // const GENERAL_DATA = useSelector((state: any) => state.Reducer.GENERAL_DATA);
+  const GENERAL_DATA = useSelector((state: any) => state.Reducer.GENERAL_DATA);
 
   // useRef variables
   const nomineeNameRef = useRef<TextInput>(null);
@@ -399,6 +104,9 @@ const AddNomineeDetails: React.FC = () => {
   // useState variables
   const [step, setStep] = useState<number>(1);
   const [nomineeData, setNomineeData] = useState<any>([]);
+  const [apiLoading, setApiLoading] = useState<boolean>(false);
+  const [states, setStates] = useState<any>([]);
+  const [cities, setCities] = useState<any>([]);
 
   // nominee
   const [nomineeName, setNomineeName] = useState<string>('');
@@ -419,10 +127,10 @@ const AddNomineeDetails: React.FC = () => {
   const [nomineeIdentityNumber, setNomineeIdentityNumber] = useState<string | null>(null);
   const [nomineeIdentityNumberError, setNomineeIdentityNumberError] = useState<string>('');
 
-  const [showNomineeDocumentModal, setShowNomineeDocumentModal] = useState<boolean>(false);
-  const [nomineeDocumentId, setNomineeDocumentId] = useState<number | null>(null);
-  const [nomineeDocument, setNomineeDocument] = useState<string | null>(null);
-  const [nomineeDocumentError, setNomineeDocumentError] = useState<string>('');
+  const [showNomineeIdProofModal, setNomineeIdProofModal] = useState<boolean>(false);
+  const [nomineeIdProofId, setNomineeIdProofId] = useState<number | null>(null);
+  const [nomineeIdProof, setNomineeIdProof] = useState<string | null>(null);
+  const [nomineeProofIdError, setNomineeProofIdError] = useState<string>('');
 
   const [nomineePhone, setNomineePhone] = useState<string | null>(null);
   const [NomineePhoneError, setNomineePhoneError] = useState<string>('');
@@ -461,6 +169,10 @@ const AddNomineeDetails: React.FC = () => {
     return () => backHandler.remove();
   }, [step]);
 
+  useEffect(() => {
+    _getStates();
+  }, [isFocused]);
+
   // reset errors
   useEffect(() => {
     setNomineeNameError('');
@@ -483,8 +195,8 @@ const AddNomineeDetails: React.FC = () => {
   }, [nomineeIdentityNumber]);
 
   useEffect(() => {
-    setNomineeDocumentError('');
-  }, [nomineeDocument]);
+    setNomineeProofIdError('');
+  }, [nomineeIdProof]);
 
   useEffect(() => {
     setNomineePhoneError('');
@@ -522,18 +234,17 @@ const AddNomineeDetails: React.FC = () => {
   const _updateNomineeData = () => {
     const data = {
       nominee_id: null,
-      name: nomineeName,
-      relation_id: relationId,
+      nominee_name: nomineeName,
+      nominee_relation: relationId,
       relation: relation,
-      dob: dob,
+      nominee_dob: dob,
       dob_str: null,
-      allocation: Number(allocation),
-      identity_proof_type: nomineeDocumentId,
-      identity_proof_type_text: nomineeDocument,
+      allocation: allocation,
+      identity_proof_type: nomineeIdProofId,
+      identity_proof_type_text: nomineeIdProof,
       identity_proof_number: nomineeIdentityNumber,
-      same_as_your_address: sameNomineeAddress,
       nominee_address: {
-        address_line1: nomineeAddressLineOne,
+        address_line_1: nomineeAddressLineOne,
         state_id: nomineeStateId,
         state_name: nomineeState,
         city_id: nomineeCityId,
@@ -544,7 +255,30 @@ const AddNomineeDetails: React.FC = () => {
       },
       contact_detail: {
         email: nomineeEmail,
+        country_code: 'IN',
         phone_number: nomineePhone,
+      },
+      guardian_name: null,
+      guardian_dob: null,
+      guardian_relationship_id: null,
+      guardian_relationship: null,
+      guardian_id_proof_type: null,
+      guardian_id_proof_type_text: null,
+      guardian_id_proof_number: null,
+      guardian_contact_detail: {
+        email: null,
+        country_code: null,
+        phone_number: null,
+      },
+      guardian_address: {
+        address_line_1: null,
+        state_id: null,
+        state_name: null,
+        city_id: null,
+        city: null,
+        pincode: null,
+        country_id: null,
+        country: null,
       },
     };
     setNomineeData([data]);
@@ -563,7 +297,9 @@ const AddNomineeDetails: React.FC = () => {
         setStep(new_step);
         console.log('nominee data::', nomineeData);
       } else {
-        navigation.replace('kyc-summary', { step: 4 });
+        // navigation.replace('kyc-summary');
+        setApiLoading(true);
+        _addNominee();
       }
     }
   };
@@ -594,7 +330,7 @@ const AddNomineeDetails: React.FC = () => {
     if (id == 1) {
       setShowRelationModal(true);
     } else if (id == 2) {
-      setShowNomineeDocumentModal(true);
+      setNomineeIdProofModal(true);
     } else if (id == 3) {
       setShowNomineeCountryModal(true);
     } else if (id == 4) {
@@ -609,7 +345,7 @@ const AddNomineeDetails: React.FC = () => {
     if (id == 1) {
       setShowRelationModal(false);
     } else if (id == 2) {
-      setShowNomineeDocumentModal(false);
+      setNomineeIdProofModal(false);
     } else if (id == 3) {
       setShowNomineeCountryModal(false);
     } else if (id == 4) {
@@ -622,24 +358,25 @@ const AddNomineeDetails: React.FC = () => {
   // Function - handle select item
   const _handleSelectItem = (item: any, id: number) => {
     if (id == 1) {
-      setRelation(item.name);
-      setRelationId(item.id);
+      setRelation(item?.display_name);
+      setRelationId(item?.id);
       setShowRelationModal(false);
     } else if (id == 2) {
-      setNomineeDocument(item.name);
-      setNomineeDocumentId(item.id);
-      setShowNomineeDocumentModal(false);
+      setNomineeIdProof(item?.display_name);
+      setNomineeIdProofId(item?.id);
+      setNomineeIdProofModal(false);
     } else if (id == 3) {
-      setNomineeCountry(item.name);
-      setNomineeCountryId(item.id);
+      setNomineeCountry(item?.display_name);
+      setNomineeCountryId(item?.id);
       setShowNomineeCountryModal(false);
     } else if (id == 4) {
-      setNomineeState(item.name);
-      setNomineeStateId(item.id);
+      setNomineeState(item?.display_name);
+      setNomineeStateId(item?.id);
       setShowNomineeStateModal(false);
+      _getCities(item?.id);
     } else if (id == 5) {
-      setNomineeCity(item.name);
-      setNomineeCityId(item.id);
+      setNomineeCity(item?.display_name);
+      setNomineeCityId(item?.id);
       setShowNomineeCityModal(false);
     }
   };
@@ -677,8 +414,8 @@ const AddNomineeDetails: React.FC = () => {
       } else if (/[^A-Za-z0-9]/.test(nomineeIdentityNumber)) {
         setNomineeIdentityNumberError('ID number should not contain spaces or special characters.');
         return false;
-      } else if (nomineeDocument == null || nomineeDocument.length == 0) {
-        setNomineeDocumentError('Please add nominee ID proof.');
+      } else if (nomineeIdProof == null || nomineeIdProof.length == 0) {
+        setNomineeProofIdError('Please add nominee ID proof.');
         return false;
       } else if (nomineePhone == null || nomineePhone.length == 0) {
         setNomineePhoneError('Please enter nominee contact number.');
@@ -713,6 +450,67 @@ const AddNomineeDetails: React.FC = () => {
     }
     return true;
   };
+
+  // API - Function
+  async function _getStates() {
+    const get = true;
+    const api = 'general/states';
+    const token = null;
+    const params = null;
+    try {
+      const response = await Service(get, api, params, token);
+      console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
+
+      if (response.status_code == 200) {
+        setStates(response?.data);
+      }
+    } catch (err) {
+      console.log('Something went wrong', err);
+    }
+  }
+
+  async function _getCities(id: number) {
+    const get = false;
+    const api = 'general/cities';
+    const token = null;
+    const params = {
+      state_id: id,
+    };
+    try {
+      const response = await Service(get, api, params, token);
+      console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
+      if (response.status_code == 200) {
+        setCities(response?.data);
+      }
+    } catch (err) {
+      console.log('Something went wrong', err);
+    }
+  }
+
+  // API Function - add nominee
+  async function _addNominee() {
+    const get = false;
+    const api = 'kyc/add-nominee';
+    const token = null;
+    const params = {
+      is_nominee_available: true,
+      nominations_info_visibility: 357,
+      nominee: nomineeData,
+    };
+    try {
+      const response = await Service(get, api, params, token);
+      console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
+      if (response.status_code == 200) {
+        navigation.replace('kyc-summary');
+      } else {
+        Toast.show({ type: 'failure', text1: response.message });
+      }
+      setApiLoading(false);
+    } catch (err) {
+      console.log('Something went wrong.', err);
+      setApiLoading(false);
+    }
+  }
 
   return (
     <SafeAreaView style={[Styles.flexGrowOne]} edges={[]}>
@@ -877,8 +675,8 @@ const AddNomineeDetails: React.FC = () => {
                     isMandatory={true}
                     loader={false}
                     isDisabled={false}
-                    data={nomineeDocument}
-                    error={nomineeDocumentError}
+                    data={nomineeIdProof}
+                    error={nomineeProofIdError}
                     onPress={() => _handleDropDown(2)}
                   />
                 </View>
@@ -1108,8 +906,8 @@ const AddNomineeDetails: React.FC = () => {
           <View>
             <PrimaryButton
               type={1}
-              loading={false}
-              isDisabled={false}
+              loading={apiLoading}
+              isDisabled={apiLoading}
               card={false}
               label="Next"
               onPress={_handleNext}
@@ -1123,7 +921,7 @@ const AddNomineeDetails: React.FC = () => {
           show={showRelationModal}
           id={1}
           label="Please select nominee relation"
-          data={NOMINEE_RELATION}
+          data={GENERAL_DATA?.general_data?.nominee_relation}
           type={1}
           selectedId={relationId}
           searchInput={false}
@@ -1134,14 +932,14 @@ const AddNomineeDetails: React.FC = () => {
       )}
 
       {/* nominee id proof */}
-      {showNomineeDocumentModal == true && (
+      {showNomineeIdProofModal == true && (
         <DropDownModal
-          show={showNomineeDocumentModal}
+          show={showNomineeIdProofModal}
           id={1}
           label="Please select ID proof"
-          data={ID_PROOF}
+          data={GENERAL_DATA?.general_data?.nominee_identity_proof}
           type={1}
-          selectedId={nomineeDocumentId}
+          selectedId={nomineeIdProofId}
           searchInput={false}
           loader={false}
           onSelection={(item: any) => _handleSelectItem(item, 2)}
@@ -1155,7 +953,7 @@ const AddNomineeDetails: React.FC = () => {
           show={showNomineeCountryModal}
           id={1}
           label="Please select country"
-          data={COUNTRIES}
+          data={GENERAL_DATA?.country_data}
           type={1}
           selectedId={nomineeCountryId}
           searchInput={false}
@@ -1171,7 +969,7 @@ const AddNomineeDetails: React.FC = () => {
           show={showNomineeStateModal}
           id={1}
           label="Please select state"
-          data={STATES}
+          data={states}
           type={1}
           selectedId={nomineeStateId}
           searchInput={false}
@@ -1187,7 +985,7 @@ const AddNomineeDetails: React.FC = () => {
           show={showNomineeCityModal}
           id={1}
           label="Please select city"
-          data={CITIES}
+          data={cities}
           type={1}
           selectedId={nomineeCityId}
           searchInput={false}

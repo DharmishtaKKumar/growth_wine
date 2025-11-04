@@ -79,35 +79,35 @@ const AddPersonalDetails: React.FC = () => {
   const [referenceNumberError, setReferenceNumberError] = useState<string>('');
   const [birthCountryModal, setBirthCountryModal] = useState<boolean>(false);
   const [birthCountryId, setBirthCountryId] = useState<number | null>(null);
-  const [birthCountry, setBirthCountry] = useState<string>('');
+  const [birthCountry, setBirthCountry] = useState<string | null>(null);
   const [birthCountryError, setBirthCountryError] = useState<string>('');
   const [politicallyExposed, setPoliticallyExposed] = useState<number | null>(null);
   const [politicallyExposedError, setPoliticallyExposedError] = useState<string>('');
   const [incomeSourceModal, setIncomeSourceModal] = useState<boolean>(false);
   const [selectedIncomeSourceId, setSelectedIncomeSourceId] = useState<number | null>(null);
-  const [selectedIncomeSource, setSelectedIncomeSource] = useState<string>('');
+  const [selectedIncomeSource, setSelectedIncomeSource] = useState<string | null>(null);
   const [selectedIncomeSourceError, setSelectedIncomeSourceError] = useState<string>('');
   const [annualIncome, setAnnualIncome] = useState<number | null>(null);
   const [annualIncomeError, setAnnualIncomeError] = useState<string>('');
-  const [occupation, setOccupation] = useState<string>('');
+  const [occupation, setOccupation] = useState<string | null>(null);
   const [occupationId, setOccupationId] = useState<number | null>(null);
   const [occupationError, setOccupationError] = useState<string>('');
   const [occupationModal, setOccupationModal] = useState<boolean>(false);
   const [fatherName, setFatherName] = useState<string | null>(null);
   const [fatherNameError, setFatherNameError] = useState<string>('');
-  const [panImage, setPanImage] = useState<string>('');
+  const [panImage, setPanImage] = useState<string | null>(null);
   const [panImageError, setPanImageError] = useState<string>('');
-  const [userImage, setUserImage] = useState<string>('');
+  const [userImage, setUserImage] = useState<string | null>(null);
   const [userImageError, setUserImageError] = useState<string>('');
-  const [signatureImage, setSignatureImage] = useState<string>('');
+  const [signatureImage, setSignatureImage] = useState<string | null>(null);
   const [signatureImageError, setSignatureImageError] = useState<string>('');
-  const [passportImage, setPassportImage] = useState<string>('');
+  const [passportImage, setPassportImage] = useState<string | null>(null);
   const [passportImageError, setPassportImageError] = useState<string>('');
   const [addressProofModal, setAddressProofModal] = useState<boolean>(false);
   const [addressProofId, setAddressProofId] = useState<number | null>(null);
-  const [addressProof, setAddressProof] = useState<string>('');
+  const [addressProof, setAddressProof] = useState<string | null>(null);
   const [addressProofError, setAddressProofError] = useState<string>('');
-  const [addressProofImage, setAddressProofImage] = useState<string>('');
+  const [addressProofImage, setAddressProofImage] = useState<string | null>(null);
   const [addressProofImageError, setAddressProofImageError] = useState<string>('');
   const [apiLoading, setApiLoading] = useState<boolean>(false);
   const [focusId, setFocusId] = useState<string>('');
@@ -310,15 +310,15 @@ const AddPersonalDetails: React.FC = () => {
     } else if (isIndianTaxPayer === null) {
       setTaxPayingResidentError('Please confirm whether you are an Indian tax payer.');
       return false;
-    } else if (isIndianCitizen == 2 && isIndianTaxPayer == 2 && taxPayingCountryId == null) {
+    } else if (isIndianCitizen == 1 && isIndianTaxPayer == 1 && taxPayingCountryId == null) {
       setTaxPayingCountryIdError('Please select your country of residence');
       return false;
-    } else if (isIndianCitizen == 2 && isIndianTaxPayer == 2 && referenceProofId == null) {
+    } else if (isIndianCitizen == 1 && isIndianTaxPayer == 1 && referenceProofId == null) {
       setReferenceProofError('Please select a proof id');
       return false;
     } else if (
-      isIndianCitizen == 2 &&
-      isIndianTaxPayer == 2 &&
+      isIndianCitizen == 1 &&
+      isIndianTaxPayer == 1 &&
       (referenceNumber == '' || referenceNumber == null)
     ) {
       setReferenceNumberError('Please enter the tax reference number');
@@ -489,7 +489,7 @@ const AddPersonalDetails: React.FC = () => {
       is_indian_citizen: isIndianCitizen == 1 ? true : false,
       citizenship_country_id: citizenship,
       citizenship_country: citizenshipId,
-      is_tax_payer_other_country: isIndianTaxPayer == 1 ? true : false,
+      is_indian_tax_payer: isIndianTaxPayer == 2 ? true : false,
       tax_country_id: taxPayingCountryId,
       tax_paying_country: taxPayingCountry,
       reference_proof_id: referenceProofId,
@@ -504,6 +504,9 @@ const AddPersonalDetails: React.FC = () => {
       pan_document: panImage,
       photo_document: userImage,
       signature_document: signatureImage,
+      passport_url: passportImage,
+      address_proof_url: addressProofImage,
+      address_proof_id: addressProofId,
     };
     try {
       const response = await Service(get, api, params, token);

@@ -8,7 +8,7 @@ import React, { useEffect, useState } from 'react';
 import { View, ScrollView, Keyboard } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StackNavigationProp } from '@react-navigation/stack';
-import { RouteProp, useNavigation } from '@react-navigation/native';
+import { RouteProp, useIsFocused, useNavigation } from '@react-navigation/native';
 
 // manual import
 import { Styles } from '../../../Theme';
@@ -178,6 +178,8 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
   // useNavigation variable
   const navigation = useNavigation<NavigationType>();
 
+  const isFocused = useIsFocused();
+
   // useSelector variable
   const GENERAL_DATA = useSelector((state: any) => state.Reducer.GENERAL_DATA);
 
@@ -212,7 +214,7 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
         setNomineeData([...nomineeData]);
       }
     }
-  }, [props.route.params?.nomineeData, GENERAL_DATA]);
+  }, [props.route.params?.nomineeData, GENERAL_DATA, isFocused]);
 
   // Function - validating nominee input details
   const _validateNomineeData = () => {

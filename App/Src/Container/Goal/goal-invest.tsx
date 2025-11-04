@@ -194,7 +194,7 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
   const [stepUpAmount, setStepUpAmount] = useState<number>(0);
   const [stepUpAmountError, setStepUpAmountError] = useState<string>('');
   const [sipDateModal, setSipDateModal] = useState<boolean>(false);
-  const [sipDay, setSipDay] = useState<number | null>(null);
+  const [sipDay, setSipDay] = useState<string | null>(null);
   const [suffixes, setSuffixes] = useState<string>('');
   const [selectedBasket, setSelectedBasket] = useState<any>(props.route.params?.selected_basket);
   const [showOtpModal, setShowOtpModal] = useState<boolean>(false);
@@ -227,7 +227,6 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
   useEffect(() => {
     setGoalData(props.route.params?.goal_detail);
     setSelectedBasket(props.route.params?.selected_basket);
-    _setSuffixesDate();
   }, [props.route.params?.goal_detail, props.route.params?.selected_basket]);
 
   useEffect(() => {
@@ -239,11 +238,9 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
     const today = moment().format('DD-MM-YYYY'); // or 'YYYY-MM-DD' or 'dddd, MMMM Do YYYY'
     console.log('today:', today);
     const day_only = moment().format('DD');
-    if (day_only > 30) {
-      setSipDay('1');
-    } else {
-      setSipDay(day_only);
-    }
+    console.log('day_only', day_only);
+    setSipDay(day_only);
+    _setSuffixesDate(day_only);
   }, []);
 
   useEffect(() => {
@@ -259,12 +256,13 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
   }, [stepUpAmount]);
 
   // function to set the suffixes after the date
-  const _setSuffixesDate = () => {
-    if (sipDay == 1 || sipDay == 21 || sipDay == 31) {
+  const _setSuffixesDate = (date: string) => {
+    console.log('entered sip day:::', sipDay);
+    if (date == '1' || date == '21' || date == '31') {
       setSuffixes('st');
-    } else if (sipDay == 2 || sipDay == 22) {
+    } else if (date == '2' || date == '22') {
       setSuffixes('nd');
-    } else if (sipDay == 3 || sipDay == 23) {
+    } else if (date == '3' || date == '23') {
       setSuffixes('rd');
     } else {
       setSuffixes('th');
@@ -385,6 +383,7 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
   const _handleCalendarDate = (date: any) => {
     setSipDay(date);
     setSipDateModal(false);
+    _setSuffixesDate(date);
   };
 
   //Function to handle the upside-down arrow

@@ -67,6 +67,7 @@ const Unlock: React.FC = () => {
   const [countryCode, setCountryCode] = useState<string>('');
   const [phoneNumber, setPhoneNumber] = useState<string>('');
   const [biometricLoading, setBiometricLoading] = useState<boolean>(false);
+  const timeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   useEffect(() => {
     _getRefreshToken();
@@ -152,29 +153,33 @@ const Unlock: React.FC = () => {
   };
 
   // API Function - get refresh token
+
   async function _getRefreshToken() {
-    const refresh_token = await EncryptedStorage.getItem('@REFRESH_TOKEN');
-    console.log('refresh_token', refresh_token);
-    const get = true;
-    const api = 'auth/validate-refresh-token';
-    const token = refresh_token;
-    const params = null;
     try {
-      const response = await Service(get, api, params, token);
-      console.log(api, 'response ::=>', JSON.stringify(response), params, token);
+      const refresh_token = await EncryptedStorage.getItem('@REFRESH_TOKEN');
+      console.log('refresh_token', refresh_token);
+
+      const api = 'auth/validate-refresh-token';
+      const response = await Service(true, api, null, refresh_token);
+      console.log(api, 'response ::=>', JSON.stringify(response), null, refresh_token);
+
       const secure_string = await EncryptedStorage.getItem('@BIOMETRIC');
       console.log('secure string:::', secure_string);
       setSecureString(secure_string);
-      if (response?.status_code == 200) {
+
+      if (response?.status_code === 200) {
         refreshTokenRef.current = refresh_token;
-        setPhoneNumber(response?.data?.phone_number);
-        setCountryCode(response?.data?.country_code);
+        setPhoneNumber(response?.data?.phone_number ?? '');
+        setCountryCode(response?.data?.country_code ?? '');
+
         if (secure_string != null) {
           Keyboard.dismiss();
-          setShowBiometricModal(true);
+
+          if (timeoutRef.current) clearTimeout(timeoutRef.current);
+          timeoutRef.current = setTimeout(() => setShowBiometricModal(true), 2000);
         }
       } else {
-        console.log('error::', response.message);
+        console.log('error::', response?.message);
       }
     } catch (err) {
       console.log('Something went wrong while fetching data.', err);
