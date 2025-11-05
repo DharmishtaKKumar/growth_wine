@@ -14,11 +14,11 @@
       },
       "oauth_client": [
         {
-          "client_id": "696303893514-10m0vghe4pr1jo7gumn213rcrdj6sfrq.apps.googleusercontent.com",
+          "client_id": "696303893514-44lt7e30om87b36e9afimuuukihi3r2g.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
             "package_name": "com.growthvine",
-            "certificate_hash": "b50bf3ca09e62dea0fb656e6bd6acce90e7c9ad8"
+            "certificate_hash": "eab4f28eeed8e22e1f742fd44f5fadeeb2e32532"
           }
         },
         {

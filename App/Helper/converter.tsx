@@ -36,7 +36,7 @@ export const _formatDate = (dateString: string): string => {
 };
 
 // Calculate age from birth date
-export const _getAge = (dateString: string): string => {
+export const _getAge = (dateString: string): number => {
   const today = new Date();
   const birthDate = new Date(dateString);
   let age = today.getFullYear() - birthDate.getFullYear();
@@ -44,7 +44,7 @@ export const _getAge = (dateString: string): string => {
   if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) {
     age--;
   }
-  return age.toString(); // Return string since function is typed to return string
+  return age; // return number instead of string
 };
 
 // Format amount with suffix (K, Lakh, Cr)

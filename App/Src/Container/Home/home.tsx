@@ -343,6 +343,7 @@ const Home: React.FC = () => {
     } else {
       navigation.navigate('complete-kyc');
     }
+    // navigation.navigate('add-nominee-details')
   };
 
   // API - get goal detail for custom goal

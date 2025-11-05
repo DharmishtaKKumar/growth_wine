@@ -207,6 +207,7 @@ module.exports = {
           'aum',
           'handlelogout',
           'Nri',
+          'Guardian’s',
           'fatca',
           'wealths',
           'formated',
