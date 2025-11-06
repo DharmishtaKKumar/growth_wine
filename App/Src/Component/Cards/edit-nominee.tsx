@@ -6,7 +6,7 @@
  */
 
 import React, { useState, useRef, useEffect } from 'react';
-import { View, Text, TextInput } from 'react-native';
+import { View, Text, TextInput, Keyboard } from 'react-native';
 
 // manual import
 import { CustomTextInput, CustomDropDown, CustomDatePicker } from '../FormElements';
@@ -458,7 +458,7 @@ const EditNomineeCard: React.FC<NomineeCardProps> = (props: NomineeCardProps) =>
     } else if (id == 9) {
       setShowGuardianStateModal(true);
     } else if (id == 10) {
-      setGuardianCountryModal(true);
+      setShowGuardianCityModal(true);
     }
   };
 
@@ -496,16 +496,16 @@ const EditNomineeCard: React.FC<NomineeCardProps> = (props: NomineeCardProps) =>
       setNomineeDocumentId(item?.id);
       setShowNomineeDocumentModal(false);
     } else if (id == 3) {
-      setNomineeCountry(item?.display_name);
+      setNomineeCountry(item?.name);
       setNomineeCountryId(item?.id);
       setShowNomineeCountryModal(false);
     } else if (id == 4) {
-      setNomineeState(item?.display_name);
+      setNomineeState(item?.name);
       setNomineeStateId(item?.id);
       setShowNomineeStateModal(false);
       _getCities(item?.id);
     } else if (id == 5) {
-      setNomineeCity(item?.display_name);
+      setNomineeCity(item?.name);
       setNomineeCityId(item?.id);
       setShowNomineeCityModal(false);
     } else if (id == 6) {
@@ -517,16 +517,16 @@ const EditNomineeCard: React.FC<NomineeCardProps> = (props: NomineeCardProps) =>
       setGuardianIdProofId(item?.id);
       setGuardianIdProofModal(false);
     } else if (id == 8) {
-      setGuardianCountry(item?.display_name);
+      setGuardianCountry(item?.name);
       setGuardianCountryId(item?.id);
       setGuardianCountryModal(false);
     } else if (id == 9) {
-      setGuardianState(item?.display_name);
+      setGuardianState(item?.name);
       setGuardianStateId(item?.id);
       setShowGuardianStateModal(false);
       _getCities(item?.id);
     } else if (id == 10) {
-      setGuardianCity(item?.display_name);
+      setGuardianCity(item?.name);
       setGuardianCityId(item?.id);
       setShowGuardianCityModal(false);
     }
@@ -662,7 +662,7 @@ const EditNomineeCard: React.FC<NomineeCardProps> = (props: NomineeCardProps) =>
   //update data
   const _updateNomineeData = () => {
     const data = {
-      nominee_id: null,
+      nominee_id: props?.data?.nominee_id ?? null,
       nominee_name: nomineeName,
       nominee_relation: relationId,
       relation: relation,
@@ -957,96 +957,97 @@ const EditNomineeCard: React.FC<NomineeCardProps> = (props: NomineeCardProps) =>
               </View>
             </View>
           ) : (
-            <View style={[Styles.marginBottom16]}>
-              <CustomTextInput
-                id={'nominee-id-number'}
-                type={2}
-                label="Enter ID number(Aadhaar, PAN etc)"
-                value={nomineeIdentityNumber}
-                inputRef={nomineeIdentityNumberRef}
-                error={nomineeIdentityNumberError}
-                placeHolder="Enter ID number here"
-                isMandatory={true}
-                editable={true}
-                focusId={focusId}
-                secureTextEntry={false}
-                returnKeyType="done"
-                keyboardType="default"
-                autoCapitalize="none"
-                autoFocus={false}
-                onChangeText={(val) => setNomineeIdentityNumber(val)}
-                onBlur={() => _onBlurAnimation()}
-                onFocus={() => _onFocusAnimation('nominee-id-number')}
-                autoCompleteType="none"
-                onSubmitEditing={() => nomineeIdentityNumberRef.current?.focus()}
-              />
+            <View>
+              <View style={[Styles.marginBottom16]}>
+                <CustomTextInput
+                  id={'nominee-id-number'}
+                  type={2}
+                  label="Enter ID number(Aadhaar, PAN etc)"
+                  value={nomineeIdentityNumber}
+                  inputRef={nomineeIdentityNumberRef}
+                  error={nomineeIdentityNumberError}
+                  placeHolder="Enter ID number here"
+                  isMandatory={true}
+                  editable={true}
+                  focusId={focusId}
+                  secureTextEntry={false}
+                  returnKeyType="done"
+                  keyboardType="default"
+                  autoCapitalize="none"
+                  autoFocus={false}
+                  onChangeText={(val) => setNomineeIdentityNumber(val)}
+                  onBlur={() => _onBlurAnimation()}
+                  onFocus={() => _onFocusAnimation('nominee-id-number')}
+                  autoCompleteType="none"
+                  onSubmitEditing={() => nomineeIdentityNumberRef.current?.focus()}
+                />
+              </View>
+              <View style={[Styles.marginBottom16]}>
+                <CustomDropDown
+                  type={2}
+                  label={'Add ID proof'}
+                  placeHolder={'Select ID proof'}
+                  isMandatory={true}
+                  loader={false}
+                  isDisabled={false}
+                  data={nomineeDocument}
+                  error={nomineeDocumentError}
+                  onPress={() => _handleDropDown(2)}
+                />
+              </View>
+
+              <View style={[Styles.marginBottom16]}>
+                <CustomTextInput
+                  id={'nominee-phone'}
+                  type={2}
+                  label="Nominee contact number"
+                  value={nomineePhone}
+                  inputRef={nomineePhoneRef}
+                  error={NomineePhoneError}
+                  placeHolder="Enter mobile number"
+                  isMandatory={true}
+                  editable={true}
+                  focusId={focusId}
+                  secureTextEntry={false}
+                  returnKeyType="done"
+                  maxLength={10}
+                  keyboardType="number-pad"
+                  autoCapitalize="none"
+                  autoFocus={false}
+                  onChangeText={(val) => setNomineePhone(val)}
+                  onBlur={() => _onBlurAnimation()}
+                  onFocus={() => _onFocusAnimation('nominee-phone')}
+                  autoCompleteType="none"
+                  onSubmitEditing={() => nomineePhoneRef.current?.focus()}
+                />
+              </View>
+
+              <View style={[Styles.marginBottom16]}>
+                <CustomTextInput
+                  id={'nominee-email'}
+                  type={2}
+                  label="Nominee email"
+                  value={nomineeEmail}
+                  inputRef={nomineeEmailRef}
+                  error={nomineeEmailError}
+                  placeHolder="Enter email"
+                  isMandatory={true}
+                  editable={true}
+                  focusId={focusId}
+                  secureTextEntry={false}
+                  returnKeyType="done"
+                  keyboardType="email"
+                  autoCapitalize="none"
+                  autoFocus={false}
+                  onChangeText={(val) => setNomineeEmail(val)}
+                  onBlur={() => _onBlurAnimation()}
+                  onFocus={() => _onFocusAnimation('nominee-email')}
+                  autoCompleteType="none"
+                  onSubmitEditing={() => nomineeEmailRef.current?.focus()}
+                />
+              </View>
             </View>
           )}
-
-          <View style={[Styles.marginBottom16]}>
-            <CustomDropDown
-              type={2}
-              label={'Add ID proof'}
-              placeHolder={'Select ID proof'}
-              isMandatory={true}
-              loader={false}
-              isDisabled={false}
-              data={nomineeDocument}
-              error={nomineeDocumentError}
-              onPress={() => _handleDropDown(2)}
-            />
-          </View>
-
-          <View style={[Styles.marginBottom16]}>
-            <CustomTextInput
-              id={'nominee-phone'}
-              type={2}
-              label="Nominee contact number"
-              value={nomineePhone}
-              inputRef={nomineePhoneRef}
-              error={NomineePhoneError}
-              placeHolder="Enter mobile number"
-              isMandatory={true}
-              editable={true}
-              focusId={focusId}
-              secureTextEntry={false}
-              returnKeyType="done"
-              maxLength={10}
-              keyboardType="number-pad"
-              autoCapitalize="none"
-              autoFocus={false}
-              onChangeText={(val) => setNomineePhone(val)}
-              onBlur={() => _onBlurAnimation()}
-              onFocus={() => _onFocusAnimation('nominee-phone')}
-              autoCompleteType="none"
-              onSubmitEditing={() => nomineePhoneRef.current?.focus()}
-            />
-          </View>
-
-          <View style={[Styles.marginBottom16]}>
-            <CustomTextInput
-              id={'nominee-email'}
-              type={2}
-              label="Nominee email"
-              value={nomineeEmail}
-              inputRef={nomineeEmailRef}
-              error={nomineeEmailError}
-              placeHolder="Enter email"
-              isMandatory={true}
-              editable={true}
-              focusId={focusId}
-              secureTextEntry={false}
-              returnKeyType="done"
-              keyboardType="email"
-              autoCapitalize="none"
-              autoFocus={false}
-              onChangeText={(val) => setNomineeEmail(val)}
-              onBlur={() => _onBlurAnimation()}
-              onFocus={() => _onFocusAnimation('nominee-email')}
-              autoCompleteType="none"
-              onSubmitEditing={() => nomineeEmailRef.current?.focus()}
-            />
-          </View>
         </View>
 
         <View>
@@ -1227,7 +1228,7 @@ const EditNomineeCard: React.FC<NomineeCardProps> = (props: NomineeCardProps) =>
                       onBlur={() => _onBlurAnimation()}
                       onFocus={() => _onFocusAnimation('guardian-pincode')}
                       autoCompleteType="none"
-                      onSubmitEditing={() => guardianPhoneRef.current?.focus()}
+                      onSubmitEditing={() => Keyboard.dismiss()}
                     />
                   </View>
                 </View>

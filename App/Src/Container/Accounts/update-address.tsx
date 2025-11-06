@@ -112,11 +112,26 @@ const UpdateAddress: React.FC<UpdateAddressRouteProps> = (props: UpdateAddressRo
     if (pinCode.length == 0) {
       setPinCodeError('Please enter pincode.');
       return false;
+    } else if (!/^[0-9]+$/.test(pinCode)) {
+      setPinCodeError('Pincode should contain only numbers');
+      return false;
+    } else if (city.length == 0) {
+      setCityError('Please enter your city.');
+      return false;
+    } else if (!/^[A-Za-z]+$/.test(city)) {
+      setCityError('City name should contain only characters');
+      return false;
     } else if (state.length == 0) {
       setStateError('Please enter your state.');
       return false;
+    } else if (!/^[A-Za-z]+$/.test(state)) {
+      setStateError('State name should contain only characters');
+      return false;
     } else if (country.length == 0) {
       setCountryError('Please enter your country.');
+      return false;
+    } else if (!/^[A-Za-z]+$/.test(country)) {
+      setCountryError('Country name should contain only characters');
       return false;
     } else if (locality.length == 0) {
       setLocalityError('Please enter your locality.');

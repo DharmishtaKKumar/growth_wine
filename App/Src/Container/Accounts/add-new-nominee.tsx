@@ -246,6 +246,11 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
           index: i,
           name: 'Name is required',
         };
+      } else if (!/^[A-Za-z\s]+$/.test(local_nominees[i]['nominee_name'])) {
+        nominee_errors = {
+          index: i,
+          name: 'Name should contain only letters and spaces',
+        };
       } else if (local_nominees[i]['nominee_dob'] == null) {
         nominee_errors = {
           index: i,
@@ -280,7 +285,7 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
         ) {
           nominee_errors = {
             index: i,
-            guardianRelation: 'Choose relation with nominee',
+            guardianRelationship: 'Choose relation with nominee',
           };
         } else if (
           local_nominees[i]['guardian_id_proof_number'] == '' ||
@@ -288,7 +293,7 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
         ) {
           nominee_errors = {
             index: i,
-            identityDocumentNumber: 'Identity document number is required',
+            guardianIdentityNumber: 'Identity document number is required',
           };
         } else if (
           local_nominees[i]['guardian_id_proof_type'] == '' ||
@@ -296,7 +301,7 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
         ) {
           nominee_errors = {
             index: i,
-            identityDocumentId: 'Identity document is required',
+            guardianIdProofId: 'Identity document is required',
           };
         } else if (
           local_nominees[i].guardian_contact_detail.phone_number == null ||
@@ -304,7 +309,7 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
         ) {
           nominee_errors = {
             index: i,
-            phoneNumber: 'Phone number is required',
+            guardianPhone: 'Phone number is required',
           };
         } else if (
           local_nominees[i].guardian_contact_detail.phone_number != null &&
@@ -312,7 +317,7 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
         ) {
           nominee_errors = {
             index: i,
-            phoneNumber: 'Invalid phone number',
+            guardianPhone: 'Invalid phone number',
           };
         } else if (
           local_nominees[i].guardian_contact_detail.email == null ||
@@ -320,12 +325,12 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
         ) {
           nominee_errors = {
             index: i,
-            email: 'Email is required',
+            guardianEmail: 'Email is required',
           };
         } else if (!local_nominees[i]['guardian_contact_detail']['email'].match(email_regex)) {
           nominee_errors = {
             index: i,
-            email: 'Email is not valid',
+            guardianEmail: 'Email is not valid',
           };
         } else if (
           local_nominees[i].guardian_address.address_line_1 == null ||
@@ -333,7 +338,7 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
         ) {
           nominee_errors = {
             index: i,
-            addressLineOne: 'Address line 1 is required',
+            guardianAddressLineOne: 'Address line 1 is required',
           };
         } else if (
           local_nominees[i].guardian_address.country == null ||
@@ -341,7 +346,7 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
         ) {
           nominee_errors = {
             index: i,
-            selectedCountryId: 'Country is required',
+            guardianCountry: 'Country is required',
           };
         } else if (
           local_nominees[i].guardian_address.state_name == null ||
@@ -349,7 +354,12 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
         ) {
           nominee_errors = {
             index: i,
-            state: 'State is required',
+            guardianState: 'State is required',
+          };
+        } else if (!/^[A-Za-z]+$/.test(local_nominees[i].guardian_address.state_name)) {
+          nominee_errors = {
+            index: i,
+            guardianState: 'State should contain only letters',
           };
         } else if (
           local_nominees[i].guardian_address.city == null ||
@@ -357,7 +367,12 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
         ) {
           nominee_errors = {
             index: i,
-            city: 'City is required',
+            guardianCity: 'City is required',
+          };
+        } else if (!/^[A-Za-z]+$/.test(local_nominees[i].guardian_address.city)) {
+          nominee_errors = {
+            index: i,
+            guardianCity: 'City should contain only letters',
           };
         } else if (
           local_nominees[i].guardian_address.pincode == null ||
@@ -365,7 +380,7 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
         ) {
           nominee_errors = {
             index: i,
-            addressPin: 'Pin number is required',
+            guardianPincode: 'Pin number is required',
           };
         }
       } else {
@@ -438,6 +453,11 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
             index: i,
             nomineeState: 'State is required',
           };
+        } else if (!/^[A-Za-z]+$/.test(local_nominees[i].nominee_address.state_name)) {
+          nominee_errors = {
+            index: i,
+            nomineeState: 'State should contain only letters',
+          };
         } else if (
           local_nominees[i].nominee_address.city == null ||
           local_nominees[i].nominee_address.city == ''
@@ -445,6 +465,11 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
           nominee_errors = {
             index: i,
             nomineeCity: 'City is required',
+          };
+        } else if (!/^[A-Za-z]+$/.test(local_nominees[i].nominee_address.city)) {
+          nominee_errors = {
+            index: i,
+            nomineeCity: 'City should contain only letters',
           };
         } else if (
           local_nominees[i].nominee_address.pincode == null ||
@@ -540,7 +565,7 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
   // API Function - update nominee
   async function _updateNominee() {
     const formatted_nominee = nomineeData.map((item: any) => ({
-      nominee_id: item.nominee_id ?? null,
+      nominee_id: nomineeStatus == 2 ? item.nominee_id : null,
       nominee_name: item.nominee_name,
       nominee_relation: item.nominee_relation,
       relation: item.relation,

@@ -155,7 +155,7 @@ const Profile: React.FC = () => {
     title: string;
     data: string;
     edit: boolean;
-    email: boolean;
+    // email: boolean;
     onEdit: () => void;
   };
 
@@ -198,7 +198,7 @@ const Profile: React.FC = () => {
             </View>
           </View>
 
-          {props.email == true && (
+          {/* {props.email == true && (
             <TouchableOpacity
               activeOpacity={0.8}
               style={[
@@ -223,7 +223,7 @@ const Profile: React.FC = () => {
                 Add email
               </Text>
             </TouchableOpacity>
-          )}
+          )} */}
 
           {props.edit == true && (
             <TouchableOpacity
@@ -437,11 +437,7 @@ const Profile: React.FC = () => {
             title={'Mobile number'}
             data={profileData?.phone?.phone_number ? profileData?.phone?.phone_number : '-'}
           />
-          <ProfileDetails
-            title={'Email'}
-            data={profileData?.email ? profileData?.email : '-'}
-            email={true}
-          />
+          <ProfileDetails title={'Email'} data={profileData?.email ? profileData?.email : '-'} />
           <ProfileDetails
             title={'PAN'}
             data={profileData?.masked_pan ? profileData?.masked_pan : '-'}
@@ -450,13 +446,13 @@ const Profile: React.FC = () => {
           <ProfileDetails
             title={'Permanent address'}
             data={profileData?.permanent_address ? profileData?.permanent_address : '-'}
-            edit={true}
+            edit={profileData?.permanent_address != null}
             onEdit={() => _handleEditButton(1)}
           />
           <ProfileDetails
             title={'Communication address'}
             data={profileData?.communication_address ? profileData?.communication_address : '-'}
-            edit={true}
+            edit={profileData?.communication_address != null}
             onEdit={() => _handleEditButton(2)}
           />
           <ProfileDetails

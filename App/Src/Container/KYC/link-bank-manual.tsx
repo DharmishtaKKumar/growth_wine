@@ -17,6 +17,7 @@ import { CustomTextInput } from '../../Component/FormElements';
 import { Chips } from '../../Component/Chips';
 import { Service } from '../../../Service';
 import Toast from 'react-native-toast-message';
+import { useSelector } from 'react-redux';
 
 // Define the parameter types for each screen in the stack
 type RootStackParamList = {
@@ -25,17 +26,6 @@ type RootStackParamList = {
 
 type NavigationType = StackNavigationProp<RootStackParamList>;
 
-const ACCOUNT_TYPES = [
-  {
-    id: 1,
-    name: 'Savings account',
-  },
-  {
-    id: 2,
-    name: 'Current account',
-  },
-];
-
 const LinkBankManual: React.FC = () => {
   // useNavigation variable
   const navigation = useNavigation<NavigationType>();
@@ -43,6 +33,11 @@ const LinkBankManual: React.FC = () => {
   const accountNumberRef = useRef<TextInput>(null);
   const ifscRef = useRef<TextInput>(null);
   const nameRef = useRef<TextInput>(null);
+
+  const GENERAL_DATA = useSelector((state: any) => state.Reducer.GENERAL_DATA);
+  const SIGNUP_PROGRESS_DATA = useSelector((state: any) =>
+    state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null,
+  );
 
   // useState variables
   const [accountNumber, setAccountNumber] = useState<string>('');
@@ -55,6 +50,16 @@ const LinkBankManual: React.FC = () => {
   const [accountType, setAccountType] = useState<number | null>(null);
   const [accountTypeError, setAccountTypeError] = useState<string>('');
   const [apiLoading, setApiLoading] = useState<boolean>(false);
+
+  useEffect(() => {
+    console.log('kyc personal data added', JSON.stringify(SIGNUP_PROGRESS_DATA?.kyc_data));
+    if (SIGNUP_PROGRESS_DATA?.current_step > 2) {
+      setAccountNumber(SIGNUP_PROGRESS_DATA?.kyc_data?.bank_details?.account_number);
+      setIfscCode(SIGNUP_PROGRESS_DATA?.kyc_data?.bank_details?.ifsc);
+      setName(SIGNUP_PROGRESS_DATA?.kyc_data?.bank_details?.account_holder_name);
+      setAccountType(SIGNUP_PROGRESS_DATA?.kyc_data?.bank_details?.account_type_id);
+    }
+  }, [SIGNUP_PROGRESS_DATA]);
 
   // reset errors
   useEffect(() => {
@@ -133,7 +138,7 @@ const LinkBankManual: React.FC = () => {
     const params = {
       account_type: accountType,
       account_number: accountNumber,
-      ifsc_code: ifscCode,
+      ifsc: ifscCode,
       account_holder_name: name,
     };
     try {
@@ -189,7 +194,7 @@ const LinkBankManual: React.FC = () => {
           <View style={[Styles.marginBottom16]}>
             <Chips
               type={2}
-              data={ACCOUNT_TYPES}
+              data={GENERAL_DATA?.general_data?.bank_account_types}
               isMandatory={true}
               error={accountTypeError}
               title="Account type"

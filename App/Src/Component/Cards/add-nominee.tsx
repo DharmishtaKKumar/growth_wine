@@ -626,16 +626,16 @@ const AddNomineeCard: React.FC<NomineeCardProps> = (props: NomineeCardProps) => 
       setNomineeIdProofId(item?.id);
       setNomineeIdProofModal(false);
     } else if (id == 3) {
-      setNomineeCountry(item?.display_name);
+      setNomineeCountry(item?.name);
       setNomineeCountryId(item?.id);
       setShowNomineeCountryModal(false);
     } else if (id == 4) {
-      setNomineeState(item?.display_name);
+      setNomineeState(item?.name);
       setNomineeStateId(item?.id);
       setShowNomineeStateModal(false);
       _getCities(item?.id);
     } else if (id == 5) {
-      setNomineeCity(item?.display_name);
+      setNomineeCity(item?.name);
       setNomineeCityId(item?.id);
       setShowNomineeCityModal(false);
     } else if (id == 6) {
@@ -670,7 +670,7 @@ const AddNomineeCard: React.FC<NomineeCardProps> = (props: NomineeCardProps) => 
   //update data
   const _updateNomineeData = () => {
     const data = {
-      nominee_id: null,
+      nominee_id: props?.data?.nominee_id ?? null,
       nominee_name: nomineeName,
       nominee_relation: relationId,
       relation: relation,

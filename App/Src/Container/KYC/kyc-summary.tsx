@@ -5,7 +5,7 @@
  * Version : v1.1
  */
 import React, { useEffect, useState } from 'react';
-import { View, Text, ScrollView, Image, TouchableOpacity } from 'react-native';
+import { View, Text, ScrollView, Image, TouchableOpacity, BackHandler } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { useIsFocused, useNavigation } from '@react-navigation/native';
@@ -145,24 +145,28 @@ const KycSummary: React.FC = () => {
   // }, []);
 
   // const _handleBack = () => {
-  //   if (backTimeout.current) {
-  //     clearTimeout(backTimeout.current);
-  //   }
-
-  //   backTimeout.current = setTimeout(() => {
+  //   if (navigation.canGoBack()) {
+  //     navigation.goBack();
+  //   } else {
   //     navigation.replace('DrawerScreen');
-  //     backTimeout.current = null;
-  //   }, 1000);
+  //   }
   //   return true;
   // };
+  // Handle hardware back press only when on this screen
+  useEffect(() => {
+    if (isFocused) {
+      const backHandler = BackHandler.addEventListener('hardwareBackPress', () => {
+        navigation.replace('DrawerScreen');
+        return true;
+      });
 
-  // Function - handle back
-  const _handleBack = () => {
-    if (navigation.canGoBack()) {
-      navigation.goBack();
-    } else {
-      navigation.replace('DrawerScreen');
+      return () => backHandler.remove();
     }
+  }, [isFocused]);
+
+  // Manual back arrow (same behavior)
+  const _handleBack = () => {
+    navigation.replace('DrawerScreen');
   };
 
   const _handleEdit = (id: number) => {

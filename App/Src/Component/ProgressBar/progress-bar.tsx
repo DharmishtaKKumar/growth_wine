@@ -10,6 +10,7 @@ import { View, Animated, Text, Easing } from 'react-native';
 
 //manual imports
 import { Styles } from '../../../Theme';
+import { scaleWidth } from '../../../Helper/responsive';
 const TOTAL_BARS = 75;
 const BAR_WIDTH = 4;
 const BAR_SPACING = 2;
@@ -63,9 +64,9 @@ const mapValue = (input: number): number => {
 
 const generateHeights = (): number[] => {
   const sideCount = Math.floor((TOTAL_BARS - 8) / 2); // 35 each side
-  const left = Array(sideCount).fill(40);
-  const center = [50, 60, 70, 60, 50];
-  const right = Array(sideCount).fill(40);
+  const left = Array(sideCount).fill(scaleWidth(40));
+  const center = [scaleWidth(60), scaleWidth(70), scaleWidth(80), scaleWidth(70)];
+  const right = Array(sideCount).fill(scaleWidth(40));
   return [...left, ...center, ...right];
 };
 

@@ -17,6 +17,8 @@ import { Service } from '../../../Service';
 import Toast from 'react-native-toast-message';
 import { _formatDate, _getAge } from '../../../Helper';
 import { AddNomineeCard } from '../../Component/Cards';
+import { Styles } from '../../../Theme';
+import { RadioGroup } from '../../Component/FormElements';
 
 // Define the parameter types for each screen in the stack
 type RootStackParamList = {
@@ -85,13 +87,20 @@ const AddNomineeDetails: React.FC = () => {
 
   // useSelector variable
   const GENERAL_DATA = useSelector((state: any) => state.Reducer.GENERAL_DATA);
+  const SIGNUP_PROGRESS_DATA = useSelector((state: any) =>
+    state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null,
+  );
 
   // useState variables
   const [step, setStep] = useState<number>(1);
+  const [nomineeStatus, setNomineeStatus] = useState<number>(1); // 1 --> new nominee 2 --> nominee exist
   const [nomineeData, setNomineeData] = useState<any>([]);
   const [apiLoading, setApiLoading] = useState<boolean>(false);
   const [states, setStates] = useState<any>([]);
   const [nomineeErrors, setNomineeErrors] = useState<any>([]);
+  const [nomineeVisibility, setNomineeVisibility] = useState<number>(
+    GENERAL_DATA?.general_data?.nominations_info_visibility[0]?.id,
+  );
 
   // back handler
   useEffect(() => {
@@ -105,8 +114,19 @@ const AddNomineeDetails: React.FC = () => {
 
   useEffect(() => {
     console.log('Updated nomineeData:', nomineeData);
-    setNomineeData(EMPTY_NOMINEE);
-  }, []);
+    if (SIGNUP_PROGRESS_DATA?.kyc_data?.is_nominee_available == true) {
+      setNomineeStatus(2);
+      setNomineeData(SIGNUP_PROGRESS_DATA?.kyc_data?.nominee);
+    } else {
+      setNomineeStatus(1);
+      setNomineeVisibility(GENERAL_DATA?.general_data?.nominations_info_visibility[0]?.id);
+      if (nomineeData.length == 0) {
+        setNomineeData(EMPTY_NOMINEE);
+      } else {
+        setNomineeData([...nomineeData]);
+      }
+    }
+  }, [SIGNUP_PROGRESS_DATA]);
 
   // Function - handle next
   const _handleNext = () => {
@@ -123,6 +143,11 @@ const AddNomineeDetails: React.FC = () => {
         _addNominee();
       }
     }
+  };
+
+  // Function handle state visibility
+  const _handleSelectStatementVisibility = (id: number) => {
+    setNomineeVisibility(id);
   };
 
   // Function - handle back
@@ -357,6 +382,11 @@ const AddNomineeDetails: React.FC = () => {
               index: i,
               guardianState: 'State is required',
             };
+          } else if (!/^[A-Za-z]+$/.test(local_nominees[i].guardian_address.state_name)) {
+            nominee_errors = {
+              index: i,
+              guardianState: 'State should contain only letters',
+            };
           } else if (
             local_nominees[i].guardian_address.city == null ||
             local_nominees[i].guardian_address.city == ''
@@ -364,6 +394,11 @@ const AddNomineeDetails: React.FC = () => {
             nominee_errors = {
               index: i,
               guardianCity: 'City is required',
+            };
+          } else if (!/^[A-Za-z]+$/.test(local_nominees[i].guardian_address.city)) {
+            nominee_errors = {
+              index: i,
+              guardianCity: 'City should contain only letters',
             };
           } else if (
             local_nominees[i].guardian_address.pincode == null ||
@@ -399,6 +434,11 @@ const AddNomineeDetails: React.FC = () => {
               index: i,
               nomineeState: 'State is required',
             };
+          } else if (!/^[A-Za-z]+$/.test(local_nominees[i].nominee_address.state_name)) {
+            nominee_errors = {
+              index: i,
+              nomineeState: 'State should contain only letters',
+            };
           } else if (
             local_nominees[i].nominee_address.city == null ||
             local_nominees[i].nominee_address.city == ''
@@ -406,6 +446,11 @@ const AddNomineeDetails: React.FC = () => {
             nominee_errors = {
               index: i,
               nomineeCity: 'City is required',
+            };
+          } else if (!/^[A-Za-z]+$/.test(local_nominees[i].nominee_address.city)) {
+            nominee_errors = {
+              index: i,
+              nomineeCity: 'City should contain only letters',
             };
           } else if (
             local_nominees[i].nominee_address.pincode == null ||
@@ -452,8 +497,8 @@ const AddNomineeDetails: React.FC = () => {
     const api = 'kyc/add-nominee';
     const token = null;
     const params = {
-      is_nominee_available: true,
-      nominations_info_visibility: 357,
+      is_nominee_available: nomineeStatus == 1 ? false : true,
+      nominations_info_visibility: nomineeVisibility,
       nominee: nomineeData,
     };
     try {
@@ -524,6 +569,17 @@ const AddNomineeDetails: React.FC = () => {
                   </View>
                 );
               })}
+              {step == 3 && (
+                <View style={[Styles.marginBottom20]}>
+                  <RadioGroup
+                    data={GENERAL_DATA?.general_data?.nominations_info_visibility}
+                    isMandatory={true}
+                    label={'Nominee visibility on account statement'}
+                    selectedItem={nomineeVisibility}
+                    onSelectItem={_handleSelectStatementVisibility}
+                  />
+                </View>
+              )}
             </View>
           </ScrollView>
 
