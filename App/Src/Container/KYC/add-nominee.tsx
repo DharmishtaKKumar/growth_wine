@@ -17,20 +17,75 @@ import { Statusbar } from '../../Component/Statusbar';
 import { CustomNavBar } from '../../Component/Header';
 import { scaleWidth } from '../../../Helper/responsive';
 import Icon from '../../../Assets/icon';
+import { Service } from '../../../Service';
+import Toast from 'react-native-toast-message';
 
 // Define the parameter types for each screen in the stack
 type RootStackParamList = {
-  'kyc-summary': { step: number };
+  'kyc-summary': undefined;
   'add-nominee-details': undefined;
 };
 
 type NavigationType = StackNavigationProp<RootStackParamList>;
+
+const EMPTY_NOMINEE = [
+  {
+    nominee_id: null,
+    nominee_name: null,
+    nominee_relation: null,
+    relation: null,
+    nominee_dob: null,
+    dob_str: null,
+    allocation: 100,
+    identity_proof_type: null,
+    identity_proof_type_text: null,
+    identity_proof_number: null,
+    nominee_address: {
+      address_line_1: null,
+      state_id: null,
+      state_name: null,
+      city_id: null,
+      city: null,
+      pincode: null,
+      country_id: null,
+      country: null,
+    },
+    contact_detail: {
+      email: null,
+      country_code: null,
+      phone_number: null,
+    },
+    guardian_name: null,
+    guardian_dob: null,
+    guardian_relationship_id: null,
+    guardian_relationship: null,
+    guardian_id_proof_type: null,
+    guardian_id_proof_type_text: null,
+    guardian_id_proof_number: null,
+    guardian_contact_detail: {
+      email: null,
+      country_code: null,
+      phone_number: null,
+    },
+    guardian_address: {
+      address_line_1: null,
+      state_id: null,
+      state_name: null,
+      city_id: null,
+      city: null,
+      pincode: null,
+      country_id: null,
+      country: null,
+    },
+  },
+];
 
 const AddNominee: React.FC = () => {
   // useNavigation variable
   const navigation = useNavigation<NavigationType>();
   // useState variables
   const [addNominee, setAddNominee] = useState<boolean | null>(null);
+  const [apiLoading, setApiLoading] = useState<boolean>(false);
 
   // Function - handle on press items
   const _handleOnPressItem = (id: number) => {
@@ -46,9 +101,37 @@ const AddNominee: React.FC = () => {
     if (addNominee == true) {
       navigation.navigate('add-nominee-details');
     } else {
-      navigation.replace('kyc-summary', { step: 4 });
+      // navigation.replace('kyc-summary');
+      setApiLoading(true);
+      _addNominee();
     }
   };
+
+  // API Function - add nominee
+  async function _addNominee() {
+    const get = false;
+    const api = 'kyc/add-nominee';
+    const token = null;
+    const params = {
+      is_nominee_available: false,
+      nominations_info_visibility: null,
+      nominee: EMPTY_NOMINEE,
+    };
+    try {
+      const response = await Service(get, api, params, token);
+      console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
+      if (response.status_code == 200) {
+        navigation.replace('kyc-summary');
+      } else {
+        Toast.show({ type: 'failure', text1: response.message });
+      }
+      setApiLoading(false);
+    } catch (err) {
+      console.log('Something went wrong.', err);
+      setApiLoading(false);
+    }
+  }
+
   return (
     <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]} edges={['top']}>
       <Statusbar type={1} />
@@ -151,8 +234,8 @@ const AddNominee: React.FC = () => {
         <View style={[Styles.margin16]}>
           <PrimaryButton
             type={1}
-            loading={false}
-            isDisabled={false}
+            loading={apiLoading}
+            isDisabled={apiLoading}
             card={false}
             label="Next"
             onPress={_handleNext}

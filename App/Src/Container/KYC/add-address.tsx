@@ -422,8 +422,8 @@ const AddAddress: React.FC = () => {
     };
     try {
       const response = await Service(get, api, params, token);
-      console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify);
-      if (response.status_code) {
+      console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
+      if (response.status_code == 200) {
         setSuccessModal(true);
       } else {
         Toast.show({ type: 'failure', text1: response?.message });
@@ -961,7 +961,7 @@ const AddAddress: React.FC = () => {
             'Your investment account has been successfully created and verified. you are now ready to start investing'
           }
           label="Start Investing"
-          onClose={_handleStartInvesting}
+          onClose={() => setSuccessModal(false)}
           onPress={_handleStartInvesting}
         />
       )}
