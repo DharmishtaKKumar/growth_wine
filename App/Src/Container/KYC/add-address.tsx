@@ -260,11 +260,11 @@ const AddAddress: React.FC = () => {
       setCorressState(item.name);
       setCorressStateId(item.id);
       setShowCorressStateModal(false);
+      _getCorrespondingCities(item?.id);
     } else {
       setCorressCity(item.name);
       setCorressCityId(item.id);
       setShowCorressCityModal(false);
-      _getCorrespondingCities(item?.id);
     }
   };
 
@@ -378,7 +378,9 @@ const AddAddress: React.FC = () => {
     const get = false;
     const api = 'general/cities';
     const token = null;
-    const params = { state_id: id };
+    const params = {
+      state_id: id,
+    };
     try {
       const response = await Service(get, api, params, token);
       console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
@@ -428,10 +430,10 @@ const AddAddress: React.FC = () => {
       } else {
         Toast.show({ type: 'failure', text1: response?.message });
       }
-      setApiLoading(true);
+      setApiLoading(false);
     } catch (err) {
       console.log('Something went wrong', err);
-      setApiLoading(true);
+      setApiLoading(false);
     }
   }
 
