@@ -383,7 +383,8 @@ const Home: React.FC = () => {
         setDashboardData(response?.data?.portfolio_data);
         if (
           response?.data.customer_data?.kyc_status == 'ACCOUNT_CREATED' ||
-          response?.data.customer_data?.kyc_status == 'INVESTED'
+          response?.data.customer_data?.kyc_status == 'INVESTED' ||
+          response?.data?.customer_data?.kyc_status == 'YET_TO_START'
         ) {
           setInvestedUser(true);
         } else {
