@@ -72,7 +72,7 @@ const Composition: React.FC<CompositionProps> = (props: CompositionProps) => {
                 Styles.colorBlack,
               ]}
             >
-              ({content.value}%)
+              ({content?.value}%)
             </Text>
           </View>
           <Icon
@@ -171,7 +171,7 @@ const Composition: React.FC<CompositionProps> = (props: CompositionProps) => {
         {props.data?.map((item: any, index: number) => {
           return (
             <View
-              style={[Styles.Height32, { width: `${item.value}%`, backgroundColor: item.color }]}
+              style={[Styles.Height32, { width: `${item?.value}%`, backgroundColor: item.color }]}
               key={index}
             />
           );

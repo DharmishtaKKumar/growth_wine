@@ -70,7 +70,7 @@ import {
   Retirement,
   Wedding,
 } from '../Src/Container/Goal';
-import { Webview } from '../Src/Container/Web-view';
+import { Webviews } from '../Src/Container/Web-view';
 import { FundDetail, FundList } from '../Src/Container/Funds';
 import { BlogBookMark, BlogDetail, Blogs } from '../Src/Container/Blogs';
 import DrawerContent from './Drawer/drawer-content';
@@ -683,7 +683,7 @@ function SignIn() {
       />
       <Stack.Screen
         name="web-view"
-        component={Webview}
+        component={Webviews}
         options={{
           headerShown: false,
           ...TransitionPresets.SlideFromRightIOS,

@@ -307,7 +307,11 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
                     Styles.marginTop8,
                   ]}
                 >
-                  ₹{_formatToRupees(data?.nav)} <Text style={[Styles.colorGreen]}>+1.12% </Text>{' '}
+                  ₹{_formatToRupees(data?.nav)}{' '}
+                  <Text style={[Styles.colorGreen]}>
+                    {data?.nav_percentage >= 0 ? '+' : '-'}
+                    {data?.nav_percentage}%
+                  </Text>{' '}
                   <Text style={[Styles.poppinsRegular]}>(1 day)</Text>
                 </Text>
               </View>
@@ -582,7 +586,7 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
                     Styles.marginTop8,
                   ]}
                 >
-                  ₹4,23,456 Cr
+                  ₹{_formatToRupees(data?.total_aum)}
                 </Text>
               </View>
               <View style={[Styles.alignItemsFlexEnd]}>
@@ -791,7 +795,7 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
                           Styles.marginTop2,
                         ]}
                       >
-                        33.71%
+                        {data?.returns_percentage}
                       </Text>
                     </View>
                     {/* <View style={[Styles.alignItemsCenter]}>

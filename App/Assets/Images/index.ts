@@ -61,7 +61,7 @@ const Images = {
   facebook: require('./facebook.png'),
   black_growth_logo: require('./black_growth_logo.png'),
   verification: require('./verification.png'),
-  pan: require('./PAN.png'),
+  pan: require('./pan.png'),
   assurance: require('./assurance.png'),
   flash: require('./flash.png'),
   amazonpay: require('./amazonpay.png'),

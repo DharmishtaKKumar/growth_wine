@@ -33,6 +33,7 @@ import AccountStatus from './account-status';
 import ResumeKycModal from './resume-kyc';
 import ImageSelector from './image-selector';
 import ImagePreviewModal from './image-preview';
+import StatusModal from './status-modal';
 
 export {
   CountryModal,
@@ -62,4 +63,5 @@ export {
   ResumeKycModal,
   ImageSelector,
   ImagePreviewModal,
+  StatusModal,
 };

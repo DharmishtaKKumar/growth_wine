@@ -5,35 +5,156 @@
  *   Integrations : react-native-webview
  *   Version : v1.1
  */
-
-import React from 'react';
-import { View, StatusBar, Text } from 'react-native';
+import React, { useEffect, useState, useRef, createRef } from 'react';
+import { BackHandler, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { StackActions, useNavigation } from '@react-navigation/native';
+import { RouteProp } from '@react-navigation/native';
+import { WebView } from 'react-native-webview';
+import Toast from 'react-native-toast-message';
 
-// manual imports
-import { Styles, CONSTANTS, COLORS } from '../../../Theme';
-import { CustomNavBar } from '../../Component/Header';
+import { Styles } from '../../../Theme';
+import { StatusModal } from '../../Component/Modal';
+import { StackNavigationProp } from '@react-navigation/stack';
 
-export default function Webview(): React.JSX.Element {
+type RootStackParamList = {
+  'kyc-summary': undefined;
+  home: undefined;
+  success: undefined;
+  'digi-locker': undefined;
+  'e-sign': undefined;
+};
+
+type NavigationType = StackNavigationProp<RootStackParamList>;
+
+type WebViewRouteProp = RouteProp<any, any>;
+
+type WebViewProps = {
+  route: WebViewRouteProp;
+};
+
+const Webviews: React.FC<WebViewProps> = (props: WebViewProps) => {
+  const navigation = useNavigation<NavigationType>();
+  const webViewRef = createRef();
+
+  const [webUrl, setWebUrl] = useState<string>(props.route.params?.url);
+  const [type, setType] = useState<string>(props.route.params?.type);
+  // const [failureMessage, setFailureMessage] = useState<string>('');
+  const [esignStatusModal, setEsignStatusModal] = useState<boolean>(false);
+  const failureMessageRef = useRef<string>('');
+
+  useEffect(() => {
+    setType(props.route.params?.type);
+    setWebUrl(props.route.params?.url);
+  }, [props.route.params?.type, props.route.params?.url]);
+
+  useEffect(() => {
+    const backHandler = BackHandler.addEventListener('hardwareBackPress', handleBackButtonClick);
+    return () => {
+      backHandler.remove();
+    };
+  }, [type]);
+
+  function handleBackButtonClick() {
+    if (type === 'ADHAR') {
+      navigation.navigate('kyc-summary');
+    } else {
+      navigation.goBack();
+    }
+    return true;
+  }
+
+  // Async WebView URL handler
+  const handleWebNavigation = async (navState: any) => {
+    try {
+      console.log('navState ::', navState);
+      const url = navState.url;
+      const additional_param_status = url.search('&');
+      const url_status = '';
+      const url_type = '';
+
+      url = url.split('?');
+
+      if (additional_param_status != -1) {
+        url = url.length > 1 && url[1].split('&');
+        url_status = url[0];
+        url_status = url_status.split('=')[1];
+      } else {
+        url = url.length > 1 && url[1].split('=');
+        url_status = url[1];
+      }
+
+      console.log('url_status ===>', url_status, 'type ===>', type);
+
+      if (url.length >= 1 && url_status === 'SUCCESS') {
+        if (url.length > 2) {
+          url_type = url[2];
+          url_type = url_type.split('=')[1];
+          console.log(url_type);
+        }
+
+        if (type === 'ADHAR') {
+          console.log('Aadhaar success flow');
+          setTimeout(() => {
+            navigation.replace('success');
+          }, 500);
+        } else if (type === 'E-SIGN') {
+          console.log('E-Sign success flow');
+          setEsignStatusModal(true);
+        }
+      } else if (url.length > 1 && url_status === 'FAILURE') {
+        let url_message = url.length > 1 && url[1].split('=');
+        url_message = url_message.length > 1 ? decodeURI(url_message[1]) : '';
+
+        console.log(`${type} failed with message:`, url_message);
+        // setFailureMessage(url_message);
+        failureMessageRef.current = url_message;
+
+        if (type === 'ADHAR') {
+          setTimeout(() => {
+            navigation.replace('digi-locker');
+          }, 500);
+        } else if (type === 'E-SIGN') {
+          setTimeout(() => {
+            navigation.replace('e-sign');
+          }, 500);
+        }
+      }
+    } catch (err) {
+      console.error('Error parsing URL:', err);
+      Toast.show({ type: 'failure', text1: 'Something went wrong, please try again.' });
+    }
+  };
+
+  const handleStatusModalPress = () => {
+    setEsignStatusModal(false);
+    navigation.dispatch(StackActions.popToTop());
+    navigation.navigate('home');
+  };
+
   return (
-    <SafeAreaView
-      style={[Styles.flexOne, Styles.backgroundColorBlack]}
-      forceInset={CONSTANTS.forceInset}
-    >
-      {/* status bar */}
-      <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.WHITE} />
-
-      {/* navigation bar */}
-      <View style={[Styles.paddingHorizontal16]}>
-        <CustomNavBar navigationEnabled={true} title="Autopay details" />
+    <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}>
+      <View style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}>
+        <WebView
+          ref={webViewRef}
+          source={{ uri: webUrl }}
+          javaScriptEnabled
+          domStorageEnabled
+          incognito
+          onNavigationStateChange={handleWebNavigation}
+        />
       </View>
 
-      {/* webview */}
-      <View style={[Styles.flexGrowOne, Styles.backgroundColorBlack]}>
-        <Text style={[Styles.colorWhite, Styles.textAlignCenter]}>Webview</Text>
-      </View>
+      {/* E-Sign Success Modal */}
+      {esignStatusModal && (
+        <StatusModal
+          visible={esignStatusModal}
+          onProceed={handleStatusModalPress}
+          onClose={() => setEsignStatusModal(false)}
+        />
+      )}
     </SafeAreaView>
   );
-}
+};
 
-export default Webview;
+export default Webviews;

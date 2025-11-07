@@ -535,14 +535,14 @@ const AddPersonalDetails: React.FC = () => {
           contentContainerStyle={[Styles.padding16, Styles.paddingBottom32]}
         >
           <CustomNavBar navigationEnabled={true} type={1} title="Account Setup" />
-          <View style={[Styles.marginBottom24]}>
+          <View style={[Styles.marginBottom12]}>
             <Text
               style={[
                 Styles.poppinsMedium,
                 Styles.fontSize16,
                 Styles.lineHeight20,
                 Styles.colorBlack,
-                Styles.marginBottom4,
+                // Styles.marginBottom4,
               ]}
             >
               Add personal details

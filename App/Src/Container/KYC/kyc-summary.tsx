@@ -177,7 +177,7 @@ const KycSummary: React.FC = () => {
     } else if (id == 3) {
       navigation.navigate('add-nominee');
     } else if (id == 4) {
-      console.log('edit address');
+      navigation.navigate('add-address');
     }
   };
 
