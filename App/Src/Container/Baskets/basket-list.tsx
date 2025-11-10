@@ -163,6 +163,7 @@ const BasketList: React.FC = () => {
   const [screenLoader, setScreenLoader] = useState<boolean>(true);
 
   useEffect(() => {
+    setScreenLoader(true);
     _getBasketList();
   }, [isFocused]);
 

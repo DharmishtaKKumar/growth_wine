@@ -18,7 +18,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Accordion from 'react-native-collapsible/Accordion';
 import { StackNavigationProp } from '@react-navigation/stack';
-import { RouteProp, useNavigation } from '@react-navigation/native';
+import { RouteProp, useIsFocused, useNavigation } from '@react-navigation/native';
 
 // manual import
 import { COLORS, Styles } from '../../../Theme';
@@ -30,9 +30,10 @@ import { PrimaryButton } from '../../Component/Button';
 import { Composition, ScreenLoader } from '../../Component/Others';
 import { Statusbar } from '../../Component/Statusbar';
 import { FundCalculator } from '../../Component/Calculators';
-import { AreaChart } from '../../Component/Chart';
+// import { AreaChart } from '../../Component/Chart';
 import { Service } from '../../../Service';
 import { _formatAmount, _formatToRupees } from '../../../Helper';
+import { AreaChart } from '../../Component/Chart';
 
 const TAB_DATA = [
   {
@@ -50,63 +51,6 @@ const TAB_DATA = [
   {
     id: 4,
     name: 'Fund Overview',
-  },
-];
-
-const HOLDINGS_DATA = [
-  {
-    id: 1,
-    label: 'Equity',
-    value: 63.5,
-    color: '#7940E7',
-    funds: [
-      {
-        id: 1,
-        image: Images.fund_2,
-        name: 'Parag Parikh Flexi Cap Fund Direct Growth',
-        amount: '₹2,500',
-      },
-      {
-        id: 2,
-        image: Images.fund_1,
-        name: 'Zerodha Nifty 1D Rate Liquid ETF',
-        amount: '₹1,200',
-      },
-    ],
-  },
-  {
-    id: 2,
-    label: 'Debt',
-    value: 24.5,
-    color: '#4A3AFF',
-    funds: [
-      {
-        id: 1,
-        image: Images.fund_1,
-        name: 'Zerodha Nifty 1D Rate Liquid ETF',
-        amount: '₹1,200',
-      },
-      {
-        id: 2,
-        image: Images.fund_2,
-        name: 'UTI Nifty200 Momentum 30 Index Fund Direct Growth',
-        amount: '₹2,500',
-      },
-    ],
-  },
-  {
-    id: 3,
-    label: 'Others',
-    value: 12.3,
-    color: '#B89CFA',
-    funds: [
-      {
-        id: 1,
-        image: Images.fund_1,
-        name: 'Zerodha Nifty 1D Rate Liquid ETF',
-        amount: '₹1,200',
-      },
-    ],
   },
 ];
 
@@ -154,19 +98,31 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
   // useRef variable
   const scrollRef = useRef<ScrollView>(null);
 
+  // useIsFocused variable
+  const isFocused = useIsFocused();
+
   // useState variables
   const [data, setData] = useState<any>({});
-  // const [mfId, setMfId] = useState<number>(props.route.params?.id);
+  const [mfId, setMfId] = useState<number>(props.route.params?.id);
   const [selectedTab, setSelectedTab] = useState<number>(1);
   const [activeSections, setActiveSections] = useState<any>([]);
   const [active, setActive] = useState<any>([]);
   const [screenLoader, setScreenLoader] = useState<boolean>(true);
+  const [chartData, setChartData] = useState<any>({});
+  const [chartFilterId, setChartFilterId] = useState<number>(-1);
+  const [apiLoading, setApiLoading] = useState<boolean>(false);
 
   useEffect(() => {
     console.log('mf id::', props.route.params?.id);
-    // setMfId(props.route.params?.id);
+    setMfId(props.route.params?.id);
     _getFundDetail(props.route?.params?.id);
-  }, [props.route.params?.id]);
+  }, [props.route.params?.id, isFocused]);
+
+  useEffect(() => {
+    if (chartFilterId != -1) {
+      _getFundPerformance();
+    }
+  }, [chartFilterId]);
 
   // Function - handle tab
   const _handleTab = (id: number) => {
@@ -223,12 +179,49 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
       console.log(api, '==> response:', JSON.stringify(response), JSON.stringify(params));
 
       if (response.status_code === 200) {
+        const fund_data = response?.data;
+        const selected_filter_index = fund_data?.fund_perf_filters?.findIndex(
+          (filter: any) => filter.period == '1Y',
+        );
+        if (selected_filter_index == -1) {
+          setChartFilterId(fund_data.fund_perf_filters[0]?.filter_type); // initiate performance
+        } else {
+          setChartFilterId(fund_data.fund_perf_filters[selected_filter_index]?.filter_type); // initiate performance
+        }
         setData(response?.data);
       }
       setScreenLoader(false);
     } catch (err) {
       console.log('Something went wrong while fetching data', err);
       setScreenLoader(false);
+    }
+  }
+
+  // API Function - Get NAV history
+  async function _getFundPerformance() {
+    setApiLoading(true);
+    const get = false;
+    const api = 'mf-data/performance';
+    const token = null;
+    const params = {
+      mf_id: mfId,
+      filter_type: chartFilterId,
+    };
+
+    try {
+      const response = await Service(get, api, params, token);
+      console.log('graph data response: ::', JSON.stringify(response), 'params ==>', params);
+      if (response.status_code == 200) {
+        setChartData(response.data);
+      } else {
+        // Toast.show({ type: 'failure', text1: response.message });
+        setChartData({});
+      }
+      setApiLoading(false);
+      setScreenLoader(false);
+    } catch (err) {
+      console.log('Something went wrong!', err);
+      setApiLoading(false);
     }
   }
 
@@ -784,7 +777,7 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
                           Styles.colorBlack,
                         ]}
                       >
-                        3Y returns
+                        {data?.returns_year} returns
                       </Text>
                       <Text
                         style={[
@@ -795,7 +788,7 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
                           Styles.marginTop2,
                         ]}
                       >
-                        {data?.returns_percentage}
+                        {data?.returns_percentage}%
                       </Text>
                     </View>
                     {/* <View style={[Styles.alignItemsCenter]}>
@@ -864,16 +857,16 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
                   <Tabs type={3} data={TAB_DATA} selectedId={selectedTab} onSelect={_handleTab} />
                   {selectedTab == 1 ? (
                     <View style={[Styles.alignItemsCenter, Styles.paddingVertical16]}>
-                      {/* <AreaChart //data={require('../../../Assets/chart.json').datasets}
-                        chartData={require('../../../Assets/chart.json')}
-                        labels={require('../../../Assets/chart.json').labels}
-                        apiLoading={false}
-                        type={2}
-                        showNav={false}
-                        yAxisValues={[]}
-                        selectedId={1}
-                        onChangeFilter={(item) => null} /> */}
-                      <AreaChart type={2} />
+                      <AreaChart
+                        data={data?.fund_perf_filters}
+                        chartData={chartData}
+                        labels={chartData?.labels}
+                        apiLoading={apiLoading}
+                        // selectedId={fundData.fund_perf_filters[0].filter_type}
+                        yAxisValues={chartData?.datasets}
+                        selectedId={chartFilterId}
+                        onChangeFilter={(item) => setChartFilterId(item.filter_type)}
+                      />
                       {/* <ActivityIndicator size={'small'} color={COLORS.PRIMARY_COLOR} /> */}
                     </View>
                   ) : selectedTab == 2 ? (
@@ -892,7 +885,7 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
                           Holdings Breakdown
                         </Text>
                         <Composition
-                          data={HOLDINGS_DATA}
+                          data={data?.holdings_breakdown?.sections}
                           activeSections={activeSections}
                           onPress={_handleAccordion}
                         />

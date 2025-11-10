@@ -28,58 +28,6 @@ type RootStackParamList = {
 
 type NavigationType = StackNavigationProp<RootStackParamList>;
 
-const EMPTY_NOMINEE = [
-  {
-    nominee_id: null,
-    nominee_name: null,
-    nominee_relation: null,
-    relation: null,
-    nominee_dob: null,
-    dob_str: null,
-    allocation: 100,
-    identity_proof_type: null,
-    identity_proof_type_text: null,
-    identity_proof_number: null,
-    nominee_address: {
-      address_line_1: null,
-      state_id: null,
-      state_name: null,
-      city_id: null,
-      city: null,
-      pincode: null,
-      country_id: null,
-      country: null,
-    },
-    contact_detail: {
-      email: null,
-      country_code: null,
-      phone_number: null,
-    },
-    guardian_name: null,
-    guardian_dob: null,
-    guardian_relationship_id: null,
-    guardian_relationship: null,
-    guardian_id_proof_type: null,
-    guardian_id_proof_type_text: null,
-    guardian_id_proof_number: null,
-    guardian_contact_detail: {
-      email: null,
-      country_code: null,
-      phone_number: null,
-    },
-    guardian_address: {
-      address_line_1: null,
-      state_id: null,
-      state_name: null,
-      city_id: null,
-      city: null,
-      pincode: null,
-      country_id: null,
-      country: null,
-    },
-  },
-];
-
 const AddNominee: React.FC = () => {
   // useNavigation variable
   const navigation = useNavigation<NavigationType>();
@@ -115,7 +63,7 @@ const AddNominee: React.FC = () => {
     const params = {
       is_nominee_available: false,
       nominations_info_visibility: null,
-      nominee: EMPTY_NOMINEE,
+      nominee: [],
     };
     try {
       const response = await Service(get, api, params, token);

@@ -6,7 +6,16 @@
  *   Version : v1.1
  */
 import React, { useEffect, useRef, useState } from 'react';
-import { View, Text, ScrollView, TouchableOpacity, TextInput, Keyboard } from 'react-native';
+import {
+  View,
+  Text,
+  ScrollView,
+  TouchableOpacity,
+  TextInput,
+  Keyboard,
+  KeyboardAvoidingView,
+  Platform,
+} from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { useNavigation } from '@react-navigation/native';
@@ -163,161 +172,166 @@ const AddNewBank: React.FC = () => {
   return (
     <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]} edges={['top']}>
       <Statusbar type={1} />
-      <ScrollView
-        style={[Styles.flexOne, Styles.paddingVertical16]}
-        keyboardShouldPersistTaps={'always'}
-        bounces={false}
-        overScrollMode="never"
-        showsVerticalScrollIndicator={false}
-        contentContainerStyle={[
-          //   Styles.flexGrowOne,
-          Styles.paddingHorizontal16,
-          Styles.paddingBottom50,
-        ]}
+      <KeyboardAvoidingView
+        style={[Styles.flexOne]}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
       >
-        <CustomNavBar type={1} navigationEnabled={true} title="Add Bank Account" />
-        <View style={[Styles.marginTop16]}>
-          <View style={[Styles.marginBottom16]}>
-            <CustomTextInput
-              id="account-number"
-              type={2}
-              label="Account number"
-              isMandatory={true}
-              value={accountNumber}
-              inputRef={accountNumberRef}
-              error={accountNumberError}
-              placeHolder="Enter account number here"
-              editable={true}
-              focusId={focusId}
-              secureTextEntry={false}
-              returnKeyType="done"
-              keyboardType="number-pad"
-              autoCapitalize="none"
-              autoFocus={false}
-              onChangeText={(val) => setAccountNumber(val)}
-              onBlur={() => _onBlurAnimation()}
-              onFocus={() => _onFocusAnimation('account-number')}
-              autoCompleteType="none"
-              onSubmitEditing={() => accountNumberRef.current?.focus()}
-            />
-          </View>
-          <View style={[Styles.marginBottom16]}>
-            <CustomTextInput
-              id="name"
-              type={2}
-              label="Enter account holder name"
-              isMandatory={true}
-              value={name}
-              inputRef={nameRef}
-              error={nameError}
-              placeHolder="Enter name here"
-              editable={true}
-              focusId={focusId}
-              keyboardType="default"
-              secureTextEntry={false}
-              returnKeyType="done"
-              autoCapitalize="none"
-              autoFocus={false}
-              onChangeText={(val) => setName(val)}
-              onBlur={() => _onBlurAnimation()}
-              onFocus={() => _onFocusAnimation('name')}
-              autoCompleteType="none"
-              onSubmitEditing={() => nameRef.current?.focus()}
-            />
-          </View>
-          <View style={[Styles.marginBottom20]}>
-            <RadioGroup
-              data={GENERAL_DATA?.general_data?.bank_account_types}
-              label={'Account type'}
-              isMandatory={true}
-              selectedItem={accountType}
-              onSelectItem={_handleSelectAccountType}
-            />
-          </View>
-          <View style={[Styles.marginBottom16]}>
-            <CustomTextInput
-              id="ifsc"
-              type={2}
-              label="Enter IFSC code"
-              isMandatory={true}
-              value={ifscCode}
-              inputRef={ifscRef}
-              error={ifscCodeError}
-              placeHolder="Enter IFSC here"
-              editable={true}
-              focusId={focusId}
-              secureTextEntry={false}
-              keyboardType="default"
-              returnKeyType="done"
-              autoCapitalize="characters"
-              autoFocus={false}
-              onChangeText={(val) => setIfscCode(val)}
-              onBlur={() => _onBlurAnimation()}
-              onFocus={() => _onFocusAnimation('ifsc')}
-              autoCompleteType="none"
-              onSubmitEditing={() => Keyboard.dismiss()}
-            />
-          </View>
-          <TouchableOpacity
-            activeOpacity={0.8}
-            style={[Styles.rowCenter, Styles.marginBottom16]}
-            onPress={_setAsPrimary}
-          >
-            <Icon
-              name={setAsPrimary == true ? 'radio-checked' : 'unselected-radio'}
-              size={scaleWidth(24)}
-              color={setAsPrimary == true ? COLORS.PRIMARY : '#CAC9CB'}
-            />
-            <Text
-              style={[
-                Styles.poppinsRegular,
-                Styles.fontSize12,
-                Styles.lineHeight16,
-                Styles.colorBlack,
-                Styles.marginLeft8,
-              ]}
+        <ScrollView
+          style={[Styles.flexOne, Styles.paddingVertical16]}
+          keyboardShouldPersistTaps={'always'}
+          bounces={false}
+          overScrollMode="never"
+          showsVerticalScrollIndicator={false}
+          contentContainerStyle={[
+            //   Styles.flexGrowOne,
+            Styles.paddingHorizontal16,
+            Styles.paddingBottom50,
+          ]}
+        >
+          <CustomNavBar type={1} navigationEnabled={true} title="Add Bank Account" />
+          <View style={[Styles.marginTop16]}>
+            <View style={[Styles.marginBottom16]}>
+              <CustomTextInput
+                id="account-number"
+                type={2}
+                label="Account number"
+                isMandatory={true}
+                value={accountNumber}
+                inputRef={accountNumberRef}
+                error={accountNumberError}
+                placeHolder="Enter account number here"
+                editable={true}
+                focusId={focusId}
+                secureTextEntry={false}
+                returnKeyType="done"
+                keyboardType="number-pad"
+                autoCapitalize="none"
+                autoFocus={false}
+                onChangeText={(val) => setAccountNumber(val)}
+                onBlur={() => _onBlurAnimation()}
+                onFocus={() => _onFocusAnimation('account-number')}
+                autoCompleteType="none"
+                onSubmitEditing={() => accountNumberRef.current?.focus()}
+              />
+            </View>
+            <View style={[Styles.marginBottom16]}>
+              <CustomTextInput
+                id="name"
+                type={2}
+                label="Enter account holder name"
+                isMandatory={true}
+                value={name}
+                inputRef={nameRef}
+                error={nameError}
+                placeHolder="Enter name here"
+                editable={true}
+                focusId={focusId}
+                keyboardType="default"
+                secureTextEntry={false}
+                returnKeyType="done"
+                autoCapitalize="none"
+                autoFocus={false}
+                onChangeText={(val) => setName(val)}
+                onBlur={() => _onBlurAnimation()}
+                onFocus={() => _onFocusAnimation('name')}
+                autoCompleteType="none"
+                onSubmitEditing={() => nameRef.current?.focus()}
+              />
+            </View>
+            <View style={[Styles.marginBottom20]}>
+              <RadioGroup
+                data={GENERAL_DATA?.general_data?.bank_account_types}
+                label={'Account type'}
+                isMandatory={true}
+                selectedItem={accountType}
+                onSelectItem={_handleSelectAccountType}
+              />
+            </View>
+            <View style={[Styles.marginBottom16]}>
+              <CustomTextInput
+                id="ifsc"
+                type={2}
+                label="Enter IFSC code"
+                isMandatory={true}
+                value={ifscCode}
+                inputRef={ifscRef}
+                error={ifscCodeError}
+                placeHolder="Enter IFSC here"
+                editable={true}
+                focusId={focusId}
+                secureTextEntry={false}
+                keyboardType="default"
+                returnKeyType="done"
+                autoCapitalize="characters"
+                autoFocus={false}
+                onChangeText={(val) => setIfscCode(val)}
+                onBlur={() => _onBlurAnimation()}
+                onFocus={() => _onFocusAnimation('ifsc')}
+                autoCompleteType="none"
+                onSubmitEditing={() => Keyboard.dismiss()}
+              />
+            </View>
+            <TouchableOpacity
+              activeOpacity={0.8}
+              style={[Styles.rowCenter, Styles.marginBottom16]}
+              onPress={_setAsPrimary}
             >
-              Set as Primary
-            </Text>
-          </TouchableOpacity>
-          <View
-            style={[
-              Styles.backgroundColorPowderPink,
-              Styles.padding8,
-              Styles.borderRadius12,
-              Styles.marginBottom24,
-            ]}
-          >
-            <View style={[Styles.row]}>
               <Icon
-                name="info-circle"
-                size={scaleWidth(10)}
-                color={COLORS.PRIMARY}
-                style={[Styles.marginRight6]}
+                name={setAsPrimary == true ? 'radio-checked' : 'unselected-radio'}
+                size={scaleWidth(24)}
+                color={setAsPrimary == true ? COLORS.PRIMARY : '#CAC9CB'}
               />
               <Text
                 style={[
                   Styles.poppinsRegular,
-                  Styles.fontSize10,
-                  Styles.lineHeight14,
-                  Styles.colorPrimary,
+                  Styles.fontSize12,
+                  Styles.lineHeight16,
+                  Styles.colorBlack,
+                  Styles.marginLeft8,
                 ]}
               >
-                We’ll debit ₹1 from your account to verify the details. We’ll refund this once the
-                verification is complete .
+                Set as Primary
               </Text>
+            </TouchableOpacity>
+            <View
+              style={[
+                Styles.backgroundColorPowderPink,
+                Styles.padding8,
+                Styles.borderRadius12,
+                Styles.marginBottom24,
+              ]}
+            >
+              <View style={[Styles.row]}>
+                <Icon
+                  name="info-circle"
+                  size={scaleWidth(10)}
+                  color={COLORS.PRIMARY}
+                  style={[Styles.marginRight6]}
+                />
+                <Text
+                  style={[
+                    Styles.poppinsRegular,
+                    Styles.fontSize10,
+                    Styles.lineHeight14,
+                    Styles.colorPrimary,
+                  ]}
+                >
+                  We’ll debit ₹1 from your account to verify the details. We’ll refund this once the
+                  verification is complete .
+                </Text>
+              </View>
             </View>
           </View>
-        </View>
-        <PrimaryButton
-          type={1}
-          loading={apiLoading}
-          isDisabled={apiLoading}
-          card={false}
-          label="Verify"
-          onPress={_handleVerify}
-        />
-      </ScrollView>
+          <PrimaryButton
+            type={1}
+            loading={apiLoading}
+            isDisabled={apiLoading}
+            card={false}
+            label="Verify"
+            onPress={_handleVerify}
+          />
+        </ScrollView>
+      </KeyboardAvoidingView>
       {showPennyDrop && <PennyDrop show={showPennyDrop} onClose={() => setShowPennyDrop(false)} />}
 
       {showSuccessModal && (

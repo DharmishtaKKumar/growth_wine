@@ -5,7 +5,15 @@
  * Version : v1.1
  */
 import React, { useEffect, useRef, useState } from 'react';
-import { View, Text, ScrollView, TextInput, Keyboard } from 'react-native';
+import {
+  View,
+  Text,
+  ScrollView,
+  TextInput,
+  Keyboard,
+  KeyboardAvoidingView,
+  Platform,
+} from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { useNavigation } from '@react-navigation/native';
@@ -203,74 +211,79 @@ const AddPan: React.FC = () => {
   return (
     <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]} edges={['top']}>
       <Statusbar type={1} />
-      <ScrollView
-        keyboardShouldPersistTaps={'always'}
-        bounces={false}
-        overScrollMode="never"
-        showsVerticalScrollIndicator={false}
-        contentContainerStyle={[Styles.padding16]}
+      <KeyboardAvoidingView
+        style={[Styles.flexOne]}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
       >
-        <CustomNavBar navigationEnabled={true} type={1} title="Account setup" />
-        <View>
-          <Text
-            style={[
-              Styles.poppinsMedium,
-              Styles.fontSize16,
-              Styles.lineHeight20,
-              Styles.colorBlack,
-              Styles.marginBottom4,
-            ]}
-          >
-            Enter your PAN number
-          </Text>
-          <Text
-            style={[
-              Styles.poppinsRegular,
-              Styles.fontSize14,
-              Styles.lineHeight20,
-              Styles.colorGraniteGray,
-            ]}
-          >
-            This helps verify your identity for KYC compliance.
-          </Text>
-          <View style={[Styles.marginTop24]}>
-            <CustomTextInput
-              id="pan"
-              type={1}
-              label="PAN number"
-              isMandatory={true}
-              value={pan}
-              inputRef={panRef}
-              error={panError}
-              placeHolder="Enter PAN number"
-              editable={true}
-              focusId={focusId}
-              secureTextEntry={false}
-              returnKeyType="done"
-              maxLength={10}
-              autoCapitalize="characters"
-              autoFocus={false}
-              onChangeText={(val) => setPan(val)}
-              onBlur={() => _onBlurAnimation()}
-              onFocus={() => _onFocusAnimation('pan')}
-              autoCompleteType="none"
-              onSubmitEditing={() => Keyboard.dismiss()}
-            />
-          </View>
+        <ScrollView
+          keyboardShouldPersistTaps={'always'}
+          bounces={false}
+          overScrollMode="never"
+          showsVerticalScrollIndicator={false}
+          contentContainerStyle={[Styles.padding16]}
+        >
+          <CustomNavBar navigationEnabled={true} type={1} title="Account setup" />
+          <View>
+            <Text
+              style={[
+                Styles.poppinsMedium,
+                Styles.fontSize16,
+                Styles.lineHeight20,
+                Styles.colorBlack,
+                Styles.marginBottom4,
+              ]}
+            >
+              Enter your PAN number
+            </Text>
+            <Text
+              style={[
+                Styles.poppinsRegular,
+                Styles.fontSize14,
+                Styles.lineHeight20,
+                Styles.colorGraniteGray,
+              ]}
+            >
+              This helps verify your identity for KYC compliance.
+            </Text>
+            <View style={[Styles.marginTop24]}>
+              <CustomTextInput
+                id="pan"
+                type={1}
+                label="PAN number"
+                isMandatory={true}
+                value={pan}
+                inputRef={panRef}
+                error={panError}
+                placeHolder="Enter PAN number"
+                editable={true}
+                focusId={focusId}
+                secureTextEntry={false}
+                returnKeyType="done"
+                maxLength={10}
+                autoCapitalize="characters"
+                autoFocus={false}
+                onChangeText={(val) => setPan(val)}
+                onBlur={() => _onBlurAnimation()}
+                onFocus={() => _onFocusAnimation('pan')}
+                autoCompleteType="none"
+                onSubmitEditing={() => Keyboard.dismiss()}
+              />
+            </View>
 
-          <View style={[Styles.marginTop16]}>
-            <CustomDatePicker
-              label="Date of birth"
-              isMandatory={true}
-              type={1}
-              error={dobError}
-              value={dob}
-              maxDate={maxDate}
-              onConfirm={(val) => setDob(val)}
-            />
+            <View style={[Styles.marginTop16]}>
+              <CustomDatePicker
+                label="Date of birth"
+                isMandatory={true}
+                type={1}
+                error={dobError}
+                value={dob}
+                maxDate={maxDate}
+                onConfirm={(val) => setDob(val)}
+              />
+            </View>
           </View>
-        </View>
-      </ScrollView>
+        </ScrollView>
+      </KeyboardAvoidingView>
       <View style={[Styles.padding16, Styles.alignItemsCenter]}>
         <Text
           style={[

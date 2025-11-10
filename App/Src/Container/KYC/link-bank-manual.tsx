@@ -120,10 +120,10 @@ const LinkBankManual: React.FC = () => {
     } else if (!/^[A-Za-z0-9]+$/.test(ifscCode)) {
       setIfscCodeError('Invalid ifsc code.');
       return false;
-    } else if (name == null || name.length == 0) {
+    } else if (name == null || name.trim().length === 0) {
       setNameError('Please provide account holder name.');
       return false;
-    } else if (!/^[A-Za-z]+$/.test(name)) {
+    } else if (!/^[A-Za-z\s]+$/.test(name.trim())) {
       setNameError('Invalid holder name.');
       return false;
     }

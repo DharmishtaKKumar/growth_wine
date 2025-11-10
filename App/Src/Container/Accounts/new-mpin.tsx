@@ -5,7 +5,15 @@
  * Version : v1.1
  */
 import React, { useEffect, useRef, useState } from 'react';
-import { View, Text, ScrollView, TextInput, Keyboard } from 'react-native';
+import {
+  View,
+  Text,
+  ScrollView,
+  TextInput,
+  Keyboard,
+  KeyboardAvoidingView,
+  Platform,
+} from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { RouteProp, useNavigation } from '@react-navigation/native';
@@ -168,73 +176,79 @@ const NewMpin: React.FC<ChangeMpinRouteProps> = (props: ChangeMpinRouteProps) =>
   return (
     <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]} edges={['top']}>
       <Statusbar type={1} />
-      <ScrollView
-        keyboardShouldPersistTaps={'always'}
-        bounces={false}
-        overScrollMode="never"
-        showsVerticalScrollIndicator={false}
-        contentContainerStyle={[Styles.padding16]}
+      <KeyboardAvoidingView
+        style={[Styles.flexOne]}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
       >
-        <CustomNavBar navigationEnabled={true} type={1} title="Set new MPIN" />
-        <View style={[Styles.marginVertical8]}>
-          <Text
-            style={[
-              Styles.poppinsRegular,
-              Styles.fontSize14,
-              Styles.lineHeight22,
-              Styles.colorTextBlack,
-            ]}
-          >
-            Set a new 4-digit PIN and confirm it to complete the update.
-          </Text>
-        </View>
-        <View style={[Styles.marginTop16]}>
-          <OtpInput
-            id={'pin'}
-            label={'Enter new 4 Digit PIN'}
-            type={2}
-            isPin={false}
-            value={pin}
-            error={pinError}
-            autoFocus={true}
-            pinInvalid={invalidPin}
-            inputRef={pinRef}
-            focusId={focusId}
-            onFocus={() => _onFocusAnimation('pin')}
-            onBlur={() => _onBlurAnimation()}
-            onChangeValue={_handlePin}
-            onSubmit={() => Keyboard.dismiss()}
-          />
-        </View>
-        <View style={[Styles.marginTop24]}>
-          <OtpInput
-            id={'confirm-pin'}
-            label={'Confirm your 4 Digit PIN'}
-            type={2}
-            isPin={false}
-            value={confirmPin}
-            error={confirmPinError}
-            autoFocus={false}
-            pinInvalid={invalidPin}
-            inputRef={confirmPinRef}
-            focusId={focusId}
-            onFocus={() => _onFocusAnimation('confirm-pin')}
-            onBlur={() => _onBlurAnimation()}
-            onChangeValue={_handleConfirmPin}
-            onSubmit={() => Keyboard.dismiss()}
-          />
-        </View>
-        <View style={[Styles.marginTop24]}>
-          <PrimaryButton
-            type={1}
-            label={'Continue'}
-            isDisabled={apiLoading}
-            loading={apiLoading}
-            card={false}
-            onPress={_handleContinue}
-          />
-        </View>
-      </ScrollView>
+        <ScrollView
+          keyboardShouldPersistTaps={'always'}
+          bounces={false}
+          overScrollMode="never"
+          showsVerticalScrollIndicator={false}
+          contentContainerStyle={[Styles.padding16]}
+        >
+          <CustomNavBar navigationEnabled={true} type={1} title="Set new MPIN" />
+          <View style={[Styles.marginVertical8]}>
+            <Text
+              style={[
+                Styles.poppinsRegular,
+                Styles.fontSize14,
+                Styles.lineHeight22,
+                Styles.colorTextBlack,
+              ]}
+            >
+              Set a new 4-digit PIN and confirm it to complete the update.
+            </Text>
+          </View>
+          <View style={[Styles.marginTop16]}>
+            <OtpInput
+              id={'pin'}
+              label={'Enter new 4 Digit PIN'}
+              type={2}
+              isPin={false}
+              value={pin}
+              error={pinError}
+              autoFocus={true}
+              pinInvalid={invalidPin}
+              inputRef={pinRef}
+              focusId={focusId}
+              onFocus={() => _onFocusAnimation('pin')}
+              onBlur={() => _onBlurAnimation()}
+              onChangeValue={_handlePin}
+              onSubmit={() => Keyboard.dismiss()}
+            />
+          </View>
+          <View style={[Styles.marginTop24]}>
+            <OtpInput
+              id={'confirm-pin'}
+              label={'Confirm your 4 Digit PIN'}
+              type={2}
+              isPin={false}
+              value={confirmPin}
+              error={confirmPinError}
+              autoFocus={false}
+              pinInvalid={invalidPin}
+              inputRef={confirmPinRef}
+              focusId={focusId}
+              onFocus={() => _onFocusAnimation('confirm-pin')}
+              onBlur={() => _onBlurAnimation()}
+              onChangeValue={_handleConfirmPin}
+              onSubmit={() => Keyboard.dismiss()}
+            />
+          </View>
+          <View style={[Styles.marginTop24]}>
+            <PrimaryButton
+              type={1}
+              label={'Continue'}
+              isDisabled={apiLoading}
+              loading={apiLoading}
+              card={false}
+              onPress={_handleContinue}
+            />
+          </View>
+        </ScrollView>
+      </KeyboardAvoidingView>
+
       {/* delete mandate success modal */}
       {showSuccessModal && (
         <SuccessModal

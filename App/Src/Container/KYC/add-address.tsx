@@ -5,7 +5,7 @@
  * Version : v1.1
  */
 import React, { useEffect, useRef, useState } from 'react';
-import { View, Text, ScrollView, TouchableOpacity, TextInput } from 'react-native';
+import { View, Text, ScrollView, TouchableOpacity, TextInput, Platform } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { useIsFocused, useNavigation } from '@react-navigation/native';
@@ -22,6 +22,7 @@ import { DropDownModal, SuccessModal } from '../../Component/Modal';
 import { useSelector } from 'react-redux';
 import { Service } from '../../../Service';
 import Toast from 'react-native-toast-message';
+import { KeyboardAvoidingView } from 'react-native';
 
 // Define the parameter types for each screen in the stack
 type RootStackParamList = {
@@ -440,7 +441,10 @@ const AddAddress: React.FC = () => {
   return (
     <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]} edges={['top']}>
       <Statusbar type={1} />
-      <View style={[Styles.flexOne]}>
+      <KeyboardAvoidingView
+        style={[Styles.flexOne]}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+      >
         <ScrollView
           keyboardShouldPersistTaps={'always'}
           bounces={false}
@@ -858,7 +862,7 @@ const AddAddress: React.FC = () => {
             onPress={_handleContinue}
           />
         </View>
-      </View>
+      </KeyboardAvoidingView>
 
       {/* country drop down modal */}
       {showCountryModal == true && (

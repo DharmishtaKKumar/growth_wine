@@ -6,7 +6,15 @@
  *   Version : v1.1
  */
 import React, { useRef, useState, useEffect } from 'react';
-import { Image, Modal, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import {
+  Image,
+  KeyboardAvoidingView,
+  Modal,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
+} from 'react-native';
 import { COLORS, Styles } from '../../../Theme';
 import Images from '../../../Assets/Images';
 import Icon from '../../../Assets/icon';
@@ -15,6 +23,7 @@ import { AmountInput } from '../FormElements';
 import { _formatToRupees } from '../../../Helper/converter';
 // import COLOUR from '../../../Theme/colors';
 import { PrimaryButton } from '../Button';
+import { Platform } from 'react-native';
 
 // props
 type SetEditSipProp = {
@@ -72,253 +81,255 @@ const EditSipModal: React.FC<SetEditSipProp> = (props: SetEditSipProp) => {
           Styles.backgroundColorModal,
         ]}
       >
-        <View
-          style={[
-            Styles.Width352,
-            Styles.padding16,
-            Styles.borderTopRightRadius24,
-            Styles.borderTopLeftRadius24,
-            Styles.backgroundColorWhite,
-            Styles.paddingBottom32,
-          ]}
-        >
-          <View style={[Styles.row, Styles.rowCenter, Styles.spaceBetween]}>
-            <Text
-              style={[
-                Styles.fontSize14,
-                Styles.lineHeight28,
-                Styles.poppinsSemiBold,
-                Styles.colorBlack,
-              ]}
-            >
-              Edit SIP
-            </Text>
-            <TouchableOpacity activeOpacity={0.7} onPress={() => _onClose()}>
-              <Icon name={'close'} size={scaleWidth(16)} color={COLORS.DAVY_GREY} />
-            </TouchableOpacity>
-          </View>
-
+        <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
           <View
             style={[
-              Styles.marginTop16,
-              Styles.borderWidth1,
-              Styles.borderColorLightLavender,
-              Styles.borderRadius16,
-              Styles.marginBottom16,
-              Styles.backgroundLavenderLite,
+              Styles.Width352,
+              Styles.padding16,
+              Styles.borderTopRightRadius24,
+              Styles.borderTopLeftRadius24,
+              Styles.backgroundColorWhite,
+              Styles.paddingBottom32,
             ]}
           >
-            <View style={[Styles.row, Styles.spaceBetween, Styles.center]}>
-              <View style={[Styles.paddingLeft12, Styles.paddingVertical16, Styles.center]}>
-                <Image
-                  source={Images.house}
-                  style={[
-                    Styles.Height40,
-                    Styles.Width40,
-                    Styles.borderRadius106,
-                    Styles.backgroundColorWhite,
-                    Styles.resizeModeContain,
-                  ]}
-                />
-              </View>
-              <View style={[Styles.flexOne, Styles.marginLeft8, Styles.paddingVertical16]}>
-                <Text
-                  style={[
-                    Styles.fontSize14,
-                    Styles.lineHeight16,
-                    Styles.poppinsMedium,
-                    Styles.colorBlack,
-                  ]}
-                >
-                  Dream home
-                </Text>
-                <Text
-                  style={[
-                    Styles.fontSize12,
-                    Styles.lineHeight20,
-                    Styles.poppinsRegular,
-                    Styles.colorBlack,
-                  ]}
-                >
-                  Your goal{' '}
-                  <Text
-                    style={[
-                      Styles.fontSize14,
-                      Styles.lineHeight20,
-                      Styles.interSemiBold,
-                      Styles.colorBlack,
-                    ]}
-                  >
-                    ₹1.75 Cr.{' '}
-                    <Text
-                      style={[
-                        Styles.fontSize12,
-                        Styles.lineHeight20,
-                        Styles.poppinsRegular,
-                        Styles.colorBlack,
-                      ]}
-                    >
-                      in{' '}
-                      <Text
-                        style={[
-                          Styles.fontSize14,
-                          Styles.lineHeight20,
-                          Styles.poppinsSemiBold,
-                          Styles.colorBlack,
-                        ]}
-                      >
-                        15 years
-                      </Text>
-                    </Text>
-                  </Text>
-                </Text>
-              </View>
+            <View style={[Styles.row, Styles.rowCenter, Styles.spaceBetween]}>
+              <Text
+                style={[
+                  Styles.fontSize14,
+                  Styles.lineHeight28,
+                  Styles.poppinsSemiBold,
+                  Styles.colorBlack,
+                ]}
+              >
+                Edit SIP
+              </Text>
+              <TouchableOpacity activeOpacity={0.7} onPress={() => _onClose()}>
+                <Icon name={'close'} size={scaleWidth(16)} color={COLORS.DAVY_GREY} />
+              </TouchableOpacity>
             </View>
 
             <View
               style={[
-                Styles.backgroundColorWhite,
-                Styles.paddingHorizontal12,
-                Styles.borderBottomLeftRadius16,
-                Styles.borderBottomRightRadius16,
+                Styles.marginTop16,
+                Styles.borderWidth1,
+                Styles.borderColorLightLavender,
+                Styles.borderRadius16,
+                Styles.marginBottom16,
+                Styles.backgroundLavenderLite,
               ]}
             >
-              <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween]}>
-                {/* <View> */}
-                <Text
-                  style={[
-                    Styles.fontSize12,
-                    Styles.lineHeight16,
-                    Styles.poppinsMedium,
-                    Styles.colorBlack,
-                    Styles.paddingTop12,
-                  ]}
-                >
-                  Edit SIP amount
-                </Text>
-                {/* </View> */}
-                <View style={[Styles.Width114]}>
-                  <AmountInput
-                    id="sip"
-                    value={_formatToRupees(sipAmount)}
-                    type={1}
-                    placeHolder="70,00,000"
-                    autoCapitalize="none"
-                    customWrapperStyle={[Styles.Height32]}
-                    focusId={focusId}
-                    isMandatory={false}
-                    editable={true}
-                    inputRef={sipAmountRef}
-                    returnKeyType="done"
-                    secureTextEntry={false}
-                    maxLength={8}
-                    error={sipAmountError}
-                    onFocus={() => _onFocusAnimation('phone')}
-                    onBlur={() => _onBlurAnimation()}
-                    onSubmitEditing={() => lumpsumAmountRef.current?.focus()}
-                    onChangeText={(val: string) => setSipAmount(val)}
-                    autoCompleteType="off"
+              <View style={[Styles.row, Styles.spaceBetween, Styles.center]}>
+                <View style={[Styles.paddingLeft12, Styles.paddingVertical16, Styles.center]}>
+                  <Image
+                    source={Images.house}
+                    style={[
+                      Styles.Height40,
+                      Styles.Width40,
+                      Styles.borderRadius106,
+                      Styles.backgroundColorWhite,
+                      Styles.resizeModeContain,
+                    ]}
                   />
+                </View>
+                <View style={[Styles.flexOne, Styles.marginLeft8, Styles.paddingVertical16]}>
+                  <Text
+                    style={[
+                      Styles.fontSize14,
+                      Styles.lineHeight16,
+                      Styles.poppinsMedium,
+                      Styles.colorBlack,
+                    ]}
+                  >
+                    Dream home
+                  </Text>
+                  <Text
+                    style={[
+                      Styles.fontSize12,
+                      Styles.lineHeight20,
+                      Styles.poppinsRegular,
+                      Styles.colorBlack,
+                    ]}
+                  >
+                    Your goal{' '}
+                    <Text
+                      style={[
+                        Styles.fontSize14,
+                        Styles.lineHeight20,
+                        Styles.interSemiBold,
+                        Styles.colorBlack,
+                      ]}
+                    >
+                      ₹1.75 Cr.{' '}
+                      <Text
+                        style={[
+                          Styles.fontSize12,
+                          Styles.lineHeight20,
+                          Styles.poppinsRegular,
+                          Styles.colorBlack,
+                        ]}
+                      >
+                        in{' '}
+                        <Text
+                          style={[
+                            Styles.fontSize14,
+                            Styles.lineHeight20,
+                            Styles.poppinsSemiBold,
+                            Styles.colorBlack,
+                          ]}
+                        >
+                          15 years
+                        </Text>
+                      </Text>
+                    </Text>
+                  </Text>
                 </View>
               </View>
 
               <View
                 style={[
-                  Styles.row,
-                  // Styles.marginTop8,
-                  Styles.marginBottom8,
-                  Styles.alignItemsCenter,
-                  Styles.spaceBetween,
+                  Styles.backgroundColorWhite,
+                  Styles.paddingHorizontal12,
+                  Styles.borderBottomLeftRadius16,
+                  Styles.borderBottomRightRadius16,
                 ]}
               >
-                <View>
+                <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween]}>
+                  {/* <View> */}
                   <Text
                     style={[
                       Styles.fontSize12,
                       Styles.lineHeight16,
                       Styles.poppinsMedium,
                       Styles.colorBlack,
+                      Styles.paddingTop12,
                     ]}
                   >
-                    Edit Lumpsum amount
+                    Edit SIP amount
                   </Text>
+                  {/* </View> */}
+                  <View style={[Styles.Width114]}>
+                    <AmountInput
+                      id="sip"
+                      value={_formatToRupees(sipAmount)}
+                      type={1}
+                      placeHolder="70,00,000"
+                      autoCapitalize="none"
+                      customWrapperStyle={[Styles.Height32]}
+                      focusId={focusId}
+                      isMandatory={false}
+                      editable={true}
+                      inputRef={sipAmountRef}
+                      returnKeyType="done"
+                      secureTextEntry={false}
+                      maxLength={8}
+                      error={sipAmountError}
+                      onFocus={() => _onFocusAnimation('phone')}
+                      onBlur={() => _onBlurAnimation()}
+                      onSubmitEditing={() => lumpsumAmountRef.current?.focus()}
+                      onChangeText={(val: string) => setSipAmount(val)}
+                      autoCompleteType="off"
+                    />
+                  </View>
                 </View>
-                <View style={[Styles.Width114]}>
-                  <AmountInput
-                    id="lumpsum"
-                    value={_formatToRupees(lumpsumAmount)}
-                    type={1}
-                    customWrapperStyle={[Styles.Height32]}
-                    placeHolder="70,00,000"
-                    autoCapitalize="none"
-                    focusId={focusId}
-                    isMandatory={false}
-                    editable={true}
-                    inputRef={lumpsumAmountRef}
-                    returnKeyType="done"
-                    secureTextEntry={false}
-                    maxLength={8}
-                    error={lumpsumAmountError}
-                    onFocus={() => _onFocusAnimation('phone')}
-                    onBlur={() => _onBlurAnimation()}
-                    onSubmitEditing={() => lumpsumAmountRef.current?.focus()}
-                    onChangeText={(val: string) => setLumpsumAmount(val)}
-                    autoCompleteType="off"
-                  />
+
+                <View
+                  style={[
+                    Styles.row,
+                    // Styles.marginTop8,
+                    Styles.marginBottom8,
+                    Styles.alignItemsCenter,
+                    Styles.spaceBetween,
+                  ]}
+                >
+                  <View>
+                    <Text
+                      style={[
+                        Styles.fontSize12,
+                        Styles.lineHeight16,
+                        Styles.poppinsMedium,
+                        Styles.colorBlack,
+                      ]}
+                    >
+                      Edit Lumpsum amount
+                    </Text>
+                  </View>
+                  <View style={[Styles.Width114]}>
+                    <AmountInput
+                      id="lumpsum"
+                      value={_formatToRupees(lumpsumAmount)}
+                      type={1}
+                      customWrapperStyle={[Styles.Height32]}
+                      placeHolder="70,00,000"
+                      autoCapitalize="none"
+                      focusId={focusId}
+                      isMandatory={false}
+                      editable={true}
+                      inputRef={lumpsumAmountRef}
+                      returnKeyType="done"
+                      secureTextEntry={false}
+                      maxLength={8}
+                      error={lumpsumAmountError}
+                      onFocus={() => _onFocusAnimation('phone')}
+                      onBlur={() => _onBlurAnimation()}
+                      onSubmitEditing={() => lumpsumAmountRef.current?.focus()}
+                      onChangeText={(val: string) => setLumpsumAmount(val)}
+                      autoCompleteType="off"
+                    />
+                  </View>
                 </View>
               </View>
             </View>
-          </View>
 
-          <View
-            style={[
-              Styles.backgroundColorMistyRose,
-              Styles.borderRadius16,
-              Styles.paddingVertical8,
-              Styles.paddingHorizontal10,
-              Styles.row,
-            ]}
-          >
-            {/* <Icon
+            <View
+              style={[
+                Styles.backgroundColorMistyRose,
+                Styles.borderRadius16,
+                Styles.paddingVertical8,
+                Styles.paddingHorizontal10,
+                Styles.row,
+              ]}
+            >
+              {/* <Icon
               name={'note'}
               size={scaleWidth(16)}
               color={COLOUR.BROWN}
               style={[Styles.marginRight8]}
             /> */}
-            <Image
-              source={Images.note_icon}
-              // size={scaleWidth(16)}
-              style={[
-                Styles.marginRight8,
-                Styles.marginTop4,
-                Styles.HeightWidth16,
-                Styles.tintColorBrown,
-              ]}
-            />
+              <Image
+                source={Images.note_icon}
+                // size={scaleWidth(16)}
+                style={[
+                  Styles.marginRight8,
+                  Styles.marginTop4,
+                  Styles.HeightWidth16,
+                  Styles.tintColorBrown,
+                ]}
+              />
 
-            <Text
-              style={[
-                Styles.fontSize12,
-                Styles.lineHeight18,
-                Styles.poppinsRegular,
-                Styles.colorBrown,
-              ]}
-            >
-              Lowering your SIP means you may fall short of your dream home goal.
-            </Text>
-          </View>
+              <Text
+                style={[
+                  Styles.fontSize12,
+                  Styles.lineHeight18,
+                  Styles.poppinsRegular,
+                  Styles.colorBrown,
+                ]}
+              >
+                Lowering your SIP means you may fall short of your dream home goal.
+              </Text>
+            </View>
 
-          <View style={[Styles.marginTop16, Styles.backgroundColorWhite]}>
-            <PrimaryButton
-              label="Confirm"
-              type={1}
-              isDisabled={false}
-              loading={false}
-              card={false}
-              onPress={_handleContinue}
-            />
+            <View style={[Styles.marginTop16, Styles.backgroundColorWhite]}>
+              <PrimaryButton
+                label="Confirm"
+                type={1}
+                isDisabled={false}
+                loading={false}
+                card={false}
+                onPress={_handleContinue}
+              />
+            </View>
           </View>
-        </View>
+        </KeyboardAvoidingView>
       </View>
     </Modal>
   );

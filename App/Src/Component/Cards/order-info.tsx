@@ -1,5 +1,5 @@
-/* File : manage-sip-card.tsx
- * Description :Manage sip card card component
+/* File : order-info.tsx
+ * Description :order info card card component
  * Author URI : https://evoqins.com
  * Integrations : @react-native-clipboard/clipboard
  * Version : v1.1

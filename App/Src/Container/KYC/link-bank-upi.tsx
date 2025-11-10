@@ -5,7 +5,15 @@
  * Version : v1.1
  */
 import React, { useEffect, useRef, useState } from 'react';
-import { View, Text, Image, TextInput, Keyboard } from 'react-native';
+import {
+  View,
+  Text,
+  Image,
+  TextInput,
+  Keyboard,
+  KeyboardAvoidingView,
+  Platform,
+} from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { useNavigation } from '@react-navigation/native';
@@ -68,88 +76,90 @@ const LinkBankUpi: React.FC = () => {
   return (
     <SafeAreaView style={[Styles.flexGrowOne]} edges={[]}>
       <View style={[Styles.backgroundColorModal, Styles.flexOne, Styles.justifyFlexEnd]}>
-        <View
-          style={[
-            Styles.FullWidth,
-            Styles.backgroundColorWhite,
-            Styles.borderTopLeftRadius24,
-            Styles.borderTopRightRadius24,
-            Styles.padding16,
-            Styles.paddingTop24,
-          ]}
-        >
-          <View style={[Styles.rowCenter]}>
-            <Text
-              style={[
-                Styles.poppinsMedium,
-                Styles.fontSize16,
-                Styles.lineHeight20,
-                Styles.colorBlack,
-                Styles.marginRight6,
-              ]}
-            >
-              Verify via UPI payments
-            </Text>
-            <View style={[Styles.rowCenter]}>
-              <Image source={Images.flash} style={[Styles.HeightWidth16]} />
-              <Text
-                style={[
-                  Styles.poppinsRegular,
-                  Styles.fontSize10,
-                  Styles.lineHeight14,
-                  Styles.colorPrimary,
-                ]}
-              >
-                FASTEST
-              </Text>
-            </View>
-          </View>
-          <Text
+        <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
+          <View
             style={[
-              Styles.poppinsRegular,
-              Styles.fontSize14,
-              Styles.lineHeight20,
-              Styles.colorGraniteGray,
-              Styles.marginBottom16,
-              Styles.marginTop4,
+              Styles.FullWidth,
+              Styles.backgroundColorWhite,
+              Styles.borderTopLeftRadius24,
+              Styles.borderTopRightRadius24,
+              Styles.padding16,
+              Styles.paddingTop24,
             ]}
           >
-            ₹1 for verification, instant refund
-          </Text>
-          <View style={[Styles.marginBottom8]}>
-            <CustomTextInput
-              id="upi-id"
-              type={2}
-              label="Enter UPI ID"
-              isMandatory={true}
-              value={upiId}
-              inputRef={upiRef}
-              error={upiError}
-              placeHolder="Enter UPI ID here"
-              editable={true}
-              focusId={focusId}
-              secureTextEntry={false}
-              returnKeyType="done"
-              autoCapitalize="none"
-              autoFocus={false}
-              onChangeText={(val) => setUpiId(val)}
-              onBlur={() => _onBlurAnimation()}
-              onFocus={() => _onFocusAnimation('upi-id')}
-              autoCompleteType="none"
-              onSubmitEditing={() => Keyboard.dismiss()}
-            />
+            <View style={[Styles.rowCenter]}>
+              <Text
+                style={[
+                  Styles.poppinsMedium,
+                  Styles.fontSize16,
+                  Styles.lineHeight20,
+                  Styles.colorBlack,
+                  Styles.marginRight6,
+                ]}
+              >
+                Verify via UPI payments
+              </Text>
+              <View style={[Styles.rowCenter]}>
+                <Image source={Images.flash} style={[Styles.HeightWidth16]} />
+                <Text
+                  style={[
+                    Styles.poppinsRegular,
+                    Styles.fontSize10,
+                    Styles.lineHeight14,
+                    Styles.colorPrimary,
+                  ]}
+                >
+                  FASTEST
+                </Text>
+              </View>
+            </View>
+            <Text
+              style={[
+                Styles.poppinsRegular,
+                Styles.fontSize14,
+                Styles.lineHeight20,
+                Styles.colorGraniteGray,
+                Styles.marginBottom16,
+                Styles.marginTop4,
+              ]}
+            >
+              ₹1 for verification, instant refund
+            </Text>
+            <View style={[Styles.marginBottom8]}>
+              <CustomTextInput
+                id="upi-id"
+                type={2}
+                label="Enter UPI ID"
+                isMandatory={true}
+                value={upiId}
+                inputRef={upiRef}
+                error={upiError}
+                placeHolder="Enter UPI ID here"
+                editable={true}
+                focusId={focusId}
+                secureTextEntry={false}
+                returnKeyType="done"
+                autoCapitalize="none"
+                autoFocus={false}
+                onChangeText={(val) => setUpiId(val)}
+                onBlur={() => _onBlurAnimation()}
+                onFocus={() => _onFocusAnimation('upi-id')}
+                autoCompleteType="none"
+                onSubmitEditing={() => Keyboard.dismiss()}
+              />
+            </View>
+            <View style={[Styles.marginVertical16]}>
+              <PrimaryButton
+                type={1}
+                loading={false}
+                isDisabled={false}
+                card={false}
+                label="Link bank"
+                onPress={_linkBank}
+              />
+            </View>
           </View>
-          <View style={[Styles.marginVertical16]}>
-            <PrimaryButton
-              type={1}
-              loading={false}
-              isDisabled={false}
-              card={false}
-              label="Link bank"
-              onPress={_linkBank}
-            />
-          </View>
-        </View>
+        </KeyboardAvoidingView>
       </View>
     </SafeAreaView>
   );

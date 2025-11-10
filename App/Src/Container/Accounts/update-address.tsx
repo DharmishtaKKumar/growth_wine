@@ -7,7 +7,15 @@
  */
 
 import React, { useEffect, useRef, useState } from 'react';
-import { View, Text, ScrollView, TouchableOpacity, TextInput, Keyboard } from 'react-native';
+import {
+  View,
+  Text,
+  ScrollView,
+  TouchableOpacity,
+  TextInput,
+  Keyboard,
+  Platform,
+} from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { RouteProp, useNavigation } from '@react-navigation/native';
@@ -20,6 +28,7 @@ import { CustomNavBar } from '../../Component/Header';
 import { scaleWidth } from '../../../Helper/responsive';
 import Icon from '../../../Assets/icon';
 import { CustomTextInput } from '../../Component/FormElements';
+import { KeyboardAvoidingView } from 'react-native';
 
 // Define the parameter types for each screen in the stack
 type RootStackParamList = {
@@ -152,231 +161,236 @@ const UpdateAddress: React.FC<UpdateAddressRouteProps> = (props: UpdateAddressRo
   return (
     <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]} edges={['top']}>
       <Statusbar type={1} />
-      <ScrollView
-        keyboardShouldPersistTaps={'always'}
-        bounces={false}
-        overScrollMode="never"
-        showsVerticalScrollIndicator={false}
-        contentContainerStyle={[Styles.padding16, Styles.paddingBottom32]}
+      <KeyboardAvoidingView
+        style={[Styles.flexOne]}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
       >
-        <CustomNavBar
-          navigationEnabled={true}
-          type={1}
-          title={type == 1 ? 'Update permanent address' : 'Update communication address'}
-        />
-        <Text
-          style={[
-            Styles.marginTop8,
-            Styles.poppinsRegular,
-            Styles.fontSize14,
-            Styles.lineHeight22,
-            Styles.colorBlack,
-            Styles.marginBottom24,
-          ]}
+        <ScrollView
+          keyboardShouldPersistTaps={'always'}
+          bounces={false}
+          overScrollMode="never"
+          showsVerticalScrollIndicator={false}
+          contentContainerStyle={[Styles.padding16, Styles.paddingBottom32]}
         >
-          Let’s get your new email set up — we’ll send you a verification link to confirm!
-        </Text>
-        <View style={[Styles.marginBottom16]}>
-          <CustomTextInput
-            id="pincode"
-            type={2}
-            label="Pincode"
-            isMandatory={true}
-            value={pinCode}
-            inputRef={pincodeRef}
-            error={pinCodeError}
-            placeHolder="Add pincode"
-            editable={true}
-            focusId={focusId}
-            keyboardType="number-pad"
-            secureTextEntry={false}
-            returnKeyType="next"
-            autoCapitalize="none"
-            autoFocus={false}
-            onChangeText={(val) => setPincode(val)}
-            onBlur={() => _onBlurAnimation()}
-            onFocus={() => _onFocusAnimation('pincode')}
-            autoCompleteType="none"
-            onSubmitEditing={() => cityRef.current?.focus()}
-          />
-        </View>
-        <View style={[Styles.marginBottom16]}>
-          <CustomTextInput
-            id="city"
-            type={2}
-            label="City"
-            isMandatory={true}
-            value={city}
-            inputRef={cityRef}
-            error={cityError}
-            placeHolder="Add city"
-            editable={true}
-            focusId={focusId}
-            keyboardType="default"
-            secureTextEntry={false}
-            returnKeyType="next"
-            autoCapitalize="words"
-            autoFocus={false}
-            onChangeText={(val) => setCity(val)}
-            onBlur={() => _onBlurAnimation()}
-            onFocus={() => _onFocusAnimation('city')}
-            autoCompleteType="none"
-            onSubmitEditing={() => stateRef.current?.focus()}
-          />
-        </View>
-        <View style={[Styles.marginBottom16]}>
-          <CustomTextInput
-            id="state"
-            type={2}
-            label="State"
-            isMandatory={true}
-            value={state}
-            inputRef={stateRef}
-            error={stateError}
-            placeHolder="Add state"
-            editable={true}
-            focusId={focusId}
-            keyboardType="default"
-            secureTextEntry={false}
-            returnKeyType="next"
-            autoCapitalize="words"
-            autoFocus={false}
-            onChangeText={(val) => setState(val)}
-            onBlur={() => _onBlurAnimation()}
-            onFocus={() => _onFocusAnimation('state')}
-            autoCompleteType="none"
-            onSubmitEditing={() => countryRef.current?.focus()}
-          />
-        </View>
-        <View style={[Styles.marginBottom16]}>
-          <CustomTextInput
-            id="country"
-            type={2}
-            label="Country"
-            isMandatory={true}
-            value={country}
-            inputRef={countryRef}
-            error={countryError}
-            placeHolder="Add country"
-            editable={true}
-            focusId={focusId}
-            keyboardType="default"
-            secureTextEntry={false}
-            returnKeyType="next"
-            autoCapitalize="words"
-            autoFocus={false}
-            onChangeText={(val) => setCountry(val)}
-            onBlur={() => _onBlurAnimation()}
-            onFocus={() => _onFocusAnimation('country')}
-            autoCompleteType="none"
-            onSubmitEditing={() => localityRef.current?.focus()}
-          />
-        </View>
-        <View style={[Styles.marginBottom16]}>
-          <CustomTextInput
-            id="locality"
-            type={2}
-            label="Locality/Area/Street"
-            isMandatory={true}
-            value={locality}
-            inputRef={localityRef}
-            error={localityError}
-            placeHolder="Add locality/Area/Street*"
-            editable={true}
-            focusId={focusId}
-            keyboardType="default"
-            secureTextEntry={false}
-            returnKeyType="next"
-            autoCapitalize="none"
-            autoFocus={false}
-            onChangeText={(val) => setLocality(val)}
-            onBlur={() => _onBlurAnimation()}
-            onFocus={() => _onFocusAnimation('locality')}
-            autoCompleteType="none"
-            onSubmitEditing={() => flatRef.current?.focus()}
-          />
-        </View>
-        <View style={[Styles.marginBottom16]}>
-          <CustomTextInput
-            id="flat-no"
-            type={2}
-            label="Flat no/Building name"
-            isMandatory={false}
-            value={flatNo}
-            inputRef={flatRef}
-            error={''}
-            placeHolder="Add flat no/Building name"
-            editable={true}
-            focusId={focusId}
-            keyboardType="default"
-            secureTextEntry={false}
-            returnKeyType="next"
-            autoCapitalize="none"
-            autoFocus={false}
-            onChangeText={(val) => setFlatNo(val)}
-            onBlur={() => _onBlurAnimation()}
-            onFocus={() => _onFocusAnimation('flat-no')}
-            autoCompleteType="none"
-            onSubmitEditing={() => landmarkRef.current?.focus()}
-          />
-        </View>
-        <View style={[Styles.marginBottom16]}>
-          <CustomTextInput
-            id="landmark"
-            type={2}
-            label="Landmark"
-            isMandatory={false}
-            value={landmark}
-            inputRef={landmarkRef}
-            error={''}
-            placeHolder="Add landmark"
-            editable={true}
-            focusId={focusId}
-            keyboardType="default"
-            secureTextEntry={false}
-            returnKeyType="next"
-            autoCapitalize="none"
-            autoFocus={false}
-            onChangeText={(val) => setLandmark(val)}
-            onBlur={() => _onBlurAnimation()}
-            onFocus={() => _onFocusAnimation('landmark')}
-            autoCompleteType="none"
-            onSubmitEditing={() => Keyboard.dismiss()}
-          />
-        </View>
-        <TouchableOpacity
-          activeOpacity={0.7}
-          style={[Styles.rowCenter]}
-          onPress={_handleAlternativeAddress}
-        >
-          <Icon
-            name={setAsAlternativeAddress == true ? 'selected-radio' : 'unselected-radio'}
-            color={setAsAlternativeAddress == true ? COLORS.PRIMARY : '#CAC9CB'}
-            size={scaleWidth(20)}
-            style={[Styles.marginRight8]}
+          <CustomNavBar
+            navigationEnabled={true}
+            type={1}
+            title={type == 1 ? 'Update permanent address' : 'Update communication address'}
           />
           <Text
             style={[
+              Styles.marginTop8,
               Styles.poppinsRegular,
-              Styles.fontSize12,
-              Styles.lineHeight16,
+              Styles.fontSize14,
+              Styles.lineHeight22,
               Styles.colorBlack,
+              Styles.marginBottom24,
             ]}
           >
-            Also set this as my {type == 1 ? 'permanent' : 'communication'} address
+            Let’s get your new email set up — we’ll send you a verification link to confirm!
           </Text>
-        </TouchableOpacity>
-        <View style={[Styles.marginTop24]}>
-          <PrimaryButton
-            type={1}
-            loading={false}
-            isDisabled={false}
-            card={false}
-            label="Get OTP"
-            onPress={_handleGetOTP}
-          />
-        </View>
-      </ScrollView>
+          <View style={[Styles.marginBottom16]}>
+            <CustomTextInput
+              id="pincode"
+              type={2}
+              label="Pincode"
+              isMandatory={true}
+              value={pinCode}
+              inputRef={pincodeRef}
+              error={pinCodeError}
+              placeHolder="Add pincode"
+              editable={true}
+              focusId={focusId}
+              keyboardType="number-pad"
+              secureTextEntry={false}
+              returnKeyType="next"
+              autoCapitalize="none"
+              autoFocus={false}
+              onChangeText={(val) => setPincode(val)}
+              onBlur={() => _onBlurAnimation()}
+              onFocus={() => _onFocusAnimation('pincode')}
+              autoCompleteType="none"
+              onSubmitEditing={() => cityRef.current?.focus()}
+            />
+          </View>
+          <View style={[Styles.marginBottom16]}>
+            <CustomTextInput
+              id="city"
+              type={2}
+              label="City"
+              isMandatory={true}
+              value={city}
+              inputRef={cityRef}
+              error={cityError}
+              placeHolder="Add city"
+              editable={true}
+              focusId={focusId}
+              keyboardType="default"
+              secureTextEntry={false}
+              returnKeyType="next"
+              autoCapitalize="words"
+              autoFocus={false}
+              onChangeText={(val) => setCity(val)}
+              onBlur={() => _onBlurAnimation()}
+              onFocus={() => _onFocusAnimation('city')}
+              autoCompleteType="none"
+              onSubmitEditing={() => stateRef.current?.focus()}
+            />
+          </View>
+          <View style={[Styles.marginBottom16]}>
+            <CustomTextInput
+              id="state"
+              type={2}
+              label="State"
+              isMandatory={true}
+              value={state}
+              inputRef={stateRef}
+              error={stateError}
+              placeHolder="Add state"
+              editable={true}
+              focusId={focusId}
+              keyboardType="default"
+              secureTextEntry={false}
+              returnKeyType="next"
+              autoCapitalize="words"
+              autoFocus={false}
+              onChangeText={(val) => setState(val)}
+              onBlur={() => _onBlurAnimation()}
+              onFocus={() => _onFocusAnimation('state')}
+              autoCompleteType="none"
+              onSubmitEditing={() => countryRef.current?.focus()}
+            />
+          </View>
+          <View style={[Styles.marginBottom16]}>
+            <CustomTextInput
+              id="country"
+              type={2}
+              label="Country"
+              isMandatory={true}
+              value={country}
+              inputRef={countryRef}
+              error={countryError}
+              placeHolder="Add country"
+              editable={true}
+              focusId={focusId}
+              keyboardType="default"
+              secureTextEntry={false}
+              returnKeyType="next"
+              autoCapitalize="words"
+              autoFocus={false}
+              onChangeText={(val) => setCountry(val)}
+              onBlur={() => _onBlurAnimation()}
+              onFocus={() => _onFocusAnimation('country')}
+              autoCompleteType="none"
+              onSubmitEditing={() => localityRef.current?.focus()}
+            />
+          </View>
+          <View style={[Styles.marginBottom16]}>
+            <CustomTextInput
+              id="locality"
+              type={2}
+              label="Locality/Area/Street"
+              isMandatory={true}
+              value={locality}
+              inputRef={localityRef}
+              error={localityError}
+              placeHolder="Add locality/Area/Street*"
+              editable={true}
+              focusId={focusId}
+              keyboardType="default"
+              secureTextEntry={false}
+              returnKeyType="next"
+              autoCapitalize="none"
+              autoFocus={false}
+              onChangeText={(val) => setLocality(val)}
+              onBlur={() => _onBlurAnimation()}
+              onFocus={() => _onFocusAnimation('locality')}
+              autoCompleteType="none"
+              onSubmitEditing={() => flatRef.current?.focus()}
+            />
+          </View>
+          <View style={[Styles.marginBottom16]}>
+            <CustomTextInput
+              id="flat-no"
+              type={2}
+              label="Flat no/Building name"
+              isMandatory={false}
+              value={flatNo}
+              inputRef={flatRef}
+              error={''}
+              placeHolder="Add flat no/Building name"
+              editable={true}
+              focusId={focusId}
+              keyboardType="default"
+              secureTextEntry={false}
+              returnKeyType="next"
+              autoCapitalize="none"
+              autoFocus={false}
+              onChangeText={(val) => setFlatNo(val)}
+              onBlur={() => _onBlurAnimation()}
+              onFocus={() => _onFocusAnimation('flat-no')}
+              autoCompleteType="none"
+              onSubmitEditing={() => landmarkRef.current?.focus()}
+            />
+          </View>
+          <View style={[Styles.marginBottom16]}>
+            <CustomTextInput
+              id="landmark"
+              type={2}
+              label="Landmark"
+              isMandatory={false}
+              value={landmark}
+              inputRef={landmarkRef}
+              error={''}
+              placeHolder="Add landmark"
+              editable={true}
+              focusId={focusId}
+              keyboardType="default"
+              secureTextEntry={false}
+              returnKeyType="next"
+              autoCapitalize="none"
+              autoFocus={false}
+              onChangeText={(val) => setLandmark(val)}
+              onBlur={() => _onBlurAnimation()}
+              onFocus={() => _onFocusAnimation('landmark')}
+              autoCompleteType="none"
+              onSubmitEditing={() => Keyboard.dismiss()}
+            />
+          </View>
+          <TouchableOpacity
+            activeOpacity={0.7}
+            style={[Styles.rowCenter]}
+            onPress={_handleAlternativeAddress}
+          >
+            <Icon
+              name={setAsAlternativeAddress == true ? 'selected-radio' : 'unselected-radio'}
+              color={setAsAlternativeAddress == true ? COLORS.PRIMARY : '#CAC9CB'}
+              size={scaleWidth(20)}
+              style={[Styles.marginRight8]}
+            />
+            <Text
+              style={[
+                Styles.poppinsRegular,
+                Styles.fontSize12,
+                Styles.lineHeight16,
+                Styles.colorBlack,
+              ]}
+            >
+              Also set this as my {type == 1 ? 'permanent' : 'communication'} address
+            </Text>
+          </TouchableOpacity>
+          <View style={[Styles.marginTop24]}>
+            <PrimaryButton
+              type={1}
+              loading={false}
+              isDisabled={false}
+              card={false}
+              label="Get OTP"
+              onPress={_handleGetOTP}
+            />
+          </View>
+        </ScrollView>
+      </KeyboardAvoidingView>
     </SafeAreaView>
   );
 };

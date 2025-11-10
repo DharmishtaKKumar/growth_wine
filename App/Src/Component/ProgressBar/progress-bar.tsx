@@ -11,7 +11,7 @@ import { View, Animated, Text, Easing } from 'react-native';
 //manual imports
 import { Styles } from '../../../Theme';
 import { scaleWidth } from '../../../Helper/responsive';
-const TOTAL_BARS = 75;
+const TOTAL_BARS = 95;
 const BAR_WIDTH = 4;
 const BAR_SPACING = 2;
 const ANIMATION_DURATION = 1500;

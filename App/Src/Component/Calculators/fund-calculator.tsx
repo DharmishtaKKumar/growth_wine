@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { View, Text } from 'react-native';
+import { View, Text, KeyboardAvoidingView, Platform } from 'react-native';
 import { Tabs } from '../Tabs';
 import { Styles } from '../../../Theme';
 import { AmountInput, Slider } from '../FormElements';
@@ -97,127 +97,129 @@ const FundCalculator: React.FC<CalculatorProps> = (props: CalculatorProps) => {
   return (
     <View style={[Styles.flexOne, Styles.Width360, Styles.paddingHorizontal16]}>
       <Tabs type={5} data={TAB} selectedId={selectedTab} onSelect={_handleTabs} />
-      <View style={[Styles.marginVertical16]}>
-        <AmountInput
-          type={2}
-          id="amount"
-          label={'Enter a amount'}
-          value={_formatToRupees(selectedTab == 1 ? sipAmount : lumpsumAmount)}
-          placeHolder="0"
-          autoCapitalize="none"
-          focusId={focusId}
-          isMandatory={true}
-          frequency={selectedTab == 1 ? 'Monthly' : 'One-time'}
-          editable={true}
-          inputRef={selectedTab == 1 ? sipAmountRef : lumpsumAmountRef}
-          returnKeyType="done"
-          secureTextEntry={false}
-          maxLength={15}
-          error={selectedTab == 1 ? sipAmountError : lumpsumError}
-          onFocus={() => _onFocusAnimation('phone')}
-          onBlur={() => _onBlurAnimation()}
-          onSubmitEditing={() =>
-            selectedTab == 1 ? sipAmountRef.current?.focus() : lumpsumAmountRef.current?.focus()
-          }
-          onChangeText={(val: string) => _handleOnChangeText(val)}
-          autoCompleteType="off"
-        />
-        <View style={[Styles.alignItemsFlexEnd]}>
-          <Text
-            style={[
-              Styles.poppinsRegular,
-              Styles.fontSize10,
-              Styles.lineHeight16,
-              Styles.colorGraniteGray,
-              Styles.marginTop8,
-            ]}
-          >
-            Min. SIP amount: ₹500
-          </Text>
-        </View>
+      <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
         <View style={[Styles.marginVertical16]}>
-          <Slider
-            min={props.type == 1 ? 1 : props.minYear}
-            max={props.type == 1 ? 25 : props.maxYear}
-            values={[tenure]}
-            title={'Time period'}
-            step={1}
-            valueType={'year'}
-            type={1}
+          <AmountInput
+            type={2}
+            id="amount"
+            label={'Enter a amount'}
+            value={_formatToRupees(selectedTab == 1 ? sipAmount : lumpsumAmount)}
+            placeHolder="0"
+            autoCapitalize="none"
+            focusId={focusId}
             isMandatory={true}
-            sliderLength={constants.Width328}
-            onValuesChange={(value: number) => _handleSipSlider(value)}
+            frequency={selectedTab == 1 ? 'Monthly' : 'One-time'}
+            editable={true}
+            inputRef={selectedTab == 1 ? sipAmountRef : lumpsumAmountRef}
+            returnKeyType="done"
+            secureTextEntry={false}
+            maxLength={15}
+            error={selectedTab == 1 ? sipAmountError : lumpsumError}
+            onFocus={() => _onFocusAnimation('phone')}
+            onBlur={() => _onBlurAnimation()}
+            onSubmitEditing={() =>
+              selectedTab == 1 ? sipAmountRef.current?.focus() : lumpsumAmountRef.current?.focus()
+            }
+            onChangeText={(val: string) => _handleOnChangeText(val)}
+            autoCompleteType="off"
           />
-        </View>
-        <View style={[props.type == 1 && Styles.marginBottom16]}>
-          <Text
-            style={[
-              Styles.poppinsRegular,
-              Styles.fontSize12,
-              Styles.lineHeight24,
-              Styles.colorBlack,
-            ]}
-          >
-            If you had invested{' '}
-            <Text style={[Styles.poppinsBold, Styles.fontSize14]}>
-              ₹{_formatToRupees(investedAmount)}
-            </Text>{' '}
-            it would have turned into
-          </Text>
-        </View>
-        {props.type == 1 && (
-          <View
-            style={[
-              Styles.backgroundColorWhitishBlue,
-              Styles.padding8,
-              Styles.borderRadius8,
-              Styles.rowSpaceCenter,
-              Styles.marginBottom16,
-            ]}
-          >
-            <View style={[Styles.rowCenter]}>
-              <View
-                style={[
-                  Styles.HeightWidth7,
-                  Styles.backgroundColorSmokeLavender,
-                  Styles.borderRadius8,
-                  Styles.marginRight8,
-                ]}
-              />
-              <Text
-                style={[
-                  Styles.poppinsRegular,
-                  Styles.fontSize12,
-                  Styles.lineHeight14,
-                  Styles.colorBlack,
-                ]}
-              >
-                Invested Amount
-              </Text>
-            </View>
-            <View style={[Styles.rowCenter]}>
-              <View
-                style={[
-                  Styles.HeightWidth7,
-                  Styles.backgroundPrimaryColor,
-                  Styles.borderRadius8,
-                  Styles.marginRight8,
-                ]}
-              />
-              <Text
-                style={[
-                  Styles.poppinsRegular,
-                  Styles.fontSize12,
-                  Styles.lineHeight14,
-                  Styles.colorBlack,
-                ]}
-              >
-                Profit Amount
-              </Text>
-            </View>
+          <View style={[Styles.alignItemsFlexEnd]}>
+            <Text
+              style={[
+                Styles.poppinsRegular,
+                Styles.fontSize10,
+                Styles.lineHeight16,
+                Styles.colorGraniteGray,
+                Styles.marginTop8,
+              ]}
+            >
+              Min. SIP amount: ₹500
+            </Text>
           </View>
-        )}
-      </View>
+          <View style={[Styles.marginVertical16]}>
+            <Slider
+              min={props.type == 1 ? 1 : props.minYear}
+              max={props.type == 1 ? 25 : props.maxYear}
+              values={[tenure]}
+              title={'Time period'}
+              step={1}
+              valueType={'year'}
+              type={1}
+              isMandatory={true}
+              sliderLength={constants.Width328}
+              onValuesChange={(value: number) => _handleSipSlider(value)}
+            />
+          </View>
+          <View style={[props.type == 1 && Styles.marginBottom16]}>
+            <Text
+              style={[
+                Styles.poppinsRegular,
+                Styles.fontSize12,
+                Styles.lineHeight24,
+                Styles.colorBlack,
+              ]}
+            >
+              If you had invested{' '}
+              <Text style={[Styles.poppinsBold, Styles.fontSize14]}>
+                ₹{_formatToRupees(investedAmount)}
+              </Text>{' '}
+              it would have turned into
+            </Text>
+          </View>
+          {props.type == 1 && (
+            <View
+              style={[
+                Styles.backgroundColorWhitishBlue,
+                Styles.padding8,
+                Styles.borderRadius8,
+                Styles.rowSpaceCenter,
+                Styles.marginBottom16,
+              ]}
+            >
+              <View style={[Styles.rowCenter]}>
+                <View
+                  style={[
+                    Styles.HeightWidth7,
+                    Styles.backgroundColorSmokeLavender,
+                    Styles.borderRadius8,
+                    Styles.marginRight8,
+                  ]}
+                />
+                <Text
+                  style={[
+                    Styles.poppinsRegular,
+                    Styles.fontSize12,
+                    Styles.lineHeight14,
+                    Styles.colorBlack,
+                  ]}
+                >
+                  Invested Amount
+                </Text>
+              </View>
+              <View style={[Styles.rowCenter]}>
+                <View
+                  style={[
+                    Styles.HeightWidth7,
+                    Styles.backgroundPrimaryColor,
+                    Styles.borderRadius8,
+                    Styles.marginRight8,
+                  ]}
+                />
+                <Text
+                  style={[
+                    Styles.poppinsRegular,
+                    Styles.fontSize12,
+                    Styles.lineHeight14,
+                    Styles.colorBlack,
+                  ]}
+                >
+                  Profit Amount
+                </Text>
+              </View>
+            </View>
+          )}
+        </View>
+      </KeyboardAvoidingView>
     </View>
   );
 };

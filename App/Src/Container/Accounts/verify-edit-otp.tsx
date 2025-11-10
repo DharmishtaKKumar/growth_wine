@@ -8,7 +8,16 @@
 
 import { RouteProp, useNavigation } from '@react-navigation/native';
 import React, { useEffect, useRef, useState } from 'react';
-import { View, Text, ScrollView, TextInput, Keyboard, TouchableOpacity } from 'react-native';
+import {
+  View,
+  Text,
+  ScrollView,
+  TextInput,
+  Keyboard,
+  TouchableOpacity,
+  KeyboardAvoidingView,
+  Platform,
+} from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Styles } from '../../../Theme';
 import { Statusbar } from '../../Component/Statusbar';
@@ -126,100 +135,105 @@ const VerifyEditOtp: React.FC<VerifyEditOtpRouteProps> = (props: VerifyEditOtpRo
   return (
     <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]} edges={['top']}>
       <Statusbar type={1} />
-      <ScrollView
-        keyboardShouldPersistTaps={'always'}
-        bounces={false}
-        overScrollMode="never"
-        showsVerticalScrollIndicator={false}
-        contentContainerStyle={[Styles.padding16, Styles.paddingBottom32]}
+      <KeyboardAvoidingView
+        style={[Styles.flexOne]}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
       >
-        <CustomNavBar navigationEnabled={true} type={1} title="Verify OTP" />
-        <Text
-          style={[
-            Styles.marginTop8,
-            Styles.poppinsRegular,
-            Styles.fontSize14,
-            Styles.lineHeight22,
-            Styles.colorBlack,
-            Styles.marginBottom24,
-          ]}
+        <ScrollView
+          keyboardShouldPersistTaps={'always'}
+          bounces={false}
+          overScrollMode="never"
+          showsVerticalScrollIndicator={false}
+          contentContainerStyle={[Styles.padding16, Styles.paddingBottom32]}
         >
-          We’ve sent a one-time code to <Text style={[Styles.colorPrimary]}>9876543210</Text> Please
-          enter it below.
-        </Text>
-
-        <OtpInput
-          id={'otp'}
-          label={'Enter OTP'}
-          type={2}
-          isPin={false}
-          value={otp}
-          error={otpError}
-          autoFocus={true}
-          pinInvalid={invalidPin}
-          inputRef={otpRef}
-          focusId={focusId}
-          onFocus={() => _onFocusAnimation('otp')}
-          onBlur={() => _onBlurAnimation()}
-          onChangeValue={_handleOtp}
-          onSubmit={() => Keyboard.dismiss()}
-        />
-
-        <View style={[Styles.rowCenter, Styles.marginTop16]}>
+          <CustomNavBar navigationEnabled={true} type={1} title="Verify OTP" />
           <Text
             style={[
-              Styles.poppinsMedium,
-              Styles.fontSize12,
-              Styles.lineHeight18,
+              Styles.marginTop8,
+              Styles.poppinsRegular,
+              Styles.fontSize14,
+              Styles.lineHeight22,
               Styles.colorBlack,
+              Styles.marginBottom24,
             ]}
           >
-            Didn’t get OTP?{' '}
+            We’ve sent a one-time code to <Text style={[Styles.colorPrimary]}>9876543210</Text>{' '}
+            Please enter it below.
           </Text>
-          <TouchableOpacity
-            activeOpacity={0.8}
-            disabled={second != 0}
-            style={[Styles.rowCenter]}
-            onPress={() => _resendPhoneOtp()}
-          >
+
+          <OtpInput
+            id={'otp'}
+            label={'Enter OTP'}
+            type={2}
+            isPin={false}
+            value={otp}
+            error={otpError}
+            autoFocus={true}
+            pinInvalid={invalidPin}
+            inputRef={otpRef}
+            focusId={focusId}
+            onFocus={() => _onFocusAnimation('otp')}
+            onBlur={() => _onBlurAnimation()}
+            onChangeValue={_handleOtp}
+            onSubmit={() => Keyboard.dismiss()}
+          />
+
+          <View style={[Styles.rowCenter, Styles.marginTop16]}>
             <Text
               style={[
                 Styles.poppinsMedium,
                 Styles.fontSize12,
                 Styles.lineHeight18,
-                Styles.colorPrimary,
+                Styles.colorBlack,
               ]}
             >
-              Resend OTP
+              Didn’t get OTP?{' '}
             </Text>
-            {second > 0 ? (
+            <TouchableOpacity
+              activeOpacity={0.8}
+              disabled={second != 0}
+              style={[Styles.rowCenter]}
+              onPress={() => _resendPhoneOtp()}
+            >
               <Text
                 style={[
                   Styles.poppinsMedium,
                   Styles.fontSize12,
                   Styles.lineHeight18,
                   Styles.colorPrimary,
-                  Styles.paddingLeft4,
                 ]}
               >
-                in {second} {second > 1 ? 'seconds' : 'second'}
+                Resend OTP
               </Text>
-            ) : (
-              ''
-            )}
-          </TouchableOpacity>
-        </View>
-        <View style={[Styles.marginTop36]}>
-          <PrimaryButton
-            type={1}
-            loading={false}
-            isDisabled={false}
-            card={false}
-            label="Confirm OTP"
-            onPress={_handleContinue}
-          />
-        </View>
-      </ScrollView>
+              {second > 0 ? (
+                <Text
+                  style={[
+                    Styles.poppinsMedium,
+                    Styles.fontSize12,
+                    Styles.lineHeight18,
+                    Styles.colorPrimary,
+                    Styles.paddingLeft4,
+                  ]}
+                >
+                  in {second} {second > 1 ? 'seconds' : 'second'}
+                </Text>
+              ) : (
+                ''
+              )}
+            </TouchableOpacity>
+          </View>
+          <View style={[Styles.marginTop36]}>
+            <PrimaryButton
+              type={1}
+              loading={false}
+              isDisabled={false}
+              card={false}
+              label="Confirm OTP"
+              onPress={_handleContinue}
+            />
+          </View>
+        </ScrollView>
+      </KeyboardAvoidingView>
       {/* success modal */}
       {showSuccessModal && (
         <SuccessModal

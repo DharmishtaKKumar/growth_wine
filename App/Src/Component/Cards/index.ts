@@ -13,6 +13,7 @@ import ManageSipCard from './manage-sip-card';
 import OrderInfoCard from './order-info';
 import OrderDetailCard from './order-detail-card';
 import AddNomineeCard from './add-nominee';
+import PortfolioCard from './portfolio-card';
 
 export {
   RiskProfileCard,
@@ -30,4 +31,5 @@ export {
   OrderInfoCard,
   OrderDetailCard,
   AddNomineeCard,
+  PortfolioCard,
 };

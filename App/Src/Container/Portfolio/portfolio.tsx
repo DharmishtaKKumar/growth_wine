@@ -15,12 +15,11 @@ import { useNavigation } from '@react-navigation/native';
 
 // manual import
 import Images from '../../../Assets/Images';
-import { COLORS, Styles } from '../../../Theme';
-import { HomeDashboardCard } from '../../Component/Cards';
+import { Styles } from '../../../Theme';
+import { HomeDashboardCard, PortfolioCard } from '../../Component/Cards';
 import { Tabs } from '../../Component/Tabs';
-import Icon from '../../../Assets/icon';
-import { scaleWidth } from '../../../Helper/responsive';
 import { Statusbar } from '../../Component/Statusbar';
+import { PrimaryButton } from '../../Component/Button';
 
 // define types
 type RootStackParamList = {
@@ -76,6 +75,7 @@ const PORTFOLIO_DATA = [
     returns_amount: '1.35 K',
     returns_per: '2.6%',
     xirr_per: '2.67%',
+    progress: '80%',
     is_external: false,
   },
   {
@@ -89,6 +89,7 @@ const PORTFOLIO_DATA = [
     returns_amount: '5.10 L',
     returns_per: '2.6%',
     xirr_per: '1.67%',
+    progress: '60%',
     is_external: false,
   },
   {
@@ -115,6 +116,7 @@ const PORTFOLIO_DATA = [
     returns_amount: '14.50 L',
     returns_per: '2.6%',
     xirr_per: '2.67%',
+    progress: '40%',
     is_external: false,
   },
 ];
@@ -128,6 +130,7 @@ const Portfolio: React.FC = () => {
   const [data, setData] = useState<any>([PORTFOLIO_DATA]);
   const [selectedTab, setSelectedTab] = useState<number>(1);
   const [selectedTabId, setSelectedTabId] = useState<number>(1);
+  const [fundWise, setFundWise] = useState<boolean>(false);
 
   useEffect(() => {
     _handleTab(selectedTab); // or call both tab handlers
@@ -193,6 +196,11 @@ const Portfolio: React.FC = () => {
     navigation.navigate('portfolio-detail', { data: data });
   };
 
+  // Function - handle fund wise
+  const _handleFundWise = () => {
+    setFundWise(!fundWise);
+  };
+
   return (
     <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorDark]} edges={['top']}>
       <View style={[Styles.backgroundColorWhite, Styles.flexOne]}>
@@ -252,10 +260,37 @@ const Portfolio: React.FC = () => {
             </LinearGradient>
           </View>
 
-          <View style={[Styles.padding16]}>
-            <View style={[]}>
+          <View style={[Styles.paddingHorizontal16]}>
+            <View style={[Styles.paddingVertical16]}>
               <Tabs type={1} data={TAB_DATA} selectedId={selectedTab} onSelect={_handleTab} />
             </View>
+            {selectedTabId == 1 && (
+              <View style={[Styles.rowCenter, Styles.alignSelfFlexEnd, Styles.marginBottom20]}>
+                <Text
+                  style={[
+                    Styles.poppinsRegular,
+                    Styles.colorTextBlack,
+                    Styles.fontSize12,
+                    Styles.lineHeight16,
+                    Styles.marginRight6,
+                  ]}
+                >
+                  View fund wise
+                </Text>
+
+                <TouchableOpacity
+                  activeOpacity={0.8}
+                  hitSlop={{ right: 15, bottom: 15, left: 15, top: 15 }}
+                  onPress={_handleFundWise}
+                >
+                  <Image
+                    source={fundWise == true ? Images.switch_on : Images.switch_off}
+                    style={[Styles.Width32, Styles.Height16, Styles.resizeModeContain]}
+                  />
+                </TouchableOpacity>
+              </View>
+            )}
+
             <FlatList
               data={data ?? []}
               bounces={false}
@@ -263,240 +298,20 @@ const Portfolio: React.FC = () => {
               keyboardShouldPersistTaps="always"
               showsVerticalScrollIndicator={false}
               keyExtractor={(item, index) => `key-${index}`}
-              contentContainerStyle={[Styles.marginVertical16, Styles.center]}
+              contentContainerStyle={[
+                selectedTabId == 3 ? Styles.marginBottom4 : Styles.marginBottom20,
+                Styles.center,
+              ]}
               renderItem={({ item, index }) => {
                 const isLastItem = index === PORTFOLIO_DATA.length - 1;
                 return (
-                  <View
-                    style={[
-                      Styles.Width328,
-                      Styles.backgroundColorWhite,
-                      Styles.borderRadius16,
-                      Styles.borderWidth05,
-                      Styles.borderColorLightishPurple,
-                      Styles.cardShadow,
-                      !isLastItem && Styles.marginBottom16,
-                    ]}
-                  >
-                    <LinearGradient
-                      start={{ x: 0, y: 0 }}
-                      end={{ x: 0, y: 0.85 }}
-                      locations={[0, 1]}
-                      colors={['#0F0F0F', '#29164F']}
-                      style={[
-                        Styles.paddingHorizontal8,
-                        Styles.paddingVertical12,
-                        Styles.borderTopLeftRadius16,
-                        Styles.borderTopRightRadius16,
-                      ]}
-                    >
-                      <TouchableOpacity
-                        style={[Styles.rowSpaceCenter]}
-                        activeOpacity={0.9}
-                        hitSlop={{ right: 10, left: 10, top: 10, bottom: 10 }}
-                        onPress={() => _handlePortfolioDetail(item)}
-                      >
-                        <View style={[Styles.row, Styles.flexOne]}>
-                          <Image
-                            source={item.image}
-                            style={[Styles.HeightWidth40, Styles.marginRight8]}
-                          />
-                          <View style={[Styles.alignItemsFlexStart]}>
-                            <Text
-                              style={[
-                                Styles.poppinsMedium,
-                                Styles.fontSize12,
-                                Styles.lineHeight18,
-                                Styles.colorWhite,
-                                Styles.marginBottom4,
-                              ]}
-                              numberOfLines={1}
-                            >
-                              {item.name}
-                            </Text>
-                            <View
-                              style={[
-                                Styles.backgroundColorLavender,
-                                Styles.center,
-                                Styles.paddingVertical4,
-                                Styles.paddingHorizontal12,
-                                Styles.borderRadius32,
-                              ]}
-                            >
-                              <Text
-                                style={[
-                                  Styles.poppinsRegular,
-                                  Styles.fontSize10,
-                                  Styles.lineHeight10,
-                                  Styles.colorWhite,
-                                ]}
-                              >
-                                {item.type}
-                              </Text>
-                            </View>
-                          </View>
-                        </View>
-
-                        <Icon name="right-arrow" size={scaleWidth(20)} color={COLORS.WHITE} />
-                      </TouchableOpacity>
-                    </LinearGradient>
-                    <View style={[Styles.paddingHorizontal16]}>
-                      <View style={[Styles.rowSpaceCenter, Styles.marginVertical8]}>
-                        <Text
-                          style={[
-                            Styles.poppinsMedium,
-                            Styles.fontSize10,
-                            Styles.lineHeight12,
-                            Styles.colorPureBlack,
-                          ]}
-                        >
-                          SIP status
-                        </Text>
-                        <View
-                          style={[
-                            Styles.paddingHorizontal10,
-                            Styles.paddingVertical2,
-                            Styles.borderRadius10,
-                            item.sip_status == 'Completed'
-                              ? Styles.backgroundColorLightGreen
-                              : item.sip_status == 'Processing'
-                              ? Styles.backgroundColorLightBlue
-                              : Styles.backgroundColorLightishGrey,
-                          ]}
-                        >
-                          <Text
-                            style={[
-                              Styles.poppinsMedium,
-                              Styles.fontSize10,
-                              Styles.lineHeight12,
-                              item.sip_status == 'Completed'
-                                ? Styles.colorPureBlack
-                                : item.sip_status == 'Processing'
-                                ? Styles.colorDarkBlue
-                                : Styles.colorDarkGray,
-                            ]}
-                          >
-                            {item.sip_status}
-                          </Text>
-                        </View>
-                      </View>
-                      <View style={[Styles.rowSpaceCenter, Styles.marginBottom8]}>
-                        <Text
-                          style={[
-                            Styles.poppinsMedium,
-                            Styles.fontSize10,
-                            Styles.lineHeight12,
-                            Styles.colorPureBlack,
-                          ]}
-                        >
-                          Invested
-                        </Text>
-                        <Text
-                          style={[
-                            Styles.poppinsMedium,
-                            Styles.fontSize12,
-                            Styles.lineHeight14,
-                            Styles.colorPureBlack,
-                          ]}
-                        >
-                          <Text style={[Styles.interMedium]}>₹</Text>
-                          {item.invested_amount}
-                        </Text>
-                      </View>
-                      <View style={[Styles.rowSpaceCenter, Styles.marginBottom8]}>
-                        <Text
-                          style={[
-                            Styles.poppinsMedium,
-                            Styles.fontSize10,
-                            Styles.lineHeight12,
-                            Styles.colorPureBlack,
-                          ]}
-                        >
-                          Current
-                        </Text>
-                        <Text
-                          style={[
-                            Styles.poppinsMedium,
-                            Styles.fontSize12,
-                            Styles.lineHeight14,
-                            Styles.colorPureBlack,
-                          ]}
-                        >
-                          <Text style={[Styles.interMedium]}>₹</Text>
-                          {item.current_amount}
-                        </Text>
-                      </View>
-                      <View style={[Styles.rowSpaceCenter, Styles.marginBottom8]}>
-                        <Text
-                          style={[
-                            Styles.poppinsMedium,
-                            Styles.fontSize10,
-                            Styles.lineHeight12,
-                            Styles.colorPureBlack,
-                          ]}
-                        >
-                          Returns
-                        </Text>
-                        <View style={[Styles.rowCenter]}>
-                          <Text
-                            style={[
-                              Styles.poppinsMedium,
-                              Styles.fontSize12,
-                              Styles.lineHeight14,
-                              Styles.colorPureBlack,
-                            ]}
-                          >
-                            <Text style={[Styles.interMedium]}>₹</Text>
-                            {item.returns_amount}
-                          </Text>
-                          <View
-                            style={[
-                              Styles.rowCenter,
-                              Styles.backgroundColorLeafGreen,
-                              Styles.paddingVertical2,
-                              Styles.paddingHorizontal4,
-                              Styles.center,
-                              Styles.borderRadius32,
-                            ]}
-                          >
-                            <Icon name="graph-up" size={scaleWidth(12)} color={COLORS.GREEN} />
-                            <Text
-                              style={[
-                                Styles.poppinsMedium,
-                                Styles.fontSize8,
-                                Styles.lineHeight12,
-                                Styles.colorGreen,
-                                Styles.marginLeft4,
-                              ]}
-                            >
-                              {item.returns_per}
-                            </Text>
-                          </View>
-                        </View>
-                      </View>
-                      <View style={[Styles.rowSpaceCenter, Styles.marginBottom8]}>
-                        <Text
-                          style={[
-                            Styles.poppinsMedium,
-                            Styles.fontSize10,
-                            Styles.lineHeight12,
-                            Styles.colorPureBlack,
-                          ]}
-                        >
-                          XIRR
-                        </Text>
-                        <Text
-                          style={[
-                            Styles.poppinsMedium,
-                            Styles.fontSize12,
-                            Styles.lineHeight14,
-                            Styles.colorSuccessGreen,
-                          ]}
-                        >
-                          {item.xirr_per}
-                        </Text>
-                      </View>
-                    </View>
+                  <View style={[!isLastItem && Styles.marginBottom16]}>
+                    <PortfolioCard
+                      data={item}
+                      id={selectedTabId}
+                      fundwise={fundWise}
+                      onPress={() => _handlePortfolioDetail(item)}
+                    />
                   </View>
                 );
               }}
@@ -519,6 +334,17 @@ const Portfolio: React.FC = () => {
             />
           </View>
         </ScrollView>
+        {selectedTabId == 3 && (
+          <View style={[Styles.margin16]}>
+            <PrimaryButton
+              type={2}
+              loading={false}
+              isDisabled={false}
+              card={false}
+              label="Analyze portfolio"
+            />
+          </View>
+        )}
       </View>
     </SafeAreaView>
   );

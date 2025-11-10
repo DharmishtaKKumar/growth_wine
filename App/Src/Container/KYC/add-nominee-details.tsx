@@ -6,7 +6,7 @@
  */
 import React, { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
-import { View, Text, ScrollView, BackHandler } from 'react-native';
+import { View, Text, ScrollView, BackHandler, KeyboardAvoidingView, Platform } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { useIsFocused, useNavigation } from '@react-navigation/native';
@@ -76,6 +76,7 @@ const EMPTY_NOMINEE = [
       country_id: null,
       country: null,
     },
+    opt_in: true,
   },
 ];
 
@@ -519,81 +520,86 @@ const AddNomineeDetails: React.FC = () => {
   return (
     <SafeAreaView style={[Styles.flexGrowOne]} edges={[]}>
       <View style={[Styles.backgroundColorModal, Styles.flexOne, Styles.justifyFlexEnd]}>
-        <View
-          style={[
-            Styles.FullWidth,
-            Styles.backgroundColorWhite,
-            Styles.borderTopLeftRadius24,
-            Styles.borderTopRightRadius24,
-            Styles.padding16,
-            Styles.paddingTop24,
-            { maxHeight: '80%' },
-          ]}
+        <KeyboardAvoidingView
+          style={[Styles.flexOne]}
+          behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         >
-          <View>
-            <Text
-              style={[
-                Styles.poppinsMedium,
-                Styles.fontSize16,
-                Styles.lineHeight20,
-                Styles.colorBlack,
-                Styles.marginRight6,
-              ]}
-            >
-              Nominee details
-            </Text>
-          </View>
-
-          <ScrollView
-            keyboardShouldPersistTaps={'always'}
-            bounces={false}
-            overScrollMode="never"
-            showsVerticalScrollIndicator={false}
-            contentContainerStyle={[Styles.paddingBottom16]}
+          <View
+            style={[
+              Styles.FullWidth,
+              Styles.backgroundColorWhite,
+              Styles.borderTopLeftRadius24,
+              Styles.borderTopRightRadius24,
+              Styles.padding16,
+              Styles.paddingTop24,
+              { maxHeight: '80%' },
+            ]}
           >
             <View>
-              {nomineeData?.map((item: any, index: number) => {
-                return (
-                  <View key={index}>
-                    <AddNomineeCard
-                      step={step}
-                      data={item}
-                      relationData={GENERAL_DATA?.general_data?.nominee_relation}
-                      documentType={GENERAL_DATA?.general_data?.nominee_identity_proof}
-                      countries={GENERAL_DATA?.country_data}
-                      states={states}
-                      error={nomineeErrors}
-                      index={index}
-                      updatedData={_handleNomineeData}
+              <Text
+                style={[
+                  Styles.poppinsMedium,
+                  Styles.fontSize16,
+                  Styles.lineHeight20,
+                  Styles.colorBlack,
+                  Styles.marginRight6,
+                ]}
+              >
+                Nominee details
+              </Text>
+            </View>
+
+            <ScrollView
+              keyboardShouldPersistTaps={'always'}
+              bounces={false}
+              overScrollMode="never"
+              showsVerticalScrollIndicator={false}
+              contentContainerStyle={[Styles.paddingBottom16]}
+            >
+              <View>
+                {nomineeData?.map((item: any, index: number) => {
+                  return (
+                    <View key={index}>
+                      <AddNomineeCard
+                        step={step}
+                        data={item}
+                        relationData={GENERAL_DATA?.general_data?.nominee_relation}
+                        documentType={GENERAL_DATA?.general_data?.nominee_identity_proof}
+                        countries={GENERAL_DATA?.country_data}
+                        states={states}
+                        error={nomineeErrors}
+                        index={index}
+                        updatedData={_handleNomineeData}
+                      />
+                    </View>
+                  );
+                })}
+                {step == 3 && (
+                  <View style={[Styles.marginBottom20]}>
+                    <RadioGroup
+                      data={GENERAL_DATA?.general_data?.nominations_info_visibility}
+                      isMandatory={true}
+                      label={'Nominee visibility on account statement'}
+                      selectedItem={nomineeVisibility}
+                      onSelectItem={_handleSelectStatementVisibility}
                     />
                   </View>
-                );
-              })}
-              {step == 3 && (
-                <View style={[Styles.marginBottom20]}>
-                  <RadioGroup
-                    data={GENERAL_DATA?.general_data?.nominations_info_visibility}
-                    isMandatory={true}
-                    label={'Nominee visibility on account statement'}
-                    selectedItem={nomineeVisibility}
-                    onSelectItem={_handleSelectStatementVisibility}
-                  />
-                </View>
-              )}
-            </View>
-          </ScrollView>
+                )}
+              </View>
+            </ScrollView>
 
-          <View>
-            <PrimaryButton
-              type={1}
-              loading={apiLoading}
-              isDisabled={apiLoading}
-              card={false}
-              label="Next"
-              onPress={_handleNext}
-            />
+            <View>
+              <PrimaryButton
+                type={1}
+                loading={apiLoading}
+                isDisabled={apiLoading}
+                card={false}
+                label="Next"
+                onPress={_handleNext}
+              />
+            </View>
           </View>
-        </View>
+        </KeyboardAvoidingView>
       </View>
     </SafeAreaView>
   );

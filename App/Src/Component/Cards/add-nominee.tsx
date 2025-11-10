@@ -717,6 +717,7 @@ const AddNomineeCard: React.FC<NomineeCardProps> = (props: NomineeCardProps) => 
         country_code: isMinor == false ? 'IN' : null,
         phone_number: nomineePhone,
       },
+      opt_in: props?.data?.opt_in ? props?.data?.opt_in : true,
     };
     props?.updatedData(data, props?.index);
     console.log('nominee data updated ::::', data);

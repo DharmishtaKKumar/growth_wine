@@ -21,6 +21,8 @@ import { DropDownModal } from '../../Component/Modal';
 import { useSelector } from 'react-redux';
 import { Service } from '../../../Service';
 import Toast from 'react-native-toast-message';
+import { KeyboardAvoidingView } from 'react-native';
+import { Platform } from 'react-native';
 
 // Define the parameter types for each screen in the stack
 type RootStackParamList = {
@@ -168,8 +170,8 @@ const AddPersonalDetails: React.FC = () => {
       }
       setOccupationId(SIGNUP_PROGRESS_DATA.kyc_data.occupation_id);
       setOccupation(SIGNUP_PROGRESS_DATA.kyc_data.occupation);
-      setSelectedIncomeSourceId(SIGNUP_PROGRESS_DATA.kyc_data.income_source_id);
-      setSelectedIncomeSource(SIGNUP_PROGRESS_DATA.kyc_data.income_source);
+      setSelectedIncomeSourceId(SIGNUP_PROGRESS_DATA.kyc_data.wealth_source_id);
+      setSelectedIncomeSource(SIGNUP_PROGRESS_DATA.kyc_data.wealth_source);
       setAnnualIncome(SIGNUP_PROGRESS_DATA.kyc_data.annual_income_id);
       // setSelectedAnnualIncome(SIGNUP_PROGRESS_DATA.kyc_data.annual_income);
       if (SIGNUP_PROGRESS_DATA.kyc_data.is_nri == true) {
@@ -335,10 +337,10 @@ const AddPersonalDetails: React.FC = () => {
     } else if (politicallyExposed == null) {
       setPoliticallyExposedError('Please confirm whether you are a politically exposed person.');
       return false;
-    } else if (occupation.length == 0) {
+    } else if (occupation?.length == 0) {
       setOccupationError('Please select your occupation');
       return false;
-    } else if (selectedIncomeSource.length == 0) {
+    } else if (selectedIncomeSource?.length == 0) {
       setSelectedIncomeSourceError('Please select your income source');
       return false;
     } else if (annualIncome == null) {
@@ -526,7 +528,10 @@ const AddPersonalDetails: React.FC = () => {
   return (
     <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]} edges={['top']}>
       <Statusbar type={1} />
-      <View style={[Styles.flexOne]}>
+      <KeyboardAvoidingView
+        style={[Styles.flexOne]}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+      >
         <ScrollView
           keyboardShouldPersistTaps={'always'}
           bounces={false}
@@ -1020,7 +1025,7 @@ const AddPersonalDetails: React.FC = () => {
             onClose={() => _handleClose(7)}
           />
         )}
-      </View>
+      </KeyboardAvoidingView>
     </SafeAreaView>
   );
 };
