@@ -98,6 +98,27 @@ const HOLDINGS_DATA = [
   },
 ];
 
+const FundHoldings = [
+  {
+    id: 1,
+    image: Images.fund_1,
+    name: 'Slow & Sure',
+    type: 'Basket',
+  },
+  {
+    id: 2,
+    image: Images.fund_2,
+    name: 'Big-fat wedding',
+    type: 'Goal',
+  },
+  {
+    id: 3,
+    image: Images.fund_3,
+    name: 'Dream Home',
+    type: 'Goal',
+  },
+];
+
 // Define the type for navigation props
 type PortfolioDetailRouteProp = RouteProp<any, any>; // Adjust according to your navigation setup
 
@@ -494,157 +515,229 @@ const PortfolioDetail: React.FC<PortfolioDetailRouteProps> = (props: PortfolioDe
           </ImageBackground>
         </LinearGradient>
 
-        <View>
-          <Text
-            style={[
-              Styles.poppinsSemiBold,
-              Styles.fontSize14,
-              Styles.lineHeight20,
-              Styles.colorBlack,
-              Styles.marginBottom4,
-            ]}
-          >
-            Basket composition
-          </Text>
-          <View
-            style={[
-              Styles.Height32,
-              Styles.row,
-              Styles.borderRadius16,
-              Styles.overFlow,
-              Styles.borderWidth2,
-              Styles.borderColorLightPink,
-              Styles.marginVertical8,
-            ]}
-          >
-            {HOLDINGS_DATA?.map((item, index) => {
-              return (
-                <View
-                  style={[
-                    Styles.Height32,
-                    { width: `${item.value}%`, backgroundColor: item.color },
-                  ]}
-                  key={index}
-                />
-              );
-            })}
-          </View>
-          <Accordion
-            activeSections={activeSections}
-            sections={HOLDINGS_DATA}
-            initialNumToRender={10}
-            touchableProps={{ activeOpacity: 0.8 }}
-            renderHeader={_renderHeader}
-            renderContent={_renderContent}
-          />
+        {portfolioData.type == 'Basket' || portfolioData.type == 'Goal' ? (
           <View>
             <Text
               style={[
                 Styles.poppinsSemiBold,
-                Styles.fontSize12,
+                Styles.fontSize14,
                 Styles.lineHeight20,
                 Styles.colorBlack,
-                Styles.marginBottom16,
-                Styles.marginTop24,
+                Styles.marginBottom4,
               ]}
             >
-              Upcoming SIP
+              Basket composition
             </Text>
             <View
-              style={[Styles.borderWidth05, Styles.borderColorLightPink, Styles.borderRadius16]}
+              style={[
+                Styles.Height32,
+                Styles.row,
+                Styles.borderRadius16,
+                Styles.overFlow,
+                Styles.borderWidth2,
+                Styles.borderColorLightPink,
+                Styles.marginVertical8,
+              ]}
             >
-              <View
+              {HOLDINGS_DATA?.map((item, index) => {
+                return (
+                  <View
+                    style={[
+                      Styles.Height32,
+                      { width: `${item.value}%`, backgroundColor: item.color },
+                    ]}
+                    key={index}
+                  />
+                );
+              })}
+            </View>
+            <Accordion
+              activeSections={activeSections}
+              sections={HOLDINGS_DATA}
+              initialNumToRender={10}
+              touchableProps={{ activeOpacity: 0.8 }}
+              renderHeader={_renderHeader}
+              renderContent={_renderContent}
+            />
+            <View>
+              <Text
                 style={[
-                  Styles.backgroundColorLightPurple,
-                  Styles.padding8,
-                  Styles.borderTopLeftRadius16,
-                  Styles.borderTopRightRadius16,
-                  Styles.rowSpaceCenter,
+                  Styles.poppinsSemiBold,
+                  Styles.fontSize12,
+                  Styles.lineHeight20,
+                  Styles.colorBlack,
+                  Styles.marginBottom16,
+                  Styles.marginTop24,
                 ]}
               >
-                <View>
+                Upcoming SIP
+              </Text>
+              <View
+                style={[Styles.borderWidth05, Styles.borderColorLightPink, Styles.borderRadius16]}
+              >
+                <View
+                  style={[
+                    Styles.backgroundColorLightPurple,
+                    Styles.padding8,
+                    Styles.borderTopLeftRadius16,
+                    Styles.borderTopRightRadius16,
+                    Styles.rowSpaceCenter,
+                  ]}
+                >
+                  <View>
+                    <Text
+                      style={[
+                        Styles.poppinsRegular,
+                        Styles.fontSize12,
+                        Styles.lineHeight16,
+                        Styles.colorBlack,
+                        Styles.marginBottom4,
+                      ]}
+                    >
+                      SIP Amount
+                    </Text>
+                    <Text
+                      style={[
+                        Styles.fontSize14,
+                        Styles.lineHeight18,
+                        Styles.interRegular,
+                        Styles.paddingVertical10,
+                        Styles.colorBlack,
+                      ]}
+                    >
+                      ₹
+                      <Text
+                        style={[
+                          Styles.poppinsMedium,
+                          Styles.fontSize14,
+                          Styles.lineHeight18,
+                          Styles.colorBlack,
+                        ]}
+                      >
+                        {_formatToRupees(12500)}
+                      </Text>
+                    </Text>
+                  </View>
+                  <View
+                    style={[
+                      Styles.HeightWidth48,
+                      Styles.backgroundColorWhite,
+                      Styles.center,
+                      Styles.paddingVertical8,
+                      Styles.paddingHorizontal10,
+                      Styles.borderRadius8,
+                    ]}
+                  >
+                    <Text
+                      style={[
+                        Styles.poppinsMedium,
+                        Styles.fontSize12,
+                        Styles.lineHeight16,
+                        Styles.colorBlack,
+                        Styles.textAlignCenter,
+                      ]}
+                    >
+                      May 02
+                    </Text>
+                  </View>
+                </View>
+                <View style={[Styles.padding8, Styles.rowSpaceCenter]}>
                   <Text
                     style={[
                       Styles.poppinsRegular,
                       Styles.fontSize12,
                       Styles.lineHeight16,
                       Styles.colorBlack,
-                      Styles.marginBottom4,
                     ]}
                   >
-                    SIP Amount
+                    SIP date
                   </Text>
-                  <Text
-                    style={[
-                      Styles.fontSize14,
-                      Styles.lineHeight18,
-                      Styles.interRegular,
-                      Styles.paddingVertical10,
-                      Styles.colorBlack,
-                    ]}
-                  >
-                    ₹
-                    <Text
-                      style={[
-                        Styles.poppinsMedium,
-                        Styles.fontSize14,
-                        Styles.lineHeight18,
-                        Styles.colorBlack,
-                      ]}
-                    >
-                      {_formatToRupees(12500)}
-                    </Text>
-                  </Text>
-                </View>
-                <View
-                  style={[
-                    Styles.HeightWidth48,
-                    Styles.backgroundColorWhite,
-                    Styles.center,
-                    Styles.paddingVertical8,
-                    Styles.paddingHorizontal10,
-                    Styles.borderRadius8,
-                  ]}
-                >
                   <Text
                     style={[
                       Styles.poppinsMedium,
                       Styles.fontSize12,
                       Styles.lineHeight16,
                       Styles.colorBlack,
-                      Styles.textAlignCenter,
                     ]}
                   >
-                    May 02
+                    02<Text style={[Styles.marginTopMinus23, Styles.fontSize10]}>nd</Text> of every
+                    month
                   </Text>
                 </View>
               </View>
-              <View style={[Styles.padding8, Styles.rowSpaceCenter]}>
-                <Text
-                  style={[
-                    Styles.poppinsRegular,
-                    Styles.fontSize12,
-                    Styles.lineHeight16,
-                    Styles.colorBlack,
-                  ]}
-                >
-                  SIP date
-                </Text>
-                <Text
-                  style={[
-                    Styles.poppinsMedium,
-                    Styles.fontSize12,
-                    Styles.lineHeight16,
-                    Styles.colorBlack,
-                  ]}
-                >
-                  02<Text style={[Styles.marginTopMinus23, Styles.fontSize10]}>nd</Text> of every
-                  month
-                </Text>
-              </View>
             </View>
           </View>
-        </View>
+        ) : (
+          <View>
+            <Text
+              style={[
+                Styles.poppinsSemiBold,
+                Styles.fontSize14,
+                Styles.lineHeight20,
+                Styles.colorBlack,
+                Styles.marginBottom12,
+              ]}
+            >
+              Fund holdings in
+            </Text>
+            <View>
+              {FundHoldings?.map((item, index) => {
+                return (
+                  <View
+                    key={index}
+                    style={[
+                      Styles.backgroundColorPowderPink,
+                      Styles.FullWidth,
+                      Styles.padding8,
+                      Styles.borderRadius8,
+                      Styles.Height56,
+                      Styles.marginVertical4,
+                    ]}
+                  >
+                    <View style={[Styles.rowCenter]}>
+                      <View style={[Styles.marginRight8]}>
+                        <Image source={item?.image} style={[Styles.HeightWidth40]} />
+                      </View>
+                      <View>
+                        <Text
+                          style={[
+                            Styles.poppinsMedium,
+                            Styles.fontSize12,
+                            Styles.lineHeight18,
+                            Styles.colorTextBlack,
+                            Styles.marginBottom4,
+                          ]}
+                        >
+                          {item?.name}
+                        </Text>
+                        <View
+                          style={[
+                            Styles.paddingVertical4,
+                            Styles.paddingHorizontal8,
+                            Styles.backgroundColorLavender,
+                            Styles.alignSelfFlexStart,
+                            Styles.borderRadius32,
+                          ]}
+                        >
+                          <Text
+                            style={[
+                              Styles.poppinsRegular,
+                              Styles.fontSize10,
+                              Styles.lineHeight12,
+                              Styles.colorWhite,
+                            ]}
+                          >
+                            {item?.type}
+                          </Text>
+                        </View>
+                      </View>
+                    </View>
+                  </View>
+                );
+              })}
+            </View>
+          </View>
+        )}
       </ScrollView>
       <View
         style={[

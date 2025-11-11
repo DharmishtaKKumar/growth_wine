@@ -36,10 +36,12 @@ const ManageNominee: React.FC = () => {
 
   // useState variables
   const [nomineeList, setNomineeList] = useState<any>([]);
+  const [updateNomineeModal, setUpdateNomineeModal] = useState<boolean>(false);
   const [deleteModal, setDeleteModal] = useState<boolean>(false);
   const [successModal, setSuccessModal] = useState<boolean>(false);
   const [screenLoader, setScreenLoader] = useState<boolean>(true);
   const [selectedNomineeId, setSelectedNomineeId] = useState<number | null>(null);
+  const [selectedNomineeData, setSelectedNomineeData] = useState<any>({});
   const [optOut, setOptOut] = useState<boolean>(true);
   const [nominationVisibility, setNominationVisibility] = useState<number | null>(null);
 
@@ -50,8 +52,15 @@ const ManageNominee: React.FC = () => {
 
   // Function - handle edit nominee
   const _handleEditNominee = (data: any) => {
+    setUpdateNomineeModal(true);
+    setSelectedNomineeData(data);
+  };
+
+  // Function - confirm update
+  const _confirmUpdate = () => {
+    setUpdateNomineeModal(false);
     navigation.navigate('add-new-nominee', {
-      nomineeData: [data],
+      nomineeData: [selectedNomineeData],
       visibility: nominationVisibility,
     });
   };
@@ -353,6 +362,18 @@ const ManageNominee: React.FC = () => {
             />
           </View>
         </View>
+      )}
+
+      {updateNomineeModal && (
+        <DeleteModal
+          show={updateNomineeModal}
+          image={Images.caution_2}
+          message="You’re about to change nominee details. Do you want to proceed?"
+          cancelLabel="Cancel"
+          label="Proceed"
+          onCancel={() => setUpdateNomineeModal(false)}
+          onProceed={_confirmUpdate}
+        />
       )}
 
       {deleteModal && (

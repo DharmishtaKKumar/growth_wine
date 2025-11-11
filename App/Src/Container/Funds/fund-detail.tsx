@@ -201,7 +201,7 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
   async function _getFundPerformance() {
     setApiLoading(true);
     const get = false;
-    const api = 'mf-data/performance';
+    const api = 'fund/performance';
     const token = null;
     const params = {
       mf_id: mfId,
@@ -210,7 +210,7 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
 
     try {
       const response = await Service(get, api, params, token);
-      console.log('graph data response: ::', JSON.stringify(response), 'params ==>', params);
+      console.log(api, '::', JSON.stringify(response), 'params ==>', params);
       if (response.status_code == 200) {
         setChartData(response.data);
       } else {
@@ -680,7 +680,7 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
                   >
                     <Image
                       source={{ uri: data?.image }}
-                      style={[Styles.HeightWidth44, Styles.resizeModeContain]}
+                      style={[Styles.HeightWidth44, Styles.resizeModeContain, Styles.borderRadius8]}
                     />
                   </View>
 
