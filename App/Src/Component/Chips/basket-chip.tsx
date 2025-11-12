@@ -33,7 +33,7 @@ const BasketChip: React.FC<BasketChipProps> = (props: BasketChipProps) => {
 
   return (
     <View style={[Styles.row]}>
-      {data.map((item) => {
+      {data.map((item, index) => {
         console.log('item ::', item);
 
         return (
@@ -61,7 +61,7 @@ const BasketChip: React.FC<BasketChipProps> = (props: BasketChipProps) => {
                     props.type == 1 ? Styles.colorWhite : Styles.colorBlack,
                   ]}
                 >
-                  {item.name}
+                  {item.name ? item.name : item}
                 </Text>
               </View>
             </LinearGradient>

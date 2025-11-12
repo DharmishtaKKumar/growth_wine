@@ -226,8 +226,8 @@ const CustomGoal: React.FC<CustomGoalRouteProps> = (props: CustomGoalRouteProps)
     const params = {
       investment_type_id: goalId,
       tenure: year,
-      target_value: amount,
-      initial_target_value: amount,
+      target_value: isCheckBox == true ? targetAmount : amount,
+      initial_target_value: isCheckBox == true ? targetAmount : amount,
       one_time_investment: lumpsum,
       existing_investment: isToggleYes,
       is_inflation_adjusted: isCheckBox,

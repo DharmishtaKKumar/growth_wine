@@ -1,8 +1,9 @@
 import React from 'react';
-import { View, Text, Image } from 'react-native';
+import { View, Text, Image, ImageBackground } from 'react-native';
 
 // manual import
 import { Styles } from '../../../Theme';
+import Images from '../../../Assets/Images';
 
 type AboutBasketProps = {
   risk: string;
@@ -19,11 +20,11 @@ const AboutBasket: React.FC<AboutBasketProps> = (props: AboutBasketProps) => {
       >
         At a glance
       </Text>
-      <View style={[Styles.marginVertical16]}>
+      <View style={[Styles.marginVertical16, Styles.rowSpaceCenter]}>
         <View
           style={[
-            // Styles.Width156,
-            // Styles.Height114,
+            Styles.Width156,
+            Styles.Height112,
             Styles.paddingVertical12,
             Styles.paddingHorizontal6,
             Styles.paddingLeft12,
@@ -38,7 +39,7 @@ const AboutBasket: React.FC<AboutBasketProps> = (props: AboutBasketProps) => {
               Styles.fontSize12,
               Styles.lineHeight16,
               Styles.colorBlack,
-              Styles.marginBottom10,
+              Styles.marginBottom8,
             ]}
           >
             Risk appetite
@@ -46,7 +47,7 @@ const AboutBasket: React.FC<AboutBasketProps> = (props: AboutBasketProps) => {
           <View style={[Styles.rowCenter]}>
             <Image
               source={{ uri: props.riskImage }}
-              style={[Styles.Height15, Styles.Width37, Styles.marginTop2, Styles.marginRight4]}
+              style={[Styles.Height15, Styles.Width37, Styles.marginRight4]}
             />
             <Text
               style={[
@@ -73,16 +74,16 @@ const AboutBasket: React.FC<AboutBasketProps> = (props: AboutBasketProps) => {
             {props.riskDec}
           </Text>
         </View>
-        {/* <View
+        <View
           style={[
             Styles.Width156,
-            Styles.Height114,
+            Styles.Height112,
             Styles.paddingVertical12,
             Styles.paddingHorizontal6,
             Styles.paddingLeft12,
             Styles.backgroundColorWhitishBlue,
             Styles.borderRadius16,
-            Styles.marginLeft4,
+            // Styles.marginLeft4,
           ]}
         >
           <Text
@@ -93,10 +94,10 @@ const AboutBasket: React.FC<AboutBasketProps> = (props: AboutBasketProps) => {
               Styles.colorBlack,
             ]}
           >
-            Managed by
+            Suitability
           </Text>
 
-          <Image
+          {/* <Image
             source={Images.logo_text_2}
             style={[
               Styles.Width90,
@@ -104,29 +105,33 @@ const AboutBasket: React.FC<AboutBasketProps> = (props: AboutBasketProps) => {
               Styles.resizeModeContain,
               Styles.marginVertical8,
             ]}
-          />
+          /> */}
 
           <Text
             style={[
               Styles.poppinsRegular,
               Styles.fontSize12,
-              Styles.lineHeight16,
+              Styles.lineHeight18,
               Styles.colorTextBlack,
-              Styles.marginTop4,
+              Styles.marginTop8,
               Styles.Width142,
             ]}
           >
-            Growthvine inc.
+            6 months or less
           </Text>
-        </View> */}
+        </View>
       </View>
-      {/* <View
+      <ImageBackground
+        source={Images.finger_print_light}
         style={[
-          Styles.padding12,
+          Styles.Width328,
+          Styles.Height94,
           Styles.backgroundColorWhitishBlue,
+          Styles.padding12,
           Styles.borderRadius16,
           Styles.marginBottom16,
         ]}
+        resizeMode="cover"
       >
         <Text
           style={[
@@ -135,6 +140,7 @@ const AboutBasket: React.FC<AboutBasketProps> = (props: AboutBasketProps) => {
             Styles.lineHeight16,
             Styles.colorBlack,
             Styles.paddingHorizontal2,
+            Styles.marginBottom4,
           ]}
         >
           Managed by
@@ -143,28 +149,16 @@ const AboutBasket: React.FC<AboutBasketProps> = (props: AboutBasketProps) => {
         <Image
           source={Images.logo_text_2}
           style={[
-            Styles.Width90,
-            Styles.Height23,
+            Styles.Width100,
+            Styles.Height28,
             Styles.resizeModeContain,
             Styles.marginVertical8,
             Styles.paddingHorizontal2,
+            Styles.alignSelfCenter,
           ]}
         />
+      </ImageBackground>
 
-        <Text
-          style={[
-            Styles.poppinsRegular,
-            Styles.fontSize12,
-            Styles.lineHeight16,
-            Styles.colorTextBlack,
-            Styles.marginTop4,
-            Styles.Width142,
-            Styles.paddingBottom10,
-          ]}
-        >
-          Growthvine inc.
-        </Text>
-      </View> */}
       <Text
         style={[
           Styles.poppinsSemiBold,

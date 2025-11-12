@@ -345,7 +345,7 @@ const GoalBasketDetail: React.FC = () => {
     >
       <ScrollView
         ref={scrollRef}
-        style={[Styles.flexOne, Styles.paddingVertical16]}
+        style={[Styles.flexOne]}
         keyboardShouldPersistTaps={'always'}
         bounces={false}
         overScrollMode="never"
@@ -357,7 +357,7 @@ const GoalBasketDetail: React.FC = () => {
         ]}
       >
         {/* status bar */}
-        <Statusbar type={2} />
+        <Statusbar type={1} />
 
         {/* navigation bar */}
         <View style={[Styles.paddingTop12, Styles.paddingBottom4]}>

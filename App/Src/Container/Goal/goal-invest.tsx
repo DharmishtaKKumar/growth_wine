@@ -213,13 +213,13 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
   useEffect(() => {
     console.log('SIGNUP_PROGRESS_DATA:::::::', JSON.stringify(SIGNUP_PROGRESS_DATA));
     if (
-      SIGNUP_PROGRESS_DATA.kyc_data.status == 'LOGGED_IN' ||
-      SIGNUP_PROGRESS_DATA.kyc_data.status == 'AUTH_CONFIGURED'
+      SIGNUP_PROGRESS_DATA?.kyc_data?.status == 'LOGGED_IN' ||
+      SIGNUP_PROGRESS_DATA?.kyc_data?.status == 'AUTH_CONFIGURED'
     ) {
       setAccountStatus(1);
-    } else if (SIGNUP_PROGRESS_DATA.kyc_data.status == 'KYC_REJECTED') {
+    } else if (SIGNUP_PROGRESS_DATA?.kyc_data?.status == 'KYC_REJECTED') {
       setAccountStatus(2);
-    } else if (SIGNUP_PROGRESS_DATA.kyc_data.status === 'KYC_SUBMITTED') {
+    } else if (SIGNUP_PROGRESS_DATA?.kyc_data?.status === 'KYC_SUBMITTED') {
       setAccountStatus(3);
     } else {
       setAccountStatus(4);
@@ -358,8 +358,8 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
     console.log('payment id ::', selectedPaymentId);
     setPaymentMethodModalStatus(false);
     if (
-      SIGNUP_PROGRESS_DATA.kyc_data.status == 'ACCOUNT_CREATED' ||
-      SIGNUP_PROGRESS_DATA.kyc_data.status == 'INVESTED'
+      SIGNUP_PROGRESS_DATA?.kyc_data.status == 'ACCOUNT_CREATED' ||
+      SIGNUP_PROGRESS_DATA?.kyc_data.status == 'INVESTED'
     ) {
       _confirmInvest();
     } else {

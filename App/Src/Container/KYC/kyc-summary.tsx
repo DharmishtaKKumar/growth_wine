@@ -125,9 +125,9 @@ const KycSummary: React.FC = () => {
 
   useEffect(() => {
     console.log('SIGNUP_PROGRESS_DATA ==>', SIGNUP_PROGRESS_DATA);
-    setStep(SIGNUP_PROGRESS_DATA.current_step);
-    setIsKycUser(SIGNUP_PROGRESS_DATA.kyc_user);
-    setIsNri(SIGNUP_PROGRESS_DATA.kyc_data?.is_nri);
+    setStep(SIGNUP_PROGRESS_DATA?.current_step);
+    setIsKycUser(SIGNUP_PROGRESS_DATA?.kyc_user);
+    setIsNri(SIGNUP_PROGRESS_DATA?.kyc_data?.is_nri);
   }, [SIGNUP_PROGRESS_DATA, isFocused]);
 
   useEffect(() => {

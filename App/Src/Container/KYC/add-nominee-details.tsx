@@ -520,41 +520,41 @@ const AddNomineeDetails: React.FC = () => {
   return (
     <SafeAreaView style={[Styles.flexGrowOne]} edges={[]}>
       <View style={[Styles.backgroundColorModal, Styles.flexOne, Styles.justifyFlexEnd]}>
-        <KeyboardAvoidingView
-          style={[Styles.flexOne]}
-          behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        <View
+          style={[
+            Styles.FullWidth,
+            Styles.backgroundColorWhite,
+            Styles.borderTopLeftRadius24,
+            Styles.borderTopRightRadius24,
+            Styles.padding16,
+            Styles.paddingTop24,
+            { maxHeight: '80%' },
+          ]}
         >
-          <View
-            style={[
-              Styles.FullWidth,
-              Styles.backgroundColorWhite,
-              Styles.borderTopLeftRadius24,
-              Styles.borderTopRightRadius24,
-              Styles.padding16,
-              Styles.paddingTop24,
-              { maxHeight: '80%' },
-            ]}
-          >
-            <View>
-              <Text
-                style={[
-                  Styles.poppinsMedium,
-                  Styles.fontSize16,
-                  Styles.lineHeight20,
-                  Styles.colorBlack,
-                  Styles.marginRight6,
-                ]}
-              >
-                Nominee details
-              </Text>
-            </View>
+          <View>
+            <Text
+              style={[
+                Styles.poppinsMedium,
+                Styles.fontSize16,
+                Styles.lineHeight20,
+                Styles.colorBlack,
+                Styles.marginRight6,
+              ]}
+            >
+              Nominee details
+            </Text>
+          </View>
 
-            <ScrollView
-              keyboardShouldPersistTaps={'always'}
-              bounces={false}
-              overScrollMode="never"
-              showsVerticalScrollIndicator={false}
-              contentContainerStyle={[Styles.paddingBottom16]}
+          <ScrollView
+            keyboardShouldPersistTaps={'always'}
+            bounces={false}
+            overScrollMode="never"
+            showsVerticalScrollIndicator={false}
+            contentContainerStyle={[Styles.paddingBottom16]}
+          >
+            <KeyboardAvoidingView
+              style={[Styles.flexOne]}
+              behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
             >
               <View>
                 {nomineeData?.map((item: any, index: number) => {
@@ -586,20 +586,20 @@ const AddNomineeDetails: React.FC = () => {
                   </View>
                 )}
               </View>
-            </ScrollView>
+            </KeyboardAvoidingView>
+          </ScrollView>
 
-            <View>
-              <PrimaryButton
-                type={1}
-                loading={apiLoading}
-                isDisabled={apiLoading}
-                card={false}
-                label="Next"
-                onPress={_handleNext}
-              />
-            </View>
+          <View>
+            <PrimaryButton
+              type={1}
+              loading={apiLoading}
+              isDisabled={apiLoading}
+              card={false}
+              label="Next"
+              onPress={_handleNext}
+            />
           </View>
-        </KeyboardAvoidingView>
+        </View>
       </View>
     </SafeAreaView>
   );

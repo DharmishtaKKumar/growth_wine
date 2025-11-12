@@ -61,6 +61,7 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
   const [basketInfoModalStatus, setBasketInfoModalStatus] = useState<boolean>(false);
   const [baskets, setBaskets] = useState<any>(props.route.params?.goal_data?.baskets);
   const [sip, setSip] = useState<number>(0);
+  const [lumpsum, setLumpsum] = useState<number>(0);
   const [corpus, setCorpus] = useState<number>(0);
 
   useEffect(() => {
@@ -77,6 +78,7 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
     const lumpsum_amount = props.route.params?.goal_data?.one_time_investment;
     const calculate_lumpsum = _calculateLumpsumReturn(lumpsum_amount, target_year, return_rate);
     console.log(' calculate_lumpsum', calculate_lumpsum);
+    setLumpsum(calculate_lumpsum);
     const sip_ =
       corpus_amount - lumpsum_amount > 0
         ? _calculateGoalSip(corpus_amount - lumpsum_amount, target_year, return_rate)
@@ -201,7 +203,7 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
         <Statusbar type={1} />
 
         {/* navigation bar */}
-        <View style={[Styles.paddingTop12, Styles.paddingBottom4, Styles.paddingHorizontal16]}>
+        <View style={[Styles.paddingTop12]}>
           <CustomNavBar navigationEnabled={true} type={1} />
         </View>
 
@@ -317,7 +319,7 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
                     Styles.colorBlack,
                   ]}
                 >
-                  ₹{_formatToRupees(goalData?.one_time_investment)}
+                  ₹{_formatToRupees(lumpsum)}
                 </Text>
                 <TouchableOpacity
                   activeOpacity={0.7}
@@ -467,16 +469,17 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
                       </View>
                     </View>
                   )}
-                  <View style={[Styles.paddingHorizontal12]}>
+                  <TouchableOpacity
+                    activeOpacity={0.8}
+                    style={[Styles.paddingHorizontal12]}
+                    onPress={() => _handleSelectCard(item?.basket_id, index)}
+                  >
                     <View style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter]}>
                       <Image
                         source={{ uri: item?.basket_image }}
                         style={[Styles.Height40, Styles.Width40]}
                       />
-                      <TouchableOpacity
-                        activeOpacity={0.7}
-                        onPress={() => _handleSelectCard(item?.basket_id, index)}
-                      >
+                      <View>
                         <Icon
                           name={
                             selectedBasketIndex === index ? 'selected-circle' : 'unselected-radio'
@@ -488,7 +491,7 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
                               : COLORS.LIGHT_GREYISH
                           }
                         />
-                      </TouchableOpacity>
+                      </View>
                     </View>
                     <Text
                       style={[
@@ -570,7 +573,7 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
                         />
                       </TouchableOpacity>
                     </View>
-                  </View>
+                  </TouchableOpacity>
                 </View>
               </>
             );
@@ -590,7 +593,18 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
       </View>
 
       {/* set edit sip modal */}
-      {editSipModalStatus && <EditSipModal show={editSipModalStatus} onClose={_handleCloseModal} />}
+      {editSipModalStatus && (
+        <EditSipModal
+          goalName={goalData?.goal_name}
+          targetAmount={goalData?.target_amount_text}
+          targetYear={goalData?.target_year}
+          lumpsum={goalData?.one_time_investment}
+          sip={sip}
+          image={goalData?.goal_image}
+          show={editSipModalStatus}
+          onClose={_handleCloseModal}
+        />
+      )}
 
       {/* set basket info modal */}
       {basketInfoModalStatus && (

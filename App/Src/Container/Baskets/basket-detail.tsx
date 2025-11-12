@@ -398,7 +398,7 @@ const BasketDetail: React.FC<BasketDetailRouteProps> = (props: BasketDetailRoute
                   </View>
                 </View>
                 <View style={[Styles.marginTop8]}>
-                  <BasketChip data={data?.properties} type={1} />
+                  <BasketChip data={data?.meta_data?.features} type={1} />
                 </View>
               </View>
               <View
