@@ -15,7 +15,7 @@ import { COLORS, Styles } from '../../../Theme';
 import Images from '../../../Assets/Images';
 import { _formatAmount, _formatToRupees } from '../../../Helper/converter';
 import { TextInput } from 'react-native';
-import { scaleWidth } from '../../../Helper/responsive';
+// import { scaleWidth } from '../../../Helper/responsive';
 // import { _amountInWords } from "../../../Helper/converter";
 
 // Define slider props data object
@@ -94,9 +94,9 @@ export default function Slider(props: SliderProps): React.JSX.Element {
       <View
         style={[
           props.type == 4 ? Styles.HeightWidth40 : Styles.HeightWidth20,
-          Styles.marginLeft10,
-          props.max == props.values && Styles.marginRight24,
-          { margin: scaleWidth(2) },
+          // Styles.marginLeft10,
+          // props.max == props.values && Styles.marginRight24,
+          // { margin: scaleWidth(2) },
         ]}
       >
         <Image

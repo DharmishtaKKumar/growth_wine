@@ -356,18 +356,25 @@ const AddAddress: React.FC = () => {
     }
   }
 
+  // API - Function to get cities for permanent address
   async function _getCities(id: number) {
     const get = false;
     const api = 'general/cities';
     const token = null;
-    const params = {
-      state_id: id,
-    };
+    const params = { state_id: id };
+
     try {
+      setCities([]);
+      setCity('');
+      setCityId(null);
+
       const response = await Service(get, api, params, token);
       console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
-      if (response.status_code == 200) {
-        setCities(response?.data);
+
+      if (response?.status_code === 200 && Array.isArray(response?.data)) {
+        setCities(response.data);
+      } else {
+        setCities([]);
       }
     } catch (err) {
       console.log('Something went wrong', err);
@@ -379,14 +386,20 @@ const AddAddress: React.FC = () => {
     const get = false;
     const api = 'general/cities';
     const token = null;
-    const params = {
-      state_id: id,
-    };
+    const params = { state_id: id };
+
     try {
+      setCorrespondingCities([]);
+      setCorressCity('');
+      setCorressCityId(null);
+
       const response = await Service(get, api, params, token);
       console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
-      if (response.status_code == 200) {
-        setCorrespondingCities(response?.data);
+
+      if (response?.status_code === 200 && Array.isArray(response?.data)) {
+        setCorrespondingCities(response.data);
+      } else {
+        setCorrespondingCities([]);
       }
     } catch (err) {
       console.log('Something went wrong', err);

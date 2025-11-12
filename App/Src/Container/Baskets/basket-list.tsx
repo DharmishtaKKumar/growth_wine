@@ -169,7 +169,7 @@ const BasketList: React.FC = () => {
 
   // Function - handle view basket
   const _handleViewBasket = (item: any) => {
-    navigation.navigate('basket-detail', { data: item, basketId: item.investment_type_id });
+    navigation.navigate('basket-detail', { data: item, basketId: item.basket_style_id });
     console.log('item:::', item);
   };
 
@@ -186,7 +186,7 @@ const BasketList: React.FC = () => {
       const response = await Service(get, api, params, token);
       console.log(api, '==>', JSON.stringify(response), JSON.stringify(params));
       if (response.status_code == 200) {
-        setBasketList(response?.data?.basket);
+        setBasketList(response?.data?.baskets);
       } else {
         setBasketList([]);
       }
@@ -230,14 +230,14 @@ const BasketList: React.FC = () => {
                       <View style={[]}>
                         <BasketCard
                           index={index}
-                          name={item?.basket_name}
-                          image={item?.basket_icon}
-                          description={item?.basket_description}
+                          name={item?.name}
+                          image={item?.image}
+                          description={item?.description}
                           showTag={item.is_flag}
                           flag={item?.flag}
                           flagImage={item?.flag_image}
-                          returnPercentage={`${item?.basket_returns}%`}
-                          returnYear={`${item?.basket_returns_year} Past`}
+                          returnPercentage={`${item?.return_percentage}%`}
+                          returnYear={`${item?.return_year} Past`}
                           chipData={item?.suitable_for}
                           // bgColor={item.background_color}
                           // borderColor={item.border_color}

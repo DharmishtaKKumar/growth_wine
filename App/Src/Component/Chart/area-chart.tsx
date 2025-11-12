@@ -17,7 +17,7 @@ type AreaChartProps = {
 };
 
 const AreaChart: React.FC<AreaChartProps> = (props) => {
-  const [selectedId, setSelectedId] = useState<number>(props.selectedId);
+  const [selectedId, setSelectedId] = useState<number>(props?.selectedId);
   // const [labels, setLabels] = useState<any[]>([]);
   const [chartData, setChartData] = useState<any[]>([]);
   const [xLabel, setXLabel] = useState<any[]>([]);
@@ -34,10 +34,10 @@ const AreaChart: React.FC<AreaChartProps> = (props) => {
   // Parse chartData dynamically
   useEffect(() => {
     let data: number[] = [];
-    if (props.chartData?.dataset) {
-      data = props.chartData.dataset;
-    } else if (props.chartData?.datasets) {
-      data = props.chartData.datasets;
+    if (props?.chartData?.dataset) {
+      data = props?.chartData.dataset;
+    } else if (props?.chartData?.datasets) {
+      data = props?.chartData.datasets;
     }
 
     if (Array.isArray(data) && data.length > 0) {
@@ -46,27 +46,27 @@ const AreaChart: React.FC<AreaChartProps> = (props) => {
     } else {
       setChartData([]);
     }
-  }, [props.chartData, props.apiLoading]);
+  }, [props?.chartData, props?.apiLoading]);
 
   // Set X & Y axis labels
   useEffect(() => {
-    if (props.labels && Array.isArray(props.labels)) {
-      // setLabels(props.labels);
-      const total = props.labels.length;
+    if (props?.labels && Array.isArray(props?.labels)) {
+      // setLabels(props?.labels);
+      const total = props?.labels.length;
       const x_label = [
-        props.labels[0],
-        props.labels[Math.floor(total / 2)],
-        props.labels[total - 1],
+        props?.labels[0],
+        props?.labels[Math.floor(total / 2)],
+        props?.labels[total - 1],
       ];
       const formattedDates = x_label.map((date) => date.slice(3));
       setXLabel(formattedDates);
     }
 
     let yValues: number[] = [];
-    if (props.yAxisValues && Array.isArray(props.yAxisValues) && props.yAxisValues.length > 0) {
-      yValues = props.yAxisValues;
-    } else if (props.chartData?.dataset || props.chartData?.datasets) {
-      yValues = props.chartData?.dataset || props.chartData?.datasets || [];
+    if (props?.yAxisValues && Array.isArray(props?.yAxisValues) && props?.yAxisValues.length > 0) {
+      yValues = props?.yAxisValues;
+    } else if (props?.chartData?.dataset || props?.chartData?.datasets) {
+      yValues = props?.chartData?.dataset || props?.chartData?.datasets || [];
     }
 
     if (yValues.length > 0) {
@@ -83,20 +83,20 @@ const AreaChart: React.FC<AreaChartProps> = (props) => {
       console.log('y axis values :::', axisValues);
       setYLabel(axisValues);
     }
-  }, [props.labels, props.yAxisValues, props.chartData]);
+  }, [props?.labels, props?.yAxisValues, props?.chartData]);
 
   // Function - handle tenure
   const _handleTenure = (item: any) => {
     if (item.filter_type !== selectedId) {
       setSelectedId(item.filter_type);
-      props.onChangeFilter(item);
+      props?.onChangeFilter(item);
     }
   };
 
   return (
     <View style={[]}>
       {/* Header */}
-      <View style={[Styles.marginBottom24, Styles.paddingHorizontal16]}>
+      <View style={[Styles.marginBottom24, Styles.alignSelfFlexStart]}>
         <View style={[Styles.rowCenter, Styles.marginBottom8]}>
           <View
             style={[
@@ -123,7 +123,7 @@ const AreaChart: React.FC<AreaChartProps> = (props) => {
       </View>
 
       {/* Chart Section */}
-      {props.apiLoading ? (
+      {props?.apiLoading ? (
         <View
           style={[
             Styles.flexOne,
@@ -246,7 +246,7 @@ const AreaChart: React.FC<AreaChartProps> = (props) => {
               Styles.alignSelfFlexEnd,
             ]}
           >
-            {props.apiLoading == false &&
+            {props?.apiLoading == false &&
               xLabel.map((item, index) => {
                 return (
                   <Text

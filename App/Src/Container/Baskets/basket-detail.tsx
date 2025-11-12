@@ -67,6 +67,50 @@ const TAB_DATA = [
   },
 ];
 
+const ChartData = {
+  labels: [
+    '19 Aug 16',
+    '20 Feb 22',
+    '19 Aug 23',
+    '19 Aug 24',
+    '19 Aug 25',
+    '19 Aug 25',
+    '20 Aug 25',
+    '25 Aug 25',
+    '26 Aug 25',
+    '27 Aug 25',
+    '28 Aug 25',
+    '29 Aug 25',
+    '01 Sep 25',
+    '02 Sep 25',
+    '03 Sep 25',
+    '04 Sep 25',
+    '05 Sep 25',
+    '06 Sep 25',
+    '07 Sep 25',
+    '09 Sep 25',
+    '20 Oct 25',
+  ],
+  datasets: [
+    31.28, 31.99, 31.34, 30.19, 31.34, 31.19, 31.2, 30.95, 31.35, 31.19, 31.24, 30.9, 31.04, 30.98,
+    31.07, 33.02, 32.19, 32.2, 31.35, 31.19, 31.2,
+  ],
+};
+
+const Filters = [
+  {
+    period: '1Y',
+    filter_type: 4,
+  },
+  {
+    period: '3Y',
+    filter_type: 5,
+  },
+  {
+    period: '5Y',
+    filter_type: 6,
+  },
+];
 // const BASKET_COMPOSITION = [
 //   {
 //     id: 1,
@@ -393,7 +437,15 @@ const BasketDetail: React.FC<BasketDetailRouteProps> = (props: BasketDetailRoute
                         maxYear={data?.meta_data?.tenure?.max}
                         defaultYear={data?.meta_data?.tenure?.default}
                       />
-                      <AreaChart type={1} />
+                      <AreaChart
+                        data={Filters}
+                        chartData={ChartData}
+                        labels={ChartData?.labels}
+                        apiLoading={false}
+                        yAxisValues={ChartData?.datasets}
+                        selectedId={1}
+                        onChangeFilter={() => null}
+                      />
                     </View>
                   ) : selectedTab == 2 ? (
                     <>
