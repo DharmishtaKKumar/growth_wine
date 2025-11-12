@@ -23,6 +23,7 @@ import { scaleHeight, scaleWidth } from '../../../Helper/responsive';
 import { PrimaryButton } from '../../Component/Button';
 import { BasketInfoModal, EditSipModal } from '../../Component/Modal';
 import { Statusbar } from '../../Component/Statusbar';
+import { _calculateGoalSip, _calculateLumpsumReturn } from '../../../Helper/functions';
 
 const BASKET_COLOURS = [
   {
@@ -55,15 +56,37 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
 
   const [goalData, setGoalData] = useState<any>(props.route.params?.goal_data);
   const [selectedBasketId, setSelectedBasketId] = useState<number | null>(null);
+  const [selectedBasketIndex, setSelectedBasketIndex] = useState<number | null>(0);
   const [editSipModalStatus, setEditSipModalStatus] = useState<boolean>(false);
   const [basketInfoModalStatus, setBasketInfoModalStatus] = useState<boolean>(false);
   const [baskets, setBaskets] = useState<any>(props.route.params?.goal_data?.baskets);
+  const [sip, setSip] = useState<number>(0);
+  const [corpus, setCorpus] = useState<number>(0);
 
   useEffect(() => {
     setGoalData(props.route.params?.goal_data);
     setBaskets(props.route.params?.goal_data?.baskets);
     console.log('goal_data', props.route.params?.goal_data);
+    _calculateSipLumpsum();
   }, [props.route.params?.goal_data]);
+
+  const _calculateSipLumpsum = () => {
+    const corpus_amount = props.route.params?.goal_data?.target_amount;
+    const target_year = props.route.params?.goal_data?.target_year;
+    const return_rate = props.route.params?.goal_data?.baskets[0].basket_returns;
+    const lumpsum_amount = props.route.params?.goal_data?.one_time_investment;
+    const calculate_lumpsum = _calculateLumpsumReturn(lumpsum_amount, target_year, return_rate);
+    console.log(' calculate_lumpsum', calculate_lumpsum);
+    const sip_ =
+      corpus_amount - lumpsum_amount > 0
+        ? _calculateGoalSip(corpus_amount - lumpsum_amount, target_year, return_rate)
+        : 0;
+    console.log('SIP :::: ', sip_);
+
+    // setting values
+    setSip(Number(sip_));
+    setCorpus(corpus_amount - lumpsum_amount);
+  };
 
   //Function to handle continue
   const _handleContinue = () => {
@@ -110,8 +133,16 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
   };
 
   //Function to handle the select cards
-  const _handleSelectCard = (id: number) => {
+  const _handleSelectCard = (id: number, index: number) => {
     setSelectedBasketId(id);
+    setSelectedBasketIndex(index);
+
+    // calculate SIP values based on basket
+    const target_year = props.route.params?.goal_data?.target_year;
+    const return_rate = props.route.params?.goal_data?.baskets[index]?.basket_returns;
+    const sip_ = corpus > 0 ? _calculateGoalSip(corpus, target_year, return_rate) : 0;
+    console.log('SIP :::: ', sip_);
+    setSip(Number(sip_));
   };
 
   //Function to handle edit sip modal close
@@ -165,13 +196,7 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
       style={[Styles.flexOne, Styles.backgroundColorWhite]}
       forceInset={CONSTANTS.forceInset}
     >
-      <ScrollView
-        keyboardShouldPersistTaps={'always'}
-        bounces={false}
-        overScrollMode="never"
-        style={[Styles.backgroundColorWhite]}
-        showsVerticalScrollIndicator={false}
-      >
+      <View style={[Styles.paddingHorizontal16]}>
         {/* status bar */}
         <Statusbar type={1} />
 
@@ -179,99 +204,162 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
         <View style={[Styles.paddingTop12, Styles.paddingBottom4, Styles.paddingHorizontal16]}>
           <CustomNavBar navigationEnabled={true} type={1} />
         </View>
-        <View style={[Styles.paddingHorizontal16]}>
-          <Text
-            style={[
-              Styles.fontSize16,
-              Styles.lineHeight20,
-              Styles.poppinsSemiBold,
-              Styles.colorBlack,
-            ]}
-          >
-            Choose a Basket that fits your plan
-          </Text>
+
+        <Text
+          style={[
+            Styles.fontSize16,
+            Styles.lineHeight20,
+            Styles.poppinsSemiBold,
+            Styles.colorBlack,
+          ]}
+        >
+          Choose a Basket that fits your plan
+        </Text>
+
+        <View
+          style={[
+            Styles.marginTop24,
+            Styles.borderWidth1,
+            Styles.borderColorLightLavender,
+            Styles.borderRadius16,
+            Styles.marginBottom24,
+            // Styles.backgroundColorLeafGreen
+          ]}
+        >
+          <View style={[Styles.row, Styles.spaceBetween, Styles.center]}>
+            <View style={[Styles.flexOne, Styles.paddingLeft16, Styles.paddingVertical16]}>
+              <Text
+                style={[
+                  Styles.fontSize14,
+                  Styles.lineHeight16,
+                  Styles.poppinsMedium,
+                  Styles.colorBlack,
+                ]}
+              >
+                {goalData?.goal_name}
+              </Text>
+              <Text
+                style={[
+                  Styles.fontSize12,
+                  Styles.lineHeight20,
+                  Styles.poppinsRegular,
+                  Styles.colorBlack,
+                ]}
+              >
+                Your goal{' '}
+                <Text
+                  style={[
+                    Styles.fontSize14,
+                    Styles.lineHeight20,
+                    Styles.interSemiBold,
+                    Styles.colorBlack,
+                  ]}
+                >
+                  {goalData?.target_amount_text}{' '}
+                  <Text
+                    style={[
+                      Styles.fontSize12,
+                      Styles.lineHeight20,
+                      Styles.poppinsRegular,
+                      Styles.colorBlack,
+                    ]}
+                  >
+                    in{' '}
+                    <Text
+                      style={[
+                        Styles.fontSize14,
+                        Styles.lineHeight20,
+                        Styles.poppinsSemiBold,
+                        Styles.colorBlack,
+                      ]}
+                    >
+                      {goalData?.target_year} years
+                    </Text>
+                  </Text>
+                </Text>
+              </Text>
+            </View>
+            <View style={[Styles.paddingBottom16]}>
+              <Image
+                source={{ uri: goalData?.goal_image }}
+                style={[Styles.Height74, Styles.Width110, Styles.resizeModeContain]}
+              />
+            </View>
+          </View>
 
           <View
             style={[
-              Styles.marginTop24,
-              Styles.borderWidth1,
-              Styles.borderColorLightLavender,
-              Styles.borderRadius16,
-              Styles.marginBottom24,
-              // Styles.backgroundColorLeafGreen
+              Styles.backgroundColorLightPurple,
+              Styles.padding16,
+              Styles.borderBottomLeftRadius16,
+              Styles.borderBottomRightRadius16,
             ]}
           >
-            <View style={[Styles.row, Styles.spaceBetween, Styles.center]}>
-              <View style={[Styles.flexOne, Styles.paddingLeft16, Styles.paddingVertical16]}>
+            <View style={[Styles.row, Styles.rowCenter, Styles.spaceBetween]}>
+              <>
                 <Text
                   style={[
                     Styles.fontSize14,
                     Styles.lineHeight16,
-                    Styles.poppinsMedium,
-                    Styles.colorBlack,
-                  ]}
-                >
-                  {goalData?.goal_name}
-                </Text>
-                <Text
-                  style={[
-                    Styles.fontSize12,
-                    Styles.lineHeight20,
                     Styles.poppinsRegular,
                     Styles.colorBlack,
                   ]}
                 >
-                  Your goal{' '}
+                  Lumpsum{' '}
+                </Text>
+              </>
+              <View style={[Styles.row]}>
+                <Text
+                  style={[
+                    Styles.fontSize14,
+                    Styles.lineHeight16,
+                    Styles.interMedium,
+                    Styles.colorBlack,
+                  ]}
+                >
+                  ₹{_formatToRupees(goalData?.one_time_investment)}
+                </Text>
+                <TouchableOpacity
+                  activeOpacity={0.7}
+                  style={[Styles.paddingLeft8]}
+                  onPress={_handleLumpsumEdit}
+                >
                   <Text
                     style={[
-                      Styles.fontSize14,
-                      Styles.lineHeight20,
-                      Styles.interSemiBold,
-                      Styles.colorBlack,
+                      Styles.fontSize12,
+                      Styles.lineHeight16,
+                      Styles.poppinsMedium,
+                      Styles.colorPrimary,
                     ]}
                   >
-                    {goalData?.target_amount_text}{' '}
-                    <Text
-                      style={[
-                        Styles.fontSize12,
-                        Styles.lineHeight20,
-                        Styles.poppinsRegular,
-                        Styles.colorBlack,
-                      ]}
-                    >
-                      in{' '}
-                      <Text
-                        style={[
-                          Styles.fontSize14,
-                          Styles.lineHeight20,
-                          Styles.poppinsSemiBold,
-                          Styles.colorBlack,
-                        ]}
-                      >
-                        {goalData?.target_year} years
-                      </Text>
-                    </Text>
+                    Edit
                   </Text>
-                </Text>
-              </View>
-              <View style={[Styles.paddingBottom16]}>
-                <Image
-                  source={{ uri: goalData?.goal_image }}
-                  style={[Styles.Height74, Styles.Width110, Styles.resizeModeContain]}
-                />
+                </TouchableOpacity>
               </View>
             </View>
-
-            <View
-              style={[
-                Styles.backgroundColorLightPurple,
-                Styles.padding16,
-                Styles.borderBottomLeftRadius16,
-                Styles.borderBottomRightRadius16,
-              ]}
-            >
-              <View style={[Styles.row, Styles.rowCenter, Styles.spaceBetween]}>
-                <>
+            <View style={[Styles.row, Styles.rowCenter, Styles.spaceBetween, Styles.marginTop12]}>
+              <>
+                <Text
+                  style={[
+                    Styles.fontSize14,
+                    Styles.lineHeight16,
+                    Styles.poppinsRegular,
+                    Styles.colorBlack,
+                  ]}
+                >
+                  Required SIP{' '}
+                </Text>
+              </>
+              <View style={[Styles.row]}>
+                <Text
+                  style={[
+                    Styles.fontSize14,
+                    Styles.lineHeight16,
+                    Styles.interMedium,
+                    Styles.colorBlack,
+                  ]}
+                >
+                  ₹{_formatToRupees(sip)}/
                   <Text
                     style={[
                       Styles.fontSize14,
@@ -280,94 +368,39 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
                       Styles.colorBlack,
                     ]}
                   >
-                    Lumpsum{' '}
+                    monthly
                   </Text>
-                </>
-                <View style={[Styles.row]}>
+                </Text>
+                <TouchableOpacity
+                  activeOpacity={0.7}
+                  style={[Styles.paddingLeft8]}
+                  onPress={_handleSipEdit}
+                >
                   <Text
                     style={[
-                      Styles.fontSize14,
+                      Styles.fontSize12,
                       Styles.lineHeight16,
-                      Styles.interMedium,
-                      Styles.colorBlack,
+                      Styles.poppinsMedium,
+                      Styles.colorPrimary,
                     ]}
                   >
-                    ₹{_formatToRupees(goalData?.lumpsum)}
+                    Edit
                   </Text>
-                  <TouchableOpacity
-                    activeOpacity={0.7}
-                    style={[Styles.paddingLeft8]}
-                    onPress={_handleLumpsumEdit}
-                  >
-                    <Text
-                      style={[
-                        Styles.fontSize12,
-                        Styles.lineHeight16,
-                        Styles.poppinsMedium,
-                        Styles.colorPrimary,
-                      ]}
-                    >
-                      Edit
-                    </Text>
-                  </TouchableOpacity>
-                </View>
-              </View>
-              <View style={[Styles.row, Styles.rowCenter, Styles.spaceBetween, Styles.marginTop12]}>
-                <>
-                  <Text
-                    style={[
-                      Styles.fontSize14,
-                      Styles.lineHeight16,
-                      Styles.poppinsRegular,
-                      Styles.colorBlack,
-                    ]}
-                  >
-                    Required SIP{' '}
-                  </Text>
-                </>
-                <View style={[Styles.row]}>
-                  <Text
-                    style={[
-                      Styles.fontSize14,
-                      Styles.lineHeight16,
-                      Styles.interMedium,
-                      Styles.colorBlack,
-                    ]}
-                  >
-                    ₹{_formatToRupees(goalData?.required_sip)}/
-                    <Text
-                      style={[
-                        Styles.fontSize14,
-                        Styles.lineHeight16,
-                        Styles.poppinsRegular,
-                        Styles.colorBlack,
-                      ]}
-                    >
-                      monthly
-                    </Text>
-                  </Text>
-                  <TouchableOpacity
-                    activeOpacity={0.7}
-                    style={[Styles.paddingLeft8]}
-                    onPress={_handleSipEdit}
-                  >
-                    <Text
-                      style={[
-                        Styles.fontSize12,
-                        Styles.lineHeight16,
-                        Styles.poppinsMedium,
-                        Styles.colorPrimary,
-                      ]}
-                    >
-                      Edit
-                    </Text>
-                  </TouchableOpacity>
-                </View>
+                </TouchableOpacity>
               </View>
             </View>
           </View>
-
-          {baskets.map((item: any, index: number) => {
+        </View>
+      </View>
+      <ScrollView
+        keyboardShouldPersistTaps={'always'}
+        bounces={false}
+        overScrollMode="never"
+        style={[Styles.backgroundColorWhite]}
+        showsVerticalScrollIndicator={false}
+      >
+        <View style={[Styles.paddingHorizontal16]}>
+          {baskets?.map((item: any, index: number) => {
             const { color, border } = BASKET_COLOURS[index % BASKET_COLOURS.length];
             return (
               <>
@@ -442,17 +475,15 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
                       />
                       <TouchableOpacity
                         activeOpacity={0.7}
-                        onPress={() => _handleSelectCard(item?.basket_id)}
+                        onPress={() => _handleSelectCard(item?.basket_id, index)}
                       >
                         <Icon
                           name={
-                            selectedBasketId === item?.basket_id
-                              ? 'selected-circle'
-                              : 'unselected-radio'
+                            selectedBasketIndex === index ? 'selected-circle' : 'unselected-radio'
                           }
                           size={scaleWidth(16)}
                           color={
-                            selectedBasketId === item?.basket_id
+                            selectedBasketIndex === index
                               ? COLORS.PRIMARY_COLOR
                               : COLORS.LIGHT_GREYISH
                           }

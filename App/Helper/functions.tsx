@@ -113,3 +113,30 @@ export const _productNavigation = (name: string): string | null => {
       return null;
   }
 };
+
+export const _calculateGoalSip = (
+  corpus_value: number,
+  tenure: number,
+  return_rate: number,
+): number | null | string => {
+  const yearly_return_rate = return_rate / 100;
+  const monthly_return_rate = yearly_return_rate / 12;
+  const number_of_payment = tenure * 12;
+  const corpus_amount = corpus_value;
+  const monthly_investment_amount =
+    corpus_amount /
+    (((Math.pow(1 + monthly_return_rate, number_of_payment) - 1) / monthly_return_rate) *
+      (1 + monthly_return_rate));
+  return monthly_investment_amount.toFixed();
+};
+
+export const _calculateLumpsumReturn = (
+  principal: number,
+  tenureYears: number,
+  rate: number,
+): number | null | string => {
+  const monthlyRate = rate / 100 / 1;
+  const months = tenureYears * 1;
+  const maturityAmount = principal * Math.pow(1 + monthlyRate, months);
+  return parseFloat(maturityAmount.toFixed(2));
+};
