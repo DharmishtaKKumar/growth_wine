@@ -163,7 +163,7 @@ const Education: React.FC<ChildProps> = (props: ChildProps) => {
     const is_valid = _validation();
     if (is_valid == true) {
       setApiLoading(true);
-      setCalculateModalStatus(true);
+      // setCalculateModalStatus(true);
       _setGoal();
       // setTimeout(() => {
       //   setCalculateModalStatus(false);
@@ -238,6 +238,7 @@ const Education: React.FC<ChildProps> = (props: ChildProps) => {
           navigation.navigate('goal-investment-detail', { goal_data: response?.data });
         }, 2000);
       } else {
+        setCalculateModalStatus(false);
         Toast.show({ type: 'failure', text1: response.message });
       }
       setApiLoading(false);

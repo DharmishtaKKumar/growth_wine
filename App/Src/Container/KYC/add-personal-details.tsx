@@ -106,11 +106,11 @@ const AddPersonalDetails: React.FC = () => {
   const [passportImage, setPassportImage] = useState<string | null>(null);
   const [passportImageError, setPassportImageError] = useState<string>('');
   const [addressProofModal, setAddressProofModal] = useState<boolean>(false);
-  const [addressProofId, setAddressProofId] = useState<number | null>(null);
-  const [addressProof, setAddressProof] = useState<string | null>(null);
-  const [addressProofError, setAddressProofError] = useState<string>('');
-  const [addressProofImage, setAddressProofImage] = useState<string | null>(null);
-  const [addressProofImageError, setAddressProofImageError] = useState<string>('');
+  // const [addressProofId, setAddressProofId] = useState<number | null>(null);
+  // const [addressProof, setAddressProof] = useState<string | null>(null);
+  // const [addressProofError, setAddressProofError] = useState<string>('');
+  // const [addressProofImage, setAddressProofImage] = useState<string | null>(null);
+  // const [addressProofImageError, setAddressProofImageError] = useState<string>('');
   const [apiLoading, setApiLoading] = useState<boolean>(false);
   const [focusId, setFocusId] = useState<string>('');
 
@@ -170,15 +170,15 @@ const AddPersonalDetails: React.FC = () => {
       }
       setOccupationId(SIGNUP_PROGRESS_DATA.kyc_data.occupation_id);
       setOccupation(SIGNUP_PROGRESS_DATA.kyc_data.occupation);
-      setSelectedIncomeSourceId(SIGNUP_PROGRESS_DATA.kyc_data.wealth_source_id);
-      setSelectedIncomeSource(SIGNUP_PROGRESS_DATA.kyc_data.wealth_source);
+      setSelectedIncomeSourceId(SIGNUP_PROGRESS_DATA.kyc_data.income_source_id);
+      setSelectedIncomeSource(SIGNUP_PROGRESS_DATA.kyc_data.income_source);
       setAnnualIncome(SIGNUP_PROGRESS_DATA.kyc_data.annual_income_id);
       // setSelectedAnnualIncome(SIGNUP_PROGRESS_DATA.kyc_data.annual_income);
-      if (SIGNUP_PROGRESS_DATA.kyc_data.is_nri == true) {
-        setAddressProofId(SIGNUP_PROGRESS_DATA.kyc_data.nri_address_proof_id);
-        setAddressProofImage(SIGNUP_PROGRESS_DATA.kyc_data.nri_address_proof_url);
-        setAddressProof(SIGNUP_PROGRESS_DATA.kyc_data.nri_address_proof);
-      }
+      // if (SIGNUP_PROGRESS_DATA.kyc_data.is_nri == true) {
+      //   setAddressProofId(SIGNUP_PROGRESS_DATA.kyc_data.nri_address_proof_id);
+      //   setAddressProofImage(SIGNUP_PROGRESS_DATA.kyc_data.nri_address_proof_url);
+      // setAddressProof(SIGNUP_PROGRESS_DATA.kyc_data.nri_address_proof);
+      // }
     } else {
       console.log('kyc personal data not added', SIGNUP_PROGRESS_DATA);
     }
@@ -249,9 +249,9 @@ const AddPersonalDetails: React.FC = () => {
     setPassportImageError('');
   }, [passportImage]);
 
-  useEffect(() => {
-    setAddressProofError('');
-  }, [addressProofId]);
+  // useEffect(() => {
+  //   setAddressProofError('');
+  // }, [addressProofId]);
 
   // Function - focus
   const _onFocusAnimation = (val: string) => {
@@ -346,13 +346,15 @@ const AddPersonalDetails: React.FC = () => {
     } else if (annualIncome == null) {
       setAnnualIncomeError('Please enter your annual income');
       return false;
-    } else if (addressProofId == null && isNri == true) {
-      setAddressProofError('Please select the address proof');
-      return false;
-    } else if ((addressProofImage?.length == 0 || addressProofImage == null) && isNri == true) {
-      setAddressProofImageError('Please upload address proof image');
-      return false;
     }
+    // else if (addressProofId == null && isNri == true) {
+    //   setAddressProofError('Please select the address proof');
+    //   return false;
+    // }
+    // else if ((addressProofImage?.length == 0 || addressProofImage == null) && isNri == true) {
+    //   setAddressProofImageError('Please upload address proof image');
+    //   return false;
+    // }
 
     if (isKycCompliant == false) {
       if (panImage.length == 0) {
@@ -371,14 +373,14 @@ const AddPersonalDetails: React.FC = () => {
         }
       }
     }
-    if (addressProofId == null && isNri == true) {
-      setAddressProofError('Please select the address proof');
-      return false;
-    }
-    if ((addressProofImage?.length == 0 || addressProofImage == null) && isNri == true) {
-      setAddressProofImageError('Please upload address proof image');
-      return false;
-    }
+    // if (addressProofId == null && isNri == true) {
+    //   setAddressProofError('Please select the address proof');
+    //   return false;
+    // }
+    // if ((addressProofImage?.length == 0 || addressProofImage == null) && isNri == true) {
+    //   setAddressProofImageError('Please upload address proof image');
+    //   return false;
+    // }
     return true;
   };
 
@@ -446,11 +448,12 @@ const AddPersonalDetails: React.FC = () => {
       setSelectedIncomeSourceId(item?.id);
       setSelectedIncomeSource(item?.display_name);
       setIncomeSourceModal(false);
-    } else if (id == 7) {
-      setAddressProofId(item?.id);
-      setAddressProof(item?.display_name);
-      setAddressProofModal(false);
     }
+    // else if (id == 7) {
+    //   setAddressProofId(item?.id);
+    //   setAddressProof(item?.display_name);
+    //   setAddressProofModal(false);
+    // }
   };
 
   const _handleErrorToast = (message: string) => {
@@ -470,9 +473,11 @@ const AddPersonalDetails: React.FC = () => {
     } else if (type == 3) {
       setSignatureImage(data);
       // setSignatureImageUri(data);
-    } else if (type == 4) {
-      setAddressProofImage(data);
-    } else if (type == 5) {
+    }
+    // else if (type == 4) {
+    //   setAddressProofImage(data);
+    // }
+    else if (type == 5) {
       setPassportImage(data);
     }
   }
@@ -507,8 +512,8 @@ const AddPersonalDetails: React.FC = () => {
       photo_document: userImage,
       signature_document: signatureImage,
       passport_url: passportImage,
-      address_proof_url: addressProofImage,
-      address_proof_id: addressProofId,
+      // address_proof_url: addressProofImage,
+      // address_proof_id: addressProofId,
     };
     try {
       const response = await Service(get, api, params, token);
@@ -877,7 +882,7 @@ const AddPersonalDetails: React.FC = () => {
             </View>
           )}
 
-          {isNri == true && (
+          {/* {isNri == true && (
             <View style={[isKycCompliant == false && Styles.marginTop16]}>
               <CustomDropDown
                 type={1}
@@ -902,7 +907,7 @@ const AddPersonalDetails: React.FC = () => {
                 onSelect={_handleFileSelect}
               />
             </View>
-          )}
+          )} */}
         </ScrollView>
         <View style={[Styles.margin16]}>
           <PrimaryButton

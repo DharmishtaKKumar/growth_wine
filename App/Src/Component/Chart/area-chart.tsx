@@ -41,7 +41,7 @@ const AreaChart: React.FC<AreaChartProps> = (props) => {
     }
 
     if (Array.isArray(data) && data.length > 0) {
-      const formattedData = data.map((value) => ({ value }));
+      const formattedData = data.map((value, i) => ({ value, index: i }));
       setChartData(formattedData);
     } else {
       setChartData([]);
@@ -127,8 +127,8 @@ const AreaChart: React.FC<AreaChartProps> = (props) => {
         <View
           style={[
             Styles.flexOne,
-            Styles.Height172,
-            Styles.Width328,
+            // Styles.Height172,
+            // Styles.Width328,
             Styles.center,
             Styles.paddingHorizontal16,
           ]}
@@ -205,6 +205,16 @@ const AreaChart: React.FC<AreaChartProps> = (props) => {
                   const yValue1 = item1?.value ?? 0;
                   const topOffset1 = chartHeight - (yValue1 / maxValue) * chartHeight;
 
+                  const index = item1.index ?? 0;
+                  const total = chartData.length;
+                  const xPos = initialSpacing + spacing * index;
+                  const isRightHalf = xPos > chartWidth / 1.5;
+
+                  console.log('iindex:::', index);
+                  console.log('total:::', total);
+                  console.log('xpos:::', xPos);
+                  console.log('is right:::', isRightHalf);
+
                   return (
                     <View style={[Styles.positionAbsolute, Styles.marginTop60, Styles.column]}>
                       <View
@@ -221,6 +231,7 @@ const AreaChart: React.FC<AreaChartProps> = (props) => {
                             shadowOpacity: 0.2,
                             shadowRadius: 2,
                             elevation: 3,
+                            marginLeft: isRightHalf ? scaleWidth(-38) : scaleWidth(20),
                           },
                         ]}
                       >

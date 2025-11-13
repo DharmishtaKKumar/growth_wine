@@ -17,7 +17,7 @@ import Toast from 'react-native-toast-message';
 import { COLORS, CONSTANTS, Styles } from '../../../Theme';
 import { CustomNavBar } from '../../Component/Header';
 import Images from '../../../Assets/Images';
-import { _formatToRupees } from '../../../Helper/converter';
+import { _formatAmount, _formatToRupees } from '../../../Helper/converter';
 import Icon from '../../../Assets/icon';
 import { scaleHeight, scaleWidth } from '../../../Helper/responsive';
 import { PrimaryButton } from '../../Component/Button';
@@ -60,13 +60,20 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
   const [editSipModalStatus, setEditSipModalStatus] = useState<boolean>(false);
   const [basketInfoModalStatus, setBasketInfoModalStatus] = useState<boolean>(false);
   const [baskets, setBaskets] = useState<any>(props.route.params?.goal_data?.baskets);
+  const [targetGoalAmount, setTargetGoalAmount] = useState<number>(
+    props.route.params?.goal_data?.target_amount,
+  );
+  const [tenure, setTenure] = useState<number>(props.route.params?.goal_data?.target_year);
   const [sip, setSip] = useState<number>(0);
   const [lumpsum, setLumpsum] = useState<number>(0);
   const [corpus, setCorpus] = useState<number>(0);
-
+  const [returnRate, setReturnrate] = useState<any>(0);
   useEffect(() => {
     setGoalData(props.route.params?.goal_data);
     setBaskets(props.route.params?.goal_data?.baskets);
+    setTenure(props.route.params?.goal_data?.target_year);
+    setTargetGoalAmount(props.route.params?.goal_data?.target_amount);
+
     console.log('goal_data', props.route.params?.goal_data);
     _calculateSipLumpsum();
   }, [props.route.params?.goal_data]);
@@ -75,10 +82,11 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
     const corpus_amount = props.route.params?.goal_data?.target_amount;
     const target_year = props.route.params?.goal_data?.target_year;
     const return_rate = props.route.params?.goal_data?.baskets[0].basket_returns;
+    setReturnrate(return_rate);
     const lumpsum_amount = props.route.params?.goal_data?.one_time_investment;
     const calculate_lumpsum = _calculateLumpsumReturn(lumpsum_amount, target_year, return_rate);
     console.log(' calculate_lumpsum', calculate_lumpsum);
-    setLumpsum(calculate_lumpsum);
+    setLumpsum(Number(calculate_lumpsum));
     const sip_ =
       corpus_amount - lumpsum_amount > 0
         ? _calculateGoalSip(corpus_amount - lumpsum_amount, target_year, return_rate)
@@ -129,22 +137,31 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
     setEditSipModalStatus(true);
   };
 
+  const _handleGoalUpdate = (goalAmount: number, targetYear: number) => {
+    setTargetGoalAmount(goalAmount);
+    setTenure(targetYear);
+  };
+
   //Function to handle the high growth detail
   const _handleHighGrowthDetail = () => {
     navigation.navigate('goal-basket-detail');
   };
 
   //Function to handle the select cards
-  const _handleSelectCard = (id: number, index: number) => {
+  const _handleSelectCard = (id: number, index: number, returns: number) => {
     setSelectedBasketId(id);
     setSelectedBasketIndex(index);
+    setReturnrate(returns);
 
     // calculate SIP values based on basket
     const target_year = props.route.params?.goal_data?.target_year;
     const return_rate = props.route.params?.goal_data?.baskets[index]?.basket_returns;
     const sip_ = corpus > 0 ? _calculateGoalSip(corpus, target_year, return_rate) : 0;
+    const calculate_lumpsum = _calculateLumpsumReturn(lumpsum, target_year, return_rate);
     console.log('SIP :::: ', sip_);
+    setReturnrate(return_rate);
     setSip(Number(sip_));
+    setLumpsum(Number(calculate_lumpsum));
   };
 
   //Function to handle edit sip modal close
@@ -257,7 +274,7 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
                     Styles.colorBlack,
                   ]}
                 >
-                  {goalData?.target_amount_text}{' '}
+                  ₹{_formatAmount(targetGoalAmount)}{' '}
                   <Text
                     style={[
                       Styles.fontSize12,
@@ -275,7 +292,7 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
                         Styles.colorBlack,
                       ]}
                     >
-                      {goalData?.target_year} years
+                      {tenure} years
                     </Text>
                   </Text>
                 </Text>
@@ -472,7 +489,7 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
                   <TouchableOpacity
                     activeOpacity={0.8}
                     style={[Styles.paddingHorizontal12]}
-                    onPress={() => _handleSelectCard(item?.basket_id, index)}
+                    onPress={() => _handleSelectCard(item?.basket_id, index, item?.basket_returns)}
                   >
                     <View style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter]}>
                       <Image
@@ -596,13 +613,15 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
       {editSipModalStatus && (
         <EditSipModal
           goalName={goalData?.goal_name}
-          targetAmount={goalData?.target_amount_text}
-          targetYear={goalData?.target_year}
+          targetAmount={targetGoalAmount}
+          targetYear={tenure}
           lumpsum={goalData?.one_time_investment}
           sip={sip}
           image={goalData?.goal_image}
           show={editSipModalStatus}
+          returnRate={returnRate}
           onClose={_handleCloseModal}
+          onUpdateGoal={_handleGoalUpdate}
         />
       )}
 

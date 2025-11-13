@@ -1,12 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Keyboard, TextInput, TouchableOpacity } from 'react-native';
+import { Keyboard, TextInput } from 'react-native';
 import { View, Text } from 'react-native';
 import { Service } from '../../../Service';
-import { COLORS, Styles } from '../../../Theme';
+import { Styles } from '../../../Theme';
 import { CustomDatePicker, CustomDropDown, CustomTextInput } from '../FormElements';
 import { _formatDate, _getAge } from '../../../Helper';
-import Icon from '../../../Assets/icon';
-import { scaleWidth } from '../../../Helper/responsive';
 import { DropDownModal } from '../Modal';
 
 // Define nominee card props object data type
@@ -85,7 +83,7 @@ const AddNomineeCard: React.FC<NomineeCardProps> = (props: NomineeCardProps) => 
   const [nomineeAddressLineOne, setNomineeAddressLineOne] = useState<string | null>(null);
   const [nomineeAddressLineOneError, setNomineeAddressLineOneError] = useState<string>('');
 
-  const [sameNomineeAddress, setSameNomineeAddress] = useState<boolean>(false);
+  // const [sameNomineeAddress, setSameNomineeAddress] = useState<boolean>(false);
 
   const [showNomineeCountryModal, setShowNomineeCountryModal] = useState<boolean>(false);
   const [nomineeCountryId, setNomineeCountryId] = useState<number | null>(null);
@@ -663,9 +661,9 @@ const AddNomineeCard: React.FC<NomineeCardProps> = (props: NomineeCardProps) => 
   };
 
   // Function - handle same address
-  const _handleSameAddress = () => {
-    setSameNomineeAddress(!sameNomineeAddress);
-  };
+  // const _handleSameAddress = () => {
+  //   setSameNomineeAddress(!sameNomineeAddress);
+  // };
 
   //update data
   const _updateNomineeData = () => {
@@ -1110,7 +1108,7 @@ const AddNomineeCard: React.FC<NomineeCardProps> = (props: NomineeCardProps) => 
                     autoCompleteType="none"
                     onSubmitEditing={() => guardianAddressLineOneRef.current?.focus()}
                   />
-                  <TouchableOpacity
+                  {/* <TouchableOpacity
                     activeOpacity={0.8}
                     style={[Styles.rowCenter, Styles.marginTop6]}
                     onPress={_handleSameAddress}
@@ -1131,7 +1129,7 @@ const AddNomineeCard: React.FC<NomineeCardProps> = (props: NomineeCardProps) => 
                     >
                       Nominee has same address as yours
                     </Text>
-                  </TouchableOpacity>
+                  </TouchableOpacity> */}
                 </View>
 
                 <View style={[Styles.flexOne, Styles.rowSpace, Styles.marginBottom16]}>
@@ -1279,7 +1277,7 @@ const AddNomineeCard: React.FC<NomineeCardProps> = (props: NomineeCardProps) => 
                     autoCompleteType="none"
                     onSubmitEditing={() => nomineeAddressLineOneRef.current?.focus()}
                   />
-                  <TouchableOpacity
+                  {/* <TouchableOpacity
                     activeOpacity={0.8}
                     style={[Styles.rowCenter, Styles.marginTop6]}
                     onPress={_handleSameAddress}
@@ -1300,7 +1298,7 @@ const AddNomineeCard: React.FC<NomineeCardProps> = (props: NomineeCardProps) => 
                     >
                       Nominee has same address as yours
                     </Text>
-                  </TouchableOpacity>
+                  </TouchableOpacity> */}
                 </View>
 
                 <View style={[Styles.flexOne, Styles.rowSpace, Styles.marginBottom16]}>

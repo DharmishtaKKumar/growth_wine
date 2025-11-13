@@ -40,6 +40,7 @@ export default function DrawerContent({ navigation }: DrawerContentProps): React
 
   // useSelector variable
   const PROFILE_DATA = useSelector((state: any) => state.Reducer.USER_DATA);
+  const SIGNUP_PROGRESS_DATA = useSelector((state: any) => state.Reducer.SIGNUP_PROGRESS_DATA);
 
   // useState variable
   const [isRiskCompleted, setIsRiskCompleted] = useState<boolean>(false);
@@ -259,7 +260,11 @@ export default function DrawerContent({ navigation }: DrawerContentProps): React
 
         <View>
           <DrawerItem label={'Account Details'} screen={'profile'} icon={'account-icon'} />
-          <DrawerItem label={'Manage Bank'} screen={'manage-bank'} icon={'bank-icon'} />
+          {(SIGNUP_PROGRESS_DATA?.kyc_data?.status == 'ACCOUNT_CREATED' ||
+            SIGNUP_PROGRESS_DATA?.kyc_data?.status == 'INVESTED') && (
+            <DrawerItem label={'Manage Bank'} screen={'manage-bank'} icon={'bank-icon'} />
+          )}
+
           <DrawerItem
             label={'Manage Risk Profile'}
             screen={isRiskCompleted ? 'retake-risk' : 'start-your-risk'}
@@ -268,7 +273,15 @@ export default function DrawerContent({ navigation }: DrawerContentProps): React
           <DrawerItem label={'Track/Import funds'} screen={'import-fund'} icon={'import-fund'} />
           <DrawerItem label={'SIPs'} screen={'manage-sip'} icon={'sip-icon'} />
           <DrawerItem label={'Orders'} screen={'order-list'} icon={'orders-icon'} />
-          <DrawerItem label={'Manage Nominee'} screen={'manage-nominee'} icon={'manage-nominee'} />
+          {(SIGNUP_PROGRESS_DATA?.kyc_data?.status == 'ACCOUNT_CREATED' ||
+            SIGNUP_PROGRESS_DATA?.kyc_data?.status == 'INVESTED') && (
+            <DrawerItem
+              label={'Manage Nominee'}
+              screen={'manage-nominee'}
+              icon={'manage-nominee'}
+            />
+          )}
+
           <DrawerItem label={'Settings'} screen={'settings'} icon={'settings'} />
           <DrawerItem label={'FAQ'} screen={'faq'} icon={'faq-icon'} />
           <DrawerItem label={'About Us'} screen={'about-us'} icon={'home'} />

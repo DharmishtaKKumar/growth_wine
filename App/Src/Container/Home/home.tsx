@@ -445,28 +445,38 @@ const Home: React.FC = () => {
             onOpenDrawer={_handleDrawer}
           />
 
-          <View style={[Styles.marginTop4]}>
-            <CarouselComponent height={scaleWidth(130)}>
-              {nudgeCardData.map((item: any, index) => {
-                return (
-                  <TouchableOpacity
-                    key={`carousel-item-${index}`}
-                    activeOpacity={0.8}
-                    onPress={_handleKycStatus}
-                    style={[Styles.marginTop8]}
-                  >
-                    <Image
-                      source={{ uri: item?.image }}
-                      key={`carousel-item-${index}`}
-                      resizeMode="contain"
-                      style={[{ width: scaleWidth(360), height: scaleWidth(160) }]}
-                    />
-                  </TouchableOpacity>
-                );
-              })}
-            </CarouselComponent>
-          </View>
-          <View style={[Styles.marginTop16]}>
+          {SIGNUP_PROGRESS_DATA?.kyc_data?.status != 'ACCOUNT_CREATED' &&
+            SIGNUP_PROGRESS_DATA?.kyc_data?.status != 'INVESTED' && (
+              <View style={[Styles.marginTop4]}>
+                <CarouselComponent height={scaleWidth(130)}>
+                  {nudgeCardData.map((item: any, index: number) => {
+                    return (
+                      <TouchableOpacity
+                        key={`carousel-item-${index}`}
+                        activeOpacity={0.8}
+                        onPress={_handleKycStatus}
+                        style={[Styles.marginTop8]}
+                      >
+                        <Image
+                          source={{ uri: item?.image }}
+                          key={`carousel-item-${index}`}
+                          resizeMode="contain"
+                          style={[{ width: scaleWidth(360), height: scaleWidth(160) }]}
+                        />
+                      </TouchableOpacity>
+                    );
+                  })}
+                </CarouselComponent>
+              </View>
+            )}
+
+          <View
+            style={[
+              SIGNUP_PROGRESS_DATA?.kyc_data?.status == 'ACCOUNT_CREATED'
+                ? Styles.marginTop24
+                : Styles.marginTop16,
+            ]}
+          >
             <LinearGradient
               colors={['#0F0F0F', '#251641', '#572FA4', '#BC9AFF']}
               start={{ x: 0.9, y: 0.2 }}

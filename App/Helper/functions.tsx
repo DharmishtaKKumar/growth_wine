@@ -127,7 +127,12 @@ export const _calculateGoalSip = (
     corpus_amount /
     (((Math.pow(1 + monthly_return_rate, number_of_payment) - 1) / monthly_return_rate) *
       (1 + monthly_return_rate));
-  return monthly_investment_amount.toFixed();
+  console.log({
+    return_rate,
+    yearly_return_rate,
+    monthly_return_rate,
+  });
+  return monthly_investment_amount;
 };
 
 export const _calculateLumpsumReturn = (
@@ -139,4 +144,30 @@ export const _calculateLumpsumReturn = (
   const months = tenureYears * 1;
   const maturityAmount = principal * Math.pow(1 + monthlyRate, months);
   return parseFloat(maturityAmount.toFixed(2));
+};
+
+export const _calculateGoalFromSipAndLumpsum = (
+  sipAmount: number,
+  lumpsumAmount: number,
+  tenure: number,
+  returnRate: number,
+): { goalAmount: number; targetYear: number } => {
+  if (!sipAmount && !lumpsumAmount) {
+    return { goalAmount: 0, targetYear: new Date().getFullYear() };
+  }
+
+  const r = returnRate / 100 / 12;
+  const n = tenure * 12;
+
+  const fvSip = sipAmount * ((Math.pow(1 + r, n) - 1) / r) * (1 + r);
+
+  const fvLumpsum = lumpsumAmount * Math.pow(1 + r, n);
+
+  const goalAmount = fvSip + fvLumpsum;
+  const targetYear = tenure;
+
+  return {
+    goalAmount: parseFloat(goalAmount.toFixed(2)),
+    targetYear,
+  };
 };
