@@ -1,0 +1,343 @@
+/* File : edit-allocation-modal.tsx
+ * Description : Edit allocation modal component
+ * Author URI : https://evoqins.com
+ * Integrations : NA
+ * Version : v1.1
+ */
+import React, { useEffect, useState } from 'react';
+import {
+  Modal,
+  Text,
+  View,
+  Platform,
+  KeyboardAvoidingView,
+  Keyboard,
+  TextInput,
+  FlatList,
+} from 'react-native';
+
+// manual import
+import { Styles } from '../../../Theme';
+import { PrimaryButton } from '../Button';
+
+type EditAllocationModalProps = {
+  show: boolean;
+  edit: boolean;
+  nominees: any[]; // combined list (existing + new)
+  onSave: (updated: any[]) => void;
+  onClose: () => void;
+};
+
+const EditAllocationModal: React.FC<EditAllocationModalProps> = (
+  props: EditAllocationModalProps,
+) => {
+  // useState variables
+  const [visible, setVisible] = useState(props?.show);
+  const [edit, setEdit] = useState(false);
+
+  // nominee list state
+  const [nomineeList, setNomineeList] = useState(
+    props?.nominees.map((n) => ({
+      nominee_id: n.nominee_id ?? null,
+      nominee_name: n.nominee_name,
+      relationship: n.relationship,
+      allocation: Number(n.allocation_percentage ?? n.allocation ?? 0),
+    })),
+  );
+
+  // Total allocation
+  const totalAllocation = nomineeList.reduce((sum, item) => sum + Number(item.allocation || 0), 0);
+
+  useEffect(() => {
+    setVisible(props?.show);
+  }, [props?.show]);
+
+  const _handleClose = () => {
+    setEdit(false);
+    props?.onClose();
+  };
+
+  const _handleEditAllocation = () => {
+    setEdit(true);
+  };
+
+  const _handleSave = () => {
+    const formatted_nominee = nomineeList.map((n) => ({
+      nominee_id: n.nominee_id,
+      nominee_name: n.nominee_name,
+      allocation: Number(n.allocation),
+    }));
+
+    props?.onSave(formatted_nominee);
+    props?.onClose();
+  };
+
+  const renderReadOnlyItem = ({ item, index }: any) => (
+    <View
+      style={[
+        Styles.borderWidth1,
+        Styles.borderColorAmericanSilver,
+        Styles.borderRadius16,
+        Styles.padding12,
+        Styles.marginBottom12,
+      ]}
+    >
+      <Text
+        style={[
+          Styles.poppinsMedium,
+          Styles.colorTextBlack,
+          Styles.fontSize12,
+          Styles.lineHeight20,
+          Styles.marginBottom12,
+        ]}
+      >
+        Nominee {index + 1}
+      </Text>
+
+      <View style={[Styles.rowSpaceCenter]}>
+        <Text
+          style={[
+            Styles.poppinsRegular,
+            Styles.colorTextBlack,
+            Styles.fontSize14,
+            Styles.lineHeight18,
+            Styles.marginBottom12,
+          ]}
+        >
+          {item.nominee_name}
+        </Text>
+        <Text
+          style={[
+            Styles.poppinsRegular,
+            Styles.colorTextBlack,
+            Styles.fontSize14,
+            Styles.lineHeight18,
+            Styles.marginBottom12,
+          ]}
+        >
+          {item.allocation}%
+        </Text>
+      </View>
+    </View>
+  );
+
+  const renderEditItem = ({ item, index }: any) => (
+    <View
+      style={[
+        Styles.borderWidth1,
+        Styles.borderColorAmericanSilver,
+        Styles.borderRadius16,
+        Styles.padding12,
+        Styles.marginVertical8,
+      ]}
+    >
+      <Text
+        style={[
+          Styles.poppinsMedium,
+          Styles.colorTextBlack,
+          Styles.fontSize12,
+          Styles.lineHeight20,
+          Styles.marginBottom12,
+        ]}
+      >
+        Nominee {index + 1}: {item.nominee_name}
+      </Text>
+
+      <View style={[Styles.rowSpaceCenter, Styles.marginBottom12]}>
+        <Text
+          style={[
+            Styles.poppinsRegular,
+            Styles.colorTextBlack,
+            Styles.fontSize14,
+            Styles.lineHeight18,
+          ]}
+        >
+          Change allocation percentage*
+        </Text>
+
+        <View
+          style={[
+            Styles.rowSpaceCenter,
+            Styles.borderBottomWidth1,
+            Styles.borderColorAmericanSilver,
+            Styles.Width46,
+            Styles.Height24,
+          ]}
+        >
+          <TextInput
+            style={[
+              Styles.flexOne,
+              Styles.poppinsRegular,
+              Styles.fontSize14,
+              Styles.lineHeight18,
+              Styles.colorTextBlack,
+              { paddingVertical: 0 },
+            ]}
+            value={String(item.allocation)}
+            keyboardType="numeric"
+            maxLength={3}
+            onChangeText={(val) => {
+              const newList = [...nomineeList];
+              newList[index].allocation = Number(val || 0);
+              setNomineeList(newList);
+            }}
+            onSubmitEditing={() => Keyboard.dismiss()}
+          />
+
+          <Text
+            style={[
+              Styles.poppinsRegular,
+              Styles.fontSize14,
+              Styles.colorGraniteGray,
+              Styles.marginLeft4,
+            ]}
+          >
+            %
+          </Text>
+        </View>
+      </View>
+    </View>
+  );
+
+  return (
+    <Modal
+      animationType="fade"
+      transparent
+      statusBarTranslucent
+      visible={visible}
+      onRequestClose={_handleClose}
+    >
+      <View style={[Styles.flexOne, Styles.justifyFlexEnd, Styles.backgroundColorModal]}>
+        <View
+          style={[
+            Styles.borderTopLeftRadius12,
+            Styles.borderTopRightRadius12,
+            Styles.backgroundColorWhite,
+            Styles.padding16,
+            Styles.maxHeight70,
+          ]}
+        >
+          <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+            {edit == false ? (
+              <View>
+                <Text
+                  style={[
+                    Styles.poppinsSemiBold,
+                    Styles.colorTextBlack,
+                    Styles.fontSize14,
+                    Styles.lineHeight28,
+                    Styles.marginBottom4,
+                  ]}
+                >
+                  {' '}
+                  Nominee allocations{' '}
+                </Text>
+                <Text
+                  style={[
+                    Styles.poppinsRegular,
+                    Styles.colorTextBlack,
+                    Styles.fontSize12,
+                    Styles.lineHeight14,
+                    Styles.marginBottom8,
+                  ]}
+                >
+                  Total allocation cannot exceed <Text style={[Styles.poppinsMedium]}>100%</Text>.
+                  Current: {totalAllocation}%{' '}
+                </Text>
+                <Text
+                  style={[
+                    Styles.poppinsRegular,
+                    Styles.colorTextBlack,
+                    Styles.fontSize14,
+                    Styles.lineHeight20,
+                    Styles.marginVertical8,
+                  ]}
+                >
+                  {' '}
+                  Current nominee allocations{' '}
+                </Text>
+                <FlatList
+                  data={nomineeList}
+                  renderItem={renderReadOnlyItem}
+                  keyExtractor={(_, index) => index.toString()}
+                />
+
+                <View style={[Styles.marginTop12]}>
+                  <PrimaryButton
+                    type={1}
+                    label="Edit allocations"
+                    onPress={_handleEditAllocation}
+                  />
+                </View>
+              </View>
+            ) : (
+              <View>
+                <Text
+                  style={[
+                    Styles.poppinsSemiBold,
+                    Styles.colorTextBlack,
+                    Styles.fontSize14,
+                    Styles.lineHeight28,
+                    Styles.marginBottom4,
+                  ]}
+                >
+                  Edit nominee allocations
+                </Text>
+
+                <Text
+                  style={[
+                    Styles.poppinsRegular,
+                    Styles.colorTextBlack,
+                    Styles.fontSize12,
+                    Styles.lineHeight14,
+                    Styles.marginBottom8,
+                  ]}
+                >
+                  Total allocation cannot exceed <Text style={[Styles.poppinsMedium]}>100%</Text>.{' '}
+                </Text>
+                <Text
+                  style={[
+                    Styles.poppinsRegular,
+                    Styles.colorTextBlack,
+                    Styles.fontSize14,
+                    Styles.lineHeight20,
+                    Styles.marginTop8,
+                  ]}
+                >
+                  Current nominee allocations
+                </Text>
+                <FlatList
+                  data={nomineeList}
+                  renderItem={renderEditItem}
+                  keyExtractor={(_, index) => index.toString()}
+                />
+                <Text
+                  style={[
+                    Styles.poppinsRegular,
+                    Styles.colorGraniteGray,
+                    Styles.fontSize10,
+                    Styles.lineHeight20,
+                  ]}
+                >
+                  Total {totalAllocation}%
+                </Text>
+
+                <View style={[Styles.rowSpaceCenter, Styles.marginTop24]}>
+                  <View style={[Styles.flexOne, Styles.marginRight8]}>
+                    <PrimaryButton type={2} label="Cancel" onPress={_handleClose} />
+                  </View>
+
+                  <View style={[Styles.flexOne, Styles.marginLeft8]}>
+                    <PrimaryButton type={1} label="Save" onPress={_handleSave} />
+                  </View>
+                </View>
+              </View>
+            )}
+          </KeyboardAvoidingView>
+        </View>
+      </View>
+    </Modal>
+  );
+};
+
+export default EditAllocationModal;

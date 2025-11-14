@@ -55,8 +55,8 @@ export default function Slider(props: SliderProps): React.JSX.Element {
   const _handleOnChangeText = (val: any) => {
     console.log(inputValue);
     console.log('value in the input:', val);
-    let new_val = val?.toString().replace(/[^0-9.]/g, '') ?? ''; // remove special characters
-    new_val = new_val?.replace(/^0+/, '') ?? ''; // remove leading zeros
+    let new_val = val?.toString().replace(/[^0-9.]/g, '') ?? '';
+    new_val = new_val?.replace(/^0+/, '') ?? '';
 
     // Ensure only one decimal point
     const decimal_matches = new_val.match(/\./g);
@@ -66,10 +66,10 @@ export default function Slider(props: SliderProps): React.JSX.Element {
 
     if (val === '') {
       setInputValue('');
-      props.onValuesChange(0); // empty input => treat as 0
+      props.onValuesChange(0);
     } else if (val === '.') {
       setInputValue('0.');
-      props.onValuesChange(0); // optional: treat as 0
+      props.onValuesChange(0);
     } else {
       setInputValue(new_val);
       const parsed = parseFloat(new_val);

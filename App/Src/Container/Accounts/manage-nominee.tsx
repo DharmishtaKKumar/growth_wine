@@ -5,7 +5,7 @@
  * Version : v1.1
  */
 import React, { useEffect, useState } from 'react';
-import { View, Text, ScrollView, TouchableOpacity, Image, FlatList } from 'react-native';
+import { View, ScrollView, TouchableOpacity, Image, FlatList, Text } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { useNavigation } from '@react-navigation/native';
@@ -25,7 +25,12 @@ import Toast from 'react-native-toast-message';
 
 // Define the parameter types for each screen in the stack
 type RootStackParamList = {
-  'add-new-nominee': { nomineeData: any; visibility: number };
+  'add-new-nominee': {
+    nomineeData?: any;
+    visibility?: number;
+    nomineeNumber?: number;
+    existingNominees?: any[];
+  };
 };
 
 type NavigationType = StackNavigationProp<RootStackParamList>;
@@ -44,16 +49,17 @@ const ManageNominee: React.FC = () => {
   const [selectedNomineeData, setSelectedNomineeData] = useState<any>({});
   const [optOut, setOptOut] = useState<boolean>(true);
   const [nominationVisibility, setNominationVisibility] = useState<number | null>(null);
+  const [nomineeNumber, setNomineeNumber] = useState<number | null>(null);
 
   useEffect(() => {
-    // setNomineeList(NOMINEE_LIST);
     _listNominee();
   }, []);
 
   // Function - handle edit nominee
-  const _handleEditNominee = (data: any) => {
+  const _handleEditNominee = (data: any, index: number) => {
     setUpdateNomineeModal(true);
     setSelectedNomineeData(data);
+    setNomineeNumber(index);
   };
 
   // Function - confirm update
@@ -61,7 +67,9 @@ const ManageNominee: React.FC = () => {
     setUpdateNomineeModal(false);
     navigation.navigate('add-new-nominee', {
       nomineeData: [selectedNomineeData],
-      visibility: nominationVisibility,
+      visibility: nominationVisibility ?? undefined,
+      nomineeNumber: nomineeNumber ?? undefined,
+      existingNominees: nomineeList,
     });
   };
 
@@ -78,19 +86,22 @@ const ManageNominee: React.FC = () => {
 
   // Function - handle add new nominee
   const _handleAddNominee = () => {
-    navigation.navigate('add-new-nominee');
+    const nextNomineeNumber = (nomineeList?.length ?? 0) + 1;
+    navigation.navigate('add-new-nominee', {
+      nomineeNumber: nextNomineeNumber,
+      existingNominees: nomineeList,
+    });
   };
 
   // Function - handle confirm delete
   const _confirmDelete = () => {
-    // setDeleteModal(false);
-    // setSuccessModal(true);
     _deleteNominee();
   };
 
   // Function - handle continue
   const _handleContinue = () => {
     setSuccessModal(false);
+    _listNominee();
   };
 
   // API Function - list nominee
@@ -101,11 +112,11 @@ const ManageNominee: React.FC = () => {
     const params = null;
     try {
       const response = await Service(get, api, params, token);
-      console.log(api, '==>', JSON.stringify(response));
       if (response.status_code == 200) {
-        setNomineeList(response?.data?.nominees);
-        setNominationVisibility(response?.data?.nominations_info_visibility);
-        console.log('data', '==>', JSON.stringify(response?.data));
+        setNomineeList(response?.data?.nominees ?? []);
+        setNominationVisibility(response?.data?.nominations_info_visibility ?? null);
+      } else {
+        setNomineeList([]);
       }
       setScreenLoader(false);
     } catch (err) {
@@ -124,7 +135,6 @@ const ManageNominee: React.FC = () => {
     };
     try {
       const response = await Service(get, api, params, token);
-      console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
       if (response.status_code == 200) {
         setDeleteModal(false);
         setSuccessModal(true);
@@ -157,7 +167,7 @@ const ManageNominee: React.FC = () => {
               Styles.marginLeft4,
             ]}
           >
-            Nominee {props?.data?.nominee_id}
+            Nominee {props?.index}
           </Text>
           <View style={[Styles.rowCenter]}>
             <TouchableOpacity
@@ -249,7 +259,7 @@ const ManageNominee: React.FC = () => {
                   Styles.colorPureBlack,
                 ]}
               >
-                {props?.data?.nominee_allocation ? props?.data?.nominee_allocation : '-'}
+                {props?.data?.nominee_allocation ?? props?.data?.allocation ?? '-'}
               </Text>
             </View>
             <View style={[Styles.alignItemsFlexEnd]}>
@@ -284,7 +294,7 @@ const ManageNominee: React.FC = () => {
   return (
     <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]} edges={['top']}>
       <Statusbar type={1} />
-      {screenLoader == true ? (
+      {screenLoader ? (
         <View style={[Styles.flexOne, Styles.center]}>
           <ScreenLoader type={2} />
         </View>
@@ -305,7 +315,7 @@ const ManageNominee: React.FC = () => {
                 onPress={_handleOptOut}
               >
                 <Image
-                  source={optOut == true ? Images.opt_out : Images.switch_on}
+                  source={optOut ? Images.opt_out : Images.switch_on}
                   style={[Styles.Height20, Styles.Width36, Styles.resizeModeContain]}
                 />
               </TouchableOpacity>
@@ -320,9 +330,10 @@ const ManageNominee: React.FC = () => {
                 Opt out nominee
               </Text>
             </View>
+
             {nomineeList.length > 0 ? (
               <View>
-                {optOut == true && (
+                {optOut && (
                   <FlatList
                     data={nomineeList}
                     bounces={false}
@@ -331,12 +342,13 @@ const ManageNominee: React.FC = () => {
                     showsVerticalScrollIndicator={false}
                     keyExtractor={(item, index) => `key-${index}`}
                     contentContainerStyle={[Styles.marginTop16, Styles.marginBottom8]}
-                    renderItem={({ item }) => {
+                    renderItem={({ item, index }) => {
                       return (
                         <View style={[Styles.marginBottom16]}>
                           <DetailComponent
                             data={item}
-                            onEdit={() => _handleEditNominee(item)}
+                            index={index + 1}
+                            onEdit={() => _handleEditNominee(item, index + 1)}
                             onDelete={() => _handleDeleteNominee(item.nominee_id)}
                           />
                         </View>
@@ -351,6 +363,7 @@ const ManageNominee: React.FC = () => {
               </View>
             )}
           </ScrollView>
+
           <View style={[Styles.margin16]}>
             <PrimaryButton
               type={1}

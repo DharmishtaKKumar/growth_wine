@@ -73,6 +73,7 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
     setBaskets(props.route.params?.goal_data?.baskets);
     setTenure(props.route.params?.goal_data?.target_year);
     setTargetGoalAmount(props.route.params?.goal_data?.target_amount);
+    setSelectedBasketId(props?.route?.params?.goal_data?.baskets[0]?.basket_id);
 
     console.log('goal_data', props.route.params?.goal_data);
     _calculateSipLumpsum();

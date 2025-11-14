@@ -34,6 +34,7 @@ import ResumeKycModal from './resume-kyc';
 import ImageSelector from './image-selector';
 import ImagePreviewModal from './image-preview';
 import StatusModal from './status-modal';
+import EditAllocationModal from './edit-allocation-modal';
 
 export {
   CountryModal,
@@ -64,4 +65,5 @@ export {
   ImageSelector,
   ImagePreviewModal,
   StatusModal,
+  EditAllocationModal,
 };

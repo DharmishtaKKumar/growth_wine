@@ -5,7 +5,7 @@
  * Version : v1.1
  */
 import React, { useEffect, useState } from 'react';
-import { View, ScrollView, Keyboard } from 'react-native';
+import { View, ScrollView, Text, Keyboard } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { RouteProp, useIsFocused, useNavigation } from '@react-navigation/native';
@@ -17,101 +17,23 @@ import { Statusbar } from '../../Component/Statusbar';
 import { CustomNavBar } from '../../Component/Header';
 import { EditNomineeCard } from '../../Component/Cards';
 import { _formatDate, _getAge } from '../../../Helper/converter';
-import { DeleteModal, SuccessModal, VerifyOtpModal } from '../../Component/Modal';
+import {
+  DeleteModal,
+  EditAllocationModal,
+  SuccessModal,
+  VerifyOtpModal,
+} from '../../Component/Modal';
 import Images from '../../../Assets/Images';
 import { Service } from '../../../Service';
 import { useSelector } from 'react-redux';
 import Toast from 'react-native-toast-message';
 import { RadioGroup } from '../../Component/FormElements';
 
-// const CITIES = [
-//   {
-//     id: 1,
-//     name: 'Bengaluru',
-//   },
-//   {
-//     id: 2,
-//     name: 'Mysuru',
-//   },
-//   {
-//     id: 3,
-//     name: 'Mangaluru',
-//   },
-//   {
-//     id: 4,
-//     name: 'Hubballi',
-//   },
-//   {
-//     id: 5,
-//     name: 'Dharwad',
-//   },
-//   {
-//     id: 6,
-//     name: 'Belagavi',
-//   },
-//   {
-//     id: 7,
-//     name: 'Ballari',
-//   },
-//   {
-//     id: 8,
-//     name: 'Tumakuru',
-//   },
-//   {
-//     id: 9,
-//     name: 'Shivamogga',
-//   },
-//   {
-//     id: 10,
-//     name: 'Davangere',
-//   },
-//   {
-//     id: 11,
-//     name: 'Hassan',
-//   },
-//   {
-//     id: 12,
-//     name: 'Bagalkot',
-//   },
-//   {
-//     id: 13,
-//     name: 'Bidar',
-//   },
-//   {
-//     id: 14,
-//     name: 'Chikkamagaluru',
-//   },
-//   {
-//     id: 15,
-//     name: 'Raichur',
-//   },
-//   {
-//     id: 16,
-//     name: 'Gadag',
-//   },
-//   {
-//     id: 17,
-//     name: 'Kolar',
-//   },
-//   {
-//     id: 18,
-//     name: 'Vijayapura',
-//   },
-//   {
-//     id: 19,
-//     name: 'Karwar',
-//   },
-//   {
-//     id: 20,
-//     name: 'Chitradurga',
-//   },
-// ];
-
 const EMPTY_NOMINEE = [
   {
     nominee_id: null,
     nominee_name: null,
-    nominee_relation: null,
+    relation_id: null,
     relation: null,
     nominee_dob: null,
     dob_str: null,
@@ -167,7 +89,7 @@ type RootStackParamList = {
 type NavigationType = StackNavigationProp<RootStackParamList>;
 
 // Define the type for navigation props
-type AddNomineeRouteProp = RouteProp<any, any>; // Adjust according to your navigation setup
+type AddNomineeRouteProp = RouteProp<any, any>;
 
 // Define the type for component props
 type AddNomineeRouteProps = {
@@ -197,10 +119,15 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
   );
   const [apiLoading, setApiLoading] = useState<boolean>(false);
   const [formattedNominee, setFormattedNominee] = useState<any>([]);
+  const [nomineeNumber, setNomineeNumber] = useState<number>(0);
+  const [showEditAllocationModal, setEditAllocationModal] = useState<boolean>(false);
+  const [existingNominees, setExistingNominees] = useState<any[]>([]);
 
   useEffect(() => {
-    console.log('General data::', GENERAL_DATA);
     _getStates();
+    // set existing nominees if passed
+    setExistingNominees(props?.route?.params?.existingNominees ?? []);
+
     if (props.route.params?.nomineeData) {
       setNomineeStatus(2);
       setNomineeData(props.route.params?.nomineeData);
@@ -208,25 +135,25 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
     } else {
       setNomineeStatus(1);
       setStatusVisibility(GENERAL_DATA?.general_data?.nominations_info_visibility[0]?.id);
-      if (nomineeData.length == 0) {
+      if (props.route.params?.existingNominees == null && nomineeData.length === 0) {
         setNomineeData(EMPTY_NOMINEE);
-      } else {
-        setNomineeData([...nomineeData]);
+      } else if (nomineeData.length === 0) {
+        setNomineeData(EMPTY_NOMINEE);
       }
     }
+
+    setNomineeNumber(props?.route?.params?.nomineeNumber ?? 0);
   }, [props.route.params?.nomineeData, GENERAL_DATA, isFocused]);
 
   // Function - validating nominee input details
   const _validateNomineeData = () => {
     const local_nominees = nomineeData;
-    console.log('local_nominees', local_nominees);
     setNomineeErrors([]);
     const nominee_validation = [];
     let nominee_errors = {};
     let validation_status = false;
 
     for (let i = 0; i < local_nominees.length; i++) {
-      //   const pan_regex = /^[A-Z]{5}[0-9]{4}[A-Z]{1}/;
       const mob_regex = /^[6-9]{1}[0-9]{9}$/;
       const email_regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
       nominee_errors = {};
@@ -257,8 +184,8 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
           dateOfBirth: 'Date of birth is required',
         };
       } else if (
-        local_nominees[i]['nominee_relation'] == '' ||
-        local_nominees[i]['nominee_relation'] == null
+        local_nominees[i]['relation_id'] == '' ||
+        local_nominees[i]['relation_id'] == null
       ) {
         nominee_errors = {
           index: i,
@@ -497,23 +424,53 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
     setStatusVisibility(id);
   };
 
+  // Function - prepare combined nominee list for modal
+  const _buildCombinedNomineeList = () => {
+    const existing = existingNominees ?? [];
+
+    const normalizedExisting = existing.map((n: any) => ({
+      ...n,
+      allocation: Number(n.allocation ?? n.nominee_allocation ?? n.allocation_percentage ?? 0),
+    }));
+
+    const newNominee = nomineeData && nomineeData[0] ? { ...nomineeData[0] } : null;
+    if (newNominee) {
+      newNominee.allocation = Number(newNominee.allocation ?? newNominee.nominee_allocation ?? 0);
+      newNominee.nominee_id = newNominee.nominee_id ?? null;
+    }
+
+    const combined = newNominee ? [...normalizedExisting, newNominee] : [...normalizedExisting];
+    return combined;
+  };
+
   // Function - handle add new nominee
   const _handleAddNominee = () => {
     const validation = _validateNomineeData();
-    console.log('adding....');
-    console.log('adding....', validation);
-    setApiLoading(true);
     if (validation == true) {
-      console.log('adding....');
-      // Keyboard.dismiss();
-      // setShowOtpModal(true);
-      _updateNominee();
+      setApiLoading(true);
+      const newNominee = nomineeData[0]; // single add form
+      const existing = existingNominees ?? [];
+
+      const existingTotal = existing.reduce((a: number, b: any) => {
+        return a + Number(b.allocation ?? b.nominee_allocation ?? b.allocation_percentage ?? 0);
+      }, 0);
+
+      const total = existingTotal + Number(newNominee.allocation ?? 0);
+
+      if (total > 100) {
+        setApiLoading(false);
+        setEditAllocationModal(true);
+        return;
+      } else {
+        _updateNominee();
+      }
+    } else {
+      setApiLoading(false);
     }
   };
 
   // Function handle nominee data
   const _handleNomineeData = (data: any, index: any) => {
-    console.log('data:::::==>', JSON.stringify(data));
     const temp_data = [...nomineeData];
     temp_data[index] = data;
     setNomineeData(temp_data);
@@ -524,11 +481,6 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
     Keyboard.dismiss();
     setInvalidOtp(false);
     setShowOtpModal(false);
-    // if (nomineeStatus == 1) {
-    //   setSuccessModal(true);
-    // } else {
-    //   setConfirmModal(true);
-    // }
     _confirmUpdateNominee(otp);
   };
 
@@ -544,6 +496,12 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
     navigation.replace('manage-nominee');
   };
 
+  const _handleAllocationSave = (updatedList: any[]) => {
+    setNomineeData(updatedList);
+    // call update
+    _updateNominee();
+  };
+
   // API Function - get states
   async function _getStates() {
     const get = true;
@@ -552,8 +510,6 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
     const params = null;
     try {
       const response = await Service(get, api, params, token);
-      console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
-
       if (response.status_code == 200) {
         setStates(response?.data);
       }
@@ -563,11 +519,13 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
   }
 
   // API Function - update nominee
-  async function _updateNominee() {
-    const formatted_nominee = nomineeData.map((item: any) => ({
-      nominee_id: nomineeStatus == 2 ? item.nominee_id : null,
+  async function _updateNominee(list?: any[]) {
+    const dataToFormat = Array.isArray(list) ? list : nomineeData;
+
+    const formatted_nominee = dataToFormat.map((item: any) => ({
+      nominee_id: item.nominee_id ?? null,
       nominee_name: item.nominee_name,
-      nominee_relation: item.nominee_relation,
+      relation_id: item.relation_id,
       relation: item.relation,
       nominee_dob: item.nominee_dob,
       allocation: item.allocation,
@@ -575,31 +533,32 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
       identity_proof_type_text: item.identity_proof_type_text,
       identity_proof_number: item.identity_proof_number,
       contact_detail: {
-        email: item.contact_detail.email,
-        country_code: item.contact_detail.country_code,
-        phone_number: item.contact_detail.phone_number,
+        email: item.contact_detail?.email ?? null,
+        country_code: item.contact_detail?.country_code ?? null,
+        phone_number: item.contact_detail?.phone_number ?? null,
       },
       nominee_address: {
-        address_line_1: item.nominee_address.address_line_1,
-        state_id: item.nominee_address.state_id,
-        state_name: item.nominee_address.state_name,
-        city_id: item.nominee_address.city_id,
-        city: item.nominee_address.city,
-        pincode: item.nominee_address.pincode,
-        country_id: item.nominee_address.country_id,
-        country: item.nominee_address.country,
+        address_line_1: item.nominee_address?.address_line_1 ?? null,
+        state_id: item.nominee_address?.state_id ?? null,
+        state_name: item.nominee_address?.state_name ?? null,
+        city_id: item.nominee_address?.city_id ?? null,
+        city: item.nominee_address?.city ?? null,
+        pincode: item.nominee_address?.pincode ?? null,
+        country_id: item.nominee_address?.country_id ?? null,
+        country: item.nominee_address?.country ?? null,
       },
-      guardian_name: item.guardian_name,
-      guardian_dob: item.guardian_dob,
-      guardian_relationship_id: item.guardian_relationship_id,
-      guardian_relationship: item.guardian_relationship,
-      guardian_id_proof_type: item.guardian_id_proof_type,
-      guardian_id_proof_type_text: item.guardian_id_proof_type_text,
-      guardian_id_proof_number: item.guardian_id_proof_number,
-      guardian_contact_detail: item.guardian_contact_detail,
-      guardian_address: item.guardian_address,
+      guardian_name: item.guardian_name ?? null,
+      guardian_dob: item.guardian_dob ?? null,
+      guardian_relationship_id: item.guardian_relationship_id ?? null,
+      guardian_relationship: item.guardian_relationship ?? null,
+      guardian_id_proof_type: item.guardian_id_proof_type ?? null,
+      guardian_id_proof_type_text: item.guardian_id_proof_type_text ?? null,
+      guardian_id_proof_number: item.guardian_id_proof_number ?? null,
+      guardian_contact_detail: item.guardian_contact_detail ?? {},
+      guardian_address: item.guardian_address ?? {},
       opt_in: item.opt_in ?? true,
     }));
+
     const get = false;
     const api = 'profile/upsert-nominee';
     const token = null;
@@ -608,12 +567,11 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
       nominations_info_visibility: statementVisibility,
       nominee: formatted_nominee,
     };
-    setFormattedNominee(formattedNominee);
+    setFormattedNominee(formatted_nominee);
 
     try {
       const response = await Service(get, api, params, token);
       console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
-
       if (response.status_code == 200) {
         Keyboard.dismiss();
         setShowOtpModal(true);
@@ -640,8 +598,6 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
     };
     try {
       const response = await Service(get, api, params, token);
-      console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
-
       if (response.status_code == 200) {
         if (nomineeStatus == 1) {
           setSuccessModal(true);
@@ -666,13 +622,30 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
         showsVerticalScrollIndicator={false}
         contentContainerStyle={[Styles.padding16]}
       >
-        <CustomNavBar navigationEnabled={true} type={1} title="Nominee details" />
+        <CustomNavBar
+          navigationEnabled={true}
+          type={1}
+          title={nomineeStatus == 1 ? 'Add nominee details' : 'Update nominee details'}
+        />
+        <View>
+          <Text
+            style={[
+              Styles.poppinsMedium,
+              Styles.colorBlack,
+              Styles.fontSize16,
+              Styles.lineHeight20,
+            ]}
+          >
+            Nominee {nomineeNumber}
+          </Text>
+        </View>
         <View style={[Styles.marginTop16]}>
           {nomineeData.map((item: any, index: any) => {
+            const lastNominee = nomineeData[nomineeData.length - 1];
             return (
-              <View style={[]} key={index}>
+              <View key={index}>
                 <EditNomineeCard
-                  data={item}
+                  data={lastNominee}
                   relationData={GENERAL_DATA?.general_data?.nominee_relation}
                   documentType={GENERAL_DATA?.general_data?.nominee_identity_proof}
                   countries={GENERAL_DATA?.country_data}
@@ -705,7 +678,8 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
           />
         </View>
       </ScrollView>
-      {showOtpModal == true && (
+
+      {showOtpModal && (
         <VerifyOtpModal
           type={2}
           show={showOtpModal}
@@ -743,6 +717,17 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
           label="Understood"
           onClose={() => setSuccessModal(false)}
           onPress={_handleUnderstood}
+        />
+      )}
+
+      {showEditAllocationModal && (
+        <EditAllocationModal
+          show={showEditAllocationModal}
+          nominees={[...existingNominees, ...nomineeData]}
+          onSave={(updated: any[]) => {
+            _handleAllocationSave(updated);
+          }}
+          onClose={() => setEditAllocationModal(false)}
         />
       )}
     </SafeAreaView>

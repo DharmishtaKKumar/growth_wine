@@ -31,7 +31,7 @@ const EMPTY_NOMINEE = [
   {
     nominee_id: null,
     nominee_name: null,
-    nominee_relation: null,
+    relation_id: null,
     relation: null,
     nominee_dob: null,
     dob_str: null,
@@ -203,8 +203,8 @@ const AddNomineeDetails: React.FC = () => {
             nomineeName: 'Name should contain only letters and spaces',
           };
         } else if (
-          local_nominees[i]['nominee_relation'] == '' ||
-          local_nominees[i]['nominee_relation'] == null
+          local_nominees[i]['relation_id'] == '' ||
+          local_nominees[i]['relation_id'] == null
         ) {
           nominee_errors = {
             index: i,

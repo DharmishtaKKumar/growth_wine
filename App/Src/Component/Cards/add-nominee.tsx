@@ -165,7 +165,7 @@ const AddNomineeCard: React.FC<NomineeCardProps> = (props: NomineeCardProps) => 
       const data = props?.data;
       setNomineeName(data.nominee_name ? data.nominee_name : null);
       setRelation(data.relation ? data.relation : null);
-      setRelationId(data.nominee_relation ? data.nominee_relation : null);
+      setRelationId(data.relation_id ? data.relation_id : null);
       setDob(data.nominee_dob ? data.nominee_dob : null);
       setAllocation(data.allocation ? data.allocation.toString() : null);
       setNomineeIdentityNumber(data?.identity_proof_number ? data?.identity_proof_number : null);
@@ -670,7 +670,7 @@ const AddNomineeCard: React.FC<NomineeCardProps> = (props: NomineeCardProps) => 
     const data = {
       nominee_id: props?.data?.nominee_id ?? null,
       nominee_name: nomineeName,
-      nominee_relation: relationId,
+      relation_id: relationId,
       relation: relation,
       nominee_dob: dob,
       dob_str: null,

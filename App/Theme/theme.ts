@@ -1239,6 +1239,9 @@ export default StyleSheet.create({
   Width40: {
     width: scaleWidth(40),
   },
+  Width46: {
+    width: scaleWidth(46),
+  },
   Width47: {
     width: scaleWidth(47),
   },
