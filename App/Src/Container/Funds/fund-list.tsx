@@ -228,7 +228,7 @@ const FundList: React.FC = () => {
         } else {
           if (page_num == 1) {
             setFundList([...data.funds]);
-          } else if (page_num > data.total_page) {
+          } else if (page_num > data.total_pages) {
             setEndReached(true);
           } else {
             setFundList([...fundList, ...data.funds]);
