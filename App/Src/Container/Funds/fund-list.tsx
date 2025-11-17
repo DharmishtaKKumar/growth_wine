@@ -65,173 +65,6 @@ const RETURNS = [
   },
 ];
 
-// const FUND_LIST = [
-//   {
-//     id: 1,
-//     name: 'Aditya Birla Sun Life PSU Equity Fund',
-//     image: Images.fund_1,
-//     returns_percentage: '36.44%',
-//     min_sip: '500',
-//     rating: '5',
-//     recommended: true,
-//     properties: [
-//       {
-//         id: 1,
-//         name: 'Equity',
-//       },
-//       {
-//         id: 2,
-//         name: 'Small cap',
-//       },
-//       {
-//         id: 3,
-//         name: 'Aggressive',
-//       },
-//     ],
-//   },
-//   {
-//     id: 2,
-//     name: 'HDFC Flexi Cap Direct Plan Growth',
-//     image: Images.fund_3,
-//     returns_percentage: '30.33%',
-//     min_sip: '500',
-//     rating: '5',
-//     recommended: false,
-//     properties: [
-//       {
-//         id: 1,
-//         name: 'Equity',
-//       },
-//       {
-//         id: 2,
-//         name: 'Flexi cap',
-//       },
-//       {
-//         id: 3,
-//         name: 'Moderate',
-//       },
-//     ],
-//   },
-//   {
-//     id: 3,
-//     name: 'Franklin India Opportunities Direct Fund Grow',
-//     image: Images.fund_3,
-//     returns_percentage: '30.33%',
-//     min_sip: '500',
-//     rating: '5',
-//     recommended: false,
-//     properties: [
-//       {
-//         id: 1,
-//         name: 'Equity',
-//       },
-//       {
-//         id: 2,
-//         name: 'Flexi cap',
-//       },
-//       {
-//         id: 3,
-//         name: 'Balanced',
-//       },
-//     ],
-//   },
-//   {
-//     id: 4,
-//     name: 'Parag Parikh Flexi Cap Fund Direct Growth',
-//     image: Images.fund_2,
-//     returns_percentage: '36.89%',
-//     min_sip: '500',
-//     rating: '5',
-//     recommended: false,
-//     properties: [
-//       {
-//         id: 1,
-//         name: 'Equity',
-//       },
-//       {
-//         id: 2,
-//         name: 'Flexi cap',
-//       },
-//       {
-//         id: 3,
-//         name: 'Balanced',
-//       },
-//     ],
-//   },
-// ];
-
-// const FILTER_DATA = [
-//   {
-//     id: 1,
-//     name: 'AMC',
-//     filterType: 'checkbox',
-//     filters: [
-//       { id: 1, name: 'Axis Mutual fund' },
-//       { id: 2, name: 'Bajaj Finserv Mutual Fund' },
-//       { id: 3, name: 'Baroda Mutual Fund' },
-//       { id: 4, name: 'HDFC Mutual Fund' },
-//       { id: 5, name: 'Bank of India Mutual Fund' },
-//       { id: 6, name: 'Axis Mutual fund' },
-//       { id: 7, name: 'Bajaj Finserv Mutual Fund' },
-//       { id: 8, name: 'Baroda Mutual Fund' },
-//       { id: 9, name: 'HDFC Mutual Fund' },
-//       { id: 10, name: 'Bank of India Mutual Fund' },
-//       { id: 11, name: 'Axis Mutual fund' },
-//       { id: 12, name: 'Bajaj Finserv Mutual Fund' },
-//       { id: 13, name: 'Baroda Mutual Fund' },
-//       { id: 14, name: 'HDFC Mutual Fund' },
-//       { id: 15, name: 'Bank of India Mutual Fund' },
-//     ],
-//   },
-//   {
-//     id: 2,
-//     name: 'Sub category',
-//     filterType: 'radio',
-//     filters: [
-//       { id: 1, name: 'Index funds' },
-//       { id: 2, name: 'Large cap' },
-//       { id: 3, name: 'Mid cap' },
-//       { id: 4, name: 'Small cap' },
-//       { id: 5, name: 'Flexi cap' },
-//     ],
-//   },
-//   {
-//     id: 3,
-//     name: 'Risk',
-//     filterType: 'radio',
-//     filters: [
-//       { id: 1, name: 'Low' },
-//       { id: 2, name: 'Balanced' },
-//       { id: 3, name: 'Moderate' },
-//       { id: 4, name: 'Aggressive' },
-//       { id: 5, name: 'Very Aggressive' },
-//     ],
-//   },
-//   {
-//     id: 4,
-//     name: 'Sort by',
-//     filterType: 'radio',
-//     filters: [
-//       { id: 1, name: 'Popularity' },
-//       { id: 2, name: 'Ratings - Low to High' },
-//       { id: 3, name: '3Y Returns - High to Low' },
-//       { id: 4, name: '3Y Returns - Low to High' },
-//     ],
-//   },
-//   {
-//     id: 5,
-//     name: 'Ratings',
-//     filterType: 'radio',
-//     filters: [
-//       { id: 1, name: '4' },
-//       { id: 2, name: '4' },
-//       { id: 3, name: '3' },
-//       { id: 4, name: '2' },
-//       { id: 5, name: '1' },
-//     ],
-//   },
-// ];
-
 const FundList: React.FC = () => {
   const navigation = useNavigation<NavigationType>();
   // useState variables
@@ -245,17 +78,18 @@ const FundList: React.FC = () => {
   const [returnsId, setReturnsId] = useState<number | null>(RETURNS[0].id);
   const [schemeName, setSchemeName] = useState<string | null>(null);
   const [selectedFilters, setSelectedFilters] = useState<any>({});
-  // const [pageNum, setPageNum] = useState<number>(1);
-  // const [footerLoader, setFooterLoader] = useState<boolean>(false);
-  // const [endReached, setEndReached] = useState<boolean>(false);
+  const [pageNum, setPageNum] = useState<number>(1);
+  const [footerLoader, setFooterLoader] = useState<boolean>(false);
+  const [endReached, setEndReached] = useState<boolean>(false);
   // const [totalPage, setTotalPage] = useState<number>(1);
 
   useEffect(() => {
     _getFilters();
-    _getFundList();
+    _getFundList(1);
+    setPageNum(1);
+    setEndReached(false);
   }, []);
 
-  // Function - handle Tabs
   // Function - handle Tabs
   const _handleTabs = (id: number) => {
     setSelectedTab(id);
@@ -264,7 +98,7 @@ const FundList: React.FC = () => {
     const selectedTabObj = TABS.find((tab) => tab.id === id);
     if (selectedTabObj) {
       if (selectedTabObj.name === 'All') {
-        _getFundList();
+        _getFundList(pageNum);
       } else {
         _getFundList({ sub_category: selectedTabObj.name });
       }
@@ -288,6 +122,7 @@ const FundList: React.FC = () => {
     setShowReturnsModal(false);
     setScreenLoader(true);
     _getFundList(
+      pageNum,
       {
         ...selectedFilters,
         sub_category: selectedTab !== 1 ? TABS.find((t) => t.id === selectedTab)?.name : null,
@@ -308,6 +143,7 @@ const FundList: React.FC = () => {
     setSchemeName(value);
     setScreenLoader(true);
     _getFundList(
+      pageNum,
       {
         sub_category: selectedTab !== 1 ? TABS.find((item) => item.id === selectedTab)?.name : null,
       },
@@ -315,55 +151,15 @@ const FundList: React.FC = () => {
     );
   };
 
-  // API - get fund filters
-  // async function _getFilters() {
-  //   const get = true;
-  //   const api = 'mf/filters';
-  //   const token = null;
-  //   const params = null;
-  //   try {
-  //     const response = await Service(get, api, params, token);
-  //     console.log(api, '==>', JSON.stringify(response));
+  // handling the pagination
+  const _handlePagination = (page_num: number) => {
+    if (footerLoader == false && endReached == false) {
+      setFooterLoader(true);
+      _getFundList(page_num);
+      setPageNum(page_num);
+    }
+  };
 
-  //     const RADIO_TYPE = ['sort_by', 'asset_categories', 'collections', 'fund_options', 'rating'];
-
-  //     const result = Object.keys(response?.data).map((key, index) => {
-  //       const value = response?.data[key];
-
-  //       const filterType = RADIO_TYPE.includes(key.toLowerCase()) ? 'radio' : 'checkbox';
-
-  //       const formattedName = key
-  //         .replace(/_/g, ' ')
-  //         .replace(/\w\S*/g, (word) => word.charAt(0).toUpperCase() + word.substr(1).toLowerCase());
-
-  //       return {
-  //         id: index + 1,
-  //         name: formattedName,
-  //         filterType,
-  //         filters: Array.isArray(value)
-  //           ? value.map((item: any) => ({
-  //               label: item?.label ?? item,
-  //               value: item?.value ?? item,
-  //             }))
-  //           : [
-  //               {
-  //                 label: value?.label ?? value?.toString() ?? formattedName,
-  //                 value: value?.value ?? value,
-  //               },
-  //             ],
-  //       };
-  //     });
-
-  //     if (response.status_code === 200) {
-  //       console.log('formatted filters::::', JSON.stringify(result));
-  //       setFilterData(result);
-  //     } else {
-  //       setFilterData([]);
-  //     }
-  //   } catch (err) {
-  //     console.log('Something went wrong while fetching data', err);
-  //   }
-  // }
   async function _getFilters() {
     const get = true;
     const api = 'scheme/filters';
@@ -385,7 +181,12 @@ const FundList: React.FC = () => {
   }
 
   // API Function - get fund list
-  async function _getFundList(appliedFilters: any = {}, name?: string, returnsOverride?: string) {
+  async function _getFundList(
+    page_num: number,
+    appliedFilters: any = {},
+    name?: string,
+    returnsOverride?: string,
+  ) {
     const get = false;
     const api = 'scheme/list';
     const token = null;
@@ -401,7 +202,7 @@ const FundList: React.FC = () => {
     };
 
     const params = {
-      page_num: 1,
+      page_num: page_num,
       scheme_name: name ?? schemeName,
       sort_by_returns: returnsOverride ?? returns,
       ...defaultFilters,
@@ -412,13 +213,37 @@ const FundList: React.FC = () => {
       const response = await Service(get, api, params, token);
       console.log(api, '==> params:', JSON.stringify(params));
       console.log(api, '==> response:', JSON.stringify(response), JSON.stringify(params));
+      // if (response?.status_code === 200) {
+      //   setFundList(response?.data?.funds);
+      // } else {
+      //   setFundList([]);
+      // }
+      if (response.status_code == 200) {
+        // setTotalPage(response.data.total_page);
+        const data = response?.data;
 
-      if (response?.status_code === 200) {
-        setFundList(response?.data?.funds);
+        if (data?.total_items == 0) {
+          setEndReached(true);
+          setFundList([]);
+        } else {
+          if (page_num == 1) {
+            setFundList([...data.funds]);
+          } else if (page_num > data.total_page) {
+            setEndReached(true);
+          } else {
+            setFundList([...fundList, ...data.funds]);
+          }
+        }
+      } else if (response.status_code == 400) {
+        setEndReached(true);
+        if (page_num == 1) {
+          setFundList([]);
+        }
       } else {
-        setFundList([]);
+        setEndReached(true);
       }
       setScreenLoader(false);
+      setFooterLoader(false);
     } catch (err) {
       console.log('Something went wrong while fetching data', err);
       setScreenLoader(false);
@@ -544,6 +369,20 @@ const FundList: React.FC = () => {
                     </View>
                   );
                 }}
+                onEndReached={() => {
+                  _handlePagination(pageNum + 1);
+                }}
+                ListFooterComponent={() => {
+                  return (
+                    <>
+                      {footerLoader == true && (
+                        <View style={[Styles.marginBottom24]}>
+                          <ScreenLoader type={2} />
+                        </View>
+                      )}
+                    </>
+                  );
+                }}
               />
             ) : (
               <View style={[Styles.FullHeight]}>
@@ -563,6 +402,7 @@ const FundList: React.FC = () => {
           setFilterModal(false);
           setScreenLoader(true);
           _getFundList(
+            pageNum,
             {
               ...filters,
               sub_category: selectedTab !== 1 ? TABS.find((t) => t.id === selectedTab)?.name : null,

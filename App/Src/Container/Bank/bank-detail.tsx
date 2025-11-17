@@ -27,6 +27,7 @@ import {
 import { Statusbar } from '../../Component/Statusbar';
 import { Service } from '../../../Service';
 import { ScreenLoader } from '../../Component/Others';
+import Toast from 'react-native-toast-message';
 
 const ACTIVE_MANDATES = [
   {
@@ -95,11 +96,8 @@ const BankDetail: React.FC<BankRouteProps> = (props: BankRouteProps) => {
   };
 
   // Function - handle set as primary
-  const _setAsPrimary = () => {
-    setSetAsPrimary(!setAsPrimary);
-    if (setAsPrimary == false) {
-      setShowPrimarySuccess(true);
-    }
+  const _handleSetAsPrimary = () => {
+    _setAsPrimary();
   };
 
   // Function - handle delete
@@ -184,9 +182,14 @@ const BankDetail: React.FC<BankRouteProps> = (props: BankRouteProps) => {
   };
 
   // Function - delete bank
-  const _deleteBank = () => {
-    setShowDeleteBank(false);
-    setDeleteBankSuccessModal(true);
+  const _handleDeleteBank = () => {
+    _deleteBank();
+  };
+
+  // Function - handle go back
+  const _handleGoBack = () => {
+    setDeleteBankSuccessModal(false);
+    navigation.replace('manage-bank');
   };
 
   // Function - delete mandate
@@ -202,6 +205,53 @@ const BankDetail: React.FC<BankRouteProps> = (props: BankRouteProps) => {
     setShowPauseAutoPay(false);
     setShowPauseSuccessModal(true);
   };
+
+  // API Function - set as primary
+  async function _setAsPrimary() {
+    const get = false;
+    const api = 'profile/bank/set-primary';
+    const token = null;
+    const params = {
+      bank_id: bankId,
+    };
+    const response = await Service(get, api, params, token);
+    console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
+    try {
+      if (response?.status_code == 200) {
+        setSetAsPrimary(!setAsPrimary);
+        if (setAsPrimary == false) {
+          setShowPrimarySuccess(true);
+        }
+      } else {
+        Toast.show({ type: 'failure', text1: response?.message });
+      }
+    } catch (err) {
+      console.log('Something went wrong', err);
+    }
+  }
+
+  // API Function - delete bank
+  async function _deleteBank() {
+    const get = false;
+    const api = 'profile/bank/delete';
+    const token = null;
+    const params = {
+      bank_id: bankId,
+    };
+    const response = await Service(get, api, params, token);
+    console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
+    try {
+      if (response?.status_code == 200) {
+        setShowDeleteBank(false);
+        setDeleteBankSuccessModal(true);
+        // navigation.replace('manage-bank');
+      } else {
+        Toast.show({ type: 'failure', text1: response?.message });
+      }
+    } catch (err) {
+      console.log('Something went wrong', err);
+    }
+  }
 
   // API Function - get bank details
   async function _getBankDetails() {
@@ -565,7 +615,7 @@ const BankDetail: React.FC<BankRouteProps> = (props: BankRouteProps) => {
                     <TouchableOpacity
                       activeOpacity={0.8}
                       style={[Styles.rowCenter]}
-                      onPress={_setAsPrimary}
+                      onPress={_handleSetAsPrimary}
                     >
                       <Icon
                         name={setAsPrimary == true ? 'radio-checked' : 'unselected-radio'}
@@ -646,7 +696,7 @@ const BankDetail: React.FC<BankRouteProps> = (props: BankRouteProps) => {
           cancelLabel="Cancel"
           label="Proceed"
           onCancel={() => _handleCancel(1)}
-          onProceed={_deleteBank}
+          onProceed={_handleDeleteBank}
         />
       )}
 
@@ -659,7 +709,7 @@ const BankDetail: React.FC<BankRouteProps> = (props: BankRouteProps) => {
           message={'Your bank account has been removed successfully.'}
           label="Go back"
           onClose={() => _handleCancel(2)}
-          onPress={() => _handleCancel(2)}
+          onPress={() => _handleGoBack}
         />
       )}
 

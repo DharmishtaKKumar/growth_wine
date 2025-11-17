@@ -163,72 +163,74 @@ const AddNomineeCard: React.FC<NomineeCardProps> = (props: NomineeCardProps) => 
     setStep(props?.step);
     if (props?.data != undefined) {
       const data = props?.data;
-      setNomineeName(data.nominee_name ? data.nominee_name : null);
-      setRelation(data.relation ? data.relation : null);
-      setRelationId(data.relation_id ? data.relation_id : null);
-      setDob(data.nominee_dob ? data.nominee_dob : null);
-      setAllocation(data.allocation ? data.allocation.toString() : null);
+      setNomineeName(data?.nominee_name ? data?.nominee_name : null);
+      setRelation(data?.relation ? data?.relation : null);
+      setRelationId(data?.relation_id ? data?.relation_id : null);
+      setDob(data?.nominee_dob ? data?.nominee_dob : null);
+      setAllocation(data?.allocation ? data?.allocation.toString() : null);
       setNomineeIdentityNumber(data?.identity_proof_number ? data?.identity_proof_number : null);
       setNomineeIdProof(data?.identity_proof_type_text ? data?.identity_proof_type_text : null);
       setNomineeIdProofId(data?.identity_proof_type ? data?.identity_proof_type : null);
       setNomineePhone(
         data?.contact_detail?.phone_number ? data?.contact_detail?.phone_number : null,
       );
-      setNomineeEmail(data.contact_detail?.email ? data.contact_detail?.email : null);
+      setNomineeEmail(data?.contact_detail?.email ? data?.contact_detail?.email : null);
       setNomineeAddressLineOne(
-        data.nominee_address?.address_line_1 ? data.nominee_address?.address_line_1 : null,
+        data?.nominee_address?.address_line_1 ? data?.nominee_address?.address_line_1 : null,
       );
-      setNomineeCountry(data.nominee_address?.country ? data.nominee_address?.country : null);
+      setNomineeCountry(data?.nominee_address?.country ? data?.nominee_address?.country : null);
       setNomineeCountryId(
-        data.nominee_address?.country_id ? data.nominee_address?.country_id : null,
+        data?.nominee_address?.country_id ? data?.nominee_address?.country_id : null,
       );
-      setNomineeState(data.nominee_address?.state_name ? data.nominee_address?.state_name : null);
-      setNomineeStateId(data.nominee_address?.state_id ? data.nominee_address?.state_id : null);
-      if (data.nominee_address?.state_id != null) {
-        // _getCityList(data.nominee_address.state_id);
+      setNomineeState(data?.nominee_address?.state_name ? data?.nominee_address?.state_name : null);
+      setNomineeStateId(data?.nominee_address?.state_id ? data?.nominee_address?.state_id : null);
+      if (data?.nominee_address?.state_id != null) {
+        // _getCityList(data?.nominee_address.state_id);
       }
-      setNomineeCity(data.nominee_address?.city ? data.nominee_address?.city : null);
-      setNomineeCityId(data.nominee_address?.city_id ? data.nominee_address?.city_id : null);
-      setNomineePincode(data.nominee_address?.pincode ? data.nominee_address?.pincode : null);
+      setNomineeCity(data?.nominee_address?.city ? data?.nominee_address?.city : null);
+      setNomineeCityId(data?.nominee_address?.city_id ? data?.nominee_address?.city_id : null);
+      setNomineePincode(data?.nominee_address?.pincode ? data?.nominee_address?.pincode : null);
 
-      setGuardianName(data.guardian_name ? data.guardian_name : null);
-      setGuardianRelationship(data.guardian_relationship ? data.guardian_relationship : null);
+      setGuardianName(data?.guardian_name ? data?.guardian_name : null);
+      setGuardianRelationship(data?.guardian_relationship ? data?.guardian_relationship : null);
       setGuardianRelationshipId(
-        data.guardian_relationship_id ? data.guardian_relationship_id : null,
+        data?.guardian_relationship_id ? data?.guardian_relationship_id : null,
       );
-      setGuardianDob(data.guardian_dob ? data.guardian_dob : null);
+      setGuardianDob(data?.guardian_dob ? data?.guardian_dob : null);
       setGuardianIdentityNumber(
-        data.guardian_id_proof_number ? data.guardian_id_proof_number : null,
+        data?.guardian_id_proof_number ? data?.guardian_id_proof_number : null,
       );
       setGuardianIdProof(
-        data.guardian_id_proof_type_text ? data.guardian_id_proof_type_text : null,
+        data?.guardian_id_proof_type_text ? data?.guardian_id_proof_type_text : null,
       );
-      setGuardianIdProofId(data.guardian_id_proof_type ? data.guardian_id_proof_type : null);
+      setGuardianIdProofId(data?.guardian_id_proof_type ? data?.guardian_id_proof_type : null);
       setGuardianPhone(
-        data.guardian_contact_detail?.phone_number
-          ? data.guardian_contact_detail?.phone_number
+        data?.guardian_contact_detail?.phone_number
+          ? data?.guardian_contact_detail?.phone_number
           : null,
       );
       setGuardianEmail(
-        data.guardian_contact_detail?.email ? data.guardian_contact_detail?.email : null,
+        data?.guardian_contact_detail?.email ? data?.guardian_contact_detail?.email : null,
       );
       setGuardianAddressLineOne(
-        data.guardian_address?.address_line_1 ? data.guardian_address?.address_line_1 : null,
+        data?.guardian_address?.address_line_1 ? data?.guardian_address?.address_line_1 : null,
       );
-      setGuardianCountry(data.guardian_address?.country ? data.guardian_address?.country : null);
+      setGuardianCountry(data?.guardian_address?.country ? data?.guardian_address?.country : null);
       setGuardianCountryId(
-        data.guardian_address?.country_id ? data.guardian_address?.country_id : null,
+        data?.guardian_address?.country_id ? data?.guardian_address?.country_id : null,
       );
       setGuardianState(
-        data.guardian_address?.state_name ? data.guardian_address?.state_name : null,
+        data?.guardian_address?.state_name ? data?.guardian_address?.state_name : null,
       );
-      setGuardianStateId(data.guardian_address?.state_id ? data.guardian_address?.state_id : null);
-      if (data.guardian_address?.state_id != null) {
-        _getCities(data.guardian_address?.state_id);
+      setGuardianStateId(
+        data?.guardian_address?.state_id ? data?.guardian_address?.state_id : null,
+      );
+      if (data?.guardian_address?.state_id != null) {
+        _getCities(data?.guardian_address?.state_id);
       }
-      setGuardianCity(data.guardian_address?.city ? data.guardian_address?.city : null);
-      setGuardianCityId(data.guardian_address?.city_id ? data.guardian_address?.city_id : null);
-      setGuardianPincode(data.guardian_address?.pincode ? data.guardian_address?.pincode : null);
+      setGuardianCity(data?.guardian_address?.city ? data?.guardian_address?.city : null);
+      setGuardianCityId(data?.guardian_address?.city_id ? data?.guardian_address?.city_id : null);
+      setGuardianPincode(data?.guardian_address?.pincode ? data?.guardian_address?.pincode : null);
     }
   }, [props?.data, props?.step]);
 
@@ -422,104 +424,104 @@ const AddNomineeCard: React.FC<NomineeCardProps> = (props: NomineeCardProps) => 
     if (Object.keys(nomineeErrors).length == 0) {
       setNomineeNameError('');
     } else if (nomineeErrors != undefined) {
-      const current_nominee = props?.index == nomineeErrors.index;
+      const current_nominee = props?.index == nomineeErrors?.index;
 
-      if (current_nominee && nomineeErrors.nomineeName) {
-        setNomineeNameError(nomineeErrors.nomineeName);
+      if (current_nominee && nomineeErrors?.nomineeName) {
+        setNomineeNameError(nomineeErrors?.nomineeName);
         nomineeNameRef.current.focus();
       }
-      if (current_nominee && nomineeErrors.relation) {
-        setRelationError(nomineeErrors.relation);
+      if (current_nominee && nomineeErrors?.relation) {
+        setRelationError(nomineeErrors?.relation);
       }
-      if (current_nominee && nomineeErrors.dob) {
-        setDobError(nomineeErrors.dob);
+      if (current_nominee && nomineeErrors?.dob) {
+        setDobError(nomineeErrors?.dob);
       }
-      if (current_nominee && nomineeErrors.allocation) {
-        setAllocationError(nomineeErrors.allocation);
+      if (current_nominee && nomineeErrors?.allocation) {
+        setAllocationError(nomineeErrors?.allocation);
         allocationRef.current.focus();
       }
 
-      if (current_nominee && nomineeErrors.nomineeIdentityNumber) {
-        setNomineeIdentityNumberError(nomineeErrors.nomineeIdentityNumber);
+      if (current_nominee && nomineeErrors?.nomineeIdentityNumber) {
+        setNomineeIdentityNumberError(nomineeErrors?.nomineeIdentityNumber);
         nomineeIdentityNumberRef.current.focus();
       }
-      if (current_nominee && nomineeErrors.nomineeIdProof) {
-        setNomineeDocumentError(nomineeErrors.nomineeIdProof);
+      if (current_nominee && nomineeErrors?.nomineeIdProof) {
+        setNomineeDocumentError(nomineeErrors?.nomineeIdProof);
       }
-      if (current_nominee && nomineeErrors.nomineePhone) {
-        setNomineePhoneError(nomineeErrors.nomineePhone);
+      if (current_nominee && nomineeErrors?.nomineePhone) {
+        setNomineePhoneError(nomineeErrors?.nomineePhone);
         nomineePhoneRef.current.focus();
       }
-      if (current_nominee && nomineeErrors.nomineeEmail) {
-        setNomineeEmailError(nomineeErrors.nomineeEmail);
+      if (current_nominee && nomineeErrors?.nomineeEmail) {
+        setNomineeEmailError(nomineeErrors?.nomineeEmail);
         nomineeEmailRef.current.focus();
       }
 
-      if (current_nominee && nomineeErrors.guardianName) {
-        setGuardianNameError(nomineeErrors.guardianName);
+      if (current_nominee && nomineeErrors?.guardianName) {
+        setGuardianNameError(nomineeErrors?.guardianName);
         if (guardianNameRef.current) {
           guardianNameRef.current.focus();
         }
       }
-      if (current_nominee && nomineeErrors.guardianRelationship) {
-        setGuardianRelationshipError(nomineeErrors.guardianRelationship);
+      if (current_nominee && nomineeErrors?.guardianRelationship) {
+        setGuardianRelationshipError(nomineeErrors?.guardianRelationship);
       }
-      if (current_nominee && nomineeErrors.guardianDob) {
-        setGuardianDobError(nomineeErrors.guardianDob);
+      if (current_nominee && nomineeErrors?.guardianDob) {
+        setGuardianDobError(nomineeErrors?.guardianDob);
       }
-      if (current_nominee && nomineeErrors.guardianIdentityNumber) {
-        setGuardianIdentityNumberError(nomineeErrors.guardianIdentityNumber);
+      if (current_nominee && nomineeErrors?.guardianIdentityNumber) {
+        setGuardianIdentityNumberError(nomineeErrors?.guardianIdentityNumber);
         guardianIdentityNumberRef?.current.focus();
       }
-      if (current_nominee && nomineeErrors.guardianIdProofId) {
-        setGuardianProofIdError(nomineeErrors.guardianIdProofId);
+      if (current_nominee && nomineeErrors?.guardianIdProofId) {
+        setGuardianProofIdError(nomineeErrors?.guardianIdProofId);
       }
-      if (current_nominee && nomineeErrors.guardianPhone) {
-        setGuardianPhoneError(nomineeErrors.guardianPhone);
+      if (current_nominee && nomineeErrors?.guardianPhone) {
+        setGuardianPhoneError(nomineeErrors?.guardianPhone);
         guardianPhoneRef.current?.focus();
       }
-      if (current_nominee && nomineeErrors.guardianEmail) {
-        setGuardianEmailError(nomineeErrors.guardianEmail);
+      if (current_nominee && nomineeErrors?.guardianEmail) {
+        setGuardianEmailError(nomineeErrors?.guardianEmail);
         guardianEmailRef.current?.focus();
       }
 
-      if (current_nominee && nomineeErrors.nomineeAddressLineOne) {
-        setNomineeAddressLineOneError(nomineeErrors.nomineeAddressLineOne);
+      if (current_nominee && nomineeErrors?.nomineeAddressLineOne) {
+        setNomineeAddressLineOneError(nomineeErrors?.nomineeAddressLineOne);
         nomineeAddressLineOneRef.current?.focus();
       }
-      if (current_nominee && nomineeErrors.nomineeCountry) {
-        setNomineeCountryError(nomineeErrors.nomineeCountry);
+      if (current_nominee && nomineeErrors?.nomineeCountry) {
+        setNomineeCountryError(nomineeErrors?.nomineeCountry);
       }
-      if (current_nominee && nomineeErrors.nomineeState) {
-        setNomineeStateError(nomineeErrors.nomineeState);
+      if (current_nominee && nomineeErrors?.nomineeState) {
+        setNomineeStateError(nomineeErrors?.nomineeState);
         nomineeStateRef.current?.focus();
       }
-      if (current_nominee && nomineeErrors.nomineeCity) {
-        setNomineeCityError(nomineeErrors.nomineeCity);
+      if (current_nominee && nomineeErrors?.nomineeCity) {
+        setNomineeCityError(nomineeErrors?.nomineeCity);
         nomineeCityRef.current?.focus();
       }
-      if (current_nominee && nomineeErrors.nomineePincode) {
-        setNomineePinCodeError(nomineeErrors.nomineePincode);
+      if (current_nominee && nomineeErrors?.nomineePincode) {
+        setNomineePinCodeError(nomineeErrors?.nomineePincode);
         nomineePincodeRef.current.focus();
       }
 
-      if (current_nominee && nomineeErrors.guardianAddressLineOne) {
-        setGuardianAddressLineOneError(nomineeErrors.guardianAddressLineOne);
+      if (current_nominee && nomineeErrors?.guardianAddressLineOne) {
+        setGuardianAddressLineOneError(nomineeErrors?.guardianAddressLineOne);
         guardianAddressLineOneRef.current?.focus();
       }
-      if (current_nominee && nomineeErrors.guardianCountry) {
-        setGuardianCountryError(nomineeErrors.guardianCountry);
+      if (current_nominee && nomineeErrors?.guardianCountry) {
+        setGuardianCountryError(nomineeErrors?.guardianCountry);
       }
-      if (current_nominee && nomineeErrors.guardianState) {
-        setGuardianStateError(nomineeErrors.guardianState);
+      if (current_nominee && nomineeErrors?.guardianState) {
+        setGuardianStateError(nomineeErrors?.guardianState);
         guardianStateRef.current?.focus();
       }
-      if (current_nominee && nomineeErrors.guardianCity) {
-        setGuardianCityError(nomineeErrors.guardianCity);
+      if (current_nominee && nomineeErrors?.guardianCity) {
+        setGuardianCityError(nomineeErrors?.guardianCity);
         guardianCityRef.current?.focus();
       }
-      if (current_nominee && nomineeErrors.guardianPincode) {
-        setGuardianPinCodeError(nomineeErrors.guardianPincode);
+      if (current_nominee && nomineeErrors?.guardianPincode) {
+        setGuardianPinCodeError(nomineeErrors?.guardianPincode);
         guardianPincodeRef.current?.focus();
       }
     }

@@ -282,7 +282,10 @@ const AddAddress: React.FC = () => {
   // Function - handle start investing
   const _handleStartInvesting = () => {
     setSuccessModal(false);
-    navigation.replace('tabs', { invested: true });
+    navigation.replace('DrawerScreen', {
+      screen: 'Tabs',
+      params: { screen: 'home' },
+    });
   };
 
   // Function - validation

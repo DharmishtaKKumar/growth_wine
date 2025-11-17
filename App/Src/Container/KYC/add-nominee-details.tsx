@@ -94,7 +94,7 @@ const AddNomineeDetails: React.FC = () => {
 
   // useState variables
   const [step, setStep] = useState<number>(1);
-  const [nomineeStatus, setNomineeStatus] = useState<number>(1); // 1 --> new nominee 2 --> nominee exist
+  // const [nomineeStatus, setNomineeStatus] = useState<number>(1); // 1 --> new nominee 2 --> nominee exist
   const [nomineeData, setNomineeData] = useState<any>([]);
   const [apiLoading, setApiLoading] = useState<boolean>(false);
   const [states, setStates] = useState<any>([]);
@@ -116,10 +116,10 @@ const AddNomineeDetails: React.FC = () => {
   useEffect(() => {
     console.log('Updated nomineeData:', nomineeData);
     if (SIGNUP_PROGRESS_DATA?.kyc_data?.is_nominee_available == true) {
-      setNomineeStatus(2);
+      // setNomineeStatus(2);
       setNomineeData(SIGNUP_PROGRESS_DATA?.kyc_data?.nominee);
     } else {
-      setNomineeStatus(1);
+      // setNomineeStatus(1);
       setNomineeVisibility(GENERAL_DATA?.general_data?.nominations_info_visibility[0]?.id);
       if (nomineeData.length == 0) {
         setNomineeData(EMPTY_NOMINEE);
@@ -498,7 +498,8 @@ const AddNomineeDetails: React.FC = () => {
     const api = 'kyc/add-nominee';
     const token = null;
     const params = {
-      is_nominee_available: nomineeStatus == 1 ? false : true,
+      // is_nominee_available: nomineeStatus == 1 ? false : true,
+      is_nominee_available: true,
       nominations_info_visibility: nomineeVisibility,
       nominee: nomineeData,
     };
