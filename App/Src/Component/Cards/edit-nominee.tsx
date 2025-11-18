@@ -867,10 +867,26 @@ const EditNomineeCard: React.FC<NomineeCardProps> = (props: NomineeCardProps) =>
                 />
               </View>
               <View style={[Styles.marginBottom16]}>
+                <CustomDropDown
+                  type={2}
+                  label={'Add ID proof'}
+                  placeHolder={'Select ID proof'}
+                  isMandatory={true}
+                  loader={false}
+                  isDisabled={false}
+                  data={guardianIdProof}
+                  error={guardianProofIdError}
+                  onPress={() => _handleDropDown(7)}
+                />
+              </View>
+
+              <View style={[Styles.marginBottom16]}>
                 <CustomTextInput
                   id={'guardian-id-number'}
                   type={2}
-                  label="Enter ID number(Aadhaar, PAN etc)"
+                  label={`Enter ID number (${
+                    guardianIdProof != null ? guardianIdProof : ' Aadhaar, PAN etc'
+                  })`}
                   value={guardianIdentityNumber}
                   inputRef={guardianIdentityNumberRef}
                   error={guardianIdentityNumberError}
@@ -888,20 +904,6 @@ const EditNomineeCard: React.FC<NomineeCardProps> = (props: NomineeCardProps) =>
                   onFocus={() => _onFocusAnimation('guardian-id-number')}
                   autoCompleteType="none"
                   onSubmitEditing={() => guardianIdentityNumberRef.current?.focus()}
-                />
-              </View>
-
-              <View style={[Styles.marginBottom16]}>
-                <CustomDropDown
-                  type={2}
-                  label={'Add ID proof'}
-                  placeHolder={'Select ID proof'}
-                  isMandatory={true}
-                  loader={false}
-                  isDisabled={false}
-                  data={guardianIdProof}
-                  error={guardianProofIdError}
-                  onPress={() => _handleDropDown(7)}
                 />
               </View>
 
@@ -959,10 +961,26 @@ const EditNomineeCard: React.FC<NomineeCardProps> = (props: NomineeCardProps) =>
           ) : (
             <View>
               <View style={[Styles.marginBottom16]}>
+                <CustomDropDown
+                  type={2}
+                  label={'Add ID proof'}
+                  placeHolder={'Select ID proof'}
+                  isMandatory={true}
+                  loader={false}
+                  isDisabled={false}
+                  data={nomineeDocument}
+                  error={nomineeDocumentError}
+                  onPress={() => _handleDropDown(2)}
+                />
+              </View>
+
+              <View style={[Styles.marginBottom16]}>
                 <CustomTextInput
                   id={'nominee-id-number'}
                   type={2}
-                  label="Enter ID number(Aadhaar, PAN etc)"
+                  label={`Enter ID number (${
+                    nomineeDocument != null ? nomineeDocument : 'Aadhaar, PAN etc'
+                  })`}
                   value={nomineeIdentityNumber}
                   inputRef={nomineeIdentityNumberRef}
                   error={nomineeIdentityNumberError}
@@ -980,19 +998,6 @@ const EditNomineeCard: React.FC<NomineeCardProps> = (props: NomineeCardProps) =>
                   onFocus={() => _onFocusAnimation('nominee-id-number')}
                   autoCompleteType="none"
                   onSubmitEditing={() => nomineeIdentityNumberRef.current?.focus()}
-                />
-              </View>
-              <View style={[Styles.marginBottom16]}>
-                <CustomDropDown
-                  type={2}
-                  label={'Add ID proof'}
-                  placeHolder={'Select ID proof'}
-                  isMandatory={true}
-                  loader={false}
-                  isDisabled={false}
-                  data={nomineeDocument}
-                  error={nomineeDocumentError}
-                  onPress={() => _handleDropDown(2)}
                 />
               </View>
 

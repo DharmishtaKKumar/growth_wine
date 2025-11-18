@@ -243,7 +243,7 @@ const LinkBankManual: React.FC = () => {
               returnKeyType="done"
               autoCapitalize="characters"
               autoFocus={false}
-              onChangeText={(val) => setIfscCode(val)}
+              onChangeText={(val) => setIfscCode(val.toUpperCase())}
               onBlur={() => _onBlurAnimation()}
               onFocus={() => _onFocusAnimation('ifsc')}
               autoCompleteType="none"

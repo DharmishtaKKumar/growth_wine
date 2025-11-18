@@ -155,7 +155,7 @@ const AddNewBank: React.FC = () => {
       if (response.status_code == 200) {
         setShowPennyDrop(true);
         setTimeout(() => {
-          setBankId(response?.data?.id);
+          setBankId(response?.data?.bank_id);
           setShowPennyDrop(false);
           setShowSuccessModal(true);
         }, 1000);

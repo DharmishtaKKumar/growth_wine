@@ -17,8 +17,11 @@ import { Service } from '../../../Service';
 import Toast from 'react-native-toast-message';
 import { _formatDate, _getAge } from '../../../Helper';
 import { AddNomineeCard } from '../../Component/Cards';
-import { Styles } from '../../../Theme';
+import { COLORS, Styles } from '../../../Theme';
 import { RadioGroup } from '../../Component/FormElements';
+import { TouchableOpacity } from 'react-native';
+import { scaleWidth } from '../../../Helper/responsive';
+import Icon from '../../../Assets/icon';
 
 // Define the parameter types for each screen in the stack
 type RootStackParamList = {
@@ -160,6 +163,10 @@ const AddNomineeDetails: React.FC = () => {
       navigation.goBack();
       return true;
     }
+  };
+
+  const _handleGoBack = () => {
+    navigation.goBack();
   };
 
   // Function handle nominee data
@@ -532,7 +539,7 @@ const AddNomineeDetails: React.FC = () => {
             { maxHeight: '80%' },
           ]}
         >
-          <View>
+          <View style={[Styles.rowSpaceCenter]}>
             <Text
               style={[
                 Styles.poppinsMedium,
@@ -544,6 +551,13 @@ const AddNomineeDetails: React.FC = () => {
             >
               Nominee details
             </Text>
+            <TouchableOpacity
+              activeOpacity={0.8}
+              hitSlop={{ right: 15, bottom: 15, top: 15, left: 15 }}
+              onPress={_handleGoBack}
+            >
+              <Icon name={'close'} size={scaleWidth(16)} color={COLORS.DAVY_GREY} />
+            </TouchableOpacity>
           </View>
 
           <ScrollView
@@ -555,7 +569,7 @@ const AddNomineeDetails: React.FC = () => {
           >
             <KeyboardAvoidingView
               style={[Styles.flexOne]}
-              behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+              behavior={Platform.OS === 'ios' ? 'padding' : undefined}
             >
               <View>
                 {nomineeData?.map((item: any, index: number) => {

@@ -163,6 +163,7 @@ const BankDetail: React.FC<BankRouteProps> = (props: BankRouteProps) => {
     if (type == 1) {
       setShowDeleteBank(false);
     } else if (type == 2) {
+      console.log('closed');
       setDeleteBankSuccessModal(false);
     } else if (type == 3) {
       setShowPrimarySuccess(false);
@@ -189,6 +190,7 @@ const BankDetail: React.FC<BankRouteProps> = (props: BankRouteProps) => {
   // Function - handle go back
   const _handleGoBack = () => {
     setDeleteBankSuccessModal(false);
+    console.log('back console');
     navigation.replace('manage-bank');
   };
 
@@ -709,7 +711,7 @@ const BankDetail: React.FC<BankRouteProps> = (props: BankRouteProps) => {
           message={'Your bank account has been removed successfully.'}
           label="Go back"
           onClose={() => _handleCancel(2)}
-          onPress={() => _handleGoBack}
+          onPress={_handleGoBack}
         />
       )}
 

@@ -9,7 +9,7 @@
 import React, { useEffect, useState } from 'react';
 import { View, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useNavigation } from '@react-navigation/native';
+import { useIsFocused, useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
 
 // manual imports
@@ -114,6 +114,8 @@ const OrderList: React.FC = () => {
   // useSelector variable
   const ORDER_FILTERS = useSelector((state: any) => state.Reducer.ORDER_FILTERS);
 
+  const isFocused = useIsFocused();
+
   // useState variables
   const [selectedTab, setSelectedTab] = useState<number>(1);
   const [orderList, setOrderList] = useState<any>([]);
@@ -125,7 +127,7 @@ const OrderList: React.FC = () => {
   useEffect(() => {
     _getOrderList(appliedFilter);
     console.log('ORDER_FILTERS:::::', ORDER_FILTERS);
-  }, [ORDER_FILTERS]);
+  }, [ORDER_FILTERS, isFocused]);
 
   useEffect(() => {
     const selectedFilter = FILTER_LIST.find((item) => item?.id === selectedTab);

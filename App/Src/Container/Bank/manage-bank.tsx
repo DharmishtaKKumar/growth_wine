@@ -192,11 +192,11 @@ const ManageBank: React.FC = () => {
               />
             ) : (
               <View style={[Styles.Height545]}>
-                <EmptyList title="No nominees found" />
+                <EmptyList title="No bank found" />
               </View>
             )}
 
-            {bankList?.length > 0 && (
+            {/* <View style={[Styles.backgroundColorRed]}>
               <PrimaryButton
                 type={1}
                 isDisabled={false}
@@ -205,21 +205,19 @@ const ManageBank: React.FC = () => {
                 label="Add bank account"
                 onPress={_handleAddBank}
               />
-            )}
+            </View> */}
           </View>
         )}
       </ScrollView>
       <View style={[Styles.margin16]}>
-        {bankList?.length == 0 && (
-          <PrimaryButton
-            type={1}
-            isDisabled={false}
-            loading={false}
-            card={false}
-            label="Add bank account"
-            onPress={_handleAddBank}
-          />
-        )}
+        <PrimaryButton
+          type={1}
+          isDisabled={false}
+          loading={false}
+          card={false}
+          label="Add bank account"
+          onPress={_handleAddBank}
+        />
       </View>
     </SafeAreaView>
   );

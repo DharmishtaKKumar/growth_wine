@@ -215,14 +215,17 @@ const AddPan: React.FC = () => {
         style={[Styles.flexOne]}
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
       >
+        <View style={[Styles.paddingHorizontal16, Styles.paddingTop8]}>
+          <CustomNavBar navigationEnabled={true} type={1} title="Account Setup" />
+        </View>
         <ScrollView
           keyboardShouldPersistTaps={'always'}
           bounces={false}
           overScrollMode="never"
           showsVerticalScrollIndicator={false}
-          contentContainerStyle={[Styles.padding16]}
+          contentContainerStyle={[Styles.paddingBottom16, Styles.paddingHorizontal16]}
         >
-          <CustomNavBar navigationEnabled={true} type={1} title="Account setup" />
+          {/* <CustomNavBar navigationEnabled={true} type={1} title="Account setup" /> */}
           <View>
             <Text
               style={[
