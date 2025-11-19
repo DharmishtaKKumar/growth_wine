@@ -123,9 +123,14 @@ const OrderList: React.FC = () => {
   const [filterModal, setFilterModal] = useState<boolean>(false);
   const [screenLoader, setScreenLoader] = useState<boolean>(true);
   const [appliedFilter, setAppliedFilter] = useState<any>(defaultFilter);
+  // const [pageNum, setPageNum] = useState<number>(1);
+  // const [footerLoader, setFooterLoader] = useState<boolean>(false);
+  // const [endReached, setEndReached] = useState<boolean>(false);
 
   useEffect(() => {
     _getOrderList(appliedFilter);
+    // setPageNum(1);
+    // setEndReached(false);
     console.log('ORDER_FILTERS:::::', ORDER_FILTERS);
   }, [ORDER_FILTERS, isFocused]);
 
@@ -153,6 +158,15 @@ const OrderList: React.FC = () => {
   const _handleSort = () => {
     setFilterModal(true);
   };
+
+  // handling the pagination
+  // const _handlePagination = (page_num: number) => {
+  //   if (footerLoader == false && endReached == false) {
+  //     setFooterLoader(true);
+  //     _getBasketList(page_num);
+  //     setPageNum(page_num);
+  //   }
+  // };
 
   // Function - handle order details
   const _handleOrderDetail = (id: any) => {
@@ -185,6 +199,7 @@ const OrderList: React.FC = () => {
         setOrderList([]);
       }
       setScreenLoader(false);
+      // setFooterLoader(false);
     } catch (err) {
       console.log('Something went wrong while fetching data', err);
       setScreenLoader(false);

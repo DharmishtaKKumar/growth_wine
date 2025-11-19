@@ -213,11 +213,6 @@ const FundList: React.FC = () => {
       const response = await Service(get, api, params, token);
       console.log(api, '==> params:', JSON.stringify(params));
       console.log(api, '==> response:', JSON.stringify(response), JSON.stringify(params));
-      // if (response?.status_code === 200) {
-      //   setFundList(response?.data?.funds);
-      // } else {
-      //   setFundList([]);
-      // }
       if (response.status_code == 200) {
         // setTotalPage(response.data.total_page);
         const data = response?.data;

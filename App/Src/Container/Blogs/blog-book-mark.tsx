@@ -21,46 +21,6 @@ import { Service } from '../../../Service';
 import { EmptyList, ScreenLoader } from '../../Component/Others';
 import { Statusbar } from '../../Component/Statusbar';
 
-// const BLOG_LIST = [
-//   {
-//     id: 1,
-//     category: 'Investing',
-//     date: '21 Apr 2025',
-//     icon: null,
-//     blogImage: null,
-//     user_name: 'Brad hugue',
-//     content: 'What Is Risk Appetite and Why It Matters in Investing',
-//   },
-//   {
-//     id: 2,
-//     category: 'Market & Economy',
-//     date: '21 Apr 2025',
-//     icon: null,
-//     blogImage: null,
-//     user_name: 'Brad hugue',
-//     content: 'How to Set Realistic Financial Goals (And Actually Achieve Them)',
-//   },
-//   {
-//     id: 3,
-//     category: 'Financial Planning',
-//     date: '21 Apr 2025',
-//     icon: null,
-//     blogImage: null,
-//     user_name: 'Brad hugue',
-//     content: '5 Common Mistakes New Investors Make — And How to Avoid Them',
-//   },
-//   {
-//     id: 4,
-//     category: 'Investing',
-//     date: '21 Apr 2025',
-//     icon: null,
-//     blogImage: null,
-//     user_name: 'Brad hugue',
-//     content: 'Decoding Mutual Fund Categories: Which One is Right for You?',
-//   },
-// ];
-
-// define types
 type RootStackParamList = Record<string, undefined>;
 
 // define navigation type
@@ -81,9 +41,14 @@ const BlogBookMark: React.FC<BlogBookMarkRouteProps> = () => {
   // useState variables
   const [bookmarkList, setBookMarkList] = useState<any>([]);
   const [screenLoader, setScreenLoader] = useState<boolean>(true);
+  const [pageNum, setPageNum] = useState<number>(1);
+  const [footerLoader, setFooterLoader] = useState<boolean>(false);
+  const [endReached, setEndReached] = useState<boolean>(false);
 
   useEffect(() => {
-    _listBookmark();
+    setPageNum(1);
+    setEndReached(false);
+    _listBookmark(1);
   }, []);
 
   // handling blog press
@@ -92,24 +57,56 @@ const BlogBookMark: React.FC<BlogBookMarkRouteProps> = () => {
     navigation.navigate('blog-detail', { id: id });
   };
 
+  // handling the pagination
+  const _handlePagination = (page_num: number) => {
+    if (footerLoader == false && endReached == false) {
+      setFooterLoader(true);
+      _listBookmark(page_num);
+      setPageNum(page_num);
+    }
+  };
+
   // API Function - list bookmark
-  async function _listBookmark() {
+  async function _listBookmark(page_num: number) {
     const get = false;
     const api = 'blog/bookmark-list';
     const token = null;
     const params = {
-      page_num: 1,
+      page_num: page_num,
       page_size: 12,
     };
     try {
       const response = await Service(get, api, params, token);
       console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
+      // if (response.status_code == 200) {
+      //   setBookMarkList(response?.data?.blogs);
+      // } else {
+      //   setBookMarkList([]);
+      // }
       if (response.status_code == 200) {
-        setBookMarkList(response?.data?.blogs);
+        const data = response?.data;
+        if (data?.total_count == 0) {
+          setEndReached(true);
+          setBookMarkList([]);
+        } else {
+          if (page_num == 1) {
+            setBookMarkList([...data.blogs]);
+          } else if (page_num > data.total_page) {
+            setEndReached(true);
+          } else {
+            setBookMarkList([...bookmarkList, ...data.blogs]);
+          }
+        }
+      } else if (response.status_code == 400) {
+        setEndReached(true);
+        if (page_num == 1) {
+          setBookMarkList([]);
+        }
       } else {
-        setBookMarkList([]);
+        setEndReached(true);
       }
       setScreenLoader(false);
+      setFooterLoader(false);
     } catch (err) {
       console.log('Something went wrong while fetching data', err);
       setScreenLoader(false);
@@ -167,6 +164,20 @@ const BlogBookMark: React.FC<BlogBookMarkRouteProps> = () => {
                         content={item?.content}
                       />
                     </TouchableOpacity>
+                  );
+                }}
+                onEndReached={() => {
+                  _handlePagination(pageNum + 1);
+                }}
+                ListFooterComponent={() => {
+                  return (
+                    <>
+                      {footerLoader == true && (
+                        <View style={[Styles.marginBottom24]}>
+                          <ScreenLoader type={2} />
+                        </View>
+                      )}
+                    </>
                   );
                 }}
               />
