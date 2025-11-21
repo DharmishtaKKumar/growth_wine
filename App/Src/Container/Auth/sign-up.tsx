@@ -186,7 +186,7 @@ const SignUp: React.FC<SignUpRouteProps> = (props: SignUpRouteProps) => {
     };
     try {
       const response = await Service(get, api, params, token);
-      console.log(api, '===>', JSON.stringify(response), {params});
+      // console.log(api, '===>', JSON.stringify(response),params);
       if (response?.status_code == 200) {
         navigation.navigate('signup-verify-otp', {
           phone: phoneNumber,
