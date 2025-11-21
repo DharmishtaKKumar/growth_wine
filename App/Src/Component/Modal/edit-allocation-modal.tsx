@@ -36,14 +36,16 @@ const EditAllocationModal: React.FC<EditAllocationModalProps> = (
   const [edit, setEdit] = useState(false);
 
   // nominee list state
-  const [nomineeList, setNomineeList] = useState(
-    props?.nominees.map((n) => ({
-      nominee_id: n.nominee_id ?? null,
-      nominee_name: n.nominee_name,
-      relationship: n.relationship,
-      allocation: Number(n.allocation_percentage ?? n.allocation ?? 0),
-    })),
-  );
+  // const [nomineeList, setNomineeList] = useState(
+  //   props?.nominees.map((n) => ({
+  //     nominee_id: n.nominee_id ?? null,
+  //     nominee_name: n.nominee_name,
+  //     relationship: n.relationship,
+  //     allocation: Number(n.allocation_percentage ?? n.allocation ?? 0),
+  //   })),
+  // );
+
+  const [nomineeList, setNomineeList] = useState(props?.nominees);
 
   // Total allocation
   const totalAllocation = nomineeList.reduce((sum, item) => sum + Number(item.allocation || 0), 0);
@@ -62,13 +64,14 @@ const EditAllocationModal: React.FC<EditAllocationModalProps> = (
   };
 
   const _handleSave = () => {
-    const formatted_nominee = nomineeList.map((n) => ({
-      nominee_id: n.nominee_id,
-      nominee_name: n.nominee_name,
-      allocation: Number(n.allocation),
-    }));
+    // const formatted_nominee = nomineeList.map((n) => ({
+    //   nominee_id: n.nominee_id,
+    //   nominee_name: n.nominee_name,
+    //   allocation: Number(n.allocation),
+    // }));
 
-    props?.onSave(formatted_nominee);
+    // props?.onSave(formatted_nominee);
+    props?.onSave(nomineeList);
     props?.onClose();
   };
 
@@ -214,7 +217,7 @@ const EditAllocationModal: React.FC<EditAllocationModalProps> = (
             Styles.borderTopRightRadius12,
             Styles.backgroundColorWhite,
             Styles.padding16,
-            Styles.maxHeight70,
+            // Styles.maxHeight70,
           ]}
         >
           <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
@@ -328,7 +331,12 @@ const EditAllocationModal: React.FC<EditAllocationModalProps> = (
                   </View>
 
                   <View style={[Styles.flexOne, Styles.marginLeft8]}>
-                    <PrimaryButton type={1} label="Save" onPress={_handleSave} />
+                    <PrimaryButton
+                      type={1}
+                      label="Save"
+                      isDisabled={totalAllocation != 100}
+                      onPress={_handleSave}
+                    />
                   </View>
                 </View>
               </View>

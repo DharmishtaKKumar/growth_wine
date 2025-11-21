@@ -126,9 +126,9 @@ const AreaChart: React.FC<AreaChartProps> = (props) => {
       {props?.apiLoading ? (
         <View
           style={[
-            Styles.flexOne,
-            // Styles.Height172,
-            // Styles.Width328,
+            // Styles.flexOne,
+            Styles.Height229,
+            Styles.Width329,
             Styles.center,
             Styles.paddingHorizontal16,
           ]}
@@ -136,7 +136,7 @@ const AreaChart: React.FC<AreaChartProps> = (props) => {
           <ActivityIndicator color={COLORS.PRIMARY} size="small" />
         </View>
       ) : chartData.length === 0 ? (
-        <View style={[Styles.Height172, Styles.center]}>
+        <View style={[Styles.Height229, Styles.Width329, Styles.center]}>
           <Text style={[Styles.colorTextGrey, Styles.fontSize12]}>No data available</Text>
         </View>
       ) : (

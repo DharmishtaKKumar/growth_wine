@@ -173,10 +173,13 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
           index: i,
           name: 'Name is required',
         };
-      } else if (!/^[A-Za-z\s]+$/.test(local_nominees[i]['nominee_name'])) {
+      } else if (
+        !/^[A-Za-z\s]+$/.test(local_nominees[i]['nominee_name']) ||
+        local_nominees[i]['nominee_name'].length < 3
+      ) {
         nominee_errors = {
           index: i,
-          name: 'Name should contain only letters and spaces',
+          name: 'Name should be letters only and minimum 3 characters',
         };
       } else if (local_nominees[i]['nominee_dob'] == null) {
         nominee_errors = {
@@ -283,10 +286,13 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
             index: i,
             guardianState: 'State is required',
           };
-        } else if (!/^[A-Za-z]+$/.test(local_nominees[i].guardian_address.state_name)) {
+        } else if (
+          !/^[A-Za-z\s]+$/.test(local_nominees[i].guardian_address.state_name) ||
+          local_nominees[i].guardian_address.state_name.length < 3
+        ) {
           nominee_errors = {
             index: i,
-            guardianState: 'State should contain only letters',
+            guardianState: 'State should contain only letters and minimum 3 characters',
           };
         } else if (
           local_nominees[i].guardian_address.city == null ||
@@ -296,10 +302,13 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
             index: i,
             guardianCity: 'City is required',
           };
-        } else if (!/^[A-Za-z]+$/.test(local_nominees[i].guardian_address.city)) {
+        } else if (
+          !/^[A-Za-z\s]+$/.test(local_nominees[i].guardian_address.city) ||
+          local_nominees[i].guardian_address.city.length < 3
+        ) {
           nominee_errors = {
             index: i,
-            guardianCity: 'City should contain only letters',
+            guardianCity: 'City should be letters only and minimum 3 characters',
           };
         } else if (
           local_nominees[i].guardian_address.pincode == null ||
@@ -380,10 +389,13 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
             index: i,
             nomineeState: 'State is required',
           };
-        } else if (!/^[A-Za-z]+$/.test(local_nominees[i].nominee_address.state_name)) {
+        } else if (
+          !/^[A-Za-z\s]+$/.test(local_nominees[i].nominee_address.state_name) ||
+          local_nominees[i].nominee_address.state_name.length < 3
+        ) {
           nominee_errors = {
             index: i,
-            nomineeState: 'State should contain only letters',
+            nomineeState: 'State should be letters only and minimum 3 characters',
           };
         } else if (
           local_nominees[i].nominee_address.city == null ||
@@ -393,10 +405,13 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
             index: i,
             nomineeCity: 'City is required',
           };
-        } else if (!/^[A-Za-z]+$/.test(local_nominees[i].nominee_address.city)) {
+        } else if (
+          !/^[A-Za-z\s]+$/.test(local_nominees[i].nominee_address.city) ||
+          local_nominees[i].nominee_address.city.length < 3
+        ) {
           nominee_errors = {
             index: i,
-            nomineeCity: 'City should contain only letters',
+            nomineeCity: 'City should be letters only and minimum 3 characters',
           };
         } else if (
           local_nominees[i].nominee_address.pincode == null ||
@@ -572,7 +587,6 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
 
     try {
       const response = await Service(get, api, params, token);
-      console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
       if (response.status_code == 200) {
         Keyboard.dismiss();
         setShowOtpModal(true);

@@ -159,7 +159,7 @@ const AddNomineeCard: React.FC<NomineeCardProps> = (props: NomineeCardProps) => 
   const [nomineeErrors, setNomineeErrors] = useState<any>({});
 
   useEffect(() => {
-    console.log('updated data nominee ::=> ', props?.data);
+    // console.log('updated data nominee ::=> ', props?.data);
     setStep(props?.step);
     if (props?.data != undefined) {
       const data = props?.data;
@@ -647,7 +647,7 @@ const AddNomineeCard: React.FC<NomineeCardProps> = (props: NomineeCardProps) => 
       setGuardianIdProofId(item?.id);
       setGuardianIdProofModal(false);
     } else if (id == 8) {
-      console.log('item::', item);
+      // console.log('item::', item);
       setGuardianCountry(item?.name);
       setGuardianCountryId(item?.id);
       setGuardianCountryModal(false);
@@ -721,7 +721,7 @@ const AddNomineeCard: React.FC<NomineeCardProps> = (props: NomineeCardProps) => 
       opt_in: props?.data?.opt_in ? props?.data?.opt_in : true,
     };
     props?.updatedData(data, props?.index);
-    console.log('nominee data updated ::::', data);
+    // console.log('nominee data updated ::::', props?.index, {data});
   };
 
   async function _getCities(id: number) {
@@ -733,7 +733,7 @@ const AddNomineeCard: React.FC<NomineeCardProps> = (props: NomineeCardProps) => 
     };
     try {
       const response = await Service(get, api, params, token);
-      console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
+      // console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
       if (response.status_code == 200) {
         setCities(response?.data);
       }

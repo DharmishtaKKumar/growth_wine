@@ -390,7 +390,7 @@ const AddNomineeDetails: React.FC = () => {
               index: i,
               guardianState: 'State is required',
             };
-          } else if (!/^[A-Za-z]+$/.test(local_nominees[i].guardian_address.state_name)) {
+          } else if (!/^[A-Za-z\s]+$/.test(local_nominees[i].guardian_address.state_name)) {
             nominee_errors = {
               index: i,
               guardianState: 'State should contain only letters',
@@ -403,7 +403,7 @@ const AddNomineeDetails: React.FC = () => {
               index: i,
               guardianCity: 'City is required',
             };
-          } else if (!/^[A-Za-z]+$/.test(local_nominees[i].guardian_address.city)) {
+          } else if (!/^[A-Za-z\s]+$/.test(local_nominees[i].guardian_address.city)) {
             nominee_errors = {
               index: i,
               guardianCity: 'City should contain only letters',
@@ -442,7 +442,7 @@ const AddNomineeDetails: React.FC = () => {
               index: i,
               nomineeState: 'State is required',
             };
-          } else if (!/^[A-Za-z]+$/.test(local_nominees[i].nominee_address.state_name)) {
+          } else if (!/^[A-Za-z\s]+$/.test(local_nominees[i].nominee_address.state_name)) {
             nominee_errors = {
               index: i,
               nomineeState: 'State should contain only letters',
@@ -455,7 +455,7 @@ const AddNomineeDetails: React.FC = () => {
               index: i,
               nomineeCity: 'City is required',
             };
-          } else if (!/^[A-Za-z]+$/.test(local_nominees[i].nominee_address.city)) {
+          } else if (!/^[A-Za-z\s]+$/.test(local_nominees[i].nominee_address.city)) {
             nominee_errors = {
               index: i,
               nomineeCity: 'City should contain only letters',

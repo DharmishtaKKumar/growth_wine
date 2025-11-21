@@ -164,7 +164,7 @@ const EditNomineeCard: React.FC<NomineeCardProps> = (props: NomineeCardProps) =>
   const [nomineeErrors, setNomineeErrors] = useState<any>({});
 
   useEffect(() => {
-    console.log('updated data nominee ::=> ', props.data);
+    // console.log('updated data nominee ::=>> ', props.data);
     if (props.data != undefined) {
       const data = props.data;
       setNomineeName(data.nominee_name ? data.nominee_name : null);
@@ -498,10 +498,16 @@ const EditNomineeCard: React.FC<NomineeCardProps> = (props: NomineeCardProps) =>
     } else if (id == 3) {
       setNomineeCountry(item?.name);
       setNomineeCountryId(item?.id);
+      setNomineeState(null); // Clear State name
+      setNomineeStateId(null); // Clear State id
+      setNomineeCity(null); // Clear City name
+      setNomineeCityId(null); // Clear City id
       setShowNomineeCountryModal(false);
     } else if (id == 4) {
       setNomineeState(item?.name);
       setNomineeStateId(item?.id);
+      setNomineeCity(null); // Clear City name
+      setNomineeCityId(null); // Clear City id
       setShowNomineeStateModal(false);
       _getCities(item?.id);
     } else if (id == 5) {
@@ -519,10 +525,16 @@ const EditNomineeCard: React.FC<NomineeCardProps> = (props: NomineeCardProps) =>
     } else if (id == 8) {
       setGuardianCountry(item?.name);
       setGuardianCountryId(item?.id);
+      setGuardianState(null); // Clear Guardian State name
+      setGuardianStateId(null); // Clear Guardian State id
+      setGuardianCity(null); // Clear Guardian City name
+      setGuardianCityId(null); // Clear Guardian City id
       setGuardianCountryModal(false);
     } else if (id == 9) {
       setGuardianState(item?.name);
       setGuardianStateId(item?.id);
+      setGuardianCity(null); // Clear Guardian City name
+      setGuardianCityId(null); // Clear Guardian City id
       setShowGuardianStateModal(false);
       _getCities(item?.id);
     } else if (id == 10) {
@@ -711,7 +723,7 @@ const EditNomineeCard: React.FC<NomineeCardProps> = (props: NomineeCardProps) =>
       },
     };
     props.updatedData(data, props.index);
-    console.log('nominee data updated ::::', data);
+    // console.log('nominee data updated ::::+', props.index, {data});
   };
 
   // API Function - get cities
@@ -724,7 +736,7 @@ const EditNomineeCard: React.FC<NomineeCardProps> = (props: NomineeCardProps) =>
     };
     try {
       const response = await Service(get, api, params, token);
-      console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
+      // console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
       if (response.status_code == 200) {
         setCities(response?.data);
       }

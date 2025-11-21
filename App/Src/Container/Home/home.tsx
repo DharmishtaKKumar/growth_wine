@@ -337,7 +337,9 @@ const Home: React.FC = () => {
   };
   // Function - handle import/kyc status
   const _handleKycStatus = () => {
-    if (SIGNUP_PROGRESS_DATA?.current_step > 0) {
+    if (SIGNUP_PROGRESS_DATA?.kyc_data?.status === 'ACCOUNT_CREATED') {
+      return;
+    } else if (SIGNUP_PROGRESS_DATA?.current_step > 0) {
       navigation.navigate('kyc-summary');
       // setShowKycModal(true);
     } else {
