@@ -24,11 +24,16 @@ import EncryptedStorage from 'react-native-encrypted-storage';
 // manual import
 import { Styles } from '../../../Theme';
 import { AuthBanner } from '../../Component/AuthBanner';
-import { PhoneInput } from '../../Component/FormElements';
+import { PhoneInput, RadioGroup } from '../../Component/FormElements';
 import { PrimaryButton, SocialLoginButton } from '../../Component/Button';
 import { Statusbar } from '../../Component/Statusbar';
 import { Service } from '../../../Service';
 import { AuthContext } from '../../../Navigator/router';
+
+const NRI_DATA = [
+  { id: 1, label: 'Yes' },
+  { id: 2, label: 'No' },
+];
 
 type RootStackParamList = {
   'signup-verify-otp': { phone: string; country_code: string; otp_type: string };
@@ -61,6 +66,7 @@ const SignUp: React.FC<SignUpRouteProps> = (props: SignUpRouteProps) => {
   const [focusId, setFocusId] = useState<string>('');
   const [apiLoading, setApiLoading] = useState<boolean>(false);
   const [googleApiLoading, setGoogleApiLoading] = useState<boolean>(false);
+  const [isNri, setIsNri] = useState<number>(1);
 
   useEffect(() => {
     if (props.route.params?.phone) {
@@ -98,6 +104,11 @@ const SignUp: React.FC<SignUpRouteProps> = (props: SignUpRouteProps) => {
   const _handleBack = () => {
     _handleBackPress();
     navigation.goBack();
+  };
+
+  // Function - handle NRI status
+  const _handleNriStatus = (id: number) => {
+    setIsNri(id);
   };
 
   // Function - focus
@@ -170,11 +181,12 @@ const SignUp: React.FC<SignUpRouteProps> = (props: SignUpRouteProps) => {
     const params = {
       country_code: countryCode,
       phone_number: phoneNumber,
+      is_nri: isNri === 1,
       otp_type: 'SIGNUP',
     };
     try {
       const response = await Service(get, api, params, token);
-      console.log(api, '===>', JSON.stringify(response), params);
+      console.log(api, '===>', JSON.stringify(response), {params});
       if (response?.status_code == 200) {
         navigation.navigate('signup-verify-otp', {
           phone: phoneNumber,
@@ -275,6 +287,16 @@ const SignUp: React.FC<SignUpRouteProps> = (props: SignUpRouteProps) => {
               onChangeText={(val: string) => setPhoneNumber(val)}
               onChangeCountryCode={(code) => _handleCountryCode(code)}
               autoCompleteType="off"
+            />
+          </View>
+
+          <View style={[Styles.marginBottom20]}>
+            <RadioGroup
+              data={NRI_DATA}
+              label={'Are you an NRI?'}
+              isMandatory={true}
+              selectedItem={isNri}
+              onSelectItem={_handleNriStatus}
             />
           </View>
 
