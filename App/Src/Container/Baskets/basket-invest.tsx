@@ -20,7 +20,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import LinearGradient from 'react-native-linear-gradient';
-import { SIPDateModal } from '../../Component/Modal';
+import { PaymentMethodModal, SIPDateModal, VerifyOtpModal } from '../../Component/Modal';
 import Accordion from 'react-native-collapsible/Accordion';
 import moment from 'moment';
 
@@ -37,6 +37,8 @@ import { PrimaryButton } from '../../Component/Button';
 import { Statusbar } from '../../Component/Statusbar';
 import { KeyboardAvoidingView } from 'react-native';
 import { Platform } from 'react-native';
+import { Service } from '../../../Service';
+import Toast from 'react-native-toast-message';
 
 // define types
 type RootStackParamList = {
@@ -146,7 +148,7 @@ const BasketInvest: React.FC<BasketRouteProps> = (props: BasketRouteProps) => {
   const stepUpAmountRef = useRef<TextInput>(null);
 
   // useState variables
-  const [selectedTabId, setSelectedTabId] = useState<number>(1);
+  const [selectedTabId, setSelectedTabId] = useState<number>(2);
   const [sipAmount, setSIPAmount] = useState<number | null>(null);
   const [sipAmountError, setSipAmountError] = useState<string>('');
   const [oneTimeAmount, setOneTimeAmount] = useState<number | null>(null);
@@ -164,6 +166,13 @@ const BasketInvest: React.FC<BasketRouteProps> = (props: BasketRouteProps) => {
   const [sipDay, setSipDay] = useState<string>('');
   const [suffixes, setSuffixes] = useState<string>('');
 
+  // investment state variables
+  const [moduleType] = useState(props?.route?.params?.invest_type);
+  const [apiLoading, setApiLoading] = useState(false);
+  const [showOtpModal, setShowOtpModal] = useState(false);
+  const [paymentMethodModalStatus, setPaymentMethodModalStatus] = useState(false);
+  const [paymentMethods, setPaymentMethods] = useState<any>([]);
+
   useEffect(() => {
     const today = moment().format('DD-MM-YYYY'); // or 'YYYY-MM-DD' or 'dddd, MMMM Do YYYY'
     console.log('today:', today);
@@ -171,6 +180,7 @@ const BasketInvest: React.FC<BasketRouteProps> = (props: BasketRouteProps) => {
     console.log('day_only', day_only);
     setSipDay(day_only);
     _setSuffixesDate(day_only);
+    _getPaymentMethods();
   }, []);
 
   useEffect(() => {
@@ -220,6 +230,11 @@ const BasketInvest: React.FC<BasketRouteProps> = (props: BasketRouteProps) => {
       const total_lumpsum = lumpsumAmount + name;
       setLumpsumAmount(total_lumpsum);
     }
+  };
+
+  const _handleOtp = (otp: number | string) => {
+    console.log('OTP :: ', otp);
+    _mfInvest(otp);
   };
 
   //Function to handle the upside-down arrow
@@ -292,11 +307,29 @@ const BasketInvest: React.FC<BasketRouteProps> = (props: BasketRouteProps) => {
     }
   };
 
+  //Function to handle the pay method modal
+  const _handleCloseModal = () => {
+    setPaymentMethodModalStatus(false);
+  };
+
+  //Function to handle modal primary button
+  const _handleModalPrimaryButton = (id: any) => {
+    console.log('DATA :: ', id);
+    const payment = id == 1 ? 'NETBANKING' : id == 2 ? 'UPI' : 'MANDATE';
+    setPaymentMethodModalStatus(false);
+    _mfConfirmInvest(payment);
+  };
+
   //Function to handle continue
   const _handleContinue = () => {
     const is_valid = _validation();
     if (is_valid == true) {
-      navigation.navigate('baskets-breakdown', { data: data });
+      if (moduleType == 'mf') {
+        setPaymentMethodModalStatus(true);
+      } else {
+        // handle module wise
+        navigation.navigate('baskets-breakdown', { data: data });
+      }
     }
   };
 
@@ -304,6 +337,87 @@ const BasketInvest: React.FC<BasketRouteProps> = (props: BasketRouteProps) => {
   const _handleBack = () => {
     navigation.goBack();
   };
+
+  // API  Function - get payment methods
+  async function _getPaymentMethods() {
+    const get = true;
+    const api = 'goal/investment-payment-methods';
+    const token = null;
+    const params = null;
+    try {
+      const response = await Service(get, api, params, token);
+      if (response.status_code == 200) {
+        setPaymentMethods(response?.data);
+      }
+    } catch (err) {
+      console.log('Something went wrong', err);
+    }
+  }
+
+  async function _mfConfirmInvest(payment: any) {
+    const invest_data = props?.route?.params?.invest_data;
+    setApiLoading(true);
+    const get = false;
+    const api = 'mf/confirm-invest';
+    const token = null;
+    const params = {
+      mf_id: invest_data.id,
+      payment_type: payment,
+      type: 'REINVEST',
+      lumpsum: {
+        amount: selectedTabId == 2 ? lumpsumAmount : sipAmount,
+      },
+      sip: true,
+      platform: 'mobile',
+      mandate_id: null,
+    };
+    try {
+      const response = await Service(get, api, params, token);
+      console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
+      if (response.status_code == 200) {
+        setShowOtpModal(true);
+      } else {
+        Toast.show({ type: 'failure', text1: response?.message ?? '' });
+      }
+      setApiLoading(false);
+    } catch (err) {
+      console.log('Something went wrong while fetching data', err);
+    }
+  }
+
+  async function _mfInvest(otp: number | string) {
+    const invest_data = props?.route?.params?.invest_data;
+    setApiLoading(true);
+    const get = false;
+    const api = 'mf/invest';
+    const token = null;
+    const params = {
+      mf_id: invest_data.id,
+      otp: otp,
+      payment_type: 'UPI',
+      type: 'REINVEST',
+      lumpsum: {
+        amount: selectedTabId == 2 ? lumpsumAmount : sipAmount,
+      },
+      sip: null,
+      platform: 'mobile',
+      mandate_id: null,
+    };
+    try {
+      const response = await Service(get, api, params, token);
+      console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
+      if (response.status_code == 200) {
+        setShowOtpModal(false);
+        navigation.navigate('web-view', { url: response?.data?.link ?? '', type: 'PAYMENT' });
+      } else {
+        setShowOtpModal(false);
+        Toast.show({ type: 'failure', text1: response?.message ?? '' });
+      }
+      setApiLoading(false);
+    } catch (err) {
+      console.log('Something went wrong while fetching data', err);
+    }
+  }
 
   // render header
   const _renderHeader = (content: any, index: number, is_active: boolean) => {
@@ -506,53 +620,56 @@ const BasketInvest: React.FC<BasketRouteProps> = (props: BasketRouteProps) => {
             >
               Invest
             </Text>
-
-            <LinearGradient
-              start={{ x: 0, y: 0 }}
-              end={{ x: 0, y: 0.85 }}
-              locations={[0, 1]}
-              colors={['#0F0F0F', '#29164F']}
-              style={[
-                Styles.Width328,
-                Styles.borderRadius16,
-                Styles.alignSelfCenter,
-                Styles.marginTop16,
-                Styles.marginBottom8,
-              ]}
-            >
-              <ImageBackground
-                source={Images.finger_print_1}
-                style={[Styles.Width328, Styles.padding12]}
+            {moduleType != 'mf' ? (
+              <LinearGradient
+                start={{ x: 0, y: 0 }}
+                end={{ x: 0, y: 0.85 }}
+                locations={[0, 1]}
+                colors={['#0F0F0F', '#29164F']}
+                style={[
+                  Styles.Width328,
+                  Styles.borderRadius16,
+                  Styles.alignSelfCenter,
+                  Styles.marginTop16,
+                  Styles.marginBottom8,
+                ]}
               >
-                <View style={[Styles.rowCenter]}>
-                  <View
-                    style={[
-                      Styles.HeightWidth44,
-                      Styles.center,
-                      Styles.marginRight8,
-                      Styles.backgroundColorWhite,
-                      Styles.borderRadius40,
-                      Styles.padding2,
-                    ]}
-                  >
-                    <Image
-                      source={{ uri: data.image }}
-                      style={[Styles.HeightWidth40, Styles.resizeModeContain]}
-                    />
+                <ImageBackground
+                  source={Images.finger_print_1}
+                  style={[Styles.Width328, Styles.padding12]}
+                >
+                  <View style={[Styles.rowCenter]}>
+                    <View
+                      style={[
+                        Styles.HeightWidth44,
+                        Styles.center,
+                        Styles.marginRight8,
+                        Styles.backgroundColorWhite,
+                        Styles.borderRadius40,
+                        Styles.padding2,
+                      ]}
+                    >
+                      <Image
+                        source={{ uri: data?.image }}
+                        style={[Styles.HeightWidth40, Styles.resizeModeContain]}
+                      />
+                    </View>
+                    <Text
+                      style={[
+                        Styles.poppinsSemiBold,
+                        Styles.fontSize16,
+                        Styles.lineHeight18,
+                        Styles.colorWhite,
+                      ]}
+                    >
+                      {data?.name}
+                    </Text>
                   </View>
-                  <Text
-                    style={[
-                      Styles.poppinsSemiBold,
-                      Styles.fontSize16,
-                      Styles.lineHeight18,
-                      Styles.colorWhite,
-                    ]}
-                  >
-                    {data.name}
-                  </Text>
-                </View>
-              </ImageBackground>
-            </LinearGradient>
+                </ImageBackground>
+              </LinearGradient>
+            ) : (
+              <View style={Styles.marginBottom8} />
+            )}
 
             <View style={[Styles.backgroundLavenderLite, Styles.borderRadius16, Styles.padding16]}>
               <View style={[Styles.marginBottom20]}>
@@ -589,7 +706,7 @@ const BasketInvest: React.FC<BasketRouteProps> = (props: BasketRouteProps) => {
                     error={sipAmountError}
                     onFocus={() => _onFocusAnimation('sipAmount')}
                     onBlur={() => _onBlurAnimation()}
-                    minSip={'Min SIP ₹500'}
+                    // minSip={'Min SIP ₹500'}
                     onSubmitEditing={() => sipAmountRef.current?.focus()}
                     onChangeText={(val: string) => {
                       setSIPAmount(Number(val));
@@ -732,8 +849,8 @@ const BasketInvest: React.FC<BasketRouteProps> = (props: BasketRouteProps) => {
             <PrimaryButton
               label={'Continue'}
               type={1}
-              isDisabled={false}
-              loading={false}
+              isDisabled={apiLoading}
+              loading={apiLoading}
               card={false}
               onPress={_handleContinue}
             />
@@ -746,6 +863,28 @@ const BasketInvest: React.FC<BasketRouteProps> = (props: BasketRouteProps) => {
           selected_date={editSipDate}
           onClose={() => setSipDateModal(false)}
           onSelectDate={_handleCalendarDate}
+        />
+      )}
+
+      {showOtpModal && (
+        <VerifyOtpModal
+          type={2}
+          show={showOtpModal}
+          title="OTP verification"
+          description="A 4-digit OTP has been sent to your phone, Please enter it below to start importing your funds."
+          invalidOtp={false}
+          loader={apiLoading}
+          onPress={_handleOtp}
+          onClose={() => setShowOtpModal(false)}
+        />
+      )}
+
+      {paymentMethodModalStatus && (
+        <PaymentMethodModal
+          payment_data={paymentMethods}
+          show={paymentMethodModalStatus}
+          onClose={_handleCloseModal}
+          onPrimaryButtonHandle={_handleModalPrimaryButton}
         />
       )}
     </SafeAreaView>

@@ -148,8 +148,9 @@ const VerifyOtpModal: React.FC<VerifyOTPModalProps> = (props: VerifyOTPModalProp
       onRequestClose={() => _onClose()}
     >
       <KeyboardAvoidingView
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         style={[Styles.flexOne, Styles.backgroundColorModal]}
+        keyboardVerticalOffset={-80}
       >
         <View
           style={[

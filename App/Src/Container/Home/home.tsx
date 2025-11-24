@@ -378,7 +378,7 @@ const Home: React.FC = () => {
     };
     try {
       const response = await Service(get, api, params, token);
-      console.log(api, 'response ::=>', JSON.stringify(response));
+      //console.log(api, 'response ::=>', JSON.stringify(response));
       if (response.status_code == 200) {
         console.log(basketData);
         setHomeData(response?.data);

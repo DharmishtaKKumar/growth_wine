@@ -66,7 +66,7 @@ const SignUp: React.FC<SignUpRouteProps> = (props: SignUpRouteProps) => {
   const [focusId, setFocusId] = useState<string>('');
   const [apiLoading, setApiLoading] = useState<boolean>(false);
   const [googleApiLoading, setGoogleApiLoading] = useState<boolean>(false);
-  const [isNri, setIsNri] = useState<number>(1);
+  const [isNri, setIsNri] = useState<number>(2);
 
   useEffect(() => {
     if (props.route.params?.phone) {
@@ -139,12 +139,12 @@ const SignUp: React.FC<SignUpRouteProps> = (props: SignUpRouteProps) => {
 
   // Function - validation function
   const _validate = () => {
-    let phone_regex;
-    if (countryCode === '+91') {
-      phone_regex = /^[6-9]\d{9}$/;
-    } else {
-      phone_regex = /^[2-9]\d{9}$/;
-    }
+    // let phone_regex;
+    // if (countryCode === '+91') {
+    //   phone_regex = /^[6-9]\d{9}$/;
+    // } else {
+    //   phone_regex = /^[2-9]\d{9}$/;
+    // }
     if (!phoneNumber) {
       setPhoneError('Please enter a valid phone number');
       phoneRef.current?.focus();
@@ -153,11 +153,12 @@ const SignUp: React.FC<SignUpRouteProps> = (props: SignUpRouteProps) => {
       setPhoneError('Phone number must be 10 digits');
       phoneRef.current?.focus();
       return false;
-    } else if (!phone_regex.test(phoneNumber)) {
-      setPhoneError('Please enter a valid mobile number');
-      phoneRef.current?.focus();
-      return false;
     }
+    //  else if (!phone_regex.test(phoneNumber)) {
+    //   setPhoneError('Please enter a valid mobile number');
+    //   phoneRef.current?.focus();
+    //   return false;
+    // }
     return true;
   };
 
@@ -192,6 +193,7 @@ const SignUp: React.FC<SignUpRouteProps> = (props: SignUpRouteProps) => {
           phone: phoneNumber,
           country_code: countryCode,
           otp_type: 'SIGNUP',
+          is_nri: isNri === 1,
         });
       } else if (response?.status_code == 400 && response?.data?.flow == 'LOGIN') {
         Toast.show({ type: 'failure', text1: response?.message });

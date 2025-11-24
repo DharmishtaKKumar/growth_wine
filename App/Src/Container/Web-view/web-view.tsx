@@ -14,7 +14,7 @@ import { WebView } from 'react-native-webview';
 import Toast from 'react-native-toast-message';
 
 import { Styles } from '../../../Theme';
-import { StatusModal } from '../../Component/Modal';
+import { StatusModal, SuccessModal } from '../../Component/Modal';
 import { StackNavigationProp } from '@react-navigation/stack';
 
 type RootStackParamList = {
@@ -42,6 +42,15 @@ const Webviews: React.FC<WebViewProps> = (props: WebViewProps) => {
   // const [failureMessage, setFailureMessage] = useState<string>('');
   const [esignStatusModal, setEsignStatusModal] = useState<boolean>(false);
   const failureMessageRef = useRef<string>('');
+  const [successModalStatus, setSuccessModalStatus] = useState<boolean>(false);
+
+  useEffect(() => {
+    if (props?.route?.params?.type === 'PAYMENT') {
+      setTimeout(() => {
+        setSuccessModalStatus(true);
+      }, 4000);
+    }
+  }, []);
 
   useEffect(() => {
     setType(props.route.params?.type);
@@ -55,6 +64,17 @@ const Webviews: React.FC<WebViewProps> = (props: WebViewProps) => {
     };
   }, [type]);
 
+  //Function to handle the success modal
+  const _handleSuccessModalClose = () => {
+    setSuccessModalStatus(false);
+  };
+
+  //Function to handle the primary button of success modal
+  const _handleSuccessPrimary = () => {
+    setSuccessModalStatus(false);
+    navigation.popToTop();
+  };
+
   function handleBackButtonClick() {
     if (type === 'ADHAR') {
       navigation.navigate('kyc-summary');
@@ -66,6 +86,10 @@ const Webviews: React.FC<WebViewProps> = (props: WebViewProps) => {
 
   // Async WebView URL handler
   const handleWebNavigation = async (navState: any) => {
+    if (props?.route?.params?.type === 'PAYMENT') {
+      return;
+    }
+
     try {
       console.log('navState ::', navState);
       const url = navState.url;
@@ -151,6 +175,17 @@ const Webviews: React.FC<WebViewProps> = (props: WebViewProps) => {
           visible={esignStatusModal}
           onProceed={handleStatusModalPress}
           onClose={() => setEsignStatusModal(false)}
+        />
+      )}
+
+      {successModalStatus && (
+        <SuccessModal
+          show={successModalStatus}
+          content={'Payment successful'}
+          message={'Payment is successfully done'}
+          label="Go back"
+          onClose={_handleSuccessModalClose}
+          onPress={_handleSuccessPrimary}
         />
       )}
     </SafeAreaView>

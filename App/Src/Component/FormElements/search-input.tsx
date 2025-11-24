@@ -107,7 +107,7 @@ const SearchInput: React.FC<SearchInputProp> = (props: SearchInputProp) => {
         {type == 3 && (
           <TouchableOpacity
             activeOpacity={0.8}
-            hitSlop={{ right: 20, left: 20, bottom: 20, top: 20 }}
+            hitSlop={{ right: 20, left: 0, bottom: 20, top: 20 }}
             style={[Styles.padding4, Styles.marginLeft8]}
             onPress={() => props.onSort()}
           >

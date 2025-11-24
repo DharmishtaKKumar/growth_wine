@@ -11,9 +11,9 @@ import { View, Animated, Text, Easing } from 'react-native';
 //manual imports
 import { Styles } from '../../../Theme';
 import { scaleWidth } from '../../../Helper/responsive';
-const TOTAL_BARS = 95;
-const BAR_WIDTH = 4;
-const BAR_SPACING = 2;
+const TOTAL_BARS = 80;
+const BAR_WIDTH = scaleWidth(4);
+const BAR_SPACING = scaleWidth(2);
 const ANIMATION_DURATION = 1500;
 // const { width } = Dimensions.get('window');
 const COLOR_GRADIENT = [
@@ -112,6 +112,7 @@ const AnimatedPyramidBarGraph: React.FC<AnimatedPyramidBarGraphProps> = ({ targe
               Styles.lineHeight56,
               Styles.colorWhite,
               Styles.marginRight18,
+              { marginLeft: -20 },
             ]}
           >
             {targetValue}

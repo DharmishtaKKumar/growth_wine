@@ -163,6 +163,7 @@ const UpdateAddress: React.FC<UpdateAddressRouteProps> = (props: UpdateAddressRo
       <Statusbar type={1} />
       <KeyboardAvoidingView
         style={[Styles.flexOne]}
+        keyboardVerticalOffset={-80}
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
       >
         <ScrollView

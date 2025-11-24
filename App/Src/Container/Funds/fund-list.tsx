@@ -5,7 +5,7 @@
  * Version : v1.1
  */
 import React, { useEffect, useState } from 'react';
-import { View, Text, TouchableOpacity, FlatList, ScrollView } from 'react-native';
+import { View, Text, TouchableOpacity, FlatList } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { useNavigation } from '@react-navigation/native';
@@ -254,11 +254,11 @@ const FundList: React.FC = () => {
           <ScreenLoader type={2} />
         </View>
       ) : ( */}
-      <ScrollView
+      <View
         keyboardShouldPersistTaps={'always'}
         bounces={false}
         overScrollMode="never"
-        style={[Styles.paddingHorizontal16, Styles.paddingTop16]}
+        style={[Styles.paddingHorizontal16, Styles.flexOne, Styles.paddingTop16]}
         showsVerticalScrollIndicator={false}
       >
         <CustomNavBar type={1} navigationEnabled={true} title="Explore Funds" />
@@ -303,14 +303,16 @@ const FundList: React.FC = () => {
                 </TouchableOpacity>
               </View>
             </TouchableOpacity> */}
-        <SearchInput
-          type={3}
-          editable={true}
-          autoFocus={false}
-          onSort={_handleSort}
-          onPressItem={_handleSearchScheme}
-        />
-        <View style={[Styles.marginVertical16, Styles.marginTop20]}>
+        <View style={Styles.Height48}>
+          <SearchInput
+            type={3}
+            editable={true}
+            autoFocus={false}
+            onSort={_handleSort}
+            onPressItem={_handleSearchScheme}
+          />
+        </View>
+        <View style={[Styles.marginVertical16, Styles.flexGrowOne, Styles.marginTop20]}>
           <Tabs type={1} data={TABS} selectedId={selectedTab} onSelect={_handleTabs} />
         </View>
 
@@ -338,55 +340,59 @@ const FundList: React.FC = () => {
             </Text>
           </TouchableOpacity>
         </View>
+
         {screenLoader == true ? (
           <View style={[Styles.flexOne, Styles.center]}>
             <ScreenLoader type={2} />
           </View>
         ) : (
-          <View style={[]}>
-            {fundList?.length > 0 ? (
-              <FlatList
-                data={fundList}
-                bounces={false}
-                overScrollMode="never"
-                keyboardShouldPersistTaps="always"
-                showsVerticalScrollIndicator={false}
-                keyExtractor={(item, index) => `key-${index}`}
-                contentContainerStyle={[Styles.marginVertical16]}
-                renderItem={({ item }) => {
-                  return (
-                    <View>
-                      <FundCard
-                        data={item}
-                        returns={returns}
-                        onPress={() => _handleViewDetail(item?.mf_id)}
-                      />
-                    </View>
-                  );
-                }}
-                onEndReached={() => {
-                  _handlePagination(pageNum + 1);
-                }}
-                ListFooterComponent={() => {
-                  return (
-                    <>
-                      {footerLoader == true && (
-                        <View style={[Styles.marginBottom24]}>
-                          <ScreenLoader type={2} />
-                        </View>
-                      )}
-                    </>
-                  );
-                }}
-              />
-            ) : (
+          <FlatList
+            data={fundList}
+            bounces={false}
+            overScrollMode="never"
+            keyboardShouldPersistTaps="always"
+            showsVerticalScrollIndicator={false}
+            keyExtractor={(item, index) => `key-${index}`}
+            style={Styles.flexGrowOne}
+            contentContainerStyle={[
+              Styles.marginVertical16,
+              Styles.flexGrowOne,
+              Styles.paddingBottom32,
+            ]}
+            ListEmptyComponent={
               <View style={[Styles.FullHeight]}>
                 <EmptyList title="No data found" />
               </View>
-            )}
-          </View>
+            }
+            renderItem={({ item }) => {
+              return (
+                <View>
+                  <FundCard
+                    data={item}
+                    returns={returns}
+                    onPress={() => _handleViewDetail(item?.mf_id)}
+                  />
+                </View>
+              );
+            }}
+            onEndReachedThreshold={0.8}
+            onEndReached={() => {
+              _handlePagination(pageNum + 1);
+            }}
+            ListFooterComponent={() => {
+              return (
+                <>
+                  {footerLoader == true && (
+                    <View style={[Styles.marginBottom24]}>
+                      <ScreenLoader type={2} />
+                    </View>
+                  )}
+                </>
+              );
+            }}
+          />
         )}
-      </ScrollView>
+      </View>
 
       <FundFilterModal
         show={filterModal}

@@ -17,7 +17,7 @@ import { PrimaryButton } from '../Button';
 type SetPaymentProp = {
   show: boolean;
   payment_data: any;
-  onPrimaryButtonHandle?: () => void;
+  onPrimaryButtonHandle?: (id: any) => void;
   onPress?: (id: any) => void;
   onClose?: () => void;
 };
@@ -42,7 +42,7 @@ const PaymentMethodModal: React.FC<SetPaymentProp> = (props: SetPaymentProp) => 
   };
 
   const _handlePrimary = () => {
-    props.onPrimaryButtonHandle?.();
+    props.onPrimaryButtonHandle?.(selectedPaymentId);
   };
 
   return (

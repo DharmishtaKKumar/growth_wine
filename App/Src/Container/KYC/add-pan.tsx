@@ -265,7 +265,7 @@ const AddPan: React.FC = () => {
                 maxLength={10}
                 autoCapitalize="characters"
                 autoFocus={false}
-                onChangeText={(val) => setPan(val)}
+                onChangeText={(val) => setPan(val?.toLocaleUpperCase())}
                 onBlur={() => _onBlurAnimation()}
                 onFocus={() => _onFocusAnimation('pan')}
                 autoCompleteType="none"

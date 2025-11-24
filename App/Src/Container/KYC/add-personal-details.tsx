@@ -494,8 +494,8 @@ const AddPersonalDetails: React.FC = () => {
       birth_country_id: birthCountryId,
       birth_country: birthCountry,
       is_indian_citizen: isIndianCitizen == 1 ? true : false,
-      citizenship_country_id: citizenship,
-      citizenship_country: citizenshipId,
+      citizenship_country_id: citizenshipId,
+      citizenship_country: citizenship,
       is_indian_tax_payer: isIndianTaxPayer == 2 ? true : false,
       tax_country_id: taxPayingCountryId,
       tax_paying_country: taxPayingCountry,
@@ -535,6 +535,7 @@ const AddPersonalDetails: React.FC = () => {
       <Statusbar type={1} />
       <KeyboardAvoidingView
         style={[Styles.flexOne]}
+        keyboardVerticalOffset={-80}
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
       >
         <View style={[Styles.paddingHorizontal16, Styles.paddingTop8]}>

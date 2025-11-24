@@ -99,12 +99,12 @@ const Login: React.FC<LoginRouteProps> = (props: LoginRouteProps) => {
 
   // Function - validation function
   const _validate = () => {
-    let phone_regex;
-    if (countryCode === '+91') {
-      phone_regex = /^[6-9]\d{9}$/;
-    } else {
-      phone_regex = /^[2-9]\d{9}$/;
-    }
+    // let phone_regex;
+    // if (countryCode === '+91') {
+    //   phone_regex = /^[6-9]\d{9}$/;
+    // } else {
+    //   phone_regex = /^[2-9]\d{9}$/;
+    // }
     if (!phoneNumber) {
       setPhoneError('Please enter a valid phone number');
       phoneRef.current?.focus();
@@ -113,11 +113,12 @@ const Login: React.FC<LoginRouteProps> = (props: LoginRouteProps) => {
       setPhoneError('Phone number must be 10 digits');
       phoneRef.current?.focus();
       return false;
-    } else if (!phone_regex.test(phoneNumber)) {
-      setPhoneError('Please enter a valid mobile number');
-      phoneRef.current?.focus();
-      return false;
     }
+    // else if (!phone_regex.test(phoneNumber)) {
+    //   setPhoneError('Please enter a valid mobile number');
+    //   phoneRef.current?.focus();
+    //   return false;
+    // }
     return true;
   };
 
