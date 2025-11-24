@@ -6,7 +6,7 @@
  */
 
 import React, { useEffect, useState } from 'react';
-import { View, ScrollView } from 'react-native';
+import { View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { useIsFocused, useNavigation } from '@react-navigation/native';
@@ -109,14 +109,15 @@ const BasketList: React.FC = () => {
     <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorDark]} edges={['top']}>
       <View style={[Styles.backgroundColorWhite, Styles.flexOne]}>
         <Statusbar type={1} />
-        <ScrollView
+        {/* <ScrollView
           style={[Styles.flexOne, Styles.padding16]}
           keyboardShouldPersistTaps={'always'}
           bounces={false}
           overScrollMode="never"
           showsVerticalScrollIndicator={false}
           contentContainerStyle={[Styles.flexGrowOne]}
-        >
+        > */}
+        <View style={[Styles.flexGrowOne, Styles.padding16]}>
           <CustomNavBar type={1} navigationEnabled={false} title="Invest in Vines" />
 
           {screenLoader == true ? (
@@ -179,7 +180,9 @@ const BasketList: React.FC = () => {
               )}
             </>
           )}
-        </ScrollView>
+        </View>
+
+        {/* </ScrollView> */}
       </View>
     </SafeAreaView>
   );

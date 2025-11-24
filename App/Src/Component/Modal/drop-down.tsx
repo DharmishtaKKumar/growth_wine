@@ -135,7 +135,7 @@ const DropDownModal: React.FC<DropDownProps> = (props: DropDownProps) => {
               </TouchableOpacity>
             </View>
             {props.searchInput && (
-              <View style={[Styles.marginTop8, Styles.paddingBottom32]}>
+              <View style={[Styles.marginTop8, Styles.marginBottom20, Styles.paddingBottom32]}>
                 <SearchInput
                   type={1}
                   editable={true}

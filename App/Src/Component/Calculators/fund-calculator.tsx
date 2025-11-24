@@ -6,6 +6,7 @@ import { AmountInput, Slider } from '../FormElements';
 import { TextInput } from 'react-native';
 import { _formatToRupees } from '../../../Helper/converter';
 import constants from '../../../Theme/constants';
+import Toast from 'react-native-toast-message';
 
 type CalculatorProps = {
   type: number;
@@ -50,6 +51,11 @@ const FundCalculator: React.FC<CalculatorProps> = (props: CalculatorProps) => {
   }, [selectedTab]);
 
   useEffect(() => {
+    Toast.hide();
+    _validation();
+  }, [tenure]);
+
+  useEffect(() => {
     setSipAmountError('');
   }, [sipAmount]);
 
@@ -91,6 +97,23 @@ const FundCalculator: React.FC<CalculatorProps> = (props: CalculatorProps) => {
     } else {
       setLumpsumAmount(Number(val));
       setInvestedAmount(Number(val));
+    }
+  };
+
+  // Function - validation
+  const _validation = () => {
+    if (tenure > props.maxYear) {
+      Toast.show({
+        type: 'failure',
+        text1: `Time period should not be greater than ${props.maxYear} years`,
+      });
+    } else if (tenure < props.minYear) {
+      Toast.show({
+        type: 'failure',
+        text1: `Time period should not be less than ${props.minYear} ${
+          props.minYear > 1 ? 'years' : 'year'
+        }`,
+      });
     }
   };
 

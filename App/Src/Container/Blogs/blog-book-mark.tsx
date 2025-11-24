@@ -7,7 +7,7 @@
  */
 
 import React, { useEffect, useState } from 'react';
-import { View, ScrollView, FlatList, TouchableOpacity } from 'react-native';
+import { View, FlatList, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { RouteProp, useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
@@ -124,13 +124,14 @@ const BlogBookMark: React.FC<BlogBookMarkRouteProps> = () => {
           <ScreenLoader type={2} />
         </View>
       ) : (
-        <ScrollView
-          keyboardShouldPersistTaps={'always'}
-          bounces={false}
-          style={[Styles.backgroundColorWhite, Styles.paddingHorizontal16]}
-          showsVerticalScrollIndicator={false}
-          overScrollMode="never"
-        >
+        // <ScrollView
+        //   keyboardShouldPersistTaps={'always'}
+        //   bounces={false}
+        //   style={[Styles.backgroundColorWhite, Styles.paddingHorizontal16]}
+        //   showsVerticalScrollIndicator={false}
+        //   overScrollMode="never"
+        // >
+        <View style={[Styles.backgroundColorWhite, Styles.paddingHorizontal16]}>
           {/* navigation bar */}
           <View style={[Styles.paddingTop12, Styles.paddingBottom4]}>
             <CustomNavBar navigationEnabled={true} type={1} title={'Bookmarks'} />
@@ -187,7 +188,8 @@ const BlogBookMark: React.FC<BlogBookMarkRouteProps> = () => {
               </View>
             )}
           </View>
-        </ScrollView>
+        </View>
+        // </ScrollView>
       )}
     </SafeAreaView>
   );

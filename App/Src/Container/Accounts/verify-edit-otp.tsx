@@ -55,7 +55,7 @@ const VerifyEditOtp: React.FC<VerifyEditOtpRouteProps> = (props: VerifyEditOtpRo
   const [otpError, setOtpError] = useState<string>('');
   const [invalidPin, setInvalidPin] = useState<boolean>(false);
   const [focusId, setFocusId] = useState<string>('');
-  const [second, setSecond] = useState<number>(30);
+  const [second, setSecond] = useState<number>(60);
   const [showSuccessModal, setShowSuccessModal] = useState<boolean>(false);
 
   useEffect(() => {
@@ -87,7 +87,7 @@ const VerifyEditOtp: React.FC<VerifyEditOtpRouteProps> = (props: VerifyEditOtpRo
 
   // Function - resend phone otp 1
   function _resendPhoneOtp() {
-    setSecond(30);
+    setSecond(60);
     setOtp('');
     setOtpError('');
   }

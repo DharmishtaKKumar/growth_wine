@@ -44,7 +44,7 @@ const VerifyOtpModal: React.FC<VerifyOTPModalProps> = (props: VerifyOTPModalProp
   const [apiLoading, setApiLoading] = useState<boolean>(false);
   const [focusId, setFocusId] = useState<string>('');
   // const [keyBoardOffsetHeight, setKeyboardOffsetHeight] = useState<number>(0);
-  const [second, setSecond] = useState<number>(30);
+  const [second, setSecond] = useState<number>(60);
 
   // Set email otp timer
   useEffect(() => {
@@ -134,7 +134,7 @@ const VerifyOtpModal: React.FC<VerifyOTPModalProps> = (props: VerifyOTPModalProp
 
   // Function - resend OTP
   function _resendPhoneOtp() {
-    setSecond(30);
+    setSecond(60);
     setOtp('');
     setOtpError('');
   }

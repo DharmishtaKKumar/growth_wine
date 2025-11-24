@@ -346,51 +346,53 @@ const FundList: React.FC = () => {
             <ScreenLoader type={2} />
           </View>
         ) : (
-          <FlatList
-            data={fundList}
-            bounces={false}
-            overScrollMode="never"
-            keyboardShouldPersistTaps="always"
-            showsVerticalScrollIndicator={false}
-            keyExtractor={(item, index) => `key-${index}`}
-            style={Styles.flexGrowOne}
-            contentContainerStyle={[
-              Styles.marginVertical16,
-              Styles.flexGrowOne,
-              Styles.paddingBottom32,
-            ]}
-            ListEmptyComponent={
-              <View style={[Styles.FullHeight]}>
-                <EmptyList title="No data found" />
-              </View>
-            }
-            renderItem={({ item }) => {
-              return (
-                <View>
-                  <FundCard
-                    data={item}
-                    returns={returns}
-                    onPress={() => _handleViewDetail(item?.mf_id)}
-                  />
+          <>
+            <FlatList
+              data={fundList}
+              bounces={false}
+              overScrollMode="never"
+              keyboardShouldPersistTaps="always"
+              showsVerticalScrollIndicator={false}
+              keyExtractor={(item, index) => `key-${index}`}
+              style={Styles.flexGrowOne}
+              contentContainerStyle={[
+                Styles.marginVertical16,
+                Styles.flexGrowOne,
+                Styles.paddingBottom32,
+              ]}
+              ListEmptyComponent={
+                <View style={[Styles.FullHeight]}>
+                  <EmptyList title="No data found" />
                 </View>
-              );
-            }}
-            onEndReachedThreshold={0.8}
-            onEndReached={() => {
-              _handlePagination(pageNum + 1);
-            }}
-            ListFooterComponent={() => {
-              return (
-                <>
-                  {footerLoader == true && (
-                    <View style={[Styles.marginBottom24]}>
-                      <ScreenLoader type={2} />
-                    </View>
-                  )}
-                </>
-              );
-            }}
-          />
+              }
+              renderItem={({ item }) => {
+                return (
+                  <View>
+                    <FundCard
+                      data={item}
+                      returns={returns}
+                      onPress={() => _handleViewDetail(item?.mf_id)}
+                    />
+                  </View>
+                );
+              }}
+              onEndReachedThreshold={0.8}
+              onEndReached={() => {
+                _handlePagination(pageNum + 1);
+              }}
+              ListFooterComponent={() => {
+                return (
+                  <>
+                    {footerLoader == true && (
+                      <View style={[Styles.marginBottom24]}>
+                        <ScreenLoader type={2} />
+                      </View>
+                    )}
+                  </>
+                );
+              }}
+            />
+          </>
         )}
       </View>
 
