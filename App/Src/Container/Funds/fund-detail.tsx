@@ -645,7 +645,7 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
     );
   };
 
-  console.log('============== b', data?.portfolio?.holdings);
+  // console.log('============== b', data?.portfolio?.holdings);
 
   return (
     <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorDark]} edges={['top']}>

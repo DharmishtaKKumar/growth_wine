@@ -42,10 +42,13 @@ const BasketList: React.FC = () => {
   const [endReached, setEndReached] = useState<boolean>(false);
 
   useEffect(() => {
-    setScreenLoader(true);
-    setPageNum(1);
-    setEndReached(false);
-    _getBasketList(1);
+    if (isFocused) {
+      setScreenLoader(true);
+      setPageNum(1);
+      setEndReached(false);
+      _getBasketList(1);
+      console.log('triggered api call !!!');
+    }
   }, [isFocused]);
 
   // Function - handle view basket

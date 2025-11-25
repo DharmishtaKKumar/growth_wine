@@ -300,6 +300,7 @@ function DrawerScreen() {
 function Tabs() {
   return (
     <Tab.Navigator
+      backBehavior="initialRoute"
       initialRouteName="home"
       screenOptions={{
         headerShadowVisible: true,

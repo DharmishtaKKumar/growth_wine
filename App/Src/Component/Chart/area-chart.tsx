@@ -92,6 +92,7 @@ const AreaChart: React.FC<AreaChartProps> = (props) => {
       props?.onChangeFilter(item);
     }
   };
+  // console.log('AREA_CHART____:', props?.data, props?.selectedId, {selectedId} );
 
   return (
     <View style={[]}>

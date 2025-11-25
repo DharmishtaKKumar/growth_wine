@@ -244,12 +244,14 @@ const Home: React.FC = () => {
   const [showKycModal, setShowKycModal] = useState<boolean>(false);
 
   useEffect(() => {
-    _getKYCStatus();
-    _getGeneralData();
-    _getOrderFilter();
-    _getHomeDetails();
-    _getBanners();
-    console.log(homeData);
+    if (isFocused == true) {
+      _getKYCStatus();
+      _getGeneralData();
+      _getOrderFilter();
+      _getHomeDetails();
+      _getBanners();
+      console.log('API_call triggered onFocus !!!', homeData);
+    }
   }, [isFocused]);
 
   // useEffect(() => {
@@ -276,7 +278,7 @@ const Home: React.FC = () => {
       selectedTabName === 'All'
         ? fundData
         : fundData.filter((fund: any) => fund.asset_class_name === selectedTabName);
-    console.log('filteredFunds', JSON.stringify(filteredFunds));
+    // console.log('filteredFunds', JSON.stringify(filteredFunds));
     setFilteredFundData(filteredFunds);
   }
 
@@ -304,7 +306,7 @@ const Home: React.FC = () => {
 
   // Function - handle fund detail
   const _handleFundDetail = (id: number) => {
-    console.log('id is::', id);
+    // console.log('id is::', id);
     navigation.navigate('fund-detail', { id: id });
   };
 
@@ -316,7 +318,7 @@ const Home: React.FC = () => {
   // Function - handle navigation
   async function _handleNavigation(item: any) {
     const navigation_goal = await _handleGoalNavigation(item.short_name);
-    console.log('short name is::::', navigation_goal);
+    // console.log('short name is::::', navigation_goal);
     if (item.short_name === 'Custom') {
       setGoalId(item.investment_type_id);
       setShowCustomModal(true);
@@ -414,7 +416,7 @@ const Home: React.FC = () => {
       const response = await Service(get, api, params, token);
       console.log(api, 'response ::=>', JSON.stringify(response));
       if (response.status_code == 200) {
-        console.log(api, '=>', JSON.stringify(response));
+        // console.log(api, '=>', JSON.stringify(response));
       }
     } catch (err) {
       console.log('Something went wrong while fetching data. ', err);

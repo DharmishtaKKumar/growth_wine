@@ -176,7 +176,7 @@ const Wedding: React.FC<WeddingRouteProps> = (props: WeddingRouteProps) => {
     try {
       const params = { investment_type_id: investment_type_id, is_invested: false };
       const response = await _getGoalDetail(params);
-      console.log('response ::=>', JSON.stringify(response), params);
+      // console.log('response ::=>', JSON.stringify(response), params);
       if (response?.status_code == 200) {
         setGoalDetail(response?.data);
         const meta_data = response?.data?.admin_configured?.meta_data;

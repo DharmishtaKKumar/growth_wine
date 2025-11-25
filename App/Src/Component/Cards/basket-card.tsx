@@ -88,6 +88,7 @@ const BasketCard: React.FC<BasketCardProps> = (props: BasketCardProps) => {
           Styles.borderRadius16,
           Styles.borderWidth1,
           props.isStack && Styles.Width306,
+          Styles.Height168,
         ]}
       >
         {props.showTag == true && (

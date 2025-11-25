@@ -34,7 +34,7 @@ const BasketChip: React.FC<BasketChipProps> = (props: BasketChipProps) => {
   return (
     <View style={[Styles.row]}>
       {data.map((item, index) => {
-        console.log('item ::', item);
+        // console.log('item ::', item);
 
         return (
           <View key={item.id ?? index}>

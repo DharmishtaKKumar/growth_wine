@@ -26,7 +26,7 @@ export async function _getGoalDetail(data: GoalDetailParams): Promise<ApiRespons
     const response: ApiResponse = await Service(get, api, params, token);
 
     if (response.status_code === 200) {
-      console.log(api, '::=>', JSON.stringify(response), JSON.stringify(params));
+      // console.log(api, '::=>', JSON.stringify(response), JSON.stringify(params));
     }
 
     return response;
@@ -47,7 +47,7 @@ export async function _getKYCStatus(): Promise<ApiResponse> {
     const response: ApiResponse = await Service(get, api, params, token);
     if (response.status_code === 200) {
       Store.dispatch({ type: 'SIGNUP_PROGRESS', data: response.data });
-      console.log('SIGNUP_PROGRESS ::=>', JSON.stringify(response));
+      // console.log('SIGNUP_PROGRESS ::=>', JSON.stringify(response));
     }
     return response;
   } catch (err) {
@@ -89,7 +89,7 @@ export async function _getGeneralData(): Promise<ApiResponse> {
     const response: ApiResponse = await Service(get, api, params, token);
     if (response.status_code === 200) {
       Store.dispatch({ type: 'GENERAL_DATA', data: response?.data });
-      console.log('GENERAL_DATA ::=>', JSON.stringify(response));
+      // console.log('GENERAL_DATA ::=>', JSON.stringify(response));
     }
     return response;
   } catch (err) {
