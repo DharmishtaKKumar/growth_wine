@@ -893,7 +893,7 @@ const AddAddress: React.FC = () => {
           data={GENERAL_DATA?.country_data}
           type={1}
           selectedId={countryId}
-          searchInput={false}
+          searchInput={true}
           loader={false}
           onSelection={(item: any) => _handleSelectItem(item, 1)}
           onClose={() => _handleClose(1)}
@@ -941,7 +941,7 @@ const AddAddress: React.FC = () => {
           data={GENERAL_DATA?.country_data}
           type={1}
           selectedId={corressCountryId}
-          searchInput={false}
+          searchInput={true}
           loader={false}
           onSelection={(item: any) => _handleSelectItem(item, 4)}
           onClose={() => _handleClose(4)}

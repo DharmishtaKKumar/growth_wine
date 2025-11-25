@@ -826,7 +826,7 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
           <View style={[Styles.paddingTop8, Styles.row, Styles.alignItemsCenter]}>
             <Image
               source={{ uri: selectedBasket?.image }}
-              style={[Styles.Height40, Styles.Width40]}
+              style={[Styles.Height40, Styles.Width40, Styles.marginRight4]}
             />
             <Text
               style={[

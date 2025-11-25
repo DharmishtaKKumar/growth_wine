@@ -311,8 +311,16 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
                   ]}
                 >
                   ₹{_formatToRupees(data?.nav)}{' '}
-                  <Text style={[Styles.colorGreen]}>
-                    {data?.nav_percentage >= 0 ? '+' : '-'}
+                  <Text
+                    style={[
+                      data?.nav_percentage > 0
+                        ? Styles.colorGreen
+                        : data?.nav_percentage < 0
+                        ? Styles.colorErrorRed
+                        : Styles.colorBlack,
+                    ]}
+                  >
+                    {data?.nav_percentage > 0 ? '+' : data?.nav_percentage < 0 ? '-' : ''}
                     {data?.nav_percentage}%
                   </Text>{' '}
                   <Text style={[Styles.poppinsRegular]}>(1 day)</Text>
@@ -680,23 +688,23 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
                 <Icon name="back-arrow" size={scaleWidth(20)} color={COLORS.WHITE} />
               </TouchableOpacity>
               <View style={[Styles.paddingHorizontal16, Styles.paddingBottom20]}>
-                <View style={[Styles.marginVertical12, Styles.rowCenter]}>
+                <View style={[Styles.marginVertical12, Styles.rowCenter, Styles.flexOne]}>
                   <View
                     style={[
-                      Styles.Height40,
-                      Styles.Width40,
+                      Styles.HeightWidth40,
                       Styles.backgroundColorWhite,
+                      Styles.center,
                       Styles.marginRight8,
                       Styles.borderRadius8,
                     ]}
                   >
                     <Image
                       source={{ uri: data?.image }}
-                      style={[Styles.HeightWidth44, Styles.resizeModeContain, Styles.borderRadius8]}
+                      style={[Styles.HeightWidth40, Styles.resizeModeContain, Styles.borderRadius8]}
                     />
                   </View>
 
-                  <View>
+                  <View style={[Styles.flexOne]}>
                     <Text
                       style={[
                         Styles.poppinsSemiBold,
@@ -868,7 +876,34 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
                 <ScrollView overScrollMode="never">
                   <Tabs type={3} data={TAB_DATA} selectedId={selectedTab} onSelect={_handleTab} />
                   {selectedTab == 1 ? (
-                    <View style={[Styles.alignItemsCenter, Styles.paddingVertical16]}>
+                    <View style={[Styles.padding16]}>
+                      {chartData?.datasets?.length > 0 && (
+                        <View style={[Styles.marginBottom24, Styles.alignSelfFlexStart]}>
+                          <View style={[Styles.rowCenter, Styles.marginBottom8]}>
+                            <View
+                              style={[
+                                Styles.HeightWidth7,
+                                Styles.borderRadius8,
+                                Styles.backgroundColorLavender,
+                                Styles.marginRight8,
+                              ]}
+                            />
+                            <Text
+                              style={[
+                                Styles.poppinsRegular,
+                                Styles.fontSize12,
+                                Styles.lineHeight16,
+                                Styles.colorBlack,
+                              ]}
+                            >
+                              Fund returns{' '}
+                              <Text style={[Styles.colorSuccessGreen, Styles.poppinsSemiBold]}>
+                                20.8% p a
+                              </Text>
+                            </Text>
+                          </View>
+                        </View>
+                      )}
                       <AreaChart
                         data={data?.fund_perf_filters}
                         chartData={chartData}

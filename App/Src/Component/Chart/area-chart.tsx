@@ -34,8 +34,9 @@ const AreaChart: React.FC<AreaChartProps> = (props) => {
   // Parse chartData dynamically
   useEffect(() => {
     let data: number[] = [];
-    if (props?.chartData?.dataset) {
-      data = props?.chartData.dataset;
+
+    if (props?.chartData?.values) {
+      data = props?.chartData.values;
     } else if (props?.chartData?.datasets) {
       data = props?.chartData.datasets;
     }
@@ -87,8 +88,9 @@ const AreaChart: React.FC<AreaChartProps> = (props) => {
 
   // Function - handle tenure
   const _handleTenure = (item: any) => {
-    if (item.filter_type !== selectedId) {
-      setSelectedId(item.filter_type);
+    const id = item?.filter_type ? item?.filter_type : item?.value;
+    if (id !== selectedId) {
+      setSelectedId(id);
       props?.onChangeFilter(item);
     }
   };
@@ -97,7 +99,7 @@ const AreaChart: React.FC<AreaChartProps> = (props) => {
   return (
     <View style={[]}>
       {/* Header */}
-      <View style={[Styles.marginBottom24, Styles.alignSelfFlexStart]}>
+      {/* <View style={[Styles.marginBottom24, Styles.alignSelfFlexStart]}>
         <View style={[Styles.rowCenter, Styles.marginBottom8]}>
           <View
             style={[
@@ -121,7 +123,7 @@ const AreaChart: React.FC<AreaChartProps> = (props) => {
             </Text>
           </Text>
         </View>
-      </View>
+      </View> */}
 
       {/* Chart Section */}
       {props?.apiLoading ? (
@@ -280,34 +282,37 @@ const AreaChart: React.FC<AreaChartProps> = (props) => {
 
       {/* Period Selector */}
       <View style={[Styles.rowSpaceCenter, Styles.marginTop8]}>
-        {props?.data?.map((item: any) => (
-          <TouchableOpacity
-            activeOpacity={0.8}
-            key={item?.filter_type}
-            onPress={() => _handleTenure(item)}
-            style={[
-              selectedId !== item?.filter_type && Styles.borderWidth1,
-              selectedId !== item?.filter_type && Styles.borderColorLightPurple,
-              Styles.Height24,
-              Styles.flexOne,
-              Styles.marginRight8,
-              Styles.center,
-              Styles.borderRadius4,
-              selectedId === item?.filter_type && Styles.backgroundColorMacaroni,
-            ]}
-          >
-            <Text
+        {props?.data?.map((item: any) => {
+          const id = item?.filter_type ? item?.filter_type : item?.value;
+          return (
+            <TouchableOpacity
+              activeOpacity={0.8}
+              key={id}
+              onPress={() => _handleTenure(item)}
               style={[
-                Styles.poppinsSemiBold,
-                Styles.fontSize10,
-                Styles.lineHeight16,
-                Styles.colorPureBlack,
+                selectedId !== id && Styles.borderWidth1,
+                selectedId !== id && Styles.borderColorLightPurple,
+                Styles.Height24,
+                Styles.flexOne,
+                Styles.marginRight8,
+                Styles.center,
+                Styles.borderRadius4,
+                selectedId === id && Styles.backgroundColorMacaroni,
               ]}
             >
-              {item?.period}
-            </Text>
-          </TouchableOpacity>
-        ))}
+              <Text
+                style={[
+                  Styles.poppinsSemiBold,
+                  Styles.fontSize10,
+                  Styles.lineHeight16,
+                  Styles.colorPureBlack,
+                ]}
+              >
+                {item?.period ? item?.period : item?.label}
+              </Text>
+            </TouchableOpacity>
+          );
+        })}
       </View>
     </View>
   );

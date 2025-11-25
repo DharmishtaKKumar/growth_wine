@@ -897,7 +897,9 @@ const EditNomineeCard: React.FC<NomineeCardProps> = (props: NomineeCardProps) =>
                   id={'guardian-id-number'}
                   type={2}
                   label={`Enter ID number (${
-                    guardianIdProof != null ? guardianIdProof : ' Aadhaar, PAN etc'
+                    guardianIdProof === 'Aadhaar'
+                      ? 'last 4 digits of Aadhaar'
+                      : guardianIdProof || 'Aadhaar, PAN etc'
                   })`}
                   value={guardianIdentityNumber}
                   inputRef={guardianIdentityNumberRef}
@@ -991,7 +993,9 @@ const EditNomineeCard: React.FC<NomineeCardProps> = (props: NomineeCardProps) =>
                   id={'nominee-id-number'}
                   type={2}
                   label={`Enter ID number (${
-                    nomineeDocument != null ? nomineeDocument : 'Aadhaar, PAN etc'
+                    nomineeDocument === 'Aadhaar'
+                      ? 'last 4 digits of Aadhaar'
+                      : nomineeDocument || 'Aadhaar, PAN etc'
                   })`}
                   value={nomineeIdentityNumber}
                   inputRef={nomineeIdentityNumberRef}
@@ -1441,7 +1445,7 @@ const EditNomineeCard: React.FC<NomineeCardProps> = (props: NomineeCardProps) =>
           data={props.countries}
           type={1}
           selectedId={nomineeCountryId}
-          searchInput={false}
+          searchInput={true}
           loader={false}
           onSelection={(item: any) => _handleSelectItem(item, 3)}
           onClose={() => _handleClose(3)}
@@ -1520,7 +1524,7 @@ const EditNomineeCard: React.FC<NomineeCardProps> = (props: NomineeCardProps) =>
           data={props?.countries}
           type={1}
           selectedId={nomineeCountryId}
-          searchInput={false}
+          searchInput={true}
           loader={false}
           onSelection={(item: any) => _handleSelectItem(item, 8)}
           onClose={() => _handleClose(8)}

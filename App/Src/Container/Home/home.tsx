@@ -250,7 +250,7 @@ const Home: React.FC = () => {
       _getOrderFilter();
       _getHomeDetails();
       _getBanners();
-      console.log('API_call triggered onFocus !!!', homeData);
+      console.log('API_call triggered onFocus !!!', JSON.stringify(homeData));
     }
   }, [isFocused]);
 
@@ -380,14 +380,15 @@ const Home: React.FC = () => {
     };
     try {
       const response = await Service(get, api, params, token);
-      //console.log(api, 'response ::=>', JSON.stringify(response));
+      console.log(api, 'response ::=>', JSON.stringify(response));
       if (response.status_code == 200) {
         console.log(basketData);
         setHomeData(response?.data);
         setDashboardData(response?.data?.portfolio_data);
         if (
           response?.data.customer_data?.kyc_status == 'ACCOUNT_CREATED' ||
-          response?.data.customer_data?.kyc_status == 'INVESTED'
+          response?.data.customer_data?.kyc_status == 'INVESTED' ||
+          response?.data.customer_data?.kyc_status == 'YET_TO_START'
         ) {
           setInvestedUser(true);
         } else {

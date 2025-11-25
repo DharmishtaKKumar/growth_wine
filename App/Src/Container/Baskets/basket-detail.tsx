@@ -67,107 +67,6 @@ const TAB_DATA = [
   },
 ];
 
-const ChartData = {
-  labels: [
-    '19 Aug 16',
-    '20 Feb 22',
-    '19 Aug 23',
-    '19 Aug 24',
-    '19 Aug 25',
-    '19 Aug 25',
-    '20 Aug 25',
-    '25 Aug 25',
-    '26 Aug 25',
-    '27 Aug 25',
-    '28 Aug 25',
-    '29 Aug 25',
-    '01 Sep 25',
-    '02 Sep 25',
-    '03 Sep 25',
-    '04 Sep 25',
-    '05 Sep 25',
-    '06 Sep 25',
-    '07 Sep 25',
-    '09 Sep 25',
-    '20 Oct 25',
-  ],
-  datasets: [
-    31.28, 31.99, 31.34, 30.19, 31.34, 31.19, 31.2, 30.95, 31.35, 31.19, 31.24, 30.9, 31.04, 30.98,
-    31.07, 33.02, 32.19, 32.2, 31.35, 31.19, 31.2,
-  ],
-};
-
-const Filters = [
-  {
-    period: '1Y',
-    filter_type: 4,
-  },
-  {
-    period: '3Y',
-    filter_type: 5,
-  },
-  {
-    period: '5Y',
-    filter_type: 6,
-  },
-];
-// const BASKET_COMPOSITION = [
-//   {
-//     id: 1,
-//     label: 'Equity',
-//     value: 63.5,
-//     color: '#7940E7',
-//     funds: [
-//       {
-//         id: 1,
-//         image: Images.fund_2,
-//         name: 'Parag Parikh Flexi Cap Fund Direct Growth',
-//         amount: '₹2,500',
-//       },
-//       {
-//         id: 2,
-//         image: Images.fund_1,
-//         name: 'Zerodha Nifty 1D Rate Liquid ETF',
-//         amount: '₹1,200',
-//       },
-//     ],
-//   },
-//   {
-//     id: 2,
-//     label: 'Debt',
-//     value: 24.5,
-//     color: '#4A3AFF',
-//     funds: [
-//       {
-//         id: 1,
-//         image: Images.fund_1,
-//         name: 'Zerodha Nifty 1D Rate Liquid ETF',
-//         amount: '₹1,200',
-//       },
-//       {
-//         id: 2,
-//         image: Images.fund_2,
-//         name: 'UTI Nifty200 Momentum 30 Index Fund Direct Growth',
-//         amount: '₹2,500',
-//       },
-//     ],
-//   },
-//   {
-//     id: 3,
-//     label: 'Others',
-//     value: 12.3,
-//     color: '#B89CFA',
-//     funds: [
-//       {
-//         id: 1,
-//         image: Images.fund_1,
-//         name: 'Zerodha Nifty 1D Rate Liquid ETF',
-//         amount: '₹1,200',
-//       },
-//     ],
-//   },
-// ];
-
 const BasketDetail: React.FC<BasketDetailRouteProps> = (props: BasketDetailRouteProps) => {
   // useNavigation
   const navigation = useNavigation<NavigationType>();
@@ -182,11 +81,21 @@ const BasketDetail: React.FC<BasketDetailRouteProps> = (props: BasketDetailRoute
   const [selectedTab, setSelectedTab] = useState<number>(1);
   const [activeSections, setActiveSections] = useState<any>([]);
   const [screenLoader, setScreenLoader] = useState<boolean>(true);
+  const [chartData, setChartData] = useState<any>({});
+  const [chartFilterId, setChartFilterId] = useState<number>(-1);
+  const [apiLoading, setApiLoading] = useState<boolean>(false);
+  const [filterData, setFilterData] = useState<any>([]);
 
   useEffect(() => {
     setBasketId(props.route.params?.basketId);
     _getBasketDetails();
   }, [props.route.params?.basketId]);
+
+  useEffect(() => {
+    if (chartFilterId != -1) {
+      _getBasketPerformance();
+    }
+  }, [chartFilterId]);
 
   // Function - handle tab
   const _handleTab = (id: number) => {
@@ -231,7 +140,17 @@ const BasketDetail: React.FC<BasketDetailRouteProps> = (props: BasketDetailRoute
       const response = await Service(get, api, params, token);
       console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
       if (response.status_code == 200) {
+        const basket_data = response?.data;
+        const selected_filter_index = basket_data?.graph_filters?.findIndex(
+          (filter: any) => filter.period == '1Y',
+        );
+        if (selected_filter_index == -1) {
+          setChartFilterId(basket_data.graph_filters[0]?.value); // initiate performance
+        } else {
+          setChartFilterId(basket_data.graph_filters[selected_filter_index]?.value); // initiate performance
+        }
         setBasketComposition(response?.data?.basket_composition);
+        setFilterData(response?.data?.graph_filters);
         if (response?.data?.is_configured == true) {
           setData(response?.data?.user_configured);
         } else {
@@ -244,6 +163,31 @@ const BasketDetail: React.FC<BasketDetailRouteProps> = (props: BasketDetailRoute
     } catch (err) {
       console.log('Something went wrong while fetching data', err);
       setScreenLoader(false);
+    }
+  }
+
+  // API Function - get basket performance
+  async function _getBasketPerformance() {
+    setApiLoading(true);
+    const get = false;
+    const api = 'basket/basket-performance-graph';
+    const token = null;
+    const params = {
+      basket_id: basketId,
+      filter_type: chartFilterId,
+    };
+    try {
+      const response = await Service(get, api, params, token);
+      console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
+      if (response.status_code == 200) {
+        setChartData(response.data);
+      } else {
+        setChartData({});
+      }
+      setApiLoading(false);
+    } catch (err) {
+      console.log('Something went wrong!', err);
+      setApiLoading(false);
     }
   }
 
@@ -421,30 +365,52 @@ const BasketDetail: React.FC<BasketDetailRouteProps> = (props: BasketDetailRoute
                         Styles.marginBottom32,
                       ]}
                     >
-                      {/* <AreaChart //data={require('../../../Assets/chart.json').datasets}
-                        chartData={require('../../../Assets/chart.json')}
-                        labels={require('../../../Assets/chart.json').labels}
-                        apiLoading={false}
-                        type={2}
-                        showNav={false}
-                        yAxisValues={[]}
-                        selectedId={1}
-                        onChangeFilter={(item) => null} /> */}
-                      {/* <ActivityIndicator size={'small'} color={COLORS.PRIMARY_COLOR} /> */}
                       <FundCalculator
                         type={2}
                         minYear={data?.meta_data?.tenure?.min}
                         maxYear={data?.meta_data?.tenure?.max}
                         defaultYear={data?.meta_data?.tenure?.default}
                       />
+                      <View
+                        style={[
+                          Styles.marginBottom24,
+                          Styles.alignSelfFlexStart,
+                          Styles.paddingHorizontal16,
+                        ]}
+                      >
+                        <View style={[Styles.rowCenter, Styles.marginBottom8]}>
+                          <View
+                            style={[
+                              Styles.HeightWidth7,
+                              Styles.borderRadius8,
+                              Styles.backgroundColorLavender,
+                              Styles.marginRight8,
+                            ]}
+                          />
+                          <Text
+                            style={[
+                              Styles.poppinsRegular,
+                              Styles.fontSize12,
+                              Styles.lineHeight16,
+                              Styles.colorBlack,
+                            ]}
+                          >
+                            Growthvine portfolio{' '}
+                            <Text style={[Styles.colorSuccessGreen, Styles.poppinsSemiBold]}>
+                              <Text style={[Styles.interMedium]}>₹</Text>
+                              {_formatToRupees(chartData?.basket_amount)}
+                            </Text>
+                          </Text>
+                        </View>
+                      </View>
                       <AreaChart
-                        data={Filters}
-                        chartData={ChartData}
-                        labels={ChartData?.labels}
-                        apiLoading={false}
-                        yAxisValues={ChartData?.datasets}
-                        selectedId={1}
-                        onChangeFilter={() => null}
+                        data={filterData}
+                        chartData={chartData}
+                        labels={chartData?.labels}
+                        apiLoading={apiLoading}
+                        yAxisValues={chartData?.values}
+                        selectedId={chartFilterId}
+                        onChangeFilter={(item) => setChartFilterId(item.value)}
                       />
                     </View>
                   ) : selectedTab == 2 ? (

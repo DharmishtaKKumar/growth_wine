@@ -14,6 +14,7 @@ import {
   Keyboard,
   TextInput,
   FlatList,
+  ScrollView,
 } from 'react-native';
 
 // manual import
@@ -274,7 +275,7 @@ const EditAllocationModal: React.FC<EditAllocationModalProps> = (
                 </View>
               </View>
             ) : (
-              <View>
+              <ScrollView overScrollMode="never">
                 <Text
                   style={[
                     Styles.poppinsSemiBold,
@@ -339,7 +340,7 @@ const EditAllocationModal: React.FC<EditAllocationModalProps> = (
                     />
                   </View>
                 </View>
-              </View>
+              </ScrollView>
             )}
           </KeyboardAvoidingView>
         </View>

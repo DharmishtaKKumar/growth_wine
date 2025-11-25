@@ -98,9 +98,9 @@ const FundList: React.FC = () => {
     const selectedTabObj = TABS.find((tab) => tab.id === id);
     if (selectedTabObj) {
       if (selectedTabObj.name === 'All') {
-        _getFundList(pageNum);
+        _getFundList(pageNum, {}); // pass pageNum first
       } else {
-        _getFundList({ sub_category: selectedTabObj.name });
+        _getFundList(pageNum, { sub_category: selectedTabObj.name });
       }
     }
   };
