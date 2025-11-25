@@ -948,7 +948,7 @@ const AddPersonalDetails: React.FC = () => {
             data={GENERAL_DATA?.country_data}
             type={1}
             selectedId={citizenshipId}
-            searchInput={false}
+            searchInput={true}
             loader={false}
             onSelection={(item) => _handleSelectItem(item, 1)}
             onClose={() => _handleClose(1)}
@@ -964,7 +964,7 @@ const AddPersonalDetails: React.FC = () => {
             data={GENERAL_DATA?.country_data}
             type={1}
             selectedId={birthCountryId}
-            searchInput={false}
+            searchInput={true}
             loader={false}
             onSelection={(item) => _handleSelectItem(item, 3)}
             onClose={() => _handleClose(3)}
@@ -980,7 +980,7 @@ const AddPersonalDetails: React.FC = () => {
             data={GENERAL_DATA?.country_data}
             type={1}
             selectedId={taxPayingCountryId}
-            searchInput={false}
+            searchInput={true}
             loader={false}
             onSelection={(item) => _handleSelectItem(item, 4)}
             onClose={() => _handleClose(4)}
