@@ -130,7 +130,7 @@ const AreaChart: React.FC<AreaChartProps> = (props) => {
         <View
           style={[
             // Styles.flexOne,
-            Styles.Height229,
+            Styles.Height230,
             Styles.Width329,
             Styles.center,
             Styles.paddingHorizontal16,
@@ -139,11 +139,11 @@ const AreaChart: React.FC<AreaChartProps> = (props) => {
           <ActivityIndicator color={COLORS.PRIMARY} size="small" />
         </View>
       ) : chartData.length === 0 ? (
-        <View style={[Styles.Height229, Styles.Width329, Styles.center]}>
+        <View style={[Styles.Height230, Styles.Width329, Styles.center]}>
           <Text style={[Styles.colorTextGrey, Styles.fontSize12]}>No data available</Text>
         </View>
       ) : (
-        <>
+        <View style={[Styles.Height230]}>
           <View
             style={[
               {
@@ -277,11 +277,11 @@ const AreaChart: React.FC<AreaChartProps> = (props) => {
                 );
               })}
           </View>
-        </>
+        </View>
       )}
 
       {/* Period Selector */}
-      <View style={[Styles.rowSpaceCenter, Styles.marginTop8]}>
+      <View style={[Styles.rowSpaceCenter, Styles.marginTop16]}>
         {props?.data?.map((item: any) => {
           const id = item?.filter_type ? item?.filter_type : item?.value;
           return (

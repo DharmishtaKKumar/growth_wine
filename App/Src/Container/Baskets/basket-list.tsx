@@ -112,15 +112,8 @@ const BasketList: React.FC = () => {
     <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorDark]} edges={['top']}>
       <View style={[Styles.backgroundColorWhite, Styles.flexOne]}>
         <Statusbar type={1} />
-        {/* <ScrollView
-          style={[Styles.flexOne, Styles.padding16]}
-          keyboardShouldPersistTaps={'always'}
-          bounces={false}
-          overScrollMode="never"
-          showsVerticalScrollIndicator={false}
-          contentContainerStyle={[Styles.flexGrowOne]}
-        > */}
-        <View style={[Styles.flexGrowOne, Styles.padding16]}>
+
+        <View style={[Styles.flexGrowOne, Styles.padding16, Styles.paddingBottom50]}>
           <CustomNavBar type={1} navigationEnabled={false} title="Invest in Vines" />
 
           {screenLoader == true ? (
@@ -184,8 +177,6 @@ const BasketList: React.FC = () => {
             </>
           )}
         </View>
-
-        {/* </ScrollView> */}
       </View>
     </SafeAreaView>
   );

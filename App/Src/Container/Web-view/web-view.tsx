@@ -92,10 +92,10 @@ const Webviews: React.FC<WebViewProps> = (props: WebViewProps) => {
 
     try {
       console.log('navState ::', navState);
-      const url = navState.url;
+      let url = navState.url;
       const additional_param_status = url.search('&');
-      const url_status = '';
-      const url_type = '';
+      let url_status = '';
+      let url_type = '';
 
       url = url.split('?');
 

@@ -20,6 +20,7 @@ import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
 import { Statusbar } from '../../Component/Statusbar';
 import { Service } from '../../../Service';
+import { ScreenLoader } from '../../Component/Others';
 
 // const FUNDS = [
 //   {
@@ -158,6 +159,7 @@ const OrderDetail: React.FC<OrderDetailRouteProps> = (props: OrderDetailRoutePro
   const [showDetails, setShowDetails] = useState<boolean>(false);
   const [fundId, setFundId] = useState<number | null>(null);
   const [fundList, setFundList] = useState<any>([]);
+  const [screenLoader, setScreenLoader] = useState<boolean>(true);
 
   useEffect(() => {
     setOrderId(props.route.params?.id);
@@ -258,7 +260,7 @@ const OrderDetail: React.FC<OrderDetailRouteProps> = (props: OrderDetailRoutePro
                 Styles.fontSize12,
                 Styles.lineHeight16,
                 Styles.poppinsSemiBold,
-                props.data == 'Success'
+                props.data == 'Successful' || props.data == 'Success'
                   ? Styles.colorSuccessGreen
                   : props.data == 'Failed'
                   ? Styles.colorErrorRed
@@ -290,117 +292,132 @@ const OrderDetail: React.FC<OrderDetailRouteProps> = (props: OrderDetailRoutePro
         setOrderDetail(response?.data?.summary);
         setFundList(response?.data?.funds);
       }
+      setScreenLoader(false);
     } catch (err) {
       console.log('Something went wrong while fetching data.', err);
+      setScreenLoader(false);
     }
   }
   return (
     <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]} edges={['top']}>
       <Statusbar type={1} />
-      <ScrollView
-        keyboardShouldPersistTaps={'always'}
-        bounces={false}
-        overScrollMode="never"
-        showsVerticalScrollIndicator={false}
-        contentContainerStyle={[Styles.flexGrowOne, Styles.padding16]}
-      >
+      <View style={[Styles.paddingLeft16, Styles.paddingTop16]}>
         <CustomNavBar type={1} navigationEnabled={true} title={'Orders'} />
-        <View style={[Styles.marginTop8, Styles.marginBottom24, Styles.rowCenter]}>
-          <Image
-            source={{ uri: orderDetail?.icon }}
-            style={[
-              Styles.resizeModeContain,
-              Styles.Height32,
-              Styles.Width32,
-              Styles.marginRight8,
-              Styles.borderRadius8,
-              Styles.cardShadow,
-            ]}
-          />
+      </View>
+      {screenLoader == true ? (
+        <View style={[Styles.flexOne, Styles.center]}>
+          <ScreenLoader type={2} />
+        </View>
+      ) : (
+        <ScrollView
+          keyboardShouldPersistTaps={'always'}
+          bounces={false}
+          overScrollMode="never"
+          showsVerticalScrollIndicator={false}
+          contentContainerStyle={[Styles.flexGrowOne, Styles.paddingHorizontal16]}
+        >
+          <View style={[Styles.marginTop8, Styles.marginBottom24, Styles.rowCenter]}>
+            <View
+              style={[
+                Styles.cardShadow,
+                Styles.backgroundColorWhite,
+                Styles.center,
+                Styles.Height32,
+                Styles.Width32,
+                Styles.marginRight8,
+                Styles.borderRadius8,
+              ]}
+            >
+              <Image
+                source={{ uri: orderDetail?.icon }}
+                style={[Styles.resizeModeContain, Styles.Height32, Styles.Width32]}
+              />
+            </View>
 
-          <Text
-            style={[
-              Styles.poppinsMedium,
-              Styles.fontSize14,
-              Styles.lineHeight18,
-              Styles.colorBlack,
-              Styles.marginRight8,
-            ]}
-          >
-            {orderDetail?.name}
-          </Text>
-          <View
-            style={[
-              Styles.backgroundColorLavender,
-              Styles.paddingHorizontal4,
-              Styles.borderRadius4,
-            ]}
-          >
+            <Text
+              style={[
+                Styles.poppinsMedium,
+                Styles.fontSize14,
+                Styles.lineHeight18,
+                Styles.colorBlack,
+                Styles.marginRight8,
+              ]}
+            >
+              {orderDetail?.name}
+            </Text>
+            <View
+              style={[
+                Styles.backgroundColorLavender,
+                Styles.paddingHorizontal4,
+                Styles.borderRadius4,
+              ]}
+            >
+              <Text
+                style={[
+                  Styles.poppinsSemiBold,
+                  Styles.fontSize10,
+                  Styles.lineHeight16,
+                  Styles.colorWhite,
+                ]}
+              >
+                {orderDetail?.type}
+              </Text>
+            </View>
+          </View>
+          <View style={[Styles.row, Styles.spaceBetween]}>
+            <OrderDetails title={'Date'} data={orderDetail?.order_date} is_date={true} />
+            <OrderDetails
+              title={'Amount'}
+              data={_formatToRupees(orderDetail?.amount)}
+              is_amount={true}
+              flex_end={true}
+            />
+          </View>
+          <View style={[Styles.row, Styles.spaceBetween]}>
+            <OrderDetails title={'Payment status'} data={orderDetail?.payment_status} />
+            <OrderDetails title={'Order status'} data={orderDetail?.order_status} flex_end={true} />
+          </View>
+          <View style={[Styles.rowSpaceCenter, Styles.marginBottom16]}>
             <Text
               style={[
                 Styles.poppinsSemiBold,
-                Styles.fontSize10,
-                Styles.lineHeight16,
-                Styles.colorWhite,
+                Styles.fontSize14,
+                Styles.lineHeight24,
+                Styles.colorPureBlack,
               ]}
             >
-              {orderDetail?.type}
+              Fund details
             </Text>
+            <TouchableOpacity
+              activeOpacity={0.7}
+              hitSlop={{ right: 20, left: 20, bottom: 20, top: 20 }}
+              onPress={_handleShowFunds}
+            >
+              <Icon
+                name="forward-move"
+                size={scaleWidth(18)}
+                color={COLORS.PURE_BLACK}
+                style={[showFundDetails == true ? Styles.transForm270 : Styles.transForm90]}
+              />
+            </TouchableOpacity>
           </View>
-        </View>
-        <View style={[Styles.row, Styles.spaceBetween]}>
-          <OrderDetails title={'Date'} data={orderDetail?.order_date} is_date={true} />
-          <OrderDetails
-            title={'Amount'}
-            data={_formatToRupees(orderDetail.amount)}
-            is_amount={true}
-            flex_end={true}
-          />
-        </View>
-        <View style={[Styles.row, Styles.spaceBetween]}>
-          <OrderDetails title={'Payment status'} data={orderDetail.payment_status} />
-          <OrderDetails title={'Order status'} data={orderDetail.order_status} flex_end={true} />
-        </View>
-        <View style={[Styles.rowSpaceCenter, Styles.marginBottom16]}>
-          <Text
-            style={[
-              Styles.poppinsSemiBold,
-              Styles.fontSize14,
-              Styles.lineHeight24,
-              Styles.colorPureBlack,
-            ]}
-          >
-            Fund details
-          </Text>
-          <TouchableOpacity
-            activeOpacity={0.7}
-            hitSlop={{ right: 20, left: 20, bottom: 20, top: 20 }}
-            onPress={_handleShowFunds}
-          >
-            <Icon
-              name="forward-move"
-              size={scaleWidth(18)}
-              color={COLORS.PURE_BLACK}
-              style={[showFundDetails == true ? Styles.transForm270 : Styles.transForm90]}
-            />
-          </TouchableOpacity>
-        </View>
-        {showFundDetails == true && (
-          <>
-            {fundList.map((item: any, index: number) => {
-              return (
-                <View key={`${item.fund_name}-${index}`} style={[Styles.marginBottom16]}>
-                  <OrderDetailCard
-                    data={item}
-                    showDetails={showDetails && fundId === index}
-                    onPress={() => _handleViewDetails(index)}
-                  />
-                </View>
-              );
-            })}
-          </>
-        )}
-      </ScrollView>
+          {showFundDetails == true && (
+            <>
+              {fundList.map((item: any, index: number) => {
+                return (
+                  <View key={`${item.fund_name}-${index}`} style={[Styles.marginBottom16]}>
+                    <OrderDetailCard
+                      data={item}
+                      showDetails={showDetails && fundId === index}
+                      onPress={() => _handleViewDetails(index)}
+                    />
+                  </View>
+                );
+              })}
+            </>
+          )}
+        </ScrollView>
+      )}
     </SafeAreaView>
   );
 };

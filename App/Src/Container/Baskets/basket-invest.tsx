@@ -165,6 +165,8 @@ const BasketInvest: React.FC<BasketRouteProps> = (props: BasketRouteProps) => {
   const [editSipDate, setEditSipDate] = useState<string>('');
   const [sipDay, setSipDay] = useState<string>('');
   const [suffixes, setSuffixes] = useState<string>('');
+  const [minSip] = useState<number>(props?.route?.params?.min_sip);
+  const [minLumpsum] = useState<number>(props?.route?.params?.min_lumpsum);
 
   // investment state variables
   const [moduleType] = useState(props?.route?.params?.invest_type);
@@ -706,7 +708,7 @@ const BasketInvest: React.FC<BasketRouteProps> = (props: BasketRouteProps) => {
                     error={sipAmountError}
                     onFocus={() => _onFocusAnimation('sipAmount')}
                     onBlur={() => _onBlurAnimation()}
-                    // minSip={'Min SIP ₹500'}
+                    minSip={`Min SIP ₹${minSip}`}
                     onSubmitEditing={() => sipAmountRef.current?.focus()}
                     onChangeText={(val: string) => {
                       setSIPAmount(Number(val));
@@ -729,6 +731,7 @@ const BasketInvest: React.FC<BasketRouteProps> = (props: BasketRouteProps) => {
                     secureTextEntry={false}
                     maxLength={15}
                     error={lumpsumError}
+                    minSip={`Min SIP ₹${minLumpsum}`}
                     onFocus={() => _onFocusAnimation('phone')}
                     onBlur={() => _onBlurAnimation()}
                     onSubmitEditing={() => lumpsumAmountRef.current?.focus()}

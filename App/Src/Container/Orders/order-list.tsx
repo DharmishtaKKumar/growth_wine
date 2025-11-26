@@ -7,14 +7,13 @@
  */
 
 import React, { useEffect, useState } from 'react';
-import { View, TouchableOpacity } from 'react-native';
+import { View, TouchableOpacity, FlatList } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useIsFocused, useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
 
 // manual imports
 import { COLORS, Styles } from '../../../Theme';
-import { ScrollView } from 'react-native';
 import { CustomNavBar } from '../../Component/Header';
 import { _formatToRupees } from '../../../Helper/converter';
 import { OrderInfoCard } from '../../Component/Cards';
@@ -50,50 +49,6 @@ const FILTER_LIST = [
   },
 ];
 
-// const ORDER_LIST = [
-//   {
-//     id: 1,
-//     name: 'Slow & Sure',
-//     order_date: '02',
-//     order_amount: '22789',
-//     order_status: 'Success',
-//     payment_status: 'Success',
-//     investment_name: 'SIP',
-//     investment_type: 'Basket',
-//   },
-//   {
-//     id: 2,
-//     name: 'Home Goal',
-//     order_date: '22',
-//     order_amount: '20789',
-//     order_status: 'Success',
-//     payment_status: 'Success',
-//     investment_name: 'Lumpsum',
-//     investment_type: 'Goal',
-//   },
-//   {
-//     id: 1,
-//     name: 'Aditya Birla Sun Life PSU Equity Funds',
-//     order_date: '15',
-//     order_amount: '32789',
-//     order_status: 'Success',
-//     payment_status: 'Success',
-//     investment_name: 'Lumpsum',
-//     investment_type: 'Fund',
-//   },
-//   {
-//     id: 1,
-//     name: 'Dream House',
-//     order_date: '27',
-//     order_amount: '92789',
-//     order_status: 'Success',
-//     payment_status: 'Success',
-//     investment_name: 'SIP',
-//     investment_type: 'Goal',
-//   },
-// ];
-
-// define types
 type RootStackParamList = {
   'order-detail': { id: number };
 };
@@ -105,14 +60,14 @@ const OrderList: React.FC = () => {
   // useNavigation variable
   const navigation = useNavigation<NavigationType>();
 
-  const defaultFilter = {
-    date_range: null,
-    order_status: null,
-    order_type: null,
-  };
-
   // useSelector variable
   const ORDER_FILTERS = useSelector((state: any) => state.Reducer.ORDER_FILTERS);
+
+  const defaultFilter = {
+    date_range: ORDER_FILTERS?.date_range[0]?.id,
+    order_status: ORDER_FILTERS?.order_status[0]?.id,
+    order_type: ORDER_FILTERS?.order_type[0]?.id,
+  };
 
   const isFocused = useIsFocused();
 
@@ -123,15 +78,15 @@ const OrderList: React.FC = () => {
   const [filterModal, setFilterModal] = useState<boolean>(false);
   const [screenLoader, setScreenLoader] = useState<boolean>(true);
   const [appliedFilter, setAppliedFilter] = useState<any>(defaultFilter);
-  // const [pageNum, setPageNum] = useState<number>(1);
-  // const [footerLoader, setFooterLoader] = useState<boolean>(false);
-  // const [endReached, setEndReached] = useState<boolean>(false);
+  const [pageNum, setPageNum] = useState<number>(1);
+  const [footerLoader, setFooterLoader] = useState<boolean>(false);
+  const [endReached, setEndReached] = useState<boolean>(false);
 
   useEffect(() => {
-    _getOrderList(appliedFilter);
-    // setPageNum(1);
-    // setEndReached(false);
-    console.log('ORDER_FILTERS:::::', ORDER_FILTERS);
+    _getOrderList(1, appliedFilter);
+    setPageNum(1);
+    setEndReached(false);
+    console.log('ORDER_FILTERS:::::', JSON.stringify(ORDER_FILTERS));
   }, [ORDER_FILTERS, isFocused]);
 
   useEffect(() => {
@@ -143,7 +98,7 @@ const OrderList: React.FC = () => {
       setFilteredOrderList(orderList);
     } else {
       const filtered = orderList?.filter(
-        (item) => item?.investment_type_text === selectedFilter?.title,
+        (item: any) => item?.investment_type_text === selectedFilter?.title,
       );
       setFilteredOrderList(filtered);
     }
@@ -160,13 +115,13 @@ const OrderList: React.FC = () => {
   };
 
   // handling the pagination
-  // const _handlePagination = (page_num: number) => {
-  //   if (footerLoader == false && endReached == false) {
-  //     setFooterLoader(true);
-  //     _getBasketList(page_num);
-  //     setPageNum(page_num);
-  //   }
-  // };
+  const _handlePagination = (page_num: number) => {
+    if (footerLoader == false && endReached == false) {
+      setFooterLoader(true);
+      _getOrderList(page_num, appliedFilter);
+      setPageNum(page_num);
+    }
+  };
 
   // Function - handle order details
   const _handleOrderDetail = (id: any) => {
@@ -177,16 +132,17 @@ const OrderList: React.FC = () => {
   const _handleApplyFilter = (filterData: any) => {
     setAppliedFilter(filterData);
     setFilterModal(false);
-    _getOrderList(filterData);
+    setScreenLoader(true);
+    _getOrderList(pageNum, filterData);
   };
 
   // API Function - get order list
-  async function _getOrderList(filterParams: any = {}) {
+  async function _getOrderList(page_num: number, filterParams: any = {}) {
     const get = false;
     const api = 'order/list-order';
     const token = null;
     const params = {
-      page_num: 1,
+      page_num: page_num,
       page_size: 10,
       ...filterParams,
     };
@@ -194,12 +150,29 @@ const OrderList: React.FC = () => {
       const response = await Service(get, api, params, token);
       console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
       if (response.status_code == 200) {
-        setOrderList(response?.data?.orders);
+        const data = response?.data;
+        if (data?.total_orders == 0) {
+          setEndReached(true);
+          setOrderList([]);
+        } else {
+          if (page_num == 1) {
+            setOrderList([...data.orders]);
+          } else if (page_num >= data.total_pages) {
+            setEndReached(true);
+          } else {
+            setOrderList([...orderList, ...data.orders]);
+          }
+        }
+      } else if (response.status_code == 400) {
+        setEndReached(true);
+        if (page_num == 1) {
+          setOrderList([]);
+        }
       } else {
-        setOrderList([]);
+        setEndReached(true);
       }
       setScreenLoader(false);
-      // setFooterLoader(false);
+      setFooterLoader(false);
     } catch (err) {
       console.log('Something went wrong while fetching data', err);
       setScreenLoader(false);
@@ -209,64 +182,81 @@ const OrderList: React.FC = () => {
   return (
     <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]} edges={['top']}>
       <Statusbar type={1} />
-      <ScrollView
-        keyboardShouldPersistTaps={'always'}
-        bounces={false}
-        style={[Styles.backgroundColorWhite, Styles.flexOne]}
-        overScrollMode="never"
-        showsVerticalScrollIndicator={false}
-        contentContainerStyle={{ flexGrow: 1 }}
-      >
-        <View style={[Styles.paddingHorizontal16, Styles.paddingTop16]}>
-          <CustomNavBar type={1} navigationEnabled={true} title={'Orders'} />
 
-          <View style={[Styles.paddingTop8, Styles.rowSpaceCenter]}>
-            <Tabs
-              type={1}
-              data={FILTER_LIST}
-              onSelect={_handleFilterOption}
-              selectedId={selectedTab}
-            />
+      <View style={[Styles.flexOne, Styles.paddingHorizontal16, Styles.paddingTop16]}>
+        <CustomNavBar type={1} navigationEnabled={true} title={'Orders'} />
 
-            <TouchableOpacity
-              activeOpacity={0.8}
-              hitSlop={{ right: 20, left: 20, bottom: 20, top: 20 }}
-              style={[Styles.padding4, Styles.marginLeft20]}
-              onPress={_handleSort}
-            >
-              <Icon name="sort" size={scaleWidth(16)} color={COLORS.PURE_BLACK} />
-            </TouchableOpacity>
-          </View>
+        <View style={[Styles.paddingTop8, Styles.rowSpaceCenter]}>
+          <Tabs
+            type={1}
+            data={FILTER_LIST}
+            onSelect={_handleFilterOption}
+            selectedId={selectedTab}
+          />
 
-          {screenLoader == true ? (
-            <View style={[Styles.Height545, Styles.center]}>
-              <ScreenLoader type={2} />
-            </View>
-          ) : (
-            <>
-              {filteredOrderList?.length > 0 ? (
-                <View style={[Styles.paddingTop24]}>
-                  {filteredOrderList?.map((item: any, index: number) => {
-                    return (
-                      <View key={`${item.name}-${index}`} style={[Styles.marginBottom16]}>
-                        <OrderInfoCard
-                          data={item}
-                          sip={false}
-                          onPress={() => _handleOrderDetail(item?.order_id)}
-                        />
-                      </View>
-                    );
-                  })}
-                </View>
-              ) : (
-                <View style={[{ height: '90%' }, Styles.center]}>
-                  <EmptyList title="No orders found" />
-                </View>
-              )}
-            </>
-          )}
+          <TouchableOpacity
+            activeOpacity={0.8}
+            hitSlop={{ right: 20, left: 20, bottom: 20, top: 20 }}
+            style={[Styles.padding4, Styles.marginLeft20]}
+            onPress={_handleSort}
+          >
+            <Icon name="sort" size={scaleWidth(16)} color={COLORS.PURE_BLACK} />
+          </TouchableOpacity>
         </View>
-      </ScrollView>
+
+        {screenLoader == true ? (
+          <View style={[Styles.Height545, Styles.center]}>
+            <ScreenLoader type={2} />
+          </View>
+        ) : (
+          <>
+            {filteredOrderList?.length > 0 ? (
+              <FlatList
+                data={filteredOrderList}
+                bounces={false}
+                overScrollMode="never"
+                keyboardShouldPersistTaps="always"
+                showsVerticalScrollIndicator={false}
+                keyExtractor={(item, index) => `key-${index}`}
+                contentContainerStyle={[
+                  Styles.marginBottom16,
+                  Styles.marginTop24,
+                  Styles.paddingBottom32,
+                ]}
+                renderItem={({ item, index }) => {
+                  return (
+                    <View key={`${item.name}-${index}`} style={[Styles.marginBottom16]}>
+                      <OrderInfoCard
+                        data={item}
+                        sip={false}
+                        onPress={() => _handleOrderDetail(item?.order_id)}
+                      />
+                    </View>
+                  );
+                }}
+                onEndReached={() => {
+                  _handlePagination(pageNum + 1);
+                }}
+                ListFooterComponent={() => {
+                  return (
+                    <>
+                      {footerLoader == true && (
+                        <View style={[Styles.marginBottom24]}>
+                          <ScreenLoader type={2} />
+                        </View>
+                      )}
+                    </>
+                  );
+                }}
+              />
+            ) : (
+              <View style={[{ height: '90%' }, Styles.center]}>
+                <EmptyList title="No orders found" />
+              </View>
+            )}
+          </>
+        )}
+      </View>
 
       {/* Filter modal */}
       <OrderFilter
