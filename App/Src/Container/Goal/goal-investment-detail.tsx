@@ -225,7 +225,8 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
     value: string;
     icon: boolean;
     type: number;
-  }> = ({ title, value, icon, type }) => {
+    color: any;
+  }> = ({ title, value, icon, type, color }) => {
     return (
       <View>
         <Text
@@ -239,7 +240,7 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
             style={[
               Styles.fontSize14,
               Styles.lineHeight20,
-              type == 1 ? Styles.colorSuccessGreen : Styles.colorBlack,
+              type == 1 ? color : Styles.colorBlack,
               Styles.poppinsSemiBold,
             ]}
           >
@@ -265,7 +266,7 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
       </View>
 
       {screenLoader == true ? (
-        <View>
+        <View style={[Styles.flexOne, Styles.center]}>
           <ScreenLoader type={2} />
         </View>
       ) : (
@@ -599,6 +600,13 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
                               <InlineComponent
                                 title={`${item.return_year} returns`}
                                 value={`${item.return_percentage}%`}
+                                color={
+                                  item.return_percentage > 0
+                                    ? Styles.colorSuccessGreen
+                                    : item.return_percentage < 0
+                                    ? Styles.colorErrorRed
+                                    : Styles.colorBlack
+                                }
                                 type={1}
                               />
                             </View>

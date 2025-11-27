@@ -18,6 +18,13 @@ type OrderFilterProps = {
   show: boolean;
   filterData: any;
   onApplyFilter?: (filterData: any) => void;
+  appliedFilters: {
+    order_type: number | null;
+    order_status: number | null;
+    date_range: number | null;
+    fromDate?: Date | null;
+    toDate?: Date | null;
+  };
   onPress?: (id: any) => void;
   onClose?: () => void;
 };
@@ -25,15 +32,9 @@ type OrderFilterProps = {
 const OrderFilter: React.FC<OrderFilterProps> = (props: OrderFilterProps) => {
   // useState variable
   const [filterData, setFilterData] = useState<any>(props?.filterData);
-  const [selectedOrderType, setSelectedOrderType] = useState<number | null>(
-    filterData?.order_type[0]?.id,
-  );
-  const [selectedOrderStatus, setSelectedOrderStatus] = useState<number | null>(
-    filterData?.order_status[0]?.id,
-  );
-  const [selectedDateRange, setSelectedDateRange] = useState<number | null>(
-    filterData?.date_range[0]?.id,
-  );
+  const [selectedOrderType, setSelectedOrderType] = useState<number | null>(null);
+  const [selectedOrderStatus, setSelectedOrderStatus] = useState<number | null>(null);
+  const [selectedDateRange, setSelectedDateRange] = useState<number | null>(null);
   const [fromDate, setFromDate] = useState<Date | null>(null);
   // const [fromDateError, setFromDateError] = useState<string>('');
   const [toDate, setToDate] = useState<Date | null>(null);
@@ -42,6 +43,16 @@ const OrderFilter: React.FC<OrderFilterProps> = (props: OrderFilterProps) => {
   useEffect(() => {
     setFilterData(props?.filterData);
   }, []);
+
+  useEffect(() => {
+    if (props.show) {
+      setSelectedOrderType(props.appliedFilters?.order_type ?? null);
+      setSelectedOrderStatus(props.appliedFilters?.order_status ?? null);
+      setSelectedDateRange(props.appliedFilters?.date_range ?? null);
+      setFromDate(props.appliedFilters?.fromDate ?? null);
+      setToDate(props.appliedFilters?.toDate ?? null);
+    }
+  }, [props.show]);
 
   // handle onClose
   const _onClose = () => {
@@ -74,6 +85,8 @@ const OrderFilter: React.FC<OrderFilterProps> = (props: OrderFilterProps) => {
       date_range: selectedDateRange,
       order_status: selectedOrderStatus,
       order_type: selectedOrderType,
+      fromDate,
+      toDate,
     };
 
     props.onApplyFilter?.(filterPayload); // pass filter data to parent
@@ -85,6 +98,8 @@ const OrderFilter: React.FC<OrderFilterProps> = (props: OrderFilterProps) => {
     setSelectedOrderType(null);
     setSelectedOrderStatus(null);
     setSelectedDateRange(null);
+    setFromDate(null);
+    setToDate(null);
   };
   return (
     <Modal

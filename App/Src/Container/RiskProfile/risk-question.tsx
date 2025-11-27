@@ -176,7 +176,7 @@ const RiskQuestion: React.FC<RiskQuestionProps> = (props: RiskQuestionProps) => 
                 </Text>
               </View>
               <View style={[Styles.rowSpaceCenter, Styles.marginTop8]}>
-                {questions.map((item, index) => {
+                {questions?.map((item, index) => {
                   return (
                     <View
                       key={index}
@@ -257,6 +257,7 @@ const RiskQuestion: React.FC<RiskQuestionProps> = (props: RiskQuestionProps) => 
                             Styles.fontSize14,
                             Styles.lineHeight24,
                             Styles.poppinsMedium,
+                            Styles.flexOne,
                             isSelected ? Styles.colorWhite : Styles.colorLightBlack,
                           ]}
                         >

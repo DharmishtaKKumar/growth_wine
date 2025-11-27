@@ -481,18 +481,20 @@ const BasketDetail: React.FC<BasketDetailRouteProps> = (props: BasketDetailRoute
                   />
                 </View>
               </View> */}
-                <View style={[Styles.marginHorizontal16, Styles.marginBottom8]}>
-                  <PrimaryButton
-                    type={1}
-                    loading={false}
-                    isDisabled={false}
-                    card={false}
-                    label="Invest now"
-                    onPress={_handleInvestNow}
-                  />
-                </View>
               </View>
             </ScrollView>
+          )}
+          {!screenLoader && (
+            <View style={[Styles.padding16, Styles.backgroundColorWhite]}>
+              <PrimaryButton
+                type={1}
+                loading={false}
+                isDisabled={false}
+                card={false}
+                label="Invest now"
+                onPress={_handleInvestNow}
+              />
+            </View>
           )}
         </ImageBackground>
       </View>

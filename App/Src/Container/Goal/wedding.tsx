@@ -75,7 +75,7 @@ const Wedding: React.FC<WeddingRouteProps> = (props: WeddingRouteProps) => {
   const [lumpsum, setLumpsum] = useState<number>(0);
   const [lumpsumError, setLumpsumError] = useState<string>('');
   const [year, setYear] = useState<number | null>(null);
-  const [isToggleYes, isSetToggleYes] = useState<boolean>(true);
+  const [isToggleYes, isSetToggleYes] = useState<boolean>(false);
   const [isCheckBox, setIsCheckBox] = useState<boolean>(false);
   const [calculateModalStatus, setCalculateModalStatus] = useState<boolean>(false);
   const [screenLoader, setScreenLoader] = useState<boolean>(true);
@@ -123,7 +123,7 @@ const Wedding: React.FC<WeddingRouteProps> = (props: WeddingRouteProps) => {
   const _handleToggle = () => {
     isSetToggleYes((prev) => !prev);
     Animated.timing(translateX, {
-      toValue: isToggleYes ? scaleWidth(16) : scaleWidth(0.4), // Adjust according to width
+      toValue: isToggleYes == false ? scaleWidth(16) : scaleWidth(0.4), // Adjust according to width
       duration: 250,
       useNativeDriver: true,
     }).start();
@@ -147,7 +147,7 @@ const Wedding: React.FC<WeddingRouteProps> = (props: WeddingRouteProps) => {
       amountRef.current?.focus();
       return false;
     }
-    if (isToggleYes == false) {
+    if (isToggleYes == true) {
       if (lumpsum <= 0) {
         setLumpsumError('Please enter the amount');
         lumpsumRef.current?.focus();
@@ -391,7 +391,7 @@ const Wedding: React.FC<WeddingRouteProps> = (props: WeddingRouteProps) => {
                           Styles.Height16,
                           Styles.borderRadius20,
                           Styles.padding1,
-                          isToggleYes == true
+                          isToggleYes == false
                             ? Styles.backgroundColorGrey
                             : Styles.backgroundPrimaryColor,
                         ]}
@@ -409,7 +409,7 @@ const Wedding: React.FC<WeddingRouteProps> = (props: WeddingRouteProps) => {
                     </TouchableWithoutFeedback>
                   </View>
 
-                  {isToggleYes != true && (
+                  {isToggleYes != false && (
                     <View style={[Styles.marginTop6]}>
                       <AmountInput
                         id="one-time-investment"

@@ -16,6 +16,7 @@ import Toast from 'react-native-toast-message';
 import { Styles } from '../../../Theme';
 import { StatusModal, SuccessModal } from '../../Component/Modal';
 import { StackNavigationProp } from '@react-navigation/stack';
+import { Service } from '../../../Service';
 
 type RootStackParamList = {
   'kyc-summary': undefined;
@@ -46,9 +47,10 @@ const Webviews: React.FC<WebViewProps> = (props: WebViewProps) => {
 
   useEffect(() => {
     if (props?.route?.params?.type === 'PAYMENT') {
-      setTimeout(() => {
-        setSuccessModalStatus(true);
-      }, 4000);
+      // setTimeout(() => {
+      //   setSuccessModalStatus(true);
+      // }, 4000);
+      _getPaymentStatus();
     }
   }, []);
 
@@ -155,6 +157,27 @@ const Webviews: React.FC<WebViewProps> = (props: WebViewProps) => {
     navigation.dispatch(StackActions.popToTop());
     navigation.navigate('home');
   };
+
+  // API Function - get payment status
+  async function _getPaymentStatus() {
+    const get = false;
+    const api = 'payment/status';
+    const token = null;
+    const params = {
+      order_id: 1,
+    };
+    try {
+      const response = await Service(get, api, params, token);
+      console.log(api, '==>', JSON.stringify(response), JSON.stringify(params));
+      if (response.status_code == 200) {
+        setTimeout(() => {
+          setSuccessModalStatus(true);
+        }, 4000);
+      }
+    } catch (err) {
+      console.log('Something went wrong', err);
+    }
+  }
 
   return (
     <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}>

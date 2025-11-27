@@ -164,7 +164,7 @@ const OrderInfoCard: React.FC<OrderInfoProps> = (props: OrderInfoProps) => {
                 Styles.fontSize12,
                 Styles.lineHeight16,
                 Styles.poppinsSemiBold,
-                props?.data == 'Success'
+                props?.data == 'Successful'
                   ? Styles.colorSuccessGreen
                   : props?.data == 'Failed'
                   ? Styles.colorErrorRed

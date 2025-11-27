@@ -117,7 +117,7 @@ const RiskGrowth: React.FC<RiskGrowthProps> = (props: RiskGrowthProps) => {
     if (type === 1) {
       Store.dispatch({
         type: 'SET_BASKET_NAV_INTENT',
-        payload: { basketId },
+        payload: { basketId, navigate: true },
       });
       signIn();
     } else {
