@@ -153,7 +153,7 @@ const RecommendedBasketCard: React.FC<RecommendedBasketProps> = (props: Recommen
                 flagColor={item.flag_color} // pending
                 flagShadow={item.flag_shadow_color} // pending
                 flagTextColor={item.flag_text_color} // pending
-                onPress={() => _handleViewBasket(item.basket_id)}
+                onPress={() => _handleViewBasket(item.basket_id ?? item.basket_style_id)}
               />
             </View>
           );
