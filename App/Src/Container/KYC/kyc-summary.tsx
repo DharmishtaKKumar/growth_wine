@@ -184,7 +184,7 @@ const KycSummary: React.FC = () => {
   // updating data
   async function _getKycData() {
     const response = await _getKYCStatus();
-    console.log(response);
+    console.log('____', response);
     // setUpdate(new Date());
   }
 

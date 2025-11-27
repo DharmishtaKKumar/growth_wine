@@ -60,7 +60,7 @@ const VerifyEditOtp: React.FC<VerifyEditOtpRouteProps> = (props: VerifyEditOtpRo
 
   useEffect(() => {
     setType(props.route.params?.type);
-    console.log(type);
+    console.log('type___1', type);
   }, [props.route.params?.type]);
 
   // Set otp timer
