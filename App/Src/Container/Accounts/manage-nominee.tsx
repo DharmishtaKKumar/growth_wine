@@ -254,7 +254,7 @@ const ManageNominee: React.FC = () => {
     try {
       const response = await Service(get, api, params, token);
 
-      // console.log('_updateNominee___!!!', formatted_nominee.length > 0,  {api}, JSON.stringify(params), response );
+      // console.log('_updateNominee____||___!!!', formatted_nominee.length > 0,  {api}, JSON.stringify(params), response );
       if (response.status_code == 200) {
         Keyboard.dismiss();
         setShowOtpModal(true);

@@ -472,6 +472,11 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
 
       const total = existingTotal + Number(newNominee.allocation ?? 0);
 
+      if (nomineeStatus == 2) {
+        const modifiedNomineeList = _modifyNomineeList(existingNominees, newNominee);
+        setFormattedNominee(modifiedNomineeList);
+      }
+
       if (total != 100) {
         setApiLoading(false);
         setEditAllocationModal(true);
@@ -482,6 +487,13 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
     } else {
       setApiLoading(false);
     }
+  };
+
+  // Function - modify Nominee list with updated nominee details
+  const _modifyNomineeList = (prevData: any[], updatedData: any) => {
+    return prevData.map((item) =>
+      item.nominee_id === updatedData.nominee_id ? { ...item, ...updatedData } : item,
+    );
   };
 
   // Function handle nominee data
@@ -694,7 +706,7 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
             loading={apiLoading}
             isDisabled={apiLoading}
             card={false}
-            label="Add new nominee"
+            label={nomineeStatus == 1 ? 'Add new nominee' : 'Update nominee'}
             onPress={_handleAddNominee}
           />
         </View>
@@ -744,7 +756,7 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
       {showEditAllocationModal && (
         <EditAllocationModal
           show={showEditAllocationModal}
-          nominees={[...existingNominees, ...nomineeData]}
+          nominees={nomineeStatus == 2 ? formattedNominee : [...existingNominees, ...nomineeData]}
           onSave={(updated: any[]) => {
             _handleAllocationSave(updated);
           }}

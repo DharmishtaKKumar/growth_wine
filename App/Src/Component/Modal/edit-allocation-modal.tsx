@@ -51,6 +51,8 @@ const EditAllocationModal: React.FC<EditAllocationModalProps> = (
   // Total allocation
   const totalAllocation = nomineeList.reduce((sum, item) => sum + Number(item.allocation || 0), 0);
 
+  const hasInvalidAllocation = nomineeList.some((item) => Number(item.allocation) <= 0);
+
   useEffect(() => {
     setVisible(props?.show);
   }, [props?.show]);
@@ -335,7 +337,7 @@ const EditAllocationModal: React.FC<EditAllocationModalProps> = (
                     <PrimaryButton
                       type={1}
                       label="Save"
-                      isDisabled={totalAllocation != 100}
+                      isDisabled={totalAllocation != 100 || hasInvalidAllocation}
                       onPress={_handleSave}
                     />
                   </View>
