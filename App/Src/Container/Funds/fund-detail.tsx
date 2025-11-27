@@ -160,6 +160,8 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
   const _handleInvestMore = () => {
     console.log('DATA :: ', data);
     navigation.navigate('basket-invest', {
+      min_sip: data?.min_investment?.min_invest_sip,
+      min_lumpsum: data?.min_lumpsum,
       invest_type: 'mf',
       type: 1,
       invest_data: {

@@ -506,6 +506,9 @@ export default StyleSheet.create({
   marginRight24: {
     marginRight: scaleWidth(24),
   },
+  marginRight29: {
+    marginRight: scaleWidth(29),
+  },
   marginRight60: {
     marginRight: scaleWidth(60),
   },

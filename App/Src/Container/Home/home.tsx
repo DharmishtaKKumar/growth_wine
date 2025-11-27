@@ -673,7 +673,7 @@ const Home: React.FC = () => {
                           ]}
                         >
                           <Image
-                            source={{ uri: item.meta_data.image }}
+                            source={{ uri: item?.amc_image }}
                             style={[Styles.FullHeight, Styles.FullWidth, Styles.resizeModeContain]}
                           />
                         </View>

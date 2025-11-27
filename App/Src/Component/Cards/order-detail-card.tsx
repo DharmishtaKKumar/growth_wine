@@ -34,7 +34,7 @@ const OrderDetailCard: React.FC<OrderDetailProps> = (props: OrderDetailProps) =>
   // Function - get status
   function _getStatus(status: string) {
     switch (status) {
-      case 'Success':
+      case 'Successful':
         return { icon: 'right-square', color: '#04B488', backgroundColor: '#7BDAC2' }; // Example color for successful
       case 'Failed':
         return { icon: 'close-square', color: '#F04438', backgroundColor: '#F04438' }; // Example color for "Failed"
@@ -119,7 +119,7 @@ const OrderDetailCard: React.FC<OrderDetailProps> = (props: OrderDetailProps) =>
                 Styles.fontSize12,
                 Styles.lineHeight16,
                 Styles.poppinsSemiBold,
-                props.data == 'Success'
+                props.data == 'Successful'
                   ? Styles.colorSuccessGreen
                   : props.data == 'Failed'
                   ? Styles.colorErrorRed
@@ -171,8 +171,8 @@ const OrderDetailCard: React.FC<OrderDetailProps> = (props: OrderDetailProps) =>
                   {background_color && (
                     <View
                       style={[
-                        item?.status == 'Success' && Styles.Height48,
-                        item?.status == 'Success' && {
+                        item?.status == 'Successful' && Styles.Height48,
+                        item?.status == 'Successful' && {
                           borderRightWidth: 1,
                           borderStyle: 'dashed',
                           borderColor: background_color,
@@ -187,7 +187,7 @@ const OrderDetailCard: React.FC<OrderDetailProps> = (props: OrderDetailProps) =>
                       Styles.poppinsMedium,
                       Styles.fontSize12,
                       Styles.lineHeight20,
-                      item?.status == 'Success'
+                      item?.status == 'Successful'
                         ? Styles.colorBlack
                         : item?.status == 'Pending'
                         ? Styles.colorProgress
@@ -197,7 +197,7 @@ const OrderDetailCard: React.FC<OrderDetailProps> = (props: OrderDetailProps) =>
                   >
                     {item.label}
                   </Text>
-                  {item.status == 'Success' && (
+                  {item.status == 'Successful' && (
                     <Text
                       style={[
                         Styles.poppinsRegular,
@@ -211,7 +211,7 @@ const OrderDetailCard: React.FC<OrderDetailProps> = (props: OrderDetailProps) =>
                   )}
                 </View>
               </View>
-              {item.status != 'Success' && (
+              {item.status != 'Successful' && (
                 <View
                   style={[
                     Styles.rowCenter,

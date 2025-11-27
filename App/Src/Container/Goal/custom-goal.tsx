@@ -228,7 +228,7 @@ const CustomGoal: React.FC<CustomGoalRouteProps> = (props: CustomGoalRouteProps)
       tenure: year,
       target_value: isCheckBox == true ? targetAmount : amount,
       initial_target_value: isCheckBox == true ? targetAmount : amount,
-      one_time_investment: lumpsum,
+      one_time_investment: isToggleYes == true ? lumpsum : 0,
       existing_investment: isToggleYes,
       is_inflation_adjusted: isCheckBox,
       investment_for: 'Self',
@@ -240,7 +240,10 @@ const CustomGoal: React.FC<CustomGoalRouteProps> = (props: CustomGoalRouteProps)
         setCalculateModalStatus(true);
         setTimeout(() => {
           setCalculateModalStatus(false);
-          navigation.navigate('goal-investment-detail', { goal_data: response?.data });
+          navigation.navigate('goal-investment-detail', {
+            goal_data: response?.data,
+            goal_id: goalId,
+          });
         }, 2000);
       } else {
         Toast.show({ type: 'failure', text1: response.message });

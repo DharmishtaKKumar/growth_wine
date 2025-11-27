@@ -11,6 +11,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import Orientation from 'react-native-orientation-locker';
 import Toast, { BaseToast, ToastProps } from 'react-native-toast-message';
 import { GoogleSignin } from '@react-native-google-signin/google-signin';
+import { OneSignal } from 'react-native-onesignal';
 
 // navigation import
 import { NavigationContainer, useNavigation } from '@react-navigation/native';
@@ -113,6 +114,7 @@ import Icon from '../Assets/icon';
 
 import { Provider as ReduxProvider, useSelector } from 'react-redux';
 import { Store } from '../Store';
+import Config from 'react-native-config';
 
 // screen import
 // navigation variable
@@ -1010,8 +1012,20 @@ function SignIn() {
 
 const App: React.FC = () => {
   console.log('router entry point');
+  // Function - initialize onesignal
+  async function _initializeOnesignal() {
+    console.log('calling one signal function');
+
+    // OneSignal Initialization
+    OneSignal.initialize(Config.ONESIGNAL_APP_ID);
+    OneSignal.Notifications.requestPermission(true);
+    const device_id = await OneSignal.User.pushSubscription.getIdAsync();
+    console.log('Device ID:', device_id);
+  }
+
   useEffect(() => {
     LogBox.ignoreAllLogs(true);
+    _initializeOnesignal();
   }, []);
 
   const [state, dispatch] = React.useReducer(
@@ -1179,7 +1193,7 @@ const App: React.FC = () => {
       <SafeAreaProvider>
         <AuthContext.Provider value={authContext}>
           <NavigationContainer key={state.userToken + '-' + state.unlock}>
-            {state.isLoading == false && state.appInstallationStatus == null ? (
+            {/* {state.isLoading == false && state.appInstallationStatus == null ? (
               <Introductions />
             ) : state.userToken == null ? (
               <SignUpStack />
@@ -1187,7 +1201,17 @@ const App: React.FC = () => {
               <LoginStack />
             ) : (
               <SignIn />
-            )}
+            )} */}
+            {state.isLoading == false &&
+              (state.appInstallationStatus == null ? (
+                <Introductions />
+              ) : state.userToken == null ? (
+                <SignUpStack />
+              ) : state.unlock == false ? (
+                <LoginStack />
+              ) : (
+                <SignIn />
+              ))}
           </NavigationContainer>
           <Toast
             position="bottom"

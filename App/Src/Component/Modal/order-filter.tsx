@@ -14,68 +14,6 @@ import { PrimaryButton } from '../Button';
 import { Chips } from '../Chips';
 import { CustomDatePicker } from '../FormElements';
 
-// const ORDER_FILTER_DATA = {
-//   date_range: [
-//     {
-//       id: null,
-//       name: 'All',
-//     },
-//     {
-//       id: 1,
-//       name: 'Last 3 months',
-//     },
-//     {
-//       id: 2,
-//       name: 'Last 6 months',
-//     },
-//     {
-//       id: 3,
-//       name: 'Last 1 year',
-//     },
-//     {
-//       id: 4,
-//       name: 'Custom date',
-//     },
-//   ],
-//   order_status: [
-//     {
-//       id: null,
-//       name: 'Completed',
-//     },
-//     {
-//       id: 1,
-//       name: 'Partially completed',
-//     },
-//     {
-//       id: 2,
-//       name: 'Pending',
-//     },
-//     {
-//       id: 3,
-//       name: 'Failed',
-//     },
-//   ],
-//   order_type: [
-//     {
-//       id: null,
-//       name: 'All',
-//     },
-//     {
-//       id: 1,
-//       name: 'Lumpsum',
-//     },
-//     {
-//       id: 2,
-//       name: 'SIP',
-//     },
-//     {
-//       id: 3,
-//       name: 'Withdraw',
-//     },
-//   ],
-// };
-
-// props
 type OrderFilterProps = {
   show: boolean;
   filterData: any;

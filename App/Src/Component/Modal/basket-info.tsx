@@ -17,6 +17,8 @@ import { PrimaryButton } from '../Button';
 type SetBasketInfoProp = {
   show: boolean;
   onClose?: () => void;
+  description: string;
+  features: any;
 };
 
 const BasketInfoModal: React.FC<SetBasketInfoProp> = (props: SetBasketInfoProp) => {
@@ -77,12 +79,30 @@ const BasketInfoModal: React.FC<SetBasketInfoProp> = (props: SetBasketInfoProp) 
                 Styles.paddingRight8,
               ]}
             >
-              This basket is curated to match your investment style, time horizon, and life goal. It
-              balances risk and return to keep you on track — whether you’re building your dream
-              home, planning a wedding, or saving for the future.
+              {props.description}
             </Text>
-
-            <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginTop8]}>
+            {props.features?.map((item: any, index: number) => {
+              return (
+                <View key={index} style={[Styles.row, Styles.alignItemsCenter, Styles.marginTop8]}>
+                  <Icon
+                    name={'selected'}
+                    size={scaleWidth(16)}
+                    style={[Styles.paddingRight8, Styles.colorSuccessGreen]}
+                  />
+                  <Text
+                    style={[
+                      Styles.fontSize14,
+                      Styles.lineHeight24,
+                      Styles.poppinsMedium,
+                      Styles.colorBlack,
+                    ]}
+                  >
+                    {item}
+                  </Text>
+                </View>
+              );
+            })}
+            {/* <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginTop8]}>
               <Icon
                 name={'selected'}
                 size={scaleWidth(16)}
@@ -98,9 +118,9 @@ const BasketInfoModal: React.FC<SetBasketInfoProp> = (props: SetBasketInfoProp) 
               >
                 Risk-aligned strategy
               </Text>
-            </View>
+            </View> */}
 
-            <View style={[Styles.row, Styles.alignItemsCenter]}>
+            {/* <View style={[Styles.row, Styles.alignItemsCenter]}>
               <Icon
                 name={'selected'}
                 size={scaleWidth(16)}
@@ -134,7 +154,7 @@ const BasketInfoModal: React.FC<SetBasketInfoProp> = (props: SetBasketInfoProp) 
               >
                 Expert-curated funds
               </Text>
-            </View>
+            </View> */}
           </View>
           <View style={[Styles.marginTop16, Styles.paddingBottom8, Styles.backgroundColorWhite]}>
             <PrimaryButton

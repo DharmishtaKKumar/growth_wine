@@ -310,7 +310,10 @@ const Retirement: React.FC<RetirementProps> = (props: RetirementProps) => {
         setCalculateModalStatus(true);
         setTimeout(() => {
           setCalculateModalStatus(false);
-          navigation.navigate('goal-investment-detail', { goal_data: response?.data });
+          navigation.navigate('goal-investment-detail', {
+            goal_data: response?.data,
+            goal_id: goalId,
+          });
         }, 2000);
       } else {
         setCalculateModalStatus(false);

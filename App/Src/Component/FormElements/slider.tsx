@@ -95,9 +95,9 @@ export default function Slider(props: SliderProps): React.JSX.Element {
       <View
         style={[
           props.type == 4 ? Styles.HeightWidth40 : Styles.HeightWidth20,
-          // Styles.marginLeft10,
-          // props.max == props.values && Styles.marginRight24,
-          // { margin: scaleWidth(2) },
+          Styles.marginLeft16,
+          props.max == props.values && Styles.marginRight29,
+          { margin: scaleWidth(2) },
         ]}
       >
         <Image
