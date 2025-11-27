@@ -76,7 +76,7 @@ const Retirement: React.FC<RetirementProps> = (props: RetirementProps) => {
   const [lumpsumError, setLumpsumError] = useState<string>('');
   const [currentAge, setCurrentAge] = useState<number>(24);
   const [retirementAge, setRetirementAge] = useState<number>(35);
-  const [isToggleYes, isSetToggleYes] = useState<boolean>(true);
+  const [isToggleYes, isSetToggleYes] = useState<boolean>(false);
   const [isCheckBox, setIsCheckBox] = useState<boolean>(false);
   const [calculateModalStatus, setCalculateModalStatus] = useState<boolean>(false);
   const [screenLoader, setScreenLoader] = useState<boolean>(true);
@@ -175,7 +175,7 @@ const Retirement: React.FC<RetirementProps> = (props: RetirementProps) => {
   const _handleToggle = () => {
     isSetToggleYes((prev) => !prev);
     Animated.timing(translateX, {
-      toValue: isToggleYes ? scaleWidth(16) : scaleWidth(0.4), // Adjust according to width
+      toValue: isToggleYes == false ? scaleWidth(16) : scaleWidth(0.4), // Adjust according to width
       duration: 250,
       useNativeDriver: true,
     }).start();
@@ -199,7 +199,7 @@ const Retirement: React.FC<RetirementProps> = (props: RetirementProps) => {
       monthlyExpenseRef.current?.focus();
       return false;
     }
-    if (isToggleYes == false) {
+    if (isToggleYes == true) {
       if (lumpsum <= 0) {
         setLumpsumError('Please enter the amount');
         oneTimeAmountRef.current?.focus();
@@ -233,7 +233,7 @@ const Retirement: React.FC<RetirementProps> = (props: RetirementProps) => {
         if (response?.data?.is_configured == true) {
           setMetaData(response?.data?.user_configured?.meta_data);
           setInflation(user_configured?.meta_data?.inflation_rate);
-          setMonthlyExpense(user_configured?.additional_data?.monthly_expenses);
+          setMonthlyExpense(user_configured?.additional_data?.monthly_expense);
           setRetirementAge(user_configured?.additional_data?.retirement_age);
           setCurrentAge(user_configured?.additional_data?.current_age);
           // safety check
@@ -482,7 +482,7 @@ const Retirement: React.FC<RetirementProps> = (props: RetirementProps) => {
                           Styles.Height16,
                           Styles.borderRadius20,
                           Styles.padding1,
-                          isToggleYes == true
+                          isToggleYes == false
                             ? Styles.backgroundColorGrey
                             : Styles.backgroundPrimaryColor,
                         ]}
@@ -500,7 +500,7 @@ const Retirement: React.FC<RetirementProps> = (props: RetirementProps) => {
                     </TouchableWithoutFeedback>
                   </View>
 
-                  {isToggleYes != true && (
+                  {isToggleYes != false && (
                     <View style={[Styles.marginTop6]}>
                       <AmountInput
                         id="one-time-investment"

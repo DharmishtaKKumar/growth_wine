@@ -174,6 +174,8 @@ const BasketInvest: React.FC<BasketRouteProps> = (props: BasketRouteProps) => {
   const [showOtpModal, setShowOtpModal] = useState(false);
   const [paymentMethodModalStatus, setPaymentMethodModalStatus] = useState(false);
   const [paymentMethods, setPaymentMethods] = useState<any>([]);
+  const [investData] = useState(props?.route?.params?.invest_data);
+  const [paymentType, setPaymentType] = useState<string>('');
 
   useEffect(() => {
     const today = moment().format('DD-MM-YYYY'); // or 'YYYY-MM-DD' or 'dddd, MMMM Do YYYY'
@@ -320,6 +322,7 @@ const BasketInvest: React.FC<BasketRouteProps> = (props: BasketRouteProps) => {
     const payment = id == 1 ? 'NETBANKING' : id == 2 ? 'UPI' : 'MANDATE';
     setPaymentMethodModalStatus(false);
     _mfConfirmInvest(payment);
+    setPaymentType(payment);
   };
 
   //Function to handle continue
@@ -356,22 +359,43 @@ const BasketInvest: React.FC<BasketRouteProps> = (props: BasketRouteProps) => {
     }
   }
 
+  function _createMfInvestmentData(payment: any) {
+    const sip_amount = null;
+    const lumpsum_amount = lumpsumAmount
+      ? {
+          amount: lumpsumAmount,
+        }
+      : null;
+    const params = {
+      mf_id: investData.id,
+      payment_type: payment,
+      type: 'REINVEST',
+      lumpsum: lumpsum_amount,
+      sip: sip_amount,
+      mandate_id: null,
+      platform: 'mobile',
+    };
+    return params;
+  }
+
+  // API  Function - mf confirm invest
   async function _mfConfirmInvest(payment: any) {
-    const invest_data = props?.route?.params?.invest_data;
+    // const invest_data = props?.route?.params?.invest_data;
     setApiLoading(true);
     const get = false;
     const api = 'mf/confirm-invest';
     const token = null;
     const params = {
-      mf_id: invest_data.id,
-      payment_type: payment,
-      type: 'REINVEST',
-      lumpsum: {
-        amount: selectedTabId == 2 ? lumpsumAmount : sipAmount,
-      },
-      sip: true,
-      platform: 'mobile',
-      mandate_id: null,
+      // mf_id: invest_data.id,
+      // payment_type: payment,
+      // type: 'REINVEST',
+      // lumpsum: {
+      //   amount: selectedTabId == 2 ? lumpsumAmount : sipAmount,
+      // },
+      // sip: true,
+      // platform: 'mobile',
+      // mandate_id: null,
+      ..._createMfInvestmentData(payment),
     };
     try {
       const response = await Service(get, api, params, token);
@@ -387,23 +411,25 @@ const BasketInvest: React.FC<BasketRouteProps> = (props: BasketRouteProps) => {
     }
   }
 
+  // API  Function - mf invest
   async function _mfInvest(otp: number | string) {
-    const invest_data = props?.route?.params?.invest_data;
+    // const invest_data = props?.route?.params?.invest_data;
     setApiLoading(true);
     const get = false;
     const api = 'mf/invest';
     const token = null;
     const params = {
-      mf_id: invest_data.id,
+      // mf_id: invest_data.id,
+      // payment_type: 'UPI',
+      // type: 'REINVEST',
+      // lumpsum: {
+      //   amount: selectedTabId == 2 ? lumpsumAmount : sipAmount,
+      // },
+      // sip: null,
+      // platform: 'mobile',
+      // mandate_id: null,
       otp: otp,
-      payment_type: 'UPI',
-      type: 'REINVEST',
-      lumpsum: {
-        amount: selectedTabId == 2 ? lumpsumAmount : sipAmount,
-      },
-      sip: null,
-      platform: 'mobile',
-      mandate_id: null,
+      ..._createMfInvestmentData(paymentType),
     };
     try {
       const response = await Service(get, api, params, token);

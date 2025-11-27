@@ -64,9 +64,9 @@ const OrderList: React.FC = () => {
   const ORDER_FILTERS = useSelector((state: any) => state.Reducer.ORDER_FILTERS);
 
   const defaultFilter = {
-    date_range: ORDER_FILTERS?.date_range[0]?.id,
-    order_status: ORDER_FILTERS?.order_status[0]?.id,
-    order_type: ORDER_FILTERS?.order_type[0]?.id,
+    date_range: null,
+    order_status: null,
+    order_type: null,
   };
 
   const isFocused = useIsFocused();
@@ -133,7 +133,7 @@ const OrderList: React.FC = () => {
     setAppliedFilter(filterData);
     setFilterModal(false);
     setScreenLoader(true);
-    _getOrderList(pageNum, filterData);
+    _getOrderList(1, filterData);
   };
 
   // API Function - get order list
@@ -157,10 +157,10 @@ const OrderList: React.FC = () => {
         } else {
           if (page_num == 1) {
             setOrderList([...data.orders]);
-          } else if (page_num >= data.total_pages) {
+          } else if (page_num > data.total_pages) {
             setEndReached(true);
           } else {
-            setOrderList([...orderList, ...data.orders]);
+            setOrderList((prev) => [...prev, ...data.orders]); // ✅ correct
           }
         }
       } else if (response.status_code == 400) {
@@ -210,6 +210,7 @@ const OrderList: React.FC = () => {
           </View>
         ) : (
           <>
+            {/* <Text style={[Styles.fontSize14, Styles.colorBlack]}>Page number: {pageNum}</Text> */}
             {filteredOrderList?.length > 0 ? (
               <FlatList
                 data={filteredOrderList}
@@ -235,7 +236,9 @@ const OrderList: React.FC = () => {
                   );
                 }}
                 onEndReached={() => {
-                  _handlePagination(pageNum + 1);
+                  if (!screenLoader && !footerLoader && !endReached && pageNum > 1) {
+                    _handlePagination(pageNum + 1);
+                  }
                 }}
                 ListFooterComponent={() => {
                   return (
@@ -264,6 +267,7 @@ const OrderList: React.FC = () => {
         filterData={ORDER_FILTERS}
         onClose={() => setFilterModal(false)}
         onApplyFilter={_handleApplyFilter}
+        appliedFilters={appliedFilter}
       />
     </SafeAreaView>
   );

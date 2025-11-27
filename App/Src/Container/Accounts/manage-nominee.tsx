@@ -304,6 +304,7 @@ const ManageNominee: React.FC = () => {
             keyboardShouldPersistTaps={'always'}
             bounces={false}
             overScrollMode="never"
+            style={[Styles.flexOne]}
             showsVerticalScrollIndicator={false}
             contentContainerStyle={[Styles.padding16]}
           >
@@ -364,7 +365,7 @@ const ManageNominee: React.FC = () => {
             )}
           </ScrollView>
 
-          <View style={[Styles.margin16]}>
+          <View style={[Styles.marginHorizontal16, Styles.marginBottom16]}>
             <PrimaryButton
               type={1}
               loading={false}

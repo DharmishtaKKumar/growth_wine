@@ -287,7 +287,7 @@ const OrderDetail: React.FC<OrderDetailRouteProps> = (props: OrderDetailRoutePro
     };
     try {
       const response = await Service(get, api, params, token);
-      console.log(api, '==>', JSON.stringify(response));
+      console.log(api, '==>', JSON.stringify(response), JSON.stringify(params));
       if (response.status_code == 200) {
         setOrderDetail(response?.data?.summary);
         setFundList(response?.data?.funds);
@@ -314,6 +314,7 @@ const OrderDetail: React.FC<OrderDetailRouteProps> = (props: OrderDetailRoutePro
           bounces={false}
           overScrollMode="never"
           showsVerticalScrollIndicator={false}
+          style={[Styles.flexOne]}
           contentContainerStyle={[Styles.flexGrowOne, Styles.paddingHorizontal16]}
         >
           <View style={[Styles.marginTop8, Styles.marginBottom24, Styles.rowCenter]}>
