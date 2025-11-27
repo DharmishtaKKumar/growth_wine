@@ -123,7 +123,7 @@ const SignUp: React.FC<SignUpRouteProps> = (props: SignUpRouteProps) => {
 
   // Function - updating the country code
   const _handleCountryCode = (code: any) => {
-    console.log(code); // Inspect what structure it actually has
+    // console.log('code___',code); // Inspect what structure it actually has
     setCountryCode(code.country_code); // Adjust this based on actual structure
   };
 

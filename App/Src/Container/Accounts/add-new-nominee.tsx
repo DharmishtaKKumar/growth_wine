@@ -472,7 +472,7 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
 
       const total = existingTotal + Number(newNominee.allocation ?? 0);
 
-      if (total > 100) {
+      if (total != 100) {
         setApiLoading(false);
         setEditAllocationModal(true);
         return;
@@ -512,9 +512,11 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
   };
 
   const _handleAllocationSave = (updatedList: any[]) => {
+    // console.log("updatedList______updatedList___!!", JSON.stringify(updatedList));
+
     setNomineeData(updatedList);
     // call update
-    _updateNominee();
+    _updateNominee(updatedList);
   };
 
   // API Function - get states
@@ -536,6 +538,7 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
   // API Function - update nominee
   async function _updateNominee(list?: any[]) {
     const dataToFormat = Array.isArray(list) ? list : nomineeData;
+    // console.log('data_to_format____::', dataToFormat);
 
     const formatted_nominee = dataToFormat.map((item: any) => ({
       nominee_id: item?.nominee_id ?? null,
@@ -587,6 +590,7 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
 
     try {
       const response = await Service(get, api, params, token);
+
       if (response.status_code == 200) {
         Keyboard.dismiss();
         setShowOtpModal(true);
@@ -614,6 +618,7 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
     };
     try {
       const response = await Service(get, api, params, token);
+      // console.log('_confirmUpdateNominee___ADDING____!!!', {api}, JSON.stringify(params), response );
       if (response.status_code == 200) {
         if (nomineeStatus == 1) {
           setSuccessModal(true);

@@ -382,7 +382,7 @@ const Home: React.FC = () => {
       const response = await Service(get, api, params, token);
       console.log(api, 'response ::=>', JSON.stringify(response));
       if (response.status_code == 200) {
-        console.log(basketData);
+        // console.log('BASKET_DATA_____!', basketData);
         setHomeData(response?.data);
         setDashboardData(response?.data?.portfolio_data);
         if (

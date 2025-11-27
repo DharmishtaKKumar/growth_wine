@@ -48,7 +48,7 @@ const VerifyOtpModal: React.FC<VerifyOTPModalProps> = (props: VerifyOTPModalProp
 
   // Set email otp timer
   useEffect(() => {
-    console.log(JSON.stringify(PROFILE_DATA));
+    // console.log(JSON.stringify(PROFILE_DATA));
     if (second > 0) {
       setTimeout(() => setSecond(second - 1), 1000);
     }

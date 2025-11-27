@@ -5,10 +5,11 @@
  * Version : v1.1
  */
 import React, { useEffect, useState } from 'react';
-import { View, ScrollView, TouchableOpacity, Image, FlatList, Text } from 'react-native';
+import { View, ScrollView, TouchableOpacity, Image, FlatList, Text, Keyboard } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { useNavigation } from '@react-navigation/native';
+import { useSelector } from 'react-redux';
 
 // manual import
 import { COLORS, Styles } from '../../../Theme';
@@ -18,7 +19,12 @@ import { CustomNavBar } from '../../Component/Header';
 import { scaleWidth } from '../../../Helper/responsive';
 import Icon from '../../../Assets/icon';
 import Images from '../../../Assets/Images';
-import { DeleteModal, SuccessModal } from '../../Component/Modal';
+import {
+  DeleteModal,
+  EditAllocationModal,
+  SuccessModal,
+  VerifyOtpModal,
+} from '../../Component/Modal';
 import { Service } from '../../../Service';
 import { EmptyList, ScreenLoader } from '../../Component/Others';
 import Toast from 'react-native-toast-message';
@@ -39,17 +45,27 @@ const ManageNominee: React.FC = () => {
   // useNavigation variable
   const navigation = useNavigation<NavigationType>();
 
+  // useSelector variable
+  const GENERAL_DATA = useSelector((state: any) => state.Reducer.GENERAL_DATA);
+
   // useState variables
   const [nomineeList, setNomineeList] = useState<any>([]);
+  const [updatedNomineeList, setUpdatedNomineeList] = useState<any>([]);
   const [updateNomineeModal, setUpdateNomineeModal] = useState<boolean>(false);
   const [deleteModal, setDeleteModal] = useState<boolean>(false);
   const [successModal, setSuccessModal] = useState<boolean>(false);
+  const [showOtpModal, setShowOtpModal] = useState<boolean>(false);
+  const [invalidOtp, setInvalidOtp] = useState<boolean>(false);
+  const [showEditAllocationModal, setEditAllocationModal] = useState<boolean>(false);
   const [screenLoader, setScreenLoader] = useState<boolean>(true);
   const [selectedNomineeId, setSelectedNomineeId] = useState<number | null>(null);
   const [selectedNomineeData, setSelectedNomineeData] = useState<any>({});
   const [optOut, setOptOut] = useState<boolean>(true);
   const [nominationVisibility, setNominationVisibility] = useState<number | null>(null);
   const [nomineeNumber, setNomineeNumber] = useState<number | null>(null);
+  const [statementVisibility, _setStatusVisibility] = useState<number>(
+    GENERAL_DATA?.general_data?.nominations_info_visibility[0]?.id,
+  );
 
   useEffect(() => {
     _listNominee();
@@ -95,7 +111,40 @@ const ManageNominee: React.FC = () => {
 
   // Function - handle confirm delete
   const _confirmDelete = () => {
-    _deleteNominee();
+    const updatedList = nomineeList.filter((nominee) => nominee.nominee_id !== selectedNomineeId);
+    setUpdatedNomineeList(updatedList);
+    if (updatedList.length == 0) {
+      setDeleteModal(false);
+      _handleAllocationSave([]);
+    } else {
+      const totalAllocation = updatedList.reduce((sum: number, nominee: any) => {
+        return (
+          sum +
+          Number(
+            nominee.allocation ?? nominee.nominee_allocation ?? nominee.allocation_percentage ?? 0,
+          )
+        );
+      }, 0);
+
+      if (totalAllocation != 100) {
+        setDeleteModal(false);
+        setEditAllocationModal(true);
+        return;
+      }
+    }
+  };
+
+  // Function - handle otp
+  const _handleOtp = (otp: string) => {
+    Keyboard.dismiss();
+    setInvalidOtp(false);
+    setShowOtpModal(false);
+    _confirmUpdateNominee(otp);
+  };
+
+  const _handleAllocationSave = (updatedList: any[]) => {
+    setUpdatedNomineeList(updatedList);
+    _updateNominee(); // call update api
   };
 
   // Function - handle continue
@@ -112,6 +161,7 @@ const ManageNominee: React.FC = () => {
     const params = null;
     try {
       const response = await Service(get, api, params, token);
+      // console.log('list____!!!', {api}, JSON.stringify(response?.data?.nominees) );
       if (response.status_code == 200) {
         setNomineeList(response?.data?.nominees ?? []);
         setNominationVisibility(response?.data?.nominations_info_visibility ?? null);
@@ -135,11 +185,108 @@ const ManageNominee: React.FC = () => {
     };
     try {
       const response = await Service(get, api, params, token);
+      // console.log('_deleteNominee_____!!!', {api}, {params}, response );
       if (response.status_code == 200) {
         setDeleteModal(false);
         setSuccessModal(true);
       } else {
         Toast.show({ type: 'failure', text1: response?.message });
+      }
+    } catch (err) {
+      console.log('Something went wrong', err);
+    }
+  }
+
+  // API Function - update nominee
+  async function _updateNominee(list?: any[]) {
+    const dataToFormat = Array.isArray(list) ? list : updatedNomineeList;
+
+    const formatted_nominee =
+      dataToFormat.length > 0
+        ? dataToFormat.map((item: any) => ({
+            nominee_id: item?.nominee_id ?? null,
+            nominee_name: item?.nominee_name,
+            relation_id: item?.relation_id,
+            relation: item?.relation,
+            nominee_dob: item?.nominee_dob,
+            allocation: item?.allocation,
+            identity_proof_type: item?.identity_proof_type,
+            identity_proof_type_text: item?.identity_proof_type_text,
+            identity_proof_number: item?.identity_proof_number,
+            contact_detail: {
+              email: item?.contact_detail?.email ?? null,
+              country_code: item?.contact_detail?.country_code ?? null,
+              phone_number: item?.contact_detail?.phone_number ?? null,
+            },
+            nominee_address: {
+              address_line_1: item?.nominee_address?.address_line_1 ?? null,
+              state_id: item?.nominee_address?.state_id ?? null,
+              state_name: item?.nominee_address?.state_name ?? null,
+              city_id: item?.nominee_address?.city_id ?? null,
+              city: item?.nominee_address?.city ?? null,
+              pincode: item?.nominee_address?.pincode ?? null,
+              country_id: item?.nominee_address?.country_id ?? null,
+              country: item?.nominee_address?.country ?? null,
+            },
+            guardian_name: item?.guardian_name ?? null,
+            guardian_dob: item?.guardian_dob ?? null,
+            guardian_relationship_id: item?.guardian_relationship_id ?? null,
+            guardian_relationship: item?.guardian_relationship ?? null,
+            guardian_id_proof_type: item?.guardian_id_proof_type ?? null,
+            guardian_id_proof_type_text: item?.guardian_id_proof_type_text ?? null,
+            guardian_id_proof_number: item?.guardian_id_proof_number ?? null,
+            guardian_contact_detail: item?.guardian_contact_detail ?? {},
+            guardian_address: item?.guardian_address ?? {},
+            opt_in: item?.opt_in ?? true,
+          }))
+        : [];
+
+    const get = false;
+    const api = 'profile/upsert-nominee';
+    const token = null;
+    const params = {
+      is_nominee_available: formatted_nominee.length > 0,
+      nominations_info_visibility: statementVisibility,
+      nominee: formatted_nominee,
+    };
+    setUpdatedNomineeList(formatted_nominee);
+
+    try {
+      const response = await Service(get, api, params, token);
+
+      // console.log('_updateNominee___!!!', formatted_nominee.length > 0,  {api}, JSON.stringify(params), response );
+      if (response.status_code == 200) {
+        Keyboard.dismiss();
+        setShowOtpModal(true);
+      } else {
+        Toast.show({ type: 'failure', text1: response?.message });
+      }
+      setScreenLoader(false);
+    } catch (err) {
+      console.log('Something went wrong', err);
+      setScreenLoader(false);
+    }
+  }
+
+  // API Function - confirm save nominee
+  async function _confirmUpdateNominee(otp: string) {
+    const get = false;
+    const api = 'profile/confirm-nominee';
+    const token = null;
+    const params = {
+      // is_nominee_available: nomineeStatus == 2 ? true : false,
+      is_nominee_available: true,
+      nominations_info_visibility: statementVisibility,
+      otp: otp,
+      nominee: updatedNomineeList,
+    };
+    try {
+      const response = await Service(get, api, params, token);
+
+      if (response.status_code == 200) {
+        setSuccessModal(true);
+      } else {
+        Toast.show({ type: 'failure', text1: response.message });
       }
     } catch (err) {
       console.log('Something went wrong', err);
@@ -368,7 +515,7 @@ const ManageNominee: React.FC = () => {
             <PrimaryButton
               type={1}
               loading={false}
-              isDisabled={false}
+              isDisabled={nomineeList?.length == 3}
               card={false}
               label="Add new nominee"
               onPress={_handleAddNominee}
@@ -410,6 +557,30 @@ const ManageNominee: React.FC = () => {
           label="Understood"
           onClose={() => setSuccessModal(false)}
           onPress={_handleContinue}
+        />
+      )}
+
+      {showEditAllocationModal && (
+        <EditAllocationModal
+          show={showEditAllocationModal}
+          nominees={updatedNomineeList}
+          onSave={(updated: any[]) => {
+            _handleAllocationSave(updated);
+          }}
+          onClose={() => setEditAllocationModal(false)}
+        />
+      )}
+
+      {showOtpModal && (
+        <VerifyOtpModal
+          type={2}
+          show={showOtpModal}
+          title="OTP verification"
+          description="A 4-digit OTP has been sent to +91 92883 38882, Please enter it below to start importing your funds."
+          invalidOtp={invalidOtp}
+          loader={false}
+          onPress={_handleOtp}
+          onClose={() => setShowOtpModal(false)}
         />
       )}
     </SafeAreaView>
