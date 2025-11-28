@@ -23,7 +23,7 @@ import { EmptyList, ScreenLoader } from '../../Component/Others';
 
 // define types
 type RootStackParamList = {
-  'bank-detail': { id: number };
+  'bank-detail': { id: number; delete: boolean };
   'add-new-bank': undefined;
 };
 
@@ -59,6 +59,7 @@ const ManageBank: React.FC = () => {
   // useState variables
   const [bankList, setBankList] = useState<any>([]);
   const [screenLoader, setScreenLoader] = useState<boolean>(true);
+  const [deleteBank, setDeleteBank] = useState<boolean>(true);
 
   useEffect(() => {
     _listBank();
@@ -66,7 +67,7 @@ const ManageBank: React.FC = () => {
 
   // Function - handle bank detail
   const _handleBankDetail = (id: number) => {
-    navigation.navigate('bank-detail', { id: id });
+    navigation.navigate('bank-detail', { id: id, delete: deleteBank });
   };
 
   // Function - handle add bank
@@ -85,6 +86,11 @@ const ManageBank: React.FC = () => {
       console.log(api, '==>', JSON.stringify(response));
       if (response?.status_code == 200) {
         setBankList(response?.data);
+        if (response?.data?.length > 1) {
+          setDeleteBank(true);
+        } else {
+          setDeleteBank(false);
+        }
       } else {
         setBankList([]);
       }
@@ -209,16 +215,18 @@ const ManageBank: React.FC = () => {
           </View>
         )}
       </ScrollView>
-      <View style={[Styles.margin16]}>
-        <PrimaryButton
-          type={1}
-          isDisabled={false}
-          loading={false}
-          card={false}
-          label="Add bank account"
-          onPress={_handleAddBank}
-        />
-      </View>
+      {bankList?.length < 3 && (
+        <View style={[Styles.margin16]}>
+          <PrimaryButton
+            type={1}
+            isDisabled={false}
+            loading={false}
+            card={false}
+            label="Add bank account"
+            onPress={_handleAddBank}
+          />
+        </View>
+      )}
     </SafeAreaView>
   );
 };

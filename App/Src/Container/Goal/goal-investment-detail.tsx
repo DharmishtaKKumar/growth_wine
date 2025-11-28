@@ -208,7 +208,7 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
       console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
       if (response.status_code == 200) {
         setBaskets(response?.data?.baskets);
-        setSelectedBasketId(response?.data?.baskets?.basket_style_id);
+        setSelectedBasketId(response?.data?.baskets[0]?.basket_style_id);
       } else {
         setBaskets([]);
       }

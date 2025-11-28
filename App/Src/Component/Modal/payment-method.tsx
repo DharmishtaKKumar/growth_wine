@@ -20,6 +20,7 @@ type SetPaymentProp = {
   onPrimaryButtonHandle?: (id: any) => void;
   onPress?: (id: any) => void;
   onClose?: () => void;
+  loading: boolean;
 };
 
 const PaymentMethodModal: React.FC<SetPaymentProp> = (props: SetPaymentProp) => {
@@ -168,8 +169,8 @@ const PaymentMethodModal: React.FC<SetPaymentProp> = (props: SetPaymentProp) => 
             <PrimaryButton
               label={'Continue'}
               type={1}
-              isDisabled={false}
-              loading={false}
+              isDisabled={props.loading}
+              loading={props.loading}
               card={false}
               onPress={() => _handlePrimary()}
             />

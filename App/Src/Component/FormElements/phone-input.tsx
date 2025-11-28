@@ -31,6 +31,7 @@ type PhoneInputProps = {
   error: string;
   editable?: boolean;
   inputRef?: React.Ref<TextInput>;
+  countryList?: any[];
   onFocus?: () => void;
   onBlur?: () => void;
   onChangeText?: (text: string) => void;
@@ -43,7 +44,9 @@ const PhoneInput: React.FC<PhoneInputProps> = (props: PhoneInputProps) => {
   const [selectedCountry, setSelectedCountry] = useState<any>({});
 
   useEffect(() => {
-    const data = COUNTRY.COUNTRY_DATA.find((item: any) => item.country_code === props.countryCode);
+    const countryData = props.countryList ?? COUNTRY.COUNTRY_DATA;
+    const data = countryData.find((item: any) => item.country_code === props.countryCode);
+    // const data = COUNTRY.COUNTRY_DATA.find((item: any) => item.country_code === props.countryCode);
     if (data) setSelectedCountry(data);
   }, [props.countryCode]);
 
@@ -59,26 +62,6 @@ const PhoneInput: React.FC<PhoneInputProps> = (props: PhoneInputProps) => {
     setSelectedCountry(selected_country);
     props.onChangeCountryCode?.(selected_country);
   };
-
-  // let {
-  //   label,
-  //   value,
-  //   placeHolder,
-  //   onChangeText,
-  //   onSubmitEditing,
-  //   editable = true,
-  //   autoFocus,
-  //   returnKeyType,
-  //   secureTextEntry,
-  //   autoCapitalize,
-  //   autoCompleteType,
-  //   maxLength,
-  //   error,
-  //   inputRef,
-  //   onFocus,
-  //   onBlur,
-  //   isMandatory,
-  // } = props;
 
   return (
     <View>
@@ -194,7 +177,7 @@ const PhoneInput: React.FC<PhoneInputProps> = (props: PhoneInputProps) => {
         <CountryModal
           show={showModal}
           type={1}
-          data={COUNTRY.COUNTRY_DATA}
+          data={props.countryList ?? COUNTRY.COUNTRY_DATA}
           selectedId={selectedCountry}
           onClose={_handleCloseModal}
           onSelect={_handleOnSelection}

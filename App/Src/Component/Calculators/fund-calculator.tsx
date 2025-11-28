@@ -13,6 +13,9 @@ type CalculatorProps = {
   minYear: number;
   maxYear: number;
   defaultYear: number;
+  onChangeCalculatedAmount?: (amount: number | null) => void;
+  onChangeTenure?: (year: number) => void;
+  onTabChange?: (id: number) => void;
 };
 
 const TAB = [
@@ -42,11 +45,24 @@ const FundCalculator: React.FC<CalculatorProps> = (props: CalculatorProps) => {
   const [investedAmount, setInvestedAmount] = useState<number | null>(null);
 
   useEffect(() => {
+    // send initial tenure
+    props.onChangeTenure?.(tenure);
+
+    // send initial amount
+    const initialAmount = selectedTab == 1 ? sipAmount * tenure * 12 : lumpsumAmount;
+
+    setInvestedAmount(initialAmount);
+    props.onChangeCalculatedAmount?.(initialAmount);
+  }, []);
+
+  useEffect(() => {
     if (selectedTab == 1) {
       const invested_amount = sipAmount * tenure * 12;
       setInvestedAmount(invested_amount);
+      props.onChangeCalculatedAmount?.(invested_amount);
     } else {
       setInvestedAmount(lumpsumAmount);
+      props.onChangeCalculatedAmount?.(lumpsumAmount);
     }
   }, [selectedTab]);
 
@@ -76,16 +92,20 @@ const FundCalculator: React.FC<CalculatorProps> = (props: CalculatorProps) => {
   // Function - handle Tabs
   const _handleTabs = (id: number) => {
     setSelectedTab(id);
+    props.onTabChange?.(id);
   };
 
   // handling tenure slider
   const _handleSipSlider = (value: number) => {
     setTenure(value);
+    props.onChangeTenure?.(value);
     if (selectedTab == 1) {
       const invested_amount = sipAmount * value * 12;
+      props.onChangeCalculatedAmount?.(invested_amount);
       setInvestedAmount(invested_amount);
     } else {
       setInvestedAmount(lumpsumAmount);
+      props.onChangeCalculatedAmount?.(lumpsumAmount);
     }
   };
 
@@ -94,9 +114,11 @@ const FundCalculator: React.FC<CalculatorProps> = (props: CalculatorProps) => {
       setSipAmount(Number(val));
       const invested_amount = Number(val) * tenure * 12;
       setInvestedAmount(invested_amount);
+      props.onChangeCalculatedAmount?.(invested_amount);
     } else {
       setLumpsumAmount(Number(val));
       setInvestedAmount(Number(val));
+      props.onChangeCalculatedAmount?.(Number(val));
     }
   };
 

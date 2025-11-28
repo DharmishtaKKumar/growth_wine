@@ -708,7 +708,7 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
           showsVerticalScrollIndicator={false}
         >
           {/* status bar */}
-          <Statusbar type={2} />
+          <Statusbar type={1} />
 
           {/* navigation bar */}
           <View style={[Styles.marginTop12, Styles.paddingBottom4]}>

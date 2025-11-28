@@ -164,9 +164,7 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
       min_lumpsum: data?.min_lumpsum,
       invest_type: 'mf',
       type: 1,
-      invest_data: {
-        id: data.mf_id,
-      },
+      id: data.mf_id,
       //data: { name: data.scheme_name, image: data?.image },
     });
   };

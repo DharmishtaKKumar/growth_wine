@@ -34,6 +34,7 @@ import { Service } from '../../../Service';
 // import Toast from 'react-native-toast-message';
 import { FundCalculator } from '../../Component/Calculators';
 import { _formatToRupees } from '../../../Helper';
+import { _calculateGoalSip, _calculateLumpsumReturn } from '../../../Helper/functions';
 //import { AreaChart } from '../../Component/Chart';
 
 // define types
@@ -85,11 +86,21 @@ const BasketDetail: React.FC<BasketDetailRouteProps> = (props: BasketDetailRoute
   const [chartFilterId, setChartFilterId] = useState<number>(-1);
   const [apiLoading, setApiLoading] = useState<boolean>(false);
   const [filterData, setFilterData] = useState<any>([]);
+  const [tenure, setTenure] = useState<number | null>(null);
+  const [corpusAmount, setCorpusAmount] = useState<number | null>(null);
+  const [targetAmount, setTargetAmount] = useState<number | string>(0);
+  const [selectedInvestment, setSelectedInvestment] = useState<number>(1);
 
   useEffect(() => {
     setBasketId(props.route.params?.basketId);
     _getBasketDetails();
   }, [props.route.params?.basketId]);
+
+  useEffect(() => {
+    if (tenure && corpusAmount) {
+      _calculateSipLumpsum();
+    }
+  }, [tenure, corpusAmount]);
 
   useEffect(() => {
     if (chartFilterId != -1) {
@@ -115,19 +126,26 @@ const BasketDetail: React.FC<BasketDetailRouteProps> = (props: BasketDetailRoute
     }
   };
 
-  // Function - handle lumpsum
-  // const _handleLumpsum = () => {
-  //   navigation.navigate('basket-invest', { type: 2, data: { name: data.name, image: data.image } });
-  // };
-
   // Function - handle invest now
   const _handleInvestNow = () => {
     navigation.navigate('basket-invest', {
-      type: 1,
+      invest_type: 'basket',
+      id: basketId,
       data: { name: data.name, image: data?.image },
       min_sip: data?.meta_data?.min_sip,
       min_lumpsum: data?.meta_data?.min_lumpsum,
     });
+  };
+
+  const _calculateSipLumpsum = () => {
+    const return_rate = data?.return_percentage;
+    if (selectedInvestment == 1) {
+      const target_sip = _calculateGoalSip(corpusAmount, tenure, return_rate);
+      setTargetAmount(target_sip);
+    } else {
+      const target_sip = _calculateLumpsumReturn(corpusAmount, tenure, return_rate);
+      setTargetAmount(target_sip);
+    }
   };
 
   // API Function - get basket details
@@ -197,12 +215,15 @@ const BasketDetail: React.FC<BasketDetailRouteProps> = (props: BasketDetailRoute
     <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorDark]} edges={['top']}>
       <View style={[Styles.flexOne]}>
         <Statusbar type={3} />
-        <ImageBackground source={Images.basket_detail_bg} style={[Styles.Width360, Styles.flexOne]}>
-          {screenLoader == true ? (
-            <View style={[Styles.flexOne]}>
-              <ScreenLoader type={1} />
-            </View>
-          ) : (
+        {screenLoader == true ? (
+          <View style={[Styles.flexOne, Styles.backgroundColorWhite]}>
+            <ScreenLoader type={2} />
+          </View>
+        ) : (
+          <ImageBackground
+            source={Images.basket_detail_bg}
+            style={[Styles.Width360, Styles.flexOne]}
+          >
             <ScrollView
               ref={scrollRef}
               style={[Styles.flexOne]}
@@ -372,6 +393,9 @@ const BasketDetail: React.FC<BasketDetailRouteProps> = (props: BasketDetailRoute
                         minYear={data?.meta_data?.tenure?.min}
                         maxYear={data?.meta_data?.tenure?.max}
                         defaultYear={data?.meta_data?.tenure?.default}
+                        onChangeCalculatedAmount={(amount) => setCorpusAmount(amount)}
+                        onChangeTenure={(year) => setTenure(year)}
+                        onTabChange={(id) => setSelectedInvestment(id)}
                       />
                       <View
                         style={[
@@ -400,7 +424,7 @@ const BasketDetail: React.FC<BasketDetailRouteProps> = (props: BasketDetailRoute
                             Growthvine portfolio{' '}
                             <Text style={[Styles.colorSuccessGreen, Styles.poppinsSemiBold]}>
                               <Text style={[Styles.interMedium]}>₹</Text>
-                              {_formatToRupees(chartData?.basket_amount)}
+                              {_formatToRupees(targetAmount)}
                             </Text>
                           </Text>
                         </View>
@@ -483,8 +507,6 @@ const BasketDetail: React.FC<BasketDetailRouteProps> = (props: BasketDetailRoute
               </View> */}
               </View>
             </ScrollView>
-          )}
-          {!screenLoader && (
             <View style={[Styles.padding16, Styles.backgroundColorWhite]}>
               <PrimaryButton
                 type={1}
@@ -495,8 +517,8 @@ const BasketDetail: React.FC<BasketDetailRouteProps> = (props: BasketDetailRoute
                 onPress={_handleInvestNow}
               />
             </View>
-          )}
-        </ImageBackground>
+          </ImageBackground>
+        )}
       </View>
     </SafeAreaView>
   );

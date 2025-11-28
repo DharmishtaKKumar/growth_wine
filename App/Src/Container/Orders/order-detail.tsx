@@ -366,42 +366,53 @@ const OrderDetail: React.FC<OrderDetailRouteProps> = (props: OrderDetailRoutePro
             </View>
           </View>
           <View style={[Styles.row, Styles.spaceBetween]}>
-            <OrderDetails title={'Date'} data={orderDetail?.order_date} is_date={true} />
+            <OrderDetails
+              title={'Date'}
+              data={orderDetail?.order_date ?? '-'}
+              is_date={orderDetail?.order_date ? true : false}
+            />
             <OrderDetails
               title={'Amount'}
-              data={_formatToRupees(orderDetail?.amount)}
-              is_amount={true}
+              data={orderDetail?.amount ? _formatToRupees(orderDetail?.amount) : '-'}
+              is_amount={orderDetail?.amount ? true : false}
               flex_end={true}
             />
           </View>
           <View style={[Styles.row, Styles.spaceBetween]}>
-            <OrderDetails title={'Payment status'} data={orderDetail?.payment_status} />
-            <OrderDetails title={'Order status'} data={orderDetail?.order_status} flex_end={true} />
+            <OrderDetails title={'Payment status'} data={orderDetail?.payment_status ?? '-'} />
+            <OrderDetails
+              title={'Order status'}
+              data={orderDetail?.order_status ?? '-'}
+              flex_end={true}
+            />
           </View>
-          <View style={[Styles.rowSpaceCenter, Styles.marginBottom16]}>
-            <Text
-              style={[
-                Styles.poppinsSemiBold,
-                Styles.fontSize14,
-                Styles.lineHeight24,
-                Styles.colorPureBlack,
-              ]}
-            >
-              Fund details
-            </Text>
-            <TouchableOpacity
-              activeOpacity={0.7}
-              hitSlop={{ right: 20, left: 20, bottom: 20, top: 20 }}
-              onPress={_handleShowFunds}
-            >
-              <Icon
-                name="forward-move"
-                size={scaleWidth(18)}
-                color={COLORS.PURE_BLACK}
-                style={[showFundDetails == true ? Styles.transForm270 : Styles.transForm90]}
-              />
-            </TouchableOpacity>
-          </View>
+          {fundList.length > 0 && (
+            <View style={[Styles.rowSpaceCenter, Styles.marginBottom16]}>
+              <Text
+                style={[
+                  Styles.poppinsSemiBold,
+                  Styles.fontSize14,
+                  Styles.lineHeight24,
+                  Styles.colorPureBlack,
+                ]}
+              >
+                Fund details
+              </Text>
+              <TouchableOpacity
+                activeOpacity={0.7}
+                hitSlop={{ right: 20, left: 20, bottom: 20, top: 20 }}
+                onPress={_handleShowFunds}
+              >
+                <Icon
+                  name="forward-move"
+                  size={scaleWidth(18)}
+                  color={COLORS.PURE_BLACK}
+                  style={[showFundDetails == true ? Styles.transForm270 : Styles.transForm90]}
+                />
+              </TouchableOpacity>
+            </View>
+          )}
+
           {showFundDetails == true && (
             <>
               {fundList.map((item: any, index: number) => {

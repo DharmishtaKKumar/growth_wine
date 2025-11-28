@@ -911,7 +911,7 @@ const EditNomineeCard: React.FC<NomineeCardProps> = (props: NomineeCardProps) =>
                   secureTextEntry={false}
                   returnKeyType="done"
                   keyboardType="default"
-                  autoCapitalize="none"
+                  autoCapitalize="characters"
                   autoFocus={false}
                   onChangeText={(val) => setGuardianIdentityNumber(val)}
                   onBlur={() => _onBlurAnimation()}
@@ -1007,7 +1007,7 @@ const EditNomineeCard: React.FC<NomineeCardProps> = (props: NomineeCardProps) =>
                   secureTextEntry={false}
                   returnKeyType="done"
                   keyboardType="default"
-                  autoCapitalize="none"
+                  autoCapitalize="characters"
                   autoFocus={false}
                   onChangeText={(val) => setNomineeIdentityNumber(val)}
                   onBlur={() => _onBlurAnimation()}
