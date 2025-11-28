@@ -466,15 +466,33 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
       const newNominee = nomineeData[0]; // single add form
       const existing = existingNominees ?? [];
 
-      const existingTotal = existing.reduce((a: number, b: any) => {
-        return a + Number(b.allocation ?? b.nominee_allocation ?? b.allocation_percentage ?? 0);
+      const existingTotal = existing.reduce((sum: number, nominee: any) => {
+        return (
+          sum +
+          Number(
+            nominee.allocation ?? nominee.nominee_allocation ?? nominee.allocation_percentage ?? 0,
+          )
+        );
       }, 0);
 
-      const total = existingTotal + Number(newNominee.allocation ?? 0);
+      let total = existingTotal + Number(newNominee.allocation ?? 0);
 
+      // for edit nominee
       if (nomineeStatus == 2) {
         const modifiedNomineeList = _modifyNomineeList(existingNominees, newNominee);
         setFormattedNominee(modifiedNomineeList);
+
+        total = modifiedNomineeList.reduce((sum: number, nominee: any) => {
+          return (
+            sum +
+            Number(
+              nominee.allocation ??
+                nominee.nominee_allocation ??
+                nominee.allocation_percentage ??
+                0,
+            )
+          );
+        }, 0);
       }
 
       if (total != 100) {
