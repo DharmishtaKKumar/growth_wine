@@ -149,7 +149,7 @@ const HomeCard: React.FC<HomeCardProps> = (props: HomeCardProps) => {
         </View>
 
         <View style={[Styles.center, Styles.paddingTop14]}>
-          {props.images && props.images.length > 0 && <AnimationBubble images={props.images} />}
+          {props?.images && props?.images?.length > 0 && <AnimationBubble images={props.images} />}
         </View>
 
         <View style={[Styles.paddingTop12, Styles.center]}>
