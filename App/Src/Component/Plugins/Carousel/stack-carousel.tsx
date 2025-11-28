@@ -16,7 +16,7 @@ const StackCarousel: React.FC<StackCarouselProps> = ({
   data,
   renderItem,
   itemWidth = scaleWidth(328),
-  itemHeight = scaleWidth(230),
+  itemHeight = scaleWidth(180),
   itemContainerStyle,
 }) => {
   const ref = React.useRef<ICarouselInstance>(null);

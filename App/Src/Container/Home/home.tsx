@@ -516,14 +516,12 @@ const Home: React.FC = () => {
                 </View>
               </View>
 
-              <View style={[Styles.marginBottom16, Styles.paddingHorizontal16]}>
+              <View style={[Styles.marginBottom32, Styles.marginTop20, Styles.paddingHorizontal16]}>
                 <StackCarousel
                   data={basketData}
                   renderItem={({ item, index }) => (
                     <View
                       style={[
-                        Styles.marginTop20,
-                        Styles.marginBottom16,
                         { width: scaleWidth(306) },
                         basketData.length === 1 && Styles.alignSelfCenter,
                         Styles.row,
