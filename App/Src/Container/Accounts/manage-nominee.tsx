@@ -97,7 +97,13 @@ const ManageNominee: React.FC = () => {
 
   // Function - handle opt out
   const _handleOptOut = () => {
-    setOptOut(!optOut);
+    // pop-up confirmation modal if there is nominee in the list
+    if (!optOut && nomineeList?.length > 0) {
+      setOptOut(true);
+      setDeleteModal(true);
+    } else {
+      Toast.show({ type: 'failure', text1: 'Please add a nominee to opt in' });
+    }
   };
 
   // Function - handle add new nominee
@@ -113,7 +119,8 @@ const ManageNominee: React.FC = () => {
   const _confirmDelete = () => {
     const updatedList = nomineeList.filter((nominee) => nominee.nominee_id !== selectedNomineeId);
     setUpdatedNomineeList(updatedList);
-    if (updatedList.length == 0) {
+    if (updatedList.length == 0 || optOut) {
+      // console.log('IN new flow !!!!', nomineeList.length, updatedList.length);
       setDeleteModal(false);
       _handleAllocationSave([]);
     } else {
@@ -144,7 +151,7 @@ const ManageNominee: React.FC = () => {
 
   const _handleAllocationSave = (updatedList: any[]) => {
     setUpdatedNomineeList(updatedList);
-    _updateNominee(); // call update api
+    _updateNominee(updatedList); // call update api
   };
 
   // Function - handle continue
@@ -163,10 +170,16 @@ const ManageNominee: React.FC = () => {
       const response = await Service(get, api, params, token);
       // console.log('list____!!!', {api}, JSON.stringify(response?.data?.nominees) );
       if (response.status_code == 200) {
+        if (response?.data?.nominees?.length == 0) {
+          setOptOut(true);
+        } else {
+          setOptOut(false);
+        }
         setNomineeList(response?.data?.nominees ?? []);
         setNominationVisibility(response?.data?.nominations_info_visibility ?? null);
       } else {
         setNomineeList([]);
+        setOptOut(true);
       }
       setScreenLoader(false);
     } catch (err) {
@@ -282,7 +295,7 @@ const ManageNominee: React.FC = () => {
     };
     try {
       const response = await Service(get, api, params, token);
-
+      // console.log('confirm-nominee____||___!!!', updatedNomineeList.length,  {api}, JSON.stringify(params), response );
       if (response.status_code == 200) {
         setSuccessModal(true);
       } else {
@@ -463,7 +476,7 @@ const ManageNominee: React.FC = () => {
                 onPress={_handleOptOut}
               >
                 <Image
-                  source={optOut ? Images.opt_out : Images.switch_on}
+                  source={!optOut ? Images.opt_out : Images.switch_on}
                   style={[Styles.Height20, Styles.Width36, Styles.resizeModeContain]}
                 />
               </TouchableOpacity>
@@ -481,7 +494,7 @@ const ManageNominee: React.FC = () => {
 
             {nomineeList.length > 0 ? (
               <View>
-                {optOut && (
+                {!optOut && (
                   <FlatList
                     data={nomineeList}
                     bounces={false}
@@ -544,7 +557,12 @@ const ManageNominee: React.FC = () => {
           message="This action will remove the nominee permanently. Do you want to continue?"
           cancelLabel="Cancel"
           label="Proceed"
-          onCancel={() => setDeleteModal(false)}
+          onCancel={() => {
+            setDeleteModal(false);
+            if (nomineeList?.length > 0) {
+              setOptOut(false);
+            }
+          }}
           onProceed={_confirmDelete}
         />
       )}
@@ -581,7 +599,12 @@ const ManageNominee: React.FC = () => {
           invalidOtp={invalidOtp}
           loader={false}
           onPress={_handleOtp}
-          onClose={() => setShowOtpModal(false)}
+          onClose={() => {
+            setShowOtpModal(false);
+            if (nomineeList?.length > 0) {
+              setOptOut(false);
+            }
+          }}
         />
       )}
     </SafeAreaView>
