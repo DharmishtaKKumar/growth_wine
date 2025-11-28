@@ -144,290 +144,285 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
 
     setNomineeNumber(props?.route?.params?.nomineeNumber ?? 0);
   }, [props.route.params?.nomineeData, GENERAL_DATA, isFocused]);
+  // console.log('nomineeData____::', nomineeData.length, JSON.stringify(nomineeData));
 
   // Function - validating nominee input details
   const _validateNomineeData = () => {
     const local_nominees = nomineeData;
     setNomineeErrors([]);
+    const i = local_nominees.length - 1;
     const nominee_validation = [];
     let nominee_errors = {};
     let validation_status = false;
 
-    for (let i = 0; i < local_nominees.length; i++) {
-      const mob_regex = /^[6-9]{1}[0-9]{9}$/;
-      const email_regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      nominee_errors = {};
-      let nominee_age = null;
+    const mob_regex = /^[6-9]{1}[0-9]{9}$/;
+    const email_regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    let nominee_age = null;
 
-      if (local_nominees[i]['nominee_dob'] != null) {
-        const new_date = _formatDate(local_nominees[i]['nominee_dob']);
-        const formatted_date = new Date(new_date);
-        nominee_age = _getAge(formatted_date);
-      }
+    if (local_nominees[i]['nominee_dob'] != null) {
+      const new_date = _formatDate(local_nominees[i]['nominee_dob']);
+      const formatted_date = new Date(new_date);
+      nominee_age = _getAge(formatted_date);
+    }
 
+    if (
+      local_nominees[i]['nominee_name'] == null ||
+      local_nominees[i]['nominee_name'].length == 0
+    ) {
+      nominee_errors = {
+        index: i,
+        name: 'Name is required',
+      };
+    } else if (
+      !/^[A-Za-z\s]+$/.test(local_nominees[i]['nominee_name']) ||
+      local_nominees[i]['nominee_name'].length < 3
+    ) {
+      nominee_errors = {
+        index: i,
+        name: 'Name should be letters only and minimum 3 characters',
+      };
+    } else if (local_nominees[i]['nominee_dob'] == null) {
+      nominee_errors = {
+        index: i,
+        dateOfBirth: 'Date of birth is required',
+      };
+    } else if (local_nominees[i]['relation_id'] == '' || local_nominees[i]['relation_id'] == null) {
+      nominee_errors = {
+        index: i,
+        relation: 'Relation is required',
+      };
+    } else if (local_nominees[i]['allocation'] == null || local_nominees[i]['allocation'] == 0) {
+      nominee_errors = {
+        index: i,
+        allocation: 'Allocation is required',
+      };
+    } else if (nominee_age <= 17) {
       if (
-        local_nominees[i]['nominee_name'] == null ||
-        local_nominees[i]['nominee_name'].length == 0
+        local_nominees[i]['guardian_name'] == undefined ||
+        local_nominees[i]['guardian_name'] == null ||
+        local_nominees[i]['guardian_name'].length == 0
       ) {
         nominee_errors = {
           index: i,
-          name: 'Name is required',
+          guardianName: 'Guardian name is required',
         };
       } else if (
-        !/^[A-Za-z\s]+$/.test(local_nominees[i]['nominee_name']) ||
-        local_nominees[i]['nominee_name'].length < 3
+        local_nominees[i]['guardian_relationship'] == null ||
+        local_nominees[i]['guardian_relationship'].length == 0
       ) {
         nominee_errors = {
           index: i,
-          name: 'Name should be letters only and minimum 3 characters',
-        };
-      } else if (local_nominees[i]['nominee_dob'] == null) {
-        nominee_errors = {
-          index: i,
-          dateOfBirth: 'Date of birth is required',
+          guardianRelationship: 'Choose relation with nominee',
         };
       } else if (
-        local_nominees[i]['relation_id'] == '' ||
-        local_nominees[i]['relation_id'] == null
+        local_nominees[i]['guardian_id_proof_number'] == '' ||
+        local_nominees[i]['guardian_id_proof_number'] == null
       ) {
         nominee_errors = {
           index: i,
-          relation: 'Relation is required',
+          guardianIdentityNumber: 'Identity document number is required',
         };
-      } else if (local_nominees[i]['allocation'] == null || local_nominees[i]['allocation'] == 0) {
+      } else if (
+        local_nominees[i]['guardian_id_proof_type'] == '' ||
+        local_nominees[i]['guardian_id_proof_type'] == null
+      ) {
         nominee_errors = {
           index: i,
-          allocation: 'Allocation is required',
+          guardianIdProofId: 'Identity document is required',
         };
-      } else if (nominee_age <= 17) {
-        if (
-          local_nominees[i]['guardian_name'] == undefined ||
-          local_nominees[i]['guardian_name'] == null ||
-          local_nominees[i]['guardian_name'].length == 0
-        ) {
-          nominee_errors = {
-            index: i,
-            guardianName: 'Guardian name is required',
-          };
-        } else if (
-          local_nominees[i]['guardian_relationship'] == null ||
-          local_nominees[i]['guardian_relationship'].length == 0
-        ) {
-          nominee_errors = {
-            index: i,
-            guardianRelationship: 'Choose relation with nominee',
-          };
-        } else if (
-          local_nominees[i]['guardian_id_proof_number'] == '' ||
-          local_nominees[i]['guardian_id_proof_number'] == null
-        ) {
-          nominee_errors = {
-            index: i,
-            guardianIdentityNumber: 'Identity document number is required',
-          };
-        } else if (
-          local_nominees[i]['guardian_id_proof_type'] == '' ||
-          local_nominees[i]['guardian_id_proof_type'] == null
-        ) {
-          nominee_errors = {
-            index: i,
-            guardianIdProofId: 'Identity document is required',
-          };
-        } else if (
-          local_nominees[i].guardian_contact_detail.phone_number == null ||
-          local_nominees[i].guardian_contact_detail.phone_number == 0
-        ) {
-          nominee_errors = {
-            index: i,
-            guardianPhone: 'Phone number is required',
-          };
-        } else if (
-          local_nominees[i].guardian_contact_detail.phone_number != null &&
-          !local_nominees[i].guardian_contact_detail.phone_number.match(mob_regex)
-        ) {
-          nominee_errors = {
-            index: i,
-            guardianPhone: 'Invalid phone number',
-          };
-        } else if (
-          local_nominees[i].guardian_contact_detail.email == null ||
-          local_nominees[i].guardian_contact_detail.email == ''
-        ) {
-          nominee_errors = {
-            index: i,
-            guardianEmail: 'Email is required',
-          };
-        } else if (!local_nominees[i]['guardian_contact_detail']['email'].match(email_regex)) {
-          nominee_errors = {
-            index: i,
-            guardianEmail: 'Email is not valid',
-          };
-        } else if (
-          local_nominees[i].guardian_address.address_line_1 == null ||
-          local_nominees[i].guardian_address.address_line_1 == ''
-        ) {
-          nominee_errors = {
-            index: i,
-            guardianAddressLineOne: 'Address line 1 is required',
-          };
-        } else if (
-          local_nominees[i].guardian_address.country == null ||
-          local_nominees[i].guardian_address.country == ''
-        ) {
-          nominee_errors = {
-            index: i,
-            guardianCountry: 'Country is required',
-          };
-        } else if (
-          local_nominees[i].guardian_address.state_name == null ||
-          local_nominees[i].guardian_address.state_name == ''
-        ) {
-          nominee_errors = {
-            index: i,
-            guardianState: 'State is required',
-          };
-        } else if (
-          !/^[A-Za-z\s]+$/.test(local_nominees[i].guardian_address.state_name) ||
-          local_nominees[i].guardian_address.state_name.length < 3
-        ) {
-          nominee_errors = {
-            index: i,
-            guardianState: 'State should contain only letters and minimum 3 characters',
-          };
-        } else if (
-          local_nominees[i].guardian_address.city == null ||
-          local_nominees[i].guardian_address.city == ''
-        ) {
-          nominee_errors = {
-            index: i,
-            guardianCity: 'City is required',
-          };
-        } else if (
-          !/^[A-Za-z\s]+$/.test(local_nominees[i].guardian_address.city) ||
-          local_nominees[i].guardian_address.city.length < 3
-        ) {
-          nominee_errors = {
-            index: i,
-            guardianCity: 'City should be letters only and minimum 3 characters',
-          };
-        } else if (
-          local_nominees[i].guardian_address.pincode == null ||
-          local_nominees[i].guardian_address.pincode == ''
-        ) {
-          nominee_errors = {
-            index: i,
-            guardianPincode: 'Pin number is required',
-          };
-        }
-      } else {
-        if (
-          local_nominees[i]['identity_proof_number'] == '' ||
-          local_nominees[i]['identity_proof_number'] == null
-        ) {
-          nominee_errors = {
-            index: i,
-            nomineeIdentityDocumentNumber: 'Identity document number is required',
-          };
-        } else if (
-          local_nominees[i]['identity_proof_type'] == '' ||
-          local_nominees[i]['identity_proof_type'] == null
-        ) {
-          nominee_errors = {
-            index: i,
-            nomineeIdentityDocumentId: 'Identity document is required',
-          };
-        } else if (
-          local_nominees[i].contact_detail.phone_number == null ||
-          local_nominees[i].contact_detail.phone_number == 0
-        ) {
-          nominee_errors = {
-            index: i,
-            nomineePhoneNumber: 'Phone number is required',
-          };
-        } else if (
-          local_nominees[i].contact_detail.phone_number != null &&
-          !local_nominees[i].contact_detail.phone_number.match(mob_regex)
-        ) {
-          nominee_errors = {
-            index: i,
-            nomineePhoneNumber: 'Invalid phone number',
-          };
-        } else if (
-          local_nominees[i].contact_detail.email == null ||
-          local_nominees[i].contact_detail.email == ''
-        ) {
-          nominee_errors = {
-            index: i,
-            nomineeEmail: 'Email is required',
-          };
-        } else if (!local_nominees[i]['contact_detail']['email'].match(email_regex)) {
-          nominee_errors = {
-            index: i,
-            nomineeEmail: 'Email is not valid',
-          };
-        } else if (
-          local_nominees[i].nominee_address.address_line_1 == null ||
-          local_nominees[i].nominee_address.address_line_1 == ''
-        ) {
-          nominee_errors = {
-            index: i,
-            nomineeAddressLineOne: 'Address line 1 is required',
-          };
-        } else if (
-          local_nominees[i].nominee_address.country == null ||
-          local_nominees[i].nominee_address.country == ''
-        ) {
-          nominee_errors = {
-            index: i,
-            selectedNomineeCountryId: 'Country is required',
-          };
-        } else if (
-          local_nominees[i].nominee_address.state_name == null ||
-          local_nominees[i].nominee_address.state_name == ''
-        ) {
-          nominee_errors = {
-            index: i,
-            nomineeState: 'State is required',
-          };
-        } else if (
-          !/^[A-Za-z\s]+$/.test(local_nominees[i].nominee_address.state_name) ||
-          local_nominees[i].nominee_address.state_name.length < 3
-        ) {
-          nominee_errors = {
-            index: i,
-            nomineeState: 'State should be letters only and minimum 3 characters',
-          };
-        } else if (
-          local_nominees[i].nominee_address.city == null ||
-          local_nominees[i].nominee_address.city == ''
-        ) {
-          nominee_errors = {
-            index: i,
-            nomineeCity: 'City is required',
-          };
-        } else if (
-          !/^[A-Za-z\s]+$/.test(local_nominees[i].nominee_address.city) ||
-          local_nominees[i].nominee_address.city.length < 3
-        ) {
-          nominee_errors = {
-            index: i,
-            nomineeCity: 'City should be letters only and minimum 3 characters',
-          };
-        } else if (
-          local_nominees[i].nominee_address.pincode == null ||
-          local_nominees[i].nominee_address.pincode == ''
-        ) {
-          nominee_errors = {
-            index: i,
-            nomineeAddressPin: 'Pin number is required',
-          };
-        }
+      } else if (
+        local_nominees[i].guardian_contact_detail.phone_number == null ||
+        local_nominees[i].guardian_contact_detail.phone_number == 0
+      ) {
+        nominee_errors = {
+          index: i,
+          guardianPhone: 'Phone number is required',
+        };
+      } else if (
+        local_nominees[i].guardian_contact_detail.phone_number != null &&
+        !local_nominees[i].guardian_contact_detail.phone_number.match(mob_regex)
+      ) {
+        nominee_errors = {
+          index: i,
+          guardianPhone: 'Invalid phone number',
+        };
+      } else if (
+        local_nominees[i].guardian_contact_detail.email == null ||
+        local_nominees[i].guardian_contact_detail.email == ''
+      ) {
+        nominee_errors = {
+          index: i,
+          guardianEmail: 'Email is required',
+        };
+      } else if (!local_nominees[i]['guardian_contact_detail']['email'].match(email_regex)) {
+        nominee_errors = {
+          index: i,
+          guardianEmail: 'Email is not valid',
+        };
+      } else if (
+        local_nominees[i].guardian_address.address_line_1 == null ||
+        local_nominees[i].guardian_address.address_line_1 == ''
+      ) {
+        nominee_errors = {
+          index: i,
+          guardianAddressLineOne: 'Address line 1 is required',
+        };
+      } else if (
+        local_nominees[i].guardian_address.country == null ||
+        local_nominees[i].guardian_address.country == ''
+      ) {
+        nominee_errors = {
+          index: i,
+          guardianCountry: 'Country is required',
+        };
+      } else if (
+        local_nominees[i].guardian_address.state_name == null ||
+        local_nominees[i].guardian_address.state_name == ''
+      ) {
+        nominee_errors = {
+          index: i,
+          guardianState: 'State is required',
+        };
+      } else if (
+        !/^[A-Za-z\s]+$/.test(local_nominees[i].guardian_address.state_name) ||
+        local_nominees[i].guardian_address.state_name.length < 3
+      ) {
+        nominee_errors = {
+          index: i,
+          guardianState: 'State should contain only letters and minimum 3 characters',
+        };
+      } else if (
+        local_nominees[i].guardian_address.city == null ||
+        local_nominees[i].guardian_address.city == ''
+      ) {
+        nominee_errors = {
+          index: i,
+          guardianCity: 'City is required',
+        };
+      } else if (
+        !/^[A-Za-z\s]+$/.test(local_nominees[i].guardian_address.city) ||
+        local_nominees[i].guardian_address.city.length < 3
+      ) {
+        nominee_errors = {
+          index: i,
+          guardianCity: 'City should be letters only and minimum 3 characters',
+        };
+      } else if (
+        local_nominees[i].guardian_address.pincode == null ||
+        local_nominees[i].guardian_address.pincode == ''
+      ) {
+        nominee_errors = {
+          index: i,
+          guardianPincode: 'Pin number is required',
+        };
       }
+    } else {
+      if (
+        local_nominees[i]['identity_proof_number'] == '' ||
+        local_nominees[i]['identity_proof_number'] == null
+      ) {
+        nominee_errors = {
+          index: i,
+          nomineeIdentityDocumentNumber: 'Identity document number is required',
+        };
+      } else if (
+        local_nominees[i]['identity_proof_type'] == '' ||
+        local_nominees[i]['identity_proof_type'] == null
+      ) {
+        nominee_errors = {
+          index: i,
+          nomineeIdentityDocumentId: 'Identity document is required',
+        };
+      } else if (
+        local_nominees[i].contact_detail.phone_number == null ||
+        local_nominees[i].contact_detail.phone_number == 0
+      ) {
+        nominee_errors = {
+          index: i,
+          nomineePhoneNumber: 'Phone number is required',
+        };
+      } else if (
+        local_nominees[i].contact_detail.phone_number != null &&
+        !local_nominees[i].contact_detail.phone_number.match(mob_regex)
+      ) {
+        nominee_errors = {
+          index: i,
+          nomineePhoneNumber: 'Invalid phone number',
+        };
+      } else if (
+        local_nominees[i].contact_detail.email == null ||
+        local_nominees[i].contact_detail.email == ''
+      ) {
+        nominee_errors = {
+          index: i,
+          nomineeEmail: 'Email is required',
+        };
+      } else if (!local_nominees[i]['contact_detail']['email'].match(email_regex)) {
+        nominee_errors = {
+          index: i,
+          nomineeEmail: 'Email is not valid',
+        };
+      } else if (
+        local_nominees[i].nominee_address.address_line_1 == null ||
+        local_nominees[i].nominee_address.address_line_1 == ''
+      ) {
+        nominee_errors = {
+          index: i,
+          nomineeAddressLineOne: 'Address line 1 is required',
+        };
+      } else if (
+        local_nominees[i].nominee_address.country == null ||
+        local_nominees[i].nominee_address.country == ''
+      ) {
+        nominee_errors = {
+          index: i,
+          selectedNomineeCountryId: 'Country is required',
+        };
+      } else if (
+        local_nominees[i].nominee_address.state_name == null ||
+        local_nominees[i].nominee_address.state_name == ''
+      ) {
+        nominee_errors = {
+          index: i,
+          nomineeState: 'State is required',
+        };
+      } else if (
+        !/^[A-Za-z\s]+$/.test(local_nominees[i].nominee_address.state_name) ||
+        local_nominees[i].nominee_address.state_name.length < 3
+      ) {
+        nominee_errors = {
+          index: i,
+          nomineeState: 'State should be letters only and minimum 3 characters',
+        };
+      } else if (
+        local_nominees[i].nominee_address.city == null ||
+        local_nominees[i].nominee_address.city == ''
+      ) {
+        nominee_errors = {
+          index: i,
+          nomineeCity: 'City is required',
+        };
+      } else if (
+        !/^[A-Za-z\s]+$/.test(local_nominees[i].nominee_address.city) ||
+        local_nominees[i].nominee_address.city.length < 3
+      ) {
+        nominee_errors = {
+          index: i,
+          nomineeCity: 'City should be letters only and minimum 3 characters',
+        };
+      } else if (
+        local_nominees[i].nominee_address.pincode == null ||
+        local_nominees[i].nominee_address.pincode == ''
+      ) {
+        nominee_errors = {
+          index: i,
+          nomineeAddressPin: 'Pin number is required',
+        };
+      }
+    }
 
-      if (Object.keys(nominee_errors).length != 0) {
-        nominee_validation.push(nominee_errors);
-        break;
-      }
+    if (Object.keys(nominee_errors).length != 0) {
+      nominee_validation.push(nominee_errors);
     }
     validation_status = nominee_validation.length == 0;
     setNomineeErrors(nominee_validation);
@@ -440,27 +435,28 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
   };
 
   // Function - prepare combined nominee list for modal
-  const _buildCombinedNomineeList = () => {
-    const existing = existingNominees ?? [];
+  // const _buildCombinedNomineeList = () => {
+  //   const existing = existingNominees ?? [];
 
-    const normalizedExisting = existing.map((n: any) => ({
-      ...n,
-      allocation: Number(n.allocation ?? n.nominee_allocation ?? n.allocation_percentage ?? 0),
-    }));
+  //   const normalizedExisting = existing.map((n: any) => ({
+  //     ...n,
+  //     allocation: Number(n.allocation ?? n.nominee_allocation ?? n.allocation_percentage ?? 0),
+  //   }));
 
-    const newNominee = nomineeData && nomineeData[0] ? { ...nomineeData[0] } : null;
-    if (newNominee) {
-      newNominee.allocation = Number(newNominee.allocation ?? newNominee.nominee_allocation ?? 0);
-      newNominee.nominee_id = newNominee.nominee_id ?? null;
-    }
+  //   const newNominee = nomineeData && nomineeData[0] ? { ...nomineeData[0] } : null;
+  //   if (newNominee) {
+  //     newNominee.allocation = Number(newNominee.allocation ?? newNominee.nominee_allocation ?? 0);
+  //     newNominee.nominee_id = newNominee.nominee_id ?? null;
+  //   }
 
-    const combined = newNominee ? [...normalizedExisting, newNominee] : [...normalizedExisting];
-    return combined;
-  };
+  //   const combined = newNominee ? [...normalizedExisting, newNominee] : [...normalizedExisting];
+  //   return combined;
+  // };
 
   // Function - handle add new nominee
   const _handleAddNominee = () => {
     const validation = _validateNomineeData();
+    // console.log('enter', existingNominees.length, nomineeData.length, validation);
     if (validation == true) {
       setApiLoading(true);
       const newNominee = nomineeData[0]; // single add form
@@ -620,7 +616,7 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
 
     try {
       const response = await Service(get, api, params, token);
-
+      // console.log('_upload-nominee__ADDING____!!!', formatted_nominee.length,  {api}, JSON.stringify(params), response );
       if (response.status_code == 200) {
         Keyboard.dismiss();
         setShowOtpModal(true);
@@ -691,23 +687,18 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
           </Text>
         </View>
         <View style={[Styles.marginTop16]}>
-          {nomineeData.map((item: any, index: any) => {
-            const lastNominee = nomineeData[nomineeData.length - 1];
-            return (
-              <View key={index}>
-                <EditNomineeCard
-                  data={lastNominee}
-                  relationData={GENERAL_DATA?.general_data?.nominee_relation}
-                  documentType={GENERAL_DATA?.general_data?.nominee_identity_proof}
-                  countries={GENERAL_DATA?.country_data}
-                  states={states}
-                  error={nomineeErrors}
-                  index={index}
-                  updatedData={_handleNomineeData}
-                />
-              </View>
-            );
-          })}
+          <View>
+            <EditNomineeCard
+              data={nomineeData[nomineeData.length - 1]}
+              relationData={GENERAL_DATA?.general_data?.nominee_relation}
+              documentType={GENERAL_DATA?.general_data?.nominee_identity_proof}
+              countries={GENERAL_DATA?.country_data}
+              states={states}
+              error={nomineeErrors}
+              index={nomineeData.length - 1}
+              updatedData={_handleNomineeData}
+            />
+          </View>
         </View>
         <View style={[Styles.marginBottom20]}>
           <RadioGroup

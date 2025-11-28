@@ -1,5 +1,6 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { View, Animated } from 'react-native';
+import React, { useEffect, useRef, useState, useCallback } from 'react';
+import { View, Animated, AppState } from 'react-native';
+import { useFocusEffect } from '@react-navigation/native';
 import { Styles } from '../../../Theme';
 
 type AnimationBubbleProps = {
@@ -10,6 +11,9 @@ const AnimationBubble: React.FC<AnimationBubbleProps> = ({ images: propImages })
   const scaleAnimation = useRef(new Animated.Value(0.3)).current;
   const [currentIndex, setCurrentIndex] = useState(0);
   const [images, setImages] = useState<any[]>([]);
+  const animationRef = useRef<Animated.CompositeAnimation | null>(null);
+  const isActiveRef = useRef(true);
+  const appState = useRef(AppState.currentState);
 
   useEffect(() => {
     if (propImages && propImages.length > 0) {
@@ -17,8 +21,10 @@ const AnimationBubble: React.FC<AnimationBubbleProps> = ({ images: propImages })
     }
   }, [propImages]);
 
-  const runAnimation = () => {
-    Animated.sequence([
+  const runAnimation = useCallback(() => {
+    if (!isActiveRef.current || images.length === 0) return;
+
+    animationRef.current = Animated.sequence([
       Animated.timing(scaleAnimation, {
         toValue: 1,
         duration: 800,
@@ -29,21 +35,69 @@ const AnimationBubble: React.FC<AnimationBubbleProps> = ({ images: propImages })
         duration: 800,
         useNativeDriver: true,
       }),
-    ]).start(() => {
-      setCurrentIndex((prevIndex) => (prevIndex + 1) % images.length);
-      runAnimation();
-    });
-  };
+    ]);
 
+    animationRef.current.start(({ finished }) => {
+      if (finished && isActiveRef.current) {
+        setCurrentIndex((prevIndex) => (prevIndex + 1) % images.length);
+        runAnimation();
+      }
+    });
+  }, [images, scaleAnimation]);
+
+  // Stop animation when screen is not in-focus
+  useFocusEffect(
+    useCallback(() => {
+      isActiveRef.current = true;
+      if (images.length > 0) {
+        runAnimation();
+      }
+
+      return () => {
+        isActiveRef.current = false;
+        if (animationRef.current) {
+          animationRef.current.stop();
+        }
+      };
+    }, [images, runAnimation]),
+  );
+
+  // Handle background/foreground state changes
   useEffect(() => {
-    if (images.length > 0) {
-      runAnimation();
-    }
+    const subscription = AppState.addEventListener('change', (nextAppState) => {
+      if (appState.current.match(/active/) && nextAppState === 'background') {
+        isActiveRef.current = false;
+        if (animationRef.current) {
+          animationRef.current.stop();
+        }
+      } else if (appState.current.match(/background/) && nextAppState === 'active') {
+        isActiveRef.current = true;
+        if (images.length > 0) {
+          runAnimation();
+        }
+      }
+      appState.current = nextAppState;
+    });
 
     return () => {
+      subscription.remove();
+    };
+  }, [images, runAnimation]);
+
+  // Clean up
+  useEffect(() => {
+    return () => {
+      isActiveRef.current = false;
+      if (animationRef.current) {
+        animationRef.current.stop();
+      }
       scaleAnimation.stopAnimation();
     };
-  }, [images]);
+  }, [scaleAnimation]);
+
+  if (images.length === 0) {
+    return null;
+  }
 
   return (
     <View style={Styles.center}>
@@ -80,4 +134,4 @@ const AnimationBubble: React.FC<AnimationBubbleProps> = ({ images: propImages })
   );
 };
 
-export default AnimationBubble;
+export default React.memo(AnimationBubble);

@@ -15,11 +15,14 @@ import {
   TextInput,
   FlatList,
   ScrollView,
+  TouchableOpacity,
 } from 'react-native';
 
 // manual import
-import { Styles } from '../../../Theme';
+import { COLORS, Styles } from '../../../Theme';
 import { PrimaryButton } from '../Button';
+import Icon from '../../../Assets/icon';
+import { scaleWidth } from '../../../Helper/responsive';
 
 type EditAllocationModalProps = {
   show: boolean;
@@ -226,18 +229,24 @@ const EditAllocationModal: React.FC<EditAllocationModalProps> = (
           <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
             {edit == false ? (
               <View>
-                <Text
-                  style={[
-                    Styles.poppinsSemiBold,
-                    Styles.colorTextBlack,
-                    Styles.fontSize14,
-                    Styles.lineHeight28,
-                    Styles.marginBottom4,
-                  ]}
-                >
-                  {' '}
-                  Nominee allocations{' '}
-                </Text>
+                <View style={[Styles.row, Styles.spaceBetween]}>
+                  <Text
+                    style={[
+                      Styles.poppinsSemiBold,
+                      Styles.colorTextBlack,
+                      Styles.fontSize14,
+                      Styles.lineHeight28,
+                      Styles.marginBottom4,
+                    ]}
+                  >
+                    {' '}
+                    Nominee allocations{' '}
+                  </Text>
+
+                  <TouchableOpacity activeOpacity={0.8} onPress={_handleClose}>
+                    <Icon name={'close'} size={scaleWidth(16)} color={COLORS.DAVY_GREY} />
+                  </TouchableOpacity>
+                </View>
                 <Text
                   style={[
                     Styles.poppinsRegular,
@@ -278,17 +287,22 @@ const EditAllocationModal: React.FC<EditAllocationModalProps> = (
               </View>
             ) : (
               <ScrollView overScrollMode="never">
-                <Text
-                  style={[
-                    Styles.poppinsSemiBold,
-                    Styles.colorTextBlack,
-                    Styles.fontSize14,
-                    Styles.lineHeight28,
-                    Styles.marginBottom4,
-                  ]}
-                >
-                  Edit nominee allocations
-                </Text>
+                <View style={[Styles.row, Styles.spaceBetween]}>
+                  <Text
+                    style={[
+                      Styles.poppinsSemiBold,
+                      Styles.colorTextBlack,
+                      Styles.fontSize14,
+                      Styles.lineHeight28,
+                      Styles.marginBottom4,
+                    ]}
+                  >
+                    Edit nominee allocations
+                  </Text>
+                  <TouchableOpacity activeOpacity={0.8} onPress={_handleClose}>
+                    <Icon name={'close'} size={scaleWidth(16)} color={COLORS.DAVY_GREY} />
+                  </TouchableOpacity>
+                </View>
 
                 <Text
                   style={[
