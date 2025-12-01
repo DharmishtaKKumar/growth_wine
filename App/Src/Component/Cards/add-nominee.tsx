@@ -829,7 +829,7 @@ const AddNomineeCard: React.FC<NomineeCardProps> = (props: NomineeCardProps) => 
                 error={allocationError}
                 placeHolder="Add Percentage"
                 isMandatory={true}
-                editable={true}
+                editable={false}
                 focusId={focusId}
                 secureTextEntry={false}
                 returnKeyType="done"
@@ -934,7 +934,7 @@ const AddNomineeCard: React.FC<NomineeCardProps> = (props: NomineeCardProps) => 
                     secureTextEntry={false}
                     returnKeyType="done"
                     keyboardType="default"
-                    autoCapitalize="none"
+                    autoCapitalize="characters"
                     autoFocus={false}
                     onChangeText={(val) => setGuardianIdentityNumber(val)}
                     onBlur={() => _onBlurAnimation()}
@@ -1030,7 +1030,7 @@ const AddNomineeCard: React.FC<NomineeCardProps> = (props: NomineeCardProps) => 
                     secureTextEntry={false}
                     returnKeyType="done"
                     keyboardType="default"
-                    autoCapitalize="none"
+                    autoCapitalize="characters"
                     autoFocus={false}
                     onChangeText={(val) => setNomineeIdentityNumber(val)}
                     onBlur={() => _onBlurAnimation()}

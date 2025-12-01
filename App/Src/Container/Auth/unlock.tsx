@@ -67,7 +67,7 @@ const Unlock: React.FC = () => {
   const [countryCode, setCountryCode] = useState<string>('');
   const [phoneNumber, setPhoneNumber] = useState<string>('');
   const [biometricLoading, setBiometricLoading] = useState<boolean>(false);
-  const timeoutRef = useRef<NodeJS.Timeout | null>(null);
+  // const timeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   useEffect(() => {
     _getRefreshToken();
@@ -174,9 +174,7 @@ const Unlock: React.FC = () => {
 
         if (secure_string != null) {
           Keyboard.dismiss();
-
-          if (timeoutRef.current) clearTimeout(timeoutRef.current);
-          timeoutRef.current = setTimeout(() => setShowBiometricModal(true), 2000);
+          setShowBiometricModal(true);
         }
       } else {
         console.log('error::', response?.message);

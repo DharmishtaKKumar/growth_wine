@@ -25,9 +25,10 @@ import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
 import Images from '../../../Assets/Images';
 import { PrimaryButton } from '../../Component/Button';
-import { PaymentMethodModal, SuccessModal } from '../../Component/Modal';
+import { PaymentMethodModal, VerifyOtpModal } from '../../Component/Modal';
 import { Statusbar } from '../../Component/Statusbar';
 import { Service } from '../../../Service';
+import Toast from 'react-native-toast-message';
 
 const BASKETS = [
   {
@@ -75,9 +76,16 @@ const BasketsBreakdown: React.FC<BasketBreakdownRouteProp> = (props: BasketBreak
 
   // useState variables
   const [data, setData] = useState<any>(props.route.params?.data);
+  const [id] = useState<number>(props.route.params?.id);
+  const [sipAmount] = useState<number>(props.route.params?.sip_amount);
+  const [lumpsumAmount] = useState<number>(props.route.params?.lumpsum_amount);
   const [paymentMethodModalStatus, setPaymentMethodModalStatus] = useState<boolean>(false);
-  const [successModalStatus, setSuccessModalStatus] = useState<boolean>(false);
   const [paymentMethods, setPaymentMethods] = useState<any>([]);
+  const [apiLoading, setApiLoading] = useState(false);
+  const [showOtpModal, setShowOtpModal] = useState(false);
+  const [paymentType, setPaymentType] = useState<string>('');
+  const [stepUpAmount] = useState<number>(props.route.params?.step_sip);
+  const [sipDate] = useState<number>(props.route.params?.sip_date);
 
   useEffect(() => {
     _getPaymentMethods();
@@ -100,20 +108,18 @@ const BasketsBreakdown: React.FC<BasketBreakdownRouteProp> = (props: BasketBreak
   };
 
   //Function to handle modal primary button
-  const _handleModalPrimaryButton = () => {
+  const _handleModalPrimaryButton = (id: number) => {
+    const payment = id == 1 ? 'NETBANKING' : id == 2 ? 'UPI' : 'MANDATE';
     setPaymentMethodModalStatus(false);
-    setSuccessModalStatus(true);
+    setPaymentType(payment);
+    setApiLoading(true);
+    _basketConfirmInvest(payment);
   };
 
-  //Function to handle the success modal
-  const _handleSuccessModalClose = () => {
-    setSuccessModalStatus(false);
-  };
-
-  //Function to handle the primary button of success modal
-  const _handleSuccessPrimary = () => {
-    setSuccessModalStatus(false);
-    navigation.popToTop();
+  // Function - handle otp
+  const _handleOtp = (otp: number | string) => {
+    console.log('OTP :: ', otp);
+    _basketInvest(otp);
   };
 
   // API  Function - get payment methods
@@ -131,6 +137,108 @@ const BasketsBreakdown: React.FC<BasketBreakdownRouteProp> = (props: BasketBreak
       console.log('Something went wrong', err);
     }
   }
+
+  function _createBasketInvestmentData(payment: any) {
+    const sip_amount = {
+      date: sipDate,
+      amount: sipAmount,
+      step_sip: stepUpAmount,
+      tenure: 36,
+    };
+    const lumpsum_amount = lumpsumAmount
+      ? {
+          amount: lumpsumAmount,
+        }
+      : null;
+    const params = {
+      mf_id: id,
+      payment_type: payment,
+      type: 'REINVEST',
+      lumpsum: lumpsum_amount,
+      sip: sip_amount,
+      mandate_id: null,
+      platform: 'mobile',
+    };
+    return params;
+  }
+
+  // API  Function - mf confirm invest
+  async function _basketConfirmInvest(payment: any) {
+    setApiLoading(true);
+    const get = false;
+    const api = 'mf/confirm-invest';
+    const token = null;
+    const params = {
+      ..._createBasketInvestmentData(payment),
+    };
+    try {
+      const response = await Service(get, api, params, token);
+      console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
+      if (response.status_code == 200) {
+        // if (sipAmount != null && response?.data?.mandate_status == false && response?.data?.mandate_id == null) {
+        //   _createMandate();
+        // } else {
+        //   setShowOtpModal(true);
+        // }
+        setShowOtpModal(true);
+      } else {
+        Toast.show({ type: 'failure', text1: response?.message ?? '' });
+      }
+      setApiLoading(false);
+    } catch (err) {
+      console.log('Something went wrong while fetching data', err);
+      setApiLoading(false);
+    }
+  }
+
+  // API  Function - mf invest
+  async function _basketInvest(otp: number | string) {
+    setApiLoading(true);
+    const get = false;
+    const api = 'mf/invest';
+    const token = null;
+    const params = {
+      otp: otp,
+      ..._createBasketInvestmentData(paymentType),
+    };
+    try {
+      const response = await Service(get, api, params, token);
+      console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
+      if (response.status_code == 200) {
+        setShowOtpModal(false);
+        navigation.navigate('web-view', { url: response?.data?.link ?? '', type: 'PAYMENT' });
+      } else {
+        setShowOtpModal(false);
+        Toast.show({ type: 'failure', text1: response?.message ?? '' });
+      }
+      setApiLoading(false);
+    } catch (err) {
+      console.log('Something went wrong while fetching data', err);
+      setApiLoading(false);
+    }
+  }
+
+  // API Function - create mandate
+  // async function _createMandate() {
+  //   const get = true;
+  //   const api = 'mandate/create';
+  //   const token = null;
+  //   const params = null;
+  //   try {
+  //     const response = await Service(get, api, params, token);
+  //     console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
+  //     if (response.status_code == 200) {
+  //       navigation.navigate('web-view', {
+  //         url: response?.data?.mandate_url ?? '',
+  //         type: 'MANDATE',
+  //       });
+  //     } else {
+  //       Toast.show({ type: 'failure', text1: response?.message ?? '' });
+  //     }
+  //   } catch (err) {
+  //     console.log('Something went wrong', err);
+  //   }
+  // }
 
   return (
     <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]} edges={['top']}>
@@ -337,9 +445,23 @@ const BasketsBreakdown: React.FC<BasketBreakdownRouteProp> = (props: BasketBreak
           onPress={_handlePayNow}
         />
       </View>
+
+      {showOtpModal && (
+        <VerifyOtpModal
+          type={2}
+          show={showOtpModal}
+          title="OTP verification"
+          description="A 4-digit OTP has been sent to your phone, Please enter it below to start importing your funds."
+          invalidOtp={false}
+          loader={apiLoading}
+          onPress={_handleOtp}
+          onClose={() => setShowOtpModal(false)}
+        />
+      )}
       {/* payment method modal */}
       {paymentMethodModalStatus && (
         <PaymentMethodModal
+          loading={apiLoading}
           payment_data={paymentMethods}
           show={paymentMethodModalStatus}
           onClose={_handleCloseModal}
@@ -347,7 +469,7 @@ const BasketsBreakdown: React.FC<BasketBreakdownRouteProp> = (props: BasketBreak
         />
       )}
 
-      {successModalStatus && (
+      {/* {successModalStatus && (
         <SuccessModal
           show={successModalStatus}
           content={'Payment successful'}
@@ -356,7 +478,7 @@ const BasketsBreakdown: React.FC<BasketBreakdownRouteProp> = (props: BasketBreak
           onClose={_handleSuccessModalClose}
           onPress={_handleSuccessPrimary}
         />
-      )}
+      )} */}
     </SafeAreaView>
   );
 };

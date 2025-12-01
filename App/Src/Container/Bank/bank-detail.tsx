@@ -79,10 +79,12 @@ const BankDetail: React.FC<BankRouteProps> = (props: BankRouteProps) => {
   const [showLimitSuccess, setShowLimitSuccess] = useState<boolean>(false);
   const [showMandateCreateSuccess, setShowMandateCreateSuccess] = useState<boolean>(false);
   const [screenLoader, setScreenLoader] = useState<boolean>(true);
+  const [deleteBank] = useState<boolean>(props?.route?.params?.delete);
 
   useEffect(() => {
     if (props.route.params?.id) {
       setBankId(props.route.params?.id);
+      console.log('delete bank status:::', deleteBank);
     }
   }, [props.route.params?.id]);
 
@@ -155,7 +157,7 @@ const BankDetail: React.FC<BankRouteProps> = (props: BankRouteProps) => {
     setShowPauseSuccessModal(false);
     setShowLimitSuccess(false);
     setShowMandateCreateSuccess(false);
-    navigation.navigate('mandate-list');
+    navigation.replace('manage-bank');
   };
 
   // Function - handle cancel
@@ -480,13 +482,15 @@ const BankDetail: React.FC<BankRouteProps> = (props: BankRouteProps) => {
                   Manage Bank
                 </Text>
               </View>
-              <TouchableOpacity
-                activeOpacity={0.8}
-                hitSlop={{ right: 10, left: 10, bottom: 10, top: 10 }}
-                onPress={() => _handleDelete(1)}
-              >
-                <Icon name={'delete'} size={scaleWidth(18)} color={COLORS.ERROR_RED} />
-              </TouchableOpacity>
+              {deleteBank == true && (
+                <TouchableOpacity
+                  activeOpacity={0.8}
+                  hitSlop={{ right: 10, left: 10, bottom: 10, top: 10 }}
+                  onPress={() => _handleDelete(1)}
+                >
+                  <Icon name={'delete'} size={scaleWidth(18)} color={COLORS.ERROR_RED} />
+                </TouchableOpacity>
+              )}
             </View>
 
             <View style={[Styles.backgroundColorPinkishGrey, Styles.padding24, Styles.marginTop32]}>
@@ -747,7 +751,9 @@ const BankDetail: React.FC<BankRouteProps> = (props: BankRouteProps) => {
           show={showPrimarySuccess}
           btnType={2}
           content={'Primary Account Updated'}
-          message={'Federal Bank - 6542 has been set as your primary bank account.'}
+          message={`${bankDetail?.name} - ${bankDetail?.masked_account_number?.slice(
+            -4,
+          )} has been set as your primary bank account.`}
           label="Go back"
           onClose={() => _handleCancel(3)}
           onPress={() => _handleCancel(3)}

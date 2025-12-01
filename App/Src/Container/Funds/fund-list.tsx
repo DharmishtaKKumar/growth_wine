@@ -92,6 +92,7 @@ const FundList: React.FC = () => {
 
   // Function - handle Tabs
   const _handleTabs = (id: number) => {
+    setPageNum(1);
     setSelectedTab(id);
     setScreenLoader(true);
     // find the tab name
@@ -117,12 +118,13 @@ const FundList: React.FC = () => {
 
   // Function - handle select returns
   const _handleSelectItem = (item: any) => {
+    setPageNum(1);
     setReturnsId(item.id);
     setReturns(item.label);
     setShowReturnsModal(false);
     setScreenLoader(true);
     _getFundList(
-      pageNum,
+      1,
       {
         ...selectedFilters,
         sub_category: selectedTab !== 1 ? TABS.find((t) => t.id === selectedTab)?.name : null,
@@ -140,14 +142,31 @@ const FundList: React.FC = () => {
   // Function - search scheme
   const _handleSearchScheme = (value: string) => {
     console.log('entered scheme name:::', value);
+    setPageNum(1);
     setSchemeName(value);
     setScreenLoader(true);
     _getFundList(
-      pageNum,
+      1,
       {
         sub_category: selectedTab !== 1 ? TABS.find((item) => item.id === selectedTab)?.name : null,
       },
       value,
+    );
+  };
+
+  // Function - handle apply filter
+  const _handleApplyFilter = (filters: any) => {
+    setPageNum(1);
+    setSelectedFilters(filters);
+    setFilterModal(false);
+    setScreenLoader(true);
+    _getFundList(
+      1,
+      {
+        ...filters,
+        sub_category: selectedTab !== 1 ? TABS.find((t) => t.id === selectedTab)?.name : null,
+      },
+      schemeName,
     );
   };
 
@@ -312,7 +331,7 @@ const FundList: React.FC = () => {
             onPressItem={_handleSearchScheme}
           />
         </View>
-        <View style={[Styles.marginVertical16, Styles.flexGrowOne, Styles.marginTop20]}>
+        <View style={[Styles.marginVertical16, Styles.marginTop20]}>
           <Tabs type={1} data={TABS} selectedId={selectedTab} onSelect={_handleTabs} />
         </View>
 
@@ -340,7 +359,6 @@ const FundList: React.FC = () => {
             </Text>
           </TouchableOpacity>
         </View>
-
         {screenLoader == true ? (
           <View style={[Styles.flexOne, Styles.center]}>
             <ScreenLoader type={2} />
@@ -356,7 +374,8 @@ const FundList: React.FC = () => {
               keyExtractor={(item, index) => `key-${index}`}
               style={Styles.flexGrowOne}
               contentContainerStyle={[
-                Styles.marginVertical16,
+                Styles.marginBottom16,
+                Styles.marginTop8,
                 Styles.flexGrowOne,
                 Styles.paddingBottom32,
               ]}
@@ -400,19 +419,7 @@ const FundList: React.FC = () => {
         show={filterModal}
         data={filterData}
         onClose={() => setFilterModal(false)}
-        onPress={(filters) => {
-          setSelectedFilters(filters);
-          setFilterModal(false);
-          setScreenLoader(true);
-          _getFundList(
-            pageNum,
-            {
-              ...filters,
-              sub_category: selectedTab !== 1 ? TABS.find((t) => t.id === selectedTab)?.name : null,
-            },
-            schemeName,
-          );
-        }}
+        onPress={(filters) => _handleApplyFilter(filters)}
       />
 
       {showReturnsModal == true && (

@@ -44,13 +44,18 @@ const Webviews: React.FC<WebViewProps> = (props: WebViewProps) => {
   const [esignStatusModal, setEsignStatusModal] = useState<boolean>(false);
   const failureMessageRef = useRef<string>('');
   const [successModalStatus, setSuccessModalStatus] = useState<boolean>(false);
+  const [orderId] = useState<number>(props?.route?.params?.order_id);
 
   useEffect(() => {
     if (props?.route?.params?.type === 'PAYMENT') {
       // setTimeout(() => {
       //   setSuccessModalStatus(true);
       // }, 4000);
-      _getPaymentStatus();
+      _getPaymentStatus(props?.route?.params?.order_id);
+    } else if (props?.route?.params?.type === 'MANDATE') {
+      setTimeout(() => {
+        navigation.goBack();
+      }, 3000);
     }
   }, []);
 
@@ -159,12 +164,12 @@ const Webviews: React.FC<WebViewProps> = (props: WebViewProps) => {
   };
 
   // API Function - get payment status
-  async function _getPaymentStatus() {
+  async function _getPaymentStatus(order_id: number) {
     const get = false;
     const api = 'payment/status';
     const token = null;
     const params = {
-      order_id: 1,
+      order_id: order_id ? order_id : orderId,
     };
     try {
       const response = await Service(get, api, params, token);

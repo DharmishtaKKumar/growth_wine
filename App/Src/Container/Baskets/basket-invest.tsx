@@ -113,26 +113,9 @@ const LUMPSUM_CHIP_DATA = [
   },
 ];
 
-const HOLDINGS_DATA = [
+const ACCORDION = [
   {
     id: 1,
-    label: 'Equity',
-    value: 63.5,
-    color: '#7940E7',
-    funds: [
-      {
-        id: 1,
-        image: Images.fund_2,
-        name: 'Parag Parikh Flexi Cap Fund Direct Growth',
-        amount: '₹2,500',
-      },
-      {
-        id: 2,
-        image: Images.fund_1,
-        name: 'Zerodha Nifty 1D Rate Liquid ETF',
-        amount: '₹1,200',
-      },
-    ],
   },
 ];
 
@@ -148,7 +131,7 @@ const BasketInvest: React.FC<BasketRouteProps> = (props: BasketRouteProps) => {
   const stepUpAmountRef = useRef<TextInput>(null);
 
   // useState variables
-  const [selectedTabId, setSelectedTabId] = useState<number>(2);
+  const [selectedTabId, setSelectedTabId] = useState<number>(1);
   const [sipAmount, setSIPAmount] = useState<number | null>(null);
   const [sipAmountError, setSipAmountError] = useState<string>('');
   const [oneTimeAmount, setOneTimeAmount] = useState<number | null>(null);
@@ -174,8 +157,9 @@ const BasketInvest: React.FC<BasketRouteProps> = (props: BasketRouteProps) => {
   const [showOtpModal, setShowOtpModal] = useState(false);
   const [paymentMethodModalStatus, setPaymentMethodModalStatus] = useState(false);
   const [paymentMethods, setPaymentMethods] = useState<any>([]);
-  const [investData] = useState(props?.route?.params?.invest_data);
+  // const [investData] = useState(props?.route?.params?.invest_data);
   const [paymentType, setPaymentType] = useState<string>('');
+  const [id] = useState<number>(props?.route?.params?.id);
 
   useEffect(() => {
     const today = moment().format('DD-MM-YYYY'); // or 'YYYY-MM-DD' or 'dddd, MMMM Do YYYY'
@@ -190,12 +174,6 @@ const BasketInvest: React.FC<BasketRouteProps> = (props: BasketRouteProps) => {
   useEffect(() => {
     setData(props.route.params?.data);
   }, [props.route.params?.data]);
-
-  useEffect(() => {
-    if (props.route.params?.type) {
-      setSelectedTabId(props.route.params?.type);
-    }
-  }, [props.route.params?.type]);
 
   useEffect(() => {
     setSipAmountError('');
@@ -238,7 +216,9 @@ const BasketInvest: React.FC<BasketRouteProps> = (props: BasketRouteProps) => {
 
   const _handleOtp = (otp: number | string) => {
     console.log('OTP :: ', otp);
-    _mfInvest(otp);
+    if (moduleType == 'mf') {
+      _mfInvest(otp);
+    }
   };
 
   //Function to handle the upside-down arrow
@@ -321,8 +301,10 @@ const BasketInvest: React.FC<BasketRouteProps> = (props: BasketRouteProps) => {
     console.log('DATA :: ', id);
     const payment = id == 1 ? 'NETBANKING' : id == 2 ? 'UPI' : 'MANDATE';
     setPaymentMethodModalStatus(false);
-    _mfConfirmInvest(payment);
     setPaymentType(payment);
+    if (moduleType == 'mf') {
+      _mfConfirmInvest(payment);
+    }
   };
 
   //Function to handle continue
@@ -331,9 +313,16 @@ const BasketInvest: React.FC<BasketRouteProps> = (props: BasketRouteProps) => {
     if (is_valid == true) {
       if (moduleType == 'mf') {
         setPaymentMethodModalStatus(true);
-      } else {
+      } else if (moduleType == 'basket') {
         // handle module wise
-        navigation.navigate('baskets-breakdown', { data: data });
+        navigation.navigate('baskets-breakdown', {
+          data: data,
+          id: id,
+          sip_amount: sipAmount,
+          lumpsum_amount: lumpsumAmount,
+          sip_date: sipDay,
+          step_sip: stepUpAmount,
+        });
       }
     }
   };
@@ -360,14 +349,15 @@ const BasketInvest: React.FC<BasketRouteProps> = (props: BasketRouteProps) => {
   }
 
   function _createMfInvestmentData(payment: any) {
-    const sip_amount = null;
-    const lumpsum_amount = lumpsumAmount
-      ? {
-          amount: lumpsumAmount,
-        }
-      : null;
+    const sip_amount = {
+      date: sipDay,
+      amount: sipAmount,
+      step_sip: stepUpAmount,
+      tenure: 36,
+    };
+    const lumpsum_amount = lumpsumAmount;
     const params = {
-      mf_id: investData.id,
+      mf_id: id,
       payment_type: payment,
       type: 'REINVEST',
       lumpsum: lumpsum_amount,
@@ -380,27 +370,26 @@ const BasketInvest: React.FC<BasketRouteProps> = (props: BasketRouteProps) => {
 
   // API  Function - mf confirm invest
   async function _mfConfirmInvest(payment: any) {
-    // const invest_data = props?.route?.params?.invest_data;
     setApiLoading(true);
     const get = false;
     const api = 'mf/confirm-invest';
     const token = null;
     const params = {
-      // mf_id: invest_data.id,
-      // payment_type: payment,
-      // type: 'REINVEST',
-      // lumpsum: {
-      //   amount: selectedTabId == 2 ? lumpsumAmount : sipAmount,
-      // },
-      // sip: true,
-      // platform: 'mobile',
-      // mandate_id: null,
       ..._createMfInvestmentData(payment),
     };
     try {
       const response = await Service(get, api, params, token);
       console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
       if (response.status_code == 200) {
+        // if (
+        //   sipAmount != null &&
+        //   response?.data?.mandate_status == false &&
+        //   response?.data?.mandate_id == null
+        // ) {
+        //   _createMandate();
+        // } else {
+        //   setShowOtpModal(true);
+        // }
         setShowOtpModal(true);
       } else {
         Toast.show({ type: 'failure', text1: response?.message ?? '' });
@@ -408,26 +397,17 @@ const BasketInvest: React.FC<BasketRouteProps> = (props: BasketRouteProps) => {
       setApiLoading(false);
     } catch (err) {
       console.log('Something went wrong while fetching data', err);
+      setApiLoading(false);
     }
   }
 
   // API  Function - mf invest
   async function _mfInvest(otp: number | string) {
-    // const invest_data = props?.route?.params?.invest_data;
     setApiLoading(true);
     const get = false;
     const api = 'mf/invest';
     const token = null;
     const params = {
-      // mf_id: invest_data.id,
-      // payment_type: 'UPI',
-      // type: 'REINVEST',
-      // lumpsum: {
-      //   amount: selectedTabId == 2 ? lumpsumAmount : sipAmount,
-      // },
-      // sip: null,
-      // platform: 'mobile',
-      // mandate_id: null,
       otp: otp,
       ..._createMfInvestmentData(paymentType),
     };
@@ -436,7 +416,11 @@ const BasketInvest: React.FC<BasketRouteProps> = (props: BasketRouteProps) => {
       console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
       if (response.status_code == 200) {
         setShowOtpModal(false);
-        navigation.navigate('web-view', { url: response?.data?.link ?? '', type: 'PAYMENT' });
+        navigation.navigate('web-view', {
+          url: response?.data?.link ?? '',
+          type: 'PAYMENT',
+          order_id: response?.data?.order_id,
+        });
       } else {
         setShowOtpModal(false);
         Toast.show({ type: 'failure', text1: response?.message ?? '' });
@@ -444,8 +428,31 @@ const BasketInvest: React.FC<BasketRouteProps> = (props: BasketRouteProps) => {
       setApiLoading(false);
     } catch (err) {
       console.log('Something went wrong while fetching data', err);
+      setApiLoading(false);
     }
   }
+
+  // API Function - create mandate
+  // async function _createMandate() {
+  //   const get = true;
+  //   const api = 'mandate/create';
+  //   const token = null;
+  //   const params = null;
+  //   try {
+  //     const response = await Service(get, api, params, token);
+  //     console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
+  //     if (response.status_code == 200) {
+  //       navigation.navigate('web-view', {
+  //         url: response?.data?.mandate_url ?? '',
+  //         type: 'MANDATE',
+  //       });
+  //     } else {
+  //       Toast.show({ type: 'failure', text1: response?.message ?? '' });
+  //     }
+  //   } catch (err) {
+  //     console.log('Something went wrong', err);
+  //   }
+  // }
 
   // render header
   const _renderHeader = (content: any, index: number, is_active: boolean) => {
@@ -789,31 +796,33 @@ const BasketInvest: React.FC<BasketRouteProps> = (props: BasketRouteProps) => {
 
               {selectedTabId == 1 && (
                 <View>
-                  <View style={[Styles.marginTop16]}>
-                    <AmountInput
-                      // type={1}
-                      id="oneTimeAmount"
-                      label={'Have funds ready for a one-time investment?'}
-                      value={_formatToRupees(oneTimeAmount)}
-                      placeHolder="10,00,000"
-                      autoCapitalize="none"
-                      focusId={focusId}
-                      isMandatory={false}
-                      editable={true}
-                      inputRef={oneTimeAmountRef}
-                      returnKeyType="done"
-                      secureTextEntry={false}
-                      maxLength={15}
-                      error={''}
-                      onFocus={() => _onFocusAnimation('oneTimeAmount')}
-                      onBlur={() => _onBlurAnimation()}
-                      onSubmitEditing={() => oneTimeAmountRef.current?.focus()}
-                      onChangeText={(val: string) => {
-                        setOneTimeAmount(Number(val));
-                      }}
-                      autoCompleteType="off"
-                    />
-                  </View>
+                  {moduleType != 'mf' && (
+                    <View style={[Styles.marginTop16]}>
+                      <AmountInput
+                        // type={1}
+                        id="oneTimeAmount"
+                        label={'Have funds ready for a one-time investment?'}
+                        value={_formatToRupees(oneTimeAmount)}
+                        placeHolder="10,00,000"
+                        autoCapitalize="none"
+                        focusId={focusId}
+                        isMandatory={false}
+                        editable={true}
+                        inputRef={oneTimeAmountRef}
+                        returnKeyType="done"
+                        secureTextEntry={false}
+                        maxLength={15}
+                        error={''}
+                        onFocus={() => _onFocusAnimation('oneTimeAmount')}
+                        onBlur={() => _onBlurAnimation()}
+                        onSubmitEditing={() => oneTimeAmountRef.current?.focus()}
+                        onChangeText={(val: string) => {
+                          setOneTimeAmount(Number(val));
+                        }}
+                        autoCompleteType="off"
+                      />
+                    </View>
+                  )}
 
                   <View
                     style={[
@@ -828,7 +837,7 @@ const BasketInvest: React.FC<BasketRouteProps> = (props: BasketRouteProps) => {
 
                   <Accordion
                     activeSections={activeSections}
-                    sections={HOLDINGS_DATA}
+                    sections={ACCORDION}
                     initialNumToRender={10}
                     touchableProps={{ activeOpacity: 0.8 }}
                     renderHeader={_renderHeader}

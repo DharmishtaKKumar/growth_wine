@@ -29,6 +29,7 @@ import { PrimaryButton, SocialLoginButton } from '../../Component/Button';
 import { Statusbar } from '../../Component/Statusbar';
 import { Service } from '../../../Service';
 import { AuthContext } from '../../../Navigator/router';
+import COUNTRY from '../../../Helper/countries-list.json';
 
 const NRI_DATA = [
   { id: 1, label: 'Yes' },
@@ -67,6 +68,20 @@ const SignUp: React.FC<SignUpRouteProps> = (props: SignUpRouteProps) => {
   const [apiLoading, setApiLoading] = useState<boolean>(false);
   const [googleApiLoading, setGoogleApiLoading] = useState<boolean>(false);
   const [isNri, setIsNri] = useState<number>(2);
+  const filteredCountries =
+    isNri === 1
+      ? COUNTRY.COUNTRY_DATA.filter((item) => item.country_code !== '+91')
+      : COUNTRY.COUNTRY_DATA;
+
+  useEffect(() => {
+    if (isNri === 1) {
+      if (filteredCountries.length > 0) {
+        setCountryCode(filteredCountries[0].country_code);
+      }
+    } else {
+      setCountryCode('+91');
+    }
+  }, [isNri]);
 
   useEffect(() => {
     if (props.route.params?.phone) {
@@ -289,6 +304,7 @@ const SignUp: React.FC<SignUpRouteProps> = (props: SignUpRouteProps) => {
               onChangeText={(val: string) => setPhoneNumber(val)}
               onChangeCountryCode={(code) => _handleCountryCode(code)}
               autoCompleteType="off"
+              countryList={filteredCountries}
             />
           </View>
 
