@@ -124,7 +124,7 @@ const OrderInfoCard: React.FC<OrderInfoProps> = (props: OrderInfoProps) => {
                 Styles.colorBlack,
               ]}
             >
-              {props?.data}
+              {props?.data ? props?.data : '-'}
             </Text>
             <Text
               style={[
@@ -173,7 +173,7 @@ const OrderInfoCard: React.FC<OrderInfoProps> = (props: OrderInfoProps) => {
                   : Styles.colorBlack,
               ]}
             >
-              {props?.data}
+              {props?.data ? props?.data : '-'}
             </Text>
           </View>
         )}
@@ -300,7 +300,7 @@ const OrderInfoCard: React.FC<OrderInfoProps> = (props: OrderInfoProps) => {
                 <OrderDetails
                   title={'Amount'}
                   data={_formatToRupees(data?.amount)}
-                  is_amount={true}
+                  is_amount={data?.amount && true}
                   flex_end={true}
                 />
               </View>

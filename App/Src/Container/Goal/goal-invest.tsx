@@ -791,7 +791,7 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
                                 Styles.colorWhite,
                               ]}
                             >
-                              {goalData?.target_year}
+                              {goalData?.target_year} {goalData?.target_year > 1 ? 'years' : 'year'}
                             </Text>
                           </Text>
                         </Text>
@@ -823,10 +823,12 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
             Selected basket:
           </Text>
 
-          <View style={[Styles.paddingTop8, Styles.row, Styles.alignItemsCenter]}>
+          <View
+            style={[Styles.paddingTop8, Styles.row, Styles.alignItemsCenter, Styles.marginBottom16]}
+          >
             <Image
               source={{ uri: selectedBasket?.image }}
-              style={[Styles.Height40, Styles.Width40, Styles.marginRight4]}
+              style={[Styles.Height30, Styles.Width30, Styles.borderRadius106, Styles.marginRight4]}
             />
             <Text
               style={[

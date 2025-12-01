@@ -28,16 +28,7 @@ import { Statusbar } from '../../Component/Statusbar';
 import { Service } from '../../../Service';
 import { ScreenLoader } from '../../Component/Others';
 import Toast from 'react-native-toast-message';
-
-const ACTIVE_MANDATES = [
-  {
-    id: 1,
-    mandate_id: 'FDHLO123456',
-    mandate_limit: '₹15,000',
-    start_date: '12 May 2025',
-    end_date: '30 April 2035',
-  },
-];
+import { _formatToRupees } from '../../../Helper';
 
 // define types
 type RootStackParamList = {
@@ -80,6 +71,7 @@ const BankDetail: React.FC<BankRouteProps> = (props: BankRouteProps) => {
   const [showMandateCreateSuccess, setShowMandateCreateSuccess] = useState<boolean>(false);
   const [screenLoader, setScreenLoader] = useState<boolean>(true);
   const [deleteBank] = useState<boolean>(props?.route?.params?.delete);
+  const [mandateList, setMandateList] = useState<any>([]);
 
   useEffect(() => {
     if (props.route.params?.id) {
@@ -270,6 +262,7 @@ const BankDetail: React.FC<BankRouteProps> = (props: BankRouteProps) => {
       console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
       if (response.status_code == 200) {
         setBankDetail(response?.data);
+        setMandateList(response?.data?.mandates);
       }
       setScreenLoader(false);
     } catch (err) {
@@ -335,7 +328,7 @@ const BankDetail: React.FC<BankRouteProps> = (props: BankRouteProps) => {
             >
               Up to{' '}
               <Text style={[Styles.fontSize14, Styles.poppinsMedium]}>
-                {props.data.mandate_limit}
+                ₹{_formatToRupees(props.data.amount)}
               </Text>
             </Text>
           </View>
@@ -659,7 +652,7 @@ const BankDetail: React.FC<BankRouteProps> = (props: BankRouteProps) => {
                   Active Mandates
                 </Text>
                 <FlatList
-                  data={ACTIVE_MANDATES}
+                  data={mandateList}
                   showsVerticalScrollIndicator={false}
                   bounces={false}
                   keyExtractor={(item, i) => `key-${i}`}

@@ -116,13 +116,13 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
     console.log('button:::', props.route.params?.goal_data);
     const valid = _validation();
     if (valid == true) {
-      const selectedBasket = baskets.find((b: any) => b.basket_id === selectedBasketId);
+      const selectedBasket = baskets.find((b: any) => b.basket_style_id === selectedBasketId);
       navigation.navigate('goal-invest', {
         goal_detail: goalData,
         selected_basket: {
-          id: selectedBasket?.basket_id,
-          name: selectedBasket?.basket_name,
-          image: selectedBasket?.basket_image,
+          id: selectedBasket?.basket_style_id,
+          name: selectedBasket?.name,
+          image: selectedBasket?.image,
         },
       });
     }
@@ -543,7 +543,7 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
                         <View style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter]}>
                           <Image
                             source={{ uri: item?.image }}
-                            style={[Styles.Height40, Styles.Width40]}
+                            style={[Styles.Height40, Styles.Width40, Styles.borderRadius106]}
                           />
                           <View>
                             <Icon
