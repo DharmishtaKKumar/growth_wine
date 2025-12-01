@@ -4,11 +4,11 @@
  * Integrations :NIL
  * Version : v1.1
  */
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { View, ScrollView, TouchableOpacity, Image, FlatList, Text, Keyboard } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StackNavigationProp } from '@react-navigation/stack';
-import { useNavigation } from '@react-navigation/native';
+import { useNavigation, useFocusEffect } from '@react-navigation/native';
 import { useSelector } from 'react-redux';
 
 // manual import
@@ -67,9 +67,15 @@ const ManageNominee: React.FC = () => {
     GENERAL_DATA?.general_data?.nominations_info_visibility[0]?.id,
   );
 
-  useEffect(() => {
-    _listNominee();
-  }, []);
+  // useEffect(() => {
+  //   _listNominee();
+  // }, []);
+
+  useFocusEffect(
+    React.useCallback(() => {
+      _listNominee(); // will run every time screen comes into focus
+    }, []),
+  );
 
   // Function - handle edit nominee
   const _handleEditNominee = (data: any, index: number) => {

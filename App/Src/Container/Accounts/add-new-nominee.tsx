@@ -461,6 +461,8 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
       setApiLoading(true);
       const newNominee = nomineeData[0]; // single add form
       const existing = existingNominees ?? [];
+      const modifiedNomineeList =
+        nomineeStatus == 2 ? _modifyNomineeList(existingNominees, newNominee) : [];
 
       const existingTotal = existing.reduce((sum: number, nominee: any) => {
         return (
@@ -475,9 +477,8 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
 
       // for edit nominee
       if (nomineeStatus == 2) {
-        const modifiedNomineeList = _modifyNomineeList(existingNominees, newNominee);
         setFormattedNominee(modifiedNomineeList);
-
+        // console.log('in EDIT TRU __',  JSON.stringify(modifiedNomineeList));
         total = modifiedNomineeList.reduce((sum: number, nominee: any) => {
           return (
             sum +
@@ -496,7 +497,11 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
         setEditAllocationModal(true);
         return;
       } else {
-        _updateNominee();
+        if (nomineeStatus == 2) {
+          _updateNominee(modifiedNomineeList);
+        } else {
+          _updateNominee();
+        }
       }
     } else {
       setApiLoading(false);
@@ -534,7 +539,8 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
   // Function - handle understood
   const _handleUnderstood = () => {
     setSuccessModal(false);
-    navigation.replace('manage-nominee');
+    // navigation.replace('manage-nominee');
+    navigation.goBack();
   };
 
   const _handleAllocationSave = (updatedList: any[]) => {
@@ -543,6 +549,11 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
     setNomineeData(updatedList);
     // call update
     _updateNominee(updatedList);
+  };
+
+  // Function - Duplicate free merge
+  const _mergeWithoutDuplicate = (listA: Nominee[], listB: Nominee[]): Nominee[] => {
+    return [...listA.filter((a) => !listB.some((b) => b.nominee_id === a.nominee_id)), ...listB];
   };
 
   // API Function - get states
@@ -564,7 +575,7 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
   // API Function - update nominee
   async function _updateNominee(list?: any[]) {
     const dataToFormat = Array.isArray(list) ? list : nomineeData;
-    // console.log('data_to_format____::', dataToFormat);
+    // console.log('data_to_format____::', nomineeStatus == 2, JSON.stringify(dataToFormat));
 
     const formatted_nominee = dataToFormat.map((item: any) => ({
       nominee_id: item?.nominee_id ?? null,
@@ -647,6 +658,8 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
       // console.log('_confirmUpdateNominee___ADDING____!!!', {api}, JSON.stringify(params), response );
       if (response.status_code == 200) {
         if (nomineeStatus == 1) {
+          setSuccessModal(true);
+        } else if (nomineeStatus == 2) {
           setSuccessModal(true);
         } else {
           setConfirmModal(true);
@@ -757,7 +770,7 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
               : 'Your nominee details have been updated successfully.'
           }
           label="Understood"
-          onClose={() => setSuccessModal(false)}
+          onClose={_handleUnderstood}
           onPress={_handleUnderstood}
         />
       )}
@@ -765,7 +778,11 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
       {showEditAllocationModal && (
         <EditAllocationModal
           show={showEditAllocationModal}
-          nominees={nomineeStatus == 2 ? formattedNominee : [...existingNominees, ...nomineeData]}
+          nominees={
+            nomineeStatus == 2
+              ? formattedNominee
+              : _mergeWithoutDuplicate(existingNominees, nomineeData)
+          }
           onSave={(updated: any[]) => {
             _handleAllocationSave(updated);
           }}
