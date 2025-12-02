@@ -7,26 +7,11 @@
  */
 
 import React, { useEffect, useState } from 'react';
-import { View, Text, TouchableOpacity } from 'react-native';
+import { View, Text, TouchableOpacity, FlatList } from 'react-native';
 
 //manual import
 import { Styles } from '../../../Theme';
 import BasketCard from './basket-card';
-import { FlatList } from 'react-native';
-// const CHIP_DATA = [
-//   {
-//     id: 1,
-//     name: 'Tax saver',
-//   },
-//   {
-//     id: 2,
-//     name: 'Steady Returns',
-//   },
-//   {
-//     id: 3,
-//     name: 'Long Term',
-//   },
-// ];
 
 type RecommendedBasketProps = {
   onSkip: () => void;

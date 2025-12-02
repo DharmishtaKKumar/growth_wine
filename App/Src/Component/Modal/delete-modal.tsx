@@ -2,7 +2,7 @@
  *   File : delete-bank.jsx
  *   Author URI : https://evoqins.com
  *   Description : delete modal
- *   Integrations : react-native-calendar-picker
+ *   Integrations : NA
  *   Version : v1.1
  */
 

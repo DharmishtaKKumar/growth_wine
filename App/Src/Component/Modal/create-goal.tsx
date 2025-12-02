@@ -2,7 +2,7 @@
  *   File : create-goal.jsx
  *   Author URI : https://evoqins.com
  *   Description : create gaol modal
- *   Integrations : react-native-calendar-picker
+ *   Integrations : NA
  *   Version : v1.1
  */
 import React, { useEffect, useRef, useState } from 'react';

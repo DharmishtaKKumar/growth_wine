@@ -1,10 +1,19 @@
+/* File : order-detail.tsx
+ * Description : order detail card component for order details screen
+ * Author URI : https://evoqins.com
+ * Integrations : NA
+ * Version : v1.1
+ */
+
 import React, { useEffect, useState } from 'react';
 import { View, Text, TouchableOpacity, Image, FlatList } from 'react-native';
-import { Styles } from '../../../Theme';
 import LinearGradient from 'react-native-linear-gradient';
+
+// manual import
 import { _getSuffixesDate } from '../../../Helper/converter';
 import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
+import { Styles } from '../../../Theme';
 
 type OrderDetailProps = {
   data: any;
@@ -19,7 +28,6 @@ const OrderDetailCard: React.FC<OrderDetailProps> = (props: OrderDetailProps) =>
 
   useEffect(() => {
     setData(props.data);
-    console.log('data:::', data);
   }, [props.data]);
 
   useEffect(() => {

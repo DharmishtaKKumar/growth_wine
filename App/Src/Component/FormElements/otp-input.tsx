@@ -94,7 +94,7 @@ const OtpInput: React.FC<OtpInputProp> = (props: OtpInputProp) => {
 
   // handle input
   const _handleOtpInput = (val: any) => {
-    console.log('value:::', val);
+    // console.log('value:::', val);
     setValue(val);
     setFocusInput(val.length);
     setError('');

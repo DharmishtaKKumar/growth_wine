@@ -5,7 +5,6 @@
  *   Integrations : nil
  *   Version : v1.1
  */
-
 import React, { useEffect, useState } from 'react';
 import { View, TouchableOpacity, FlatList } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';

@@ -1,7 +1,7 @@
 /* File : auth-banner.tsx
  * Description : auth banner
  * Author URI : https://evoqins.com
- * Integrations : @react-navigation/stack,@react-navigation/native
+ * Integrations : NA
  * Version : v1.1
  */
 import React from 'react';

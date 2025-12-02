@@ -1193,15 +1193,6 @@ const App: React.FC = () => {
       <SafeAreaProvider>
         <AuthContext.Provider value={authContext}>
           <NavigationContainer key={state.userToken + '-' + state.unlock}>
-            {/* {state.isLoading == false && state.appInstallationStatus == null ? (
-              <Introductions />
-            ) : state.userToken == null ? (
-              <SignUpStack />
-            ) : state.unlock == false ? (
-              <LoginStack />
-            ) : (
-              <SignIn />
-            )} */}
             {state.isLoading == false &&
               (state.appInstallationStatus == null ? (
                 <Introductions />

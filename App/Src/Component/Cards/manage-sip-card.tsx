@@ -1,7 +1,7 @@
 /* File : manage-sip-card.tsx
  * Description :Manage sip card card component
  * Author URI : https://evoqins.com
- * Integrations : @react-native-clipboard/clipboard
+ * Integrations : NA
  * Version : v1.1
  */
 import React, { useEffect, useState } from 'react';

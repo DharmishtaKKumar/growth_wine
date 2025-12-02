@@ -72,6 +72,7 @@ module.exports = {
           'whatsapp',
           'instagram',
           'Amercian',
+          'india',
           'Ajith',
           'Varghese',
           'Karnataka',

@@ -1,10 +1,20 @@
+/*
+ *   File : slider.tsx
+ *   Author URI : https://evoqins.com
+ *   Description : slider component
+ *   Integrations : react-native-biometrics
+ *   Version : v1.1
+ */
+
 import { View, Text, Modal, TouchableOpacity, Image, ActivityIndicator } from 'react-native';
 import React, { useEffect } from 'react';
+import ReactNativeBiometrics, { BiometryTypes } from 'react-native-biometrics';
+
+// manual import
 import { COLORS, Styles } from '../../../Theme';
 import { scaleWidth } from '../../../Helper/responsive';
 import Icon from '../../../Assets/icon';
 import Images from '../../../Assets/Images';
-import ReactNativeBiometrics, { BiometryTypes } from 'react-native-biometrics';
 // props
 type LoginBiometricProp = {
   show: boolean;
@@ -32,11 +42,11 @@ const BiometricLoginModal: React.FC<LoginBiometricProp> = (props: LoginBiometric
       });
 
       if (success) {
-        console.log('Biometric verification successful');
+        // console.log('Biometric verification successful');
         props.biometricLogin?.();
         // props.onClose?.();
       } else {
-        console.log('Biometric verification cancelled or failed');
+        // console.log('Biometric verification cancelled or failed');
         props.onClose?.();
       }
     } catch (error) {

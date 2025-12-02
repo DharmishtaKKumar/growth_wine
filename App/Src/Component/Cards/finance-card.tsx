@@ -1,3 +1,10 @@
+/* File : finacne-card.tsx
+ * Description : Finance card component for home
+ * Author URI : https://evoqins.com
+ * Integrations : NA
+ * Version : v1.1
+ */
+
 import React from 'react';
 import { View, Text, ImageBackground, Image } from 'react-native';
 import { COLORS, Styles } from '../../../Theme';

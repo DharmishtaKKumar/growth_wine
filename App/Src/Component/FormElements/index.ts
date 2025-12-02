@@ -2,7 +2,7 @@
     File: index.ts
     Description: index file for inputs
     Author URI : https://evoqins.com
-    Integration: react-native-toast-message
+    Integration: NA
     Version: V1.1
 */
 

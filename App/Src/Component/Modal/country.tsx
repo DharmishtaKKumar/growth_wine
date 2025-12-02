@@ -2,7 +2,7 @@
     File: country.tsx
     Description: country modal
     Author URI : https://evoqins.com
-    Integration: react-native-toast-message
+    Integration: NA
     Version: V1.1
 */
 import React, { useEffect, useState } from 'react';

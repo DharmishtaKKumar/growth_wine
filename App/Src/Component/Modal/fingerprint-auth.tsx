@@ -1,7 +1,7 @@
 /* File : fingerprint-auth.tsx
  * Description :verify fingerprint screen
  * Author URI : https://evoqins.com
- * Integrations :NIL
+ * Integrations :react-native-biometrics
  * Version : v1.1
  */
 import React, { useEffect } from 'react';

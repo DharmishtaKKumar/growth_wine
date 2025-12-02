@@ -6,6 +6,8 @@
  */
 import React, { useEffect, useState } from 'react';
 import { Image, Text, TextInput, TouchableOpacity, View } from 'react-native';
+
+// manual import
 import { COLORS, Styles } from '../../../Theme';
 import { scaleWidth } from '../../../Helper/responsive';
 import COUNTRY from '../../../Helper/countries-list.json';

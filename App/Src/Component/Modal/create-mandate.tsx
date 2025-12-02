@@ -2,7 +2,7 @@
  *   File : create-mandate.jsx
  *   Author URI : https://evoqins.com
  *   Description : create pay modal
- *   Integrations : react-native-calendar-picker
+ *   Integrations : NA
  *   Version : v1.1
  */
 import React, { useEffect, useState } from 'react';

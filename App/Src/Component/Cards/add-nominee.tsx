@@ -1,6 +1,16 @@
+/*
+ *   File : add-nominee.tsx
+ *   Author URI : https://evoqins.com
+ *   Description : add nominee card component
+ *   Integrations : NA
+ *   Version : v1.1
+ */
+
 import React, { useEffect, useRef, useState } from 'react';
 import { Keyboard, TextInput } from 'react-native';
 import { View, Text } from 'react-native';
+
+// manual import
 import { Service } from '../../../Service';
 import { Styles } from '../../../Theme';
 import { CustomDatePicker, CustomDropDown, CustomTextInput } from '../FormElements';

@@ -1,6 +1,15 @@
+/* File : area-chart.tsx
+ * Description :area chart component
+ * Author URI : https://evoqins.com
+ * Integrations :NIL
+ * Version : v1.1
+ */
+
 import React, { useEffect, useState } from 'react';
 import { View, Text, TouchableOpacity, ActivityIndicator } from 'react-native';
 import { LineChart } from 'react-native-gifted-charts';
+
+// manual import
 import { COLORS, Styles } from '../../../Theme';
 import { scaleWidth } from '../../../Helper/responsive';
 
@@ -76,13 +85,14 @@ const AreaChart: React.FC<AreaChartProps> = (props) => {
 
       const step = (maxValue - minValue) / 5;
 
+      // top -> bottom values
       const axisValues = Array.from(
         { length: 6 },
         (_, i) => `₹${(maxValue - i * step).toFixed(2)}`,
       );
 
-      console.log('y axis values :::', axisValues);
-      setYLabel(axisValues);
+      // bottom -> top increasing order
+      setYLabel(axisValues.reverse());
     }
   }, [props?.labels, props?.yAxisValues, props?.chartData]);
 
@@ -94,37 +104,9 @@ const AreaChart: React.FC<AreaChartProps> = (props) => {
       props?.onChangeFilter(item);
     }
   };
-  // console.log('AREA_CHART____:', props?.data, props?.selectedId, {selectedId} );
 
   return (
     <View style={[]}>
-      {/* Header */}
-      {/* <View style={[Styles.marginBottom24, Styles.alignSelfFlexStart]}>
-        <View style={[Styles.rowCenter, Styles.marginBottom8]}>
-          <View
-            style={[
-              Styles.HeightWidth7,
-              Styles.borderRadius8,
-              Styles.backgroundColorLavender,
-              Styles.marginRight8,
-            ]}
-          />
-          <Text
-            style={[
-              Styles.poppinsRegular,
-              Styles.fontSize12,
-              Styles.lineHeight16,
-              Styles.colorBlack,
-            ]}
-          >
-            Growthvine portfolio{' '}
-            <Text style={[Styles.colorSuccessGreen, Styles.poppinsSemiBold]}>
-              <Text style={[Styles.interMedium]}>₹</Text>13,233.50
-            </Text>
-          </Text>
-        </View>
-      </View> */}
-
       {/* Chart Section */}
       {props?.apiLoading ? (
         <View
@@ -209,14 +191,9 @@ const AreaChart: React.FC<AreaChartProps> = (props) => {
                   const topOffset1 = chartHeight - (yValue1 / maxValue) * chartHeight;
 
                   const index = item1.index ?? 0;
-                  const total = chartData.length;
+                  // const total = chartData.length;
                   const xPos = initialSpacing + spacing * index;
                   const isRightHalf = xPos > chartWidth / 1.5;
-
-                  console.log('iindex:::', index);
-                  console.log('total:::', total);
-                  console.log('xpos:::', xPos);
-                  console.log('is right:::', isRightHalf);
 
                   return (
                     <View style={[Styles.positionAbsolute, Styles.marginTop60, Styles.column]}>

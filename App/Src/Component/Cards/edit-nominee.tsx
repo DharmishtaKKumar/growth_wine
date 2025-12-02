@@ -1,7 +1,7 @@
 /* File : edit-nominee.tsx
  * Description : Edit Nominee card component
  * Author URI : https://evoqins.com
- * Integrations : @react-native-clipboard/clipboard
+ * Integrations : NA
  * Version : v1.1
  */
 

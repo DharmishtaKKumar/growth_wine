@@ -1,5 +1,14 @@
+/* File : home-dashboard.tsx
+ * Description : home dashboard card component
+ * Author URI : https://evoqins.com
+ * Integrations : NA
+ * Version : v1.1
+ */
+
 import { View, Text, TouchableOpacity } from 'react-native';
 import React from 'react';
+
+// manual import
 import { COLORS, Styles } from '../../../Theme';
 import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';

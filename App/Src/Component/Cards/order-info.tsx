@@ -1,7 +1,7 @@
 /* File : order-info.tsx
- * Description :order info card card component
+ * Description :order info card card component for order details
  * Author URI : https://evoqins.com
- * Integrations : @react-native-clipboard/clipboard
+ * Integrations : NA
  * Version : v1.1
  */
 import React, { useEffect, useState } from 'react';

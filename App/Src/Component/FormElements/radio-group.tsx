@@ -4,7 +4,8 @@
  *   Description : radio group component
  *   Integrations : NA
  *   Version : v1.1
- */ import React, { useEffect, useState } from 'react';
+ */
+import React, { useEffect, useState } from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
 import { COLORS, Styles } from '../../../Theme';
 import Icon from '../../../Assets/icon';

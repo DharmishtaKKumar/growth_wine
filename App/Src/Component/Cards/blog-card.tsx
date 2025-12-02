@@ -1,7 +1,7 @@
 /*
  *   File : blog-card.tsx
  *   Author URI : https://evoqins.com
- *   Description : component for list of basket card
+ *   Description : blog card component
  *   Integrations : null
  *   Version : v1.1
  */

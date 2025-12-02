@@ -8,7 +8,7 @@ import React, { useEffect, useState } from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
 
 // manual imports
-import { Styles } from '../../../Theme'; // Assuming COLORS.primary is your primary color
+import { Styles } from '../../../Theme';
 import { scaleWidth } from '../../../Helper/responsive';
 
 // Define props

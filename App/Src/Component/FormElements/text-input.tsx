@@ -1,3 +1,11 @@
+/*
+ *   File : text-input.tsx
+ *   Author URI : https://evoqins.com
+ *   Description : custom text input component
+ *   Integrations : NA
+ *   Version : v1.1
+ */
+
 import React from 'react';
 import { View, Text, TextInput } from 'react-native';
 import { COLORS, Styles } from '../../../Theme';

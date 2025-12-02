@@ -1,3 +1,10 @@
+/* File : import-card.tsx
+ * Description : import card component for home
+ * Author URI : https://evoqins.com
+ * Integrations : NA
+ * Version : v1.1
+ */
+
 import React, { memo } from 'react';
 import { View, Text, TouchableOpacity, Image } from 'react-native';
 import { Styles } from '../../../Theme';

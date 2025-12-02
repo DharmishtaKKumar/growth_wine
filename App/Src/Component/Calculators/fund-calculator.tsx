@@ -1,12 +1,22 @@
+/*
+ *   File : fund-calculator.tsx
+ *   Author URI : https://evoqins.com
+ *   Description : fund calculator component
+ *   Integrations : NA
+ *   Version : v1.1
+ */
+
 import React, { useEffect, useRef, useState } from 'react';
 import { View, Text, KeyboardAvoidingView, Platform } from 'react-native';
+import { TextInput } from 'react-native';
+import Toast from 'react-native-toast-message';
+
+// manual import
+import constants from '../../../Theme/constants';
 import { Tabs } from '../Tabs';
 import { Styles } from '../../../Theme';
-import { AmountInput, Slider } from '../FormElements';
-import { TextInput } from 'react-native';
 import { _formatToRupees } from '../../../Helper/converter';
-import constants from '../../../Theme/constants';
-import Toast from 'react-native-toast-message';
+import { AmountInput, Slider } from '../FormElements';
 
 type CalculatorProps = {
   type: number;

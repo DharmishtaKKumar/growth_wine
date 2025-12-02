@@ -1,3 +1,10 @@
+/*
+ *   File : about-basket.jsx
+ *   Author URI : https://evoqins.com
+ *   Description : about basket
+ *   Integrations : NA
+ *   Version : v1.1
+ */
 import React from 'react';
 import { View, Text, Image, ImageBackground } from 'react-native';
 

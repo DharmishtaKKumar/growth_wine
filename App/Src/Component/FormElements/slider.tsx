@@ -53,8 +53,8 @@ export default function Slider(props: SliderProps): React.JSX.Element {
 
   // Function - handle on change text
   const _handleOnChangeText = (val: any) => {
-    console.log(inputValue);
-    console.log('value in the input:', val);
+    // console.log(inputValue);
+    // console.log('value in the input:', val);
     let new_val = val?.toString().replace(/[^0-9.]/g, '') ?? '';
     new_val = new_val?.replace(/^0+/, '') ?? '';
 

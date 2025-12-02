@@ -25,13 +25,12 @@ type InvestGoalData = {
   content: string;
   recommended: boolean;
   type: number;
-  onPress: () => void;
+  onPress: (id: number) => void;
 };
 
 const InvestGoalCard: React.FC<InvestGoalData> = (props: InvestGoalData) => {
   //Function to move forward
   const _handleGoalDetail = (id: number) => {
-    console.log('goal id :::', id);
     props.onPress(id);
   };
 

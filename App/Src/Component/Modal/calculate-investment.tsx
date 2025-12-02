@@ -2,16 +2,18 @@
  *   File : calculate-investment.jsx
  *   Author URI : https://evoqins.com
  *   Description : calculate investment modal
- *   Integrations : react-native-toast-message
+ *   Integrations : NA
  *   Version : v1.1
  */
 import React from 'react';
 import { Modal, Text, TouchableOpacity, View } from 'react-native';
+import FastImage from 'react-native-fast-image';
+
+// manual import
 import { COLORS, Styles } from '../../../Theme';
 import Images from '../../../Assets/Images';
 import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
-import FastImage from 'react-native-fast-image';
 
 // props
 type SetBiometricProp = {

@@ -1,8 +1,17 @@
+/* File : date-picker.tsx
+ * Description :date picker component
+ * Author URI : https://evoqins.com
+ * Integrations :NIL
+ * Version : v1.1
+ */
+
 import React, { useEffect, useState } from 'react';
 import { View, Text, Keyboard, TouchableOpacity } from 'react-native';
+import moment from 'moment';
+
+// manual import
 import { CalendarModal } from '../Modal';
 import { COLORS, Styles } from '../../../Theme';
-import moment from 'moment';
 import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
 // Define radio props data object

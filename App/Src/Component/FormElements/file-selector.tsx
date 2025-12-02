@@ -1,6 +1,15 @@
+/* File : file-selector.tsx
+ * Description : file selector component
+ * Author URI : https://evoqins.com
+ * Integrations : NA
+ * Version : v1.1
+ */
+
 import React, { useEffect, useState } from 'react';
 import { View, Text, TouchableOpacity, Keyboard, Image } from 'react-native';
 import { launchImageLibrary, launchCamera } from 'react-native-image-picker';
+
+// manual import
 import { AwsService, Service } from '../../../Service';
 import { COLORS, Styles } from '../../../Theme';
 import { scaleWidth } from '../../../Helper/responsive';
@@ -53,7 +62,7 @@ const FileSelector: React.FC<FileSelectorProps> = (props) => {
     }
   }, [props.fileName]);
 
-  // ✅ Helper: Convert bytes → readable format
+  // convert bytes → readable format
   const _formatFileSize = (bytes: number) => {
     if (!bytes) return '';
     const mb = bytes / (1024 * 1024);
@@ -89,7 +98,6 @@ const FileSelector: React.FC<FileSelectorProps> = (props) => {
         return;
       }
 
-      // ✅ Set size in state
       setFileSize(_formatFileSize(asset.fileSize));
       setFileLoading(true);
       _uploadFile(file);
@@ -130,7 +138,6 @@ const FileSelector: React.FC<FileSelectorProps> = (props) => {
         return;
       }
 
-      // ✅ Store formatted file size
       setFileSize(_formatFileSize(asset.fileSize || 0));
       setFileLoading(true);
       await _uploadFile(file);
@@ -253,7 +260,7 @@ const FileSelector: React.FC<FileSelectorProps> = (props) => {
             </Text>
           </TouchableOpacity>
         ) : (
-          // ✅ Uploaded File View
+          // uploaded file View
           <View
             style={[
               Styles.paddingHorizontal16,

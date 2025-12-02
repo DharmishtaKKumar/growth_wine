@@ -51,6 +51,9 @@ const AddPersonalDetails: React.FC = () => {
   const fatherNameRef = useRef<TextInput>(null);
 
   const GENERAL_DATA = useSelector((state: any) => state.Reducer.GENERAL_DATA);
+  const filteredCountries = GENERAL_DATA?.country_data?.filter(
+    (item: any) => item.name?.toLowerCase() !== 'india',
+  );
 
   const SIGNUP_PROGRESS_DATA = useSelector((state: any) =>
     state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null,
@@ -945,7 +948,7 @@ const AddPersonalDetails: React.FC = () => {
             show={citizenshipModal}
             id={1}
             label="Please select citizenship country"
-            data={GENERAL_DATA?.country_data}
+            data={filteredCountries}
             type={1}
             selectedId={citizenshipId}
             searchInput={true}
@@ -977,7 +980,7 @@ const AddPersonalDetails: React.FC = () => {
             show={showTaxPayingCountryModal}
             id={4}
             label="Please select tax paying country"
-            data={GENERAL_DATA?.country_data}
+            data={filteredCountries}
             type={1}
             selectedId={taxPayingCountryId}
             searchInput={true}

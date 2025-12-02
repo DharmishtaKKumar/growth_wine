@@ -8,6 +8,8 @@
 
 import React, { useEffect, useState } from 'react';
 import { View, Text, Modal, ImageBackground, TouchableOpacity } from 'react-native';
+
+// manual import
 import { PrimaryButton } from '../Button';
 import { COLORS, Styles } from '../../../Theme';
 import Images from '../../../Assets/Images';

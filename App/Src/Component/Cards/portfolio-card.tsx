@@ -1,15 +1,17 @@
 /* File : portfolio-card.tsx
  * Description :Portfolio card card component
  * Author URI : https://evoqins.com
- * Integrations : @react-native-clipboard/clipboard
+ * Integrations : NA
  * Version : v1.1
  */
 import React from 'react';
 import { View, Text, TouchableOpacity, Image } from 'react-native';
-import { COLORS, Styles } from '../../../Theme';
 import LinearGradient from 'react-native-linear-gradient';
+
+// manual import
 import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
+import { COLORS, Styles } from '../../../Theme';
 
 // Define portfolio card props object data type
 type PortfolioCardProps = {
