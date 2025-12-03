@@ -156,8 +156,8 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
   };
 
   //Function to handle the high growth detail
-  const _handleHighGrowthDetail = () => {
-    navigation.navigate('goal-basket-detail');
+  const _handleViewBasketDetails = (id: number) => {
+    navigation.navigate('goal-basket-detail', { basket_id: id });
   };
 
   //Function to handle the select cards
@@ -628,7 +628,7 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
                               Styles.flexOne,
                               Styles.alignItemsCenter,
                             ]}
-                            onPress={() => _handleHighGrowthDetail()}
+                            onPress={() => _handleViewBasketDetails(item?.basket_style_id)}
                           >
                             <Text
                               style={[

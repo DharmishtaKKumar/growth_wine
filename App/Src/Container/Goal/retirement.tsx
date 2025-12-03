@@ -86,12 +86,13 @@ const Retirement: React.FC<RetirementProps> = (props: RetirementProps) => {
 
   useEffect(() => {
     setGoalId(props.route.params?.goal_type_id);
+    _goalDetail(props.route.params?.goal_type_id);
     console.log('goalData:::', goalId);
   }, [props.route.params?.goal_type_id]);
 
-  useEffect(() => {
-    _goalDetail(goalId);
-  }, [goalId]);
+  // useEffect(() => {
+  //   _goalDetail(goalId);
+  // }, [goalId, isFocused]);
 
   useEffect(() => {
     setAmountError('');
@@ -294,10 +295,11 @@ const Retirement: React.FC<RetirementProps> = (props: RetirementProps) => {
     const api = 'goal/set';
     const token = null;
     const params = {
+      monthly_expenses: monthlyExpense,
       investment_type_id: goalId,
       tenure: retirementAge,
-      target_value: isCheckBox ? targetAmount : corpusAmount,
-      initial_target_value: isCheckBox ? targetAmount : corpusAmount,
+      target_value: isCheckBox ? Number(targetAmount) : Number(corpusAmount),
+      initial_target_value: isCheckBox ? Number(targetAmount) : Number(corpusAmount),
       existing_investment: isToggleYes,
       is_inflation_adjusted: isCheckBox,
       current_age: currentAge,
@@ -565,7 +567,8 @@ const Retirement: React.FC<RetirementProps> = (props: RetirementProps) => {
                               Styles.colorBlack,
                             ]}
                           >
-                            ₹{_formatAmount(isCheckBox ? targetAmount : corpusAmount)}
+                            {/* ₹{_formatAmount(isCheckBox ? targetAmount : corpusAmount)} */}₹
+                            {_formatAmount(targetAmount)}
                           </Text>{' '}
                           after {retirementAge} {retirementAge > 1 ? 'years' : 'year'}
                         </Text>

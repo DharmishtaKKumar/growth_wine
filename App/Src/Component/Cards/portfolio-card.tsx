@@ -57,7 +57,7 @@ const PortfolioCard: React.FC<PortfolioCardProps> = (props: PortfolioCardProps) 
         >
           <View style={[Styles.row, Styles.flexOne]}>
             <Image
-              source={props?.data?.image}
+              source={{ uri: props?.data?.icon }}
               style={[Styles.HeightWidth40, Styles.marginRight8]}
             />
             <View style={[Styles.alignItemsFlexStart]}>

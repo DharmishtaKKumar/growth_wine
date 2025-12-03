@@ -1,3 +1,9 @@
+/* File : portfolio.tsx
+ * Description : portfolio listing screen
+ * Author URI : https://evoqins.com
+ * Integrations :NIL
+ * Version : v1.1
+ */
 import {
   View,
   Text,
@@ -11,7 +17,7 @@ import React, { useEffect, useState } from 'react';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import LinearGradient from 'react-native-linear-gradient';
 import { StackNavigationProp } from '@react-navigation/stack';
-import { useNavigation } from '@react-navigation/native';
+import { useIsFocused, useNavigation } from '@react-navigation/native';
 
 // manual import
 import Images from '../../../Assets/Images';
@@ -20,6 +26,9 @@ import { HomeDashboardCard, PortfolioCard } from '../../Component/Cards';
 import { Tabs } from '../../Component/Tabs';
 import { Statusbar } from '../../Component/Statusbar';
 import { PrimaryButton } from '../../Component/Button';
+import { Service } from '../../../Service';
+import { ScreenLoader } from '../../Component/Others';
+import { _formatAmount } from '../../../Helper';
 
 // define types
 type RootStackParamList = {
@@ -125,16 +134,21 @@ const Portfolio: React.FC = () => {
   // define navigation
   const navigation = useNavigation<NavigationType>();
 
+  const isFocused = useIsFocused();
+
   // useState variable
   const [xirrStatus, setXirrStatus] = useState<boolean>(true);
-  const [data, setData] = useState<any>([PORTFOLIO_DATA]);
+  const [data, setData] = useState<any>(PORTFOLIO_DATA);
   const [selectedTab, setSelectedTab] = useState<number>(1);
   const [selectedTabId, setSelectedTabId] = useState<number>(1);
   const [fundWise, setFundWise] = useState<boolean>(false);
+  const [dashboardData, setDashBoardData] = useState<any>({});
+  // const [portfolioList, setPortfolioList] = useState<any>([]);
+  const [screenLoader, setScreenLoader] = useState<boolean>(true);
 
   useEffect(() => {
-    _handleTab(selectedTab); // or call both tab handlers
-  }, []);
+    _listPortfolio();
+  }, [isFocused]);
 
   const _handleXirr = () => {
     setXirrStatus(!xirrStatus);
@@ -201,139 +215,172 @@ const Portfolio: React.FC = () => {
     setFundWise(!fundWise);
   };
 
+  // API Function - list portfolio
+  async function _listPortfolio() {
+    const get = false;
+    const api = 'portfolio/get';
+    const token = null;
+    const params = {
+      is_external: false,
+    };
+    try {
+      const response = await Service(get, api, params, token);
+      console.log(api, '==>', JSON.stringify(response), 'params::', JSON.stringify(params));
+      if (response.status_code == 200) {
+        setDashBoardData(response?.data?.dashboard);
+        // setData(response?.data?.summary);
+      }
+      setScreenLoader(false);
+    } catch (err) {
+      console.log('Something went wrong', err);
+      setScreenLoader(false);
+    }
+  }
+
   return (
     <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorDark]} edges={['top']}>
       <View style={[Styles.backgroundColorWhite, Styles.flexOne]}>
         <Statusbar type={3} />
-        <ScrollView
-          style={[Styles.flexOne]}
-          keyboardShouldPersistTaps={'always'}
-          bounces={false}
-          overScrollMode="never"
-          showsVerticalScrollIndicator={false}
-          contentContainerStyle={[Styles.flexGrowOne]}
-        >
-          <View>
-            <LinearGradient
-              colors={['#0F0F0F', '#29164F']}
-              start={{ x: 0.9, y: 0 }}
-              end={{ x: 0.9, y: 0.9 }}
-              style={[
-                Styles.flexOne,
-                Styles.borderBottomRightRadius24,
-                Styles.borderBottomLeftRadius24,
-              ]}
-            >
-              <ImageBackground
-                source={Images.finger_print_banner}
-                style={[Styles.Width360, Styles.padding16]}
-              >
-                <View style={[Styles.marginBottom12, Styles.marginTop24]}>
-                  <Text
-                    style={[
-                      Styles.poppinsSemiBold,
-                      Styles.fontSize16,
-                      Styles.lineHeight20,
-                      Styles.colorWhite,
-                    ]}
-                  >
-                    Portfolio
-                  </Text>
-                </View>
-                <View style={[Styles.marginBottom16]}>
-                  <Tabs type={2} data={TABS} selectedId={selectedTabId} onSelect={_handleTabs} />
-                </View>
-                <View style={[Styles.center]}>
-                  <HomeDashboardCard
-                    type={2}
-                    currentValue="10.32 Cr"
-                    oneDayReturn="5,930.50"
-                    oneDayReturnPercentage="0.6%"
-                    investedAmount="9.80 Cr"
-                    returnAmount="5.10 L"
-                    returnPercentage="1.6%"
-                    xirrStatus={xirrStatus}
-                    onClick={_handleXirr}
-                  />
-                </View>
-              </ImageBackground>
-            </LinearGradient>
+        {screenLoader == true ? (
+          <View style={[Styles.flexOne, Styles.center]}>
+            <ScreenLoader type={2} />
           </View>
-
-          <View style={[Styles.paddingHorizontal16]}>
-            <View style={[Styles.paddingVertical16]}>
-              <Tabs type={1} data={TAB_DATA} selectedId={selectedTab} onSelect={_handleTab} />
-            </View>
-            {selectedTabId == 1 && (
-              <View style={[Styles.rowCenter, Styles.alignSelfFlexEnd, Styles.marginBottom20]}>
-                <Text
-                  style={[
-                    Styles.poppinsRegular,
-                    Styles.colorTextBlack,
-                    Styles.fontSize12,
-                    Styles.lineHeight16,
-                    Styles.marginRight6,
-                  ]}
+        ) : (
+          <ScrollView
+            style={[Styles.flexOne]}
+            keyboardShouldPersistTaps={'always'}
+            bounces={false}
+            overScrollMode="never"
+            showsVerticalScrollIndicator={false}
+            contentContainerStyle={[Styles.flexGrowOne]}
+          >
+            <View>
+              <LinearGradient
+                colors={['#0F0F0F', '#29164F']}
+                start={{ x: 0.9, y: 0 }}
+                end={{ x: 0.9, y: 0.9 }}
+                style={[
+                  Styles.flexOne,
+                  Styles.borderBottomRightRadius24,
+                  Styles.borderBottomLeftRadius24,
+                ]}
+              >
+                <ImageBackground
+                  source={Images.finger_print_banner}
+                  style={[Styles.Width360, Styles.padding16]}
                 >
-                  View fund wise
-                </Text>
-
-                <TouchableOpacity
-                  activeOpacity={0.8}
-                  hitSlop={{ right: 15, bottom: 15, left: 15, top: 15 }}
-                  onPress={_handleFundWise}
-                >
-                  <Image
-                    source={fundWise == true ? Images.switch_on : Images.switch_off}
-                    style={[Styles.Width32, Styles.Height16, Styles.resizeModeContain]}
-                  />
-                </TouchableOpacity>
-              </View>
-            )}
-
-            <FlatList
-              data={data ?? []}
-              bounces={false}
-              overScrollMode="never"
-              keyboardShouldPersistTaps="always"
-              showsVerticalScrollIndicator={false}
-              keyExtractor={(item, index) => `key-${index}`}
-              contentContainerStyle={[
-                selectedTabId == 3 ? Styles.marginBottom4 : Styles.marginBottom20,
-                Styles.center,
-              ]}
-              renderItem={({ item, index }) => {
-                const isLastItem = index === PORTFOLIO_DATA.length - 1;
-                return (
-                  <View style={[!isLastItem && Styles.marginBottom16]}>
-                    <PortfolioCard
-                      data={item}
-                      id={selectedTabId}
-                      fundwise={fundWise}
-                      onPress={() => _handlePortfolioDetail(item)}
-                    />
-                  </View>
-                );
-              }}
-              ListEmptyComponent={() => {
-                return (
-                  <View style={[Styles.center]}>
+                  <View style={[Styles.marginBottom12, Styles.marginTop24]}>
                     <Text
                       style={[
-                        Styles.poppinsMedium,
-                        Styles.fontSize12,
+                        Styles.poppinsSemiBold,
+                        Styles.fontSize16,
                         Styles.lineHeight20,
-                        Styles.colorBlack,
+                        Styles.colorWhite,
                       ]}
                     >
-                      No data found
+                      Portfolio
                     </Text>
                   </View>
-                );
-              }}
-            />
-          </View>
-        </ScrollView>
+                  <View style={[Styles.marginBottom16]}>
+                    <Tabs type={2} data={TABS} selectedId={selectedTabId} onSelect={_handleTabs} />
+                  </View>
+                  <View style={[Styles.center]}>
+                    <HomeDashboardCard
+                      type={2}
+                      currentValue="10.32 Cr"
+                      oneDayReturn="5,930.50"
+                      oneDayReturnPercentage="0.6%"
+                      investedAmount={_formatAmount(dashboardData?.invested_amount)}
+                      returnAmount={_formatAmount(dashboardData?.returns_amount)}
+                      returnPercentage={
+                        xirrStatus == true
+                          ? dashboardData?.xirr_text
+                          : dashboardData?.returns_percentage_text
+                      }
+                      xirrStatus={xirrStatus}
+                      onClick={_handleXirr}
+                    />
+                  </View>
+                </ImageBackground>
+              </LinearGradient>
+            </View>
+
+            <View style={[Styles.paddingHorizontal16]}>
+              <View style={[Styles.paddingVertical16]}>
+                <Tabs type={1} data={TAB_DATA} selectedId={selectedTab} onSelect={_handleTab} />
+              </View>
+              {selectedTabId == 1 && (
+                <View style={[Styles.rowCenter, Styles.alignSelfFlexEnd, Styles.marginBottom20]}>
+                  <Text
+                    style={[
+                      Styles.poppinsRegular,
+                      Styles.colorTextBlack,
+                      Styles.fontSize12,
+                      Styles.lineHeight16,
+                      Styles.marginRight6,
+                    ]}
+                  >
+                    View fund wise
+                  </Text>
+
+                  <TouchableOpacity
+                    activeOpacity={0.8}
+                    hitSlop={{ right: 15, bottom: 15, left: 15, top: 15 }}
+                    onPress={_handleFundWise}
+                  >
+                    <Image
+                      source={fundWise == true ? Images.switch_on : Images.switch_off}
+                      style={[Styles.Width32, Styles.Height16, Styles.resizeModeContain]}
+                    />
+                  </TouchableOpacity>
+                </View>
+              )}
+
+              <FlatList
+                data={data ?? []}
+                bounces={false}
+                overScrollMode="never"
+                keyboardShouldPersistTaps="always"
+                showsVerticalScrollIndicator={false}
+                keyExtractor={(item, index) => `key-${index}`}
+                contentContainerStyle={[
+                  selectedTabId == 3 ? Styles.marginBottom4 : Styles.marginBottom20,
+                  Styles.center,
+                ]}
+                renderItem={({ item, index }) => {
+                  const isLastItem = index === PORTFOLIO_DATA.length - 1;
+                  return (
+                    <View style={[!isLastItem && Styles.marginBottom16]}>
+                      <PortfolioCard
+                        data={item}
+                        id={selectedTabId}
+                        fundwise={fundWise}
+                        onPress={() => _handlePortfolioDetail(item)}
+                      />
+                    </View>
+                  );
+                }}
+                ListEmptyComponent={() => {
+                  return (
+                    <View style={[Styles.center]}>
+                      <Text
+                        style={[
+                          Styles.poppinsMedium,
+                          Styles.fontSize12,
+                          Styles.lineHeight20,
+                          Styles.colorBlack,
+                        ]}
+                      >
+                        No data found
+                      </Text>
+                    </View>
+                  );
+                }}
+              />
+            </View>
+          </ScrollView>
+        )}
+
         {selectedTabId == 3 && (
           <View style={[Styles.margin16]}>
             <PrimaryButton

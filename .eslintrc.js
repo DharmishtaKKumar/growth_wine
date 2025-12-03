@@ -73,6 +73,7 @@ module.exports = {
           'instagram',
           'Amercian',
           'india',
+          'Aadhar',
           'Ajith',
           'Varghese',
           'Karnataka',

@@ -415,6 +415,29 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
     _goalInvest(otp);
   };
 
+  const _investData = () => {
+    const sip_amount = {
+      date: sipDay,
+      amount: sipAmount,
+      get_first_installment: true,
+      step_sip: stepUpAmount,
+    };
+    const lumpsum_amount = {
+      amount: lumpsumAmount,
+    };
+    const params = {
+      investment_id: goalData?.investment_id,
+      payment_type:
+        selectedPaymentId == 1 ? 'NETBANKING' : selectedPaymentId == 2 ? 'UPI' : 'BANK_MANDATE',
+      type: selectedTabId == 1 ? 2 : 1,
+      lumpsum: selectedTabId == 1 ? null : lumpsum_amount,
+      sip: selectedTabId == 2 ? null : sip_amount,
+      mandate_id: null,
+      platform: 'mobile',
+    };
+    return params;
+  };
+
   // API Function - get payment methods
   async function _getPaymentMethods() {
     const get = true;
@@ -440,21 +463,8 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
     const api = 'goal/confirm-investment';
     const token = null;
     const params = {
-      investment_id: goalData?.investment_id,
+      ..._investData(),
       investment_type_id: goalData?.investment_type_id,
-      payment_type:
-        selectedPaymentId == 1 ? 'NETBANKING' : selectedPaymentId == 2 ? 'UPI' : 'BANK_MANDATE',
-      type: 'INVEST',
-      lumpsum: {
-        amount: lumpsumAmount,
-      },
-      sip: {
-        date: sipDay,
-        amount: sipAmount,
-        get_first_installment: true,
-        step_sip: stepUpAmount,
-      },
-      platform: 'mobile',
     };
     try {
       const response = await Service(get, api, params, token);
@@ -474,26 +484,11 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
   // API - goal invest
   async function _goalInvest(otp: string) {
     const get = false;
-    const api = 'goal/invest';
+    const api = 'goal/goal-or-basket';
     const token = null;
     const params = {
-      investment_id: goalData?.investment_id,
-      investment_type_id: goalData?.investment_type_id,
-      payment_type:
-        selectedPaymentId == 1 ? 'NETBANKING' : selectedPaymentId == 2 ? 'UPI' : 'BANK_MANDATE',
-      type: 'INVEST',
+      ..._investData(),
       otp: otp,
-      lumpsum: {
-        amount: lumpsumAmount,
-      },
-      sip: {
-        date: sipDay,
-        amount: sipAmount,
-        get_first_installment: true,
-        step_sip: stepUpAmount,
-      },
-      platform: 'mobile',
-      mandate_id: null,
     };
     try {
       const response = await Service(get, api, params, token);
