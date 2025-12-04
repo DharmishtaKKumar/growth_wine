@@ -429,7 +429,7 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
       investment_id: goalData?.investment_id,
       payment_type:
         selectedPaymentId == 1 ? 'NETBANKING' : selectedPaymentId == 2 ? 'UPI' : 'BANK_MANDATE',
-      type: selectedTabId == 1 ? 2 : 1,
+      type: 'REINVEST',
       lumpsum: selectedTabId == 1 ? null : lumpsum_amount,
       sip: selectedTabId == 2 ? null : sip_amount,
       mandate_id: null,
@@ -460,7 +460,7 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
   // API - confirm investment
   async function _confirmInvest() {
     const get = false;
-    const api = 'goal/confirm-investment';
+    const api = 'goal/confirm-invest';
     const token = null;
     const params = {
       ..._investData(),
@@ -470,6 +470,15 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
       const response = await Service(get, api, params, token);
       console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
       if (response.status_code == 200) {
+        // if (
+        //   sipAmount != null &&
+        //   response?.data?.mandate_status == false &&
+        //   response?.data?.mandate_id == null
+        // ) {
+        //   _createMandate();
+        // } else {
+        //   setShowOtpModal(true);
+        // }
         setPaymentMethodModalStatus(false);
         setShowOtpModal(true);
       } else {
@@ -484,7 +493,7 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
   // API - goal invest
   async function _goalInvest(otp: string) {
     const get = false;
-    const api = 'goal/goal-or-basket';
+    const api = 'goal/invest';
     const token = null;
     const params = {
       ..._investData(),
@@ -495,7 +504,12 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
       console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
       if (response.status_code == 200) {
         setShowOtpModal(false);
-        setSuccessModalStatus(true);
+        // setSuccessModalStatus(true);
+        navigation.navigate('web-view', {
+          url: response?.data?.payment_link ?? '',
+          type: 'PAYMENT',
+          order_id: response?.data?.order_id,
+        });
       } else {
         setShowOtpModal(false);
         Toast.show({ type: 'failure', text1: response?.message });
@@ -504,6 +518,28 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
       console.log('Something went wrong', err);
     }
   }
+
+  // API Function - create mandate
+  // async function _createMandate() {
+  //   const get = true;
+  //   const api = 'mandate/create';
+  //   const token = null;
+  //   const params = null;
+  //   try {
+  //     const response = await Service(get, api, params, token);
+  //     console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
+  //     if (response.status_code == 200) {
+  //       navigation.navigate('web-view', {
+  //         url: response?.data?.mandate_url ?? '',
+  //         type: 'MANDATE',
+  //       });
+  //     } else {
+  //       Toast.show({ type: 'failure', text1: response?.message ?? '' });
+  //     }
+  //   } catch (err) {
+  //     console.log('Something went wrong', err);
+  //   }
+  // }
 
   // render header
   const _renderHeader = (content: any, index: number, is_active: boolean, section: any) => {

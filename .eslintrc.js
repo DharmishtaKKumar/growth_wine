@@ -74,6 +74,7 @@ module.exports = {
           'Amercian',
           'india',
           'Aadhar',
+          'Cr',
           'Ajith',
           'Varghese',
           'Karnataka',

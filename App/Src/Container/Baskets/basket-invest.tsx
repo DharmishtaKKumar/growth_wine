@@ -145,7 +145,7 @@ const BasketInvest: React.FC<BasketRouteProps> = (props: BasketRouteProps) => {
   const [stepUpAmount, setStepUpAmount] = useState<number>(0);
   const [stepUpAmountError, setStepUpAmountError] = useState<string>('');
   const [sipDateModal, setSipDateModal] = useState<boolean>(false);
-  const [editSipDate, setEditSipDate] = useState<string>('');
+  // const [editSipDate, setEditSipDate] = useState<string>('');
   const [sipDay, setSipDay] = useState<string>('');
   const [suffixes, setSuffixes] = useState<string>('');
   const [minSip] = useState<number>(props?.route?.params?.min_sip);
@@ -164,7 +164,7 @@ const BasketInvest: React.FC<BasketRouteProps> = (props: BasketRouteProps) => {
   useEffect(() => {
     const today = moment().format('DD-MM-YYYY'); // or 'YYYY-MM-DD' or 'dddd, MMMM Do YYYY'
     console.log('today:', today);
-    const day_only = moment().format('DD');
+    const day_only = moment().format('D');
     console.log('day_only', day_only);
     setSipDay(day_only);
     _setSuffixesDate(day_only);
@@ -173,6 +173,7 @@ const BasketInvest: React.FC<BasketRouteProps> = (props: BasketRouteProps) => {
 
   useEffect(() => {
     setData(props.route.params?.data);
+    console.log('data getting::', JSON.stringify(props.route.params?.data));
   }, [props.route.params?.data]);
 
   useEffect(() => {
@@ -272,7 +273,7 @@ const BasketInvest: React.FC<BasketRouteProps> = (props: BasketRouteProps) => {
   const _handleCalendarDate = (selected_date: any) => {
     console.log('selected_date', selected_date);
     setSipDay(selected_date);
-    setEditSipDate(selected_date);
+    // setEditSipDate(selected_date);
     _setSuffixesDate(selected_date);
     setSipDateModal(false);
   };
@@ -318,6 +319,7 @@ const BasketInvest: React.FC<BasketRouteProps> = (props: BasketRouteProps) => {
         navigation.navigate('baskets-breakdown', {
           data: data,
           id: id,
+          type: selectedTabId,
           sip_amount: sipAmount,
           lumpsum_amount: lumpsumAmount,
           sip_date: sipDay,
@@ -898,7 +900,7 @@ const BasketInvest: React.FC<BasketRouteProps> = (props: BasketRouteProps) => {
       {sipDateModal && (
         <SIPDateModal
           show={sipDateModal}
-          selected_date={editSipDate}
+          selected_date={sipDay}
           onClose={() => setSipDateModal(false)}
           onSelectDate={_handleCalendarDate}
         />

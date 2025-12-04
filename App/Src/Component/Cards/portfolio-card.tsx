@@ -12,6 +12,7 @@ import LinearGradient from 'react-native-linear-gradient';
 import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
 import { COLORS, Styles } from '../../../Theme';
+import { _formatAmount } from '../../../Helper';
 
 // Define portfolio card props object data type
 type PortfolioCardProps = {
@@ -58,7 +59,7 @@ const PortfolioCard: React.FC<PortfolioCardProps> = (props: PortfolioCardProps) 
           <View style={[Styles.row, Styles.flexOne]}>
             <Image
               source={{ uri: props?.data?.icon }}
-              style={[Styles.HeightWidth40, Styles.marginRight8]}
+              style={[Styles.HeightWidth40, Styles.borderRadius12, Styles.marginRight8]}
             />
             <View style={[Styles.alignItemsFlexStart]}>
               <Text
@@ -71,7 +72,7 @@ const PortfolioCard: React.FC<PortfolioCardProps> = (props: PortfolioCardProps) 
                 ]}
                 numberOfLines={1}
               >
-                {props?.data?.name}
+                {props?.data?.investment_type_name}
               </Text>
               <View
                 style={[
@@ -101,7 +102,7 @@ const PortfolioCard: React.FC<PortfolioCardProps> = (props: PortfolioCardProps) 
       </LinearGradient>
 
       <View style={[Styles.paddingHorizontal16]}>
-        {props?.data?.is_external == false && (
+        {props?.data?.type == 'Goal' && (
           <View style={[Styles.marginTop8]}>
             <Text
               style={[
@@ -212,7 +213,7 @@ const PortfolioCard: React.FC<PortfolioCardProps> = (props: PortfolioCardProps) 
             ]}
           >
             <Text style={[Styles.interMedium]}>₹</Text>
-            {props?.data?.invested_amount}
+            {_formatAmount(props?.data?.invested_amount)}
           </Text>
         </View>
         <View style={[Styles.rowSpaceCenter, Styles.marginBottom8]}>
@@ -235,7 +236,7 @@ const PortfolioCard: React.FC<PortfolioCardProps> = (props: PortfolioCardProps) 
             ]}
           >
             <Text style={[Styles.interMedium]}>₹</Text>
-            {props?.data?.current_amount}
+            {_formatAmount(props?.data?.current_amount)}
           </Text>
         </View>
         <View style={[Styles.rowSpaceCenter, Styles.marginBottom8]}>
@@ -256,10 +257,11 @@ const PortfolioCard: React.FC<PortfolioCardProps> = (props: PortfolioCardProps) 
                 Styles.fontSize12,
                 Styles.lineHeight14,
                 Styles.colorPureBlack,
+                Styles.marginRight4,
               ]}
             >
               <Text style={[Styles.interMedium]}>₹</Text>
-              {props?.data?.returns_amount}
+              {_formatAmount(props?.data?.returns_amount)}
             </Text>
             <View
               style={[
@@ -281,7 +283,7 @@ const PortfolioCard: React.FC<PortfolioCardProps> = (props: PortfolioCardProps) 
                   Styles.marginLeft4,
                 ]}
               >
-                {props?.data?.returns_per}
+                {props?.data?.returns_percentage}%
               </Text>
             </View>
           </View>
@@ -306,7 +308,7 @@ const PortfolioCard: React.FC<PortfolioCardProps> = (props: PortfolioCardProps) 
                 Styles.colorSuccessGreen,
               ]}
             >
-              {props?.data?.xirr_per}
+              {props?.data?.xirr}%
             </Text>
           </View>
         )}

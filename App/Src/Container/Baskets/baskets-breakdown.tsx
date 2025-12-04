@@ -86,6 +86,7 @@ const BasketsBreakdown: React.FC<BasketBreakdownRouteProp> = (props: BasketBreak
   const [paymentType, setPaymentType] = useState<string>('');
   const [stepUpAmount] = useState<number>(props.route.params?.step_sip);
   const [sipDate] = useState<number>(props.route.params?.sip_date);
+  const [type] = useState<number>(props?.route?.params?.type);
 
   useEffect(() => {
     _getPaymentMethods();
@@ -138,38 +139,37 @@ const BasketsBreakdown: React.FC<BasketBreakdownRouteProp> = (props: BasketBreak
     }
   }
 
-  function _createBasketInvestmentData(payment: any) {
+  const _investData = (payment: any) => {
     const sip_amount = {
       date: sipDate,
       amount: sipAmount,
+      get_first_installment: true,
       step_sip: stepUpAmount,
-      tenure: 36,
     };
-    const lumpsum_amount = lumpsumAmount
-      ? {
-          amount: lumpsumAmount,
-        }
-      : null;
+    const lumpsum_amount = {
+      amount: lumpsumAmount,
+    };
     const params = {
-      mf_id: id,
+      investment_id: id,
       payment_type: payment,
       type: 'REINVEST',
-      lumpsum: lumpsum_amount,
-      sip: sip_amount,
+      lumpsum: type == 1 ? null : lumpsum_amount,
+      sip: type == 2 ? null : sip_amount,
       mandate_id: null,
       platform: 'mobile',
     };
     return params;
-  }
+  };
 
   // API  Function - mf confirm invest
   async function _basketConfirmInvest(payment: any) {
     setApiLoading(true);
     const get = false;
-    const api = 'mf/confirm-invest';
+    const api = 'goal/confirm-invest';
     const token = null;
     const params = {
-      ..._createBasketInvestmentData(payment),
+      ..._investData(payment),
+      investment_type_id: 3,
     };
     try {
       const response = await Service(get, api, params, token);
@@ -195,11 +195,11 @@ const BasketsBreakdown: React.FC<BasketBreakdownRouteProp> = (props: BasketBreak
   async function _basketInvest(otp: number | string) {
     setApiLoading(true);
     const get = false;
-    const api = 'mf/invest';
+    const api = 'goal/invest';
     const token = null;
     const params = {
       otp: otp,
-      ..._createBasketInvestmentData(paymentType),
+      ..._investData(paymentType),
     };
     try {
       const response = await Service(get, api, params, token);

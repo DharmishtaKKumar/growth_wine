@@ -159,7 +159,7 @@ const OrderList: React.FC = () => {
           } else if (page_num > data.total_pages) {
             setEndReached(true);
           } else {
-            setOrderList((prev) => [...prev, ...data.orders]); // ✅ correct
+            setOrderList((prev) => [...prev, ...data.orders]);
           }
         }
       } else if (response.status_code == 400) {
@@ -175,6 +175,7 @@ const OrderList: React.FC = () => {
     } catch (err) {
       console.log('Something went wrong while fetching data', err);
       setScreenLoader(false);
+      setFooterLoader(false);
     }
   }
 

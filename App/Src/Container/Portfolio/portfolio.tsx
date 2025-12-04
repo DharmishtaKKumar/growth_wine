@@ -72,63 +72,63 @@ const TAB_DATA = [
   },
 ];
 
-const PORTFOLIO_DATA = [
-  {
-    id: 1,
-    image: Images.portfolio_1,
-    name: 'Slow & Sure',
-    type: 'Basket',
-    sip_status: 'Completed',
-    invested_amount: '10.25 L',
-    current_amount: '10.32 L',
-    returns_amount: '1.35 K',
-    returns_per: '2.6%',
-    xirr_per: '2.67%',
-    progress: '80%',
-    is_external: false,
-  },
-  {
-    id: 2,
-    image: Images.portfolio_2,
-    name: 'Big-fat wedding',
-    type: 'Goal',
-    sip_status: 'Processing',
-    invested_amount: '9.80 Cr',
-    current_amount: '10.32 Cr',
-    returns_amount: '5.10 L',
-    returns_per: '2.6%',
-    xirr_per: '1.67%',
-    progress: '60%',
-    is_external: false,
-  },
-  {
-    id: 3,
-    image: Images.fund_1,
-    name: 'Aditya Birla Sun Life PSU Equity Fund',
-    type: 'Fund',
-    sip_status: 'Due',
-    invested_amount: '9.80 Cr',
-    current_amount: '10.32 Cr',
-    returns_amount: '5.10 L',
-    returns_per: '2.6%',
-    xirr_per: '2.67%',
-    is_external: true,
-  },
-  {
-    id: 4,
-    image: Images.fund_3,
-    name: 'HDFC Flexi Cap Direct Plan Growth',
-    type: 'Fund',
-    sip_status: 'Completed',
-    invested_amount: '2.80 Cr',
-    current_amount: '3.23 Cr',
-    returns_amount: '14.50 L',
-    returns_per: '2.6%',
-    xirr_per: '2.67%',
-    progress: '40%',
-    is_external: false,
-  },
-];
+// const PORTFOLIO_DATA = [
+//   {
+//     id: 1,
+//     image: Images.portfolio_1,
+//     name: 'Slow & Sure',
+//     type: 'Basket',
+//     sip_status: 'Completed',
+//     invested_amount: '10.25 L',
+//     current_amount: '10.32 L',
+//     returns_amount: '1.35 K',
+//     returns_per: '2.6%',
+//     xirr_per: '2.67%',
+//     progress: '80%',
+//     is_external: false,
+//   },
+//   {
+//     id: 2,
+//     image: Images.portfolio_2,
+//     name: 'Big-fat wedding',
+//     type: 'Goal',
+//     sip_status: 'Processing',
+//     invested_amount: '9.80 Cr',
+//     current_amount: '10.32 Cr',
+//     returns_amount: '5.10 L',
+//     returns_per: '2.6%',
+//     xirr_per: '1.67%',
+//     progress: '60%',
+//     is_external: false,
+//   },
+//   {
+//     id: 3,
+//     image: Images.fund_1,
+//     name: 'Aditya Birla Sun Life PSU Equity Fund',
+//     type: 'Fund',
+//     sip_status: 'Due',
+//     invested_amount: '9.80 Cr',
+//     current_amount: '10.32 Cr',
+//     returns_amount: '5.10 L',
+//     returns_per: '2.6%',
+//     xirr_per: '2.67%',
+//     is_external: true,
+//   },
+//   {
+//     id: 4,
+//     image: Images.fund_3,
+//     name: 'HDFC Flexi Cap Direct Plan Growth',
+//     type: 'Fund',
+//     sip_status: 'Completed',
+//     invested_amount: '2.80 Cr',
+//     current_amount: '3.23 Cr',
+//     returns_amount: '14.50 L',
+//     returns_per: '2.6%',
+//     xirr_per: '2.67%',
+//     progress: '40%',
+//     is_external: false,
+//   },
+// ];
 
 const Portfolio: React.FC = () => {
   // define navigation
@@ -138,16 +138,23 @@ const Portfolio: React.FC = () => {
 
   // useState variable
   const [xirrStatus, setXirrStatus] = useState<boolean>(true);
-  const [data, setData] = useState<any>(PORTFOLIO_DATA);
+  const [data, setData] = useState<any>([]);
   const [selectedTab, setSelectedTab] = useState<number>(1);
   const [selectedTabId, setSelectedTabId] = useState<number>(1);
   const [fundWise, setFundWise] = useState<boolean>(false);
   const [dashboardData, setDashBoardData] = useState<any>({});
   // const [portfolioList, setPortfolioList] = useState<any>([]);
   const [screenLoader, setScreenLoader] = useState<boolean>(true);
+  const [pageNum, setPageNum] = useState<number>(1);
+  const [footerLoader, setFooterLoader] = useState<boolean>(false);
+  const [endReached, setEndReached] = useState<boolean>(false);
+  const [listLoader, setListLoader] = useState<boolean>(true);
 
   useEffect(() => {
-    _listPortfolio();
+    _getPortfolio(null);
+    _listPortfolio(1, selectedTab);
+    setPageNum(1);
+    setEndReached(false);
   }, [isFocused]);
 
   const _handleXirr = () => {
@@ -158,51 +165,50 @@ const Portfolio: React.FC = () => {
   function _handleTab(id: number) {
     if (selectedTab !== id) {
       setSelectedTab(id);
+      setListLoader(true);
+      _listPortfolio(1, id);
     }
+    // const selectedTypeName = TAB_DATA.find((tab) => tab.id === id)?.name.toLowerCase();
+    // let filtered = PORTFOLIO_DATA;
 
-    const selectedTypeName = TAB_DATA.find((tab) => tab.id === id)?.name.toLowerCase();
-    let filtered = PORTFOLIO_DATA;
+    // // Apply internal/external filter
+    // if (selectedTabId === 2) {
+    //   filtered = filtered.filter((item) => item.is_external === false);
+    // } else if (selectedTabId === 3) {
+    //   filtered = filtered.filter((item) => item.is_external === true);
+    // }
 
-    // Apply internal/external filter
-    if (selectedTabId === 2) {
-      filtered = filtered.filter((item) => item.is_external === false);
-    } else if (selectedTabId === 3) {
-      filtered = filtered.filter((item) => item.is_external === true);
-    }
+    // // Normalize and filter type
+    // if (selectedTypeName !== 'all') {
+    //   filtered = filtered.filter(
+    //     (item) => item.type.toLowerCase() === selectedTypeName.replace(/s$/, ''),
+    //   );
+    // }
 
-    // Normalize and filter type
-    if (selectedTypeName !== 'all') {
-      filtered = filtered.filter(
-        (item) => item.type.toLowerCase() === selectedTypeName.replace(/s$/, ''),
-      );
-    }
-
-    setData(filtered);
+    // setData(filtered);
   }
 
   // Function - handle tab
   function _handleTabs(id: number) {
     if (selectedTabId !== id) {
       setSelectedTabId(id);
+      const is_external = id === 1 ? null : id === 2 ? false : true;
+      setScreenLoader(true);
+      _getPortfolio(is_external);
     }
-
-    const selectedTypeName = TAB_DATA.find((tab) => tab.id === selectedTab)?.name;
-
-    let filtered = PORTFOLIO_DATA;
-
-    // Apply internal/external filter
-    if (id === 2) {
-      filtered = filtered.filter((item) => item.is_external === false);
-    } else if (id === 3) {
-      filtered = filtered.filter((item) => item.is_external === true);
-    }
-
-    // Apply type filter (if not 'All')
-    if (selectedTypeName !== 'All') {
-      filtered = filtered.filter((item) => item.type === selectedTypeName);
-    }
-
-    setData(filtered);
+    // const selectedTypeName = TAB_DATA.find((tab) => tab.id === selectedTab)?.name;
+    // let filtered = PORTFOLIO_DATA;
+    // // Apply internal/external filter
+    // if (id === 2) {
+    //   filtered = filtered.filter((item) => item.is_external === false);
+    // } else if (id === 3) {
+    //   filtered = filtered.filter((item) => item.is_external === true);
+    // }
+    // // Apply type filter (if not 'All')
+    // if (selectedTypeName !== 'All') {
+    //   filtered = filtered.filter((item) => item.type === selectedTypeName);
+    // }
+    // setData(filtered);
   }
 
   // Function - handle PortfolioDetail
@@ -215,13 +221,22 @@ const Portfolio: React.FC = () => {
     setFundWise(!fundWise);
   };
 
+  // handling the pagination
+  const _handlePagination = (page_num: number) => {
+    if (footerLoader == false && endReached == false) {
+      setFooterLoader(true);
+      _listPortfolio(page_num, selectedTab);
+      setPageNum(page_num);
+    }
+  };
+
   // API Function - list portfolio
-  async function _listPortfolio() {
+  async function _getPortfolio(is_external: any) {
     const get = false;
     const api = 'portfolio/get';
     const token = null;
     const params = {
-      is_external: false,
+      is_external: is_external,
     };
     try {
       const response = await Service(get, api, params, token);
@@ -234,6 +249,50 @@ const Portfolio: React.FC = () => {
     } catch (err) {
       console.log('Something went wrong', err);
       setScreenLoader(false);
+    }
+  }
+
+  // API Function - list portfolio
+  async function _listPortfolio(page_num: number, type: number) {
+    const get = false;
+    const api = 'portfolio/list';
+    const token = null;
+    const params = {
+      type: type,
+      page_num: page_num,
+      page_size: 10,
+    };
+    try {
+      const response = await Service(get, api, params, token);
+      console.log(api, '==>', JSON.stringify(response), 'params::', JSON.stringify(params));
+      if (response.status_code == 200) {
+        const data = response?.data;
+        if (data?.total_count == 0) {
+          setEndReached(true);
+          setData([]);
+        } else {
+          if (page_num == 1) {
+            setData([...data.investment_summary]);
+          } else if (page_num > data.total_page) {
+            setEndReached(true);
+          } else {
+            setData((prev) => [...prev, ...data.investment_summary]);
+          }
+        }
+      } else if (response.status_code == 400) {
+        setEndReached(true);
+        if (page_num == 1) {
+          setData([]);
+        }
+      } else {
+        setEndReached(true);
+      }
+      setListLoader(false);
+      setFooterLoader(false);
+    } catch (err) {
+      console.log('Something went wrong', err);
+      setListLoader(false);
+      setFooterLoader(false);
     }
   }
 
@@ -336,47 +395,69 @@ const Portfolio: React.FC = () => {
                 </View>
               )}
 
-              <FlatList
-                data={data ?? []}
-                bounces={false}
-                overScrollMode="never"
-                keyboardShouldPersistTaps="always"
-                showsVerticalScrollIndicator={false}
-                keyExtractor={(item, index) => `key-${index}`}
-                contentContainerStyle={[
-                  selectedTabId == 3 ? Styles.marginBottom4 : Styles.marginBottom20,
-                  Styles.center,
-                ]}
-                renderItem={({ item, index }) => {
-                  const isLastItem = index === PORTFOLIO_DATA.length - 1;
-                  return (
-                    <View style={[!isLastItem && Styles.marginBottom16]}>
-                      <PortfolioCard
-                        data={item}
-                        id={selectedTabId}
-                        fundwise={fundWise}
-                        onPress={() => _handlePortfolioDetail(item)}
-                      />
-                    </View>
-                  );
-                }}
-                ListEmptyComponent={() => {
-                  return (
-                    <View style={[Styles.center]}>
-                      <Text
-                        style={[
-                          Styles.poppinsMedium,
-                          Styles.fontSize12,
-                          Styles.lineHeight20,
-                          Styles.colorBlack,
-                        ]}
-                      >
-                        No data found
-                      </Text>
-                    </View>
-                  );
-                }}
-              />
+              {listLoader == true ? (
+                <View style={[Styles.flexOne]}>
+                  <ScreenLoader type={2} />
+                </View>
+              ) : (
+                <FlatList
+                  data={data ?? []}
+                  bounces={false}
+                  overScrollMode="never"
+                  keyboardShouldPersistTaps="always"
+                  showsVerticalScrollIndicator={false}
+                  keyExtractor={(item, index) => `key-${index}`}
+                  contentContainerStyle={[
+                    selectedTabId == 3 ? Styles.marginBottom4 : Styles.marginBottom20,
+                    Styles.center,
+                  ]}
+                  renderItem={({ item, index }) => {
+                    const isLastItem = index === data.length - 1;
+                    return (
+                      <View style={[!isLastItem && Styles.marginBottom16]}>
+                        <PortfolioCard
+                          data={item}
+                          id={selectedTabId}
+                          fundwise={fundWise}
+                          onPress={() => _handlePortfolioDetail(item)}
+                        />
+                      </View>
+                    );
+                  }}
+                  ListEmptyComponent={() => {
+                    return (
+                      <View style={[Styles.center]}>
+                        <Text
+                          style={[
+                            Styles.poppinsMedium,
+                            Styles.fontSize12,
+                            Styles.lineHeight20,
+                            Styles.colorBlack,
+                          ]}
+                        >
+                          No data found
+                        </Text>
+                      </View>
+                    );
+                  }}
+                  onEndReached={() => {
+                    if (!screenLoader && !footerLoader && !endReached && pageNum > 1) {
+                      _handlePagination(pageNum + 1);
+                    }
+                  }}
+                  ListFooterComponent={() => {
+                    return (
+                      <>
+                        {footerLoader == true && (
+                          <View style={[Styles.marginBottom24]}>
+                            <ScreenLoader type={2} />
+                          </View>
+                        )}
+                      </>
+                    );
+                  }}
+                />
+              )}
             </View>
           </ScrollView>
         )}
