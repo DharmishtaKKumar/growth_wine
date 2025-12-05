@@ -152,7 +152,7 @@ const BasketsBreakdown: React.FC<BasketBreakdownRouteProp> = (props: BasketBreak
     const params = {
       investment_id: id,
       payment_type: payment,
-      type: 'REINVEST',
+      type: null,
       lumpsum: type == 1 ? null : lumpsum_amount,
       sip: type == 2 ? null : sip_amount,
       mandate_id: null,

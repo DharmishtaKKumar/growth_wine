@@ -239,7 +239,7 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
   useEffect(() => {
     const today = moment().format('DD-MM-YYYY'); // or 'YYYY-MM-DD' or 'dddd, MMMM Do YYYY'
     console.log('today:', today);
-    const day_only = moment().format('DD');
+    const day_only = moment().format('D');
     console.log('day_only', day_only);
     setSipDay(day_only);
     _setSuffixesDate(day_only);
@@ -427,9 +427,10 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
     };
     const params = {
       investment_id: goalData?.investment_id,
+      investment_type_id: goalData?.investment_type_id,
       payment_type:
         selectedPaymentId == 1 ? 'NETBANKING' : selectedPaymentId == 2 ? 'UPI' : 'BANK_MANDATE',
-      type: 'REINVEST',
+      type: null,
       lumpsum: selectedTabId == 1 ? null : lumpsum_amount,
       sip: selectedTabId == 2 ? null : sip_amount,
       mandate_id: null,
@@ -464,7 +465,6 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
     const token = null;
     const params = {
       ..._investData(),
-      investment_type_id: goalData?.investment_type_id,
     };
     try {
       const response = await Service(get, api, params, token);

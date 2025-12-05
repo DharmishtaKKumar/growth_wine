@@ -27,7 +27,7 @@ import { Tabs } from '../../Component/Tabs';
 import { Statusbar } from '../../Component/Statusbar';
 import { PrimaryButton } from '../../Component/Button';
 import { Service } from '../../../Service';
-import { ScreenLoader } from '../../Component/Others';
+import { EmptyList, ScreenLoader } from '../../Component/Others';
 import { _formatAmount } from '../../../Helper';
 
 // define types
@@ -346,9 +346,9 @@ const Portfolio: React.FC = () => {
                   <View style={[Styles.center]}>
                     <HomeDashboardCard
                       type={2}
-                      currentValue="10.32 Cr"
-                      oneDayReturn="5,930.50"
-                      oneDayReturnPercentage="0.6%"
+                      currentValue={_formatAmount(dashboardData?.current_value)}
+                      oneDayReturn={_formatAmount(dashboardData?.one_day_returns)}
+                      oneDayReturnPercentage={`${dashboardData?.one_day_returns_percentage}%`}
                       investedAmount={_formatAmount(dashboardData?.invested_amount)}
                       returnAmount={_formatAmount(dashboardData?.returns_amount)}
                       returnPercentage={
@@ -427,16 +427,7 @@ const Portfolio: React.FC = () => {
                   ListEmptyComponent={() => {
                     return (
                       <View style={[Styles.center]}>
-                        <Text
-                          style={[
-                            Styles.poppinsMedium,
-                            Styles.fontSize12,
-                            Styles.lineHeight20,
-                            Styles.colorBlack,
-                          ]}
-                        >
-                          No data found
-                        </Text>
+                        <EmptyList title="No data found" />
                       </View>
                     );
                   }}

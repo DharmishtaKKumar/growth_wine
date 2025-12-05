@@ -31,6 +31,8 @@ const AreaChart: React.FC<AreaChartProps> = (props) => {
   const [chartData, setChartData] = useState<any[]>([]);
   const [xLabel, setXLabel] = useState<any[]>([]);
   const [yLabel, setYLabel] = useState<string[]>([]);
+  const [minY, setMinY] = useState<number>();
+  const [maxY, setMaxY] = useState<number>();
 
   const screenWidth = scaleWidth(328);
   const chartPadding = scaleWidth(32);
@@ -51,7 +53,10 @@ const AreaChart: React.FC<AreaChartProps> = (props) => {
     }
 
     if (Array.isArray(data) && data.length > 0) {
-      const formattedData = data.map((value, i) => ({ value, index: i }));
+      const formattedData = data.map((value, i) => ({
+        value: Number(value),
+        index: i,
+      }));
       setChartData(formattedData);
     } else {
       setChartData([]);
@@ -75,24 +80,24 @@ const AreaChart: React.FC<AreaChartProps> = (props) => {
     let yValues: number[] = [];
     if (props?.yAxisValues && Array.isArray(props?.yAxisValues) && props?.yAxisValues.length > 0) {
       yValues = props?.yAxisValues;
-    } else if (props?.chartData?.dataset || props?.chartData?.datasets) {
-      yValues = props?.chartData?.dataset || props?.chartData?.datasets || [];
+    } else if (props?.chartData?.dataset || props?.chartData?.values) {
+      yValues = props?.chartData?.dataset || props?.chartData?.values || [];
     }
 
     if (yValues.length > 0) {
-      const minValue = Math.min(...yValues);
+      const minValue = Math.min(...yValues) - 0.1;
       const maxValue = Math.max(...yValues);
+      setMinY(minValue);
+      setMaxY(maxValue);
 
-      const step = (maxValue - minValue) / 5;
-
-      // top -> bottom values
+      console.log('max value::: => ', maxValue, 'min value::: => ', minValue);
+      const step = (maxValue - minValue) / 4;
       const axisValues = Array.from(
-        { length: 6 },
-        (_, i) => `₹${(maxValue - i * step).toFixed(2)}`,
+        { length: 5 },
+        (_, i) => `₹${(minValue + i * step).toFixed(1)}`,
       );
-
-      // bottom -> top increasing order
-      setYLabel(axisValues.reverse());
+      console.log('final values:::=>', JSON.stringify(axisValues));
+      setYLabel(axisValues);
     }
   }, [props?.labels, props?.yAxisValues, props?.chartData]);
 
@@ -152,6 +157,8 @@ const AreaChart: React.FC<AreaChartProps> = (props) => {
               adjustToWidth
               endSpacing={0}
               noOfSections={4}
+              yAxisMinValue={minY}
+              yAxisMaxValue={maxY}
               yAxisLabelTexts={yLabel}
               yAxisTextStyle={[
                 Styles.poppinsRegular,
@@ -205,7 +212,7 @@ const AreaChart: React.FC<AreaChartProps> = (props) => {
                           Styles.paddingHorizontal4,
                           Styles.marginLeft20,
                           {
-                            top: topOffset1 + scaleWidth(8),
+                            top: topOffset1 + scaleWidth(-5),
                             shadowColor: '#000',
                             shadowOffset: { width: 0, height: 1 },
                             shadowOpacity: 0.2,
