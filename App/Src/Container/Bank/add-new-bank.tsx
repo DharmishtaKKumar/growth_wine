@@ -26,8 +26,13 @@ import { CustomNavBar } from '../../Component/Header';
 import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
 import { PrimaryButton } from '../../Component/Button';
-import { CustomTextInput, RadioGroup } from '../../Component/FormElements';
-import { PennyDrop, SuccessModal } from '../../Component/Modal';
+import {
+  CustomDropDown,
+  CustomTextInput,
+  FileSelector,
+  RadioGroup,
+} from '../../Component/FormElements';
+import { DropDownModal, PennyDrop, SuccessModal } from '../../Component/Modal';
 import { Statusbar } from '../../Component/Statusbar';
 import { Service } from '../../../Service';
 import Toast from 'react-native-toast-message';
@@ -66,6 +71,10 @@ const AddNewBank: React.FC = () => {
   const [showSuccessModal, setShowSuccessModal] = useState<boolean>(false);
   const [apiLoading, setApiLoading] = useState<boolean>(false);
   const [bankId, setBankId] = useState<any>('');
+  const [bankProof, setBankProof] = useState<string>('');
+  const [bankProofId, setBankProofId] = useState<number | null>(null);
+  const [selectedBankProof, setSelectedBankProof] = useState<string>('');
+  const [bankProofModal, setBankProofModal] = useState<boolean>(false);
 
   // reset errors
   useEffect(() => {
@@ -100,6 +109,21 @@ const AddNewBank: React.FC = () => {
     setAccountType(id);
   };
 
+  const _handleErrorToast = (message: string) => {
+    Toast.show({ type: 'failure', text1: message });
+  };
+
+  // Function - handle dropdown
+  const _handleDropDown = () => {
+    setBankProofModal(true);
+  };
+
+  const _handleSelectItem = (item: any) => {
+    setBankProofId(item?.id);
+    setSelectedBankProof(item?.display_name);
+    setBankProofModal(false);
+  };
+
   // Function - handle verify
   const _handleVerify = () => {
     const valid = _validation();
@@ -120,6 +144,12 @@ const AddNewBank: React.FC = () => {
     setShowSuccessModal(false);
     navigation.replace('bank-detail', { id: bankId });
   };
+
+  // handle file select
+  function _handleFileSelect(data: any) {
+    console.log('file selector', data);
+    setBankProof(data);
+  }
 
   // Function - validation
   const _validation = () => {
@@ -271,6 +301,34 @@ const AddNewBank: React.FC = () => {
                 onSubmitEditing={() => Keyboard.dismiss()}
               />
             </View>
+
+            <View style={[Styles.marginBottom16]}>
+              <CustomDropDown
+                type={2}
+                label={'Add bank proof'}
+                placeHolder={'Select bank proof'}
+                isMandatory={true}
+                loader={false}
+                isDisabled={false}
+                data={selectedBankProof}
+                error={''}
+                onPress={_handleDropDown}
+              />
+            </View>
+
+            <View style={[Styles.marginBottom16]}>
+              <FileSelector
+                type={2}
+                docType={'image'}
+                label={'Upload your'}
+                fileName={bankProof}
+                error={''}
+                mandatory={true}
+                onRemoveDoc={() => setBankProof('')}
+                onToastError={_handleErrorToast}
+                onSelect={_handleFileSelect}
+              />
+            </View>
             <TouchableOpacity
               activeOpacity={0.8}
               style={[Styles.rowCenter, Styles.marginBottom16]}
@@ -343,6 +401,22 @@ const AddNewBank: React.FC = () => {
           label="View Details"
           onClose={() => setShowSuccessModal(false)}
           onPress={_handleViewDetails}
+        />
+      )}
+
+      {/* drop down modal */}
+      {bankProofModal == true && (
+        <DropDownModal
+          show={bankProofModal}
+          id={1}
+          label="Please select bank proof"
+          data={GENERAL_DATA?.general_data?.fatca_verification}
+          type={1}
+          selectedId={bankProofId}
+          searchInput={false}
+          loader={false}
+          onSelection={(item) => _handleSelectItem(item)}
+          onClose={() => setBankProofModal(false)}
         />
       )}
     </SafeAreaView>

@@ -13,11 +13,12 @@ import { useNavigation } from '@react-navigation/native';
 // manual import
 import { Styles } from '../../../Theme';
 import { PrimaryButton } from '../../Component/Button';
-import { CustomTextInput } from '../../Component/FormElements';
+import { CustomDropDown, CustomTextInput, FileSelector } from '../../Component/FormElements';
 import { Chips } from '../../Component/Chips';
 import { Service } from '../../../Service';
 import Toast from 'react-native-toast-message';
 import { useSelector } from 'react-redux';
+import { DropDownModal } from '../../Component/Modal';
 
 // Define the parameter types for each screen in the stack
 type RootStackParamList = {
@@ -50,6 +51,10 @@ const LinkBankManual: React.FC = () => {
   const [accountType, setAccountType] = useState<number | null>(null);
   const [accountTypeError, setAccountTypeError] = useState<string>('');
   const [apiLoading, setApiLoading] = useState<boolean>(false);
+  const [bankProof, setBankProof] = useState<string>('');
+  const [bankProofId, setBankProofId] = useState<number | null>(null);
+  const [selectedBankProof, setSelectedBankProof] = useState<string>('');
+  const [bankProofModal, setBankProofModal] = useState<boolean>(false);
 
   useEffect(() => {
     console.log('kyc personal data added', JSON.stringify(SIGNUP_PROGRESS_DATA?.kyc_data));
@@ -101,6 +106,27 @@ const LinkBankManual: React.FC = () => {
       setApiLoading(true);
       _saveBankManual();
     }
+  };
+
+  // Function - handle dropdown
+  const _handleDropDown = () => {
+    setBankProofModal(true);
+  };
+
+  const _handleErrorToast = (message: string) => {
+    Toast.show({ type: 'failure', text1: message });
+  };
+
+  // handle file select
+  function _handleFileSelect(data: any) {
+    console.log('file selector', data);
+    setBankProof(data);
+  }
+
+  const _handleSelectItem = (item: any) => {
+    setBankProofId(item?.id);
+    setSelectedBankProof(item?.display_name);
+    setBankProofModal(false);
   };
 
   // Function - validation
@@ -279,6 +305,33 @@ const LinkBankManual: React.FC = () => {
                 onSubmitEditing={() => nameRef.current?.focus()}
               />
             </View>
+            <View style={[Styles.marginBottom16]}>
+              <CustomDropDown
+                type={2}
+                label={'Add bank proof'}
+                placeHolder={'Select bank proof'}
+                isMandatory={true}
+                loader={false}
+                isDisabled={false}
+                data={selectedBankProof}
+                error={''}
+                onPress={_handleDropDown}
+              />
+            </View>
+
+            <View style={[Styles.marginBottom16]}>
+              <FileSelector
+                type={2}
+                docType={'image'}
+                label={'Upload your'}
+                fileName={bankProof}
+                error={''}
+                mandatory={true}
+                onRemoveDoc={() => setBankProof('')}
+                onToastError={_handleErrorToast}
+                onSelect={_handleFileSelect}
+              />
+            </View>
             <View style={[Styles.marginVertical16]}>
               <PrimaryButton
                 type={1}
@@ -291,6 +344,21 @@ const LinkBankManual: React.FC = () => {
             </View>
           </View>
         </View>
+        {/* drop down modal */}
+        {bankProofModal == true && (
+          <DropDownModal
+            show={bankProofModal}
+            id={1}
+            label="Please select bank proof"
+            data={GENERAL_DATA?.general_data?.fatca_verification}
+            type={1}
+            selectedId={bankProofId}
+            searchInput={false}
+            loader={false}
+            onSelection={(item) => _handleSelectItem(item)}
+            onClose={() => setBankProofModal(false)}
+          />
+        )}
       </SafeAreaView>
     </KeyboardAvoidingView>
   );

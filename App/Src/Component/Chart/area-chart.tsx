@@ -42,7 +42,6 @@ const AreaChart: React.FC<AreaChartProps> = (props) => {
   const totalPoints = chartData.length;
   const spacing = totalPoints > 1 ? (chartWidth - initialSpacing) / (totalPoints - 1) : 0;
 
-  // Parse chartData dynamically
   useEffect(() => {
     let data: number[] = [];
 
@@ -115,13 +114,7 @@ const AreaChart: React.FC<AreaChartProps> = (props) => {
       {/* Chart Section */}
       {props?.apiLoading ? (
         <View
-          style={[
-            // Styles.flexOne,
-            Styles.Height230,
-            Styles.Width329,
-            Styles.center,
-            Styles.paddingHorizontal16,
-          ]}
+          style={[Styles.Height230, Styles.Width329, Styles.center, Styles.paddingHorizontal16]}
         >
           <ActivityIndicator color={COLORS.PRIMARY} size="small" />
         </View>
