@@ -166,7 +166,10 @@ const Redeem: React.FC<RedeemRouteProps> = (props: RedeemRouteProps) => {
           >
             <View style={[Styles.rowCenter, Styles.marginBottom20]}>
               <View style={[Styles.marginRight8]}>
-                <Image source={data.image} style={[Styles.HeightWidth40, Styles.borderRadius56]} />
+                <Image
+                  source={{ uri: data?.image }}
+                  style={[Styles.HeightWidth40, Styles.borderRadius56]}
+                />
               </View>
               <View style={[Styles.Width176, Styles.alignItemsFlexStart]}>
                 <Text
@@ -180,7 +183,7 @@ const Redeem: React.FC<RedeemRouteProps> = (props: RedeemRouteProps) => {
                   ]}
                   numberOfLines={1}
                 >
-                  {data.name}
+                  {data?.investment_type_name}
                 </Text>
                 <View
                   style={[
@@ -199,7 +202,7 @@ const Redeem: React.FC<RedeemRouteProps> = (props: RedeemRouteProps) => {
                       Styles.colorWhite,
                     ]}
                   >
-                    {data.type}
+                    {data?.type}
                   </Text>
                 </View>
               </View>
@@ -236,7 +239,7 @@ const Redeem: React.FC<RedeemRouteProps> = (props: RedeemRouteProps) => {
                       Styles.colorWhite,
                     ]}
                   >
-                    {_formatToRupees(980000)}
+                    {_formatToRupees(data?.invested_amount)}
                   </Text>
                 </Text>
               </View>
@@ -270,7 +273,7 @@ const Redeem: React.FC<RedeemRouteProps> = (props: RedeemRouteProps) => {
                       Styles.colorWhite,
                     ]}
                   >
-                    {_formatToRupees(1093829)}
+                    {_formatToRupees(data?.current_amount)}
                   </Text>
                 </Text>
               </View>

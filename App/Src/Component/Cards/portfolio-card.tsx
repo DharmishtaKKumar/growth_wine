@@ -130,7 +130,7 @@ const PortfolioCard: React.FC<PortfolioCardProps> = (props: PortfolioCardProps) 
                   colors={['#0E795E', '#04B488']}
                   start={{ x: 0, y: 0 }}
                   end={{ x: 1, y: 0 }}
-                  style={[{ width: props?.data?.progress }, Styles.Height6]}
+                  style={[{ width: `${props?.data?.goal_progress}%` }, Styles.Height6]}
                 />
               </View>
               <Text
@@ -141,12 +141,12 @@ const PortfolioCard: React.FC<PortfolioCardProps> = (props: PortfolioCardProps) 
                   Styles.colorPureBlack,
                 ]}
               >
-                {props?.data?.progress}
+                {props?.data?.goal_progress}%
               </Text>
             </View>
           </View>
         )}
-        {!(props.id == 1 && props.fundwise == true) && (
+        {/* {!(props.id == 1 && props.fundwise == true) && (
           <View style={[Styles.rowSpaceCenter, Styles.marginVertical8]}>
             <Text
               style={[
@@ -186,14 +186,8 @@ const PortfolioCard: React.FC<PortfolioCardProps> = (props: PortfolioCardProps) 
               </Text>
             </View>
           </View>
-        )}
-        <View
-          style={[
-            Styles.rowSpaceCenter,
-            Styles.marginBottom8,
-            props.id == 1 && props.fundwise == true && Styles.marginTop8,
-          ]}
-        >
+        )} */}
+        <View style={[Styles.rowSpaceCenter, Styles.marginBottom8, Styles.marginTop8]}>
           <Text
             style={[
               Styles.poppinsRegular,

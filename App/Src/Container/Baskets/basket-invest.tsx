@@ -160,6 +160,7 @@ const BasketInvest: React.FC<BasketRouteProps> = (props: BasketRouteProps) => {
   // const [investData] = useState(props?.route?.params?.invest_data);
   const [paymentType, setPaymentType] = useState<string>('');
   const [id] = useState<number>(props?.route?.params?.id);
+  const [type] = useState<number>(props?.route?.params?.type);
 
   useEffect(() => {
     const today = moment().format('DD-MM-YYYY'); // or 'YYYY-MM-DD' or 'dddd, MMMM Do YYYY'
@@ -319,7 +320,7 @@ const BasketInvest: React.FC<BasketRouteProps> = (props: BasketRouteProps) => {
         navigation.navigate('baskets-breakdown', {
           data: data,
           id: id,
-          type: selectedTabId,
+          investment: selectedTabId,
           sip_amount: sipAmount,
           lumpsum_amount: lumpsumAmount,
           sip_date: sipDay,
@@ -355,13 +356,13 @@ const BasketInvest: React.FC<BasketRouteProps> = (props: BasketRouteProps) => {
       date: sipDay,
       amount: sipAmount,
       step_sip: stepUpAmount,
-      tenure: 36,
+      get_first_installment: true,
     };
     const lumpsum_amount = lumpsumAmount;
     const params = {
       mf_id: id,
       payment_type: payment,
-      type: 'REINVEST',
+      type: type == 1 ? null : 'REINVEST',
       lumpsum: lumpsum_amount,
       sip: sip_amount,
       mandate_id: null,

@@ -32,7 +32,7 @@ import { _formatAmount } from '../../../Helper';
 
 // define types
 type RootStackParamList = {
-  'portfolio-detail': { data: any };
+  'portfolio-detail': { investment_type_id: number; investment_id: number };
 };
 
 // define navigation type
@@ -53,83 +53,6 @@ const TABS = [
   },
 ];
 
-const TAB_DATA = [
-  {
-    id: 1,
-    name: 'All',
-  },
-  {
-    id: 2,
-    name: 'Goals',
-  },
-  {
-    id: 3,
-    name: 'Baskets',
-  },
-  {
-    id: 4,
-    name: 'Funds',
-  },
-];
-
-// const PORTFOLIO_DATA = [
-//   {
-//     id: 1,
-//     image: Images.portfolio_1,
-//     name: 'Slow & Sure',
-//     type: 'Basket',
-//     sip_status: 'Completed',
-//     invested_amount: '10.25 L',
-//     current_amount: '10.32 L',
-//     returns_amount: '1.35 K',
-//     returns_per: '2.6%',
-//     xirr_per: '2.67%',
-//     progress: '80%',
-//     is_external: false,
-//   },
-//   {
-//     id: 2,
-//     image: Images.portfolio_2,
-//     name: 'Big-fat wedding',
-//     type: 'Goal',
-//     sip_status: 'Processing',
-//     invested_amount: '9.80 Cr',
-//     current_amount: '10.32 Cr',
-//     returns_amount: '5.10 L',
-//     returns_per: '2.6%',
-//     xirr_per: '1.67%',
-//     progress: '60%',
-//     is_external: false,
-//   },
-//   {
-//     id: 3,
-//     image: Images.fund_1,
-//     name: 'Aditya Birla Sun Life PSU Equity Fund',
-//     type: 'Fund',
-//     sip_status: 'Due',
-//     invested_amount: '9.80 Cr',
-//     current_amount: '10.32 Cr',
-//     returns_amount: '5.10 L',
-//     returns_per: '2.6%',
-//     xirr_per: '2.67%',
-//     is_external: true,
-//   },
-//   {
-//     id: 4,
-//     image: Images.fund_3,
-//     name: 'HDFC Flexi Cap Direct Plan Growth',
-//     type: 'Fund',
-//     sip_status: 'Completed',
-//     invested_amount: '2.80 Cr',
-//     current_amount: '3.23 Cr',
-//     returns_amount: '14.50 L',
-//     returns_per: '2.6%',
-//     xirr_per: '2.67%',
-//     progress: '40%',
-//     is_external: false,
-//   },
-// ];
-
 const Portfolio: React.FC = () => {
   // define navigation
   const navigation = useNavigation<NavigationType>();
@@ -143,16 +66,16 @@ const Portfolio: React.FC = () => {
   const [selectedTabId, setSelectedTabId] = useState<number>(1);
   const [fundWise, setFundWise] = useState<boolean>(false);
   const [dashboardData, setDashBoardData] = useState<any>({});
-  // const [portfolioList, setPortfolioList] = useState<any>([]);
   const [screenLoader, setScreenLoader] = useState<boolean>(true);
   const [pageNum, setPageNum] = useState<number>(1);
   const [footerLoader, setFooterLoader] = useState<boolean>(false);
   const [endReached, setEndReached] = useState<boolean>(false);
   const [listLoader, setListLoader] = useState<boolean>(true);
+  const [tabData, setTabData] = useState<any>([]);
 
   useEffect(() => {
     _getPortfolio(null);
-    _listPortfolio(1, selectedTab);
+    _listPortfolio(1, selectedTab, false);
     setPageNum(1);
     setEndReached(false);
   }, [isFocused]);
@@ -166,7 +89,7 @@ const Portfolio: React.FC = () => {
     if (selectedTab !== id) {
       setSelectedTab(id);
       setListLoader(true);
-      _listPortfolio(1, id);
+      _listPortfolio(1, id, fundWise);
     }
     // const selectedTypeName = TAB_DATA.find((tab) => tab.id === id)?.name.toLowerCase();
     // let filtered = PORTFOLIO_DATA;
@@ -213,19 +136,24 @@ const Portfolio: React.FC = () => {
 
   // Function - handle PortfolioDetail
   const _handlePortfolioDetail = (data: any) => {
-    navigation.navigate('portfolio-detail', { data: data });
+    navigation.navigate('portfolio-detail', {
+      investment_type_id: data?.investment_type_id,
+      investment_id: data?.investment_id,
+    });
   };
 
   // Function - handle fund wise
   const _handleFundWise = () => {
     setFundWise(!fundWise);
+    setListLoader(true);
+    _listPortfolio(1, selectedTab, !fundWise);
   };
 
   // handling the pagination
   const _handlePagination = (page_num: number) => {
     if (footerLoader == false && endReached == false) {
       setFooterLoader(true);
-      _listPortfolio(page_num, selectedTab);
+      _listPortfolio(page_num, selectedTab, fundWise);
       setPageNum(page_num);
     }
   };
@@ -243,7 +171,7 @@ const Portfolio: React.FC = () => {
       console.log(api, '==>', JSON.stringify(response), 'params::', JSON.stringify(params));
       if (response.status_code == 200) {
         setDashBoardData(response?.data?.dashboard);
-        // setData(response?.data?.summary);
+        setTabData(response?.data?.filter_data);
       }
       setScreenLoader(false);
     } catch (err) {
@@ -253,12 +181,13 @@ const Portfolio: React.FC = () => {
   }
 
   // API Function - list portfolio
-  async function _listPortfolio(page_num: number, type: number) {
+  async function _listPortfolio(page_num: number, type: number, fundwise: boolean) {
     const get = false;
     const api = 'portfolio/list';
     const token = null;
     const params = {
       type: type,
+      is_fund_wise: fundwise,
       page_num: page_num,
       page_size: 10,
     };
@@ -276,7 +205,7 @@ const Portfolio: React.FC = () => {
           } else if (page_num > data.total_page) {
             setEndReached(true);
           } else {
-            setData((prev) => [...prev, ...data.investment_summary]);
+            setData((prev: any) => [...prev, ...data.investment_summary]);
           }
         }
       } else if (response.status_code == 400) {
@@ -366,7 +295,7 @@ const Portfolio: React.FC = () => {
 
             <View style={[Styles.paddingHorizontal16]}>
               <View style={[Styles.paddingVertical16]}>
-                <Tabs type={1} data={TAB_DATA} selectedId={selectedTab} onSelect={_handleTab} />
+                <Tabs type={1} data={tabData} selectedId={selectedTab} onSelect={_handleTab} />
               </View>
               {selectedTabId == 1 && (
                 <View style={[Styles.rowCenter, Styles.alignSelfFlexEnd, Styles.marginBottom20]}>
@@ -461,6 +390,9 @@ const Portfolio: React.FC = () => {
               isDisabled={false}
               card={false}
               label="Analyze portfolio"
+              onPress={() => {
+                console.log('Analyze');
+              }}
             />
           </View>
         )}

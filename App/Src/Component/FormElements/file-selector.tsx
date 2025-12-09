@@ -88,6 +88,7 @@ const FileSelector: React.FC<FileSelectorProps> = (props) => {
     const option = { saveToPhotos: true, mediaType: 'photo', includeBase64: false };
     try {
       const document = await launchCamera(option);
+      console.log('document', JSON.stringify(document));
       if (!document.assets?.length) return;
 
       const asset = document.assets[0];
@@ -132,6 +133,7 @@ const FileSelector: React.FC<FileSelectorProps> = (props) => {
 
       const asset = result.assets[0];
       const file = { name: asset.fileName, uri: asset.uri, type: asset.type };
+      console.log('file name ==>', file);
 
       if (asset.fileSize && asset.fileSize > 5 * 1024 * 1024) {
         props.onToastError('Image should not be greater than 5MB');
@@ -150,10 +152,15 @@ const FileSelector: React.FC<FileSelectorProps> = (props) => {
   const _uploadFile = async (file: any) => {
     const api = 'file/upload';
     const isGet = false;
-    const params = { type: file.type, file: file.name, is_public: false };
+    const params = {
+      type: file.type,
+      file: file.name,
+      is_public: false,
+    };
 
     try {
       const response = await Service(isGet, api, params);
+      console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
       if (response.status_code === 200) {
         const aws_fields = response.data.upload_info.fields;
         const aws_url = response.data.upload_info.url;

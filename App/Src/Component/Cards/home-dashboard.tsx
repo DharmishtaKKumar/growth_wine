@@ -16,11 +16,11 @@ import { _formatAmount, _formatToRupees } from '../../../Helper';
 
 type HomeDashboardProp = {
   type: number;
-  currentValue: number;
-  oneDayReturn: number;
+  currentValue: string | number;
+  oneDayReturn: string | number;
   oneDayReturnPercentage: string;
-  investedAmount: number;
-  returnAmount: number;
+  investedAmount: string | number;
+  returnAmount: string | number;
   returnPercentage: string;
   xirrStatus: boolean;
   onClick?: () => void;

@@ -86,7 +86,7 @@ const BasketsBreakdown: React.FC<BasketBreakdownRouteProp> = (props: BasketBreak
   const [paymentType, setPaymentType] = useState<string>('');
   const [stepUpAmount] = useState<number>(props.route.params?.step_sip);
   const [sipDate] = useState<number>(props.route.params?.sip_date);
-  const [type] = useState<number>(props?.route?.params?.type);
+  const [investment] = useState<number>(props?.route?.params?.investment);
 
   useEffect(() => {
     _getPaymentMethods();
@@ -153,8 +153,8 @@ const BasketsBreakdown: React.FC<BasketBreakdownRouteProp> = (props: BasketBreak
       investment_id: id,
       payment_type: payment,
       type: null,
-      lumpsum: type == 1 ? null : lumpsum_amount,
-      sip: type == 2 ? null : sip_amount,
+      lumpsum: investment == 1 ? null : lumpsum_amount,
+      sip: investment == 2 ? null : sip_amount,
       mandate_id: null,
       platform: 'mobile',
     };
