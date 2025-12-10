@@ -160,7 +160,7 @@ const BasketInvest: React.FC<BasketRouteProps> = (props: BasketRouteProps) => {
   // const [investData] = useState(props?.route?.params?.invest_data);
   const [paymentType, setPaymentType] = useState<string>('');
   const [id] = useState<number>(props?.route?.params?.id);
-  const [type] = useState<number>(props?.route?.params?.type);
+  const [type] = useState<number>(props?.route?.params?.type); // 1 => null; 2 => REINVEST
 
   useEffect(() => {
     const today = moment().format('DD-MM-YYYY'); // or 'YYYY-MM-DD' or 'dddd, MMMM Do YYYY'

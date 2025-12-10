@@ -204,6 +204,7 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
   const [invalidOtp, setInvalidOtp] = useState<boolean>(false);
   const [accountStatusModal, setAccountStatusModal] = useState<boolean>(false);
   const [accountStatus, setAccountStatus] = useState<number>(1);
+  const [type] = useState<number>(props?.route?.params?.type); // 1 => null; 2 => REINVEST
 
   useEffect(() => {
     _getPaymentMethods();
@@ -227,6 +228,7 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
   }, [SIGNUP_PROGRESS_DATA]);
 
   useEffect(() => {
+    console.log('goal :::::', props.route.params?.goal_detail);
     setGoalData(props.route.params?.goal_detail);
     setSelectedBasket(props.route.params?.selected_basket);
   }, [props.route.params?.goal_detail, props.route.params?.selected_basket]);
@@ -430,7 +432,7 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
       investment_type_id: goalData?.investment_type_id,
       payment_type:
         selectedPaymentId == 1 ? 'NETBANKING' : selectedPaymentId == 2 ? 'UPI' : 'BANK_MANDATE',
-      type: null,
+      type: type == 1 ? null : 'REINVEST',
       lumpsum: selectedTabId == 1 ? null : lumpsum_amount,
       sip: selectedTabId == 2 ? null : sip_amount,
       mandate_id: null,
@@ -784,7 +786,7 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
                         Styles.colorWhite,
                       ]}
                     >
-                      {goalData.goal_name}
+                      {goalData?.goal_name}
                     </Text>
                     <View style={Styles.marginTop8}>
                       <Text
@@ -830,7 +832,7 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
                     </View>
                   </View>
                   <Image
-                    source={{ uri: goalData.goal_image }}
+                    source={{ uri: goalData?.goal_image }}
                     style={[
                       Styles.Height74,
                       Styles.Width100,
@@ -869,7 +871,7 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
                 Styles.colorBlack,
               ]}
             >
-              {selectedBasket.name}
+              {selectedBasket?.name}
             </Text>
           </View>
 

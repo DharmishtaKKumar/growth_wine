@@ -75,7 +75,7 @@ const Portfolio: React.FC = () => {
 
   useEffect(() => {
     _getPortfolio(null);
-    _listPortfolio(1, selectedTab, false);
+    _listPortfolio(1, selectedTab, fundWise);
     setPageNum(1);
     setEndReached(false);
   }, [isFocused]);
@@ -91,24 +91,6 @@ const Portfolio: React.FC = () => {
       setListLoader(true);
       _listPortfolio(1, id, fundWise);
     }
-    // const selectedTypeName = TAB_DATA.find((tab) => tab.id === id)?.name.toLowerCase();
-    // let filtered = PORTFOLIO_DATA;
-
-    // // Apply internal/external filter
-    // if (selectedTabId === 2) {
-    //   filtered = filtered.filter((item) => item.is_external === false);
-    // } else if (selectedTabId === 3) {
-    //   filtered = filtered.filter((item) => item.is_external === true);
-    // }
-
-    // // Normalize and filter type
-    // if (selectedTypeName !== 'all') {
-    //   filtered = filtered.filter(
-    //     (item) => item.type.toLowerCase() === selectedTypeName.replace(/s$/, ''),
-    //   );
-    // }
-
-    // setData(filtered);
   }
 
   // Function - handle tab
@@ -119,19 +101,6 @@ const Portfolio: React.FC = () => {
       setScreenLoader(true);
       _getPortfolio(is_external);
     }
-    // const selectedTypeName = TAB_DATA.find((tab) => tab.id === selectedTab)?.name;
-    // let filtered = PORTFOLIO_DATA;
-    // // Apply internal/external filter
-    // if (id === 2) {
-    //   filtered = filtered.filter((item) => item.is_external === false);
-    // } else if (id === 3) {
-    //   filtered = filtered.filter((item) => item.is_external === true);
-    // }
-    // // Apply type filter (if not 'All')
-    // if (selectedTypeName !== 'All') {
-    //   filtered = filtered.filter((item) => item.type === selectedTypeName);
-    // }
-    // setData(filtered);
   }
 
   // Function - handle PortfolioDetail

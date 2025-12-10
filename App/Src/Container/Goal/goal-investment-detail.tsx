@@ -124,6 +124,7 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
           name: selectedBasket?.name,
           image: selectedBasket?.image,
         },
+        type: 1,
       });
     }
     // navigation.navigate('goal-invest', {

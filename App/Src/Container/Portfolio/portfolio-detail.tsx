@@ -43,27 +43,6 @@ type RootStackParamList = {
 // define navigation type
 type NavigationType = StackNavigationProp<RootStackParamList>;
 
-const FundHoldings = [
-  {
-    id: 1,
-    image: Images.fund_1,
-    name: 'Slow & Sure',
-    type: 'Basket',
-  },
-  {
-    id: 2,
-    image: Images.fund_2,
-    name: 'Big-fat wedding',
-    type: 'Goal',
-  },
-  {
-    id: 3,
-    image: Images.fund_3,
-    name: 'Dream Home',
-    type: 'Goal',
-  },
-];
-
 // Define the type for navigation props
 type PortfolioDetailRouteProp = RouteProp<any, any>; // Adjust according to your navigation setup
 
@@ -81,21 +60,30 @@ const PortfolioDetail: React.FC<PortfolioDetailRouteProps> = (props: PortfolioDe
 
   // useState variable
   const [data, setData] = useState<any>({});
-  const [portfolioData, setPortfolioData] = useState<any>({});
+  const [dashboardData, setDashBoardData] = useState<any>({});
   const [activeSections, setActiveSections] = useState<any>([]);
   const [calculateModalStatus, setCalculateModalStatus] = useState<boolean>(false);
   const [screenLoader, setScreenLoader] = useState<boolean>(true);
   const [sipDate, setSipDate] = useState<string>('');
   const [date, setDate] = useState<string>('');
   const [suffix, setSuffix] = useState<string>('');
-  const [investmentType, setInvestmentType] = useState<number>(0);
+  const [investmentType, setInvestmentType] = useState<number>(
+    props?.route?.params?.investment_type_id,
+  );
+  const [investmentId, setInvestmentId] = useState<number>(props?.route?.params?.investment_id);
 
   useEffect(() => {
-    _getPortfolioDetail(
-      props?.route?.params?.investment_type_id,
-      props?.route?.params?.investment_id,
-    );
+    if (props?.route?.params?.investment_type_id == 2) {
+      _getPortfolioData(props?.route?.params?.investment_id);
+    } else {
+      _getPortfolioDetail(
+        props?.route?.params?.investment_type_id,
+        props?.route?.params?.investment_id,
+      );
+    }
+
     setInvestmentType(props?.route?.params?.investment_type_id);
+    setInvestmentId(props?.route?.params?.investment_id);
   }, [props?.route?.params?.investment_type_id, props?.route?.params?.investment_id]);
 
   // Function - handle accordion scroll
@@ -113,7 +101,7 @@ const PortfolioDetail: React.FC<PortfolioDetailRouteProps> = (props: PortfolioDe
 
   // Function - handle redeem
   const _handleRedeem = () => {
-    navigation.navigate('redeem', { data: portfolioData });
+    navigation.navigate('redeem', { data: dashboardData });
   };
 
   // Function - handle Invest
@@ -124,19 +112,31 @@ const PortfolioDetail: React.FC<PortfolioDetailRouteProps> = (props: PortfolioDe
         params = {
           invest_type: 'mf',
           type: 2,
-          id: portfolioData?.mf_id,
+          id: dashboardData?.mf_id,
         };
       } else {
         params = {
           invest_type: 'basket',
           id: data?.investment_id,
           type: 2,
-          data: { name: portfolioData?.investment_type_name, image: portfolioData?.image },
+          data: { name: dashboardData?.investment_type_name, image: dashboardData?.image },
         };
       }
-      navigation.navigate('basket-invest', params);
+      navigation.navigate('basket-invest', { params });
     } else {
-      // navigation.navigate('goal-invest', { goal_detail: { name: 'Dream home', icon: Images.house } });
+      const goal_detail = {
+        investment_id: investmentId,
+        investment_type_id: data?.goal_id,
+        goal_name: dashboardData?.investment_type_name,
+        goal_image: dashboardData?.image,
+        target_amount_text: dashboardData?.target_amount_text,
+        target_year: dashboardData?.tenure,
+      };
+      navigation.navigate('goal-invest', {
+        goal_detail,
+        type: 2,
+        selected_basket: dashboardData?.selected_basket,
+      });
       console.log('goal invest');
     }
   };
@@ -188,16 +188,40 @@ const PortfolioDetail: React.FC<PortfolioDetailRouteProps> = (props: PortfolioDe
         if (investment_type_id == 1 || investment_type_id == 3) {
           const sip_date = response?.data?.dashboard?.sip_date;
           const date = sip_date?.split('-')[0];
-          setPortfolioData(response?.data?.dashboard);
+          setDashBoardData(response?.data?.dashboard);
           setData(response?.data);
           setSipDate(formatSipDate(sip_date));
           setDate(date);
           _setSuffixesDate(date);
         } else {
-          setPortfolioData(response?.data);
+          setDashBoardData(response?.data);
         }
       } else {
-        setPortfolioData({});
+        setDashBoardData({});
+        setData({});
+      }
+      setScreenLoader(false);
+    } catch (err) {
+      console.log('Something went wrong while fetching data', err);
+      setScreenLoader(false);
+    }
+  }
+
+  async function _getPortfolioData(investment_id: number) {
+    const get = false;
+    const api = 'portfolio/fund/detail';
+    const token = null;
+    const params = {
+      mf_id: investment_id,
+    };
+    try {
+      const response = await Service(get, api, params, token);
+      console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
+      if (response.status_code == 200) {
+        setDashBoardData(response?.data?.dashboard);
+        setData(response?.data);
+      } else {
+        setDashBoardData({});
         setData({});
       }
       setScreenLoader(false);
@@ -312,6 +336,7 @@ const PortfolioDetail: React.FC<PortfolioDetailRouteProps> = (props: PortfolioDe
                       Styles.borderRadius48,
                       Styles.backgroundColorWhite,
                       Styles.marginRight8,
+                      Styles.resizeModeContain,
                     ]}
                   />
                   <Text
@@ -390,7 +415,7 @@ const PortfolioDetail: React.FC<PortfolioDetailRouteProps> = (props: PortfolioDe
                 <View style={[Styles.rowCenter, Styles.marginBottom20]}>
                   <View style={[Styles.marginRight8]}>
                     <Image
-                      source={{ uri: portfolioData?.image }}
+                      source={{ uri: dashboardData?.image }}
                       style={[Styles.HeightWidth40, Styles.borderRadius56]}
                     />
                   </View>
@@ -405,7 +430,7 @@ const PortfolioDetail: React.FC<PortfolioDetailRouteProps> = (props: PortfolioDe
                       ]}
                       numberOfLines={1}
                     >
-                      {portfolioData?.investment_type_name}
+                      {dashboardData?.investment_type_name}
                     </Text>
                     <View
                       style={[
@@ -424,11 +449,7 @@ const PortfolioDetail: React.FC<PortfolioDetailRouteProps> = (props: PortfolioDe
                           Styles.colorWhite,
                         ]}
                       >
-                        {portfolioData?.investment_type == 1
-                          ? 'Goal'
-                          : portfolioData?.investment_type == 2
-                          ? 'Fund'
-                          : 'Basket'}
+                        {investmentType == 1 ? 'Goal' : investmentType == 2 ? 'Fund' : 'Basket'}
                       </Text>
                     </View>
                   </View>
@@ -456,7 +477,7 @@ const PortfolioDetail: React.FC<PortfolioDetailRouteProps> = (props: PortfolioDe
                         ]}
                       >
                         <Text style={[Styles.interMedium]}>₹</Text>
-                        {_formatToRupees(portfolioData?.invested_amount)}
+                        {_formatToRupees(dashboardData?.invested_amount)}
                       </Text>
                     </View>
                     <View style={[Styles.alignItemsFlexEnd]}>
@@ -480,7 +501,7 @@ const PortfolioDetail: React.FC<PortfolioDetailRouteProps> = (props: PortfolioDe
                         ]}
                       >
                         <Text style={[Styles.interMedium]}>₹</Text>
-                        {_formatToRupees(portfolioData?.current_amount)}
+                        {_formatToRupees(dashboardData?.current_amount)}
                       </Text>
                     </View>
                   </View>
@@ -508,7 +529,7 @@ const PortfolioDetail: React.FC<PortfolioDetailRouteProps> = (props: PortfolioDe
                           ]}
                         >
                           <Text style={[Styles.interMedium]}>₹</Text>
-                          {_formatToRupees(portfolioData?.returns_amount)}
+                          {_formatToRupees(dashboardData?.returns_amount)}
                         </Text>
                         <View
                           style={[
@@ -530,7 +551,7 @@ const PortfolioDetail: React.FC<PortfolioDetailRouteProps> = (props: PortfolioDe
                               Styles.marginLeft4,
                             ]}
                           >
-                            {portfolioData?.returns_percentage_text}
+                            {dashboardData?.returns_percentage}%
                           </Text>
                         </View>
                       </View>
@@ -555,7 +576,7 @@ const PortfolioDetail: React.FC<PortfolioDetailRouteProps> = (props: PortfolioDe
                           Styles.colorGreen,
                         ]}
                       >
-                        {portfolioData?.xirr}%
+                        {dashboardData?.xirr}%
                       </Text>
                     </View>
                   </View>
@@ -563,7 +584,7 @@ const PortfolioDetail: React.FC<PortfolioDetailRouteProps> = (props: PortfolioDe
               </ImageBackground>
             </LinearGradient>
 
-            {portfolioData?.type == 'Goal' || portfolioData?.type == 'Basket' ? (
+            {investmentType == 1 || investmentType == 3 ? (
               <View>
                 <Text
                   style={[
@@ -666,7 +687,7 @@ const PortfolioDetail: React.FC<PortfolioDetailRouteProps> = (props: PortfolioDe
                               Styles.colorBlack,
                             ]}
                           >
-                            {_formatToRupees(portfolioData?.sip_amount)}
+                            {_formatToRupees(dashboardData?.sip_amount)}
                           </Text>
                         </Text>
                       </View>
@@ -736,7 +757,7 @@ const PortfolioDetail: React.FC<PortfolioDetailRouteProps> = (props: PortfolioDe
                   Fund holdings in
                 </Text>
                 <View>
-                  {FundHoldings?.map((item, index) => {
+                  {data?.holdings?.map((item, index) => {
                     return (
                       <View
                         key={index}
@@ -750,8 +771,18 @@ const PortfolioDetail: React.FC<PortfolioDetailRouteProps> = (props: PortfolioDe
                         ]}
                       >
                         <View style={[Styles.rowCenter]}>
-                          <View style={[Styles.marginRight8]}>
-                            <Image source={item?.image} style={[Styles.HeightWidth40]} />
+                          <View
+                            style={[
+                              Styles.marginRight8,
+                              Styles.HeightWidth40,
+                              Styles.borderRadius12,
+                              Styles.backgroundColorWhite,
+                            ]}
+                          >
+                            <Image
+                              source={{ uri: item?.image }}
+                              style={[Styles.HeightWidth40, Styles.resizeModeContain]}
+                            />
                           </View>
                           <View>
                             <Text

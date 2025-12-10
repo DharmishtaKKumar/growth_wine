@@ -5,7 +5,7 @@
  * Version : v1.1
  */
 import React, { useState } from 'react';
-import { View, ScrollView, TouchableOpacity, Image, FlatList, Text, Keyboard } from 'react-native';
+import { View, ScrollView, TouchableOpacity, FlatList, Text, Keyboard } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { useNavigation, useFocusEffect } from '@react-navigation/native';
@@ -475,7 +475,7 @@ const ManageNominee: React.FC = () => {
             contentContainerStyle={[Styles.padding16]}
           >
             <CustomNavBar navigationEnabled={true} type={1} title="Manage Nominee" />
-            <View style={[Styles.rowCenter]}>
+            {/* <View style={[Styles.rowCenter]}>
               <TouchableOpacity
                 activeOpacity={0.7}
                 style={[Styles.marginRight12]}
@@ -496,7 +496,7 @@ const ManageNominee: React.FC = () => {
               >
                 Opt out nominee
               </Text>
-            </View>
+            </View> */}
 
             {nomineeList.length > 0 ? (
               <View>

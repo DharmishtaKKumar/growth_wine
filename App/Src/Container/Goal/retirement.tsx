@@ -300,6 +300,7 @@ const Retirement: React.FC<RetirementProps> = (props: RetirementProps) => {
       tenure: retirementAge,
       target_value: isCheckBox ? Number(targetAmount) : Number(corpusAmount),
       initial_target_value: isCheckBox ? Number(targetAmount) : Number(corpusAmount),
+      one_time_investment: isToggleYes == true ? lumpsum : 0,
       existing_investment: isToggleYes,
       is_inflation_adjusted: isCheckBox,
       current_age: currentAge,
@@ -516,7 +517,7 @@ const Retirement: React.FC<RetirementProps> = (props: RetirementProps) => {
                         inputRef={oneTimeAmountRef}
                         returnKeyType="done"
                         secureTextEntry={false}
-                        maxLength={10}
+                        maxLength={18}
                         error={lumpsumError}
                         onFocus={() => _onFocusAnimation('phone')}
                         onBlur={() => _onBlurAnimation()}
