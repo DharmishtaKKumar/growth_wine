@@ -157,6 +157,7 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
 
     const mob_regex = /^[6-9]{1}[0-9]{9}$/;
     const email_regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const pan_regex = /^[A-Z]{5}[0-9]{4}[A-Z]$/;
     let nominee_age = null;
 
     if (local_nominees[i]['nominee_dob'] != null) {
@@ -215,6 +216,14 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
           guardianRelationship: 'Choose relation with nominee',
         };
       } else if (
+        local_nominees[i]['guardian_id_proof_type'] == '' ||
+        local_nominees[i]['guardian_id_proof_type'] == null
+      ) {
+        nominee_errors = {
+          index: i,
+          guardianIdProofId: 'Identity document is required',
+        };
+      } else if (
         local_nominees[i]['guardian_id_proof_number'] == '' ||
         local_nominees[i]['guardian_id_proof_number'] == null
       ) {
@@ -222,13 +231,18 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
           index: i,
           guardianIdentityNumber: 'Identity document number is required',
         };
+      } else if (/[^A-Za-z0-9]/.test(local_nominees[i]['guardian_id_proof_number'])) {
+        nominee_errors = {
+          index: i,
+          guardianIdentityNumber: 'ID number should not contain spaces or special characters.',
+        };
       } else if (
-        local_nominees[i]['guardian_id_proof_type'] == '' ||
-        local_nominees[i]['guardian_id_proof_type'] == null
+        local_nominees[i]['guardian_id_proof_type'] === 346 &&
+        !pan_regex.test(local_nominees[i]['guardian_id_proof_number'])
       ) {
         nominee_errors = {
           index: i,
-          guardianIdProofId: 'Identity document is required',
+          guardianIdentityNumber: 'Enter a valid PAN number (e.g., ABCDE1234F)',
         };
       } else if (
         local_nominees[i].guardian_contact_detail.phone_number == null ||
@@ -318,6 +332,14 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
       }
     } else {
       if (
+        local_nominees[i]['identity_proof_type'] == '' ||
+        local_nominees[i]['identity_proof_type'] == null
+      ) {
+        nominee_errors = {
+          index: i,
+          nomineeIdentityDocumentId: 'Identity document is required',
+        };
+      } else if (
         local_nominees[i]['identity_proof_number'] == '' ||
         local_nominees[i]['identity_proof_number'] == null
       ) {
@@ -325,13 +347,19 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
           index: i,
           nomineeIdentityDocumentNumber: 'Identity document number is required',
         };
+      } else if (/[^A-Za-z0-9]/.test(local_nominees[i]['identity_proof_number'])) {
+        nominee_errors = {
+          index: i,
+          nomineeIdentityDocumentNumber:
+            'ID number should not contain spaces or special characters.',
+        };
       } else if (
-        local_nominees[i]['identity_proof_type'] == '' ||
-        local_nominees[i]['identity_proof_type'] == null
+        local_nominees[i]['identity_proof_type'] === 346 &&
+        !pan_regex.test(local_nominees[i]['identity_proof_number'])
       ) {
         nominee_errors = {
           index: i,
-          nomineeIdentityDocumentId: 'Identity document is required',
+          nomineeIdentityDocumentNumber: 'Enter a valid PAN number (e.g., ABCDE1234F)',
         };
       } else if (
         local_nominees[i].contact_detail.phone_number == null ||

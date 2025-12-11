@@ -138,20 +138,6 @@ const KycSummary: React.FC = () => {
     }
   }, [isKycUser, isNri]);
 
-  // back button press
-  // useEffect(() => {
-  //   const backHandler = BackHandler.addEventListener('hardwareBackPress', _handleBack);
-  //   return () => backHandler.remove();
-  // }, []);
-
-  // const _handleBack = () => {
-  //   if (navigation.canGoBack()) {
-  //     navigation.goBack();
-  //   } else {
-  //     navigation.replace('DrawerScreen');
-  //   }
-  //   return true;
-  // };
   // Handle hardware back press only when on this screen
   useEffect(() => {
     if (isFocused) {
@@ -165,9 +151,9 @@ const KycSummary: React.FC = () => {
   }, [isFocused]);
 
   // Manual back arrow (same behavior)
-  const _handleBack = () => {
-    navigation.replace('DrawerScreen');
-  };
+  // const _handleBack = () => {
+  //   navigation.replace('DrawerScreen');
+  // };
 
   const _handleEdit = (id: number) => {
     if (id == 1) {
@@ -198,7 +184,7 @@ const KycSummary: React.FC = () => {
         showsVerticalScrollIndicator={false}
         contentContainerStyle={[Styles.padding16]}
       >
-        <View style={[Styles.marginRight16]}>
+        {/* <View style={[Styles.marginRight16]}>
           <TouchableOpacity
             activeOpacity={0.8}
             onPress={_handleBack}
@@ -207,7 +193,7 @@ const KycSummary: React.FC = () => {
           >
             <Icon name={'back-arrow'} size={scaleWidth(20)} color={COLORS.PURE_BLACK} />
           </TouchableOpacity>
-        </View>
+        </View> */}
         {/* <CustomNavBar navigationEnabled={true} type={1} /> */}
 
         <View style={[Styles.marginTop24, Styles.alignItemsCenter, Styles.marginBottom12]}>

@@ -49,7 +49,7 @@ const Tabs: React.FC<CustomTabProp> = (props: CustomTabProp) => {
   const getTabStyles = (itemId: number, index: number) => {
     const isSelected = selectedId === itemId;
     const isFirstItem = index === 0;
-    const isLastItem = index === data.length - 1;
+    const isLastItem = index === data?.length - 1;
 
     let mainContainer: ViewStyle[] = [];
 

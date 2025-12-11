@@ -13,6 +13,7 @@ import {
   _productNavigation,
   _calculateSip,
   _calculateCompoundInterest,
+  _copyToClipboard,
 } from './functions';
 import {
   _getProfile,
@@ -40,4 +41,5 @@ export {
   _calculateCompoundInterest,
   _getGeneralData,
   _getOrderFilter,
+  _copyToClipboard,
 };

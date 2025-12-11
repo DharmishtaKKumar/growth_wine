@@ -397,6 +397,7 @@ const BasketDetail: React.FC<BasketDetailRouteProps> = (props: BasketDetailRoute
                         onChangeCalculatedAmount={(amount) => setCorpusAmount(amount)}
                         onChangeTenure={(year) => setTenure(year)}
                         onTabChange={(id) => setSelectedInvestment(id)}
+                        minSip={data?.meta_data?.min_sip}
                       />
                       <View
                         style={[

@@ -20,7 +20,12 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import LinearGradient from 'react-native-linear-gradient';
-import { PaymentMethodModal, SIPDateModal, VerifyOtpModal } from '../../Component/Modal';
+import {
+  AccountStatus,
+  PaymentMethodModal,
+  SIPDateModal,
+  VerifyOtpModal,
+} from '../../Component/Modal';
 import Accordion from 'react-native-collapsible/Accordion';
 import moment from 'moment';
 
@@ -39,6 +44,7 @@ import { KeyboardAvoidingView } from 'react-native';
 import { Platform } from 'react-native';
 import { Service } from '../../../Service';
 import Toast from 'react-native-toast-message';
+import { useSelector } from 'react-redux';
 
 // define types
 type RootStackParamList = {
@@ -123,6 +129,9 @@ const BasketInvest: React.FC<BasketRouteProps> = (props: BasketRouteProps) => {
   // useNavigation
   const navigation = useNavigation<NavigationType>();
 
+  // useSelector variable
+  const SIGNUP_PROGRESS_DATA = useSelector((state: any) => state.Reducer.SIGNUP_PROGRESS_DATA);
+
   //useRef variables
   const scrollRef = useRef<ScrollView>(null);
   const sipAmountRef = useRef<TextInput>(null);
@@ -161,6 +170,8 @@ const BasketInvest: React.FC<BasketRouteProps> = (props: BasketRouteProps) => {
   const [paymentType, setPaymentType] = useState<string>('');
   const [id] = useState<number>(props?.route?.params?.id);
   const [type] = useState<number>(props?.route?.params?.type); // 1 => null; 2 => REINVEST
+  const [accountStatusModal, setAccountStatusModal] = useState<boolean>(false);
+  const [accountStatus, setAccountStatus] = useState<number>(1);
 
   useEffect(() => {
     const today = moment().format('DD-MM-YYYY'); // or 'YYYY-MM-DD' or 'dddd, MMMM Do YYYY'
@@ -171,6 +182,23 @@ const BasketInvest: React.FC<BasketRouteProps> = (props: BasketRouteProps) => {
     _setSuffixesDate(day_only);
     _getPaymentMethods();
   }, []);
+
+  // set kyc account status
+  useEffect(() => {
+    console.log('SIGNUP_PROGRESS_DATA:::::::', JSON.stringify(SIGNUP_PROGRESS_DATA));
+    if (
+      SIGNUP_PROGRESS_DATA?.kyc_data?.status == 'LOGGED_IN' ||
+      SIGNUP_PROGRESS_DATA?.kyc_data?.status == 'AUTH_CONFIGURED'
+    ) {
+      setAccountStatus(1);
+    } else if (SIGNUP_PROGRESS_DATA?.kyc_data?.status == 'KYC_REJECTED') {
+      setAccountStatus(2);
+    } else if (SIGNUP_PROGRESS_DATA?.kyc_data?.status === 'KYC_SUBMITTED') {
+      setAccountStatus(3);
+    } else {
+      setAccountStatus(4);
+    }
+  }, [SIGNUP_PROGRESS_DATA]);
 
   useEffect(() => {
     setData(props.route.params?.data);
@@ -305,9 +333,28 @@ const BasketInvest: React.FC<BasketRouteProps> = (props: BasketRouteProps) => {
     setPaymentMethodModalStatus(false);
     setPaymentType(payment);
     if (moduleType == 'mf') {
-      _mfConfirmInvest(payment);
+      if (
+        SIGNUP_PROGRESS_DATA?.kyc_data.status == 'ACCOUNT_CREATED' ||
+        SIGNUP_PROGRESS_DATA?.kyc_data.status == 'INVESTED'
+      ) {
+        _mfConfirmInvest(payment);
+      } else {
+        setPaymentMethodModalStatus(false);
+        setAccountStatusModal(true);
+      }
     }
   };
+
+  // Function - handle create account
+  function _handleCreateAccount() {
+    setAccountStatusModal(false);
+    console.log('account status ::', accountStatus);
+    if (accountStatus == 1) {
+      navigation.navigate('add-pan');
+    } else if (accountStatus == 3) {
+      navigation.navigate('kyc-summary');
+    }
+  }
 
   //Function to handle continue
   const _handleContinue = () => {
@@ -926,6 +973,16 @@ const BasketInvest: React.FC<BasketRouteProps> = (props: BasketRouteProps) => {
           show={paymentMethodModalStatus}
           onClose={_handleCloseModal}
           onPrimaryButtonHandle={_handleModalPrimaryButton}
+        />
+      )}
+
+      {/* account status modal */}
+      {accountStatusModal == true && (
+        <AccountStatus
+          visible={accountStatusModal}
+          type={accountStatus}
+          onClose={() => setAccountStatusModal(false)}
+          onProceed={_handleCreateAccount}
         />
       )}
     </SafeAreaView>

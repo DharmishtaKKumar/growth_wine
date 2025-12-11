@@ -36,16 +36,7 @@ import {
   _handleGoalNavigation,
 } from '../../../Helper';
 import { Service } from '../../../Service';
-import { CreateGoal, ResumeKycModal } from '../../Component/Modal';
-
-// const DASHBOARD = {
-//   current_amount: 100000,
-//   invested_amount: 98000000,
-//   returns_amount: 510000,
-//   returns_per: '1.6%',
-//   one_day_returns_amount: 5930.95,
-//   one_day_returns_per: '0.6%',
-// };
+import { CreateGoal, ResumeKycModal, VerifyOtpModal } from '../../Component/Modal';
 
 const TAB_DATA = [
   {
@@ -65,140 +56,6 @@ const TAB_DATA = [
     name: 'Hybrid',
   },
 ];
-
-// const GOAL_DATA = [
-//   {
-//     id: 1,
-//     name: 'Invest for your Retirement goal',
-//     invested_number: '5M',
-//     content: 'people invested here',
-//     icon: Images.goal_image,
-//     recommended: true,
-//   },
-//   {
-//     id: 2,
-//     name: 'Invest for your Home goal',
-//     invested_number: '1.5M',
-//     content: 'people invested here',
-//     icon: Images.house,
-//     recommended: false,
-//   },
-//   {
-//     id: 3,
-//     name: 'Invest for your Kids Education',
-//     invested_number: '5M',
-//     content: 'people invested here',
-//     icon: Images.education,
-//     recommended: false,
-//   },
-// ];
-
-// const FUNDS = [
-//   {
-//     id: 1,
-//     image: Images.fund_1,
-//     fund_name: 'Aditya Birla Sun Life PSU Equity Fund',
-//     returns_percentage: '39.32%',
-//     returns_year: '3Y',
-//     fund_type: 'Equity',
-//   },
-//   {
-//     id: 2,
-//     image: Images.fund_2,
-//     fund_name: 'Parag Parikh Flexi Cap Fund Direct Growth',
-//     returns_percentage: '13.60%',
-//     returns_year: '3Y',
-//     fund_type: 'Debt',
-//   },
-//   {
-//     id: 1,
-//     image: Images.fund_1,
-//     fund_name: 'HDFC Flexi Cap Direct Plan Growth',
-//     returns_percentage: '23.40%',
-//     returns_year: '3Y',
-//     fund_type: 'Hybrid',
-//   },
-// ];
-
-// const CHIP_DATA = [
-//   {
-//     id: 1,
-//     name: 'Tax saver',
-//   },
-//   {
-//     id: 2,
-//     name: 'Steady Returns',
-//   },
-//   {
-//     id: 3,
-//     name: 'Long Term',
-//   },
-// ];
-
-// const BasketData = [
-//   {
-//     name: 'Tax Buster',
-//     image: Images.basket_icon,
-//     description: 'Designed for risk-takers aiming for higher returns with a long-term horizon.',
-//     returnPercentage: '33.71%',
-//     returnYear: '3Y',
-//     flag: 'Trending',
-//     flagImage: Images.fire,
-//     bgColor: '#F8F2FF',
-//     borderColor: '#DAC4E9',
-//     flagColor: '#FFD77B',
-//     flagShadow: '#EABF5C',
-//     flagTextColor: '#CC5612',
-//     is_flag: true,
-//   },
-//   {
-//     name: 'Wealth Builder',
-//     image: Images.basket_icon,
-//     description: 'Designed for risk-takers aiming for higher returns with a long-term horizon.',
-//     returnPercentage: '22.13%',
-//     returnYear: '3Y',
-//     flag: 'Popular',
-//     flagImage: Images.fire,
-//     bgColor: '#FFF7F0',
-//     borderColor: '#FFDDC1',
-//     flagColor: '#FFD700',
-//     flagShadow: '#E5C100',
-//     flagTextColor: '#B8860B',
-//     is_flag: true,
-//   },
-//   {
-//     name: 'Growth Maximizer',
-//     image: Images.basket_icon,
-//     description: 'Designed for risk-takers aiming for higher returns with a long-term horizon.',
-//     returnPercentage: '27.85%',
-//     returnYear: '3Y',
-//     flag: 'Top Rated',
-//     flagImage: Images.fire,
-//     bgColor: '#E6F7FF',
-//     borderColor: '#B3E0FF',
-//     flagColor: '#7FDBFF',
-//     flagShadow: '#66CCFF',
-//     flagTextColor: '#005580',
-//     is_flag: true,
-//   },
-//   {
-//     name: 'Growth Maximizer',
-//     image: Images.basket_icon,
-//     description: 'Designed for risk-takers aiming for higher returns with a long-term horizon.',
-//     returnPercentage: '27.85%',
-//     returnYear: '3Y',
-//     flag: 'Top Rated',
-//     flagImage: Images.fire,
-//     bgColor: '#E6F7FF',
-//     borderColor: '#B3E0FF',
-//     flagColor: '#7FDBFF',
-//     flagShadow: '#66CCFF',
-//     flagTextColor: '#005580',
-//     is_flag: true,
-//   },
-// ];
-
-// Define the parameter types for each screen in the stack
 
 type RootStackParamList = {
   'goal-detail': { data: any };
@@ -242,6 +99,7 @@ const Home: React.FC = () => {
   const [showCustomModal, setShowCustomModal] = useState<boolean>(false);
   const [customGoalName, setCustomGoalName] = useState<string>('');
   const [showKycModal, setShowKycModal] = useState<boolean>(false);
+  const [showOtpModal, setShowOtpModal] = useState<boolean>(false);
 
   useEffect(() => {
     if (isFocused == true) {
@@ -342,11 +200,21 @@ const Home: React.FC = () => {
     if (SIGNUP_PROGRESS_DATA?.kyc_data?.status === 'ACCOUNT_CREATED') {
       return;
     } else if (SIGNUP_PROGRESS_DATA?.current_step > 0) {
-      navigation.navigate('kyc-summary');
-      // setShowKycModal(true);
+      // navigation.navigate('kyc-summary');
+      setShowKycModal(true);
     } else {
       navigation.navigate('complete-kyc');
     }
+  };
+
+  // Function - handle import
+  const _handleImport = () => {
+    setShowOtpModal(true);
+  };
+
+  // Function - handle otp
+  const _handleOtp = () => {
+    setShowOtpModal(false);
   };
 
   // API - get goal detail for custom goal
@@ -452,24 +320,23 @@ const Home: React.FC = () => {
           {SIGNUP_PROGRESS_DATA?.kyc_data?.status != 'ACCOUNT_CREATED' &&
             SIGNUP_PROGRESS_DATA?.kyc_data?.status != 'INVESTED' && (
               <View style={[Styles.marginTop4]}>
-                <CarouselComponent height={scaleWidth(130)}>
-                  {nudgeCardData.map((item: any, index: number) => {
-                    return (
-                      <TouchableOpacity
-                        key={`carousel-item-${index}`}
-                        activeOpacity={0.8}
-                        onPress={_handleKycStatus}
-                        style={[Styles.marginTop8]}
-                      >
+                <CarouselComponent height={scaleWidth(130)} data={nudgeCardData}>
+                  <TouchableOpacity
+                    activeOpacity={0.8}
+                    onPress={_handleKycStatus}
+                    style={[Styles.marginTop8]}
+                  >
+                    {nudgeCardData.map((item: any, index: number) => {
+                      return (
                         <Image
                           source={{ uri: item?.image }}
                           key={`carousel-item-${index}`}
                           resizeMode="contain"
                           style={[{ width: scaleWidth(360), height: scaleWidth(160) }]}
                         />
-                      </TouchableOpacity>
-                    );
-                  })}
+                      );
+                    })}
+                  </TouchableOpacity>
                 </CarouselComponent>
               </View>
             )}
@@ -488,7 +355,7 @@ const Home: React.FC = () => {
               style={[Styles.flexOne]}
             >
               <View style={[Styles.paddingHorizontal16, Styles.paddingTop20]}>
-                <View style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter]}>
+                <View style={[Styles.rowCenter, Styles.spaceBetween]}>
                   <Text
                     style={[
                       Styles.fontSize14,
@@ -497,7 +364,7 @@ const Home: React.FC = () => {
                       Styles.colorWhite,
                     ]}
                   >
-                    Pre-defined Vines
+                    Expert Curated Baskets
                   </Text>
 
                   <TouchableOpacity activeOpacity={0.6} onPress={() => _handleBasketViewAll()}>
@@ -753,7 +620,10 @@ const Home: React.FC = () => {
               </Text>
             </TouchableOpacity>
           </LinearGradient>
-          <ImportCard isKycUser={investedUser} onPress={_handleKycStatus} />
+          <ImportCard
+            isKycUser={investedUser}
+            onPress={investedUser == true ? _handleImport : _handleKycStatus}
+          />
           <View style={[Styles.marginTop16]}>
             <FinanceCard
               arn={homeData?.customer_data?.arn_num}
@@ -769,6 +639,18 @@ const Home: React.FC = () => {
           onChangeName={(val: string) => setCustomGoalName(val)}
           onClose={_handleClose}
           onContinue={_handleContinue}
+        />
+      )}
+      {showOtpModal && (
+        <VerifyOtpModal
+          type={2}
+          show={showOtpModal}
+          title="OTP verification"
+          description="A 4-digit OTP has been sent to your phone, Please enter it below to start importing your funds."
+          invalidOtp={false}
+          loader={false}
+          onPress={_handleOtp}
+          onClose={() => setShowOtpModal(false)}
         />
       )}
       {showKycModal && (

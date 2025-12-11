@@ -11,7 +11,7 @@ export const _formatToRupees = (val: string | number): string => {
   if (val === null || val === undefined) return '';
   if (val === '.') return '0.';
 
-  const amount = val.toString();
+  const amount = val?.toString();
   let [integer, decimal] = amount.split('.');
 
   integer = integer || '0';
@@ -56,7 +56,7 @@ export const _formatAmount = (amount: number): string => {
   } else if (amount >= 1000) {
     return (amount / 1000).toFixed(2) + ' K';
   } else {
-    return amount.toString();
+    return amount?.toString();
   }
 };
 

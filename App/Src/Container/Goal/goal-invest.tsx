@@ -1113,7 +1113,7 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
       {accountStatusModal == true && (
         <AccountStatus
           visible={accountStatusModal}
-          type={4}
+          type={accountStatus}
           onClose={() => setAccountStatusModal(false)}
           onProceed={_handleCreateAccount}
         />

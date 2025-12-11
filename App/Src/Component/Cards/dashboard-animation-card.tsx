@@ -27,12 +27,12 @@ const AnimationBubble: React.FC<AnimationBubbleProps> = ({ images: propImages })
     animationRef.current = Animated.sequence([
       Animated.timing(scaleAnimation, {
         toValue: 1,
-        duration: 800,
+        duration: 1400,
         useNativeDriver: true,
       }),
       Animated.timing(scaleAnimation, {
         toValue: 0.4,
-        duration: 800,
+        duration: 1200,
         useNativeDriver: true,
       }),
     ]);

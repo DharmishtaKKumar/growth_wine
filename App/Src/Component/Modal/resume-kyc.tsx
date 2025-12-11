@@ -176,17 +176,18 @@ const ResumeKycModal: React.FC<ResumeKycModalProps> = (props: ResumeKycModalProp
     return true;
   };
 
-  const _handleEdit = (id: number) => {
+  const _handleEdit = () => {
     _handleClose();
-    if (id == 1) {
-      navigation.navigate('add-personal-details');
-    } else if (id == 2) {
-      navigation.navigate('add-bank');
-    } else if (id == 3) {
-      navigation.navigate('add-nominee');
-    } else if (id == 4) {
-      console.log('edit address');
-    }
+    // if (id == 1) {
+    //   navigation.navigate('add-personal-details');
+    // } else if (id == 2) {
+    //   navigation.navigate('add-bank');
+    // } else if (id == 3) {
+    //   navigation.navigate('add-nominee');
+    // } else if (id == 4) {
+    //   console.log('edit address');
+    // }
+    navigation.navigate('kyc-summary');
   };
 
   return (
@@ -248,7 +249,7 @@ const ResumeKycModal: React.FC<ResumeKycModalProps> = (props: ResumeKycModalProp
                       Styles.poppinsRegular,
                       Styles.fontSize10,
                       Styles.lineHeight14,
-                      step > index ? Styles.colorSuccessGreen : Styles.colorLavender,
+                      step > index + 1 ? Styles.colorSuccessGreen : Styles.colorLavender,
                     ]}
                   >
                     Step {item?.id}
@@ -256,9 +257,9 @@ const ResumeKycModal: React.FC<ResumeKycModalProps> = (props: ResumeKycModalProp
                   <View style={[Styles.rowSpace, Styles.alignItemsFlexEnd]}>
                     <View style={[Styles.marginTop8, Styles.rowCenter]}>
                       <Icon
-                        name={step > index ? item?.activeIcon : item?.icon}
+                        name={step > index + 1 ? item?.activeIcon : item?.icon}
                         size={scaleWidth(24)}
-                        color={step > index ? COLORS.SUCCESS_GREEN : COLORS.PURE_BLACK}
+                        color={step > index + 1 ? COLORS.SUCCESS_GREEN : COLORS.PURE_BLACK}
                         style={[Styles.marginRight12]}
                       />
                       <Text
@@ -283,8 +284,8 @@ const ResumeKycModal: React.FC<ResumeKycModalProps> = (props: ResumeKycModalProp
               loading={false}
               isDisabled={false}
               card={false}
-              label={stepData?.[step]?.button_title}
-              onPress={() => _handleEdit(step + 1)}
+              label={'Resume account creation'}
+              onPress={_handleEdit}
             />
           </View>
         </View>

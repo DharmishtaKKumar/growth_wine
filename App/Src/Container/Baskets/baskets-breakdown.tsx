@@ -25,10 +25,11 @@ import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
 import Images from '../../../Assets/Images';
 import { PrimaryButton } from '../../Component/Button';
-import { PaymentMethodModal, VerifyOtpModal } from '../../Component/Modal';
+import { AccountStatus, PaymentMethodModal, VerifyOtpModal } from '../../Component/Modal';
 import { Statusbar } from '../../Component/Statusbar';
 import { Service } from '../../../Service';
 import Toast from 'react-native-toast-message';
+import { useSelector } from 'react-redux';
 
 const BASKETS = [
   {
@@ -74,6 +75,9 @@ const BasketsBreakdown: React.FC<BasketBreakdownRouteProp> = (props: BasketBreak
   // useNavigation
   const navigation = useNavigation<NavigationType>();
 
+  // useSelector variable
+  const SIGNUP_PROGRESS_DATA = useSelector((state: any) => state.Reducer.SIGNUP_PROGRESS_DATA);
+
   // useState variables
   const [data, setData] = useState<any>(props.route.params?.data);
   const [id] = useState<number>(props.route.params?.id);
@@ -87,11 +91,30 @@ const BasketsBreakdown: React.FC<BasketBreakdownRouteProp> = (props: BasketBreak
   const [stepUpAmount] = useState<number>(props.route.params?.step_sip);
   const [sipDate] = useState<number>(props.route.params?.sip_date);
   const [investment] = useState<number>(props?.route?.params?.investment);
+  const [accountStatusModal, setAccountStatusModal] = useState<boolean>(false);
+  const [accountStatus, setAccountStatus] = useState<number>(1);
 
   useEffect(() => {
     _getPaymentMethods();
     setData(props.route.params?.data);
   }, []);
+
+  // set kyc account status
+  useEffect(() => {
+    console.log('SIGNUP_PROGRESS_DATA:::::::', JSON.stringify(SIGNUP_PROGRESS_DATA));
+    if (
+      SIGNUP_PROGRESS_DATA?.kyc_data?.status == 'LOGGED_IN' ||
+      SIGNUP_PROGRESS_DATA?.kyc_data?.status == 'AUTH_CONFIGURED'
+    ) {
+      setAccountStatus(1);
+    } else if (SIGNUP_PROGRESS_DATA?.kyc_data?.status == 'KYC_REJECTED') {
+      setAccountStatus(2);
+    } else if (SIGNUP_PROGRESS_DATA?.kyc_data?.status === 'KYC_SUBMITTED') {
+      setAccountStatus(3);
+    } else {
+      setAccountStatus(4);
+    }
+  }, [SIGNUP_PROGRESS_DATA]);
 
   // Function - handle back
   const _handleBack = () => {
@@ -114,8 +137,27 @@ const BasketsBreakdown: React.FC<BasketBreakdownRouteProp> = (props: BasketBreak
     setPaymentMethodModalStatus(false);
     setPaymentType(payment);
     setApiLoading(true);
-    _basketConfirmInvest(payment);
+    if (
+      SIGNUP_PROGRESS_DATA?.kyc_data.status == 'ACCOUNT_CREATED' ||
+      SIGNUP_PROGRESS_DATA?.kyc_data.status == 'INVESTED'
+    ) {
+      _basketConfirmInvest(payment);
+    } else {
+      setPaymentMethodModalStatus(false);
+      setAccountStatusModal(true);
+    }
   };
+
+  // Function - handle create account
+  function _handleCreateAccount() {
+    setAccountStatusModal(false);
+    console.log('account status ::', accountStatus);
+    if (accountStatus == 1) {
+      navigation.navigate('add-pan');
+    } else if (accountStatus == 3) {
+      navigation.navigate('kyc-summary');
+    }
+  }
 
   // Function - handle otp
   const _handleOtp = (otp: number | string) => {
@@ -151,6 +193,7 @@ const BasketsBreakdown: React.FC<BasketBreakdownRouteProp> = (props: BasketBreak
     };
     const params = {
       investment_id: id,
+      investment_type_id: 3,
       payment_type: payment,
       type: null,
       lumpsum: investment == 1 ? null : lumpsum_amount,
@@ -169,7 +212,6 @@ const BasketsBreakdown: React.FC<BasketBreakdownRouteProp> = (props: BasketBreak
     const token = null;
     const params = {
       ..._investData(payment),
-      investment_type_id: 3,
     };
     try {
       const response = await Service(get, api, params, token);
@@ -466,6 +508,16 @@ const BasketsBreakdown: React.FC<BasketBreakdownRouteProp> = (props: BasketBreak
           show={paymentMethodModalStatus}
           onClose={_handleCloseModal}
           onPrimaryButtonHandle={_handleModalPrimaryButton}
+        />
+      )}
+
+      {/* account status modal */}
+      {accountStatusModal == true && (
+        <AccountStatus
+          visible={accountStatusModal}
+          type={accountStatus}
+          onClose={() => setAccountStatusModal(false)}
+          onProceed={_handleCreateAccount}
         />
       )}
 

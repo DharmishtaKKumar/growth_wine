@@ -34,6 +34,7 @@ import { Statusbar } from '../../Component/Statusbar';
 import { Service } from '../../../Service';
 import { ScreenLoader } from '../../Component/Others';
 import Toast from 'react-native-toast-message';
+import { _copyToClipboard } from '../../../Helper';
 
 const TABLE_CONTENT = [
   {
@@ -175,6 +176,11 @@ const BlogDetail: React.FC<BlogDetailRouteProps> = (props: BlogDetailRouteProps)
   // Function - handle focus
   const _onBlur = () => {
     setFocusId('');
+  };
+
+  // Function - copy link
+  const _copyLink = (link: any) => {
+    _copyToClipboard(link);
   };
 
   //Function to handle the subscribe
@@ -543,7 +549,13 @@ const BlogDetail: React.FC<BlogDetailRouteProps> = (props: BlogDetailRouteProps)
                 >
                   {blogData?.share_url}
                 </Text>
-                <Icon name={'link'} size={scaleWidth(18)} />
+                <TouchableOpacity
+                  activeOpacity={0.8}
+                  hitSlop={{ right: 20, left: 20, bottom: 20, top: 20 }}
+                  onPress={() => _copyToClipboard(blogData?.share_url)}
+                >
+                  <Icon name={'link'} size={scaleWidth(18)} color={COLORS.TEXT_BLACK} />
+                </TouchableOpacity>
               </View>
             </View>
 

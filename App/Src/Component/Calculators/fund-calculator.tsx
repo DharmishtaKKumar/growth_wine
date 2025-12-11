@@ -23,6 +23,7 @@ type CalculatorProps = {
   minYear: number;
   maxYear: number;
   defaultYear: number;
+  minSip: number;
   onChangeCalculatedAmount?: (amount: number | null) => void;
   onChangeTenure?: (year: number) => void;
   onTabChange?: (id: number) => void;
@@ -188,7 +189,7 @@ const FundCalculator: React.FC<CalculatorProps> = (props: CalculatorProps) => {
                 Styles.marginTop8,
               ]}
             >
-              Min. SIP amount: ₹500
+              Min. SIP amount: ₹{_formatToRupees(props?.minSip)}
             </Text>
           </View>
           <View style={[Styles.marginVertical16]}>

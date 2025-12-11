@@ -188,6 +188,7 @@ const AddNomineeDetails: React.FC = () => {
     for (let i = 0; i < local_nominees.length; i++) {
       const mob_regex = /^[6-9]{1}[0-9]{9}$/;
       const email_regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      const pan_regex = /^[A-Z]{5}[0-9]{4}[A-Z]$/;
       nominee_errors = {};
       let nominee_age = null;
       if (local_nominees[i]['nominee_dob'] != null) {
@@ -264,6 +265,14 @@ const AddNomineeDetails: React.FC = () => {
               guardianDob: 'Guardian dob is required',
             };
           } else if (
+            local_nominees[i]['guardian_id_proof_type'] == '' ||
+            local_nominees[i]['guardian_id_proof_type'] == null
+          ) {
+            nominee_errors = {
+              index: i,
+              guardianIdProofId: 'Identity document is required',
+            };
+          } else if (
             local_nominees[i]['guardian_id_proof_number'] == '' ||
             local_nominees[i]['guardian_id_proof_number'] == null
           ) {
@@ -277,12 +286,12 @@ const AddNomineeDetails: React.FC = () => {
               guardianIdentityNumber: 'ID number should not contain spaces or special characters.',
             };
           } else if (
-            local_nominees[i]['guardian_id_proof_type'] == '' ||
-            local_nominees[i]['guardian_id_proof_type'] == null
+            local_nominees[i]['guardian_id_proof_type'] === 346 &&
+            !pan_regex.test(local_nominees[i]['guardian_id_proof_number'])
           ) {
             nominee_errors = {
               index: i,
-              guardianIdProofId: 'Identity document is required',
+              guardianIdentityNumber: 'Enter a valid PAN number (e.g., ABCDE1234F)',
             };
           } else if (
             local_nominees[i].guardian_contact_detail.phone_number == null ||
@@ -313,6 +322,14 @@ const AddNomineeDetails: React.FC = () => {
           }
         } else {
           if (
+            local_nominees[i]['identity_proof_type'] == '' ||
+            local_nominees[i]['identity_proof_type'] == null
+          ) {
+            nominee_errors = {
+              index: i,
+              nomineeIdProof: 'Identity document is required',
+            };
+          } else if (
             local_nominees[i]['identity_proof_number'] == '' ||
             local_nominees[i]['identity_proof_number'] == null
           ) {
@@ -326,12 +343,12 @@ const AddNomineeDetails: React.FC = () => {
               nomineeIdentityNumber: 'ID number should not contain spaces or special characters.',
             };
           } else if (
-            local_nominees[i]['identity_proof_type'] == '' ||
-            local_nominees[i]['identity_proof_type'] == null
+            local_nominees[i]['identity_proof_type'] === 346 &&
+            !pan_regex.test(local_nominees[i]['identity_proof_number'])
           ) {
             nominee_errors = {
               index: i,
-              nomineeIdProof: 'Identity document is required',
+              nomineeIdentityNumber: 'Enter a valid PAN number (e.g., ABCDE1234F)',
             };
           } else if (
             local_nominees[i].contact_detail.phone_number == null ||
@@ -526,103 +543,98 @@ const AddNomineeDetails: React.FC = () => {
   }
 
   return (
-    <KeyboardAvoidingView
-      style={Styles.flexOne}
-      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-      keyboardVerticalOffset={-80}
-    >
-      <SafeAreaView style={[Styles.flexGrowOne]} edges={[]}>
-        <View style={[Styles.backgroundColorModal, Styles.flexOne, Styles.justifyFlexEnd]}>
-          <View
-            style={[
-              Styles.FullWidth,
-              Styles.backgroundColorWhite,
-              Styles.borderTopLeftRadius24,
-              Styles.borderTopRightRadius24,
-              Styles.padding16,
-              Styles.paddingTop24,
-              { maxHeight: '80%' },
-            ]}
-          >
-            <View style={[Styles.rowSpaceCenter]}>
-              <Text
-                style={[
-                  Styles.poppinsMedium,
-                  Styles.fontSize16,
-                  Styles.lineHeight20,
-                  Styles.colorBlack,
-                  Styles.marginRight6,
-                ]}
-              >
-                Nominee details
-              </Text>
-              <TouchableOpacity
-                activeOpacity={0.8}
-                hitSlop={{ right: 15, bottom: 15, top: 15, left: 15 }}
-                onPress={_handleGoBack}
-              >
-                <Icon name={'close'} size={scaleWidth(16)} color={COLORS.DAVY_GREY} />
-              </TouchableOpacity>
-            </View>
-
-            <ScrollView
-              keyboardShouldPersistTaps={'always'}
-              bounces={false}
-              overScrollMode="never"
-              showsVerticalScrollIndicator={false}
-              contentContainerStyle={[Styles.paddingBottom16]}
+    <SafeAreaView style={[Styles.flexGrowOne]} edges={[]}>
+      <View style={[Styles.backgroundColorModal, Styles.flexOne, Styles.justifyFlexEnd]}>
+        <View
+          style={[
+            Styles.FullWidth,
+            Styles.backgroundColorWhite,
+            Styles.borderTopLeftRadius24,
+            Styles.borderTopRightRadius24,
+            Styles.padding16,
+            Styles.paddingTop24,
+            { maxHeight: '80%' },
+          ]}
+        >
+          <View style={[Styles.rowSpaceCenter]}>
+            <Text
+              style={[
+                Styles.poppinsMedium,
+                Styles.fontSize16,
+                Styles.lineHeight20,
+                Styles.colorBlack,
+                Styles.marginRight6,
+              ]}
             >
-              <KeyboardAvoidingView
-                style={[Styles.flexOne]}
-                behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-              >
-                <View>
-                  {nomineeData?.map((item: any, index: number) => {
-                    return (
-                      <View key={index}>
-                        <AddNomineeCard
-                          step={step}
-                          data={item}
-                          relationData={GENERAL_DATA?.general_data?.nominee_relation}
-                          documentType={GENERAL_DATA?.general_data?.nominee_identity_proof}
-                          countries={GENERAL_DATA?.country_data}
-                          states={states}
-                          error={nomineeErrors}
-                          index={index}
-                          updatedData={_handleNomineeData}
-                        />
-                      </View>
-                    );
-                  })}
-                  {step == 3 && (
-                    <View style={[Styles.marginBottom20]}>
-                      <RadioGroup
-                        data={GENERAL_DATA?.general_data?.nominations_info_visibility}
-                        isMandatory={true}
-                        label={'Nominee visibility on account statement'}
-                        selectedItem={nomineeVisibility}
-                        onSelectItem={_handleSelectStatementVisibility}
+              Nominee details
+            </Text>
+            <TouchableOpacity
+              activeOpacity={0.8}
+              hitSlop={{ right: 15, bottom: 15, top: 15, left: 15 }}
+              onPress={_handleGoBack}
+            >
+              <Icon name={'close'} size={scaleWidth(16)} color={COLORS.DAVY_GREY} />
+            </TouchableOpacity>
+          </View>
+
+          <ScrollView
+            keyboardShouldPersistTaps={'always'}
+            bounces={false}
+            overScrollMode="never"
+            showsVerticalScrollIndicator={false}
+            contentContainerStyle={[Styles.paddingBottom16]}
+          >
+            <KeyboardAvoidingView
+              style={[Styles.flexOne]}
+              behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+              keyboardVerticalOffset={-80}
+            >
+              <View>
+                {nomineeData?.map((item: any, index: number) => {
+                  return (
+                    <View key={index}>
+                      <AddNomineeCard
+                        step={step}
+                        data={item}
+                        relationData={GENERAL_DATA?.general_data?.nominee_relation}
+                        documentType={GENERAL_DATA?.general_data?.nominee_identity_proof}
+                        countries={GENERAL_DATA?.country_data}
+                        states={states}
+                        error={nomineeErrors}
+                        index={index}
+                        updatedData={_handleNomineeData}
                       />
                     </View>
-                  )}
-                </View>
-              </KeyboardAvoidingView>
-            </ScrollView>
+                  );
+                })}
+                {step == 3 && (
+                  <View style={[Styles.marginBottom20]}>
+                    <RadioGroup
+                      data={GENERAL_DATA?.general_data?.nominations_info_visibility}
+                      isMandatory={true}
+                      label={'Nominee visibility on account statement'}
+                      selectedItem={nomineeVisibility}
+                      onSelectItem={_handleSelectStatementVisibility}
+                    />
+                  </View>
+                )}
+              </View>
+            </KeyboardAvoidingView>
+          </ScrollView>
 
-            <View>
-              <PrimaryButton
-                type={1}
-                loading={apiLoading}
-                isDisabled={apiLoading}
-                card={false}
-                label="Next"
-                onPress={_handleNext}
-              />
-            </View>
+          <View>
+            <PrimaryButton
+              type={1}
+              loading={apiLoading}
+              isDisabled={apiLoading}
+              card={false}
+              label="Next"
+              onPress={_handleNext}
+            />
           </View>
         </View>
-      </SafeAreaView>
-    </KeyboardAvoidingView>
+      </View>
+    </SafeAreaView>
   );
 };
 export default AddNomineeDetails;

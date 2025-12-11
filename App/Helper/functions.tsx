@@ -1,11 +1,12 @@
-// import Clipboard from "@react-native-clipboard/clipboard";
-// import Toast from "react-native-toast-message";
+import Clipboard from '@react-native-clipboard/clipboard';
+import Toast from 'react-native-toast-message';
 
 // to copy selected item to clipboard
-// export const _copyToClipboard = (item: string) => {
-//     Toast.show({ type: 'success', text1: "Successfully copied" });
-//     Clipboard.setString(item);
-// };
+export const _copyToClipboard = (item: string): void => {
+  Clipboard.setString(item);
+  Toast.show({ type: 'success', text1: 'Successfully copied' });
+};
+
 export const _maskPhoneNumber = (phoneNumber: string): string => {
   const phoneStr = phoneNumber.toString();
   const maskedNumber = phoneStr.slice(0, 2) + 'xxxxxxx' + phoneStr.slice(-2);

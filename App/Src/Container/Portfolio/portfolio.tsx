@@ -53,6 +53,25 @@ const TABS = [
   },
 ];
 
+const TAB_DATA = [
+  {
+    id: 1,
+    name: 'All',
+  },
+  {
+    id: 2,
+    name: 'Goals',
+  },
+  {
+    id: 3,
+    name: 'Baskets',
+  },
+  {
+    id: 4,
+    name: 'Funds',
+  },
+];
+
 const Portfolio: React.FC = () => {
   // define navigation
   const navigation = useNavigation<NavigationType>();
@@ -71,7 +90,7 @@ const Portfolio: React.FC = () => {
   const [footerLoader, setFooterLoader] = useState<boolean>(false);
   const [endReached, setEndReached] = useState<boolean>(false);
   const [listLoader, setListLoader] = useState<boolean>(true);
-  const [tabData, setTabData] = useState<any>([]);
+  // const [tabData, setTabData] = useState<any>([]);
 
   useEffect(() => {
     _getPortfolio(null);
@@ -140,7 +159,7 @@ const Portfolio: React.FC = () => {
       console.log(api, '==>', JSON.stringify(response), 'params::', JSON.stringify(params));
       if (response.status_code == 200) {
         setDashBoardData(response?.data?.dashboard);
-        setTabData(response?.data?.filter_data);
+        // setTabData(response?.data?.filter_data);
       }
       setScreenLoader(false);
     } catch (err) {
@@ -184,6 +203,7 @@ const Portfolio: React.FC = () => {
         }
       } else {
         setEndReached(true);
+        setData([]);
       }
       setListLoader(false);
       setFooterLoader(false);
@@ -191,6 +211,7 @@ const Portfolio: React.FC = () => {
       console.log('Something went wrong', err);
       setListLoader(false);
       setFooterLoader(false);
+      setData([]);
     }
   }
 
@@ -264,7 +285,7 @@ const Portfolio: React.FC = () => {
 
             <View style={[Styles.paddingHorizontal16]}>
               <View style={[Styles.paddingVertical16]}>
-                <Tabs type={1} data={tabData} selectedId={selectedTab} onSelect={_handleTab} />
+                <Tabs type={1} data={TAB_DATA} selectedId={selectedTab} onSelect={_handleTab} />
               </View>
               {selectedTabId == 1 && (
                 <View style={[Styles.rowCenter, Styles.alignSelfFlexEnd, Styles.marginBottom20]}>
@@ -310,7 +331,7 @@ const Portfolio: React.FC = () => {
                     Styles.center,
                   ]}
                   renderItem={({ item, index }) => {
-                    const isLastItem = index === data.length - 1;
+                    const isLastItem = index === data?.length - 1;
                     return (
                       <View style={[!isLastItem && Styles.marginBottom16]}>
                         <PortfolioCard

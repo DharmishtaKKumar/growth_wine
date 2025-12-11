@@ -5,7 +5,7 @@
  * Version : v1.1
  */
 import React, { useEffect, useRef, useState } from 'react';
-import { View, Text, TextInput, KeyboardAvoidingView, Platform } from 'react-native';
+import { View, Text, TextInput, KeyboardAvoidingView, Platform, ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { useNavigation } from '@react-navigation/native';
@@ -137,7 +137,7 @@ const LinkBankManual: React.FC = () => {
     } else if (accountNumber == null || accountNumber.length == 0) {
       setAccountNumberError('Please enter your account number.');
       return false;
-    } else if (/[^0-9]/.test(accountNumber)) {
+    } else if (/[^0-9]/.test(accountNumber) || accountNumber.length <= 3) {
       setAccountNumberError('Invalid account number.');
       return false;
     } else if (ifscCode == null || ifscCode.length == 0) {
@@ -185,7 +185,7 @@ const LinkBankManual: React.FC = () => {
     <KeyboardAvoidingView
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
       keyboardVerticalOffset={-80}
-      style={Styles.flexOne}
+      style={[Styles.flexOne]}
     >
       <SafeAreaView style={[Styles.flexGrowOne]} edges={[]}>
         <View style={[Styles.backgroundColorModal, Styles.flexOne, Styles.justifyFlexEnd]}>
@@ -197,153 +197,163 @@ const LinkBankManual: React.FC = () => {
               Styles.borderTopRightRadius24,
               Styles.padding16,
               Styles.paddingTop24,
+              { maxHeight: '70%' },
             ]}
           >
-            <Text
-              style={[
-                Styles.poppinsMedium,
-                Styles.fontSize16,
-                Styles.lineHeight20,
-                Styles.colorBlack,
-                Styles.marginRight6,
-              ]}
+            <ScrollView
+              keyboardShouldPersistTaps={'always'}
+              bounces={false}
+              overScrollMode="never"
+              showsVerticalScrollIndicator={false}
+              contentContainerStyle={[Styles.paddingBottom16]}
             >
-              Manually verify via bank
-            </Text>
-            <Text
-              style={[
-                Styles.poppinsRegular,
-                Styles.fontSize14,
-                Styles.lineHeight20,
-                Styles.colorGraniteGray,
-                Styles.marginBottom16,
-                Styles.marginTop4,
-              ]}
-            >
-              ₹1 for verification, instant refund!
-            </Text>
-            <View style={[Styles.marginBottom16]}>
-              <Chips
-                type={2}
-                data={GENERAL_DATA?.general_data?.bank_account_types}
-                isMandatory={true}
-                error={accountTypeError}
-                title="Account type"
-                selectedId={accountType}
-                onPress={(id) => _handleSelect(id)}
-              />
-            </View>
-            <View style={[Styles.marginBottom16]}>
-              <CustomTextInput
-                id="account-number"
-                type={2}
-                label="Account number"
-                isMandatory={true}
-                value={accountNumber}
-                inputRef={accountNumberRef}
-                error={accountNumberError}
-                placeHolder="Enter account number here"
-                editable={true}
-                focusId={focusId}
-                secureTextEntry={false}
-                returnKeyType="done"
-                keyboardType="number-pad"
-                autoCapitalize="none"
-                autoFocus={false}
-                onChangeText={(val) => setAccountNumber(val)}
-                onBlur={() => _onBlurAnimation()}
-                onFocus={() => _onFocusAnimation('account-number')}
-                autoCompleteType="none"
-                onSubmitEditing={() => accountNumberRef.current?.focus()}
-              />
-            </View>
-            <View style={[Styles.marginBottom16]}>
-              <CustomTextInput
-                id="ifsc"
-                type={2}
-                label="Enter IFSC code"
-                isMandatory={true}
-                value={ifscCode}
-                inputRef={ifscRef}
-                error={ifscCodeError}
-                placeHolder="Enter IFSC here"
-                editable={true}
-                focusId={focusId}
-                secureTextEntry={false}
-                keyboardType="default"
-                returnKeyType="done"
-                autoCapitalize="characters"
-                autoFocus={false}
-                onChangeText={(val) => setIfscCode(val.toUpperCase())}
-                onBlur={() => _onBlurAnimation()}
-                onFocus={() => _onFocusAnimation('ifsc')}
-                autoCompleteType="none"
-                onSubmitEditing={() => ifscRef.current?.focus()}
-              />
-            </View>
-            <View style={[Styles.marginBottom16]}>
-              <CustomTextInput
-                id="name"
-                type={2}
-                label="Enter account holder name"
-                isMandatory={true}
-                value={name}
-                inputRef={nameRef}
-                error={nameError}
-                placeHolder="Enter name here"
-                editable={true}
-                focusId={focusId}
-                keyboardType="default"
-                secureTextEntry={false}
-                returnKeyType="done"
-                autoCapitalize="none"
-                autoFocus={false}
-                onChangeText={(val) => setName(val)}
-                onBlur={() => _onBlurAnimation()}
-                onFocus={() => _onFocusAnimation('name')}
-                autoCompleteType="none"
-                onSubmitEditing={() => nameRef.current?.focus()}
-              />
-            </View>
-            <View style={[Styles.marginBottom16]}>
-              <CustomDropDown
-                type={2}
-                label={'Add bank proof'}
-                placeHolder={'Select bank proof'}
-                isMandatory={true}
-                loader={false}
-                isDisabled={false}
-                data={selectedBankProof}
-                error={''}
-                onPress={_handleDropDown}
-              />
-            </View>
-
-            <View style={[Styles.marginBottom16]}>
-              <FileSelector
-                type={2}
-                docType={'image'}
-                label={'Upload your'}
-                fileName={bankProof}
-                error={''}
-                mandatory={true}
-                onRemoveDoc={() => setBankProof('')}
-                onToastError={_handleErrorToast}
-                onSelect={_handleFileSelect}
-              />
-            </View>
-            <View style={[Styles.marginVertical16]}>
-              <PrimaryButton
-                type={1}
-                loading={apiLoading}
-                isDisabled={apiLoading}
-                card={false}
-                label="Link bank"
-                onPress={_linkBank}
-              />
-            </View>
+              <Text
+                style={[
+                  Styles.poppinsMedium,
+                  Styles.fontSize16,
+                  Styles.lineHeight20,
+                  Styles.colorBlack,
+                  Styles.marginRight6,
+                ]}
+              >
+                Manually verify via bank
+              </Text>
+              <Text
+                style={[
+                  Styles.poppinsRegular,
+                  Styles.fontSize14,
+                  Styles.lineHeight20,
+                  Styles.colorGraniteGray,
+                  Styles.marginBottom16,
+                  Styles.marginTop4,
+                ]}
+              >
+                ₹1 for verification, instant refund!
+              </Text>
+              <View style={[Styles.marginBottom16]}>
+                <Chips
+                  type={2}
+                  data={GENERAL_DATA?.general_data?.bank_account_types}
+                  isMandatory={true}
+                  error={accountTypeError}
+                  title="Account type"
+                  selectedId={accountType}
+                  onPress={(id) => _handleSelect(id)}
+                />
+              </View>
+              <View style={[Styles.marginBottom16]}>
+                <CustomTextInput
+                  id="account-number"
+                  type={2}
+                  label="Account number"
+                  isMandatory={true}
+                  value={accountNumber}
+                  inputRef={accountNumberRef}
+                  error={accountNumberError}
+                  placeHolder="Enter account number here"
+                  editable={true}
+                  focusId={focusId}
+                  secureTextEntry={false}
+                  maxLength={30}
+                  returnKeyType="done"
+                  keyboardType="number-pad"
+                  autoCapitalize="none"
+                  autoFocus={false}
+                  onChangeText={(val) => setAccountNumber(val)}
+                  onBlur={() => _onBlurAnimation()}
+                  onFocus={() => _onFocusAnimation('account-number')}
+                  autoCompleteType="none"
+                  onSubmitEditing={() => accountNumberRef.current?.focus()}
+                />
+              </View>
+              <View style={[Styles.marginBottom16]}>
+                <CustomTextInput
+                  id="ifsc"
+                  type={2}
+                  label="Enter IFSC code"
+                  isMandatory={true}
+                  value={ifscCode}
+                  inputRef={ifscRef}
+                  error={ifscCodeError}
+                  placeHolder="Enter IFSC here"
+                  editable={true}
+                  focusId={focusId}
+                  secureTextEntry={false}
+                  keyboardType="default"
+                  returnKeyType="done"
+                  autoCapitalize="characters"
+                  autoFocus={false}
+                  onChangeText={(val) => setIfscCode(val.toUpperCase())}
+                  onBlur={() => _onBlurAnimation()}
+                  onFocus={() => _onFocusAnimation('ifsc')}
+                  autoCompleteType="none"
+                  onSubmitEditing={() => ifscRef.current?.focus()}
+                />
+              </View>
+              <View style={[Styles.marginBottom16]}>
+                <CustomTextInput
+                  id="name"
+                  type={2}
+                  label="Enter account holder name"
+                  isMandatory={true}
+                  value={name}
+                  inputRef={nameRef}
+                  error={nameError}
+                  placeHolder="Enter name here"
+                  editable={true}
+                  focusId={focusId}
+                  keyboardType="default"
+                  secureTextEntry={false}
+                  returnKeyType="done"
+                  autoCapitalize="none"
+                  autoFocus={false}
+                  onChangeText={(val) => setName(val)}
+                  onBlur={() => _onBlurAnimation()}
+                  onFocus={() => _onFocusAnimation('name')}
+                  autoCompleteType="none"
+                  onSubmitEditing={() => nameRef.current?.focus()}
+                />
+              </View>
+              <View style={[Styles.marginBottom16]}>
+                <CustomDropDown
+                  type={2}
+                  label={'Add bank proof'}
+                  placeHolder={'Select bank proof'}
+                  isMandatory={true}
+                  loader={false}
+                  isDisabled={false}
+                  data={selectedBankProof}
+                  error={''}
+                  onPress={_handleDropDown}
+                />
+              </View>
+              <View style={[Styles.marginBottom16]}>
+                <FileSelector
+                  type={2}
+                  docType={'image'}
+                  label={'Upload your'}
+                  fileName={bankProof}
+                  error={''}
+                  mandatory={true}
+                  onRemoveDoc={() => setBankProof('')}
+                  onToastError={_handleErrorToast}
+                  onSelect={_handleFileSelect}
+                />
+              </View>
+              <View style={[Styles.marginVertical16]}>
+                <PrimaryButton
+                  type={1}
+                  loading={apiLoading}
+                  isDisabled={apiLoading}
+                  card={false}
+                  label="Link bank"
+                  onPress={_linkBank}
+                />
+              </View>
+            </ScrollView>
           </View>
         </View>
+
         {/* drop down modal */}
         {bankProofModal == true && (
           <DropDownModal
