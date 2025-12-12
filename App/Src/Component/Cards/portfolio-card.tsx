@@ -61,7 +61,7 @@ const PortfolioCard: React.FC<PortfolioCardProps> = (props: PortfolioCardProps) 
               source={{ uri: props?.data?.icon }}
               style={[Styles.HeightWidth40, Styles.borderRadius12, Styles.marginRight8]}
             />
-            <View style={[Styles.alignItemsFlexStart]}>
+            <View style={[Styles.alignItemsFlexStart, Styles.marginRight4, Styles.flexOne]}>
               <Text
                 style={[
                   Styles.poppinsMedium,
@@ -112,7 +112,7 @@ const PortfolioCard: React.FC<PortfolioCardProps> = (props: PortfolioCardProps) 
                 Styles.colorPureBlack,
               ]}
             >
-              Goal Proggress
+              Goal Progress
             </Text>
             <View style={[Styles.rowCenter]}>
               <View

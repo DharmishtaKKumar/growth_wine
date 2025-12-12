@@ -64,18 +64,20 @@ export default function DrawerContent({ navigation }: DrawerContentProps): React
   // Function - handling navigation
   const _navigateToScreen = (screen: string) => {
     navigation.closeDrawer();
-    if (screen != null) {
-      if (screen === 'retake-risk') {
-        navigation.navigate(screen);
-      } else if (screen === 'start-your-risk') {
-        navigation.navigate(screen, { type: 1 });
-      } else if (screen === 'logout') {
-        _handlelogout();
-      } else {
-        navigation.navigate(screen);
-      }
+
+    if (screen === 'portfolio') {
+      navigation.navigate('Tabs', { screen: 'portfolio' });
+      return;
     }
-    navigation.closeDrawer();
+
+    if (screen === 'logout') {
+      _handlelogout();
+      return;
+    }
+
+    if (screen != null) {
+      navigation.navigate(screen);
+    }
   };
 
   // Define drawer item props object type
@@ -270,7 +272,7 @@ export default function DrawerContent({ navigation }: DrawerContentProps): React
             screen={isRiskCompleted ? 'retake-risk' : 'start-your-risk'}
             icon={'risk-icon'}
           />
-          <DrawerItem label={'Track/Import funds'} screen={'import-fund'} icon={'import-fund'} />
+          <DrawerItem label={'Track/Import funds'} screen={'portfolio'} icon={'import-fund'} />
           <DrawerItem label={'SIPs'} screen={'manage-sip'} icon={'sip-icon'} />
           <DrawerItem label={'Orders'} screen={'order-list'} icon={'orders-icon'} />
           {(SIGNUP_PROGRESS_DATA?.kyc_data?.status == 'ACCOUNT_CREATED' ||

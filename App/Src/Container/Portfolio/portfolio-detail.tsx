@@ -71,9 +71,10 @@ const PortfolioDetail: React.FC<PortfolioDetailRouteProps> = (props: PortfolioDe
     props?.route?.params?.investment_type_id,
   );
   const [investmentId, setInvestmentId] = useState<number>(props?.route?.params?.investment_id);
+  const [fundWise] = useState<boolean>(props?.route?.params?.fund_wise);
 
   useEffect(() => {
-    if (props?.route?.params?.investment_type_id == 2) {
+    if (props?.route?.params?.fund_wise == true) {
       _getPortfolioData(props?.route?.params?.investment_id);
     } else {
       _getPortfolioDetail(
@@ -107,22 +108,25 @@ const PortfolioDetail: React.FC<PortfolioDetailRouteProps> = (props: PortfolioDe
   // Function - handle Invest
   const _handleInvest = () => {
     if (investmentType == 2 || investmentType == 3) {
-      let params;
+      let invest_type;
+      let id;
+      const type = 2;
+      let invest_data;
       if (investmentType == 2) {
-        params = {
-          invest_type: 'mf',
-          type: 2,
-          id: dashboardData?.mf_id,
-        };
+        invest_type = 'mf';
+        id = dashboardData?.mf_id;
+        navigation.navigate('basket-invest', { id: id, type: type, invest_type: invest_type });
       } else {
-        params = {
-          invest_type: 'basket',
-          id: data?.investment_id,
-          type: 2,
-          data: { name: dashboardData?.investment_type_name, image: dashboardData?.image },
-        };
+        invest_type = 'basket';
+        id = data?.investment_id;
+        invest_data = { name: dashboardData?.investment_type_name, image: dashboardData?.image };
+        navigation.navigate('basket-invest', {
+          data: invest_data,
+          id: id,
+          type: type,
+          invest_type: invest_type,
+        });
       }
-      navigation.navigate('basket-invest', { params });
     } else {
       const goal_detail = {
         investment_id: investmentId,
@@ -194,7 +198,12 @@ const PortfolioDetail: React.FC<PortfolioDetailRouteProps> = (props: PortfolioDe
           setDate(date);
           _setSuffixesDate(date);
         } else {
+          const sip_date = response?.data?.sip_date;
+          const date = sip_date?.split('-')[0];
           setDashBoardData(response?.data);
+          setSipDate(formatSipDate(sip_date));
+          setDate(date);
+          _setSuffixesDate(date);
         }
       } else {
         setDashBoardData({});
@@ -404,7 +413,6 @@ const PortfolioDetail: React.FC<PortfolioDetailRouteProps> = (props: PortfolioDe
                 Styles.Width328,
                 Styles.borderRadius16,
                 Styles.alignSelfCenter,
-                Styles.marginBottom16,
                 Styles.marginTop16,
               ]}
             >
@@ -583,8 +591,7 @@ const PortfolioDetail: React.FC<PortfolioDetailRouteProps> = (props: PortfolioDe
                 </View>
               </ImageBackground>
             </LinearGradient>
-
-            {investmentType == 1 || investmentType == 3 ? (
+            {fundWise == true ? (
               <View>
                 <Text
                   style={[
@@ -592,42 +599,127 @@ const PortfolioDetail: React.FC<PortfolioDetailRouteProps> = (props: PortfolioDe
                     Styles.fontSize14,
                     Styles.lineHeight20,
                     Styles.colorBlack,
-                    Styles.marginBottom4,
+                    Styles.marginBottom12,
                   ]}
                 >
-                  Basket composition
+                  Fund holdings in
                 </Text>
-                <View
-                  style={[
-                    Styles.Height32,
-                    Styles.row,
-                    Styles.borderRadius16,
-                    Styles.overFlow,
-                    Styles.borderWidth2,
-                    Styles.borderColorLightPink,
-                    Styles.marginVertical8,
-                  ]}
-                >
-                  {data?.asset_category?.map((item, index) => {
+                <View>
+                  {data?.holdings?.map((item, index) => {
                     return (
                       <View
-                        style={[
-                          Styles.Height32,
-                          { width: `${item.value}%`, backgroundColor: item.color },
-                        ]}
                         key={index}
-                      />
+                        style={[
+                          Styles.backgroundColorPowderPink,
+                          Styles.FullWidth,
+                          Styles.padding8,
+                          Styles.borderRadius8,
+                          Styles.Height56,
+                          Styles.marginVertical4,
+                        ]}
+                      >
+                        <View style={[Styles.rowCenter]}>
+                          <View
+                            style={[
+                              Styles.marginRight8,
+                              Styles.HeightWidth40,
+                              Styles.borderRadius12,
+                              Styles.backgroundColorWhite,
+                            ]}
+                          >
+                            <Image
+                              source={{ uri: item?.image }}
+                              style={[Styles.HeightWidth40, Styles.resizeModeContain]}
+                            />
+                          </View>
+                          <View>
+                            <Text
+                              style={[
+                                Styles.poppinsMedium,
+                                Styles.fontSize12,
+                                Styles.lineHeight18,
+                                Styles.colorTextBlack,
+                                Styles.marginBottom4,
+                              ]}
+                            >
+                              {item?.name}
+                            </Text>
+                            <View
+                              style={[
+                                Styles.paddingVertical4,
+                                Styles.paddingHorizontal8,
+                                Styles.backgroundColorLavender,
+                                Styles.alignSelfFlexStart,
+                                Styles.borderRadius32,
+                              ]}
+                            >
+                              <Text
+                                style={[
+                                  Styles.poppinsRegular,
+                                  Styles.fontSize10,
+                                  Styles.lineHeight12,
+                                  Styles.colorWhite,
+                                ]}
+                              >
+                                {item?.type}
+                              </Text>
+                            </View>
+                          </View>
+                        </View>
+                      </View>
                     );
                   })}
                 </View>
-                <Accordion
-                  activeSections={activeSections}
-                  sections={data?.asset_category}
-                  initialNumToRender={10}
-                  touchableProps={{ activeOpacity: 0.8 }}
-                  renderHeader={_renderHeader}
-                  renderContent={_renderContent}
-                />
+              </View>
+            ) : (
+              <>
+                {(investmentType == 1 || investmentType == 3) && (
+                  <View style={[Styles.marginBottom8]}>
+                    <Text
+                      style={[
+                        Styles.poppinsSemiBold,
+                        Styles.fontSize14,
+                        Styles.lineHeight20,
+                        Styles.colorBlack,
+                        Styles.marginBottom4,
+                        Styles.marginTop16,
+                      ]}
+                    >
+                      Basket composition
+                    </Text>
+                    <View
+                      style={[
+                        Styles.Height32,
+                        Styles.row,
+                        Styles.borderRadius16,
+                        Styles.overFlow,
+                        Styles.borderWidth2,
+                        Styles.borderColorLightPink,
+                        Styles.marginVertical8,
+                      ]}
+                    >
+                      {data?.asset_category?.map((item, index) => {
+                        return (
+                          <View
+                            style={[
+                              Styles.Height32,
+                              { width: `${item.value}%`, backgroundColor: item.color },
+                            ]}
+                            key={index}
+                          />
+                        );
+                      })}
+                    </View>
+                    <Accordion
+                      activeSections={activeSections}
+                      sections={data?.asset_category}
+                      initialNumToRender={10}
+                      touchableProps={{ activeOpacity: 0.8 }}
+                      renderHeader={_renderHeader}
+                      renderContent={_renderContent}
+                    />
+                  </View>
+                )}
                 <View>
                   <Text
                     style={[
@@ -636,7 +728,7 @@ const PortfolioDetail: React.FC<PortfolioDetailRouteProps> = (props: PortfolioDe
                       Styles.lineHeight20,
                       Styles.colorBlack,
                       Styles.marginBottom16,
-                      Styles.marginTop24,
+                      Styles.marginTop16,
                     ]}
                   >
                     Upcoming SIP
@@ -742,87 +834,7 @@ const PortfolioDetail: React.FC<PortfolioDetailRouteProps> = (props: PortfolioDe
                     </View>
                   </View>
                 </View>
-              </View>
-            ) : (
-              <View>
-                <Text
-                  style={[
-                    Styles.poppinsSemiBold,
-                    Styles.fontSize14,
-                    Styles.lineHeight20,
-                    Styles.colorBlack,
-                    Styles.marginBottom12,
-                  ]}
-                >
-                  Fund holdings in
-                </Text>
-                <View>
-                  {data?.holdings?.map((item, index) => {
-                    return (
-                      <View
-                        key={index}
-                        style={[
-                          Styles.backgroundColorPowderPink,
-                          Styles.FullWidth,
-                          Styles.padding8,
-                          Styles.borderRadius8,
-                          Styles.Height56,
-                          Styles.marginVertical4,
-                        ]}
-                      >
-                        <View style={[Styles.rowCenter]}>
-                          <View
-                            style={[
-                              Styles.marginRight8,
-                              Styles.HeightWidth40,
-                              Styles.borderRadius12,
-                              Styles.backgroundColorWhite,
-                            ]}
-                          >
-                            <Image
-                              source={{ uri: item?.image }}
-                              style={[Styles.HeightWidth40, Styles.resizeModeContain]}
-                            />
-                          </View>
-                          <View>
-                            <Text
-                              style={[
-                                Styles.poppinsMedium,
-                                Styles.fontSize12,
-                                Styles.lineHeight18,
-                                Styles.colorTextBlack,
-                                Styles.marginBottom4,
-                              ]}
-                            >
-                              {item?.name}
-                            </Text>
-                            <View
-                              style={[
-                                Styles.paddingVertical4,
-                                Styles.paddingHorizontal8,
-                                Styles.backgroundColorLavender,
-                                Styles.alignSelfFlexStart,
-                                Styles.borderRadius32,
-                              ]}
-                            >
-                              <Text
-                                style={[
-                                  Styles.poppinsRegular,
-                                  Styles.fontSize10,
-                                  Styles.lineHeight12,
-                                  Styles.colorWhite,
-                                ]}
-                              >
-                                {item?.type}
-                              </Text>
-                            </View>
-                          </View>
-                        </View>
-                      </View>
-                    );
-                  })}
-                </View>
-              </View>
+              </>
             )}
           </ScrollView>
           <View

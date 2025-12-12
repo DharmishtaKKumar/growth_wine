@@ -248,7 +248,11 @@ const BasketsBreakdown: React.FC<BasketBreakdownRouteProp> = (props: BasketBreak
       console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
       if (response.status_code == 200) {
         setShowOtpModal(false);
-        navigation.navigate('web-view', { url: response?.data?.link ?? '', type: 'PAYMENT' });
+        navigation.navigate('web-view', {
+          url: response?.data?.link ?? '',
+          type: 'PAYMENT',
+          order_id: response?.data?.order_id,
+        });
       } else {
         setShowOtpModal(false);
         Toast.show({ type: 'failure', text1: response?.message ?? '' });

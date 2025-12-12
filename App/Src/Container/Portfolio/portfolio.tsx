@@ -17,7 +17,7 @@ import React, { useEffect, useState } from 'react';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import LinearGradient from 'react-native-linear-gradient';
 import { StackNavigationProp } from '@react-navigation/stack';
-import { useIsFocused, useNavigation } from '@react-navigation/native';
+import { RouteProp, useIsFocused, useNavigation } from '@react-navigation/native';
 
 // manual import
 import Images from '../../../Assets/Images';
@@ -37,6 +37,14 @@ type RootStackParamList = {
 
 // define navigation type
 type NavigationType = StackNavigationProp<RootStackParamList>;
+
+// Define the type for navigation props
+type PortfolioRouteProp = RouteProp<any, any>; // Adjust according to your navigation setup
+
+// Define the type for component props
+type PortfolioRouteProps = {
+  route: PortfolioRouteProp;
+};
 
 const TABS = [
   {
@@ -72,7 +80,7 @@ const TAB_DATA = [
   },
 ];
 
-const Portfolio: React.FC = () => {
+const Portfolio: React.FC<PortfolioRouteProps> = (props: PortfolioRouteProps) => {
   // define navigation
   const navigation = useNavigation<NavigationType>();
 
@@ -91,6 +99,12 @@ const Portfolio: React.FC = () => {
   const [endReached, setEndReached] = useState<boolean>(false);
   const [listLoader, setListLoader] = useState<boolean>(true);
   // const [tabData, setTabData] = useState<any>([]);
+
+  useEffect(() => {
+    if (props?.route?.params?.tab) {
+      setSelectedTabId(props?.route?.params?.tab);
+    }
+  }, [props?.route?.params?.tab]);
 
   useEffect(() => {
     _getPortfolio(null);
@@ -127,6 +141,7 @@ const Portfolio: React.FC = () => {
     navigation.navigate('portfolio-detail', {
       investment_type_id: data?.investment_type_id,
       investment_id: data?.investment_id,
+      fund_wise: fundWise,
     });
   };
 

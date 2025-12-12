@@ -410,8 +410,8 @@ const BasketInvest: React.FC<BasketRouteProps> = (props: BasketRouteProps) => {
       mf_id: id,
       payment_type: payment,
       type: type == 1 ? null : 'REINVEST',
-      lumpsum: lumpsum_amount,
-      sip: sip_amount,
+      lumpsum: selectedTabId == 1 ? null : lumpsum_amount,
+      sip: selectedTabId == 1 ? sip_amount : null,
       mandate_id: null,
       platform: 'mobile',
     };
