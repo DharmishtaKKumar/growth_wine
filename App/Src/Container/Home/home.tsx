@@ -435,7 +435,7 @@ const Home: React.FC = () => {
                   Styles.colorBlack,
                 ]}
               >
-                Invest in goals
+                Goal Planning
               </Text>
 
               <TouchableOpacity activeOpacity={0.6} onPress={() => _handleGoalViewAll()}>
