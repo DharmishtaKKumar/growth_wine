@@ -205,6 +205,8 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
   const [accountStatusModal, setAccountStatusModal] = useState<boolean>(false);
   const [accountStatus, setAccountStatus] = useState<number>(1);
   const [type] = useState<number>(props?.route?.params?.type); // 1 => null; 2 => REINVEST
+  const [minSip] = useState<number>(props?.route?.params?.min_sip);
+  const [minLumpsum] = useState<number>(props?.route?.params?.min_lumpsum);
 
   useEffect(() => {
     _getPaymentMethods();
@@ -295,14 +297,18 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
         setSipAmountError('Please enter the SIP amount');
         sipAmountRef.current?.focus();
         return false;
-      } else if (sipAmount < 500) {
-        setSipAmountError('Min SIP amount is ₹500');
+      } else if (sipAmount < minSip) {
+        setSipAmountError(`Min SIP amount is ₹${_formatToRupees(minSip)}`);
         sipAmountRef.current?.focus();
         return false;
       }
     } else {
       if (lumpsumAmount <= 0) {
         setLumpsumAmountError('Please enter the Lumpsum amount');
+        lumpsumAmountRef.current?.focus();
+        return false;
+      } else if (lumpsumAmount < minLumpsum) {
+        setLumpsumAmountError(`Min lumpsum amount is ₹${_formatToRupees(minLumpsum)}`);
         lumpsumAmountRef.current?.focus();
         return false;
       }
@@ -918,7 +924,7 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
                   onFocus={() => _onFocusAnimation('phone')}
                   onBlur={() => _onBlurAnimation()}
                   onSubmitEditing={() => sipAmountRef.current?.focus()}
-                  minSip={'Min SIP ₹500'}
+                  minSip={`Min SIP ₹${_formatToRupees(minSip)}`}
                   onChangeText={(val: number) => {
                     setSIPAmount(Number(val));
                   }}
@@ -938,6 +944,7 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
                   returnKeyType="done"
                   secureTextEntry={false}
                   maxLength={15}
+                  minSip={`Min lumpsum ₹${_formatToRupees(minLumpsum)}`}
                   error={lumpsumError}
                   onFocus={() => _onFocusAnimation('phone')}
                   onBlur={() => _onBlurAnimation()}

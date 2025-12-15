@@ -29,6 +29,8 @@ import { PrimaryButton } from '../../Component/Button';
 import { Service } from '../../../Service';
 import { EmptyList, ScreenLoader } from '../../Component/Others';
 import { _formatAmount } from '../../../Helper';
+import { useSelector } from 'react-redux';
+import { SuccessModal, SyncInvestmentModal, VerifyOtpModal } from '../../Component/Modal';
 
 // define types
 type RootStackParamList = {
@@ -86,6 +88,8 @@ const Portfolio: React.FC<PortfolioRouteProps> = (props: PortfolioRouteProps) =>
 
   const isFocused = useIsFocused();
 
+  const PROFILE_DATA = useSelector((state: any) => state.Reducer.USER_DATA);
+
   // useState variable
   const [xirrStatus, setXirrStatus] = useState<boolean>(true);
   const [data, setData] = useState<any>([]);
@@ -98,20 +102,28 @@ const Portfolio: React.FC<PortfolioRouteProps> = (props: PortfolioRouteProps) =>
   const [footerLoader, setFooterLoader] = useState<boolean>(false);
   const [endReached, setEndReached] = useState<boolean>(false);
   const [listLoader, setListLoader] = useState<boolean>(true);
-  // const [tabData, setTabData] = useState<any>([]);
+  const [isImported, setIsImported] = useState<boolean>(false);
+  const [showOtpModal, setOtpModal] = useState<boolean>(false);
+  const [showSyncModal, setSyncModal] = useState<boolean>(false);
+  const [showSuccessModal, setSuccessModal] = useState<boolean>(false);
 
   useEffect(() => {
+    if (PROFILE_DATA?.external_portfolio_imported_on == true) {
+      setIsImported(true);
+    } else {
+      setIsImported(false);
+    }
     if (props?.route?.params?.tab) {
       setSelectedTabId(props?.route?.params?.tab);
+      console.log('tab is:::', props?.route?.params?.tab);
+      _getPortfolio(true);
+    } else {
+      _getPortfolio(null);
     }
-  }, [props?.route?.params?.tab]);
-
-  useEffect(() => {
-    _getPortfolio(null);
     _listPortfolio(1, selectedTab, fundWise);
     setPageNum(1);
     setEndReached(false);
-  }, [isFocused]);
+  }, [props?.route?.params?.tab, isFocused]);
 
   const _handleXirr = () => {
     setXirrStatus(!xirrStatus);
@@ -159,6 +171,34 @@ const Portfolio: React.FC<PortfolioRouteProps> = (props: PortfolioRouteProps) =>
       _listPortfolio(page_num, selectedTab, fundWise);
       setPageNum(page_num);
     }
+  };
+
+  // Function - handle import funds
+  const _handleImportFunds = () => {
+    setOtpModal(true);
+  };
+
+  // Function - handle verify otp
+  const _handleVerifyOtp = (otp: string) => {
+    setOtpModal(false);
+    setSyncModal(true);
+    setTimeout(() => {
+      _handleDismiss();
+    }, 4000);
+  };
+
+  // Function - handle dismiss
+  const _handleDismiss = () => {
+    setSyncModal(false);
+    setSuccessModal(true);
+  };
+
+  // Function - handle view portfolio
+  const _handleViewPortfolio = () => {
+    setSuccessModal(false);
+    setScreenLoader(true);
+    setSelectedTabId(3);
+    _getPortfolio(true);
   };
 
   // API Function - list portfolio
@@ -230,6 +270,110 @@ const Portfolio: React.FC<PortfolioRouteProps> = (props: PortfolioRouteProps) =>
     }
   }
 
+  // INLINE COMPONENT - external fund dashboard
+  const Dashboard = () => {
+    return (
+      <View style={[Styles.padding16, Styles.backgroundColorWhite, Styles.borderRadius16]}>
+        <View style={[Styles.rowSpaceCenter, Styles.marginBottom20]}>
+          <View style={[Styles.alignItemsFlexStart]}>
+            <Text
+              style={[
+                Styles.poppinsRegular,
+                Styles.colorBlack,
+                Styles.fontSize10,
+                Styles.lineHeight12,
+                Styles.marginBottom4,
+              ]}
+            >
+              Invested
+            </Text>
+            <Text
+              style={[
+                Styles.interMedium,
+                Styles.colorTextBlack,
+                Styles.fontSize14,
+                Styles.lineHeight18,
+              ]}
+            >
+              ₹0.00
+            </Text>
+          </View>
+          <View style={[Styles.alignItemsFlexEnd]}>
+            <Text
+              style={[
+                Styles.poppinsRegular,
+                Styles.colorBlack,
+                Styles.fontSize10,
+                Styles.lineHeight12,
+                Styles.marginBottom4,
+              ]}
+            >
+              Current
+            </Text>
+            <Text
+              style={[
+                Styles.interMedium,
+                Styles.colorTextBlack,
+                Styles.fontSize14,
+                Styles.lineHeight18,
+              ]}
+            >
+              ₹0.00
+            </Text>
+          </View>
+        </View>
+        <View style={[Styles.rowSpaceCenter]}>
+          <View style={[Styles.alignItemsFlexStart]}>
+            <Text
+              style={[
+                Styles.poppinsRegular,
+                Styles.colorBlack,
+                Styles.fontSize10,
+                Styles.lineHeight12,
+                Styles.marginBottom4,
+              ]}
+            >
+              Total returns
+            </Text>
+            <Text
+              style={[
+                Styles.interMedium,
+                Styles.colorTextBlack,
+                Styles.fontSize14,
+                Styles.lineHeight18,
+              ]}
+            >
+              ₹0.00
+            </Text>
+          </View>
+          <View style={[Styles.alignItemsFlexEnd]}>
+            <Text
+              style={[
+                Styles.poppinsRegular,
+                Styles.colorBlack,
+                Styles.fontSize10,
+                Styles.lineHeight12,
+                Styles.marginBottom4,
+              ]}
+            >
+              XIRR
+            </Text>
+            <Text
+              style={[
+                Styles.interMedium,
+                Styles.colorSuccessGreen,
+                Styles.fontSize14,
+                Styles.lineHeight18,
+              ]}
+            >
+              0%
+            </Text>
+          </View>
+        </View>
+      </View>
+    );
+  };
+
   return (
     <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorDark]} edges={['top']}>
       <View style={[Styles.backgroundColorWhite, Styles.flexOne]}>
@@ -277,117 +421,135 @@ const Portfolio: React.FC<PortfolioRouteProps> = (props: PortfolioRouteProps) =>
                   <View style={[Styles.marginBottom16]}>
                     <Tabs type={2} data={TABS} selectedId={selectedTabId} onSelect={_handleTabs} />
                   </View>
-                  <View style={[Styles.center]}>
-                    <HomeDashboardCard
-                      type={2}
-                      currentValue={_formatAmount(dashboardData?.current_value)}
-                      oneDayReturn={_formatAmount(dashboardData?.one_day_returns)}
-                      oneDayReturnPercentage={`${dashboardData?.one_day_returns_percentage}%`}
-                      investedAmount={_formatAmount(dashboardData?.invested_amount)}
-                      returnAmount={_formatAmount(dashboardData?.returns_amount)}
-                      returnPercentage={
-                        xirrStatus == true
-                          ? dashboardData?.xirr_text
-                          : dashboardData?.returns_percentage_text
-                      }
-                      xirrStatus={xirrStatus}
-                      onClick={_handleXirr}
-                    />
-                  </View>
+
+                  {isImported == false && selectedTabId == 3 ? (
+                    <View>
+                      <Dashboard />
+                      <View style={[Styles.marginTop16]}>
+                        <PrimaryButton
+                          type={1}
+                          label="Import external funds"
+                          loading={false}
+                          isDisabled={false}
+                          card={false}
+                          onPress={_handleImportFunds}
+                        />
+                      </View>
+                    </View>
+                  ) : (
+                    <View style={[Styles.center]}>
+                      <HomeDashboardCard
+                        type={2}
+                        currentValue={_formatAmount(dashboardData?.current_value)}
+                        oneDayReturn={_formatAmount(dashboardData?.one_day_returns)}
+                        oneDayReturnPercentage={`${dashboardData?.one_day_returns_percentage}%`}
+                        investedAmount={_formatAmount(dashboardData?.invested_amount)}
+                        returnAmount={_formatAmount(dashboardData?.returns_amount)}
+                        returnPercentage={
+                          xirrStatus == true
+                            ? dashboardData?.xirr_text
+                            : dashboardData?.returns_percentage_text
+                        }
+                        xirrStatus={xirrStatus}
+                        onClick={_handleXirr}
+                      />
+                    </View>
+                  )}
                 </ImageBackground>
               </LinearGradient>
             </View>
+            {!(isImported == false && selectedTabId == 3) && (
+              <View style={[Styles.paddingHorizontal16]}>
+                <View style={[Styles.paddingVertical16]}>
+                  <Tabs type={1} data={TAB_DATA} selectedId={selectedTab} onSelect={_handleTab} />
+                </View>
+                {selectedTabId == 1 && (
+                  <View style={[Styles.rowCenter, Styles.alignSelfFlexEnd, Styles.marginBottom20]}>
+                    <Text
+                      style={[
+                        Styles.poppinsRegular,
+                        Styles.colorTextBlack,
+                        Styles.fontSize12,
+                        Styles.lineHeight16,
+                        Styles.marginRight6,
+                      ]}
+                    >
+                      View fund wise
+                    </Text>
 
-            <View style={[Styles.paddingHorizontal16]}>
-              <View style={[Styles.paddingVertical16]}>
-                <Tabs type={1} data={TAB_DATA} selectedId={selectedTab} onSelect={_handleTab} />
-              </View>
-              {selectedTabId == 1 && (
-                <View style={[Styles.rowCenter, Styles.alignSelfFlexEnd, Styles.marginBottom20]}>
-                  <Text
-                    style={[
-                      Styles.poppinsRegular,
-                      Styles.colorTextBlack,
-                      Styles.fontSize12,
-                      Styles.lineHeight16,
-                      Styles.marginRight6,
+                    <TouchableOpacity
+                      activeOpacity={0.8}
+                      hitSlop={{ right: 15, bottom: 15, left: 15, top: 15 }}
+                      onPress={_handleFundWise}
+                    >
+                      <Image
+                        source={fundWise == true ? Images.switch_on : Images.switch_off}
+                        style={[Styles.Width32, Styles.Height16, Styles.resizeModeContain]}
+                      />
+                    </TouchableOpacity>
+                  </View>
+                )}
+
+                {listLoader == true ? (
+                  <View style={[Styles.flexOne]}>
+                    <ScreenLoader type={2} />
+                  </View>
+                ) : (
+                  <FlatList
+                    data={data ?? []}
+                    bounces={false}
+                    overScrollMode="never"
+                    keyboardShouldPersistTaps="always"
+                    showsVerticalScrollIndicator={false}
+                    keyExtractor={(item, index) => `key-${index}`}
+                    contentContainerStyle={[
+                      selectedTabId == 3 ? Styles.marginBottom4 : Styles.marginBottom20,
+                      Styles.center,
                     ]}
-                  >
-                    View fund wise
-                  </Text>
-
-                  <TouchableOpacity
-                    activeOpacity={0.8}
-                    hitSlop={{ right: 15, bottom: 15, left: 15, top: 15 }}
-                    onPress={_handleFundWise}
-                  >
-                    <Image
-                      source={fundWise == true ? Images.switch_on : Images.switch_off}
-                      style={[Styles.Width32, Styles.Height16, Styles.resizeModeContain]}
-                    />
-                  </TouchableOpacity>
-                </View>
-              )}
-
-              {listLoader == true ? (
-                <View style={[Styles.flexOne]}>
-                  <ScreenLoader type={2} />
-                </View>
-              ) : (
-                <FlatList
-                  data={data ?? []}
-                  bounces={false}
-                  overScrollMode="never"
-                  keyboardShouldPersistTaps="always"
-                  showsVerticalScrollIndicator={false}
-                  keyExtractor={(item, index) => `key-${index}`}
-                  contentContainerStyle={[
-                    selectedTabId == 3 ? Styles.marginBottom4 : Styles.marginBottom20,
-                    Styles.center,
-                  ]}
-                  renderItem={({ item, index }) => {
-                    const isLastItem = index === data?.length - 1;
-                    return (
-                      <View style={[!isLastItem && Styles.marginBottom16]}>
-                        <PortfolioCard
-                          data={item}
-                          id={selectedTabId}
-                          fundwise={fundWise}
-                          onPress={() => _handlePortfolioDetail(item)}
-                        />
-                      </View>
-                    );
-                  }}
-                  ListEmptyComponent={() => {
-                    return (
-                      <View style={[Styles.center]}>
-                        <EmptyList title="No data found" />
-                      </View>
-                    );
-                  }}
-                  onEndReached={() => {
-                    if (!screenLoader && !footerLoader && !endReached && pageNum > 1) {
-                      _handlePagination(pageNum + 1);
-                    }
-                  }}
-                  ListFooterComponent={() => {
-                    return (
-                      <>
-                        {footerLoader == true && (
-                          <View style={[Styles.marginBottom24]}>
-                            <ScreenLoader type={2} />
-                          </View>
-                        )}
-                      </>
-                    );
-                  }}
-                />
-              )}
-            </View>
+                    renderItem={({ item, index }) => {
+                      const isLastItem = index === data?.length - 1;
+                      return (
+                        <View style={[!isLastItem && Styles.marginBottom16]}>
+                          <PortfolioCard
+                            data={item}
+                            id={selectedTabId}
+                            fundwise={fundWise}
+                            onPress={() => _handlePortfolioDetail(item)}
+                          />
+                        </View>
+                      );
+                    }}
+                    ListEmptyComponent={() => {
+                      return (
+                        <View style={[Styles.center]}>
+                          <EmptyList title="No data found" />
+                        </View>
+                      );
+                    }}
+                    onEndReached={() => {
+                      if (!screenLoader && !footerLoader && !endReached && pageNum > 1) {
+                        _handlePagination(pageNum + 1);
+                      }
+                    }}
+                    ListFooterComponent={() => {
+                      return (
+                        <>
+                          {footerLoader == true && (
+                            <View style={[Styles.marginBottom24]}>
+                              <ScreenLoader type={2} />
+                            </View>
+                          )}
+                        </>
+                      );
+                    }}
+                  />
+                )}
+              </View>
+            )}
           </ScrollView>
         )}
 
-        {selectedTabId == 3 && (
+        {selectedTabId == 3 && isImported == true && (
           <View style={[Styles.margin16]}>
             <PrimaryButton
               type={2}
@@ -402,6 +564,38 @@ const Portfolio: React.FC<PortfolioRouteProps> = (props: PortfolioRouteProps) =>
           </View>
         )}
       </View>
+      {showOtpModal && (
+        <VerifyOtpModal
+          type={2}
+          show={showOtpModal}
+          title="OTP verification"
+          description={`A 4-digit OTP has been sent to ${PROFILE_DATA?.phone?.phone_number}, Please enter it below to start importing your funds.`}
+          invalidOtp={false}
+          loader={false}
+          onPress={_handleVerifyOtp}
+          onClose={() => setOtpModal(false)}
+        />
+      )}
+      {showSyncModal && (
+        <SyncInvestmentModal
+          show={showSyncModal}
+          onPress={_handleDismiss}
+          onClose={() => setSyncModal(false)}
+        />
+      )}
+      {showSuccessModal && (
+        <SuccessModal
+          show={showSuccessModal}
+          btnType={1}
+          content={'Funds Imported Successfully'}
+          message={
+            'Your external investments are now synced. Our experts will begin analyzing your portfolio to provide personalized insights & recommendations'
+          }
+          label="View portfolio"
+          onClose={() => setSuccessModal(false)}
+          onPress={_handleViewPortfolio}
+        />
+      )}
     </SafeAreaView>
   );
 };

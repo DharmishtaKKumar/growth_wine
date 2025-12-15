@@ -108,25 +108,22 @@ const PortfolioDetail: React.FC<PortfolioDetailRouteProps> = (props: PortfolioDe
   // Function - handle Invest
   const _handleInvest = () => {
     if (investmentType == 2 || investmentType == 3) {
-      let invest_type;
-      let id;
-      const type = 2;
-      let invest_data;
-      if (investmentType == 2) {
-        invest_type = 'mf';
-        id = dashboardData?.mf_id;
-        navigation.navigate('basket-invest', { id: id, type: type, invest_type: invest_type });
-      } else {
-        invest_type = 'basket';
-        id = data?.investment_id;
-        invest_data = { name: dashboardData?.investment_type_name, image: dashboardData?.image };
-        navigation.navigate('basket-invest', {
-          data: invest_data,
-          id: id,
-          type: type,
-          invest_type: invest_type,
-        });
+      const invest_type = investmentType === 2 ? 'mf' : 'basket';
+      const params: any = {
+        id: investmentId,
+        type: 2,
+        min_sip: dashboardData?.min_sip,
+        min_lumpsum: dashboardData?.min_lumpsum,
+        invest_type,
+      };
+
+      if (investmentType == 3) {
+        params.data = {
+          name: dashboardData?.investment_type_name,
+          image: dashboardData?.image,
+        };
       }
+      navigation.navigate('basket-invest', params);
     } else {
       const goal_detail = {
         investment_id: investmentId,
@@ -140,6 +137,8 @@ const PortfolioDetail: React.FC<PortfolioDetailRouteProps> = (props: PortfolioDe
         goal_detail,
         type: 2,
         selected_basket: dashboardData?.selected_basket,
+        min_sip: dashboardData?.min_sip,
+        min_lumpsum: dashboardData?.min_lumpsum,
       });
       console.log('goal invest');
     }

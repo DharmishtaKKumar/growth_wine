@@ -66,7 +66,7 @@ export default function DrawerContent({ navigation }: DrawerContentProps): React
     navigation.closeDrawer();
 
     if (screen === 'portfolio') {
-      navigation.navigate('Tabs', { screen: 'portfolio' });
+      navigation.navigate('Tabs', { screen: 'portfolio', params: { tab: 3 } });
       return;
     }
 

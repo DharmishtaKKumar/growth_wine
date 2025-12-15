@@ -405,7 +405,9 @@ const BasketInvest: React.FC<BasketRouteProps> = (props: BasketRouteProps) => {
       step_sip: stepUpAmount,
       get_first_installment: true,
     };
-    const lumpsum_amount = lumpsumAmount;
+    const lumpsum_amount = {
+      amount: lumpsumAmount,
+    };
     const params = {
       mf_id: id,
       payment_type: payment,

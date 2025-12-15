@@ -54,21 +54,6 @@ const VerifyOtpModal: React.FC<VerifyOTPModalProps> = (props: VerifyOTPModalProp
     }
   }, [second]);
 
-  // useEffect(() => {
-  //   const keyboardWillShowListener = Keyboard.addListener('keyboardDidShow', (e) => {
-  //     setKeyboardOffsetHeight(e.endCoordinates.height);
-  //   });
-
-  //   const keyboardWillHideListener = Keyboard.addListener('keyboardDidHide', () => {
-  //     setKeyboardOffsetHeight(0);
-  //   });
-
-  //   return () => {
-  //     keyboardWillHideListener.remove();
-  //     keyboardWillShowListener.remove();
-  //   };
-  // }, []);
-
   useEffect(() => {
     setInvalidOtp(props.invalidOtp);
     if (props.invalidOtp == true) {
@@ -147,27 +132,27 @@ const VerifyOtpModal: React.FC<VerifyOTPModalProps> = (props: VerifyOTPModalProp
       visible={modalVisible}
       onRequestClose={() => _onClose()}
     >
-      <KeyboardAvoidingView
-        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-        style={[Styles.flexOne, Styles.backgroundColorModal]}
-        keyboardVerticalOffset={-80}
+      <View
+        style={[
+          Styles.flexOne,
+          Styles.alignItemsCenter,
+          Styles.justifyFlexEnd,
+          Styles.backgroundColorModal,
+        ]}
       >
         <View
           style={[
-            Styles.flexOne,
-            Styles.alignItemsCenter,
-            Styles.justifyFlexEnd,
-            Styles.backgroundColorModal,
+            Styles.Width352,
+            Styles.padding16,
+            Styles.borderTopLeftRadius24,
+            Styles.borderTopRightRadius24,
+            Styles.backgroundColorWhite,
           ]}
         >
-          <View
-            style={[
-              Styles.Width352,
-              Styles.padding16,
-              Styles.borderTopLeftRadius24,
-              Styles.borderTopRightRadius24,
-              Styles.backgroundColorWhite,
-            ]}
+          <KeyboardAvoidingView
+            behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+            // style={[Styles.flexOne, Styles.backgroundColorModal]}
+            keyboardVerticalOffset={-80}
           >
             <View style={[Styles.rowSpaceCenter, Styles.marginBottom16]}>
               <Text
@@ -279,9 +264,10 @@ const VerifyOtpModal: React.FC<VerifyOTPModalProps> = (props: VerifyOTPModalProp
               label="Verify OTP"
               onPress={_handleVerifyOtp}
             />
-          </View>
+          </KeyboardAvoidingView>
         </View>
-      </KeyboardAvoidingView>
+      </View>
+      {/* </KeyboardAvoidingView> */}
     </Modal>
   );
 };

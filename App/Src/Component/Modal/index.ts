@@ -35,6 +35,7 @@ import ImageSelector from './image-selector';
 import ImagePreviewModal from './image-preview';
 import StatusModal from './status-modal';
 import EditAllocationModal from './edit-allocation-modal';
+import SyncInvestmentModal from './sync-investment';
 
 export {
   CountryModal,
@@ -66,4 +67,5 @@ export {
   ImagePreviewModal,
   StatusModal,
   EditAllocationModal,
+  SyncInvestmentModal,
 };

@@ -125,6 +125,8 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
           image: selectedBasket?.image,
         },
         type: 1,
+        min_sip: goalData?.min_sip,
+        min_lumpsum: goalData?.min_lumpsum,
       });
     }
     // navigation.navigate('goal-invest', {
