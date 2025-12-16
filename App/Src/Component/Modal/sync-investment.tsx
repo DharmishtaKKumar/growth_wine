@@ -1,4 +1,4 @@
-import { View, Text, Modal, ImageBackground, TouchableOpacity } from 'react-native';
+import { View, Text, Modal, TouchableOpacity } from 'react-native';
 import React from 'react';
 import Images from '../../../Assets/Images';
 import { PrimaryButton } from '../Button';

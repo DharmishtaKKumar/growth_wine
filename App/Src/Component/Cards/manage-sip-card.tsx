@@ -36,8 +36,9 @@ const ManageSipCard: React.FC<ManageSipCardProps> = (props: ManageSipCardProps) 
   const [data, setData] = useState<any>(props.data);
 
   useEffect(() => {
-    setData(props.data);
-  }, [props.data]);
+    setData(props?.data);
+    console.log('item is:::', props?.data);
+  }, [props?.data]);
 
   //Function to handle the cancel sip
   const _handleCancelSip = () => {};
@@ -77,7 +78,7 @@ const ManageSipCard: React.FC<ManageSipCardProps> = (props: ManageSipCardProps) 
                 Styles.colorWhite,
               ]}
             >
-              {props.data}
+              {props?.data}
             </Text>
           </View>
         ) : (
@@ -92,7 +93,7 @@ const ManageSipCard: React.FC<ManageSipCardProps> = (props: ManageSipCardProps) 
                     Styles.colorBlack,
                   ]}
                 >
-                  {props.data}
+                  {props?.data}
                 </Text>
                 <Text
                   style={[
@@ -102,7 +103,7 @@ const ManageSipCard: React.FC<ManageSipCardProps> = (props: ManageSipCardProps) 
                     Styles.colorBlack,
                   ]}
                 >
-                  {_getSuffixesDate(props.data)}{' '}
+                  {_getSuffixesDate(props?.data)}{' '}
                 </Text>
                 <Text
                   style={[
@@ -132,10 +133,10 @@ const ManageSipCard: React.FC<ManageSipCardProps> = (props: ManageSipCardProps) 
                     Styles.fontSize12,
                     Styles.lineHeight16,
                     Styles.poppinsMedium,
-                    props.is_cancelled ? Styles.colorCGred : Styles.colorBlack,
+                    props?.is_cancelled ? Styles.colorCGred : Styles.colorBlack,
                   ]}
                 >
-                  {props.data}
+                  {props?.data}
                 </Text>
               </View>
             )}
@@ -174,13 +175,13 @@ const ManageSipCard: React.FC<ManageSipCardProps> = (props: ManageSipCardProps) 
         >
           <View style={[Styles.row]}>
             <Image
-              source={data.image}
+              source={{ uri: data?.investment_type_icon }}
               style={[
                 Styles.HeightWidth40,
                 Styles.marginRight8,
                 Styles.backgroundColorWhite,
                 Styles.alignSelfCenter,
-                data.image_type == 'round' ? Styles.borderRadius56 : Styles.borderRadius8,
+                data?.image_type == 'round' ? Styles.borderRadius56 : Styles.borderRadius8,
                 Styles.resizeModeContain,
               ]}
             />
@@ -195,7 +196,7 @@ const ManageSipCard: React.FC<ManageSipCardProps> = (props: ManageSipCardProps) 
                 ]}
                 numberOfLines={1}
               >
-                {data.name}
+                {data?.name}
               </Text>
               <Text
                 style={[
@@ -214,7 +215,7 @@ const ManageSipCard: React.FC<ManageSipCardProps> = (props: ManageSipCardProps) 
                     Styles.colorWhite,
                   ]}
                 >
-                  {_formatToRupees(data.amount)}
+                  {_formatToRupees(data?.amount)}
                 </Text>
               </Text>
             </View>
@@ -225,7 +226,7 @@ const ManageSipCard: React.FC<ManageSipCardProps> = (props: ManageSipCardProps) 
       </LinearGradient>
       {props.selected_tab == 1 ? (
         <View style={[Styles.paddingHorizontal8, Styles.paddingBottom8]}>
-          <SipDetail title={'SIP date'} data={data.sip_date} is_date={true} />
+          <SipDetail title={'SIP date'} data={data?.date} is_date={true} />
 
           <View
             style={[
@@ -236,7 +237,7 @@ const ManageSipCard: React.FC<ManageSipCardProps> = (props: ManageSipCardProps) 
             ]}
           />
 
-          <View style={[Styles.spaceBetween, Styles.rowCenter]}>
+          <View style={[Styles.rowSpaceCenter]}>
             <TouchableOpacity activeOpacity={0.7} onPress={() => _handleSipButton(1)}>
               <Text
                 style={[

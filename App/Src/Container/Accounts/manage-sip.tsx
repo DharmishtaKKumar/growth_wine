@@ -6,7 +6,7 @@
  *   Version : v1.1
  */
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { View, Text, FlatList } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -25,6 +25,8 @@ import { useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { ProceedCancelledModal, SuccessModal } from '../../Component/Modal';
 import { Statusbar } from '../../Component/Statusbar';
+import { Service } from '../../../Service';
+import { EmptyList, ScreenLoader } from '../../Component/Others';
 
 const TABS = [
   {
@@ -41,65 +43,65 @@ const TABS = [
   },
 ];
 
-const ACTIVE_SIP = [
-  {
-    id: 1,
-    name: 'Dream house',
-    image: Images.house,
-    image_type: 'semi-rectangle',
-    amount: 12500,
-    sip_date: '22',
-  },
-  {
-    id: 2,
-    name: 'Aditya Birla Sun Life PSU Equity Fund',
-    image: Images.fund_1,
-    image_type: 'semi-rectangle',
-    amount: 4500,
-    sip_date: '12',
-  },
-  {
-    id: 3,
-    name: 'Dream car',
-    image: Images.car,
-    image_type: 'semi-rectangle',
-    amount: 1500,
-    sip_date: '23',
-  },
-  {
-    id: 4,
-    name: 'Dream house',
-    image: Images.house,
-    image_type: 'semi-rectangle',
-    amount: 32500,
-    sip_date: '02',
-  },
-];
+// const ACTIVE_SIP = [
+//   {
+//     id: 1,
+//     name: 'Dream house',
+//     image: Images.house,
+//     image_type: 'semi-rectangle',
+//     amount: 12500,
+//     sip_date: '22',
+//   },
+//   {
+//     id: 2,
+//     name: 'Aditya Birla Sun Life PSU Equity Fund',
+//     image: Images.fund_1,
+//     image_type: 'semi-rectangle',
+//     amount: 4500,
+//     sip_date: '12',
+//   },
+//   {
+//     id: 3,
+//     name: 'Dream car',
+//     image: Images.car,
+//     image_type: 'semi-rectangle',
+//     amount: 1500,
+//     sip_date: '23',
+//   },
+//   {
+//     id: 4,
+//     name: 'Dream house',
+//     image: Images.house,
+//     image_type: 'semi-rectangle',
+//     amount: 32500,
+//     sip_date: '02',
+//   },
+// ];
 
-const EXECUTED_SIPS = [
-  {
-    id: 1,
-    name: 'Big-fat wedding',
-    image: Images.wedding,
-    image_type: 'round',
-    amount: 1250000,
-    sip_date: '14',
-    status: 'Completed',
-  },
-];
+// const EXECUTED_SIPS = [
+//   {
+//     id: 1,
+//     name: 'Big-fat wedding',
+//     image: Images.wedding,
+//     image_type: 'round',
+//     amount: 1250000,
+//     sip_date: '14',
+//     status: 'Completed',
+//   },
+// ];
 
-const CANCELLED_SIP = [
-  {
-    id: 1,
-    name: 'Parag Parikh Flexi Cap Fund Direct Growth',
-    image: Images.fund_1,
-    image_type: 'round',
-    amount: 1250000,
-    created_on: 'Nov 16 2024',
-    sip_date: '08',
-    cancelled_on: 'Jun 16 2025',
-  },
-];
+// const CANCELLED_SIP = [
+//   {
+//     id: 1,
+//     name: 'Parag Parikh Flexi Cap Fund Direct Growth',
+//     image: Images.fund_1,
+//     image_type: 'round',
+//     amount: 1250000,
+//     created_on: 'Nov 16 2024',
+//     sip_date: '08',
+//     cancelled_on: 'Jun 16 2025',
+//   },
+// ];
 
 // define types
 type RootStackParamList = {
@@ -109,7 +111,7 @@ type RootStackParamList = {
 // define navigation type
 type NavigationType = StackNavigationProp<RootStackParamList>;
 
-export default function ManageSIP(): React.JSX.Element {
+const ManageSIP: React.FC = () => {
   // useNavigation variable
   const navigation = useNavigation<NavigationType>();
 
@@ -117,10 +119,34 @@ export default function ManageSIP(): React.JSX.Element {
   const [selectedTabId, setSelectedTabId] = useState<number>(1);
   const [cancelOrNotModalStatus, setCancelOrNotModalStatus] = useState<boolean>(false);
   const [successModalStatus, setSuccessModalStatus] = useState<boolean>(false);
+  const [screenLoader, setScreenLoader] = useState<boolean>(true);
+  const [activeSips, setActiveSips] = useState<any>([]);
+  const [cancelledSips, setCancelledSips] = useState<any>([]);
+  // const [executedList, setExecutedList] = useState<any>([]);
+  const [pageNum, setPageNum] = useState<number>(1);
+  const [footerLoader, setFooterLoader] = useState<boolean>(false);
+  const [endReached, setEndReached] = useState<boolean>(false);
+  const [sipData, setSipData] = useState<any>({});
+
+  useEffect(() => {
+    setScreenLoader(true);
+    setPageNum(1);
+    setEndReached(false);
+    _getActiveSip(1);
+    _getCancelledSip(1);
+  }, []);
 
   // Function - handle tab
   function _handleTabs(id: number) {
     setSelectedTabId(id);
+    setScreenLoader(true);
+    if (id == 1) {
+      _getActiveSip(1);
+    } else if (id == 2) {
+      setScreenLoader(false);
+    } else if (id == 3) {
+      _getCancelledSip(1);
+    }
   }
 
   //Function to handle the sip navigation
@@ -152,113 +178,237 @@ export default function ManageSIP(): React.JSX.Element {
     }
   };
 
+  // handling the pagination
+  const _handlePagination = (page_num: number) => {
+    if (footerLoader == false && endReached == false) {
+      setFooterLoader(true);
+      setPageNum(page_num);
+      if (selectedTabId == 1) {
+        _getActiveSip(page_num);
+      } else {
+        _getCancelledSip(page_num);
+      }
+    }
+  };
+
+  // API Function - get active sip
+  async function _getActiveSip(page_num: number) {
+    const get = false;
+    const api = 'sip/active-list';
+    const token = null;
+    const params = {
+      page_num: page_num,
+      page_size: 10,
+    };
+    try {
+      const response = await Service(get, api, params, token);
+      console.log(api, '==>', JSON.stringify(response), JSON.stringify(params));
+      if (response.status_code == 200) {
+        const list_data = response?.data?.data;
+        setSipData(response?.data);
+        if (list_data?.total_sips == 0) {
+          setEndReached(true);
+          setActiveSips([]);
+        } else {
+          if (page_num == 1) {
+            setActiveSips([...list_data.sips]);
+          } else if (page_num > list_data.total_page) {
+            setEndReached(true);
+          } else {
+            setActiveSips((prev: any) => [...prev, ...list_data.sips]);
+          }
+        }
+      } else if (response.status_code == 400) {
+        setEndReached(true);
+        if (page_num == 1) {
+          setActiveSips([]);
+        }
+      } else {
+        setEndReached(true);
+      }
+      setScreenLoader(false);
+    } catch (err) {
+      console.log('Something went wrong while fetching data.', err);
+      setScreenLoader(false);
+    }
+  }
+  // API Function - get cancelled sip
+  async function _getCancelledSip(page_num: number) {
+    const get = false;
+    const api = 'sip/cancelled-list';
+    const token = null;
+    const params = {
+      page_num: page_num,
+      page_size: 10,
+    };
+    try {
+      const response = await Service(get, api, params, token);
+      console.log(api, '==>', JSON.stringify(response), JSON.stringify(params));
+      if (response.status_code == 200) {
+        const list_data = response?.data?.data;
+        setSipData(response?.data);
+        if (list_data?.total_sips == 0) {
+          setEndReached(true);
+          setCancelledSips([]);
+        } else {
+          if (page_num == 1) {
+            setCancelledSips([...list_data.sips]);
+          } else if (page_num > list_data.total_page) {
+            setEndReached(true);
+          } else {
+            setCancelledSips((prev: any) => [...prev, ...list_data.sips]);
+          }
+        }
+      } else if (response.status_code == 400) {
+        setEndReached(true);
+        if (page_num == 1) {
+          setCancelledSips([]);
+        }
+      } else {
+        setEndReached(true);
+      }
+      setScreenLoader(false);
+    } catch (err) {
+      console.log('Something went wrong while fetching data.', err);
+      setScreenLoader(false);
+    }
+  }
+
   return (
     <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]} edges={['top']}>
       <Statusbar type={1} />
-      <ScrollView
-        keyboardShouldPersistTaps={'always'}
-        bounces={false}
-        style={[Styles.backgroundColorWhite, Styles.flexOne]}
-        showsVerticalScrollIndicator={false}
-        overScrollMode="never"
-      >
-        <View style={[Styles.paddingHorizontal16]}>
-          <CustomNavBar type={1} navigationEnabled={true} />
+      <View style={[Styles.paddingHorizontal16, Styles.paddingTop12]}>
+        <CustomNavBar type={1} navigationEnabled={true} paddingBottom={true} />
 
-          <Text
-            style={[
-              Styles.fontSize16,
-              Styles.lineHeight20,
-              Styles.poppinsSemiBold,
-              Styles.colorBlack,
-            ]}
-          >
-            Manage SIP’s
-          </Text>
+        <Text
+          style={[
+            Styles.fontSize16,
+            Styles.lineHeight20,
+            Styles.poppinsSemiBold,
+            Styles.colorTextBlack,
+            Styles.marginTop12,
+          ]}
+        >
+          Manage SIP’s
+        </Text>
+      </View>
 
-          <LinearGradient
-            colors={['#0F0F0F', '#251641', '#572FA4']}
-            start={{ x: 0.5, y: 0 }}
-            end={{ x: 0.5, y: 1 }}
-            style={[Styles.flexOne, Styles.borderRadius16, Styles.marginTop16]}
-          >
-            <ImageBackground
-              source={Images.screen_background}
-              style={[Styles.flexOne, Styles.borderRadius16, { overflow: 'hidden' }]}
+      {screenLoader == true ? (
+        <View style={[Styles.flexOne, Styles.center]}>
+          <ScreenLoader type={2} />
+        </View>
+      ) : (
+        <ScrollView
+          keyboardShouldPersistTaps={'always'}
+          bounces={false}
+          style={[Styles.backgroundColorWhite, Styles.flexOne]}
+          showsVerticalScrollIndicator={false}
+          overScrollMode="never"
+        >
+          <View style={[Styles.paddingHorizontal16]}>
+            <LinearGradient
+              colors={['#0F0F0F', '#251641', '#572FA4']}
+              start={{ x: 0.5, y: 0 }}
+              end={{ x: 0.5, y: 1 }}
+              style={[Styles.flexOne, Styles.borderRadius16, Styles.marginTop16]}
             >
-              {/* navigation bar */}
-              <View
-                style={[
-                  Styles.rowCenter,
-                  Styles.paddingVertical20,
-                  Styles.paddingHorizontal16,
-                  Styles.spaceBetween,
-                ]}
+              <ImageBackground
+                source={Images.screen_background}
+                style={[Styles.flexOne, Styles.borderRadius16, { overflow: 'hidden' }]}
               >
-                <Text
+                {/* navigation bar */}
+                <View
                   style={[
-                    Styles.fontSize14,
-                    Styles.lineHeight24,
-                    Styles.colorWhite,
-                    Styles.poppinsRegular,
+                    Styles.rowCenter,
+                    Styles.paddingVertical20,
+                    Styles.paddingHorizontal16,
+                    Styles.spaceBetween,
                   ]}
                 >
-                  Monthly SIP
-                </Text>
-                <Text
-                  style={[
-                    Styles.fontSize16,
-                    Styles.lineHeight24,
-                    Styles.colorWhite,
-                    Styles.interSemiBold,
-                  ]}
-                >
-                  ₹
+                  <Text
+                    style={[
+                      Styles.fontSize14,
+                      Styles.lineHeight24,
+                      Styles.colorWhite,
+                      Styles.poppinsRegular,
+                    ]}
+                  >
+                    Monthly SIP
+                  </Text>
                   <Text
                     style={[
                       Styles.fontSize16,
                       Styles.lineHeight24,
                       Styles.colorWhite,
-                      Styles.poppinsSemiBold,
+                      Styles.interSemiBold,
                     ]}
                   >
-                    {_formatToRupees(20000)}
+                    ₹
+                    <Text
+                      style={[
+                        Styles.fontSize16,
+                        Styles.lineHeight24,
+                        Styles.colorWhite,
+                        Styles.poppinsSemiBold,
+                      ]}
+                    >
+                      {_formatToRupees(sipData?.sip_amount)}
+                    </Text>
                   </Text>
-                </Text>
-              </View>
-            </ImageBackground>
-          </LinearGradient>
-        </View>
-        <View style={[Styles.paddingTop16]}>
-          <Tabs type={3} data={TABS} selectedId={selectedTabId} onSelect={_handleTabs} />
-        </View>
-
-        <View>
-          <FlatList
-            data={
-              selectedTabId == 1 ? ACTIVE_SIP : selectedTabId == 2 ? EXECUTED_SIPS : CANCELLED_SIP
-            }
-            bounces={false}
-            overScrollMode="never"
-            keyboardShouldPersistTaps="always"
-            showsVerticalScrollIndicator={false}
-            keyExtractor={(index) => `key-${index}`}
-            contentContainerStyle={[Styles.marginVertical16, Styles.center]}
-            renderItem={({ item }) => {
-              //   const isLastItem = index === PORTFOLIO_DATA.length - 1;
-              return (
-                <View style={[Styles.marginBottom16]}>
-                  <ManageSipCard
-                    data={item}
-                    selected_tab={selectedTabId}
-                    onPress={(type) => _handleSipNavigation(type)}
-                  />
                 </View>
-              );
-            }}
-          />
-        </View>
-      </ScrollView>
+              </ImageBackground>
+            </LinearGradient>
+          </View>
+          <View style={[Styles.paddingTop16]}>
+            <Tabs type={3} data={TABS} selectedId={selectedTabId} onSelect={_handleTabs} />
+          </View>
+
+          <View>
+            <FlatList
+              data={selectedTabId == 1 ? activeSips : cancelledSips}
+              bounces={false}
+              overScrollMode="never"
+              keyboardShouldPersistTaps="always"
+              showsVerticalScrollIndicator={false}
+              keyExtractor={(index) => `key-${index}`}
+              contentContainerStyle={[Styles.marginVertical16, Styles.alignItemsCenter]}
+              renderItem={({ item }) => {
+                //   const isLastItem = index === PORTFOLIO_DATA.length - 1;
+                return (
+                  <View style={[Styles.marginBottom16]}>
+                    <ManageSipCard
+                      data={item}
+                      selected_tab={selectedTabId}
+                      onPress={(type) => _handleSipNavigation(type)}
+                    />
+                  </View>
+                );
+              }}
+              ListEmptyComponent={() => {
+                return (
+                  <View style={[Styles.center]}>
+                    <EmptyList title="No data found" />
+                  </View>
+                );
+              }}
+              onEndReached={() => {
+                _handlePagination(pageNum + 1);
+              }}
+              ListFooterComponent={() => {
+                return (
+                  <>
+                    {footerLoader == true && (
+                      <View style={[]}>
+                        <ScreenLoader type={2} />
+                      </View>
+                    )}
+                  </>
+                );
+              }}
+            />
+          </View>
+        </ScrollView>
+      )}
 
       {/* cancel or not sip modal */}
       {cancelOrNotModalStatus && (
@@ -290,6 +440,6 @@ export default function ManageSIP(): React.JSX.Element {
       )}
     </SafeAreaView>
   );
-}
+};
 
 export default ManageSIP;

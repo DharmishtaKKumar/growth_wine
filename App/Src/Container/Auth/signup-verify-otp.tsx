@@ -211,7 +211,7 @@ const SignUpVerifyOtp: React.FC<SignUpRouteProps> = (props: SignUpRouteProps) =>
         >
           <AuthBanner
             title={otpType == 'SIGNUP' ? 'OTP verification' : 'Phone verification'}
-            subTitle={`Enter 4-digit OTP sent to +91 ${phoneNumber}`}
+            subTitle={`Enter 4-digit OTP sent to ${countryCode} ${phoneNumber}`}
             backButton={true}
             onBack={_handleBack}
           />

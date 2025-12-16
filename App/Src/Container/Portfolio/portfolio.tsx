@@ -179,7 +179,7 @@ const Portfolio: React.FC<PortfolioRouteProps> = (props: PortfolioRouteProps) =>
   };
 
   // Function - handle verify otp
-  const _handleVerifyOtp = (otp: string) => {
+  const _handleVerifyOtp = () => {
     setOtpModal(false);
     setSyncModal(true);
     setTimeout(() => {
