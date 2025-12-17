@@ -160,6 +160,11 @@ const ManageSIP: React.FC = () => {
     }
   };
 
+  // Function - handle sip detail
+  const _handleSipDetail = () => {
+    navigation.navigate('manage-sip-detail')
+  }
+
   //Function to cancel or not modal handle
   const _handleCancelOrNot = (type: number) => {
     if (type == 1) {
@@ -380,6 +385,7 @@ const ManageSIP: React.FC = () => {
                       data={item}
                       selected_tab={selectedTabId}
                       onPress={(type) => _handleSipNavigation(type)}
+                      onClickDetail={_handleSipDetail}
                     />
                   </View>
                 );

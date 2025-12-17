@@ -301,7 +301,10 @@ const AddNomineeDetails: React.FC = () => {
               index: i,
               guardianPhone: 'Phone number is required',
             };
-          } else if (!mob_regex.test(local_nominees[i].guardian_contact_detail.phone_number)) {
+          } else if (
+            SIGNUP_PROGRESS_DATA.kyc_data.is_nri == false &&
+            !mob_regex.test(local_nominees[i].guardian_contact_detail.phone_number)
+          ) {
             nominee_errors = {
               index: i,
               guardianPhone: 'Invalid phone number',
@@ -360,7 +363,8 @@ const AddNomineeDetails: React.FC = () => {
             };
           } else if (
             local_nominees[i].contact_detail.phone_number != null &&
-            !local_nominees[i].contact_detail.phone_number.match(mob_regex)
+            !local_nominees[i].contact_detail.phone_number.match(mob_regex) &&
+            SIGNUP_PROGRESS_DATA.kyc_data.is_nri == false
           ) {
             nominee_errors = {
               index: i,

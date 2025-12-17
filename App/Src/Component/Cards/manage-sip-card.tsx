@@ -17,6 +17,8 @@ import { _formatToRupees, _getSuffixesDate } from '../../../Helper/converter';
 type ManageSipCardProps = {
   data: any;
   onPress: () => void;
+  onClickDetail: () => void;
+  selected_tab: number;
 };
 
 // Define drawer item props object type
@@ -50,6 +52,13 @@ const ManageSipCard: React.FC<ManageSipCardProps> = (props: ManageSipCardProps) 
   const _handleSipButton = (type: number) => {
     props.onPress(type);
   };
+
+  // Function - handle sip detail
+  const _handleSipDetail = () => {
+    if (props?.selected_tab == 1) {
+      props?.onClickDetail()
+    }
+  }
 
   // INLINE- COMPONENT drawer
   const SipDetail = (props: SipDetailProps) => {
@@ -170,8 +179,9 @@ const ManageSipCard: React.FC<ManageSipCardProps> = (props: ManageSipCardProps) 
       >
         <TouchableOpacity
           style={[Styles.rowSpaceCenter]}
-          activeOpacity={0.9}
+          activeOpacity={props?.selected_tab == 1 ? 0.9 : 1}
           hitSlop={{ right: 10, left: 10, top: 10, bottom: 10 }}
+          onPress={_handleSipDetail}
         >
           <View style={[Styles.row]}>
             <Image
@@ -220,8 +230,11 @@ const ManageSipCard: React.FC<ManageSipCardProps> = (props: ManageSipCardProps) 
               </Text>
             </View>
           </View>
-
-          <Icon name="right-arrow" size={scaleWidth(20)} color={COLORS.WHITE} />
+          {
+            props?.selected_tab == 1 &&
+            <Icon name="right-arrow" size={scaleWidth(20)} color={COLORS.WHITE} />
+          }
+          
         </TouchableOpacity>
       </LinearGradient>
       {props.selected_tab == 1 ? (

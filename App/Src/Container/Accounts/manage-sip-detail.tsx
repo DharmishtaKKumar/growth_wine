@@ -16,6 +16,7 @@ import { ScrollView } from 'react-native';
 import { CustomNavBar } from '../../Component/Header';
 import { _formatToRupees } from '../../../Helper/converter';
 import { OrderInfoCard } from '../../Component/Cards';
+import { Statusbar } from '../../Component/Statusbar';
 
 const SIP_DETAILS = [
   {
@@ -28,9 +29,14 @@ const SIP_DETAILS = [
   },
 ];
 
-export default function ManageSipDetail(): React.JSX.Element {
+const ManageSipDetail: React.FC = () => {
   return (
     <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]} edges={['top']}>
+      <Statusbar type={1} />
+      <View style={[Styles.paddingHorizontal16, Styles.paddingTop16]}>
+        <CustomNavBar type={1} navigationEnabled={true} title={'SIP Details'} />
+      </View>
+      
       <ScrollView
         keyboardShouldPersistTaps={'always'}
         bounces={false}
@@ -38,8 +44,8 @@ export default function ManageSipDetail(): React.JSX.Element {
         showsVerticalScrollIndicator={false}
         overScrollMode="never"
       >
-        <View style={[Styles.paddingHorizontal16, Styles.paddingBottom16]}>
-          <CustomNavBar type={1} navigationEnabled={true} title={'SIP Details'} />
+        <View style={[Styles.paddingHorizontal16]}>
+          
 
           {SIP_DETAILS.map((item) => {
             return (

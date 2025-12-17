@@ -104,6 +104,9 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
 
   // useSelector variable
   const GENERAL_DATA = useSelector((state: any) => state.Reducer.GENERAL_DATA);
+  const SIGNUP_PROGRESS_DATA = useSelector((state: any) =>
+    state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null,
+  );
 
   // useState variables
   const [nomineeData, setNomineeData] = useState<any>([]);
@@ -254,7 +257,8 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
         };
       } else if (
         local_nominees[i].guardian_contact_detail.phone_number != null &&
-        !local_nominees[i].guardian_contact_detail.phone_number.match(mob_regex)
+        !local_nominees[i].guardian_contact_detail.phone_number.match(mob_regex) &&
+        SIGNUP_PROGRESS_DATA.kyc_data.is_nri == false
       ) {
         nominee_errors = {
           index: i,
@@ -371,7 +375,8 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
         };
       } else if (
         local_nominees[i].contact_detail.phone_number != null &&
-        !local_nominees[i].contact_detail.phone_number.match(mob_regex)
+        !local_nominees[i].contact_detail.phone_number.match(mob_regex) &&
+        SIGNUP_PROGRESS_DATA.kyc_data.is_nri == false
       ) {
         nominee_errors = {
           index: i,
