@@ -51,9 +51,11 @@ const LinkBankManual: React.FC = () => {
   const [accountType, setAccountType] = useState<number | null>(null);
   const [accountTypeError, setAccountTypeError] = useState<string>('');
   const [apiLoading, setApiLoading] = useState<boolean>(false);
-  const [bankProof, setBankProof] = useState<string>('');
+  const [bankProofUrl, setBankProofUrl] = useState<string>('');
+  const [bankProofUrlError, setBankProofUrlError] = useState<string>('');
   const [bankProofId, setBankProofId] = useState<number | null>(null);
   const [selectedBankProof, setSelectedBankProof] = useState<string>('');
+  const [bankProofIdError, setBankProofIdError] = useState<string>('');
   const [bankProofModal, setBankProofModal] = useState<boolean>(false);
 
   useEffect(() => {
@@ -82,6 +84,14 @@ const LinkBankManual: React.FC = () => {
   useEffect(() => {
     setNameError('');
   }, [name]);
+
+  useEffect(() => {
+    setBankProofIdError('');
+  }, [bankProofId]);
+
+  useEffect(() => {
+    setBankProofUrlError('');
+  }, [bankProofUrl]);
 
   // Function - focus
   const _onFocusAnimation = (val: string) => {
@@ -120,7 +130,7 @@ const LinkBankManual: React.FC = () => {
   // handle file select
   function _handleFileSelect(data: any) {
     console.log('file selector', data);
-    setBankProof(data);
+    setBankProofUrl(data);
   }
 
   const _handleSelectItem = (item: any) => {
@@ -151,6 +161,12 @@ const LinkBankManual: React.FC = () => {
       return false;
     } else if (!/^[A-Za-z\s]+$/.test(name.trim())) {
       setNameError('Invalid holder name.');
+      return false;
+    } else if (bankProofId == null || selectedBankProof.length == 0) {
+      setBankProofIdError('Please select bank proof.');
+      return false;
+    } else if (bankProofUrl.length == 0 || bankProofUrl == null) {
+      setBankProofUrlError('Please upload your bank proof.');
       return false;
     }
     return true;
@@ -323,7 +339,7 @@ const LinkBankManual: React.FC = () => {
                   loader={false}
                   isDisabled={false}
                   data={selectedBankProof}
-                  error={''}
+                  error={bankProofIdError}
                   onPress={_handleDropDown}
                 />
               </View>
@@ -331,11 +347,11 @@ const LinkBankManual: React.FC = () => {
                 <FileSelector
                   type={2}
                   docType={'image'}
-                  label={'Upload your'}
-                  fileName={bankProof}
-                  error={''}
+                  label={'photo'}
+                  fileName={bankProofUrl}
+                  error={bankProofUrlError}
                   mandatory={true}
-                  onRemoveDoc={() => setBankProof('')}
+                  onRemoveDoc={() => setBankProofUrl('')}
                   onToastError={_handleErrorToast}
                   onSelect={_handleFileSelect}
                 />

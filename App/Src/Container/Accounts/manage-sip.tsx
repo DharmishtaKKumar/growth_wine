@@ -162,8 +162,8 @@ const ManageSIP: React.FC = () => {
 
   // Function - handle sip detail
   const _handleSipDetail = () => {
-    navigation.navigate('manage-sip-detail')
-  }
+    navigation.navigate('manage-sip-detail');
+  };
 
   //Function to cancel or not modal handle
   const _handleCancelOrNot = (type: number) => {

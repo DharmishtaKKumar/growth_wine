@@ -36,7 +36,7 @@ const ManageSipDetail: React.FC = () => {
       <View style={[Styles.paddingHorizontal16, Styles.paddingTop16]}>
         <CustomNavBar type={1} navigationEnabled={true} title={'SIP Details'} />
       </View>
-      
+
       <ScrollView
         keyboardShouldPersistTaps={'always'}
         bounces={false}
@@ -45,8 +45,6 @@ const ManageSipDetail: React.FC = () => {
         overScrollMode="never"
       >
         <View style={[Styles.paddingHorizontal16]}>
-          
-
           {SIP_DETAILS.map((item) => {
             return (
               <View key={item.id}>
@@ -58,6 +56,6 @@ const ManageSipDetail: React.FC = () => {
       </ScrollView>
     </SafeAreaView>
   );
-}
+};
 
 export default ManageSipDetail;

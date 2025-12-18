@@ -287,10 +287,18 @@ const BasketInvest: React.FC<BasketRouteProps> = (props: BasketRouteProps) => {
         setSipAmountError('Please enter the SIP amount');
         sipAmountRef.current?.focus();
         return false;
+      } else if (sipAmount < minSip) {
+        setSipAmountError(`Minimum SIP amount should be ₹${minSip}`);
+        sipAmountRef.current?.focus();
+        return false;
       }
     } else {
       if (lumpsumAmount == 0 || lumpsumAmount == null) {
         setLumpsumAmountError('Please enter the Lumpsum amount');
+        lumpsumAmountRef.current?.focus();
+        return false;
+      } else if (lumpsumAmount < minLumpsum) {
+        setLumpsumAmountError(`Minimum lumpsum amount should be ₹${minLumpsum}`);
         lumpsumAmountRef.current?.focus();
         return false;
       }

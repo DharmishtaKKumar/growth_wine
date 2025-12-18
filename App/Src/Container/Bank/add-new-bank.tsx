@@ -62,7 +62,9 @@ const AddNewBank: React.FC = () => {
   const [accountNumberError, setAccountNumberError] = useState<string>('');
   const [name, setName] = useState<string>('');
   const [nameError, setNameError] = useState<string>('');
-  const [accountType, setAccountType] = useState<number>(1);
+  const [accountType, setAccountType] = useState<number | null>(
+    GENERAL_DATA?.general_data?.bank_account_types[0]?.id,
+  );
   const [ifscCode, setIfscCode] = useState<string>('');
   const [ifscCodeError, setIfscCodeError] = useState<string>('');
   const [setAsPrimary, setSetAsPrimary] = useState<boolean>(false);
@@ -71,8 +73,10 @@ const AddNewBank: React.FC = () => {
   const [showSuccessModal, setShowSuccessModal] = useState<boolean>(false);
   const [apiLoading, setApiLoading] = useState<boolean>(false);
   const [bankId, setBankId] = useState<any>('');
-  const [bankProof, setBankProof] = useState<string>('');
+  const [bankProofUrl, setBankProofUrl] = useState<string>('');
+  const [bankProofUrlError, setBankProofUrlError] = useState<string>('');
   const [bankProofId, setBankProofId] = useState<number | null>(null);
+  const [bankProofIdError, setBankProofIdError] = useState<string>('');
   const [selectedBankProof, setSelectedBankProof] = useState<string>('');
   const [bankProofModal, setBankProofModal] = useState<boolean>(false);
 
@@ -81,6 +85,10 @@ const AddNewBank: React.FC = () => {
     setAccountNumberError('');
   }, [accountNumber]);
 
+  // useEffect(() => {
+  //   setAccountTypeError('');
+  // }, [accountType]);
+
   useEffect(() => {
     setNameError('');
   }, [name]);
@@ -88,6 +96,14 @@ const AddNewBank: React.FC = () => {
   useEffect(() => {
     setIfscCodeError('');
   }, [ifscCode]);
+
+  useEffect(() => {
+    setBankProofIdError('');
+  }, [bankProofId]);
+
+  useEffect(() => {
+    setBankProofUrlError('');
+  }, [bankProofUrl]);
 
   // Function - focus
   const _onFocusAnimation = (val: string) => {
@@ -128,8 +144,9 @@ const AddNewBank: React.FC = () => {
   const _handleVerify = () => {
     const valid = _validation();
     Keyboard.dismiss();
-    setApiLoading(true);
+
     if (valid === true) {
+      setApiLoading(true);
       // setShowPennyDrop(true);
       // setTimeout(() => {
       //   setShowPennyDrop(false);
@@ -148,7 +165,7 @@ const AddNewBank: React.FC = () => {
   // handle file select
   function _handleFileSelect(data: any) {
     console.log('file selector', data);
-    setBankProof(data);
+    setBankProofUrl(data);
   }
 
   // Function - validation
@@ -156,11 +173,26 @@ const AddNewBank: React.FC = () => {
     if (accountNumber == null || accountNumber.length == 0) {
       setAccountNumberError('Please enter your account number.');
       return false;
+    } else if (/[^0-9]/.test(accountNumber) || accountNumber.length <= 3) {
+      setAccountNumberError('Invalid account number.');
+      return false;
     } else if (name == null || name.length == 0) {
       setNameError('Please enter name.');
       return false;
+    } else if (!/^[A-Za-z\s]+$/.test(name.trim())) {
+      setNameError('Invalid holder name.');
+      return false;
     } else if (ifscCode == null || ifscCode.length == 0) {
       setIfscCodeError('Please enter IFSC code.');
+      return false;
+    } else if (!/^[A-Za-z0-9]+$/.test(ifscCode)) {
+      setIfscCodeError('Invalid ifsc code.');
+      return false;
+    } else if (bankProofId == null || selectedBankProof.length == 0) {
+      setBankProofIdError('Please select bank proof.');
+      return false;
+    } else if (bankProofUrl.length == 0 || bankProofUrl == null) {
+      setBankProofUrlError('Please upload your bank proof.');
       return false;
     }
     return true;
@@ -311,7 +343,7 @@ const AddNewBank: React.FC = () => {
                 loader={false}
                 isDisabled={false}
                 data={selectedBankProof}
-                error={''}
+                error={bankProofIdError}
                 onPress={_handleDropDown}
               />
             </View>
@@ -320,11 +352,11 @@ const AddNewBank: React.FC = () => {
               <FileSelector
                 type={2}
                 docType={'image'}
-                label={'Upload your'}
-                fileName={bankProof}
-                error={''}
+                label={'photo'}
+                fileName={bankProofUrl}
+                error={bankProofUrlError}
                 mandatory={true}
-                onRemoveDoc={() => setBankProof('')}
+                onRemoveDoc={() => setBankProofUrl('')}
                 onToastError={_handleErrorToast}
                 onSelect={_handleFileSelect}
               />

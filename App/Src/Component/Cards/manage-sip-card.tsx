@@ -56,9 +56,9 @@ const ManageSipCard: React.FC<ManageSipCardProps> = (props: ManageSipCardProps) 
   // Function - handle sip detail
   const _handleSipDetail = () => {
     if (props?.selected_tab == 1) {
-      props?.onClickDetail()
+      props?.onClickDetail();
     }
-  }
+  };
 
   // INLINE- COMPONENT drawer
   const SipDetail = (props: SipDetailProps) => {
@@ -230,11 +230,9 @@ const ManageSipCard: React.FC<ManageSipCardProps> = (props: ManageSipCardProps) 
               </Text>
             </View>
           </View>
-          {
-            props?.selected_tab == 1 &&
+          {props?.selected_tab == 1 && (
             <Icon name="right-arrow" size={scaleWidth(20)} color={COLORS.WHITE} />
-          }
-          
+          )}
         </TouchableOpacity>
       </LinearGradient>
       {props.selected_tab == 1 ? (

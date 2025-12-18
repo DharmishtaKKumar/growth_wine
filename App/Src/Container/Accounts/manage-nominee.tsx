@@ -102,15 +102,15 @@ const ManageNominee: React.FC = () => {
   };
 
   // Function - handle opt out
-  const _handleOptOut = () => {
-    // pop-up confirmation modal if there is nominee in the list
-    if (!optOut && nomineeList?.length > 0) {
-      setOptOut(true);
-      setDeleteModal(true);
-    } else {
-      Toast.show({ type: 'failure', text1: 'Please add a nominee to opt in' });
-    }
-  };
+  // const _handleOptOut = () => {
+  //   // pop-up confirmation modal if there is nominee in the list
+  //   if (!optOut && nomineeList?.length > 0) {
+  //     setOptOut(true);
+  //     setDeleteModal(true);
+  //   } else {
+  //     Toast.show({ type: 'failure', text1: 'Please add a nominee to opt in' });
+  //   }
+  // };
 
   // Function - handle add new nominee
   const _handleAddNominee = () => {
@@ -195,26 +195,26 @@ const ManageNominee: React.FC = () => {
   }
 
   // API Function - delete nominee
-  async function _deleteNominee() {
-    const get = false;
-    const api = 'profile/delete-nominee';
-    const token = null;
-    const params = {
-      nominee_id: selectedNomineeId,
-    };
-    try {
-      const response = await Service(get, api, params, token);
-      // console.log('_deleteNominee_____!!!', {api}, {params}, response );
-      if (response.status_code == 200) {
-        setDeleteModal(false);
-        setSuccessModal(true);
-      } else {
-        Toast.show({ type: 'failure', text1: response?.message });
-      }
-    } catch (err) {
-      console.log('Something went wrong', err);
-    }
-  }
+  // async function _deleteNominee() {
+  //   const get = false;
+  //   const api = 'profile/delete-nominee';
+  //   const token = null;
+  //   const params = {
+  //     nominee_id: selectedNomineeId,
+  //   };
+  //   try {
+  //     const response = await Service(get, api, params, token);
+  //     // console.log('_deleteNominee_____!!!', {api}, {params}, response );
+  //     if (response.status_code == 200) {
+  //       setDeleteModal(false);
+  //       setSuccessModal(true);
+  //     } else {
+  //       Toast.show({ type: 'failure', text1: response?.message });
+  //     }
+  //   } catch (err) {
+  //     console.log('Something went wrong', err);
+  //   }
+  // }
 
   // API Function - update nominee
   async function _updateNominee(list?: any[]) {

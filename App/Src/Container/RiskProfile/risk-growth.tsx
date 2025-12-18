@@ -11,7 +11,7 @@ import { Statusbar } from '../../Component/Statusbar';
 import { RecommendedBasket } from '../../Component/Modal';
 import Images from '../../../Assets/Images';
 import { AuthContext } from '../../../Navigator/router';
-import { RouteProp, StackActions, useNavigation } from '@react-navigation/native';
+import { CommonActions, RouteProp, useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
 import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
@@ -122,12 +122,17 @@ const RiskGrowth: React.FC<RiskGrowthProps> = (props: RiskGrowthProps) => {
       signIn();
     } else {
       navigation.dispatch(
-        StackActions.replace('DrawerScreen', {
-          screen: 'Tabs',
-          params: {
-            screen: 'basket-detail',
-            params: { basketId },
-          },
+        CommonActions.reset({
+          index: 1,
+          routes: [
+            {
+              name: 'DrawerScreen',
+            },
+            {
+              name: 'basket-detail',
+              params: { basketId },
+            },
+          ],
         }),
       );
     }

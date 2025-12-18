@@ -150,7 +150,7 @@ const FileSelector: React.FC<FileSelectorProps> = (props) => {
   };
 
   const _uploadFile = async (file: any) => {
-    const api = 'file/upload';
+    const api = 'general/upload';
     const isGet = false;
     const params = {
       type: file.type,
@@ -223,48 +223,52 @@ const FileSelector: React.FC<FileSelectorProps> = (props) => {
               Styles.borderStyleDashed,
               Styles.borderColorLavender,
               Styles.alignItemsCenter,
+              fileLoading == true && Styles.Height90,
             ]}
           >
             <View>
-              {fileLoading ? (
-                <ScreenLoader type={1} />
+              {fileLoading == true ? (
+                <View style={[]}>
+                  <ScreenLoader type={2} />
+                </View>
               ) : (
-                <View
-                  style={[
-                    Styles.Height24,
-                    Styles.Width24,
-                    Styles.backgroundColorMagnoliaLight,
-                    Styles.center,
-                    Styles.borderRadius16,
-                    Styles.marginBottom8,
-                  ]}
-                >
-                  <Icon name="upload" size={scaleWidth(16)} color={COLORS.LAVENDER} />
+                <View style={[Styles.alignItemsCenter]}>
+                  <View
+                    style={[
+                      Styles.Height24,
+                      Styles.Width24,
+                      Styles.backgroundColorMagnoliaLight,
+                      Styles.center,
+                      Styles.borderRadius16,
+                      Styles.marginBottom8,
+                    ]}
+                  >
+                    <Icon name="upload" size={scaleWidth(16)} color={COLORS.LAVENDER} />
+                  </View>
+                  <Text
+                    style={[
+                      Styles.colorPrimary,
+                      Styles.poppinsSemiBold,
+                      Styles.fontSize14,
+                      Styles.lineHeight16,
+                      Styles.marginBottom8,
+                    ]}
+                  >
+                    Click to upload
+                  </Text>
+                  <Text
+                    style={[
+                      Styles.colorGraniteGray,
+                      Styles.poppinsRegular,
+                      Styles.fontSize10,
+                      Styles.lineHeight14,
+                    ]}
+                  >
+                    PNG, JPG or PDF (max. 5MB)
+                  </Text>
                 </View>
               )}
             </View>
-
-            <Text
-              style={[
-                Styles.colorPrimary,
-                Styles.poppinsSemiBold,
-                Styles.fontSize14,
-                Styles.lineHeight16,
-                Styles.marginBottom8,
-              ]}
-            >
-              Click to upload
-            </Text>
-            <Text
-              style={[
-                Styles.colorGraniteGray,
-                Styles.poppinsRegular,
-                Styles.fontSize10,
-                Styles.lineHeight14,
-              ]}
-            >
-              PNG, JPG or PDF (max. 5MB)
-            </Text>
           </TouchableOpacity>
         ) : (
           // uploaded file View
@@ -278,9 +282,9 @@ const FileSelector: React.FC<FileSelectorProps> = (props) => {
             ]}
           >
             <View style={[Styles.rowSpaceCenter]}>
-              <View style={[Styles.rowCenter]}>
+              <View style={[Styles.rowCenter, Styles.flexOne]}>
                 <Image source={Images.pdf} style={[Styles.HeightWidth40, Styles.marginRight12]} />
-                <View>
+                <View style={[Styles.flexOne]}>
                   <Text
                     style={[
                       Styles.poppinsMedium,
@@ -291,7 +295,6 @@ const FileSelector: React.FC<FileSelectorProps> = (props) => {
                   >
                     {fileName}
                   </Text>
-                  {/* ✅ Display file size instead of 100% */}
                   <Text
                     style={[
                       Styles.poppinsRegular,
