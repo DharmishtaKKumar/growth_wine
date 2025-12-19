@@ -292,6 +292,7 @@ const FileSelector: React.FC<FileSelectorProps> = (props) => {
                       Styles.lineHeight16,
                       Styles.colorBlack,
                     ]}
+                    numberOfLines={2}
                   >
                     {fileName}
                   </Text>

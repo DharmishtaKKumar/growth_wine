@@ -209,6 +209,8 @@ const AddNewBank: React.FC = () => {
       account_holder_name: name,
       account_type: accountType,
       ifsc: ifscCode,
+      bank_proof_type: bankProofId,
+      bank_proof_url: bankProofUrl,
       primary: setAsPrimary,
     };
     try {

@@ -26,7 +26,7 @@ import { useSelector } from 'react-redux';
 import Toast from 'react-native-toast-message';
 import { launchCamera, launchImageLibrary } from 'react-native-image-picker';
 import { ImageSelector } from '../../Component/Modal';
-import { Service } from '../../../Service';
+import { AwsService, Service } from '../../../Service';
 import { ScreenLoader } from '../../Component/Others';
 
 // Define the parameter types for each screen in the stack
@@ -44,16 +44,14 @@ const Profile: React.FC = () => {
 
   // useState variables
   const [profileData, setProfileData] = useState<any>({});
-  // const [previewImage, setPreviewImage] = useState<string>();
-  // const [showImagePreview, setShowImagePreview] = useState<boolean>(false);
-  // const [fileName, setFileName] = useState<string>('');
+  const [fileName, setFileName] = useState<string>('');
   const [fileLoading, setFileLoading] = useState<boolean>(false);
-  // const [error, setError] = useState<string>('');
   const [selectorModalVisible, setSelectorModalVisible] = useState<boolean>(false);
 
   useEffect(() => {
     console.log('PROFILE_DATA:::', JSON.stringify(PROFILE_DATA));
     setProfileData(PROFILE_DATA);
+    setFileName(PROFILE_DATA?.profile_image);
   }, [PROFILE_DATA]);
 
   const _goBack = () => navigation.goBack();
@@ -71,7 +69,7 @@ const Profile: React.FC = () => {
   // handle image modal close
   function _handleCloseImageSelector() {
     setSelectorModalVisible(false);
-    // setFileName('');
+    setFileName('');
   }
 
   // handle image select action (camera or gallery)
@@ -86,64 +84,62 @@ const Profile: React.FC = () => {
 
   // handle camera capture
   async function _handleCamera() {
-    const options = {
+    const option = {
       saveToPhotos: true,
       mediaType: 'photo',
       includeBase64: false,
     };
-
     try {
-      const document = await launchCamera(options);
-      if (!document || document.didCancel || !document.assets?.length) return;
-
-      const asset = document.assets[0];
-      if (asset.fileSize && asset.fileSize > 5000000) {
-        Toast.show({ type: 'failure', text1: 'Image should not be greater than 5MB' });
-        return;
-      }
-
+      const document = await launchCamera(option);
       const file = {
-        name: asset.fileName ?? 'photo.jpg',
-        uri: asset.uri ?? '',
-        type: asset.type ?? 'image/jpeg',
+        name: document != undefined && document.assets[0].fileName,
+        uri: document.assets[0].uri,
+        type: document.assets[0].type,
       };
-
-      setFileLoading(true);
-      await _uploadProfileImage(file);
+      if (document.assets[0].fileSize > 5000000) {
+        Toast.show({ type: 'failure', text1: 'Image should not be greater than 5mb' });
+      } else {
+        setFileLoading(true);
+        // setPreviewChatImage(file.uri);
+        _uploadFile(file);
+      }
     } catch (error) {
-      console.log('Camera error:', error);
-      Toast.show({ type: 'failure', text1: 'Failed to open camera' });
+      console.log('error filePicker || catch ||', error);
+      // Toast.show({ type: 'failure', text1: error });
     }
   }
 
   // handle file selection (gallery)
   async function _handleFileSelection() {
     const options = {
+      saveToPhotos: true,
       mediaType: 'photo',
       includeBase64: false,
     };
 
+    // image upload
     try {
-      const document = await launchImageLibrary(options);
-      if (!document || document.didCancel || !document.assets?.length) return;
-
-      const asset = document.assets[0];
-      if (asset.fileSize && asset.fileSize > 5000000) {
-        Toast.show({ type: 'failure', text1: 'Image should not be greater than 5MB' });
-        return;
-      }
-
-      const file = {
-        name: asset.fileName ?? 'photo.jpg',
-        uri: asset.uri ?? '',
-        type: asset.type ?? 'image/jpeg',
-      };
-
-      setFileLoading(true);
-      await _uploadProfileImage(file);
+      setTimeout(
+        async () => {
+          const document = await launchImageLibrary(options);
+          const file = {
+            name: document != undefined && document.assets[0].fileName,
+            uri: document.assets[0].uri,
+            type: document.assets[0].type,
+          };
+          if (document.assets[0].fileSize > 5000000) {
+            Toast.show({ type: 'failure', text1: 'Image should not be greater than 5mb' });
+          } else {
+            setFileLoading(true);
+            // setPreviewChatImage(file.uri);
+            _uploadFile(file);
+          }
+        },
+        // Platform.OS == 'android' ? 0 : 1000,
+      );
     } catch (error) {
-      console.log('File picker error:', error);
-      Toast.show({ type: 'failure', text1: 'Failed to select image' });
+      // console.log('error filePicker || catch ||', error);
+      Toast.show({ type: 'failure', text1: error });
     }
   }
 
@@ -257,14 +253,13 @@ const Profile: React.FC = () => {
     }
   }
   // API Function - upload image
-  const _uploadProfileImage = async () => {
+  const _uploadProfileImage = async (image_url: any) => {
     setFileLoading(true);
-    const dummyImageUrl = 'https://growthvine-dev.s3.amazonaws.com/sample-profile.jpg';
     const api = 'profile/update-image';
     const isGet = false;
     const token = null;
     const params = {
-      image_url: dummyImageUrl,
+      image_url: image_url,
     };
 
     try {
@@ -279,6 +274,47 @@ const Profile: React.FC = () => {
       setFileLoading(false);
     } catch (error) {
       console.log('Upload error |', error);
+      setFileLoading(false);
+    }
+  };
+
+  const _uploadFile = async (file: any) => {
+    const api = 'general/upload';
+    const isGet = false;
+    const params = {
+      type: 'image/jpeg',
+      file: file.name,
+      is_public: false,
+    };
+    try {
+      const response = await Service(isGet, api, params);
+      // console.log('aws response ::', response);
+      if (response.status_code == 200) {
+        const aws_fields = response.data.upload_info.fields;
+        const aws_url = response.data.upload_info.url;
+        try {
+          const awsResponse = await AwsService(aws_fields, file, aws_url);
+          if (awsResponse.status == 'ok') {
+            setFileName(file.name);
+            setFileLoading(false);
+            _uploadProfileImage(response.data.view_info);
+          } else {
+            Toast.show({ type: 'failure', text1: awsResponse.message });
+            setFileName('');
+            setFileLoading(false);
+          }
+        } catch (error) {
+          Toast.show({ type: 'failure', text1: error });
+          setFileName('');
+          setFileLoading(false);
+        }
+      } else {
+        Toast.show({ type: 'failure', text1: error });
+        setFileLoading(false);
+        setFileName('');
+      }
+    } catch (error) {
+      console.log(api + ' error |', error);
       setFileLoading(false);
     }
   };
@@ -367,7 +403,7 @@ const Profile: React.FC = () => {
                     <ScreenLoader type={2} />
                   ) : (
                     <Image
-                      source={PROFILE_DATA?.profile_image}
+                      source={{ uri: fileName }}
                       style={[Styles.borderRadius48, Styles.HeightWidth56]}
                     />
                   )}
@@ -461,10 +497,7 @@ const Profile: React.FC = () => {
           />
         </View>
       </ScrollView>
-      {/* image preview modal */}
-      {/* {showImagePreview && (
-        <ImagePreviewModal show={showImagePreview} image={previewImage} onClose={_handleOnClose} />
-      )} */}
+
       {/* image selector modal */}
       {selectorModalVisible && (
         <ImageSelector

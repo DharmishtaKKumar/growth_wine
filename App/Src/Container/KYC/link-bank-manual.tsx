@@ -65,6 +65,7 @@ const LinkBankManual: React.FC = () => {
       setIfscCode(SIGNUP_PROGRESS_DATA?.kyc_data?.bank_details?.ifsc);
       setName(SIGNUP_PROGRESS_DATA?.kyc_data?.bank_details?.account_holder_name);
       setAccountType(SIGNUP_PROGRESS_DATA?.kyc_data?.bank_details?.account_type_id);
+      setBankProofUrl(SIGNUP_PROGRESS_DATA?.kyc_data?.bank_proof_url);
     }
   }, [SIGNUP_PROGRESS_DATA]);
 
@@ -182,6 +183,8 @@ const LinkBankManual: React.FC = () => {
       account_number: accountNumber,
       ifsc: ifscCode,
       account_holder_name: name,
+      bank_proof_type: bankProofId,
+      bank_proof_url: bankProofUrl,
     };
     try {
       const response = await Service(get, api, params, token);

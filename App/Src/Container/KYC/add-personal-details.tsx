@@ -233,6 +233,10 @@ const AddPersonalDetails: React.FC = () => {
   }, [occupation]);
 
   useEffect(() => {
+    setSelectedIncomeSourceError('');
+  }, [selectedIncomeSourceId]);
+
+  useEffect(() => {
     setAnnualIncomeError('');
   }, [annualIncome]);
 
@@ -340,10 +344,10 @@ const AddPersonalDetails: React.FC = () => {
     } else if (politicallyExposed == null) {
       setPoliticallyExposedError('Please confirm whether you are a politically exposed person.');
       return false;
-    } else if (occupation?.length == 0) {
+    } else if (occupationId == null) {
       setOccupationError('Please select your occupation');
       return false;
-    } else if (selectedIncomeSource?.length == 0) {
+    } else if (selectedIncomeSourceId == null) {
       setSelectedIncomeSourceError('Please select your income source');
       return false;
     } else if (annualIncome == null) {

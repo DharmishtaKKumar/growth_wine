@@ -72,6 +72,7 @@ const BankDetail: React.FC<BankRouteProps> = (props: BankRouteProps) => {
   const [screenLoader, setScreenLoader] = useState<boolean>(true);
   const [deleteBank] = useState<boolean>(props?.route?.params?.delete);
   const [mandateList, setMandateList] = useState<any>([]);
+  const [selectedMandateId, setSelectedMandateId] = useState<number | null>(null);
 
   useEffect(() => {
     if (props.route.params?.id) {
@@ -95,10 +96,11 @@ const BankDetail: React.FC<BankRouteProps> = (props: BankRouteProps) => {
   };
 
   // Function - handle delete
-  const _handleDelete = (type: number) => {
+  const _handleDelete = (type: number, mandateId?: number) => {
     if (type == 1) {
       setShowDeleteBank(true);
     } else if (type == 2) {
+      setSelectedMandateId(mandateId ?? null);
       setShowDeleteMandate(true);
     }
   };
@@ -149,7 +151,9 @@ const BankDetail: React.FC<BankRouteProps> = (props: BankRouteProps) => {
     setShowPauseSuccessModal(false);
     setShowLimitSuccess(false);
     setShowMandateCreateSuccess(false);
-    navigation.replace('manage-bank');
+    // navigation.replace('manage-bank');
+    setScreenLoader(true);
+    _getBankDetails();
   };
 
   // Function - handle cancel
@@ -163,6 +167,7 @@ const BankDetail: React.FC<BankRouteProps> = (props: BankRouteProps) => {
       setShowPrimarySuccess(false);
     } else if (type == 4) {
       setShowDeleteMandate(false);
+      setSelectedMandateId(null);
     } else if (type == 5) {
       setDeleteMandateSuccessModal(false);
     } else if (type == 6) {
@@ -189,9 +194,12 @@ const BankDetail: React.FC<BankRouteProps> = (props: BankRouteProps) => {
   };
 
   // Function - delete mandate
-  const _deleteMandate = () => {
-    setShowDeleteMandate(false);
-    setDeleteMandateSuccessModal(true);
+  const _handleDeleteMandate = () => {
+    // setShowDeleteMandate(false);
+    // setDeleteMandateSuccessModal(true);
+    if (selectedMandateId) {
+      _deleteMandate(selectedMandateId);
+    }
   };
 
   // Function - pause auto pay
@@ -201,6 +209,29 @@ const BankDetail: React.FC<BankRouteProps> = (props: BankRouteProps) => {
     setShowPauseAutoPay(false);
     setShowPauseSuccessModal(true);
   };
+
+  // API Function - delete mandate
+  async function _deleteMandate(id: number) {
+    const get = false;
+    const api = 'mandate/cancel-mandate';
+    const token = null;
+    const params = {
+      mandate_id: id,
+    };
+    const response = await Service(get, api, params, token);
+    console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
+    try {
+      if (response?.status_code == 200) {
+        setShowDeleteMandate(false);
+        setDeleteMandateSuccessModal(true);
+        // navigation.replace('manage-bank');
+      } else {
+        Toast.show({ type: 'failure', text1: response?.message });
+      }
+    } catch (err) {
+      console.log('Something went wrong', err);
+    }
+  }
 
   // API Function - set as primary
   async function _setAsPrimary() {
@@ -662,7 +693,7 @@ const BankDetail: React.FC<BankRouteProps> = (props: BankRouteProps) => {
                       <View style={[Styles.marginBottom16]}>
                         <ActiveMandateCard
                           data={item}
-                          onDelete={() => _handleDelete(2)}
+                          onDelete={() => _handleDelete(2, item?.id)}
                           onPauseAutopay={_handlePauseAutoPay}
                           increaseLimit={_handleIncreaseLimit}
                         />
@@ -721,7 +752,7 @@ const BankDetail: React.FC<BankRouteProps> = (props: BankRouteProps) => {
           cancelLabel="Cancel"
           label="Proceed"
           onCancel={() => _handleCancel(4)}
-          onProceed={_deleteMandate}
+          onProceed={_handleDeleteMandate}
         />
       )}
 

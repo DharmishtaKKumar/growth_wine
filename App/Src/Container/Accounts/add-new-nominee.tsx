@@ -660,7 +660,7 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
 
     try {
       const response = await Service(get, api, params, token);
-      // console.log('_upload-nominee__ADDING____!!!', formatted_nominee.length,  {api}, JSON.stringify(params), response );
+      console.log(api, '==>', JSON.stringify(response), JSON.stringify(params));
       if (response.status_code == 200) {
         Keyboard.dismiss();
         setShowOtpModal(true);
@@ -688,7 +688,7 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
     };
     try {
       const response = await Service(get, api, params, token);
-      // console.log('_confirmUpdateNominee___ADDING____!!!', {api}, JSON.stringify(params), response );
+      console.log(api, '==>', JSON.stringify(response), JSON.stringify(params));
       if (response.status_code == 200) {
         if (nomineeStatus == 1) {
           setSuccessModal(true);

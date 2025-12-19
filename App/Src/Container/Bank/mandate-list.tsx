@@ -1,7 +1,7 @@
 /*
- *   File : bank-detail.tsx
+ *   File : mandate-list.tsx
  *   Author URI : https://evoqins.com
- *   Description : bank detail screen
+ *   Description : mandate list screen
  *   Integrations :nil
  *   Version : v1.1
  */
