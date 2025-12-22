@@ -188,12 +188,11 @@ const CustomGoal: React.FC<CustomGoalRouteProps> = (props: CustomGoalRouteProps)
         const meta_data = response?.data?.admin_configured?.meta_data;
         const user_configured = response?.data?.user_configured;
 
-        setMetaData(response?.data?.admin_configured?.meta_data);
-
         if (response?.data?.is_configured == true) {
-          setInflation(user_configured?.inflation_rate);
-          setAmount(user_configured?.corpus_amount_without_inflation);
-          setYear(user_configured?.tenure);
+          setInflation(user_configured?.meta_data?.inflation_rate);
+          setAmount(user_configured?.meta_data?.expected_corpus?.default);
+          setYear(user_configured?.meta_data?.tenure?.default);
+          setMetaData(response?.data?.user_configured?.meta_data);
           // if (user_configured.lumpsum > 0) {
           //     setActiveLumpsum(true);
           // }
@@ -209,6 +208,7 @@ const CustomGoal: React.FC<CustomGoalRouteProps> = (props: CustomGoalRouteProps)
           setAmount(meta_data?.expected_corpus?.min);
           setYear(meta_data?.tenure?.default);
           setLumpsum(0);
+          setMetaData(response?.data?.admin_configured?.meta_data);
         }
         setScreenLoader(false);
       }

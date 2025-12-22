@@ -29,7 +29,7 @@ import Images from '../../../Assets/Images';
 import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
 import { PrimaryButton } from '../../Component/Button';
-import { CalculateInvestmentModal } from '../../Component/Modal';
+import { CalculateInvestmentModal, DeleteModal } from '../../Component/Modal';
 import { _formatToRupees } from '../../../Helper/converter';
 import { Service } from '../../../Service';
 import { ScreenLoader } from '../../Component/Others';
@@ -67,6 +67,7 @@ const PortfolioDetail: React.FC<PortfolioDetailRouteProps> = (props: PortfolioDe
   const [sipDate, setSipDate] = useState<string>('');
   const [date, setDate] = useState<string>('');
   const [suffix, setSuffix] = useState<string>('');
+  const [redeemModal, setRedeemModal] = useState<boolean>(false);
   const [investmentType, setInvestmentType] = useState<number>(
     props?.route?.params?.investment_type_id,
   );
@@ -101,8 +102,13 @@ const PortfolioDetail: React.FC<PortfolioDetailRouteProps> = (props: PortfolioDe
   };
 
   // Function - handle redeem
-  const _handleRedeem = () => {
-    navigation.navigate('redeem', { data: dashboardData });
+  const _handleRedeem = (type: number) => {
+    if (type == 1) {
+      setRedeemModal(false);
+      navigation.navigate('redeem', { data: dashboardData });
+    } else {
+      setRedeemModal(true);
+    }
   };
 
   // Function - handle Invest
@@ -854,7 +860,7 @@ const PortfolioDetail: React.FC<PortfolioDetailRouteProps> = (props: PortfolioDe
                 isDisabled={false}
                 card={false}
                 label="Redeem"
-                onPress={_handleRedeem}
+                onPress={() => _handleRedeem(fundWise == true ? 2 : 1)}
               />
             </View>
             <View style={[Styles.flexOne, Styles.marginLeft4]}>
@@ -869,6 +875,19 @@ const PortfolioDetail: React.FC<PortfolioDetailRouteProps> = (props: PortfolioDe
             </View>
           </View>
         </>
+      )}
+
+      {redeemModal && (
+        <DeleteModal
+          show={redeemModal}
+          type={1}
+          image={Images.caution_2}
+          message="This fund is linked to your goals and baskets. Redeeming it could affect your progress and allocations. Proceed only if you’re sure."
+          cancelLabel="Cancel"
+          label="Continue"
+          onCancel={() => setRedeemModal(false)}
+          onProceed={() => _handleRedeem(1)}
+        />
       )}
 
       {calculateModalStatus && (

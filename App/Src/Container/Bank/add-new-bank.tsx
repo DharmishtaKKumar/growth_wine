@@ -179,7 +179,7 @@ const AddNewBank: React.FC = () => {
     } else if (name == null || name.length == 0) {
       setNameError('Please enter name.');
       return false;
-    } else if (!/^[A-Za-z\s]+$/.test(name.trim())) {
+    } else if (!/^[A-Za-z\s]+$/.test(name.trim()) || name.length < 3) {
       setNameError('Invalid holder name.');
       return false;
     } else if (ifscCode == null || ifscCode.length == 0) {

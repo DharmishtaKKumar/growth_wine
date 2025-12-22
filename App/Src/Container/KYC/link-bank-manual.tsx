@@ -160,7 +160,7 @@ const LinkBankManual: React.FC = () => {
     } else if (name == null || name.trim().length === 0) {
       setNameError('Please provide account holder name.');
       return false;
-    } else if (!/^[A-Za-z\s]+$/.test(name.trim())) {
+    } else if (!/^[A-Za-z\s]+$/.test(name.trim()) || name.length < 3) {
       setNameError('Invalid holder name.');
       return false;
     } else if (bankProofId == null || selectedBankProof.length == 0) {

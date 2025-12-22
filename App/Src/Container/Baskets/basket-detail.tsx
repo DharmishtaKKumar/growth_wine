@@ -132,7 +132,7 @@ const BasketDetail: React.FC<BasketDetailRouteProps> = (props: BasketDetailRoute
       invest_type: 'basket',
       id: basketId,
       type: 1,
-      data: { name: data.name, image: data?.image },
+      data: { name: data?.name, image: data?.image },
       min_sip: data?.meta_data?.min_sip,
       min_lumpsum: data?.meta_data?.min_lumpsum,
     });

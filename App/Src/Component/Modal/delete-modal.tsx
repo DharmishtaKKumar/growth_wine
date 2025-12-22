@@ -15,6 +15,7 @@ import { Styles } from '../../../Theme';
 type DeleteProps = {
   show: boolean;
   // errorToast: any;
+  type: number;
   image: any;
   message: string;
   cancelLabel: string;
@@ -57,6 +58,7 @@ const DeleteModal: React.FC<DeleteProps> = (props: DeleteProps) => {
             Styles.borderTopLeftRadius24,
             Styles.borderTopRightRadius24,
             Styles.backgroundColorWhite,
+            props?.type == 1 && Styles.paddingTop4,
           ]}
         >
           <ImageBackground
@@ -66,6 +68,9 @@ const DeleteModal: React.FC<DeleteProps> = (props: DeleteProps) => {
               Styles.borderTopLeftRadius24,
               Styles.borderTopRightRadius24,
               Styles.overFlow,
+              props?.type == 1 && Styles.Width340,
+              props?.type == 1 && Styles.Height172,
+              Styles.alignSelfCenter,
             ]}
           >
             <TouchableOpacity
@@ -77,13 +82,29 @@ const DeleteModal: React.FC<DeleteProps> = (props: DeleteProps) => {
               <View style={[Styles.HeightWidth20]} />
             </TouchableOpacity>
           </ImageBackground>
-          <View style={[Styles.margin16, Styles.Width276, Styles.alignSelfCenter]}>
+          <View style={[Styles.margin16, Styles.alignItemsCenter]}>
+            {props?.type == 1 && (
+              <Text
+                style={[
+                  Styles.poppinsSemiBold,
+                  Styles.fontSize14,
+                  Styles.lineHeight20,
+                  Styles.colorTextBlack,
+                  Styles.textAlignCenter,
+                  Styles.Width286,
+                  Styles.marginBottom4,
+                ]}
+              >
+                Redeeming now could impact your goals & baskets
+              </Text>
+            )}
             <Text
               style={[
                 Styles.poppinsRegular,
-                Styles.fontSize14,
-                Styles.lineHeight20,
-                Styles.colorLightBlack,
+                props?.type == 1 ? Styles.fontSize12 : Styles.fontSize14,
+                props?.type == 1 ? Styles.lineHeight18 : Styles.lineHeight20,
+                props?.type == 1 ? Styles.colorTextGrey : Styles.colorLightBlack,
+                props?.type == 1 ? Styles.Width320 : Styles.Width276,
                 Styles.textAlignCenter,
               ]}
             >
