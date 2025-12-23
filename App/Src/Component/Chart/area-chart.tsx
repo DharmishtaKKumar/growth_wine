@@ -33,8 +33,9 @@ const AreaChart: React.FC<AreaChartProps> = (props) => {
   const [yLabel, setYLabel] = useState<string[]>([]);
   const [minY, setMinY] = useState<number>();
   const [maxY, setMaxY] = useState<number>();
+  const [minYAxis, setYaxisMin] = useState(0);
 
-  const screenWidth = scaleWidth(328);
+  const screenWidth = scaleWidth(318);
   const chartPadding = scaleWidth(32);
   const chartWidth = screenWidth - chartPadding;
 
@@ -77,18 +78,20 @@ const AreaChart: React.FC<AreaChartProps> = (props) => {
     }
 
     let yValues: number[] = [];
-    if (props?.yAxisValues && Array.isArray(props?.yAxisValues) && props?.yAxisValues.length > 0) {
-      yValues = props?.yAxisValues;
-    } else if (props?.chartData?.dataset || props?.chartData?.values) {
-      yValues = props?.chartData?.dataset || props?.chartData?.values || [];
+    if (props?.yAxisValues?.length) {
+      yValues = props.yAxisValues;
+    } else if (props?.chartData?.values) {
+      yValues = props.chartData.values;
     }
+
+    if (!yValues.length) return;
 
     if (yValues.length > 0) {
       const minValue = Math.min(...yValues) - 0.1;
       const maxValue = Math.max(...yValues);
       setMinY(minValue);
       setMaxY(maxValue);
-
+      setYaxisMin(Math.min(...yValues) - 4);
       console.log('max value::: => ', maxValue, 'min value::: => ', minValue);
       const step = (maxValue - minValue) / 4;
       const axisValues = Array.from(
@@ -128,8 +131,9 @@ const AreaChart: React.FC<AreaChartProps> = (props) => {
             style={[
               {
                 width: '100%',
-                paddingHorizontal: scaleWidth(0),
+                paddingHorizontal: 0,
                 overflow: 'hidden',
+                height: scaleWidth(194),
               },
             ]}
           >
@@ -142,14 +146,17 @@ const AreaChart: React.FC<AreaChartProps> = (props) => {
               endFillColor="#fff"
               startOpacity={0.3}
               endOpacity={0}
-              width={scaleWidth(328)}
+              width={scaleWidth(320)}
               height={scaleWidth(180)}
               dataPointsColor={COLORS.PRIMARY}
               spacing={spacing}
-              initialSpacing={scaleWidth(4)}
-              adjustToWidth
+              initialSpacing={0}
+              adjustToWidth={false}
               endSpacing={0}
               noOfSections={4}
+              noOfVerticalLines={0}
+              yAxisOffset={minYAxis}
+              yAxisTextNumberOfLines={3}
               yAxisMinValue={minY}
               yAxisMaxValue={maxY}
               yAxisLabelTexts={yLabel}
@@ -165,24 +172,56 @@ const AreaChart: React.FC<AreaChartProps> = (props) => {
               yAxisColor="transparent"
               showDataPointLabelOnFocus
               hideDataPoints1
-              onDataPointClick={(item: any, index: any) => {
-                console.log('Clicked:', item, index);
-              }}
               pointerConfig={{
+                marginLeft: -scaleWidth(6),
                 pointerStripHeight: scaleWidth(180),
                 pointerStripColor: '#7C3AED',
-                pointerStripWidth: 1,
-                pointerColor: '#7C3AED',
+                pointerStripWidth: scaleWidth(1),
                 radius: scaleWidth(4),
-                pointer1Color: COLORS.PRIMARY,
+                activatePointersOnLongPress: false,
+                // autoAdjustPointerLabelPosition: true,
+                pointerColor: '#7C3AED',
+                // pointer1Color: COLORS.PRIMARY,
                 pointerLabelWidth: scaleWidth(100),
                 pointerLabelHeight: scaleWidth(100),
-                activatePointersOnLongPress: false,
                 showPointerStrip: true,
-                showPointer: true,
                 showPointerInitially: true,
                 persistPointer: true,
                 initialPointerIndex: 2,
+                pointerComponent: () => {
+                  const innerColor = COLORS.WHITE;
+                  return (
+                    <View
+                      style={[
+                        {
+                          backgroundColor: COLORS.PRIMARY,
+                          height: scaleWidth(12),
+                          width: scaleWidth(12),
+                          borderRadius: scaleWidth(10),
+                          shadowColor: '#000',
+                          shadowOffset: { width: 0, height: 1 },
+                          shadowOpacity: 0.2,
+                          shadowRadius: 2,
+                          elevation: 3,
+                          transform: [{ translateX: scaleWidth(-1) }],
+                        },
+                        Styles.center,
+                        Styles.alignSelfCenter,
+                      ]}
+                    >
+                      <View
+                        style={[
+                          {
+                            height: 8,
+                            width: 8,
+                            backgroundColor: innerColor,
+                            borderRadius: 6,
+                          },
+                        ]}
+                      />
+                    </View>
+                  );
+                },
                 pointerLabelComponent: (items: any) => {
                   const [item1] = items;
                   const maxValue = Math.max(...chartData.map((p) => p.value));
