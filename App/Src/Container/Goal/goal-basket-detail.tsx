@@ -99,7 +99,7 @@ const GoalBasketDetail: React.FC<GoalBasketDetailProps> = (props: GoalBasketDeta
                 Styles.Width12,
                 Styles.borderRadius2,
                 Styles.marginRight6,
-                { backgroundColor: content.color },
+                { backgroundColor: content?.color },
               ]}
             />
             <Text
@@ -111,7 +111,7 @@ const GoalBasketDetail: React.FC<GoalBasketDetailProps> = (props: GoalBasketDeta
                 Styles.marginRight2,
               ]}
             >
-              {content.label}
+              {content?.label}
             </Text>
             <Text
               style={[
@@ -121,7 +121,7 @@ const GoalBasketDetail: React.FC<GoalBasketDetailProps> = (props: GoalBasketDeta
                 Styles.colorBlack,
               ]}
             >
-              ({content.value}%)
+              ({content?.value}%)
             </Text>
           </View>
           <Icon
@@ -146,7 +146,7 @@ const GoalBasketDetail: React.FC<GoalBasketDetailProps> = (props: GoalBasketDeta
         ]}
       >
         <FlatList
-          data={content.funds}
+          data={content?.funds}
           bounces={false}
           overScrollMode={'never'}
           keyboardShouldPersistTaps="always"

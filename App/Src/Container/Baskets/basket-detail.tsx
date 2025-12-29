@@ -172,11 +172,12 @@ const BasketDetail: React.FC<BasketDetailRouteProps> = (props: BasketDetailRoute
         }
         setBasketComposition(response?.data?.basket_composition);
         setFilterData(response?.data?.graph_filters);
-        if (response?.data?.is_configured == true) {
-          setData(response?.data?.user_configured);
-        } else {
-          setData(response?.data?.admin_configured);
-        }
+        // if (response?.data?.is_configured == true) {
+        //   setData(response?.data?.user_configured);
+        // } else {
+        //   setData(response?.data?.admin_configured);
+        // }
+        setData(response?.data?.admin_configured);
       } else {
         console.log('error:::==>', response?.message);
       }

@@ -824,7 +824,7 @@ const BasketInvest: React.FC<BasketRouteProps> = (props: BasketRouteProps) => {
                     secureTextEntry={false}
                     maxLength={15}
                     error={lumpsumError}
-                    minSip={`Min SIP ₹${minLumpsum}`}
+                    minSip={`Min lumpsum ₹${minLumpsum}`}
                     onFocus={() => _onFocusAnimation('phone')}
                     onBlur={() => _onBlurAnimation()}
                     onSubmitEditing={() => lumpsumAmountRef.current?.focus()}
