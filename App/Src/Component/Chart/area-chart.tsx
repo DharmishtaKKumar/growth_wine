@@ -96,7 +96,7 @@ const AreaChart: React.FC<AreaChartProps> = (props) => {
       const step = (maxValue - minValue) / 4;
       const axisValues = Array.from(
         { length: 5 },
-        (_, i) => `₹${(minValue + i * step).toFixed(1)}`,
+        (_, i) => `₹${(minValue + i * step).toFixed(2)}`,
       );
       console.log('final values:::=>', JSON.stringify(axisValues));
       setYLabel(axisValues);
@@ -159,6 +159,7 @@ const AreaChart: React.FC<AreaChartProps> = (props) => {
               yAxisTextNumberOfLines={3}
               yAxisMinValue={minY}
               yAxisMaxValue={maxY}
+              yAxisLabelWidth={scaleWidth(38)}
               yAxisLabelTexts={yLabel}
               yAxisTextStyle={[
                 Styles.poppinsRegular,

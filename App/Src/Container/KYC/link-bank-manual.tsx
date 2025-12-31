@@ -66,6 +66,8 @@ const LinkBankManual: React.FC = () => {
       setName(SIGNUP_PROGRESS_DATA?.kyc_data?.bank_details?.account_holder_name);
       setAccountType(SIGNUP_PROGRESS_DATA?.kyc_data?.bank_details?.account_type_id);
       setBankProofUrl(SIGNUP_PROGRESS_DATA?.kyc_data?.bank_proof_url);
+      setBankProofId(SIGNUP_PROGRESS_DATA?.kyc_data?.bank_details?.bank_proof_id);
+      setSelectedBankProof(SIGNUP_PROGRESS_DATA?.kyc_data?.bank_details?.bank_proof);
     }
   }, [SIGNUP_PROGRESS_DATA]);
 
@@ -324,7 +326,7 @@ const LinkBankManual: React.FC = () => {
                   keyboardType="default"
                   secureTextEntry={false}
                   returnKeyType="done"
-                  autoCapitalize="none"
+                  autoCapitalize="words"
                   autoFocus={false}
                   onChangeText={(val) => setName(val)}
                   onBlur={() => _onBlurAnimation()}
