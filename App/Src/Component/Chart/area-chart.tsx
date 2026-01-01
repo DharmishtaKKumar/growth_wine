@@ -87,11 +87,11 @@ const AreaChart: React.FC<AreaChartProps> = (props) => {
     if (!yValues.length) return;
 
     if (yValues.length > 0) {
-      const minValue = Math.min(...yValues) - 0.1;
+      const minValue = Math.min(...yValues);
       const maxValue = Math.max(...yValues);
       setMinY(minValue);
       setMaxY(maxValue);
-      setYaxisMin(Math.min(...yValues) - 4);
+      setYaxisMin(Math.min(...yValues));
       console.log('max value::: => ', maxValue, 'min value::: => ', minValue);
       const step = (maxValue - minValue) / 4;
       const axisValues = Array.from(
@@ -204,7 +204,10 @@ const AreaChart: React.FC<AreaChartProps> = (props) => {
                           shadowOpacity: 0.2,
                           shadowRadius: 2,
                           elevation: 3,
-                          transform: [{ translateX: scaleWidth(-1) }],
+                          transform: [
+                            { translateX: scaleWidth(-2) },
+                            { translateY: -scaleWidth(3) }, // 👈 moves pointer UP
+                          ],
                         },
                         Styles.center,
                         Styles.alignSelfCenter,
@@ -225,13 +228,17 @@ const AreaChart: React.FC<AreaChartProps> = (props) => {
                 },
                 pointerLabelComponent: (items: any) => {
                   const [item1] = items;
-                  const maxValue = Math.max(...chartData.map((p) => p.value));
                   const chartHeight = scaleWidth(180);
-                  const yValue1 = item1?.value ?? 0;
-                  const topOffset1 = chartHeight - (yValue1 / maxValue) * chartHeight;
+                  const minValue = minY ?? 0;
+                  const maxValue = maxY ?? 0;
+                  const range = maxValue - minValue || 1;
+
+                  const value = item1.value ?? 0;
+
+                  const normalized = (value - minValue) / range;
+                  const topOffset = chartHeight - normalized * chartHeight;
 
                   const index = item1.index ?? 0;
-                  // const total = chartData.length;
                   const xPos = initialSpacing + spacing * index;
                   const isRightHalf = xPos > chartWidth / 1.5;
 
@@ -245,13 +252,14 @@ const AreaChart: React.FC<AreaChartProps> = (props) => {
                           Styles.paddingHorizontal4,
                           Styles.marginLeft20,
                           {
-                            top: topOffset1 + scaleWidth(-5),
+                            top: topOffset - scaleWidth(-1),
                             shadowColor: '#000',
                             shadowOffset: { width: 0, height: 1 },
                             shadowOpacity: 0.2,
                             shadowRadius: 2,
                             elevation: 3,
                             marginLeft: isRightHalf ? scaleWidth(-38) : scaleWidth(20),
+                            left: isRightHalf ? scaleWidth(-4) : scaleWidth(1),
                           },
                         ]}
                       >
