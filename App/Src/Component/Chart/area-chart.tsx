@@ -205,8 +205,8 @@ const AreaChart: React.FC<AreaChartProps> = (props) => {
                           shadowRadius: 2,
                           elevation: 3,
                           transform: [
-                            { translateX: scaleWidth(-2) },
-                            { translateY: -scaleWidth(3) }, // 👈 moves pointer UP
+                            { translateX: scaleWidth(-1) },
+                            { translateY: scaleWidth(-1) },
                           ],
                         },
                         Styles.center,
@@ -241,6 +241,7 @@ const AreaChart: React.FC<AreaChartProps> = (props) => {
                   const index = item1.index ?? 0;
                   const xPos = initialSpacing + spacing * index;
                   const isRightHalf = xPos > chartWidth / 1.5;
+                  const isBottom = normalized < 0.15;
 
                   return (
                     <View style={[Styles.positionAbsolute, Styles.marginTop60, Styles.column]}>
@@ -252,7 +253,7 @@ const AreaChart: React.FC<AreaChartProps> = (props) => {
                           Styles.paddingHorizontal4,
                           Styles.marginLeft20,
                           {
-                            top: topOffset - scaleWidth(-1),
+                            top: isBottom ? topOffset - scaleWidth(28) : topOffset - scaleWidth(10),
                             shadowColor: '#000',
                             shadowOffset: { width: 0, height: 1 },
                             shadowOpacity: 0.2,

@@ -265,6 +265,31 @@ const CreatePin: React.FC<CreatePinRouteProps> = (props: CreatePinRouteProps) =>
     } else if (/[^0-9]/.test(pin)) {
       setPinError('Invalid PIN'); // Special characters or letters found
       return false;
+    } else if (/^(\d)\1{3}$/.test(pin)) {
+      setPinError('PIN cannot have repeated numbers');
+      return false;
+    } else if (
+      pin === '0123' ||
+      pin === '1234' ||
+      pin === '2345' ||
+      pin === '3456' ||
+      pin === '4567' ||
+      pin === '5678' ||
+      pin === '6789'
+    ) {
+      setPinError('PIN cannot contain consecutive numbers');
+      return false;
+    } else if (
+      pin === '9876' ||
+      pin === '8765' ||
+      pin === '7654' ||
+      pin === '6543' ||
+      pin === '5432' ||
+      pin === '4321' ||
+      pin === '3210'
+    ) {
+      setPinError('PIN cannot contain consecutive numbers');
+      return false;
     }
     return true;
   };
