@@ -24,7 +24,7 @@ import EncryptedStorage from 'react-native-encrypted-storage';
 // manual import
 import { Styles } from '../../../Theme';
 import { AuthBanner } from '../../Component/AuthBanner';
-import { PhoneInput, RadioGroup } from '../../Component/FormElements';
+import { CustomTextInput, PhoneInput, RadioGroup } from '../../Component/FormElements';
 import { PrimaryButton, SocialLoginButton } from '../../Component/Button';
 import { Statusbar } from '../../Component/Statusbar';
 import { Service } from '../../../Service';
@@ -60,9 +60,12 @@ const SignUp: React.FC<SignUpRouteProps> = (props: SignUpRouteProps) => {
   const navigation = useNavigation<NavigationType>();
 
   const phoneRef = useRef<TextInput>(null);
+  const emailRef = useRef<TextInput>(null);
 
   const [phoneNumber, setPhoneNumber] = useState<string>('');
   const [phoneError, setPhoneError] = useState<string>('');
+  const [email, setEmail] = useState<string>('');
+  const [emailError, setEmailError] = useState<string>('');
   const [countryCode, setCountryCode] = useState<string>('+91');
   const [focusId, setFocusId] = useState<string>('');
   const [apiLoading, setApiLoading] = useState<boolean>(false);
@@ -87,12 +90,17 @@ const SignUp: React.FC<SignUpRouteProps> = (props: SignUpRouteProps) => {
     if (props.route.params?.phone) {
       setPhoneNumber(props.route.params?.phone);
       setCountryCode(props.route.params?.country_code);
+      setEmail(props.route.params?.email);
     }
   }, [props.route.params?.phone, props.route.params?.country_code]);
 
   useEffect(() => {
     setPhoneError('');
   }, [phoneNumber]);
+
+  useEffect(() => {
+    setEmailError('');
+  }, [email]);
 
   // handle back press
   useEffect(() => {
@@ -138,15 +146,13 @@ const SignUp: React.FC<SignUpRouteProps> = (props: SignUpRouteProps) => {
 
   // Function - updating the country code
   const _handleCountryCode = (code: any) => {
-    // console.log('code___',code); // Inspect what structure it actually has
-    setCountryCode(code.country_code); // Adjust this based on actual structure
+    setCountryCode(code.country_code);
   };
 
   // handle continue
   const _handleContinue = () => {
     const valid = _validate();
     if (valid == true) {
-      // navigation.navigate('signup-verify-otp', { phone: phoneNumber });
       setApiLoading(true);
       _getOtp();
     }
@@ -160,6 +166,7 @@ const SignUp: React.FC<SignUpRouteProps> = (props: SignUpRouteProps) => {
     // } else {
     //   phone_regex = /^[2-9]\d{9}$/;
     // }
+    const email_regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!phoneNumber) {
       setPhoneError('Please enter a valid phone number');
       phoneRef.current?.focus();
@@ -168,6 +175,17 @@ const SignUp: React.FC<SignUpRouteProps> = (props: SignUpRouteProps) => {
       setPhoneError('Phone number must be 10 digits');
       phoneRef.current?.focus();
       return false;
+    }
+    if (isNri == 1) {
+      if (email == null || email.length == 0) {
+        setEmailError('Please enter your email id.');
+        emailRef.current?.focus();
+        return false;
+      } else if (!email_regex.test(email)) {
+        setEmailError('Please enter valid email id.');
+        emailRef.current?.focus();
+        return false;
+      }
     }
     //  else if (!phone_regex.test(phoneNumber)) {
     //   setPhoneError('Please enter a valid mobile number');
@@ -198,11 +216,12 @@ const SignUp: React.FC<SignUpRouteProps> = (props: SignUpRouteProps) => {
       country_code: countryCode,
       phone_number: phoneNumber,
       is_nri: isNri === 1,
+      email: isNri === 1 ? email : null,
       otp_type: 'SIGNUP',
     };
     try {
       const response = await Service(get, api, params, token);
-      // console.log(api, '===>', JSON.stringify(response),params);
+      console.log(api, '===>', JSON.stringify(response), params);
       if (response?.status_code == 200) {
         navigation.navigate('signup-verify-otp', {
           phone: phoneNumber,
@@ -212,7 +231,11 @@ const SignUp: React.FC<SignUpRouteProps> = (props: SignUpRouteProps) => {
         });
       } else if (response?.status_code == 400 && response?.data?.flow == 'LOGIN') {
         Toast.show({ type: 'failure', text1: response?.message });
-        navigation.navigate('login', { phone: phoneNumber, country_code: countryCode });
+        navigation.navigate('login', {
+          phone: phoneNumber,
+          country_code: countryCode,
+          email: email,
+        });
       } else {
         Toast.show({ type: 'failure', text1: response?.message });
       }
@@ -234,10 +257,6 @@ const SignUp: React.FC<SignUpRouteProps> = (props: SignUpRouteProps) => {
       console.log(api, '==>', JSON.stringify(response), 'params ::', JSON.stringify(data));
       if (response?.status_code === 200) {
         const refresh_token = response?.data?.refresh_token;
-        // let permission = await OneSignal.User.pushSubscription.getOptedInAsync();
-        // if (permission == false) {
-        //     OneSignal.User.pushSubscription.optIn();
-        // }
         if (response?.data?.is_auth_configured == false) {
           navigation.replace('create-pin', { refresh_token: refresh_token });
         } else if (response?.data?.is_auth_configured) {
@@ -307,6 +326,32 @@ const SignUp: React.FC<SignUpRouteProps> = (props: SignUpRouteProps) => {
               countryList={filteredCountries}
             />
           </View>
+          {isNri == 1 && (
+            <View style={[Styles.marginBottom16]}>
+              <CustomTextInput
+                id={'email'}
+                type={3}
+                label="Email"
+                value={email}
+                inputRef={emailRef}
+                error={emailError}
+                placeHolder="Enter email"
+                isMandatory={true}
+                editable={true}
+                focusId={focusId}
+                secureTextEntry={false}
+                returnKeyType="done"
+                keyboardType="email"
+                autoCapitalize="none"
+                autoFocus={false}
+                onChangeText={(val) => setEmail(val)}
+                onBlur={() => _onBlurAnimation()}
+                onFocus={() => _onFocusAnimation('email')}
+                autoCompleteType="none"
+                onSubmitEditing={() => emailRef.current?.focus()}
+              />
+            </View>
+          )}
 
           <View style={[Styles.marginBottom20]}>
             <RadioGroup

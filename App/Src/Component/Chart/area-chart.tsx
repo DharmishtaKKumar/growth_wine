@@ -188,7 +188,7 @@ const AreaChart: React.FC<AreaChartProps> = (props) => {
                 showPointerStrip: true,
                 showPointerInitially: true,
                 persistPointer: true,
-                initialPointerIndex: 2,
+                initialPointerIndex: chartData.length > 2 ? 2 : chartData.length - 1,
                 pointerComponent: () => {
                   const innerColor = COLORS.WHITE;
                   return (

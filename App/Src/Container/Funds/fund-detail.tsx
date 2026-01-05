@@ -27,7 +27,7 @@ import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
 import { Tabs } from '../../Component/Tabs';
 import { PrimaryButton } from '../../Component/Button';
-import { ScreenLoader } from '../../Component/Others';
+import { Composition, ScreenLoader } from '../../Component/Others';
 import { Statusbar } from '../../Component/Statusbar';
 import { FundCalculator } from '../../Component/Calculators';
 // import { AreaChart } from '../../Component/Chart';
@@ -105,7 +105,7 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
   const [data, setData] = useState<any>({});
   const [mfId, setMfId] = useState<number>(props.route.params?.id);
   const [selectedTab, setSelectedTab] = useState<number>(1);
-  // const [activeSections, setActiveSections] = useState<any>([]);
+  const [activeSections, setActiveSections] = useState<any>([]);
   const [active, setActive] = useState<any>([]);
   const [screenLoader, setScreenLoader] = useState<boolean>(true);
   const [chartData, setChartData] = useState<any>({});
@@ -130,18 +130,18 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
   };
 
   // Function - handle accordion scroll
-  // const _handleAccordion = (index: number, is_active: boolean) => {
-  //   if (is_active == false) {
-  //     setActiveSections([index]);
+  const _handleAccordion = (index: number, is_active: boolean) => {
+    if (is_active == false) {
+      setActiveSections([index]);
 
-  //     const height = Dimensions.get('window').height;
-  //     const scroll_height = height * 2;
-  //     // programmatically scrolling the scroll view to avoid flickering
-  //     scrollRef.current.scrollTo({ y: scroll_height, animated: true });
-  //   } else {
-  //     setActiveSections([]);
-  //   }
-  // };
+      const height = Dimensions.get('window').height;
+      const scroll_height = height * 2;
+      // programmatically scrolling the scroll view to avoid flickering
+      scrollRef.current.scrollTo({ y: scroll_height, animated: true });
+    } else {
+      setActiveSections([]);
+    }
+  };
 
   // Function - handle section accordion
   const _handleSectionAccordion = (index: number, is_active: boolean) => {
@@ -931,12 +931,12 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
                         >
                           Holdings Breakdown
                         </Text>
-                        {/* <Composition
+                        <Composition
                           data={data?.holdings_breakdown?.sections}
                           activeSections={activeSections}
                           onPress={_handleAccordion}
-                        /> */}
-                        <View style={[Styles.marginTop10]}>
+                        />
+                        {/* <View style={[Styles.marginTop10]}>
                           {(data?.portfolio?.holdings || []).map((item: any, index: number) => {
                             return (
                               <View
@@ -951,15 +951,7 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
                                 ]}
                               >
                                 <View style={[Styles.rowCenter]}>
-                                  {/* <Image
-                                    source={{ uri: item?.image ? item?.image : item?.fund_image }}
-                                    style={[
-                                      Styles.Height32,
-                                      Styles.Width32,
-                                      Styles.borderRadius48,
-                                      Styles.marginRight8,
-                                    ]}
-                                  /> */}
+                                 
                                   <Text
                                     style={[
                                       Styles.poppinsRegular,
@@ -985,7 +977,7 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
                               </View>
                             );
                           })}
-                        </View>
+                        </View> */}
                       </View>
                     </>
                   ) : selectedTab == 3 ? (

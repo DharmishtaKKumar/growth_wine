@@ -70,7 +70,6 @@ const DeleteModal: React.FC<DeleteProps> = (props: DeleteProps) => {
               Styles.overFlow,
               props?.type == 1 && Styles.Width340,
               props?.type == 1 && Styles.Height172,
-              Styles.alignSelfCenter,
             ]}
           >
             <TouchableOpacity

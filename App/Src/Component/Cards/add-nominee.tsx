@@ -1506,7 +1506,7 @@ const AddNomineeCard: React.FC<NomineeCardProps> = (props: NomineeCardProps) => 
           data={props?.states}
           type={1}
           selectedId={nomineeStateId}
-          searchInput={false}
+          searchInput={true}
           loader={false}
           onSelection={(item: any) => _handleSelectItem(item, 4)}
           onClose={() => _handleClose(4)}
@@ -1522,7 +1522,7 @@ const AddNomineeCard: React.FC<NomineeCardProps> = (props: NomineeCardProps) => 
           data={cities}
           type={1}
           selectedId={nomineeCityId}
-          searchInput={false}
+          searchInput={true}
           loader={false}
           onSelection={(item: any) => _handleSelectItem(item, 5)}
           onClose={() => _handleClose(5)}
@@ -1585,7 +1585,7 @@ const AddNomineeCard: React.FC<NomineeCardProps> = (props: NomineeCardProps) => 
           data={props?.states}
           type={1}
           selectedId={nomineeStateId}
-          searchInput={false}
+          searchInput={true}
           loader={false}
           onSelection={(item: any) => _handleSelectItem(item, 9)}
           onClose={() => _handleClose(9)}
@@ -1601,7 +1601,7 @@ const AddNomineeCard: React.FC<NomineeCardProps> = (props: NomineeCardProps) => 
           data={cities}
           type={1}
           selectedId={nomineeCityId}
-          searchInput={false}
+          searchInput={true}
           loader={false}
           onSelection={(item: any) => _handleSelectItem(item, 10)}
           onClose={() => _handleClose(10)}

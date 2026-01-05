@@ -18,13 +18,13 @@ import {
 } from 'react-native';
 import Toast from 'react-native-toast-message';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { RouteProp, useNavigation } from '@react-navigation/native';
+import { CommonActions, RouteProp, useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
 
 // manual import
 import { Styles } from '../../../Theme';
 import { AuthBanner } from '../../Component/AuthBanner';
-import { PhoneInput } from '../../Component/FormElements';
+import { CustomTextInput, PhoneInput } from '../../Component/FormElements';
 import { PrimaryButton } from '../../Component/Button';
 import { Statusbar } from '../../Component/Statusbar';
 import { Service } from '../../../Service';
@@ -37,7 +37,7 @@ type RootStackParamList = {
 type NavigationType = StackNavigationProp<RootStackParamList>;
 
 // Define the type for navigation props
-type LoginRouteProp = RouteProp<any, any>; // Adjust according to your navigation setup
+type LoginRouteProp = RouteProp<any, any>;
 
 // Define the type for component props
 type LoginRouteProps = {
@@ -48,9 +48,12 @@ const Login: React.FC<LoginRouteProps> = (props: LoginRouteProps) => {
   const navigation = useNavigation<NavigationType>();
 
   const phoneRef = useRef<TextInput>(null);
+  const emailRef = useRef<TextInput>(null);
 
   const [phoneNumber, setPhoneNumber] = useState<string>('');
   const [phoneError, setPhoneError] = useState<string>('');
+  const [email, setEmail] = useState<string>('');
+  const [emailError, setEmailError] = useState<string>('');
   const [countryCode, setCountryCode] = useState<string>('+91');
   const [focusId, setFocusId] = useState<string>('');
   const [apiLoading, setApiLoading] = useState<boolean>(false);
@@ -59,12 +62,17 @@ const Login: React.FC<LoginRouteProps> = (props: LoginRouteProps) => {
     if (props.route.params?.phone) {
       setPhoneNumber(props.route.params?.phone);
       setCountryCode(props.route.params?.country_code);
+      setEmail(props.route.params?.email);
     }
-  }, [props.route.params?.phone, props.route.params?.country_code]);
+  }, [props.route.params?.phone, props.route.params?.country_code, props.route.params?.email]);
 
   useEffect(() => {
     setPhoneError('');
   }, [phoneNumber]);
+
+  useEffect(() => {
+    setEmailError('');
+  }, [email]);
 
   // Function - handle back button
   const _handleBack = () => {
@@ -83,8 +91,8 @@ const Login: React.FC<LoginRouteProps> = (props: LoginRouteProps) => {
 
   // Function - updating the country code
   const _handleCountryCode = (code: any) => {
-    console.log(code); // Inspect what structure it actually has
-    setCountryCode(code.country_code); // Adjust this based on actual structure
+    console.log(code);
+    setCountryCode(code.country_code);
   };
 
   // handle continue
@@ -123,8 +131,17 @@ const Login: React.FC<LoginRouteProps> = (props: LoginRouteProps) => {
   };
 
   // Function - handle signup
-  const _handleSignUp = async () => {
-    navigation.navigate('sign-up');
+  const _handleSignUp = () => {
+    navigation.dispatch(
+      CommonActions.reset({
+        index: 0,
+        routes: [
+          {
+            name: 'sign-up',
+          },
+        ],
+      }),
+    );
   };
 
   // API - Function - get otp
@@ -205,6 +222,33 @@ const Login: React.FC<LoginRouteProps> = (props: LoginRouteProps) => {
               autoCompleteType="off"
             />
           </View>
+
+          {countryCode != '+91' && (
+            <View style={[Styles.marginBottom16]}>
+              <CustomTextInput
+                id={'email'}
+                type={3}
+                label="Email"
+                value={email}
+                inputRef={emailRef}
+                error={emailError}
+                placeHolder="Enter email"
+                isMandatory={true}
+                editable={true}
+                focusId={focusId}
+                secureTextEntry={false}
+                returnKeyType="done"
+                keyboardType="email"
+                autoCapitalize="none"
+                autoFocus={false}
+                onChangeText={(val) => setEmail(val)}
+                onBlur={() => _onBlurAnimation()}
+                onFocus={() => _onFocusAnimation('email')}
+                autoCompleteType="none"
+                onSubmitEditing={() => emailRef.current?.focus()}
+              />
+            </View>
+          )}
 
           <View style={[Styles.marginTop8, Styles.marginBottom16]}>
             <PrimaryButton

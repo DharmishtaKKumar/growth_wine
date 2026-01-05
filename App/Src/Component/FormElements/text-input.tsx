@@ -54,9 +54,16 @@ const CustomTextInput: React.FC<TextInputProps> = (props: TextInputProps) => {
         style={[
           // Styles.flexOne,
           Styles.Height48,
-          Styles.borderBottomWidth05,
-          Styles.borderBottomColorLightPink,
           Styles.justifyCenter,
+          props.type == 3
+            ? [
+                Styles.borderWidth1,
+                Styles.borderBottomWidth1,
+                Styles.borderColorGrey,
+                Styles.borderRadius8,
+                Styles.paddingHorizontal12,
+              ]
+            : [Styles.borderBottomWidth05, Styles.borderBottomColorLightPink],
         ]}
       >
         <TextInput
