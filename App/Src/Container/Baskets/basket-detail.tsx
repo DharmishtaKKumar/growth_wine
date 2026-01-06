@@ -383,13 +383,7 @@ const BasketDetail: React.FC<BasketDetailRouteProps> = (props: BasketDetailRoute
                   <Tabs type={3} data={TAB_DATA} selectedId={selectedTab} onSelect={_handleTab} />
 
                   {selectedTab == 1 ? (
-                    <View
-                      style={[
-                        Styles.alignItemsCenter,
-                        Styles.paddingVertical16,
-                        Styles.marginBottom32,
-                      ]}
-                    >
+                    <View style={[Styles.paddingVertical16, Styles.marginBottom32]}>
                       <FundCalculator
                         type={2}
                         minYear={data?.meta_data?.tenure?.min}
@@ -432,15 +426,17 @@ const BasketDetail: React.FC<BasketDetailRouteProps> = (props: BasketDetailRoute
                           </Text>
                         </View>
                       </View>
-                      <AreaChart
-                        data={filterData}
-                        chartData={chartData}
-                        labels={chartData?.labels}
-                        apiLoading={apiLoading}
-                        yAxisValues={chartData?.values}
-                        selectedId={chartFilterId}
-                        onChangeFilter={(item) => setChartFilterId(item.value)}
-                      />
+                      <View style={[Styles.paddingHorizontal16]}>
+                        <AreaChart
+                          data={filterData}
+                          chartData={chartData}
+                          labels={chartData?.labels}
+                          apiLoading={apiLoading}
+                          yAxisValues={chartData?.values}
+                          selectedId={chartFilterId}
+                          onChangeFilter={(item) => setChartFilterId(item.value)}
+                        />
+                      </View>
                     </View>
                   ) : selectedTab == 2 ? (
                     <>

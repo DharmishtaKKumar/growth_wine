@@ -78,11 +78,14 @@ const SignUp: React.FC<SignUpRouteProps> = (props: SignUpRouteProps) => {
 
   useEffect(() => {
     if (isNri === 1) {
-      if (filteredCountries.length > 0) {
+      if (countryCode === '+91' && filteredCountries.length > 0) {
         setCountryCode(filteredCountries[0].country_code);
       }
     } else {
-      setCountryCode('+91');
+      if (countryCode !== '+91') {
+        setCountryCode('+91');
+        setEmail('');
+      }
     }
   }, [isNri]);
 
@@ -160,12 +163,6 @@ const SignUp: React.FC<SignUpRouteProps> = (props: SignUpRouteProps) => {
 
   // Function - validation function
   const _validate = () => {
-    // let phone_regex;
-    // if (countryCode === '+91') {
-    //   phone_regex = /^[6-9]\d{9}$/;
-    // } else {
-    //   phone_regex = /^[2-9]\d{9}$/;
-    // }
     const email_regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!phoneNumber) {
       setPhoneError('Please enter a valid phone number');
@@ -228,12 +225,14 @@ const SignUp: React.FC<SignUpRouteProps> = (props: SignUpRouteProps) => {
           country_code: countryCode,
           otp_type: 'SIGNUP',
           is_nri: isNri === 1,
+          email: email,
         });
       } else if (response?.status_code == 400 && response?.data?.flow == 'LOGIN') {
         Toast.show({ type: 'failure', text1: response?.message });
         navigation.navigate('login', {
           phone: phoneNumber,
           country_code: countryCode,
+          is_nri: isNri === 1,
           email: email,
         });
       } else {

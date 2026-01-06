@@ -57,6 +57,7 @@ const SignUpVerifyOtp: React.FC<SignUpRouteProps> = (props: SignUpRouteProps) =>
   // useState variable
   const [phoneNumber, setPhoneNumber] = useState<string>('');
   const [countryCode, setCountryCode] = useState<string>('');
+  const [email, setEmail] = useState<string>('');
   const [otpType, setOtpType] = useState<string>('');
   const [otp, setOtp] = useState<string>('');
   const [otpError, setOtpError] = useState<string>('');
@@ -76,7 +77,14 @@ const SignUpVerifyOtp: React.FC<SignUpRouteProps> = (props: SignUpRouteProps) =>
     setPhoneNumber(props.route.params?.phone);
     setCountryCode(props.route.params?.country_code);
     setOtpType(props.route.params?.otp_type);
-  }, [props.route.params?.phone, props.route.params?.country_code, props.route.params?.otp_type]);
+    setEmail(props?.route?.params?.email);
+    console.log(props?.route?.params?.email);
+  }, [
+    props.route.params?.phone,
+    props.route.params?.country_code,
+    props.route.params?.otp_type,
+    props?.route?.params?.email,
+  ]);
 
   // Function - handle back
   const _handleBack = () => {
@@ -211,7 +219,9 @@ const SignUpVerifyOtp: React.FC<SignUpRouteProps> = (props: SignUpRouteProps) =>
         >
           <AuthBanner
             title={otpType == 'SIGNUP' ? 'OTP verification' : 'Phone verification'}
-            subTitle={`Enter 4-digit OTP sent to ${countryCode} ${phoneNumber}`}
+            subTitle={`Enter 4-digit OTP sent to ${
+              email?.length > 0 ? email : countryCode + ' ' + phoneNumber
+            }`}
             backButton={true}
             onBack={_handleBack}
           />

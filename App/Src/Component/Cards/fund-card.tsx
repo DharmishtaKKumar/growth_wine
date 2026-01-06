@@ -151,28 +151,67 @@ const FundCard: React.FC<FundCardProps> = (props: FundCardProps) => {
           {data.properties.length > 0 && (
             <View style={[Styles.rowCenter, Styles.marginTop12]}>
               {data.properties.map((item: any, index: number) => (
-                <View
-                  key={index}
-                  style={[Styles.rowCenter, Styles.marginRight12, Styles.marginBottom8]}
-                >
-                  <View
-                    style={[
-                      Styles.HeightWidth4,
-                      Styles.backgroundColorSmokeGrey,
-                      Styles.borderRadius20,
-                      Styles.marginRight4,
-                    ]}
-                  />
-                  <Text
-                    style={[
-                      Styles.poppinsRegular,
-                      Styles.fontSize12,
-                      Styles.lineHeight16,
-                      Styles.colorSmokeGrey,
-                    ]}
-                  >
-                    {item.asset_sub_category}
-                  </Text>
+                <View style={[Styles.rowCenter]} key={index}>
+                  <View key={index} style={[Styles.rowCenter, Styles.marginRight12]}>
+                    <View
+                      style={[
+                        Styles.HeightWidth4,
+                        Styles.backgroundColorSmokeGrey,
+                        Styles.borderRadius20,
+                        Styles.marginRight4,
+                      ]}
+                    />
+                    <Text
+                      style={[
+                        Styles.poppinsRegular,
+                        Styles.fontSize12,
+                        Styles.lineHeight16,
+                        Styles.colorSmokeGrey,
+                      ]}
+                    >
+                      {item.asset_category}
+                    </Text>
+                  </View>
+                  <View key={index} style={[Styles.rowCenter, Styles.marginRight12]}>
+                    <View
+                      style={[
+                        Styles.HeightWidth4,
+                        Styles.backgroundColorSmokeGrey,
+                        Styles.borderRadius20,
+                        Styles.marginRight4,
+                      ]}
+                    />
+                    <Text
+                      style={[
+                        Styles.poppinsRegular,
+                        Styles.fontSize12,
+                        Styles.lineHeight16,
+                        Styles.colorSmokeGrey,
+                      ]}
+                    >
+                      {item.asset_sub_category}
+                    </Text>
+                  </View>
+                  <View key={index} style={[Styles.rowCenter, Styles.marginRight12]}>
+                    <View
+                      style={[
+                        Styles.HeightWidth4,
+                        Styles.backgroundColorSmokeGrey,
+                        Styles.borderRadius20,
+                        Styles.marginRight4,
+                      ]}
+                    />
+                    <Text
+                      style={[
+                        Styles.poppinsRegular,
+                        Styles.fontSize12,
+                        Styles.lineHeight16,
+                        Styles.colorSmokeGrey,
+                      ]}
+                    >
+                      {item.investment_style}
+                    </Text>
+                  </View>
                 </View>
               ))}
             </View>

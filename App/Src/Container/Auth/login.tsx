@@ -93,6 +93,9 @@ const Login: React.FC<LoginRouteProps> = (props: LoginRouteProps) => {
   const _handleCountryCode = (code: any) => {
     console.log(code);
     setCountryCode(code.country_code);
+    if (code.country_code == '+91') {
+      setEmail('');
+    }
   };
 
   // handle continue
@@ -107,26 +110,33 @@ const Login: React.FC<LoginRouteProps> = (props: LoginRouteProps) => {
 
   // Function - validation function
   const _validate = () => {
-    // let phone_regex;
-    // if (countryCode === '+91') {
-    //   phone_regex = /^[6-9]\d{9}$/;
-    // } else {
-    //   phone_regex = /^[2-9]\d{9}$/;
-    // }
-    if (!phoneNumber) {
-      setPhoneError('Please enter a valid phone number');
-      phoneRef.current?.focus();
-      return false;
-    } else if (phoneNumber.length !== 10 && countryCode === '+91') {
-      setPhoneError('Phone number must be 10 digits');
-      phoneRef.current?.focus();
-      return false;
+    if (countryCode === '+91') {
+      const phone_regex = /^[6-9]\d{9}$/;
+      if (!phoneNumber || phoneNumber == null) {
+        setPhoneError('Please enter phone number');
+        phoneRef.current?.focus();
+        return false;
+      } else if (phoneNumber.length !== 10) {
+        setPhoneError('Phone number must be 10 digits');
+        phoneRef.current?.focus();
+        return false;
+      } else if (!phone_regex.test(phoneNumber)) {
+        setPhoneError('Please enter a valid phone number');
+        phoneRef.current?.focus();
+        return false;
+      }
+    } else {
+      const email_regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!email || email.length == 0 || email == null) {
+        setEmailError('Please enter email id');
+        emailRef.current?.focus();
+        return false;
+      } else if (!email_regex.test(email)) {
+        setEmailError('Please enter a valid email id');
+        emailRef.current?.focus();
+        return false;
+      }
     }
-    // else if (!phone_regex.test(phoneNumber)) {
-    //   setPhoneError('Please enter a valid mobile number');
-    //   phoneRef.current?.focus();
-    //   return false;
-    // }
     return true;
   };
 
@@ -162,6 +172,7 @@ const Login: React.FC<LoginRouteProps> = (props: LoginRouteProps) => {
           phone: phoneNumber,
           country_code: countryCode,
           otp_type: 'LOGIN',
+          email: email,
         });
       } else if (response?.status_code == 400 && response?.data?.flow == 'SIGNUP') {
         Toast.show({ type: 'failure', text1: response?.message });
@@ -224,30 +235,47 @@ const Login: React.FC<LoginRouteProps> = (props: LoginRouteProps) => {
           </View>
 
           {countryCode != '+91' && (
-            <View style={[Styles.marginBottom16]}>
-              <CustomTextInput
-                id={'email'}
-                type={3}
-                label="Email"
-                value={email}
-                inputRef={emailRef}
-                error={emailError}
-                placeHolder="Enter email"
-                isMandatory={true}
-                editable={true}
-                focusId={focusId}
-                secureTextEntry={false}
-                returnKeyType="done"
-                keyboardType="email"
-                autoCapitalize="none"
-                autoFocus={false}
-                onChangeText={(val) => setEmail(val)}
-                onBlur={() => _onBlurAnimation()}
-                onFocus={() => _onFocusAnimation('email')}
-                autoCompleteType="none"
-                onSubmitEditing={() => emailRef.current?.focus()}
-              />
-            </View>
+            <>
+              <View style={[Styles.rowCenter, Styles.justifyCenter, Styles.paddingVertical4]}>
+                <View style={[Styles.Height1, Styles.Width148, Styles.backgroundColorGrey]} />
+                <Text
+                  style={[
+                    Styles.poppinsRegular,
+                    Styles.fontSize12,
+                    Styles.lineHeight16,
+                    Styles.colorLightGrey,
+                    Styles.paddingHorizontal8,
+                  ]}
+                >
+                  OR
+                </Text>
+                <View style={[Styles.Height1, Styles.Width148, Styles.backgroundColorGrey]} />
+              </View>
+              <View style={[Styles.marginBottom16, Styles.marginTop12]}>
+                <CustomTextInput
+                  id={'email'}
+                  type={3}
+                  label="Email"
+                  value={email}
+                  inputRef={emailRef}
+                  error={emailError}
+                  placeHolder="Enter email"
+                  isMandatory={true}
+                  editable={true}
+                  focusId={focusId}
+                  secureTextEntry={false}
+                  returnKeyType="done"
+                  keyboardType="email"
+                  autoCapitalize="none"
+                  autoFocus={false}
+                  onChangeText={(val) => setEmail(val)}
+                  onBlur={() => _onBlurAnimation()}
+                  onFocus={() => _onFocusAnimation('email')}
+                  autoCompleteType="none"
+                  onSubmitEditing={() => emailRef.current?.focus()}
+                />
+              </View>
+            </>
           )}
 
           <View style={[Styles.marginTop8, Styles.marginBottom16]}>

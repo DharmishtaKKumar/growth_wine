@@ -505,7 +505,7 @@ const Home: React.FC = () => {
                 Styles.marginVertical4,
               ]}
             >
-              Invest in Funds
+              Explore Funds
             </Text>
             <View style={[Styles.marginTop16, Styles.marginBottom8]}>
               <Tabs data={TAB_DATA} selectedId={selectedTab} onSelect={_handleTab} />
