@@ -273,7 +273,7 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
           <ScreenLoader type={2} />
         </View>
       ) : (
-        <View style={[Styles.paddingHorizontal16]}>
+        <View style={[Styles.paddingHorizontal16, Styles.flexOne]}>
           <Text
             style={[
               Styles.fontSize16,

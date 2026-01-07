@@ -30,14 +30,14 @@ const RecommendedBasket: React.FC<RecommendedBasketModal> = (props: RecommendedB
   const [showBack, setShowBack] = useState(false);
   return (
     <Modal
-      // statusBarTranslucent={true}
       animationInTiming={2000}
       animationIn={'slideInUp'}
       backdropOpacity={0}
       style={[{ margin: 0 }]}
       isVisible={props.show}
-      onModalShow={() => setShowBack(true)} // <- only after animation finishes
-      onModalHide={() => setShowBack(false)} // reset when modal closes
+      onBackButtonPress={props.onPressBack}
+      onModalShow={() => setShowBack(true)}
+      onModalHide={() => setShowBack(false)}
     >
       <View style={[Styles.flexOne, Styles.alignItemsCenter]}>
         {showBack && (

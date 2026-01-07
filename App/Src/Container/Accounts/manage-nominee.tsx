@@ -10,6 +10,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { useNavigation, useFocusEffect } from '@react-navigation/native';
 import { useSelector } from 'react-redux';
+import Toast from 'react-native-toast-message';
 
 // manual import
 import { COLORS, Styles } from '../../../Theme';
@@ -27,7 +28,6 @@ import {
 } from '../../Component/Modal';
 import { Service } from '../../../Service';
 import { EmptyList, ScreenLoader } from '../../Component/Others';
-import Toast from 'react-native-toast-message';
 
 // Define the parameter types for each screen in the stack
 type RootStackParamList = {
@@ -229,9 +229,9 @@ const ManageNominee: React.FC = () => {
             relation: item?.relation,
             nominee_dob: item?.nominee_dob,
             allocation: item?.allocation,
-            identity_proof_type: item?.identity_proof_type,
-            identity_proof_type_text: item?.identity_proof_type_text,
-            identity_proof_number: item?.identity_proof_number,
+            identity_proof_type: item?.identity_proof_type ?? null,
+            identity_proof_type_text: item?.identity_proof_type_text ?? null,
+            identity_proof_number: item?.identity_proof_number ?? null,
             contact_detail: {
               email: item?.contact_detail?.email ?? null,
               country_code: item?.contact_detail?.country_code ?? null,
@@ -273,7 +273,7 @@ const ManageNominee: React.FC = () => {
     try {
       const response = await Service(get, api, params, token);
 
-      // console.log('_updateNominee____||___!!!', formatted_nominee.length > 0,  {api}, JSON.stringify(params), response );
+      console.log(api, '==>', JSON.stringify(response), JSON.stringify(params));
       if (response.status_code == 200) {
         Keyboard.dismiss();
         setShowOtpModal(true);
@@ -301,11 +301,13 @@ const ManageNominee: React.FC = () => {
     };
     try {
       const response = await Service(get, api, params, token);
-      // console.log('confirm-nominee____||___!!!', updatedNomineeList.length,  {api}, JSON.stringify(params), response );
+      console.log(api, '==>', JSON.stringify(response), JSON.stringify(params));
       if (response.status_code == 200) {
+        setShowOtpModal(false);
         setSuccessModal(true);
       } else {
         Toast.show({ type: 'failure', text1: response.message });
+        setShowOtpModal(false);
       }
     } catch (err) {
       console.log('Something went wrong', err);

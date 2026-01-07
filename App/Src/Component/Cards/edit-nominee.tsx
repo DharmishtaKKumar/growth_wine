@@ -171,6 +171,13 @@ const EditNomineeCard: React.FC<NomineeCardProps> = (props: NomineeCardProps) =>
       setRelation(data.relation ? data.relation : null);
       setRelationId(data.relation_id ? data.relation_id : null);
       setDob(data.nominee_dob ? data.nominee_dob : null);
+      if (data.nominee_dob) {
+        const formattedDate = _formatDate(data.nominee_dob);
+        const nominee_age = _getAge(formattedDate);
+        setIsMinor(nominee_age < 18);
+      } else {
+        setIsMinor(false);
+      }
       setAllocation(data.allocation ? data.allocation.toString() : null);
       setNomineeIdentityNumber(data?.identity_proof_number ? data?.identity_proof_number : null);
       setNomineeDocument(data?.identity_proof_type_text ? data?.identity_proof_type_text : null);
