@@ -409,7 +409,7 @@ const BankDetail: React.FC<BankRouteProps> = (props: BankRouteProps) => {
           </Text>
         </View>
         <View style={[Styles.rowSpaceCenter]}>
-          <View style={[Styles.rowCenter]}>
+          {/* <View style={[Styles.rowCenter]}>
             <TouchableOpacity
               activeOpacity={0.8}
               hitSlop={{ right: 10, left: 10, top: 10, bottom: 10 }}
@@ -439,7 +439,7 @@ const BankDetail: React.FC<BankRouteProps> = (props: BankRouteProps) => {
             >
               <Icon name="delete" size={scaleWidth(12)} color={COLORS.ERROR_RED} />
             </TouchableOpacity>
-          </View>
+          </View> */}
           <TouchableOpacity
             activeOpacity={0.8}
             style={[

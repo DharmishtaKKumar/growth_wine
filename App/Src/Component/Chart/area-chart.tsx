@@ -69,7 +69,7 @@ const AreaChart: React.FC<AreaChartProps> = (props: AreaChartProps) => {
         props?.labels[Math.floor(total / 2)],
         props?.labels[total - 1],
       ];
-      const formattedDates = x_label.map((date) => date.slice(3));
+      const formattedDates = x_label.map((date) => date?.slice(3));
       setXLabel(formattedDates);
     }
 
@@ -272,43 +272,42 @@ const AreaChart: React.FC<AreaChartProps> = (props: AreaChartProps) => {
                 })}
             </View>
           </>
-
-          {/* Period Selector */}
-          <View style={[Styles.rowSpaceCenter, Styles.marginTop16]}>
-            {props?.data?.map((item: any) => {
-              const id = item?.filter_type ? item?.filter_type : item?.value;
-              return (
-                <TouchableOpacity
-                  activeOpacity={0.8}
-                  key={id}
-                  onPress={() => _handleTenure(item)}
-                  style={[
-                    selectedId !== id && Styles.borderWidth1,
-                    selectedId !== id && Styles.borderColorLightPurple,
-                    Styles.Height24,
-                    Styles.flexOne,
-                    Styles.marginRight8,
-                    Styles.center,
-                    Styles.borderRadius4,
-                    selectedId === id && Styles.backgroundColorMacaroni,
-                  ]}
-                >
-                  <Text
-                    style={[
-                      Styles.poppinsSemiBold,
-                      Styles.fontSize10,
-                      Styles.lineHeight16,
-                      Styles.colorPureBlack,
-                    ]}
-                  >
-                    {item?.period ? item?.period : item?.label}
-                  </Text>
-                </TouchableOpacity>
-              );
-            })}
-          </View>
         </View>
       )}
+      {/* Period Selector */}
+      <View style={[Styles.rowSpaceCenter, Styles.marginTop16]}>
+        {props?.data?.map((item: any) => {
+          const id = item?.filter_type ? item?.filter_type : item?.value;
+          return (
+            <TouchableOpacity
+              activeOpacity={0.8}
+              key={id}
+              onPress={() => _handleTenure(item)}
+              style={[
+                selectedId !== id && Styles.borderWidth1,
+                selectedId !== id && Styles.borderColorLightPurple,
+                Styles.Height24,
+                Styles.flexOne,
+                Styles.marginRight8,
+                Styles.center,
+                Styles.borderRadius4,
+                selectedId === id && Styles.backgroundColorMacaroni,
+              ]}
+            >
+              <Text
+                style={[
+                  Styles.poppinsSemiBold,
+                  Styles.fontSize10,
+                  Styles.lineHeight16,
+                  Styles.colorPureBlack,
+                ]}
+              >
+                {item?.period ? item?.period : item?.label}
+              </Text>
+            </TouchableOpacity>
+          );
+        })}
+      </View>
     </View>
   );
 };

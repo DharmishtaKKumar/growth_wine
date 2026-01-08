@@ -67,7 +67,7 @@ const LinkBankManual: React.FC = () => {
       setAccountType(SIGNUP_PROGRESS_DATA?.kyc_data?.bank_details?.account_type_id);
       setBankProofUrl(SIGNUP_PROGRESS_DATA?.kyc_data?.bank_details?.bank_proof);
       setBankProofId(SIGNUP_PROGRESS_DATA?.kyc_data?.bank_details?.bank_proof_id);
-      setSelectedBankProof(SIGNUP_PROGRESS_DATA?.kyc_data?.bank_details?.bank_proof_text);
+      setSelectedBankProof(SIGNUP_PROGRESS_DATA?.kyc_data?.bank_details?.bank_proof_type_text);
     }
   }, [SIGNUP_PROGRESS_DATA]);
 

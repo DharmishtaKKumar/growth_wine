@@ -174,7 +174,7 @@ const ManageNominee: React.FC = () => {
     const params = null;
     try {
       const response = await Service(get, api, params, token);
-      // console.log('list____!!!', {api}, JSON.stringify(response?.data?.nominees) );
+      console.log('list____!!!', { api }, JSON.stringify(response?.data?.nominees));
       if (response.status_code == 200) {
         if (response?.data?.nominees?.length == 0) {
           setOptOut(true);
