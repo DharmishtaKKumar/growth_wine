@@ -287,7 +287,10 @@ const BasketsBreakdown: React.FC<BasketBreakdownRouteProp> = (props: BasketBreak
   // }
 
   return (
-    <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]} edges={['top']}>
+    <SafeAreaView
+      style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}
+      forceInset={CONSTANTS.forceInset}
+    >
       <Statusbar type={1} />
       <ScrollView
         keyboardShouldPersistTaps={'always'}

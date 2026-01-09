@@ -12,6 +12,7 @@ import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
 import COLOUR from '../../../Theme/colors';
 import { PrimaryButton } from '../Button';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 // props
 type SetPaymentProp = {
@@ -24,6 +25,7 @@ type SetPaymentProp = {
 };
 
 const PaymentMethodModal: React.FC<SetPaymentProp> = (props: SetPaymentProp) => {
+  const insets = useSafeAreaInsets();
   const [data, setData] = useState<any>(props.payment_data);
   const [selectedPaymentId, setSelectedPaymentId] = useState<number>(data[0].id);
 
@@ -54,6 +56,7 @@ const PaymentMethodModal: React.FC<SetPaymentProp> = (props: SetPaymentProp) => 
           Styles.alignItemsCenter,
           Styles.justifyFlexEnd,
           Styles.backgroundColorModal,
+          { paddingBottom: insets.bottom },
         ]}
       >
         <View

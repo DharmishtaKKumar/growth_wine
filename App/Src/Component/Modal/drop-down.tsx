@@ -15,6 +15,7 @@ import {
   KeyboardAvoidingView,
   Keyboard,
 } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 // manual import
 import { Styles, COLORS } from '../../../Theme';
@@ -37,6 +38,8 @@ type DropDownProps = {
 };
 
 const DropDownModal: React.FC<DropDownProps> = (props: DropDownProps) => {
+  const insets = useSafeAreaInsets();
+
   const [visible, setVisible] = useState<boolean>(props.show);
   const [data, setData] = useState<any>(props.data);
   const [filteredData, setFilteredData] = useState<any>(props.data);
@@ -105,7 +108,14 @@ const DropDownModal: React.FC<DropDownProps> = (props: DropDownProps) => {
         enabled={Platform.OS === 'ios' || keyBoardOffsetHeight !== 0}
         style={Styles.flexOne}
       >
-        <View style={[Styles.flexOne, Styles.justifyFlexEnd, Styles.backgroundColorModal]}>
+        <View
+          style={[
+            Styles.flexOne,
+            Styles.justifyFlexEnd,
+            Styles.backgroundColorModal,
+            { paddingBottom: insets.bottom },
+          ]}
+        >
           <View
             style={[
               Styles.borderTopLeftRadius12,

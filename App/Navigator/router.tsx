@@ -19,6 +19,7 @@ import { createStackNavigator, TransitionPresets } from '@react-navigation/stack
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createDrawerNavigator } from '@react-navigation/drawer';
 import { attachInterceptor } from '../Service/service';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 // custom navigation
 import TabElement from './Tabs/tab-element';
@@ -300,6 +301,7 @@ function DrawerScreen() {
 
 // INLINE COMPONENT - bottom tab component
 function Tabs() {
+  const insets = useSafeAreaInsets();
   return (
     <Tab.Navigator
       backBehavior="initialRoute"
@@ -311,7 +313,8 @@ function Tabs() {
         tabBarHideOnKeyboard: true,
         tabBarStyle: {
           backgroundColor: '#0F0F0F',
-          height: scaleWidth(70),
+          height: scaleWidth(70) + insets.bottom,
+          paddingBottom: insets.bottom,
         },
       }}
     >

@@ -11,7 +11,7 @@ import { StackNavigationProp } from '@react-navigation/stack';
 import { useNavigation } from '@react-navigation/native';
 
 // manual import
-import { COLORS, Styles } from '../../../Theme';
+import { COLORS, CONSTANTS, Styles } from '../../../Theme';
 import { Statusbar } from '../../Component/Statusbar';
 import { CustomNavBar } from '../../Component/Header';
 import { Tabs } from '../../Component/Tabs';
@@ -265,7 +265,10 @@ const FundList: React.FC = () => {
   }
 
   return (
-    <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]} edges={['top']}>
+    <SafeAreaView
+      style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}
+      forceInset={CONSTANTS.forceInset}
+    >
       <Statusbar type={1} />
 
       {/* {screenLoader == true ? (

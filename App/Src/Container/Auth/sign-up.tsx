@@ -13,6 +13,8 @@ import {
   TouchableOpacity,
   KeyboardAvoidingView,
   ScrollView,
+  Keyboard,
+  Platform,
 } from 'react-native';
 import Toast from 'react-native-toast-message';
 import { RouteProp, useNavigation } from '@react-navigation/native';
@@ -71,11 +73,27 @@ const SignUp: React.FC<SignUpRouteProps> = (props: SignUpRouteProps) => {
   const [apiLoading, setApiLoading] = useState<boolean>(false);
   const [googleApiLoading, setGoogleApiLoading] = useState<boolean>(false);
   const [isNri, setIsNri] = useState<number>(2);
+  const [keyBoardOffsetHeight, setKeyboardOffsetHeight] = useState<number>(0);
+
   const filteredCountries =
     isNri === 1
       ? COUNTRY.COUNTRY_DATA.filter((item) => item.country_code !== '+91')
       : COUNTRY.COUNTRY_DATA;
 
+  useEffect(() => {
+    const keyboardWillShowListener = Keyboard.addListener('keyboardDidShow', (e) => {
+      setKeyboardOffsetHeight(e.endCoordinates.height);
+    });
+
+    const keyboardWillHideListener = Keyboard.addListener('keyboardDidHide', () => {
+      setKeyboardOffsetHeight(0);
+    });
+
+    return () => {
+      keyboardWillHideListener.remove();
+      keyboardWillShowListener.remove();
+    };
+  }, []);
   useEffect(() => {
     if (isNri === 1) {
       if (countryCode === '+91' && filteredCountries.length > 0) {
@@ -283,7 +301,11 @@ const SignUp: React.FC<SignUpRouteProps> = (props: SignUpRouteProps) => {
       edges={['top']}
     >
       <Statusbar type={1} />
-      <KeyboardAvoidingView enabled={true} style={[Styles.flexOne]} keyboardVerticalOffset={0}>
+      <KeyboardAvoidingView
+        behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
+        enabled={Platform.OS === 'ios' ? true : keyBoardOffsetHeight != 0}
+        style={[Styles.flexOne]}
+      >
         <ScrollView
           style={[Styles.flexOne]}
           keyboardShouldPersistTaps={'always'}

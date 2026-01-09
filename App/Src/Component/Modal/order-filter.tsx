@@ -13,6 +13,7 @@ import { scaleWidth } from '../../../Helper/responsive';
 import { PrimaryButton } from '../Button';
 import { Chips } from '../Chips';
 import { CustomDatePicker } from '../FormElements';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 type OrderFilterProps = {
   show: boolean;
@@ -30,6 +31,7 @@ type OrderFilterProps = {
 };
 
 const OrderFilter: React.FC<OrderFilterProps> = (props: OrderFilterProps) => {
+  const insets = useSafeAreaInsets();
   // useState variable
   const [filterData, setFilterData] = useState<any>(props?.filterData);
   const [selectedOrderType, setSelectedOrderType] = useState<number | null>(null);
@@ -115,6 +117,7 @@ const OrderFilter: React.FC<OrderFilterProps> = (props: OrderFilterProps) => {
           Styles.alignItemsCenter,
           Styles.justifyFlexEnd,
           Styles.backgroundColorModal,
+          { paddingBottom: insets.bottom },
         ]}
       >
         <View

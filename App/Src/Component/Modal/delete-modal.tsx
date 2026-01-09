@@ -10,6 +10,7 @@ import React from 'react';
 import { View, Text, Modal, ImageBackground, TouchableOpacity } from 'react-native';
 import { PrimaryButton } from '../Button';
 import { Styles } from '../../../Theme';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 // Define the type of data object
 type DeleteProps = {
@@ -25,6 +26,8 @@ type DeleteProps = {
 };
 
 const DeleteModal: React.FC<DeleteProps> = (props: DeleteProps) => {
+  const insets = useSafeAreaInsets();
+
   // Function - handle close
   const _onClose = () => {
     props.onCancel();
@@ -49,6 +52,7 @@ const DeleteModal: React.FC<DeleteProps> = (props: DeleteProps) => {
           Styles.alignItemsCenter,
           Styles.justifyFlexEnd,
           Styles.backgroundColorModal,
+          { paddingBottom: insets.bottom },
         ]}
       >
         <View

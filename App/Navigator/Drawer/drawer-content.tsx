@@ -11,7 +11,7 @@ import { View, Text, TouchableOpacity, Image } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 // manual imports
-import { COLORS, Styles } from '../../Theme';
+import { COLORS, CONSTANTS, Styles } from '../../Theme';
 import { scaleWidth } from '../../Helper/responsive';
 import Icon from '../../Assets/icon';
 import LinearGradient from 'react-native-linear-gradient';
@@ -131,7 +131,10 @@ export default function DrawerContent({ navigation }: DrawerContentProps): React
   };
 
   return (
-    <SafeAreaView style={[Styles.flexGrowOne, { backgroundColor: '#0F0F0F' }]} edges={['top']}>
+    <SafeAreaView
+      style={[Styles.flexGrowOne, { backgroundColor: '#0F0F0F' }]}
+      forceInset={CONSTANTS.forceInset}
+    >
       <ScrollView
         keyboardShouldPersistTaps={'always'}
         bounces={false}

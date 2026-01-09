@@ -30,7 +30,7 @@ import Accordion from 'react-native-collapsible/Accordion';
 import moment from 'moment';
 
 // manual import
-import { COLORS, Styles } from '../../../Theme';
+import { COLORS, CONSTANTS, Styles } from '../../../Theme';
 import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
 import Images from '../../../Assets/Images';
@@ -683,7 +683,10 @@ const BasketInvest: React.FC<BasketRouteProps> = (props: BasketRouteProps) => {
     );
   };
   return (
-    <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]} edges={['top']}>
+    <SafeAreaView
+      style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}
+      forceInset={CONSTANTS.forceInset}
+    >
       <View style={[Styles.flexOne]}>
         <Statusbar type={1} />
         <KeyboardAvoidingView

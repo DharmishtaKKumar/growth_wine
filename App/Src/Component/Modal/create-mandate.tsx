@@ -15,6 +15,7 @@ import {
   Platform,
   TouchableOpacity,
 } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { COLORS, Styles } from '../../../Theme';
 import { scaleWidth } from '../../../Helper/responsive';
 import Icon from '../../../Assets/icon';
@@ -31,6 +32,8 @@ type StatusProps = {
 };
 
 const CreateMandateModal: React.FC<StatusProps> = (props: StatusProps) => {
+  const insets = useSafeAreaInsets();
+
   // useState variables
   const [title, setTitle] = useState<string>(props.title);
   const [amount, setAmount] = useState<number>(85000);
@@ -89,6 +92,7 @@ const CreateMandateModal: React.FC<StatusProps> = (props: StatusProps) => {
             Styles.alignItemsCenter,
             Styles.justifyFlexEnd,
             Styles.backgroundColorModal,
+            { paddingBottom: insets.bottom },
           ]}
         >
           <View

@@ -5,13 +5,13 @@
  * Version : v1.1
  */
 import React, { useEffect, useState } from 'react';
-import { View, ScrollView, Text, Keyboard } from 'react-native';
+import { View, ScrollView, Text, Keyboard, KeyboardAvoidingView, Platform } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { RouteProp, useIsFocused, useNavigation } from '@react-navigation/native';
 
 // manual import
-import { Styles } from '../../../Theme';
+import { CONSTANTS, Styles } from '../../../Theme';
 import { PrimaryButton } from '../../Component/Button';
 import { Statusbar } from '../../Component/Statusbar';
 import { CustomNavBar } from '../../Component/Header';
@@ -125,6 +125,22 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
   const [nomineeNumber, setNomineeNumber] = useState<number>(0);
   const [showEditAllocationModal, setEditAllocationModal] = useState<boolean>(false);
   const [existingNominees, setExistingNominees] = useState<any[]>([]);
+  const [keyBoardOffsetHeight, setKeyboardOffsetHeight] = useState<number>(0);
+
+  useEffect(() => {
+    const keyboardWillShowListener = Keyboard.addListener('keyboardDidShow', (e) => {
+      setKeyboardOffsetHeight(e.endCoordinates.height);
+    });
+
+    const keyboardWillHideListener = Keyboard.addListener('keyboardDidHide', () => {
+      setKeyboardOffsetHeight(0);
+    });
+
+    return () => {
+      keyboardWillHideListener.remove();
+      keyboardWillShowListener.remove();
+    };
+  }, []);
 
   useEffect(() => {
     _getStates();
@@ -706,66 +722,75 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
   }
 
   return (
-    <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]} edges={['top']}>
+    <SafeAreaView
+      style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}
+      forceInset={CONSTANTS.forceInset}
+    >
       <Statusbar type={1} />
-      <ScrollView
-        keyboardShouldPersistTaps={'always'}
-        bounces={false}
-        overScrollMode="never"
-        showsVerticalScrollIndicator={false}
-        contentContainerStyle={[Styles.padding16]}
+      <KeyboardAvoidingView
+        behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
+        enabled={Platform.OS === 'ios' ? true : keyBoardOffsetHeight != 0}
+        style={[Styles.flexOne]}
       >
-        <CustomNavBar
-          navigationEnabled={true}
-          type={1}
-          title={nomineeStatus == 1 ? 'Add nominee details' : 'Update nominee details'}
-        />
-        <View>
-          <Text
-            style={[
-              Styles.poppinsMedium,
-              Styles.colorBlack,
-              Styles.fontSize16,
-              Styles.lineHeight20,
-            ]}
-          >
-            Nominee {nomineeNumber}
-          </Text>
-        </View>
-        <View style={[Styles.marginTop16]}>
+        <ScrollView
+          keyboardShouldPersistTaps={'always'}
+          bounces={false}
+          overScrollMode="never"
+          showsVerticalScrollIndicator={false}
+          contentContainerStyle={[Styles.padding16]}
+        >
+          <CustomNavBar
+            navigationEnabled={true}
+            type={1}
+            title={nomineeStatus == 1 ? 'Add nominee details' : 'Update nominee details'}
+          />
           <View>
-            <EditNomineeCard
-              data={nomineeData[nomineeData.length - 1]}
-              relationData={GENERAL_DATA?.general_data?.nominee_relation}
-              documentType={GENERAL_DATA?.general_data?.nominee_identity_proof}
-              countries={GENERAL_DATA?.country_data}
-              states={states}
-              error={nomineeErrors}
-              index={nomineeData.length - 1}
-              updatedData={_handleNomineeData}
+            <Text
+              style={[
+                Styles.poppinsMedium,
+                Styles.colorBlack,
+                Styles.fontSize16,
+                Styles.lineHeight20,
+              ]}
+            >
+              Nominee {nomineeNumber}
+            </Text>
+          </View>
+          <View style={[Styles.marginTop16]}>
+            <View>
+              <EditNomineeCard
+                data={nomineeData[nomineeData.length - 1]}
+                relationData={GENERAL_DATA?.general_data?.nominee_relation}
+                documentType={GENERAL_DATA?.general_data?.nominee_identity_proof}
+                countries={GENERAL_DATA?.country_data}
+                states={states}
+                error={nomineeErrors}
+                index={nomineeData.length - 1}
+                updatedData={_handleNomineeData}
+              />
+            </View>
+          </View>
+          <View style={[Styles.marginBottom20]}>
+            <RadioGroup
+              data={GENERAL_DATA?.general_data?.nominations_info_visibility}
+              isMandatory={true}
+              label={'Nominee visibility on account statement'}
+              selectedItem={statementVisibility}
+              onSelectItem={_handleSelectStatementVisibility}
             />
           </View>
-        </View>
-        <View style={[Styles.marginBottom20]}>
-          <RadioGroup
-            data={GENERAL_DATA?.general_data?.nominations_info_visibility}
-            isMandatory={true}
-            label={'Nominee visibility on account statement'}
-            selectedItem={statementVisibility}
-            onSelectItem={_handleSelectStatementVisibility}
-          />
-        </View>
-        <View style={[Styles.marginTop24]}>
-          <PrimaryButton
-            type={1}
-            loading={apiLoading}
-            isDisabled={apiLoading}
-            card={false}
-            label={nomineeStatus == 1 ? 'Add new nominee' : 'Update nominee'}
-            onPress={_handleAddNominee}
-          />
-        </View>
-      </ScrollView>
+          <View style={[Styles.marginTop24]}>
+            <PrimaryButton
+              type={1}
+              loading={apiLoading}
+              isDisabled={apiLoading}
+              card={false}
+              label={nomineeStatus == 1 ? 'Add new nominee' : 'Update nominee'}
+              onPress={_handleAddNominee}
+            />
+          </View>
+        </ScrollView>
+      </KeyboardAvoidingView>
 
       {showOtpModal && (
         <VerifyOtpModal

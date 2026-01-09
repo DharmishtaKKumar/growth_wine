@@ -17,6 +17,7 @@ import {
   ScrollView,
   TouchableOpacity,
 } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 // manual import
 import { COLORS, Styles } from '../../../Theme';
@@ -35,6 +36,8 @@ type EditAllocationModalProps = {
 const EditAllocationModal: React.FC<EditAllocationModalProps> = (
   props: EditAllocationModalProps,
 ) => {
+  const insets = useSafeAreaInsets();
+
   // useState variables
   const [visible, setVisible] = useState(props?.show);
   const [edit, setEdit] = useState(false);
@@ -216,7 +219,14 @@ const EditAllocationModal: React.FC<EditAllocationModalProps> = (
       visible={visible}
       onRequestClose={_handleClose}
     >
-      <View style={[Styles.flexOne, Styles.justifyFlexEnd, Styles.backgroundColorModal]}>
+      <View
+        style={[
+          Styles.flexOne,
+          Styles.justifyFlexEnd,
+          Styles.backgroundColorModal,
+          { paddingBottom: insets.bottom },
+        ]}
+      >
         <View
           style={[
             Styles.borderTopLeftRadius12,

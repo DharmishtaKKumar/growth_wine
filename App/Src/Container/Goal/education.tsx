@@ -24,7 +24,7 @@ import { StackNavigationProp } from '@react-navigation/stack';
 import Toast from 'react-native-toast-message';
 
 // manual import
-import { Styles } from '../../../Theme';
+import { CONSTANTS, Styles } from '../../../Theme';
 import Images from '../../../Assets/Images';
 import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
@@ -251,7 +251,10 @@ const Education: React.FC<ChildProps> = (props: ChildProps) => {
     }
   }
   return (
-    <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorDark]} edges={['top']}>
+    <SafeAreaView
+      style={[Styles.flexGrowOne, Styles.backgroundColorDark]}
+      forceInset={CONSTANTS.forceInset}
+    >
       <View style={[Styles.flexOne]}>
         <Statusbar type={3} />
         {screenLoader == true ? (

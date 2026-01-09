@@ -12,7 +12,7 @@ import { StackNavigationProp } from '@react-navigation/stack';
 import { RouteProp, useNavigation } from '@react-navigation/native';
 
 // manual import
-import { COLORS, Styles } from '../../../Theme';
+import { COLORS, CONSTANTS, Styles } from '../../../Theme';
 import Images from '../../../Assets/Images';
 import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
@@ -190,7 +190,7 @@ const BankDetail: React.FC<BankRouteProps> = (props: BankRouteProps) => {
   const _handleGoBack = () => {
     setDeleteBankSuccessModal(false);
     console.log('back console');
-    navigation.replace('manage-bank');
+    navigation.goBack();
   };
 
   // Function - delete mandate
@@ -468,7 +468,10 @@ const BankDetail: React.FC<BankRouteProps> = (props: BankRouteProps) => {
   };
 
   return (
-    <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]} edges={['top']}>
+    <SafeAreaView
+      style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}
+      forceInset={CONSTANTS.forceInset}
+    >
       <Statusbar type={1} />
 
       {screenLoader == true ? (

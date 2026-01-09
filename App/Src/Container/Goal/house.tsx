@@ -23,7 +23,7 @@ import { RouteProp, useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
 
 // manual import
-import { Styles } from '../../../Theme';
+import { CONSTANTS, Styles } from '../../../Theme';
 import Images from '../../../Assets/Images';
 import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
@@ -251,7 +251,10 @@ const House: React.FC<HouseGoalProps> = (props: HouseGoalProps) => {
   }
 
   return (
-    <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorDark]} edges={['top']}>
+    <SafeAreaView
+      style={[Styles.flexGrowOne, Styles.backgroundColorDark]}
+      forceInset={CONSTANTS.forceInset}
+    >
       <View style={[Styles.flexOne]}>
         <Statusbar type={3} />
         {screenLoader == true ? (

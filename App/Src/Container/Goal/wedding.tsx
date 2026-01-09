@@ -20,7 +20,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 // manual import
-import { Styles } from '../../../Theme';
+import { CONSTANTS, Styles } from '../../../Theme';
 import Images from '../../../Assets/Images';
 import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
@@ -250,7 +250,10 @@ const Wedding: React.FC<WeddingRouteProps> = (props: WeddingRouteProps) => {
   }
 
   return (
-    <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorDark]} edges={['top']}>
+    <SafeAreaView
+      style={[Styles.flexGrowOne, Styles.backgroundColorDark]}
+      forceInset={CONSTANTS.forceInset}
+    >
       <View style={[Styles.flexOne]}>
         <Statusbar type={3} />
         {screenLoader == true ? (

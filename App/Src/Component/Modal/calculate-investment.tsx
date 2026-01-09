@@ -8,6 +8,7 @@
 import React from 'react';
 import { Modal, Text, TouchableOpacity, View } from 'react-native';
 import FastImage from 'react-native-fast-image';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 // manual import
 import { COLORS, Styles } from '../../../Theme';
@@ -25,6 +26,7 @@ type SetBiometricProp = {
 };
 
 const CalculateInvestmentModal: React.FC<SetBiometricProp> = (props: SetBiometricProp) => {
+  const insets = useSafeAreaInsets();
   // handle onClose
   const _onClose = () => {
     props.onClose?.();
@@ -38,6 +40,7 @@ const CalculateInvestmentModal: React.FC<SetBiometricProp> = (props: SetBiometri
           Styles.alignItemsCenter,
           Styles.justifyFlexEnd,
           Styles.backgroundColorModal,
+          { paddingBottom: insets.bottom },
         ]}
       >
         <View

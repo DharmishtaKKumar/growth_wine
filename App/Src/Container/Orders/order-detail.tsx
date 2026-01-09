@@ -11,7 +11,7 @@ import { View, Text, Image, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { RouteProp } from '@react-navigation/native';
 // manual imports
-import { COLORS, Styles } from '../../../Theme';
+import { COLORS, CONSTANTS, Styles } from '../../../Theme';
 import { ScrollView } from 'react-native';
 import { CustomNavBar } from '../../Component/Header';
 import { _formatToRupees, _getSuffixesDate } from '../../../Helper/converter';
@@ -299,7 +299,10 @@ const OrderDetail: React.FC<OrderDetailRouteProps> = (props: OrderDetailRoutePro
     }
   }
   return (
-    <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]} edges={['top']}>
+    <SafeAreaView
+      style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}
+      forceInset={CONSTANTS.forceInset}
+    >
       <Statusbar type={1} />
       <View style={[Styles.paddingLeft16, Styles.paddingTop16]}>
         <CustomNavBar type={1} navigationEnabled={true} title={'Orders'} />

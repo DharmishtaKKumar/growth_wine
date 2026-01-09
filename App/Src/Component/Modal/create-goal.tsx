@@ -16,6 +16,7 @@ import {
   KeyboardAvoidingView,
   Platform,
 } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { COLORS, Styles } from '../../../Theme';
 import { PrimaryButton } from '../Button';
 import Icon from '../../../Assets/icon';
@@ -44,6 +45,7 @@ const CHIP = [
   },
 ];
 const CreateGoal: React.FC<CreateGoalProps> = (props: CreateGoalProps) => {
+  const insets = useSafeAreaInsets();
   // useRef variable
   const nameRef = useRef<TextInput>(null);
 
@@ -102,6 +104,7 @@ const CreateGoal: React.FC<CreateGoalProps> = (props: CreateGoalProps) => {
           Styles.alignItemsCenter,
           Styles.justifyFlexEnd,
           Styles.backgroundColorModal,
+          { paddingBottom: insets.bottom },
         ]}
       >
         <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>

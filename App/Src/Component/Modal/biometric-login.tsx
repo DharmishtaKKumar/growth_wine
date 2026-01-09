@@ -9,6 +9,7 @@
 import { View, Text, Modal, TouchableOpacity, Image, ActivityIndicator } from 'react-native';
 import React, { useEffect } from 'react';
 import ReactNativeBiometrics, { BiometryTypes } from 'react-native-biometrics';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 // manual import
 import { COLORS, Styles } from '../../../Theme';
@@ -23,6 +24,8 @@ type LoginBiometricProp = {
   biometricLogin?: () => void;
 };
 const BiometricLoginModal: React.FC<LoginBiometricProp> = (props: LoginBiometricProp) => {
+  const insets = useSafeAreaInsets();
+
   const rnBiometrics = new ReactNativeBiometrics();
 
   useEffect(() => {
@@ -80,6 +83,7 @@ const BiometricLoginModal: React.FC<LoginBiometricProp> = (props: LoginBiometric
           Styles.alignItemsCenter,
           Styles.justifyFlexEnd,
           Styles.backgroundColorModal,
+          { paddingBottom: insets.bottom },
         ]}
       >
         <View

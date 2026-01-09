@@ -10,6 +10,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { View, Modal, TextInput } from 'react-native';
 import CalendarPicker from 'react-native-calendar-picker';
 import moment from 'moment';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 //manual imports
 import { COLORS, Styles } from '../../../Theme';
@@ -32,6 +33,7 @@ type CalendarProps = {
 const CalendarModal: React.FC<CalendarProps> = (props: CalendarProps) => {
   const calendarRef = useRef<TextInput>(null);
   const firstRun = useRef(true);
+  const insets = useSafeAreaInsets();
 
   //useState variables
   const [dateSelected, setDateSelected] = useState<string>('');
@@ -123,6 +125,7 @@ const CalendarModal: React.FC<CalendarProps> = (props: CalendarProps) => {
           Styles.alignItemsCenter,
           Styles.justifyFlexEnd,
           Styles.backgroundColorModal,
+          { paddingBottom: insets.bottom },
         ]}
       >
         <View

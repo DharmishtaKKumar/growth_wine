@@ -10,6 +10,7 @@ import { View, Text, Modal } from 'react-native';
 import { Styles } from '../../../Theme';
 import { Image } from 'react-native';
 import Images from '../../../Assets/Images';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 // Define the type of data object
 type PennyDropProps = {
@@ -18,6 +19,7 @@ type PennyDropProps = {
 };
 
 const PennyDrop: React.FC<PennyDropProps> = (props: PennyDropProps) => {
+  const insets = useSafeAreaInsets();
   // on close modal
   const _onClose = () => {
     props.onClose();
@@ -36,6 +38,7 @@ const PennyDrop: React.FC<PennyDropProps> = (props: PennyDropProps) => {
           Styles.alignItemsCenter,
           Styles.justifyFlexEnd,
           Styles.backgroundColorModal,
+          { paddingBottom: insets.bottom },
         ]}
       >
         <View

@@ -16,6 +16,7 @@ import { useSelector } from 'react-redux';
 import { useIsFocused, useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { PrimaryButton } from '../Button';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 type ResumeKycModalProps = {
   show: boolean;
@@ -104,6 +105,7 @@ type RootStackParamList = {
 type NavigationType = StackNavigationProp<RootStackParamList>;
 
 const ResumeKycModal: React.FC<ResumeKycModalProps> = (props: ResumeKycModalProps) => {
+  const insets = useSafeAreaInsets();
   // useNavigation variable
   const navigation = useNavigation<NavigationType>();
 
@@ -205,6 +207,7 @@ const ResumeKycModal: React.FC<ResumeKycModalProps> = (props: ResumeKycModalProp
             Styles.borderTopRightRadius12,
             Styles.backgroundColorWhite,
             Styles.padding16,
+            { paddingBottom: insets.bottom },
           ]}
         >
           <View style={[Styles.rowSpaceCenter, Styles.marginBottom4]}>

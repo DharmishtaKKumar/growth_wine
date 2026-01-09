@@ -294,7 +294,7 @@ const OrderInfoCard: React.FC<OrderInfoProps> = (props: OrderInfoProps) => {
           <>
             <View style={[Styles.row, Styles.spaceBetween]}>
               <View>
-                <OrderDetails title={'Date'} data={data?.order_date} is_date={true} />
+                <OrderDetails title={'Date'} data={data?.order_date} is_date={false} />
               </View>
               <View>
                 <OrderDetails

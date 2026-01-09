@@ -248,9 +248,8 @@ const Home: React.FC = () => {
     };
     try {
       const response = await Service(get, api, params, token);
-      console.log(api, 'response ::=>', JSON.stringify(response));
+      // console.log(api, 'response ::=>', JSON.stringify(response));
       if (response.status_code == 200) {
-        // console.log('BASKET_DATA_____!', basketData);
         setHomeData(response?.data);
         setDashboardData(response?.data?.portfolio_data);
         if (
@@ -282,7 +281,7 @@ const Home: React.FC = () => {
     const params = null;
     try {
       const response = await Service(get, api, params, token);
-      console.log(api, 'response ::=>', JSON.stringify(response));
+      // console.log(api, 'response ::=>', JSON.stringify(response));
       if (response.status_code == 200) {
         // console.log(api, '=>', JSON.stringify(response));
       }

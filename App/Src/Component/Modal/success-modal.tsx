@@ -1,4 +1,5 @@
 import { View, Text, Modal, ImageBackground, TouchableOpacity } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import React from 'react';
 import Images from '../../../Assets/Images';
 import { PrimaryButton } from '../Button';
@@ -20,6 +21,8 @@ type SuccessProps = {
 };
 
 const SuccessModal: React.FC<SuccessProps> = (props: SuccessProps) => {
+  const insets = useSafeAreaInsets();
+
   // Function - handle close
   const _onClose = () => {
     props.onClose();
@@ -44,6 +47,7 @@ const SuccessModal: React.FC<SuccessProps> = (props: SuccessProps) => {
           Styles.alignItemsCenter,
           Styles.justifyFlexEnd,
           Styles.backgroundColorModal,
+          { paddingBottom: insets.bottom },
         ]}
       >
         <View

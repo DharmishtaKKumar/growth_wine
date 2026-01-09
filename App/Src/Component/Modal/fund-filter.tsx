@@ -6,6 +6,7 @@ import { scaleWidth } from '../../../Helper/responsive';
 import { PrimaryButton } from '../Button';
 import { SearchInput } from '../FormElements';
 import { TouchableWithoutFeedback } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 type FundFilterProps = {
   show: boolean;
@@ -15,6 +16,7 @@ type FundFilterProps = {
 };
 
 const FundFilterModal: React.FC<FundFilterProps> = (props: FundFilterProps) => {
+  const insets = useSafeAreaInsets();
   const [activeTab, setActiveTab] = useState<any>(props.data[0]);
   const [data, setData] = useState<any>(props.data);
   const [selectedFilters, setSelectedFilters] = useState<Record<number, any[]>>({});
@@ -171,6 +173,7 @@ const FundFilterModal: React.FC<FundFilterProps> = (props: FundFilterProps) => {
             Styles.alignItemsCenter,
             Styles.justifyFlexEnd,
             Styles.backgroundColorModal,
+            { paddingBottom: insets.bottom },
           ]}
         >
           <View
