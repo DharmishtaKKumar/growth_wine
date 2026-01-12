@@ -21,7 +21,7 @@ import { StackNavigationProp } from '@react-navigation/stack';
 import { RouteProp, useIsFocused, useNavigation } from '@react-navigation/native';
 
 // manual import
-import { COLORS, Styles } from '../../../Theme';
+import { COLORS, CONSTANTS, Styles } from '../../../Theme';
 import Images from '../../../Assets/Images';
 import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
@@ -656,7 +656,10 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
   // console.log('============== b', data?.portfolio?.holdings);
 
   return (
-    <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorDark]} edges={['top']}>
+    <SafeAreaView
+      style={[Styles.flexGrowOne, Styles.backgroundColorDark]}
+      forceInset={CONSTANTS.forceInset}
+    >
       <View style={[Styles.flexOne]}>
         <Statusbar type={3} />
         <ImageBackground source={Images.basket_detail_bg} style={[Styles.Width360, Styles.flexOne]}>

@@ -20,7 +20,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import LinearGradient from 'react-native-linear-gradient';
 
 // manual import
-import { COLORS, Styles } from '../../../Theme';
+import { COLORS, CONSTANTS, Styles } from '../../../Theme';
 import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
 import Images from '../../../Assets/Images';
@@ -217,12 +217,17 @@ const BasketsBreakdown: React.FC<BasketBreakdownRouteProp> = (props: BasketBreak
       const response = await Service(get, api, params, token);
       console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
       if (response.status_code == 200) {
-        // if (sipAmount != null && response?.data?.mandate_status == false && response?.data?.mandate_id == null) {
-        //   _createMandate();
-        // } else {
-        //   setShowOtpModal(true);
-        // }
-        setShowOtpModal(true);
+        setPaymentMethodModalStatus(false);
+        if (
+          sipAmount != null &&
+          response?.data?.mandate_status == false &&
+          response?.data?.mandate_id == null
+        ) {
+          _createMandate();
+        } else {
+          setShowOtpModal(true);
+        }
+        // setShowOtpModal(true);
       } else {
         Toast.show({ type: 'failure', text1: response?.message ?? '' });
       }
@@ -265,26 +270,26 @@ const BasketsBreakdown: React.FC<BasketBreakdownRouteProp> = (props: BasketBreak
   }
 
   // API Function - create mandate
-  // async function _createMandate() {
-  //   const get = true;
-  //   const api = 'mandate/create';
-  //   const token = null;
-  //   const params = null;
-  //   try {
-  //     const response = await Service(get, api, params, token);
-  //     console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
-  //     if (response.status_code == 200) {
-  //       navigation.navigate('web-view', {
-  //         url: response?.data?.mandate_url ?? '',
-  //         type: 'MANDATE',
-  //       });
-  //     } else {
-  //       Toast.show({ type: 'failure', text1: response?.message ?? '' });
-  //     }
-  //   } catch (err) {
-  //     console.log('Something went wrong', err);
-  //   }
-  // }
+  async function _createMandate() {
+    const get = true;
+    const api = 'mandate/create';
+    const token = null;
+    const params = null;
+    try {
+      const response = await Service(get, api, params, token);
+      console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
+      if (response.status_code == 200) {
+        navigation.navigate('web-view', {
+          url: response?.data?.mandate_url ?? '',
+          type: 'MANDATE',
+        });
+      } else {
+        Toast.show({ type: 'failure', text1: response?.message ?? '' });
+      }
+    } catch (err) {
+      console.log('Something went wrong', err);
+    }
+  }
 
   return (
     <SafeAreaView

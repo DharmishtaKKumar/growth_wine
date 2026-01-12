@@ -45,6 +45,7 @@ const Webviews: React.FC<WebViewProps> = (props: WebViewProps) => {
   const failureMessageRef = useRef<string>('');
   const [successModalStatus, setSuccessModalStatus] = useState<boolean>(false);
   const [orderId] = useState<number>(props?.route?.params?.order_id);
+  const [mandateId] = useState<number>(props?.route?.params?.mandate_id);
 
   useEffect(() => {
     if (props?.route?.params?.type === 'PAYMENT') {
@@ -53,9 +54,10 @@ const Webviews: React.FC<WebViewProps> = (props: WebViewProps) => {
       // }, 4000);
       _getPaymentStatus(props?.route?.params?.order_id);
     } else if (props?.route?.params?.type === 'MANDATE') {
-      setTimeout(() => {
-        navigation.goBack();
-      }, 3000);
+      // setTimeout(() => {
+      //   navigation.goBack();
+      // }, 3000);
+      _getMandateStatus(props?.route?.params?.mandate_id);
     }
   }, []);
 
@@ -177,7 +179,28 @@ const Webviews: React.FC<WebViewProps> = (props: WebViewProps) => {
       if (response.status_code == 200) {
         setTimeout(() => {
           setSuccessModalStatus(true);
-        }, 4000);
+        }, 3000);
+      }
+    } catch (err) {
+      console.log('Something went wrong', err);
+    }
+  }
+
+  // API Function - get mandate status
+  async function _getMandateStatus(mandate_id: number) {
+    const get = false;
+    const api = 'mandate/status';
+    const token = null;
+    const params = {
+      mandate_id: mandate_id ? mandate_id : mandateId,
+    };
+    try {
+      const response = await Service(get, api, params, token);
+      console.log(api, '==>', JSON.stringify(response), JSON.stringify(params));
+      if (response.status_code == 200) {
+        setTimeout(() => {
+          setSuccessModalStatus(true);
+        }, 2000);
       }
     } catch (err) {
       console.log('Something went wrong', err);
@@ -209,9 +232,9 @@ const Webviews: React.FC<WebViewProps> = (props: WebViewProps) => {
       {successModalStatus && (
         <SuccessModal
           show={successModalStatus}
-          content={'Payment successful'}
-          message={'Payment is successfully done'}
-          label="Go back"
+          content={type == 'MANDATE' ? 'Mandate created successfully' : 'Payment successful'}
+          message={type == 'MANDATE' ? 'Mandate created' : 'Payment is successfully done'}
+          label={type == 'MANDATE' ? 'View order details' : 'Go back'}
           onClose={_handleSuccessModalClose}
           onPress={_handleSuccessPrimary}
         />

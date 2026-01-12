@@ -441,16 +441,17 @@ const BasketInvest: React.FC<BasketRouteProps> = (props: BasketRouteProps) => {
       const response = await Service(get, api, params, token);
       console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
       if (response.status_code == 200) {
-        // if (
-        //   sipAmount != null &&
-        //   response?.data?.mandate_status == false &&
-        //   response?.data?.mandate_id == null
-        // ) {
-        //   _createMandate();
-        // } else {
-        //   setShowOtpModal(true);
-        // }
-        setShowOtpModal(true);
+        setPaymentMethodModalStatus(false);
+        if (
+          sipAmount != null &&
+          response?.data?.mandate_status == false &&
+          response?.data?.mandate_id == null
+        ) {
+          _createMandate();
+        } else {
+          setShowOtpModal(true);
+        }
+        // setShowOtpModal(true);
       } else {
         Toast.show({ type: 'failure', text1: response?.message ?? '' });
       }
@@ -493,26 +494,27 @@ const BasketInvest: React.FC<BasketRouteProps> = (props: BasketRouteProps) => {
   }
 
   // API Function - create mandate
-  // async function _createMandate() {
-  //   const get = true;
-  //   const api = 'mandate/create';
-  //   const token = null;
-  //   const params = null;
-  //   try {
-  //     const response = await Service(get, api, params, token);
-  //     console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
-  //     if (response.status_code == 200) {
-  //       navigation.navigate('web-view', {
-  //         url: response?.data?.mandate_url ?? '',
-  //         type: 'MANDATE',
-  //       });
-  //     } else {
-  //       Toast.show({ type: 'failure', text1: response?.message ?? '' });
-  //     }
-  //   } catch (err) {
-  //     console.log('Something went wrong', err);
-  //   }
-  // }
+  async function _createMandate() {
+    const get = true;
+    const api = 'mandate/create';
+    const token = null;
+    const params = null;
+    try {
+      const response = await Service(get, api, params, token);
+      console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
+      if (response.status_code == 200) {
+        navigation.navigate('web-view', {
+          url: response?.data?.mandate_url ?? '',
+          type: 'MANDATE',
+          mandate_id: response?.data?.mandate_id,
+        });
+      } else {
+        Toast.show({ type: 'failure', text1: response?.message ?? '' });
+      }
+    } catch (err) {
+      console.log('Something went wrong', err);
+    }
+  }
 
   // render header
   const _renderHeader = (content: any, index: number, is_active: boolean) => {
