@@ -320,7 +320,7 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
                         : Styles.colorBlack,
                     ]}
                   >
-                    {data?.nav_percentage > 0 ? '+' : data?.nav_percentage < 0 ? '-' : ''}
+                    {data?.nav_percentage > 0 ? '+' : data?.nav_percentage < 0 ? '' : ''}
                     {data?.nav_percentage}%
                   </Text>{' '}
                   <Text style={[Styles.poppinsRegular]}>(1 day)</Text>

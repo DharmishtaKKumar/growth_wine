@@ -14,6 +14,7 @@ import {
   ScrollView,
   TouchableOpacity,
   ImageBackground,
+  KeyboardAvoidingView,
   Image,
   Dimensions,
   FlatList,
@@ -40,7 +41,6 @@ import { _formatToRupees } from '../../../Helper/converter';
 import { Tabs } from '../../Component/Tabs';
 import { PrimaryButton } from '../../Component/Button';
 import { Statusbar } from '../../Component/Statusbar';
-import { KeyboardAvoidingView } from 'react-native';
 import { Platform } from 'react-native';
 import { Service } from '../../../Service';
 import Toast from 'react-native-toast-message';
@@ -238,9 +238,11 @@ const BasketInvest: React.FC<BasketRouteProps> = (props: BasketRouteProps) => {
     if (selectedTabId == 1) {
       const total_sip = sipAmount + name;
       setSIPAmount(total_sip);
+      setLumpsumAmount(null);
     } else {
       const total_lumpsum = lumpsumAmount + name;
       setLumpsumAmount(total_lumpsum);
+      setSIPAmount(null);
     }
   };
 
@@ -589,6 +591,7 @@ const BasketInvest: React.FC<BasketRouteProps> = (props: BasketRouteProps) => {
             Styles.backgroundColorWhite,
             Styles.alignSelfFlexStart,
             // Styles.marginTop8,
+            isSlider == true && Styles.marginBottom8,
           ]}
         >
           <Text

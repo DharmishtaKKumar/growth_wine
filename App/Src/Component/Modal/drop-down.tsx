@@ -123,7 +123,7 @@ const DropDownModal: React.FC<DropDownProps> = (props: DropDownProps) => {
               Styles.backgroundColorWhite,
               Styles.padding16,
               Styles.paddingTop16,
-              Styles.minHeight30,
+              // Styles.minHeight30,
               Styles.maxHeight70,
             ]}
           >

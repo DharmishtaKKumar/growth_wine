@@ -142,6 +142,7 @@ export default function Slider(props: SliderProps): React.JSX.Element {
           >
             <TextInput
               style={[
+                Styles.flexOne,
                 Styles.fontSize12,
                 Styles.lineHeight16,
                 props.type == 1 ? Styles.poppinsSemiBold : Styles.poppinsRegular,

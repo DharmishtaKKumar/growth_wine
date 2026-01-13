@@ -56,7 +56,7 @@ const CompleteKYC: React.FC = () => {
               Styles.colorBlack,
             ]}
           >
-            Complete your KYC in under few minutes to get started
+            Complete your KYC in under a few minutes to get started
           </Text>
           <View style={[Styles.rowCenter, Styles.marginVertical12]}>
             <View

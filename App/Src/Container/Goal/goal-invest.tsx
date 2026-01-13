@@ -339,9 +339,11 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
     if (selectedTabId == 1) {
       const total_sip = sipAmount + name;
       setSIPAmount(total_sip);
+      setLumpsumAmount(null);
     } else {
       const total_lumpsum = lumpsumAmount + name;
       setLumpsumAmount(total_lumpsum);
+      setSIPAmount(null);
     }
   };
 

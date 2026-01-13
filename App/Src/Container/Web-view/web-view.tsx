@@ -193,6 +193,7 @@ const Webviews: React.FC<WebViewProps> = (props: WebViewProps) => {
     const token = null;
     const params = {
       mandate_id: mandate_id ? mandate_id : mandateId,
+      status: 'SUCCESS',
     };
     try {
       const response = await Service(get, api, params, token);

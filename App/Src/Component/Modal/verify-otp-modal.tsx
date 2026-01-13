@@ -151,7 +151,7 @@ const VerifyOtpModal: React.FC<VerifyOTPModalProps> = (props: VerifyOTPModalProp
       onRequestClose={() => _onClose()}
     >
       <KeyboardAvoidingView
-        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        behavior={'padding'}
         enabled={Platform.OS === 'ios' ? true : keyBoardOffsetHeight != 0}
         keyboardShouldPersistTaps={'always'}
         style={[Styles.flexOne]}
@@ -171,7 +171,10 @@ const VerifyOtpModal: React.FC<VerifyOTPModalProps> = (props: VerifyOTPModalProp
               Styles.borderTopLeftRadius24,
               Styles.borderTopRightRadius24,
               Styles.backgroundColorWhite,
-              { paddingBottom: keyBoardOffsetHeight > 0 ? 0 : insets.bottom },
+              {
+                paddingBottom:
+                  keyBoardOffsetHeight > 0 ? scaleWidth(16) : insets.bottom + scaleWidth(16),
+              },
             ]}
           >
             <View style={[Styles.rowSpaceCenter, Styles.marginBottom16]}>
@@ -230,7 +233,7 @@ const VerifyOtpModal: React.FC<VerifyOTPModalProps> = (props: VerifyOTPModalProp
               focusId={focusId}
               onFocus={() => _onFocusAnimation('otp')}
               onBlur={() => _onBlurAnimation()}
-              // onSubmit={_handleOtpInput}
+              onSubmit={() => Keyboard.dismiss()}
               onChangeValue={_handleOtp}
             />
             <View style={[Styles.rowCenter, Styles.marginTop16, Styles.marginBottom20]}>

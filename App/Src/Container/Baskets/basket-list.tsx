@@ -13,7 +13,7 @@ import { useIsFocused, useNavigation } from '@react-navigation/native';
 import { FlatList } from 'react-native';
 
 // manual import
-import { CONSTANTS, Styles } from '../../../Theme';
+import { Styles } from '../../../Theme';
 import { CustomNavBar } from '../../Component/Header';
 import { BasketCard } from '../../Component/Cards';
 import { Statusbar } from '../../Component/Statusbar';
@@ -109,10 +109,7 @@ const BasketList: React.FC = () => {
   }
 
   return (
-    <SafeAreaView
-      style={[Styles.flexGrowOne, Styles.backgroundColorDark]}
-      forceInset={CONSTANTS.forceInset}
-    >
+    <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorDark]} edges={['top']}>
       <View style={[Styles.backgroundColorWhite, Styles.flexOne]}>
         <Statusbar type={1} />
 
