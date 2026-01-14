@@ -22,12 +22,13 @@ import { Statusbar } from '../../Component/Statusbar';
 import COLOUR from '../../../Theme/colors';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { useNavigation } from '@react-navigation/native';
-import { useSelector } from 'react-redux';
 import Toast from 'react-native-toast-message';
 import { launchCamera, launchImageLibrary } from 'react-native-image-picker';
 import { ImageSelector } from '../../Component/Modal';
 import { AwsService, Service } from '../../../Service';
 import { ScreenLoader } from '../../Component/Others';
+import { Store } from '../../../Store';
+import { _getProfile } from '../../../Helper';
 
 // Define the parameter types for each screen in the stack
 type RootStackParamList = {
@@ -37,9 +38,6 @@ type RootStackParamList = {
 type NavigationType = StackNavigationProp<RootStackParamList>;
 
 const Profile: React.FC = () => {
-  // useSelector variable
-  const PROFILE_DATA = useSelector((state: any) => state.Reducer.USER_DATA);
-
   const navigation = useNavigation<NavigationType>();
 
   // useState variables
@@ -47,12 +45,11 @@ const Profile: React.FC = () => {
   const [fileName, setFileName] = useState<string>('');
   const [fileLoading, setFileLoading] = useState<boolean>(false);
   const [selectorModalVisible, setSelectorModalVisible] = useState<boolean>(false);
+  const [screenLoader, setScreenLoader] = useState<boolean>(true);
 
   useEffect(() => {
-    console.log('PROFILE_DATA:::', JSON.stringify(PROFILE_DATA));
-    setProfileData(PROFILE_DATA);
-    setFileName(PROFILE_DATA?.profile_image);
-  }, [PROFILE_DATA]);
+    _getProfileData();
+  }, []);
 
   const _goBack = () => navigation.goBack();
 
@@ -237,21 +234,22 @@ const Profile: React.FC = () => {
   };
 
   // API - get profile
-  async function _getProfile() {
-    const get = true;
-    const api = 'profile/get';
-    const token = null;
-    const params = null;
+  async function _getProfileData() {
     try {
-      const response = await Service(get, api, params, token);
-      console.log('profile updated::', JSON.stringify(response));
-      if (response.status_code == 200) {
+      const auth_token = Store.getState().Reducer.USER_TOKEN;
+      const response = await _getProfile(auth_token);
+
+      if (response.status_code === 200) {
         setProfileData(response.data);
+        setFileName(response.data?.profile_image);
       }
+      setScreenLoader(false);
     } catch (err) {
-      console.log('Something went wrong', err);
+      console.log(err);
+      setScreenLoader(false);
     }
   }
+
   // API Function - upload image
   const _uploadProfileImage = async (image_url: any) => {
     setFileLoading(true);
@@ -267,7 +265,7 @@ const Profile: React.FC = () => {
       console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
       if (response.status_code === 200) {
         Toast.show({ type: 'success', text1: 'Profile image updated successfully' });
-        _getProfile();
+        _getProfileData();
       } else {
         Toast.show({ type: 'failure', text1: response?.message });
       }
@@ -321,185 +319,203 @@ const Profile: React.FC = () => {
 
   return (
     <SafeAreaView
-      style={[Styles.flexGrowOne, { backgroundColor: '#0F0F0F' }]}
+      style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}
       forceInset={CONSTANTS.forceInset}
     >
-      <ScrollView
-        keyboardShouldPersistTaps={'always'}
-        bounces={false}
-        style={[Styles.backgroundColorWhite, Styles.flexOne]}
-        overScrollMode="never"
-        showsVerticalScrollIndicator={false}
-      >
-        {/* status bar */}
-        <Statusbar type={3} />
-        <LinearGradient
-          colors={['#0F0F0F', '#251641', '#572FA4']}
-          start={{ x: 0.5, y: 0 }}
-          end={{ x: 0.5, y: 1 }}
-          style={[
-            Styles.flexOne,
-            Styles.borderBottomRightRadius16,
-            Styles.borderBottomLeftRadius16,
-          ]}
-        >
-          <ImageBackground
-            source={Images.screen_background}
-            style={[
-              Styles.flexOne,
-              Styles.borderBottomRightRadius16,
-              Styles.borderBottomLeftRadius16,
-              { overflow: 'hidden' },
-            ]}
-          >
-            {/* navigation bar */}
-            <View
-              style={[
-                Styles.rowCenter,
-                Styles.paddingBottom16,
-                Styles.paddingTop12,
-                Styles.paddingHorizontal16,
-              ]}
-            >
-              <View style={[Styles.marginRight16]}>
-                <TouchableOpacity
-                  activeOpacity={0.8}
-                  onPress={_goBack}
-                  hitSlop={{ top: 10, left: 10, right: 10, bottom: 10 }}
-                  style={[]}
-                >
-                  <Icon name={'back-arrow'} size={scaleWidth(20)} color={COLORS.WHITE} />
-                </TouchableOpacity>
-              </View>
+      {/* status bar */}
+      <Statusbar type={3} />
 
-              <Text
-                style={[
-                  Styles.poppinsMedium,
-                  Styles.fontSize16,
-                  Styles.lineHeight24,
-                  Styles.colorWhite,
-                ]}
-                numberOfLines={1}
-              >
-                Account details
-              </Text>
-            </View>
-            <View
+      {screenLoader == true ? (
+        <View style={[Styles.flexOne, Styles.center]}>
+          <ScreenLoader type={2} />
+        </View>
+      ) : (
+        <>
+          <ScrollView
+            keyboardShouldPersistTaps={'always'}
+            bounces={false}
+            style={[Styles.backgroundColorWhite, Styles.flexOne]}
+            overScrollMode="never"
+            showsVerticalScrollIndicator={false}
+          >
+            <LinearGradient
+              colors={['#0F0F0F', '#251641', '#572FA4']}
+              start={{ x: 0.5, y: 0 }}
+              end={{ x: 0.5, y: 1 }}
               style={[
-                Styles.paddingTop32,
-                Styles.row,
-                Styles.justifyCenter,
-                Styles.paddingHorizontal16,
+                Styles.flexOne,
+                Styles.borderBottomRightRadius16,
+                Styles.borderBottomLeftRadius16,
               ]}
             >
-              {PROFILE_DATA?.profile_image ? (
+              <ImageBackground
+                source={Images.screen_background}
+                style={[
+                  Styles.flexOne,
+                  Styles.borderBottomRightRadius16,
+                  Styles.borderBottomLeftRadius16,
+                  { overflow: 'hidden' },
+                ]}
+              >
+                {/* navigation bar */}
                 <View
                   style={[
-                    Styles.center,
-                    Styles.HeightWidth56,
-                    Styles.backgroundColorMagicMint,
-                    Styles.borderRadius48,
-                    Styles.marginRight24,
+                    Styles.rowCenter,
+                    Styles.paddingBottom16,
+                    Styles.paddingTop12,
+                    Styles.paddingHorizontal16,
                   ]}
                 >
-                  {fileLoading == true ? (
-                    <ScreenLoader type={2} />
-                  ) : (
-                    <Image
-                      source={{ uri: fileName }}
-                      style={[Styles.borderRadius48, Styles.HeightWidth56]}
-                    />
-                  )}
+                  <View style={[Styles.marginRight16]}>
+                    <TouchableOpacity
+                      activeOpacity={0.8}
+                      onPress={_goBack}
+                      hitSlop={{ top: 10, left: 10, right: 10, bottom: 10 }}
+                      style={[]}
+                    >
+                      <Icon name={'back-arrow'} size={scaleWidth(20)} color={COLORS.WHITE} />
+                    </TouchableOpacity>
+                  </View>
+
+                  <Text
+                    style={[
+                      Styles.poppinsMedium,
+                      Styles.fontSize16,
+                      Styles.lineHeight24,
+                      Styles.colorWhite,
+                    ]}
+                    numberOfLines={1}
+                  >
+                    Account details
+                  </Text>
                 </View>
-              ) : (
                 <View
                   style={[
-                    Styles.center,
-                    Styles.HeightWidth56,
-                    Styles.backgroundColorMagicMint,
-                    Styles.borderRadius48,
-                    Styles.marginRight24,
+                    Styles.paddingTop32,
+                    Styles.row,
+                    Styles.justifyCenter,
+                    Styles.paddingHorizontal16,
                   ]}
                 >
-                  {fileLoading == true ? (
-                    <ScreenLoader type={2} />
-                  ) : (
-                    <Text
+                  {profileData?.profile_image ? (
+                    <View
                       style={[
-                        Styles.fontSize32,
-                        Styles.lineHeight30,
-                        Styles.poppinsBold,
-                        Styles.colorLightBlack,
-                        Styles.textAlignCenter,
+                        Styles.center,
+                        Styles.HeightWidth56,
+                        Styles.backgroundColorMagicMint,
+                        Styles.borderRadius48,
+                        Styles.marginRight24,
                       ]}
                     >
-                      {PROFILE_DATA?.short_name}
-                    </Text>
+                      {fileLoading == true ? (
+                        <ScreenLoader type={2} />
+                      ) : (
+                        <Image
+                          source={{ uri: fileName }}
+                          style={[Styles.borderRadius48, Styles.HeightWidth56]}
+                        />
+                      )}
+                    </View>
+                  ) : (
+                    <View
+                      style={[
+                        Styles.center,
+                        Styles.HeightWidth56,
+                        Styles.backgroundColorMagicMint,
+                        Styles.borderRadius48,
+                        Styles.marginRight24,
+                      ]}
+                    >
+                      {fileLoading == true ? (
+                        <ScreenLoader type={2} />
+                      ) : (
+                        <Text
+                          style={[
+                            Styles.fontSize32,
+                            Styles.lineHeight30,
+                            Styles.poppinsBold,
+                            Styles.colorLightBlack,
+                            Styles.textAlignCenter,
+                          ]}
+                        >
+                          {profileData?.short_name}
+                        </Text>
+                      )}
+                    </View>
                   )}
                 </View>
-              )}
-            </View>
-            <TouchableOpacity
-              activeOpacity={0.8}
-              style={[
-                Styles.borderWidth1,
-                Styles.marginBottom24,
-                Styles.borderColorLavender,
-                Styles.HeightWidth22,
-                Styles.borderRadius56,
-                Styles.alignSelfCenter,
-                Styles.marginLeft10,
-                Styles.backgroundColorWhite,
-                Styles.marginTopMinus16,
-                Styles.justifyCenter,
-              ]}
-              onPress={() => _handlePhotoEdit()}
-            >
-              <Icon
-                name={'pencil'}
-                size={scaleWidth(10)}
-                color={COLOUR.LAVENDER}
-                style={[Styles.alignSelfCenter, Styles.paddingTop2]}
-              />
-            </TouchableOpacity>
-            {/* </View> */}
-          </ImageBackground>
-        </LinearGradient>
+                <TouchableOpacity
+                  activeOpacity={0.8}
+                  style={[
+                    Styles.borderWidth1,
+                    Styles.marginBottom24,
+                    Styles.borderColorLavender,
+                    Styles.HeightWidth22,
+                    Styles.borderRadius56,
+                    Styles.alignSelfCenter,
+                    Styles.marginLeft10,
+                    Styles.backgroundColorWhite,
+                    Styles.marginTopMinus16,
+                    Styles.justifyCenter,
+                  ]}
+                  onPress={() => _handlePhotoEdit()}
+                >
+                  <Icon
+                    name={'pencil'}
+                    size={scaleWidth(10)}
+                    color={COLOUR.LAVENDER}
+                    style={[Styles.alignSelfCenter, Styles.paddingTop2]}
+                  />
+                </TouchableOpacity>
+                {/* </View> */}
+              </ImageBackground>
+            </LinearGradient>
 
-        <View style={[Styles.marginBottom24]}>
-          <ProfileDetails title={'Full name'} data={profileData?.name ? profileData?.name : '-'} />
-          <ProfileDetails
-            title={'Date of birth'}
-            data={profileData?.formated_dob ? profileData?.formated_dob : '-'}
-          />
-          <ProfileDetails
-            title={'Mobile number'}
-            data={profileData?.phone?.phone_number ? profileData?.phone?.phone_number : '-'}
-          />
-          <ProfileDetails title={'Email'} data={profileData?.email ? profileData?.email : '-'} />
-          <ProfileDetails
-            title={'PAN'}
-            data={profileData?.masked_pan ? profileData?.masked_pan : '-'}
-          />
-          <ProfileDetails title={'Gender'} data={profileData?.gender ? profileData?.gender : '-'} />
-          <ProfileDetails
-            title={'Permanent address'}
-            data={profileData?.permanent_address ? profileData?.permanent_address : '-'}
-            edit={profileData?.permanent_address != null}
-            onEdit={() => _handleEditButton(1)}
-          />
-          <ProfileDetails
-            title={'Communication address'}
-            data={profileData?.communication_address ? profileData?.communication_address : '-'}
-            edit={profileData?.communication_address != null}
-            onEdit={() => _handleEditButton(2)}
-          />
-          <ProfileDetails
-            title={'Marital status'}
-            data={profileData?.marital_status ? profileData?.marital_status : '-'}
-          />
-        </View>
-      </ScrollView>
+            <View style={[Styles.marginBottom24]}>
+              <ProfileDetails
+                title={'Full name'}
+                data={profileData?.name ? profileData?.name : '-'}
+              />
+              <ProfileDetails
+                title={'Date of birth'}
+                data={profileData?.formated_dob ? profileData?.formated_dob : '-'}
+              />
+              <ProfileDetails
+                title={'Mobile number'}
+                data={profileData?.phone?.phone_number ? profileData?.phone?.phone_number : '-'}
+              />
+              <ProfileDetails
+                title={'Email'}
+                data={profileData?.email ? profileData?.email : '-'}
+              />
+              <ProfileDetails
+                title={'PAN'}
+                data={profileData?.masked_pan ? profileData?.masked_pan : '-'}
+              />
+              <ProfileDetails
+                title={'Gender'}
+                data={profileData?.gender ? profileData?.gender : '-'}
+              />
+              <ProfileDetails
+                title={'Permanent address'}
+                data={profileData?.permanent_address ? profileData?.permanent_address : '-'}
+                edit={profileData?.permanent_address != null}
+                onEdit={() => _handleEditButton(1)}
+              />
+              <ProfileDetails
+                title={'Communication address'}
+                data={profileData?.communication_address ? profileData?.communication_address : '-'}
+                edit={profileData?.communication_address != null}
+                onEdit={() => _handleEditButton(2)}
+              />
+              <ProfileDetails
+                title={'Marital status'}
+                data={profileData?.marital_status ? profileData?.marital_status : '-'}
+              />
+            </View>
+          </ScrollView>
+        </>
+      )}
 
       {/* image selector modal */}
       {selectorModalVisible && (

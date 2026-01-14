@@ -46,7 +46,6 @@ export default function DrawerContent({ navigation }: DrawerContentProps): React
   const [isRiskCompleted, setIsRiskCompleted] = useState<boolean>(false);
 
   useEffect(() => {
-    console.log('PROFILE_DATA:::', JSON.stringify(PROFILE_DATA));
     if (PROFILE_DATA.risk_assessment_done == true) {
       setIsRiskCompleted(true);
     }

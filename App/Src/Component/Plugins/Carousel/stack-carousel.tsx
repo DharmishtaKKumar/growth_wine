@@ -3,6 +3,7 @@ import { View, StyleProp, ViewStyle } from 'react-native';
 import type { ICarouselInstance } from 'react-native-reanimated-carousel';
 import Carousel from 'react-native-reanimated-carousel';
 import { scaleWidth } from '../../../../Helper/responsive';
+import { Styles } from '../../../../Theme';
 
 interface StackCarouselProps {
   data: any[];
@@ -20,6 +21,8 @@ const StackCarousel: React.FC<StackCarouselProps> = ({
   itemContainerStyle,
 }) => {
   const ref = React.useRef<ICarouselInstance>(null);
+  const [currentIndex, setCurrentIndex] = React.useState<number>(0);
+
   const itemCount = data.length;
 
   const getMode = () => {
@@ -51,25 +54,48 @@ const StackCarousel: React.FC<StackCarouselProps> = ({
   }
 
   return (
-    <Carousel
-      ref={ref}
-      data={data}
-      height={itemHeight}
-      loop={itemCount > 1}
-      pagingEnabled
-      snapEnabled
-      width={itemWidth}
-      autoPlayInterval={2000}
-      style={{ width: '100%', height: itemHeight }}
-      mode={getMode()}
-      // modeConfig={getModeConfig()}
-      customConfig={getCustomConfig()}
-      renderItem={({ item, index }) => (
-        <View style={[{ width: itemWidth }, itemContainerStyle]}>
-          {renderItem({ item, index })}
-        </View>
-      )}
-    />
+    <>
+      <Carousel
+        ref={ref}
+        data={data}
+        height={itemHeight}
+        loop={itemCount > 1}
+        pagingEnabled
+        snapEnabled
+        width={itemWidth}
+        autoPlayInterval={2000}
+        style={{ width: scaleWidth(330), height: itemHeight, alignSelf: 'center' }}
+        mode={getMode()}
+        // modeConfig={getModeConfig()}
+        customConfig={getCustomConfig()}
+        renderItem={({ item, index }) => (
+          <View style={[{ width: itemWidth }, itemContainerStyle]}>
+            {renderItem({ item, index })}
+          </View>
+        )}
+        onProgressChange={(_, absoluteProgress) => {
+          setCurrentIndex(Math.round(absoluteProgress));
+        }}
+      />
+      <View style={[Styles.row, Styles.justifyCenter, Styles.marginTop8]}>
+        {data.map((item, index) => {
+          const isActive = index === currentIndex;
+          return (
+            <View
+              key={index}
+              style={[
+                Styles.Height4,
+                Styles.borderRadius16,
+                Styles.marginRight4,
+                isActive
+                  ? [Styles.Width12, Styles.backgroundColorLavender]
+                  : [Styles.Width4, Styles.backgroundColorSmokeWhite],
+              ]}
+            />
+          );
+        })}
+      </View>
+    </>
   );
 };
 

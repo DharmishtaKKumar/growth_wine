@@ -309,7 +309,7 @@ const AddAddress: React.FC = () => {
       setPinCodeError('Please enter pin code.');
       return false;
     } else if (!/^[0-9]+$/.test(pinCode)) {
-      setPinCodeError('Pin code should contain only numbers.');
+      setPinCodeError('PIN code should contain only numbers.');
       return false;
     }
 
@@ -333,7 +333,7 @@ const AddAddress: React.FC = () => {
         setCorressPinCodeError('Please enter pin code.');
         return false;
       } else if (!/^[0-9]+$/.test(corressPinCode)) {
-        setCorressPinCodeError('Pin code should contain only numbers.');
+        setCorressPinCodeError('PIN code should contain only numbers.');
         return false;
       }
     }
@@ -644,7 +644,7 @@ const AddAddress: React.FC = () => {
             <CustomTextInput
               id="pincode"
               type={2}
-              label="Add Pin code"
+              label="Add PIN code"
               isMandatory={true}
               value={pinCode}
               inputRef={pinCodeRef}
@@ -849,7 +849,7 @@ const AddAddress: React.FC = () => {
                 <CustomTextInput
                   id="corress-pincode"
                   type={2}
-                  label="Add Pin code"
+                  label="Add PIN code"
                   isMandatory={true}
                   value={corressPinCode}
                   inputRef={corressPinCodeRef}

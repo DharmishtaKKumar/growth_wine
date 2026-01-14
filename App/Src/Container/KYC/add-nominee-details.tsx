@@ -435,7 +435,7 @@ const AddNomineeDetails: React.FC = () => {
           ) {
             nominee_errors = {
               index: i,
-              guardianPincode: 'Pin number is required',
+              guardianPincode: 'PIN number is required',
             };
           }
         } else {
@@ -487,7 +487,7 @@ const AddNomineeDetails: React.FC = () => {
           ) {
             nominee_errors = {
               index: i,
-              nomineePincode: 'Pin number is required',
+              nomineePincode: 'PIN number is required',
             };
           }
         }

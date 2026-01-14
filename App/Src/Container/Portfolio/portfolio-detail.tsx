@@ -20,10 +20,10 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { StackNavigationProp } from '@react-navigation/stack';
 import Accordion from 'react-native-collapsible/Accordion';
 import LinearGradient from 'react-native-linear-gradient';
-import { RouteProp, useNavigation } from '@react-navigation/native';
+import { RouteProp, useIsFocused, useNavigation } from '@react-navigation/native';
 
 // manual import
-import { COLORS, Styles } from '../../../Theme';
+import { COLORS, CONSTANTS, Styles } from '../../../Theme';
 import { CustomNavBar } from '../../Component/Header';
 import Images from '../../../Assets/Images';
 import Icon from '../../../Assets/icon';
@@ -36,7 +36,7 @@ import { ScreenLoader } from '../../Component/Others';
 
 // define types
 type RootStackParamList = {
-  redeem: { data: any };
+  redeem: { data: any; id: number };
   'goal-invest': { goal_detail: any };
 };
 
@@ -57,6 +57,8 @@ const PortfolioDetail: React.FC<PortfolioDetailRouteProps> = (props: PortfolioDe
 
   // useRef variable
   const scrollRef = useRef<ScrollView>(null);
+
+  const isFocused = useIsFocused();
 
   // useState variable
   const [data, setData] = useState<any>({});
@@ -86,7 +88,7 @@ const PortfolioDetail: React.FC<PortfolioDetailRouteProps> = (props: PortfolioDe
 
     setInvestmentType(props?.route?.params?.investment_type_id);
     setInvestmentId(props?.route?.params?.investment_id);
-  }, [props?.route?.params?.investment_type_id, props?.route?.params?.investment_id]);
+  }, [props?.route?.params?.investment_type_id, props?.route?.params?.investment_id, isFocused]);
 
   // Function - handle accordion scroll
   const _handleAccordion = (index: number, is_active: boolean) => {
@@ -105,7 +107,7 @@ const PortfolioDetail: React.FC<PortfolioDetailRouteProps> = (props: PortfolioDe
   const _handleRedeem = (type: number) => {
     if (type == 1) {
       setRedeemModal(false);
-      navigation.navigate('redeem', { data: dashboardData });
+      navigation.navigate('redeem', { data: dashboardData, id: investmentId });
     } else {
       setRedeemModal(true);
     }
@@ -385,7 +387,10 @@ const PortfolioDetail: React.FC<PortfolioDetailRouteProps> = (props: PortfolioDe
   };
 
   return (
-    <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]} edges={['top']}>
+    <SafeAreaView
+      style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}
+      forceInset={CONSTANTS.forceInset}
+    >
       <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.WHITE} />
       <View style={[Styles.paddingHorizontal16, Styles.paddingTop16]}>
         <CustomNavBar type={1} navigationEnabled={true} />
@@ -860,7 +865,8 @@ const PortfolioDetail: React.FC<PortfolioDetailRouteProps> = (props: PortfolioDe
                 isDisabled={false}
                 card={false}
                 label="Redeem"
-                onPress={() => _handleRedeem(fundWise == true ? 2 : 1)}
+                onPress={() => _handleRedeem(2)}
+                // onPress={() => _handleRedeem(fundWise == true ? 2 : 1)}
               />
             </View>
             <View style={[Styles.flexOne, Styles.marginLeft4]}>

@@ -17,6 +17,7 @@ import { Tabs } from '../Tabs';
 import { Styles } from '../../../Theme';
 import { _formatToRupees } from '../../../Helper/converter';
 import { AmountInput, Slider } from '../FormElements';
+import { scaleWidth } from '../../../Helper/responsive';
 
 type CalculatorProps = {
   type: number;
@@ -37,6 +38,27 @@ const TAB = [
   {
     id: 2,
     name: 'Lumpsum',
+  },
+];
+
+const CHART_DATA = [
+  {
+    id: 1,
+    invest_amount: 20000,
+    return_amount: 20000,
+    name: 'Savings A/c',
+  },
+  {
+    id: 2,
+    invest_amount: 20000,
+    return_amount: 30000,
+    name: 'Fixed Deposit',
+  },
+  {
+    id: 3,
+    invest_amount: 20000,
+    return_amount: 40000,
+    name: 'This Fund',
   },
 ];
 
@@ -223,56 +245,161 @@ const FundCalculator: React.FC<CalculatorProps> = (props: CalculatorProps) => {
             </Text>
           </View>
           {props.type == 1 && (
-            <View
-              style={[
-                Styles.backgroundColorWhitishBlue,
-                Styles.padding8,
-                Styles.borderRadius8,
-                Styles.rowSpaceCenter,
-                Styles.marginBottom16,
-              ]}
-            >
-              <View style={[Styles.rowCenter]}>
+            <>
+              <View
+                style={[
+                  Styles.backgroundColorWhitishBlue,
+                  Styles.padding8,
+                  Styles.borderRadius8,
+                  Styles.rowSpaceCenter,
+                  Styles.marginBottom16,
+                ]}
+              >
+                <View style={[Styles.rowCenter]}>
+                  <View
+                    style={[
+                      Styles.HeightWidth7,
+                      Styles.backgroundColorSmokeLavender,
+                      Styles.borderRadius8,
+                      Styles.marginRight8,
+                    ]}
+                  />
+                  <Text
+                    style={[
+                      Styles.poppinsRegular,
+                      Styles.fontSize12,
+                      Styles.lineHeight14,
+                      Styles.colorBlack,
+                    ]}
+                  >
+                    Invested Amount
+                  </Text>
+                </View>
+                <View style={[Styles.rowCenter]}>
+                  <View
+                    style={[
+                      Styles.HeightWidth7,
+                      Styles.backgroundPrimaryColor,
+                      Styles.borderRadius8,
+                      Styles.marginRight8,
+                    ]}
+                  />
+                  <Text
+                    style={[
+                      Styles.poppinsRegular,
+                      Styles.fontSize12,
+                      Styles.lineHeight14,
+                      Styles.colorBlack,
+                    ]}
+                  >
+                    Profit Amount
+                  </Text>
+                </View>
+              </View>
+              <View style={[Styles.flexOne, Styles.marginBottom16]}>
+                <View style={[Styles.rowSpaceCenter, Styles.Height180, Styles.paddingHorizontal16]}>
+                  {CHART_DATA.map((item, index) => {
+                    return (
+                      <View key={index}>
+                        <View style={[Styles.Width47, Styles.flexOne, Styles.backgroundColorWhite]}>
+                          <View style={[Styles.flexOne, Styles.justifyFlexEnd]}>
+                            <Text
+                              style={[
+                                Styles.fontSize10,
+                                Styles.lineHeight20,
+                                Styles.poppinsMedium,
+                                Styles.marginBottom8,
+                                Styles.textAlignCenter,
+                                Styles.colorBlack,
+                              ]}
+                            >
+                              ₹{item.invest_amount}L
+                            </Text>
+                          </View>
+                          <View
+                            style={[
+                              { height: `${(item.return_amount / 100000) * 100}%` },
+                              Styles.borderTopRightRadius8,
+                              Styles.borderTopLeftRadius8,
+                              Styles.backgroundPrimaryColor,
+                              Styles.flexWrap,
+                              Styles.overFlow,
+                            ]}
+                          >
+                            <View style={[Styles.FullHeight, Styles.marginTopMinus60]}>
+                              {[1, 2, 3, 4, 5, 6].map((index) => {
+                                return (
+                                  <View
+                                    key={index}
+                                    style={[
+                                      Styles.backgroundColorPaleLilac,
+                                      Styles.Width1,
+                                      Styles.marginLeft20,
+                                      Styles.transForm45,
+                                      Styles.Height80,
+                                      Styles.marginBottomMinus60,
+                                    ]}
+                                  />
+                                );
+                              })}
+                            </View>
+                          </View>
+                          <View
+                            style={[
+                              Styles.backgroundColorSmokeLavender,
+                              {
+                                height: `${(item.invest_amount / 100000) * 100}%`,
+                              },
+                            ]}
+                          />
+                          <View
+                            style={[
+                              Styles.position,
+                              Styles.Width65,
+                              Styles.marginTop30,
+                              Styles.justifyCenter,
+                              Styles.bottom0,
+                              Styles.marginBottomMinus40,
+                              Styles.alignItemsCenter,
+                              { marginLeft: scaleWidth(-8) },
+                            ]}
+                          >
+                            <Text
+                              style={[Styles.colorBlack, Styles.poppinsMedium, Styles.fontSize8]}
+                            >
+                              {item.name}
+                            </Text>
+                            <Text
+                              style={[
+                                Styles.poppinsSemiBold,
+                                Styles.fontSize10,
+                                Styles.colorSuccessGreen,
+                              ]}
+                            >
+                              +{item.return_amount}L
+                            </Text>
+                          </View>
+                        </View>
+                      </View>
+                    );
+                  })}
+                </View>
+                <View style={[Styles.backgroundColorOsloGrey, Styles.Height2]} />
                 <View
                   style={[
-                    Styles.HeightWidth7,
-                    Styles.backgroundColorSmokeLavender,
-                    Styles.borderRadius8,
-                    Styles.marginRight8,
+                    Styles.borderBottomColorPaleLilac,
+                    Styles.position,
+                    Styles.borderBottomWidth2,
+                    Styles.left16,
+                    Styles.right16,
+                    {
+                      bottom: (CHART_DATA[0].invest_amount / 100000) * 180,
+                      borderStyle: 'dashed',
+                    },
                   ]}
                 />
-                <Text
-                  style={[
-                    Styles.poppinsRegular,
-                    Styles.fontSize12,
-                    Styles.lineHeight14,
-                    Styles.colorBlack,
-                  ]}
-                >
-                  Invested Amount
-                </Text>
               </View>
-              <View style={[Styles.rowCenter]}>
-                <View
-                  style={[
-                    Styles.HeightWidth7,
-                    Styles.backgroundPrimaryColor,
-                    Styles.borderRadius8,
-                    Styles.marginRight8,
-                  ]}
-                />
-                <Text
-                  style={[
-                    Styles.poppinsRegular,
-                    Styles.fontSize12,
-                    Styles.lineHeight14,
-                    Styles.colorBlack,
-                  ]}
-                >
-                  Profit Amount
-                </Text>
-              </View>
-            </View>
+            </>
           )}
         </View>
       </KeyboardAvoidingView>

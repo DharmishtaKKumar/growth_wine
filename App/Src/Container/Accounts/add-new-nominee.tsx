@@ -347,7 +347,7 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
       ) {
         nominee_errors = {
           index: i,
-          guardianPincode: 'Pin number is required',
+          guardianPincode: 'PIN number is required',
         };
       }
     } else {
@@ -465,7 +465,7 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
       ) {
         nominee_errors = {
           index: i,
-          nomineeAddressPin: 'Pin number is required',
+          nomineeAddressPin: 'PIN number is required',
         };
       }
     }

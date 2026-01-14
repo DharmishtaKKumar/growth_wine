@@ -125,6 +125,15 @@ export default StyleSheet.create({
   right: {
     right: 0,
   },
+  left16: {
+    left: scaleWidth(16),
+  },
+  right16: {
+    right: scaleWidth(16),
+  },
+  bottom0: {
+    bottom: scaleWidth(0),
+  },
   textAlign: {
     textAlign: 'center',
   },
@@ -331,6 +340,9 @@ export default StyleSheet.create({
   marginTopMinus16: {
     marginTop: scaleWidth(-16),
   },
+  marginTopMinus60: {
+    marginTop: scaleWidth(-60),
+  },
   marginTopMinus260: {
     marginTop: scaleWidth(-260),
   },
@@ -417,6 +429,12 @@ export default StyleSheet.create({
   },
   marginBottomMinus29: {
     marginBottom: scaleWidth(-29),
+  },
+  marginBottomMinus40: {
+    marginBottom: scaleWidth(-40),
+  },
+  marginBottomMinus60: {
+    marginBottom: scaleWidth(-60),
   },
   marginBottom4: {
     marginBottom: scaleWidth(4),
@@ -878,6 +896,9 @@ export default StyleSheet.create({
   borderBottomWidth05: {
     borderBottomWidth: scaleWidth(0.5),
   },
+  borderBottomWidth2: {
+    borderBottomWidth: 2,
+  },
 
   // border style
   borderStyleDashed: {
@@ -1080,6 +1101,12 @@ export default StyleSheet.create({
   borderBottomColorLightPink: {
     borderBottomColor: COLOUR.LIGHT_PINK,
   },
+  borderBottomColorOsloGrey: {
+    borderBottomColor: COLOUR.OSLO_GREY,
+  },
+  borderBottomColorPaleLilac: {
+    borderBottomColor: COLOUR.PALE_LILAC,
+  },
   borderBottomColorLightPurple: {
     borderBottomColor: COLOUR.LIGHT_PURPLE,
   },
@@ -1181,6 +1208,9 @@ export default StyleSheet.create({
   },
   Width1: {
     width: scaleWidth(1),
+  },
+  Width2: {
+    width: scaleWidth(2),
   },
   Width4: {
     width: scaleWidth(4),
@@ -1414,6 +1444,9 @@ export default StyleSheet.create({
   Height1: {
     height: scaleWidth(1),
   },
+  Height2: {
+    height: scaleWidth(2),
+  },
   Height3: {
     height: scaleWidth(3),
   },
@@ -1566,6 +1599,9 @@ export default StyleSheet.create({
   },
   Height254: {
     height: scaleWidth(254),
+  },
+  Height204: {
+    height: scaleWidth(204),
   },
   Height284: {
     height: scaleWidth(284),
@@ -1776,6 +1812,9 @@ export default StyleSheet.create({
   backgroundColorSmokeLavender: {
     backgroundColor: COLOUR.SMOKE_LAVENDER,
   },
+  backgroundColorPaleLilac: {
+    backgroundColor: COLOUR.PALE_LILAC,
+  },
   backgroundLavenderLite: {
     backgroundColor: COLOUR.LAVENDER_LITE,
   },
@@ -1787,6 +1826,12 @@ export default StyleSheet.create({
   },
   backgroundColorWhite: {
     backgroundColor: COLOUR.WHITE,
+  },
+  backgroundColorBlueBerry: {
+    backgroundColor: COLOUR.BLUE_BERRY,
+  },
+  backgroundColorOsloGrey: {
+    backgroundColor: COLOUR.OSLO_GREY,
   },
   backgroundColorPinkishRed: {
     backgroundColor: COLOUR.PINKISH_RED,

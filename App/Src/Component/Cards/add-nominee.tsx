@@ -1260,7 +1260,7 @@ const AddNomineeCard: React.FC<NomineeCardProps> = (props: NomineeCardProps) => 
                     <CustomTextInput
                       id={'guardian-pincode'}
                       type={2}
-                      label="Pin code"
+                      label="PIN code"
                       value={guardianPincode}
                       inputRef={guardianPincodeRef}
                       error={guardianPinCodeError}
@@ -1429,7 +1429,7 @@ const AddNomineeCard: React.FC<NomineeCardProps> = (props: NomineeCardProps) => 
                     <CustomTextInput
                       id={'nominee-pincode'}
                       type={2}
-                      label="Pin code"
+                      label="PIN code"
                       value={nomineePincode}
                       inputRef={nomineePincodeRef}
                       error={nomineePinCodeError}

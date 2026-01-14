@@ -53,22 +53,10 @@ const SyncInvestmentModal: React.FC<SyncInvestmentModalProps> = (
             Styles.backgroundColorWhite,
           ]}
         >
-          {/* <ImageBackground
-            source={Images.redeem_success}
-            style={[Styles.Height172, Styles.Width340, Styles.paddingTop16, Styles.alignSelfCenter]}
-          >
-            <TouchableOpacity
-              activeOpacity={0.8}
-              onPress={_onClose}
-              style={[Styles.alignSelfFlexEnd, Styles.marginRight10]}
-            >
-              <View style={[Styles.HeightWidth16]} />
-            </TouchableOpacity>
-          </ImageBackground> */}
           <View style={[Styles.center, Styles.borderRadius16, Styles.overFlow]}>
             <TouchableOpacity
               activeOpacity={0.7}
-              // onPress={_onClose}
+              onPress={_onClose}
               hitSlop={{ right: 20, left: 20, top: 20, bottom: 20 }}
               style={[
                 Styles.positionAbsolute,

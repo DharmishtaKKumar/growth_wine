@@ -33,10 +33,17 @@ import {
   _getGoalDetail,
   _getKYCStatus,
   _getOrderFilter,
+  _getProfile,
   _handleGoalNavigation,
 } from '../../../Helper';
 import { Service } from '../../../Service';
-import { CreateGoal, ResumeKycModal, VerifyOtpModal } from '../../Component/Modal';
+import {
+  CreateGoal,
+  ResumeKycModal,
+  SyncInvestmentModal,
+  VerifyOtpModal,
+} from '../../Component/Modal';
+import { Store } from '../../../Store';
 
 const TAB_DATA = [
   {
@@ -100,6 +107,7 @@ const Home: React.FC = () => {
   const [customGoalName, setCustomGoalName] = useState<string>('');
   const [showKycModal, setShowKycModal] = useState<boolean>(false);
   const [showOtpModal, setShowOtpModal] = useState<boolean>(false);
+  const [showSyncModal, setSyncModal] = useState<boolean>(false);
 
   useEffect(() => {
     if (isFocused == true) {
@@ -215,6 +223,17 @@ const Home: React.FC = () => {
   // Function - handle otp
   const _handleOtp = () => {
     setShowOtpModal(false);
+    setSyncModal(true);
+  };
+
+  // Function - handle dismiss
+  const _handleDismiss = (type: number) => {
+    if (type == 1) {
+      setSyncModal(false);
+      navigation.navigate('portfolio', { tab: 3 });
+    } else {
+      setSyncModal(false);
+    }
   };
 
   // API - get goal detail for custom goal
@@ -248,7 +267,7 @@ const Home: React.FC = () => {
     };
     try {
       const response = await Service(get, api, params, token);
-      // console.log(api, 'response ::=>', JSON.stringify(response));
+      console.log(api, 'response ::=>', JSON.stringify(response));
       if (response.status_code == 200) {
         setHomeData(response?.data);
         setDashboardData(response?.data?.portfolio_data);
@@ -267,6 +286,9 @@ const Home: React.FC = () => {
 
         setNudgeCardData(response?.data?.nudge_card);
         setBasketData(response?.data?.basket_data);
+        const auth_token = Store.getState().Reducer.USER_TOKEN;
+        const profile_data = await _getProfile(auth_token);
+        console.log('profile data::', profile_data);
       }
     } catch (err) {
       console.log('Something went wrong while fetching data. ', err);
@@ -657,6 +679,13 @@ const Home: React.FC = () => {
           show={showKycModal}
           step={SIGNUP_PROGRESS_DATA?.current_step}
           onClose={() => setShowKycModal(false)}
+        />
+      )}
+      {showSyncModal && (
+        <SyncInvestmentModal
+          show={showSyncModal}
+          onPress={() => _handleDismiss(1)}
+          onClose={() => _handleDismiss(2)}
         />
       )}
     </SafeAreaView>

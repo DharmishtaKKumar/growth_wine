@@ -230,16 +230,33 @@ const AreaChart: React.FC<AreaChartProps> = (props: AreaChartProps) => {
                             shadowRadius: 2,
                             elevation: 3,
                             marginLeft: isRightHalf ? scaleWidth(-38) : scaleWidth(20),
-                            left: isRightHalf ? scaleWidth(-4) : scaleWidth(1),
+                            left: isRightHalf ? scaleWidth(-30) : scaleWidth(1),
                           },
                         ]}
                       >
-                        <Text
-                          style={[Styles.poppinsSemiBold, Styles.fontSize10, Styles.colorBlack]}
-                        >
-                          <Text style={[Styles.interSemiBold]}>₹</Text>
-                          {item1?.value ?? '--'}
-                        </Text>
+                        <View style={[Styles.alignItemsCenter]}>
+                          <Text
+                            style={[
+                              Styles.poppinsSemiBold,
+                              Styles.fontSize10,
+                              Styles.lineHeight14,
+                              Styles.colorBlack,
+                            ]}
+                          >
+                            NAV: <Text style={[Styles.interSemiBold]}>₹</Text>
+                            {item1?.value ?? '--'}
+                          </Text>
+                          <Text
+                            style={[
+                              Styles.poppinsRegular,
+                              Styles.fontSize10,
+                              Styles.lineHeight14,
+                              Styles.colorBlack,
+                            ]}
+                          >
+                            {props?.labels?.[item1?.index] ?? '--'}
+                          </Text>
+                        </View>
                       </View>
                     </View>
                   );

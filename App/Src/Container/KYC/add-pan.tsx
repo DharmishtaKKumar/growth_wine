@@ -62,7 +62,6 @@ const AddPan: React.FC = () => {
   const [otpLoader, setOtpLoader] = useState<boolean>(false);
 
   useEffect(() => {
-    console.log('PROFILE_DATA :: ==>', PROFILE_DATA);
     setPhoneNumber(PROFILE_DATA?.phone?.number);
   }, [PROFILE_DATA]);
 
