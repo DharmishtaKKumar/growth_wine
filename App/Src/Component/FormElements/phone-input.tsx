@@ -79,11 +79,11 @@ const PhoneInput: React.FC<PhoneInputProps> = (props: PhoneInputProps) => {
         style={[
           Styles.rowCenter,
           Styles.Height48,
-          Styles.borderWidth1,
+          props.type == 3 ? Styles.borderBottomWidth05 : Styles.borderWidth1,
           Styles.borderRadius8,
           Styles.borderColorGrey,
           Styles.marginTop8,
-          Styles.paddingHorizontal16,
+          props.type != 3 && Styles.paddingHorizontal16,
         ]}
       >
         <View style={[Styles.flexOne, Styles.rowCenter, Styles.Height48]}>

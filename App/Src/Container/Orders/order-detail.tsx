@@ -334,7 +334,12 @@ const OrderDetail: React.FC<OrderDetailRouteProps> = (props: OrderDetailRoutePro
             >
               <Image
                 source={{ uri: orderDetail?.icon }}
-                style={[Styles.resizeModeContain, Styles.Height32, Styles.Width32]}
+                style={[
+                  Styles.resizeModeContain,
+                  Styles.Height32,
+                  Styles.Width32,
+                  Styles.borderRadius8,
+                ]}
               />
             </View>
 
@@ -345,28 +350,31 @@ const OrderDetail: React.FC<OrderDetailRouteProps> = (props: OrderDetailRoutePro
                 Styles.lineHeight18,
                 Styles.colorBlack,
                 Styles.marginRight8,
+                { maxWidth: '70%' },
               ]}
             >
               {orderDetail?.name}
             </Text>
-            <View
-              style={[
-                Styles.backgroundColorLavender,
-                Styles.paddingHorizontal4,
-                Styles.borderRadius4,
-              ]}
-            >
-              <Text
+            {orderDetail?.type != 'Withdraw' && (
+              <View
                 style={[
-                  Styles.poppinsSemiBold,
-                  Styles.fontSize10,
-                  Styles.lineHeight16,
-                  Styles.colorWhite,
+                  Styles.backgroundColorLavender,
+                  Styles.paddingHorizontal4,
+                  Styles.borderRadius4,
                 ]}
               >
-                {orderDetail?.type}
-              </Text>
-            </View>
+                <Text
+                  style={[
+                    Styles.poppinsSemiBold,
+                    Styles.fontSize10,
+                    Styles.lineHeight16,
+                    Styles.colorWhite,
+                  ]}
+                >
+                  {orderDetail?.type}
+                </Text>
+              </View>
+            )}
           </View>
           <View style={[Styles.row, Styles.spaceBetween]}>
             <OrderDetails

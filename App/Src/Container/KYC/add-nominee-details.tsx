@@ -6,7 +6,15 @@
  */
 import React, { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
-import { View, Text, ScrollView, BackHandler, KeyboardAvoidingView, Platform } from 'react-native';
+import {
+  View,
+  Text,
+  ScrollView,
+  BackHandler,
+  KeyboardAvoidingView,
+  Platform,
+  Keyboard,
+} from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { useIsFocused, useNavigation } from '@react-navigation/native';
@@ -17,7 +25,7 @@ import { Service } from '../../../Service';
 import Toast from 'react-native-toast-message';
 import { _formatDate, _getAge } from '../../../Helper';
 import { AddNomineeCard } from '../../Component/Cards';
-import { COLORS, Styles } from '../../../Theme';
+import { COLORS, CONSTANTS, Styles } from '../../../Theme';
 import { RadioGroup } from '../../Component/FormElements';
 import { TouchableOpacity } from 'react-native';
 import { scaleWidth } from '../../../Helper/responsive';
@@ -105,6 +113,22 @@ const AddNomineeDetails: React.FC = () => {
   const [nomineeVisibility, setNomineeVisibility] = useState<number>(
     GENERAL_DATA?.general_data?.nominations_info_visibility[0]?.id,
   );
+  const [keyBoardOffsetHeight, setKeyboardOffsetHeight] = useState<number>(0);
+
+  useEffect(() => {
+    const keyboardWillShowListener = Keyboard.addListener('keyboardDidShow', (e) => {
+      setKeyboardOffsetHeight(e.endCoordinates.height);
+    });
+
+    const keyboardWillHideListener = Keyboard.addListener('keyboardDidHide', () => {
+      setKeyboardOffsetHeight(0);
+    });
+
+    return () => {
+      keyboardWillHideListener.remove();
+      keyboardWillShowListener.remove();
+    };
+  }, []);
 
   // back handler
   useEffect(() => {
@@ -134,6 +158,7 @@ const AddNomineeDetails: React.FC = () => {
 
   // Function - handle next
   const _handleNext = () => {
+    Keyboard.dismiss();
     const valid = _validateNomineeData();
 
     if (valid) {
@@ -547,51 +572,53 @@ const AddNomineeDetails: React.FC = () => {
   }
 
   return (
-    <SafeAreaView style={[Styles.flexGrowOne]} edges={[]}>
-      <View style={[Styles.backgroundColorModal, Styles.flexOne, Styles.justifyFlexEnd]}>
-        <View
-          style={[
-            Styles.FullWidth,
-            Styles.backgroundColorWhite,
-            Styles.borderTopLeftRadius24,
-            Styles.borderTopRightRadius24,
-            Styles.padding16,
-            Styles.paddingTop24,
-            { maxHeight: '80%' },
-          ]}
-        >
-          <View style={[Styles.rowSpaceCenter]}>
-            <Text
-              style={[
-                Styles.poppinsMedium,
-                Styles.fontSize16,
-                Styles.lineHeight20,
-                Styles.colorBlack,
-                Styles.marginRight6,
-              ]}
-            >
-              Nominee details
-            </Text>
-            <TouchableOpacity
-              activeOpacity={0.8}
-              hitSlop={{ right: 15, bottom: 15, top: 15, left: 15 }}
-              onPress={_handleGoBack}
-            >
-              <Icon name={'close'} size={scaleWidth(16)} color={COLORS.DAVY_GREY} />
-            </TouchableOpacity>
-          </View>
-
-          <ScrollView
-            keyboardShouldPersistTaps={'always'}
-            bounces={false}
-            overScrollMode="never"
-            showsVerticalScrollIndicator={false}
-            contentContainerStyle={[Styles.paddingBottom16]}
+    <SafeAreaView
+      style={[Styles.flexGrowOne, Styles.backgroundColorModal]}
+      forceInsetss={CONSTANTS.forceInset}
+    >
+      <KeyboardAvoidingView
+        behavior={'padding'}
+        enabled={Platform.OS === 'ios' ? true : keyBoardOffsetHeight != 0}
+        style={[Styles.flexOne]}
+      >
+        <View style={[Styles.flexOne, Styles.justifyFlexEnd]}>
+          <View
+            style={[
+              Styles.FullWidth,
+              Styles.backgroundColorWhite,
+              Styles.borderTopLeftRadius24,
+              Styles.borderTopRightRadius24,
+              Styles.padding16,
+              Styles.paddingTop24,
+              { maxHeight: '80%' },
+            ]}
           >
-            <KeyboardAvoidingView
-              style={[Styles.flexOne]}
-              behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-              keyboardVerticalOffset={-80}
+            <View style={[Styles.rowSpaceCenter]}>
+              <Text
+                style={[
+                  Styles.poppinsMedium,
+                  Styles.fontSize16,
+                  Styles.lineHeight20,
+                  Styles.colorBlack,
+                  Styles.marginRight6,
+                ]}
+              >
+                Nominee details
+              </Text>
+              <TouchableOpacity
+                activeOpacity={0.8}
+                hitSlop={{ right: 15, bottom: 15, top: 15, left: 15 }}
+                onPress={_handleGoBack}
+              >
+                <Icon name={'close'} size={scaleWidth(16)} color={COLORS.DAVY_GREY} />
+              </TouchableOpacity>
+            </View>
+
+            <ScrollView
+              bounces={false}
+              overScrollMode="never"
+              showsVerticalScrollIndicator={false}
+              contentContainerStyle={[Styles.paddingBottom16]}
             >
               <View>
                 {nomineeData?.map((item: any, index: number) => {
@@ -623,21 +650,20 @@ const AddNomineeDetails: React.FC = () => {
                   </View>
                 )}
               </View>
-            </KeyboardAvoidingView>
-          </ScrollView>
-
-          <View>
-            <PrimaryButton
-              type={1}
-              loading={apiLoading}
-              isDisabled={apiLoading}
-              card={false}
-              label="Next"
-              onPress={_handleNext}
-            />
+            </ScrollView>
+            <View>
+              <PrimaryButton
+                type={1}
+                loading={apiLoading}
+                isDisabled={apiLoading}
+                card={false}
+                label="Next"
+                onPress={_handleNext}
+              />
+            </View>
           </View>
         </View>
-      </View>
+      </KeyboardAvoidingView>
     </SafeAreaView>
   );
 };

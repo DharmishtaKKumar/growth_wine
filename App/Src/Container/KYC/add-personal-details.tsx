@@ -49,6 +49,7 @@ const AddPersonalDetails: React.FC = () => {
   // useRef variables
   const taxReferenceNumRef = useRef<TextInput>(null);
   const fatherNameRef = useRef<TextInput>(null);
+  const birthPlaceRef = useRef<TextInput>(null);
 
   const GENERAL_DATA = useSelector((state: any) => state.Reducer.GENERAL_DATA);
   const filteredCountries = GENERAL_DATA?.country_data?.filter(
@@ -62,53 +63,77 @@ const AddPersonalDetails: React.FC = () => {
   // useState variables
   const [genderId, setGenderId] = useState<number | null>(null);
   const [genderError, setGenderError] = useState<string>('');
+
   const [maritalStatus, setMaritalStatus] = useState<number | null>(null);
   const [maritalStatusError, setMaritalStatusError] = useState<string>('');
+
   const [isIndianCitizen, setIsIndianCitizen] = useState<number | null>(null);
   const [citizenError, setCitizenError] = useState<string>('');
+
   const [citizenshipModal, setCitizenshipModal] = useState<boolean>(false);
   const [citizenshipId, setCitizenshipId] = useState<number | null>(null);
   const [citizenship, setCitizenship] = useState<string | null>(null);
   const [citizenshipError, setCitizenshipError] = useState<string>('');
+
+  const [nationalityModal, setNationalityModal] = useState<boolean>(false);
+  const [nationality, setNationality] = useState<string | null>(null);
+  const [nationalityId, setNationalityId] = useState<number | null>(null);
+  const [nationalityError, setNationalityError] = useState<string | null>(null);
+
   const [isIndianTaxPayer, setIsIndianTaxPayer] = useState<number | null>(null);
   const [taxPayingResidentError, setTaxPayingResidentError] = useState<string>('');
+
   const [showTaxPayingCountryModal, setTaxPayingCountryModal] = useState<boolean>(false);
   const [taxPayingCountryId, setTaxPayingCountryId] = useState<number | null>(null);
   const [taxPayingCountry, setTaxPayingCountry] = useState<string | null>(null);
   const [taxPayingCountryIdError, setTaxPayingCountryIdError] = useState<string>('');
+
   const [referenceProofModal, setReferenceProofModal] = useState<boolean>(false);
   const [referenceProofId, setReferenceProofId] = useState<number | null>(null);
   const [referenceProof, setReferenceProof] = useState<string | null>(null);
   const [referenceProofError, setReferenceProofError] = useState<string>('');
   const [referenceNumber, setReferenceNumber] = useState<string | null>(null);
   const [referenceNumberError, setReferenceNumberError] = useState<string>('');
+
   const [birthCountryModal, setBirthCountryModal] = useState<boolean>(false);
   const [birthCountryId, setBirthCountryId] = useState<number | null>(null);
   const [birthCountry, setBirthCountry] = useState<string | null>(null);
   const [birthCountryError, setBirthCountryError] = useState<string>('');
+  const [birthPlace, setBirthPlace] = useState<string | null>(null);
+  const [birthPlaceError, setBirthPlaceError] = useState<string>('');
+
   const [politicallyExposed, setPoliticallyExposed] = useState<number | null>(null);
   const [politicallyExposedError, setPoliticallyExposedError] = useState<string>('');
+
   const [incomeSourceModal, setIncomeSourceModal] = useState<boolean>(false);
   const [selectedIncomeSourceId, setSelectedIncomeSourceId] = useState<number | null>(null);
   const [selectedIncomeSource, setSelectedIncomeSource] = useState<string | null>(null);
   const [selectedIncomeSourceError, setSelectedIncomeSourceError] = useState<string>('');
+
   const [annualIncome, setAnnualIncome] = useState<number | null>(null);
   const [annualIncomeError, setAnnualIncomeError] = useState<string>('');
+
   const [occupation, setOccupation] = useState<string | null>(null);
   const [occupationId, setOccupationId] = useState<number | null>(null);
   const [occupationError, setOccupationError] = useState<string>('');
   const [occupationModal, setOccupationModal] = useState<boolean>(false);
+
   const [fatherName, setFatherName] = useState<string | null>(null);
   const [fatherNameError, setFatherNameError] = useState<string>('');
+
   const [panImage, setPanImage] = useState<string | null>(null);
   const [panImageError, setPanImageError] = useState<string>('');
+
   const [userImage, setUserImage] = useState<string | null>(null);
   const [userImageError, setUserImageError] = useState<string>('');
+
   const [signatureImage, setSignatureImage] = useState<string | null>(null);
   const [signatureImageError, setSignatureImageError] = useState<string>('');
+
   const [passportImage, setPassportImage] = useState<string | null>(null);
   const [passportImageError, setPassportImageError] = useState<string>('');
-  const [addressProofModal, setAddressProofModal] = useState<boolean>(false);
+
+  // const [addressProofModal, setAddressProofModal] = useState<boolean>(false);
   // const [addressProofId, setAddressProofId] = useState<number | null>(null);
   // const [addressProof, setAddressProof] = useState<string | null>(null);
   // const [addressProofError, setAddressProofError] = useState<string>('');
@@ -138,44 +163,45 @@ const AddPersonalDetails: React.FC = () => {
     // }
     if (SIGNUP_PROGRESS_DATA.current_step > 1) {
       // console.log("kyc personal data added", SIGNUP_PROGRESS_DATA);
-      setGenderId(SIGNUP_PROGRESS_DATA.kyc_data.gender_id);
-      setMaritalStatus(SIGNUP_PROGRESS_DATA.kyc_data.marital_status_id);
-      setBirthCountryId(SIGNUP_PROGRESS_DATA.kyc_data.birth_country_id);
-      setBirthCountry(SIGNUP_PROGRESS_DATA.kyc_data.birth_country);
+      setGenderId(SIGNUP_PROGRESS_DATA?.kyc_data?.gender_id);
+      setMaritalStatus(SIGNUP_PROGRESS_DATA?.kyc_data?.marital_status_id);
+      setBirthCountryId(SIGNUP_PROGRESS_DATA?.kyc_data?.birth_country_id);
+      setBirthCountry(SIGNUP_PROGRESS_DATA?.kyc_data?.birth_country);
+      setBirthPlace(SIGNUP_PROGRESS_DATA?.kyc_data?.birth_place);
       setPoliticallyExposed(SIGNUP_PROGRESS_DATA?.kyc_data?.pep_type_id);
-      if (SIGNUP_PROGRESS_DATA.kyc_user == false) {
-        setFatherName(SIGNUP_PROGRESS_DATA.kyc_data.father_name);
-        setPanImage(SIGNUP_PROGRESS_DATA.kyc_data.identity_proof_url);
-        setUserImage(SIGNUP_PROGRESS_DATA.kyc_data.photo_proof_url);
-        setSignatureImage(SIGNUP_PROGRESS_DATA.kyc_data.signature_proof_url);
-        if (SIGNUP_PROGRESS_DATA.kyc_data.is_nri == true) {
-          setPassportImage(SIGNUP_PROGRESS_DATA.kyc_data.passport_proof_url);
+      if (SIGNUP_PROGRESS_DATA?.kyc_user == false) {
+        setFatherName(SIGNUP_PROGRESS_DATA?.kyc_data?.father_name);
+        setPanImage(SIGNUP_PROGRESS_DATA?.kyc_data?.identity_proof_url);
+        setUserImage(SIGNUP_PROGRESS_DATA?.kyc_data?.photo_proof_url);
+        setSignatureImage(SIGNUP_PROGRESS_DATA?.kyc_data?.signature_proof_url);
+        if (SIGNUP_PROGRESS_DATA?.kyc_data?.is_nri == true) {
+          setPassportImage(SIGNUP_PROGRESS_DATA?.kyc_data?.passport_proof_url);
         }
       }
-      if (SIGNUP_PROGRESS_DATA.kyc_data.is_indian_citizen == true) {
+      if (SIGNUP_PROGRESS_DATA?.kyc_data?.is_indian_citizen == true) {
         setIsIndianCitizen(1);
-      } else if (SIGNUP_PROGRESS_DATA.kyc_data.is_indian_citizen == false) {
+      } else if (SIGNUP_PROGRESS_DATA?.kyc_data?.is_indian_citizen == false) {
         setIsIndianCitizen(2);
-        setCitizenship(SIGNUP_PROGRESS_DATA.kyc_data.citizenship_country);
-        setCitizenshipId(SIGNUP_PROGRESS_DATA.kyc_data.citizenship_country_id);
+        setCitizenship(SIGNUP_PROGRESS_DATA?.kyc_data?.citizenship_country);
+        setCitizenshipId(SIGNUP_PROGRESS_DATA?.kyc_data?.citizenship_country_id);
       }
-      if (SIGNUP_PROGRESS_DATA.kyc_data.is_indian_tax_payer == true) {
+      if (SIGNUP_PROGRESS_DATA?.kyc_data?.is_indian_tax_payer == true) {
         setIsIndianTaxPayer(2);
-      } else if (SIGNUP_PROGRESS_DATA.kyc_data.is_indian_tax_payer == false) {
+      } else if (SIGNUP_PROGRESS_DATA?.kyc_data?.is_indian_tax_payer == false) {
         setIsIndianTaxPayer(2);
-        setTaxPayingCountry(SIGNUP_PROGRESS_DATA.kyc_data.tax_country);
-        setTaxPayingCountryId(SIGNUP_PROGRESS_DATA.kyc_data.tax_country_id);
-        setReferenceProof(SIGNUP_PROGRESS_DATA.kyc_data.reference_proof);
-        setReferenceProofId(SIGNUP_PROGRESS_DATA.kyc_data.reference_proof_id);
-        setReferenceNumber(SIGNUP_PROGRESS_DATA.kyc_data.tax_reference_number);
-      } else if (SIGNUP_PROGRESS_DATA.kyc_data.is_nri == true) {
+        setTaxPayingCountry(SIGNUP_PROGRESS_DATA?.kyc_data?.tax_country);
+        setTaxPayingCountryId(SIGNUP_PROGRESS_DATA?.kyc_data?.tax_country_id);
+        setReferenceProof(SIGNUP_PROGRESS_DATA?.kyc_data?.reference_proof);
+        setReferenceProofId(SIGNUP_PROGRESS_DATA?.kyc_data?.reference_proof_id);
+        setReferenceNumber(SIGNUP_PROGRESS_DATA?.kyc_data?.tax_reference_number);
+      } else if (SIGNUP_PROGRESS_DATA?.kyc_data?.is_nri == true) {
         setIsIndianTaxPayer(2);
       }
-      setOccupationId(SIGNUP_PROGRESS_DATA.kyc_data.occupation_id);
-      setOccupation(SIGNUP_PROGRESS_DATA.kyc_data.occupation);
-      setSelectedIncomeSourceId(SIGNUP_PROGRESS_DATA.kyc_data.income_source_id);
-      setSelectedIncomeSource(SIGNUP_PROGRESS_DATA.kyc_data.income_source);
-      setAnnualIncome(SIGNUP_PROGRESS_DATA.kyc_data.annual_income_id);
+      setOccupationId(SIGNUP_PROGRESS_DATA?.kyc_data?.occupation_id);
+      setOccupation(SIGNUP_PROGRESS_DATA?.kyc_data?.occupation);
+      setSelectedIncomeSourceId(SIGNUP_PROGRESS_DATA?.kyc_data?.income_source_id);
+      setSelectedIncomeSource(SIGNUP_PROGRESS_DATA?.kyc_data?.income_source);
+      setAnnualIncome(SIGNUP_PROGRESS_DATA?.kyc_data?.annual_income_id);
       // setSelectedAnnualIncome(SIGNUP_PROGRESS_DATA.kyc_data.annual_income);
       // if (SIGNUP_PROGRESS_DATA.kyc_data.is_nri == true) {
       //   setAddressProofId(SIGNUP_PROGRESS_DATA.kyc_data.nri_address_proof_id);
@@ -201,12 +227,20 @@ const AddPersonalDetails: React.FC = () => {
   }, [birthCountryId]);
 
   useEffect(() => {
+    setBirthPlaceError('');
+  }, [birthPlace]);
+
+  useEffect(() => {
     setCitizenError('');
   }, [isIndianCitizen]);
 
   useEffect(() => {
     setCitizenshipError('');
   }, [citizenship]);
+
+  useEffect(() => {
+    setNationalityError('');
+  }, [nationality]);
 
   useEffect(() => {
     setTaxPayingResidentError('');
@@ -310,11 +344,20 @@ const AddPersonalDetails: React.FC = () => {
     } else if (birthCountryId == null) {
       setBirthCountryError('Please select your birth country');
       return false;
+    } else if (birthPlace == '' || birthPlace == null) {
+      setBirthPlaceError('Please enter birth place.');
+      return false;
+    } else if (!/^[A-Za-z\s]+$/.test(birthPlace.trim()) || birthPlace.length < 3) {
+      setBirthPlaceError('Invalid place of birth.');
+      return false;
     } else if (isIndianCitizen === null) {
       setCitizenError('Please confirm whether you are an Indian citizen.');
       return false;
     } else if (citizenshipId == null && isIndianCitizen === 2) {
       setCitizenshipError('Please select your country.');
+      return false;
+    } else if (nationalityId == null) {
+      setNationalityError('Please select your nationality.');
       return false;
     } else if (isIndianTaxPayer === null) {
       setTaxPayingResidentError('Please confirm whether you are an Indian tax payer.');
@@ -406,7 +449,7 @@ const AddPersonalDetails: React.FC = () => {
     } else if (id == 6) {
       setIncomeSourceModal(true);
     } else if (id == 7) {
-      setAddressProofModal(true);
+      setNationalityModal(true);
     }
   };
 
@@ -425,7 +468,7 @@ const AddPersonalDetails: React.FC = () => {
     } else if (id == 6) {
       setIncomeSourceModal(false);
     } else if (id == 7) {
-      setAddressProofModal(false);
+      setNationalityModal(false);
     }
   };
 
@@ -455,6 +498,10 @@ const AddPersonalDetails: React.FC = () => {
       setSelectedIncomeSourceId(item?.id);
       setSelectedIncomeSource(item?.display_name);
       setIncomeSourceModal(false);
+    } else if (id == 7) {
+      setNationalityId(item?.id);
+      setNationality(item?.name);
+      setNationalityModal(false);
     }
     // else if (id == 7) {
     //   setAddressProofId(item?.id);
@@ -542,8 +589,8 @@ const AddPersonalDetails: React.FC = () => {
       <Statusbar type={1} />
       <KeyboardAvoidingView
         style={[Styles.flexOne]}
-        keyboardVerticalOffset={-80}
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        keyboardVerticalOffset={20}
       >
         <View style={[Styles.paddingHorizontal16, Styles.paddingTop8]}>
           <CustomNavBar navigationEnabled={true} type={1} title="Account Setup" />
@@ -654,6 +701,31 @@ const AddPersonalDetails: React.FC = () => {
           </View>
 
           <View style={[Styles.marginBottom16]}>
+            <CustomTextInput
+              id={'birth-place'}
+              type={2}
+              label="Place of birth"
+              value={birthPlace}
+              inputRef={birthPlaceRef}
+              error={birthPlaceError}
+              placeHolder="Enter place of birth"
+              isMandatory={true}
+              editable={true}
+              focusId={focusId}
+              secureTextEntry={false}
+              returnKeyType="done"
+              keyboardType="default"
+              autoCapitalize="none"
+              autoFocus={false}
+              onChangeText={(val) => setBirthPlace(val)}
+              onBlur={() => _onBlurAnimation()}
+              onFocus={() => _onFocusAnimation('birth-place')}
+              autoCompleteType="none"
+              onSubmitEditing={() => Keyboard.dismiss()}
+            />
+          </View>
+
+          <View style={[Styles.marginBottom16]}>
             <Chips
               type={2}
               data={QUESTION_DATA}
@@ -680,6 +752,20 @@ const AddPersonalDetails: React.FC = () => {
               />
             </View>
           )}
+
+          <View style={[Styles.marginBottom16]}>
+            <CustomDropDown
+              type={2}
+              label={'Nationality'}
+              placeHolder={'Add nationality'}
+              isMandatory={true}
+              loader={false}
+              isDisabled={false}
+              data={nationality}
+              error={nationalityError}
+              onPress={() => _handleDropDown(7)}
+            />
+          </View>
 
           <View style={[Styles.marginBottom16]}>
             <Chips
@@ -919,129 +1005,128 @@ const AddPersonalDetails: React.FC = () => {
               />
             </View>
           )} */}
+          <View style={[Styles.marginTop16]}>
+            <PrimaryButton
+              type={1}
+              loading={apiLoading}
+              isDisabled={apiLoading}
+              card={false}
+              label="Continue"
+              onPress={_handleContinue}
+            />
+          </View>
         </ScrollView>
-        <View style={[Styles.margin16]}>
-          <PrimaryButton
-            type={1}
-            loading={apiLoading}
-            isDisabled={apiLoading}
-            card={false}
-            label="Continue"
-            onPress={_handleContinue}
-          />
-        </View>
-
-        {/* drop down modal */}
-        {occupationModal == true && (
-          <DropDownModal
-            show={occupationModal}
-            id={2}
-            label="Please select occupation"
-            data={GENERAL_DATA?.general_data?.occupation}
-            type={1}
-            selectedId={occupationId}
-            searchInput={false}
-            loader={false}
-            onSelection={(item) => _handleSelectItem(item, 2)}
-            onClose={() => _handleClose(2)}
-          />
-        )}
-        {/* drop down modal */}
-        {citizenshipModal == true && (
-          <DropDownModal
-            show={citizenshipModal}
-            id={1}
-            label="Please select citizenship country"
-            data={filteredCountries}
-            type={1}
-            selectedId={citizenshipId}
-            searchInput={true}
-            loader={false}
-            onSelection={(item) => _handleSelectItem(item, 1)}
-            onClose={() => _handleClose(1)}
-          />
-        )}
-
-        {/* drop down modal */}
-        {birthCountryModal == true && (
-          <DropDownModal
-            show={birthCountryModal}
-            id={3}
-            label="Please select birth country"
-            data={GENERAL_DATA?.country_data}
-            type={1}
-            selectedId={birthCountryId}
-            searchInput={true}
-            loader={false}
-            onSelection={(item) => _handleSelectItem(item, 3)}
-            onClose={() => _handleClose(3)}
-          />
-        )}
-
-        {/* drop down modal */}
-        {showTaxPayingCountryModal == true && (
-          <DropDownModal
-            show={showTaxPayingCountryModal}
-            id={4}
-            label="Please select tax paying country"
-            data={filteredCountries}
-            type={1}
-            selectedId={taxPayingCountryId}
-            searchInput={true}
-            loader={false}
-            onSelection={(item) => _handleSelectItem(item, 4)}
-            onClose={() => _handleClose(4)}
-          />
-        )}
-
-        {/* drop down modal */}
-        {referenceProofModal == true && (
-          <DropDownModal
-            show={referenceProofModal}
-            id={5}
-            label="Please select tax reference proof"
-            data={GENERAL_DATA?.general_data?.fatca_verification}
-            type={1}
-            selectedId={referenceProofId}
-            searchInput={false}
-            loader={false}
-            onSelection={(item) => _handleSelectItem(item, 5)}
-            onClose={() => _handleClose(5)}
-          />
-        )}
-
-        {/* drop down modal */}
-        {incomeSourceModal == true && (
-          <DropDownModal
-            show={incomeSourceModal}
-            id={6}
-            label="Please select income source"
-            data={GENERAL_DATA?.general_data?.source_of_wealths}
-            type={1}
-            selectedId={selectedIncomeSourceId}
-            searchInput={false}
-            loader={false}
-            onSelection={(item) => _handleSelectItem(item, 6)}
-            onClose={() => _handleClose(6)}
-          />
-        )}
-
-        {/* drop down modal */}
-        {addressProofModal == true && (
-          <DropDownModal
-            show={addressProofModal}
-            id={7}
-            label="Please select address proof"
-            data={GENERAL_DATA?.general_data?.fatca_verification}
-            type={1}
-            selectedId={addressProofId}
-            searchInput={false}
-            loader={false}
-            onSelection={(item) => _handleSelectItem(item, 7)}
-            onClose={() => _handleClose(7)}
-          />
-        )}
       </KeyboardAvoidingView>
+      {/* drop down modal */}
+      {occupationModal == true && (
+        <DropDownModal
+          show={occupationModal}
+          id={2}
+          label="Please select occupation"
+          data={GENERAL_DATA?.general_data?.occupation}
+          type={1}
+          selectedId={occupationId}
+          searchInput={false}
+          loader={false}
+          onSelection={(item) => _handleSelectItem(item, 2)}
+          onClose={() => _handleClose(2)}
+        />
+      )}
+      {/* drop down modal */}
+      {citizenshipModal == true && (
+        <DropDownModal
+          show={citizenshipModal}
+          id={1}
+          label="Please select citizenship country"
+          data={filteredCountries}
+          type={1}
+          selectedId={citizenshipId}
+          searchInput={true}
+          loader={false}
+          onSelection={(item) => _handleSelectItem(item, 1)}
+          onClose={() => _handleClose(1)}
+        />
+      )}
+
+      {/* drop down modal */}
+      {birthCountryModal == true && (
+        <DropDownModal
+          show={birthCountryModal}
+          id={3}
+          label="Please select birth country"
+          data={GENERAL_DATA?.country_data}
+          type={1}
+          selectedId={birthCountryId}
+          searchInput={true}
+          loader={false}
+          onSelection={(item) => _handleSelectItem(item, 3)}
+          onClose={() => _handleClose(3)}
+        />
+      )}
+
+      {/* drop down modal */}
+      {showTaxPayingCountryModal == true && (
+        <DropDownModal
+          show={showTaxPayingCountryModal}
+          id={4}
+          label="Please select tax paying country"
+          data={filteredCountries}
+          type={1}
+          selectedId={taxPayingCountryId}
+          searchInput={true}
+          loader={false}
+          onSelection={(item) => _handleSelectItem(item, 4)}
+          onClose={() => _handleClose(4)}
+        />
+      )}
+
+      {/* drop down modal */}
+      {referenceProofModal == true && (
+        <DropDownModal
+          show={referenceProofModal}
+          id={5}
+          label="Please select tax reference proof"
+          data={GENERAL_DATA?.general_data?.fatca_verification}
+          type={1}
+          selectedId={referenceProofId}
+          searchInput={false}
+          loader={false}
+          onSelection={(item) => _handleSelectItem(item, 5)}
+          onClose={() => _handleClose(5)}
+        />
+      )}
+
+      {/* drop down modal */}
+      {incomeSourceModal == true && (
+        <DropDownModal
+          show={incomeSourceModal}
+          id={6}
+          label="Please select income source"
+          data={GENERAL_DATA?.general_data?.source_of_wealths}
+          type={1}
+          selectedId={selectedIncomeSourceId}
+          searchInput={false}
+          loader={false}
+          onSelection={(item) => _handleSelectItem(item, 6)}
+          onClose={() => _handleClose(6)}
+        />
+      )}
+
+      {/* drop down modal */}
+      {nationalityModal == true && (
+        <DropDownModal
+          show={nationalityModal}
+          id={1}
+          label="Please select citizenship country"
+          data={GENERAL_DATA?.country_data}
+          type={1}
+          selectedId={nationalityId}
+          searchInput={true}
+          loader={false}
+          onSelection={(item) => _handleSelectItem(item, 7)}
+          onClose={() => _handleClose(7)}
+        />
+      )}
     </SafeAreaView>
   );
 };

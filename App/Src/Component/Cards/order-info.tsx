@@ -227,25 +227,27 @@ const OrderInfoCard: React.FC<OrderInfoProps> = (props: OrderInfoProps) => {
               >
                 {data?.name}
               </Text>
-              <View
-                style={[
-                  Styles.backgroundColorLavender,
-                  Styles.paddingHorizontal4,
-                  Styles.borderRadius4,
-                  Styles.marginLeft8,
-                ]}
-              >
-                <Text
+              {data?.type != 'Withdraw' && (
+                <View
                   style={[
-                    Styles.poppinsSemiBold,
-                    Styles.fontSize10,
-                    Styles.lineHeight16,
-                    Styles.colorWhite,
+                    Styles.backgroundColorLavender,
+                    Styles.paddingHorizontal4,
+                    Styles.borderRadius4,
+                    Styles.marginLeft8,
                   ]}
                 >
-                  {data?.type}
-                </Text>
-              </View>
+                  <Text
+                    style={[
+                      Styles.poppinsSemiBold,
+                      Styles.fontSize10,
+                      Styles.lineHeight16,
+                      Styles.colorWhite,
+                    ]}
+                  >
+                    {data?.type}
+                  </Text>
+                </View>
+              )}
             </View>
           </View>
           {props.sip != true && (

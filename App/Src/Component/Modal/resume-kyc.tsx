@@ -207,7 +207,7 @@ const ResumeKycModal: React.FC<ResumeKycModalProps> = (props: ResumeKycModalProp
             Styles.borderTopRightRadius12,
             Styles.backgroundColorWhite,
             Styles.padding16,
-            { paddingBottom: insets.bottom },
+            { paddingBottom: insets.bottom + scaleWidth(16) },
           ]}
         >
           <View style={[Styles.rowSpaceCenter, Styles.marginBottom4]}>

@@ -290,8 +290,6 @@ const VerifyOtpModal: React.FC<VerifyOTPModalProps> = (props: VerifyOTPModalProp
           </View>
         </View>
       </KeyboardAvoidingView>
-
-      {/* </KeyboardAvoidingView> */}
     </Modal>
   );
 };

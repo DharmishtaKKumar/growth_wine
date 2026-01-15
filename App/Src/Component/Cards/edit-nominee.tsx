@@ -9,7 +9,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { View, Text, TextInput, Keyboard } from 'react-native';
 
 // manual import
-import { CustomTextInput, CustomDropDown, CustomDatePicker } from '../FormElements';
+import { CustomTextInput, CustomDropDown, CustomDatePicker, PhoneInput } from '../FormElements';
 import { Styles } from '../../../Theme';
 import { DropDownModal } from '../Modal';
 import { _formatDate, _getAge } from '../../../Helper/converter';
@@ -84,8 +84,9 @@ const EditNomineeCard: React.FC<NomineeCardProps> = (props: NomineeCardProps) =>
   const [nomineeDocument, setNomineeDocument] = useState<string | null>(null);
   const [nomineeDocumentError, setNomineeDocumentError] = useState<string>('');
 
+  const [countryCode, setCountryCode] = useState<string | null>('+91');
   const [nomineePhone, setNomineePhone] = useState<string | null>(null);
-  const [NomineePhoneError, setNomineePhoneError] = useState<string>('');
+  const [nomineePhoneError, setNomineePhoneError] = useState<string>('');
 
   const [nomineeEmail, setNomineeEmail] = useState<string | null>(null);
   const [nomineeEmailError, setNomineeEmailError] = useState<string | null>('');
@@ -132,6 +133,7 @@ const EditNomineeCard: React.FC<NomineeCardProps> = (props: NomineeCardProps) =>
   const [guardianIdProof, setGuardianIdProof] = useState<string | null>(null);
   const [guardianProofIdError, setGuardianProofIdError] = useState<string>('');
 
+  const [guardianCountryCode, setGuardianCountryCode] = useState<string | null>('+91');
   const [guardianPhone, setGuardianPhone] = useState<string | null>(null);
   const [guardianPhoneError, setGuardianPhoneError] = useState<string>('');
 
@@ -182,6 +184,9 @@ const EditNomineeCard: React.FC<NomineeCardProps> = (props: NomineeCardProps) =>
       setNomineeIdentityNumber(data?.identity_proof_number ? data?.identity_proof_number : null);
       setNomineeDocument(data?.identity_proof_type_text ? data?.identity_proof_type_text : null);
       setNomineeDocumentId(data?.identity_proof_type ? data?.identity_proof_type : null);
+      setCountryCode(
+        data?.contact_detail?.country_code ? data?.contact_detail?.country_code : '+91',
+      );
       setNomineePhone(
         data?.contact_detail?.phone_number ? data?.contact_detail?.phone_number : null,
       );
@@ -215,6 +220,11 @@ const EditNomineeCard: React.FC<NomineeCardProps> = (props: NomineeCardProps) =>
         data.guardian_id_proof_type_text ? data.guardian_id_proof_type_text : null,
       );
       setGuardianIdProofId(data.guardian_id_proof_type ? data.guardian_id_proof_type : null);
+      setGuardianCountryCode(
+        data?.guardian_contact_detail?.country_code
+          ? data?.guardian_contact_detail?.country_code
+          : '+91',
+      );
       setGuardianPhone(
         data.guardian_contact_detail?.phone_number
           ? data.guardian_contact_detail?.phone_number
@@ -707,7 +717,7 @@ const EditNomineeCard: React.FC<NomineeCardProps> = (props: NomineeCardProps) =>
       },
       guardian_contact_detail: {
         email: guardianEmail,
-        country_code: isMinor == true ? 'IN' : null,
+        country_code: isMinor == true ? guardianCountryCode : null,
         phone_number: guardianPhone,
       },
       identity_proof_type: nomineeDocumentId,
@@ -725,12 +735,22 @@ const EditNomineeCard: React.FC<NomineeCardProps> = (props: NomineeCardProps) =>
       },
       contact_detail: {
         email: nomineeEmail,
-        country_code: isMinor == false ? 'IN' : null,
+        country_code: isMinor == false ? countryCode : null,
         phone_number: nomineePhone,
       },
     };
     props.updatedData(data, props.index);
     // console.log('nominee data updated ::::+', props.index, {data});
+  };
+
+  // Function - updating the country code
+  const _handleCountryCode = (code: any) => {
+    console.log(code);
+    if (isMinor == true) {
+      setGuardianCountryCode(code.country_code);
+    } else {
+      setCountryCode(code.country_code);
+    }
   };
 
   // API Function - get cities
@@ -930,28 +950,28 @@ const EditNomineeCard: React.FC<NomineeCardProps> = (props: NomineeCardProps) =>
               </View>
 
               <View style={[Styles.marginBottom16]}>
-                <CustomTextInput
-                  id={'guardian-phone'}
-                  type={2}
+                <PhoneInput
+                  id="guardian-phone"
                   label="Guardian contact number"
                   value={guardianPhone}
-                  inputRef={guardianPhoneRef}
-                  error={guardianPhoneError}
+                  type={3}
+                  countryCode={guardianCountryCode}
                   placeHolder="Enter mobile number"
+                  autoCapitalize="none"
+                  focusId={focusId}
                   isMandatory={true}
                   editable={true}
-                  focusId={focusId}
-                  secureTextEntry={false}
+                  inputRef={guardianPhoneRef}
                   returnKeyType="done"
+                  secureTextEntry={false}
                   maxLength={10}
-                  keyboardType="number-pad"
-                  autoCapitalize="none"
-                  autoFocus={false}
-                  onChangeText={(val) => setGuardianPhone(val)}
-                  onBlur={() => _onBlurAnimation()}
+                  error={guardianPhoneError}
                   onFocus={() => _onFocusAnimation('guardian-phone')}
-                  autoCompleteType="none"
+                  onBlur={() => _onBlurAnimation()}
                   onSubmitEditing={() => guardianPhoneRef.current?.focus()}
+                  onChangeText={(val: string) => setGuardianPhone(val)}
+                  onChangeCountryCode={(code) => _handleCountryCode(code)}
+                  autoCompleteType="off"
                 />
               </View>
 
@@ -1027,28 +1047,28 @@ const EditNomineeCard: React.FC<NomineeCardProps> = (props: NomineeCardProps) =>
               </View>
 
               <View style={[Styles.marginBottom16]}>
-                <CustomTextInput
-                  id={'nominee-phone'}
-                  type={2}
+                <PhoneInput
+                  id="nominee-phone"
                   label="Nominee contact number"
                   value={nomineePhone}
-                  inputRef={nomineePhoneRef}
-                  error={NomineePhoneError}
+                  type={3}
+                  countryCode={countryCode}
                   placeHolder="Enter mobile number"
+                  autoCapitalize="none"
+                  focusId={focusId}
                   isMandatory={true}
                   editable={true}
-                  focusId={focusId}
-                  secureTextEntry={false}
+                  inputRef={nomineePhoneRef}
                   returnKeyType="done"
+                  secureTextEntry={false}
                   maxLength={10}
-                  keyboardType="number-pad"
-                  autoCapitalize="none"
-                  autoFocus={false}
-                  onChangeText={(val) => setNomineePhone(val)}
-                  onBlur={() => _onBlurAnimation()}
+                  error={nomineePhoneError}
                   onFocus={() => _onFocusAnimation('nominee-phone')}
-                  autoCompleteType="none"
+                  onBlur={() => _onBlurAnimation()}
                   onSubmitEditing={() => nomineePhoneRef.current?.focus()}
+                  onChangeText={(val: string) => setNomineePhone(val)}
+                  onChangeCountryCode={(code) => _handleCountryCode(code)}
+                  autoCompleteType="off"
                 />
               </View>
 

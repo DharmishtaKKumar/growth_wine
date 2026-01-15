@@ -11,7 +11,7 @@ import { StackNavigationProp } from '@react-navigation/stack';
 import { useIsFocused, useNavigation } from '@react-navigation/native';
 
 // manual import
-import { COLORS, Styles } from '../../../Theme';
+import { COLORS, CONSTANTS, Styles } from '../../../Theme';
 import { Statusbar } from '../../Component/Statusbar';
 import { PrimaryButton } from '../../Component/Button';
 import Images from '../../../Assets/Images';
@@ -175,7 +175,10 @@ const KycSummary: React.FC = () => {
   }
 
   return (
-    <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]} edges={['top']}>
+    <SafeAreaView
+      style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}
+      forceInsets={CONSTANTS.forceInset}
+    >
       <Statusbar type={1} />
       <ScrollView
         keyboardShouldPersistTaps={'always'}
@@ -184,18 +187,6 @@ const KycSummary: React.FC = () => {
         showsVerticalScrollIndicator={false}
         contentContainerStyle={[Styles.padding16]}
       >
-        {/* <View style={[Styles.marginRight16]}>
-          <TouchableOpacity
-            activeOpacity={0.8}
-            onPress={_handleBack}
-            hitSlop={{ top: 10, left: 10, right: 10, bottom: 10 }}
-            style={[]}
-          >
-            <Icon name={'back-arrow'} size={scaleWidth(20)} color={COLORS.PURE_BLACK} />
-          </TouchableOpacity>
-        </View> */}
-        {/* <CustomNavBar navigationEnabled={true} type={1} /> */}
-
         <View style={[Styles.marginTop24, Styles.alignItemsCenter, Styles.marginBottom12]}>
           <Image source={Images.assurance} style={[Styles.HeightWidth64, Styles.marginBottom16]} />
           <Text

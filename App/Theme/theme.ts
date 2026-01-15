@@ -35,6 +35,9 @@ export default StyleSheet.create({
   flexGrowOne: {
     flexGrow: 1,
   },
+  flexShrink0: {
+    flexShrink: 0,
+  },
   flexShrink: {
     flexShrink: 1,
   },

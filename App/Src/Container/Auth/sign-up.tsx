@@ -231,7 +231,7 @@ const SignUp: React.FC<SignUpRouteProps> = (props: SignUpRouteProps) => {
       country_code: countryCode,
       phone_number: phoneNumber,
       is_nri: isNri === 1,
-      email: isNri === 1 ? email : null,
+      email: email,
       otp_type: 'SIGNUP',
     };
     try {
@@ -347,32 +347,30 @@ const SignUp: React.FC<SignUpRouteProps> = (props: SignUpRouteProps) => {
               countryList={filteredCountries}
             />
           </View>
-          {isNri == 1 && (
-            <View style={[Styles.marginBottom16]}>
-              <CustomTextInput
-                id={'email'}
-                type={3}
-                label="Email"
-                value={email}
-                inputRef={emailRef}
-                error={emailError}
-                placeHolder="Enter email"
-                isMandatory={true}
-                editable={true}
-                focusId={focusId}
-                secureTextEntry={false}
-                returnKeyType="done"
-                keyboardType="email"
-                autoCapitalize="none"
-                autoFocus={false}
-                onChangeText={(val) => setEmail(val)}
-                onBlur={() => _onBlurAnimation()}
-                onFocus={() => _onFocusAnimation('email')}
-                autoCompleteType="none"
-                onSubmitEditing={() => emailRef.current?.focus()}
-              />
-            </View>
-          )}
+          <View style={[Styles.marginBottom16]}>
+            <CustomTextInput
+              id={'email'}
+              type={3}
+              label="Email"
+              value={email}
+              inputRef={emailRef}
+              error={emailError}
+              placeHolder="Enter email"
+              isMandatory={true}
+              editable={true}
+              focusId={focusId}
+              secureTextEntry={false}
+              returnKeyType="done"
+              keyboardType="email"
+              autoCapitalize="none"
+              autoFocus={false}
+              onChangeText={(val) => setEmail(val)}
+              onBlur={() => _onBlurAnimation()}
+              onFocus={() => _onFocusAnimation('email')}
+              autoCompleteType="none"
+              onSubmitEditing={() => emailRef.current?.focus()}
+            />
+          </View>
 
           <View style={[Styles.marginBottom20]}>
             <RadioGroup
