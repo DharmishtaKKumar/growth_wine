@@ -260,8 +260,8 @@ const CustomGoal: React.FC<CustomGoalRouteProps> = (props: CustomGoalRouteProps)
       style={[Styles.flexGrowOne, Styles.backgroundColorDark]}
       forceInset={CONSTANTS.forceInset}
     >
+      <Statusbar type={3} />
       <View style={[Styles.flexOne]}>
-        <Statusbar type={3} />
         {screenLoader == true ? (
           <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.center]}>
             <ScreenLoader type={2} />
@@ -457,7 +457,7 @@ const CustomGoal: React.FC<CustomGoalRouteProps> = (props: CustomGoalRouteProps)
                             Styles.colorBlack,
                           ]}
                         >
-                          {`With an inflation rate of ${inflation}%, your bike's value will be`}
+                          {`With an inflation rate of ${inflation}%, your target value will be`}
                           {`\n`}
                           <Text
                             style={[

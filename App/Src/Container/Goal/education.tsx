@@ -255,8 +255,8 @@ const Education: React.FC<ChildProps> = (props: ChildProps) => {
       style={[Styles.flexGrowOne, Styles.backgroundColorDark]}
       forceInset={CONSTANTS.forceInset}
     >
+      <Statusbar type={3} />
       <View style={[Styles.flexOne]}>
-        <Statusbar type={3} />
         {screenLoader == true ? (
           <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.center]}>
             <ScreenLoader type={2} />
@@ -463,7 +463,7 @@ const Education: React.FC<ChildProps> = (props: ChildProps) => {
                             Styles.colorBlack,
                           ]}
                         >
-                          {`With an inflation rate of  ${inflation}%, your bike's value will be`}
+                          {`With an inflation rate of  ${inflation}%, your kid’s education corpus will be`}
                           {`\n`}
                           <Text
                             style={[

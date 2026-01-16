@@ -590,7 +590,7 @@ const AddNomineeDetails: React.FC = () => {
               Styles.borderTopRightRadius24,
               Styles.padding16,
               Styles.paddingTop24,
-              { maxHeight: '80%' },
+              { maxHeight: '75%' },
             ]}
           >
             <View style={[Styles.rowSpaceCenter]}>
@@ -614,12 +614,7 @@ const AddNomineeDetails: React.FC = () => {
               </TouchableOpacity>
             </View>
 
-            <ScrollView
-              bounces={false}
-              overScrollMode="never"
-              showsVerticalScrollIndicator={false}
-              contentContainerStyle={[Styles.paddingBottom16]}
-            >
+            <ScrollView bounces={false} overScrollMode="never" showsVerticalScrollIndicator={false}>
               <View>
                 {nomineeData?.map((item: any, index: number) => {
                   return (

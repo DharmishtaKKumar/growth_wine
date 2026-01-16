@@ -692,8 +692,8 @@ const BasketInvest: React.FC<BasketRouteProps> = (props: BasketRouteProps) => {
       style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}
       forceInset={CONSTANTS.forceInset}
     >
+      <Statusbar type={1} />
       <View style={[Styles.flexOne]}>
-        <Statusbar type={1} />
         <KeyboardAvoidingView
           style={[Styles.flexOne]}
           behavior={Platform.OS === 'ios' ? 'padding' : 'height'}

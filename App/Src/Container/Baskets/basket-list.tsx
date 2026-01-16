@@ -110,9 +110,8 @@ const BasketList: React.FC = () => {
 
   return (
     <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorDark]} edges={['top']}>
+      <Statusbar type={1} />
       <View style={[Styles.backgroundColorWhite, Styles.flexOne]}>
-        <Statusbar type={1} />
-
         <View style={[Styles.flexGrowOne, Styles.padding16, Styles.paddingBottom50]}>
           <CustomNavBar type={1} navigationEnabled={false} title="Invest in Vines" />
 

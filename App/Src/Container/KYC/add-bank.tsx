@@ -11,7 +11,7 @@ import { StackNavigationProp } from '@react-navigation/stack';
 import { useNavigation } from '@react-navigation/native';
 
 // manual import
-import { COLORS, Styles } from '../../../Theme';
+import { COLORS, CONSTANTS, Styles } from '../../../Theme';
 import { Statusbar } from '../../Component/Statusbar';
 import { CustomNavBar } from '../../Component/Header';
 import { PrimaryButton } from '../../Component/Button';
@@ -52,7 +52,10 @@ const AddBank: React.FC = () => {
   };
 
   return (
-    <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]} edges={['top']}>
+    <SafeAreaView
+      style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}
+      forceInsets={CONSTANTS.forceInset}
+    >
       <Statusbar type={1} />
       <View style={[Styles.paddingHorizontal16, Styles.paddingTop8]}>
         <CustomNavBar navigationEnabled={true} type={1} title="Account Setup" />

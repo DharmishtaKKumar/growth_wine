@@ -11,7 +11,7 @@ import { StackNavigationProp } from '@react-navigation/stack';
 import { useNavigation } from '@react-navigation/native';
 
 // manual import
-import { Styles } from '../../../Theme';
+import { CONSTANTS, Styles } from '../../../Theme';
 import { Statusbar } from '../../Component/Statusbar';
 import { CustomNavBar } from '../../Component/Header';
 import { PrimaryButton } from '../../Component/Button';
@@ -141,11 +141,27 @@ const AddPersonalDetails: React.FC = () => {
   // const [addressProofImageError, setAddressProofImageError] = useState<string>('');
   const [apiLoading, setApiLoading] = useState<boolean>(false);
   const [focusId, setFocusId] = useState<string>('');
+  const [keyBoardOffsetHeight, setKeyboardOffsetHeight] = useState<number>(0);
 
   // const [signupProgressData, setSignUpProgressData] = useState<any>({});
   const [isKycCompliant, setIsKycCompliant] = useState<boolean>(true);
   const [isNri, setIsNri] = useState<boolean>(false);
   // const [kycRejected, setKycRejected] = useState<boolean>(false);
+
+  useEffect(() => {
+    const keyboardWillShowListener = Keyboard.addListener('keyboardDidShow', (e) => {
+      setKeyboardOffsetHeight(e.endCoordinates.height);
+    });
+
+    const keyboardWillHideListener = Keyboard.addListener('keyboardDidHide', () => {
+      setKeyboardOffsetHeight(0);
+    });
+
+    return () => {
+      keyboardWillHideListener.remove();
+      keyboardWillShowListener.remove();
+    };
+  }, []);
 
   useEffect(() => {
     console.log('data:::', JSON.stringify(SIGNUP_PROGRESS_DATA));
@@ -169,6 +185,8 @@ const AddPersonalDetails: React.FC = () => {
       setBirthCountry(SIGNUP_PROGRESS_DATA?.kyc_data?.birth_country);
       setBirthPlace(SIGNUP_PROGRESS_DATA?.kyc_data?.birth_place);
       setPoliticallyExposed(SIGNUP_PROGRESS_DATA?.kyc_data?.pep_type_id);
+      setNationality(SIGNUP_PROGRESS_DATA?.kyc_data?.nationality);
+      setNationalityId(SIGNUP_PROGRESS_DATA?.kyc_data?.nationality_id);
       if (SIGNUP_PROGRESS_DATA?.kyc_user == false) {
         setFatherName(SIGNUP_PROGRESS_DATA?.kyc_data?.father_name);
         setPanImage(SIGNUP_PROGRESS_DATA?.kyc_data?.identity_proof_url);
@@ -547,6 +565,9 @@ const AddPersonalDetails: React.FC = () => {
       father_name: fatherName,
       birth_country_id: birthCountryId,
       birth_country: birthCountry,
+      birth_place: birthPlace,
+      nationality_id: nationalityId,
+      nationality: nationality,
       is_indian_citizen: isIndianCitizen == 1 ? true : false,
       citizenship_country_id: citizenshipId,
       citizenship_country: citizenship,
@@ -585,12 +606,15 @@ const AddPersonalDetails: React.FC = () => {
   }
 
   return (
-    <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]} edges={['top']}>
+    <SafeAreaView
+      style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}
+      forceInsets={CONSTANTS.forceInset}
+    >
       <Statusbar type={1} />
       <KeyboardAvoidingView
         style={[Styles.flexOne]}
-        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-        keyboardVerticalOffset={20}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
+        enabled={Platform.OS === 'ios' ? true : keyBoardOffsetHeight != 0}
       >
         <View style={[Styles.paddingHorizontal16, Styles.paddingTop8]}>
           <CustomNavBar navigationEnabled={true} type={1} title="Account Setup" />
@@ -600,7 +624,7 @@ const AddPersonalDetails: React.FC = () => {
           bounces={false}
           overScrollMode="never"
           showsVerticalScrollIndicator={false}
-          contentContainerStyle={[Styles.paddingHorizontal16, Styles.paddingBottom32]}
+          contentContainerStyle={[Styles.paddingHorizontal16, Styles.paddingBottom20]}
         >
           {/* <CustomNavBar navigationEnabled={true} type={1} title="Account Setup" /> */}
           <View style={[Styles.marginBottom12]}>

@@ -19,7 +19,7 @@ import { StackNavigationProp } from '@react-navigation/stack';
 import { useNavigation } from '@react-navigation/native';
 
 // manual import
-import { Styles } from '../../../Theme';
+import { CONSTANTS, Styles } from '../../../Theme';
 import { PrimaryButton } from '../../Component/Button';
 import Images from '../../../Assets/Images';
 import { CustomTextInput } from '../../Component/FormElements';
@@ -41,6 +41,22 @@ const LinkBankUpi: React.FC = () => {
   const [upiId, setUpiId] = useState<string>('');
   const [upiError, setUpiError] = useState<string>('');
   const [focusId, setFocusId] = useState<string>('');
+  const [keyBoardOffsetHeight, setKeyboardOffsetHeight] = useState<number>(0);
+
+  useEffect(() => {
+    const keyboardWillShowListener = Keyboard.addListener('keyboardDidShow', (e) => {
+      setKeyboardOffsetHeight(e.endCoordinates.height);
+    });
+
+    const keyboardWillHideListener = Keyboard.addListener('keyboardDidHide', () => {
+      setKeyboardOffsetHeight(0);
+    });
+
+    return () => {
+      keyboardWillHideListener.remove();
+      keyboardWillShowListener.remove();
+    };
+  }, []);
 
   // reset error
   useEffect(() => {
@@ -74,9 +90,17 @@ const LinkBankUpi: React.FC = () => {
     return true;
   };
   return (
-    <SafeAreaView style={[Styles.flexGrowOne]} edges={[]}>
-      <View style={[Styles.backgroundColorModal, Styles.flexOne, Styles.justifyFlexEnd]}>
-        <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
+    <SafeAreaView
+      style={[Styles.flexOne, Styles.backgroundColorModal]}
+      forceInsets={CONSTANTS.forceInset}
+    >
+      <KeyboardAvoidingView
+        behavior={'padding'}
+        enabled={Platform.OS === 'ios' ? true : keyBoardOffsetHeight != 0}
+        keyboardShouldPersistTaps={'always'}
+        style={[Styles.flexOne]}
+      >
+        <View style={[Styles.flexOne, Styles.justifyFlexEnd]}>
           <View
             style={[
               Styles.FullWidth,
@@ -125,6 +149,8 @@ const LinkBankUpi: React.FC = () => {
             >
               ₹1 for verification, instant refund
             </Text>
+
+            {/* INPUT */}
             <View style={[Styles.marginBottom8]}>
               <CustomTextInput
                 id="upi-id"
@@ -148,7 +174,9 @@ const LinkBankUpi: React.FC = () => {
                 onSubmitEditing={() => Keyboard.dismiss()}
               />
             </View>
-            <View style={[Styles.marginVertical16]}>
+
+            {/* BUTTON */}
+            <View style={[Styles.marginTop16]}>
               <PrimaryButton
                 type={1}
                 loading={false}
@@ -159,8 +187,8 @@ const LinkBankUpi: React.FC = () => {
               />
             </View>
           </View>
-        </KeyboardAvoidingView>
-      </View>
+        </View>
+      </KeyboardAvoidingView>
     </SafeAreaView>
   );
 };

@@ -286,6 +286,8 @@ const Blogs: React.FC = () => {
 
   return (
     <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorDark]} edges={['top']}>
+      {/* status bar */}
+      <Statusbar type={1} />
       <View
         style={[
           Styles.flexGrowOne,
@@ -294,8 +296,6 @@ const Blogs: React.FC = () => {
           Styles.paddingHorizontal16,
         ]}
       >
-        {/* status bar */}
-        <Statusbar type={1} />
         {screenLoader == true ? (
           <View style={[Styles.flexOne, Styles.center]}>
             <ScreenLoader type={2} />

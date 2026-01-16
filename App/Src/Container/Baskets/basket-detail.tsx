@@ -218,8 +218,8 @@ const BasketDetail: React.FC<BasketDetailRouteProps> = (props: BasketDetailRoute
       style={[Styles.flexGrowOne, Styles.backgroundColorDark]}
       forceInset={CONSTANTS.forceInset}
     >
+      <Statusbar type={3} />
       <View style={[Styles.flexOne]}>
-        <Statusbar type={3} />
         {screenLoader == true ? (
           <View style={[Styles.flexOne, Styles.backgroundColorWhite]}>
             <ScreenLoader type={2} />

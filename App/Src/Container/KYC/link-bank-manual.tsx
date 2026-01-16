@@ -11,7 +11,7 @@ import { StackNavigationProp } from '@react-navigation/stack';
 import { useNavigation } from '@react-navigation/native';
 
 // manual import
-import { Styles } from '../../../Theme';
+import { CONSTANTS, Styles } from '../../../Theme';
 import { PrimaryButton } from '../../Component/Button';
 import { CustomDropDown, CustomTextInput, FileSelector } from '../../Component/FormElements';
 import { Chips } from '../../Component/Chips';
@@ -19,6 +19,7 @@ import { Service } from '../../../Service';
 import Toast from 'react-native-toast-message';
 import { useSelector } from 'react-redux';
 import { DropDownModal } from '../../Component/Modal';
+import { Keyboard } from 'react-native';
 
 // Define the parameter types for each screen in the stack
 type RootStackParamList = {
@@ -57,6 +58,22 @@ const LinkBankManual: React.FC = () => {
   const [selectedBankProof, setSelectedBankProof] = useState<string>('');
   const [bankProofIdError, setBankProofIdError] = useState<string>('');
   const [bankProofModal, setBankProofModal] = useState<boolean>(false);
+  const [keyBoardOffsetHeight, setKeyboardOffsetHeight] = useState<number>(0);
+
+  useEffect(() => {
+    const keyboardWillShowListener = Keyboard.addListener('keyboardDidShow', (e) => {
+      setKeyboardOffsetHeight(e.endCoordinates.height);
+    });
+
+    const keyboardWillHideListener = Keyboard.addListener('keyboardDidHide', () => {
+      setKeyboardOffsetHeight(0);
+    });
+
+    return () => {
+      keyboardWillHideListener.remove();
+      keyboardWillShowListener.remove();
+    };
+  }, []);
 
   useEffect(() => {
     console.log('kyc personal data added', JSON.stringify(SIGNUP_PROGRESS_DATA?.kyc_data));
@@ -203,13 +220,17 @@ const LinkBankManual: React.FC = () => {
   }
 
   return (
-    <KeyboardAvoidingView
-      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-      keyboardVerticalOffset={-80}
-      style={[Styles.flexOne]}
+    <SafeAreaView
+      style={[Styles.flexOne, Styles.backgroundColorModal]}
+      forceInsets={CONSTANTS.forceInset}
     >
-      <SafeAreaView style={[Styles.flexGrowOne]} edges={[]}>
-        <View style={[Styles.backgroundColorModal, Styles.flexOne, Styles.justifyFlexEnd]}>
+      <KeyboardAvoidingView
+        behavior={'padding'}
+        enabled={Platform.OS === 'ios' ? true : keyBoardOffsetHeight != 0}
+        keyboardShouldPersistTaps={'always'}
+        style={[Styles.flexOne]}
+      >
+        <View style={[Styles.flexOne, Styles.justifyFlexEnd]}>
           <View
             style={[
               Styles.FullWidth,
@@ -361,7 +382,7 @@ const LinkBankManual: React.FC = () => {
                   onSelect={_handleFileSelect}
                 />
               </View>
-              <View style={[Styles.marginVertical16]}>
+              <View style={[Styles.marginTop16]}>
                 <PrimaryButton
                   type={1}
                   loading={apiLoading}
@@ -374,24 +395,23 @@ const LinkBankManual: React.FC = () => {
             </ScrollView>
           </View>
         </View>
-
-        {/* drop down modal */}
-        {bankProofModal == true && (
-          <DropDownModal
-            show={bankProofModal}
-            id={1}
-            label="Please select bank proof"
-            data={GENERAL_DATA?.general_data?.fatca_verification}
-            type={1}
-            selectedId={bankProofId}
-            searchInput={false}
-            loader={false}
-            onSelection={(item) => _handleSelectItem(item)}
-            onClose={() => setBankProofModal(false)}
-          />
-        )}
-      </SafeAreaView>
-    </KeyboardAvoidingView>
+      </KeyboardAvoidingView>
+      {/* drop down modal */}
+      {bankProofModal == true && (
+        <DropDownModal
+          show={bankProofModal}
+          id={1}
+          label="Please select bank proof"
+          data={GENERAL_DATA?.general_data?.fatca_verification}
+          type={1}
+          selectedId={bankProofId}
+          searchInput={false}
+          loader={false}
+          onSelection={(item) => _handleSelectItem(item)}
+          onClose={() => setBankProofModal(false)}
+        />
+      )}
+    </SafeAreaView>
   );
 };
 

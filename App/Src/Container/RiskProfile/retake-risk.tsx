@@ -93,17 +93,15 @@ const RetakeRisk: React.FC = () => {
     <SafeAreaView
       style={[Styles.flexGrowOne, Styles.backgroundColorDark]}
       forceInset={CONSTANTS.forceInset}
-      edges={['top']}
     >
+      {/* status bar */}
+      <Statusbar type={3} />
       <LinearGradient
         colors={['#0F0F0F', '#251641', '#572FA4']}
         start={{ x: 0.5, y: 0 }}
         end={{ x: 0.5, y: 1 }}
         style={[Styles.flexOne]}
       >
-        {/* status bar */}
-        <Statusbar type={3} />
-
         <View style={[Styles.flexOne]}>
           <ScrollView
             style={[Styles.flexOne]}

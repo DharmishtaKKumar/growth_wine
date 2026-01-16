@@ -7,7 +7,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
-import { View, Text, Image, ScrollView, TouchableOpacity, FlatList, StatusBar } from 'react-native';
+import { View, Text, Image, ScrollView, TouchableOpacity, FlatList } from 'react-native';
 import {
   useNavigation,
   DrawerActions,
@@ -21,7 +21,7 @@ import Toast from 'react-native-toast-message';
 import LinearGradient from 'react-native-linear-gradient';
 
 //manual imports
-import { COLORS, Styles } from '../../../Theme';
+import { Styles } from '../../../Theme';
 import { scaleWidth } from '../../../Helper/responsive';
 import { BasketCard, FinanceCard, ImportCard, InvestGoalCard } from '../../Component/Cards';
 import CarouselComponent from '../../Component/Plugins/Carousel/carousel';
@@ -44,6 +44,7 @@ import {
   VerifyOtpModal,
 } from '../../Component/Modal';
 import { Store } from '../../../Store';
+import { Statusbar } from '../../Component/Statusbar';
 
 const TAB_DATA = [
   {
@@ -313,7 +314,7 @@ const Home: React.FC = () => {
   }
   return (
     <SafeAreaView style={[Styles.flexGrowOne, { backgroundColor: '#0F0F0F' }]} edges={['top']}>
-      <StatusBar barStyle={'light-content'} backgroundColor={COLORS.DARK_PURPLE} />
+      <Statusbar type={3} />
 
       <View style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}>
         <ScrollView

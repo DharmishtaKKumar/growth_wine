@@ -52,6 +52,7 @@ module.exports = {
           'redux',
           'xpos',
           'onesignal',
+          'kid’s',
           'iindex',
           'Returnrate',
           'growthvine',

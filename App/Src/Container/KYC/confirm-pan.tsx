@@ -11,7 +11,7 @@ import { StackNavigationProp } from '@react-navigation/stack';
 import { RouteProp, useNavigation } from '@react-navigation/native';
 
 // manual import
-import { Styles } from '../../../Theme';
+import { CONSTANTS, Styles } from '../../../Theme';
 import { Statusbar } from '../../Component/Statusbar';
 import { CustomNavBar } from '../../Component/Header';
 import { PrimaryButton } from '../../Component/Button';
@@ -50,7 +50,10 @@ const ConfirmPan: React.FC<PanDataRouteProps> = (props: PanDataRouteProps) => {
     navigation.replace('kyc-summary');
   };
   return (
-    <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]} edges={['top']}>
+    <SafeAreaView
+      style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}
+      forceInsets={CONSTANTS.forceInset}
+    >
       <Statusbar type={1} />
       <View style={[Styles.paddingHorizontal16, Styles.paddingTop8]}>
         <CustomNavBar navigationEnabled={true} type={1} title="Account Setup" />

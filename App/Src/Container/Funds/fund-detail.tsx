@@ -660,8 +660,8 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
       style={[Styles.flexGrowOne, Styles.backgroundColorDark]}
       forceInset={CONSTANTS.forceInset}
     >
+      <Statusbar type={3} />
       <View style={[Styles.flexOne]}>
-        <Statusbar type={3} />
         <ImageBackground source={Images.basket_detail_bg} style={[Styles.Width360, Styles.flexOne]}>
           {screenLoader == true ? (
             <View style={[Styles.flexOne, Styles.center]}>

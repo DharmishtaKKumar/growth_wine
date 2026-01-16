@@ -376,8 +376,8 @@ const Portfolio: React.FC<PortfolioRouteProps> = (props: PortfolioRouteProps) =>
 
   return (
     <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorDark]} edges={['top']}>
+      <Statusbar type={3} />
       <View style={[Styles.backgroundColorWhite, Styles.flexOne]}>
-        <Statusbar type={3} />
         {screenLoader == true ? (
           <View style={[Styles.flexOne, Styles.center]}>
             <ScreenLoader type={2} />

@@ -259,7 +259,6 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
       style={[Styles.flexOne, Styles.backgroundColorWhite]}
       forceInset={CONSTANTS.forceInset}
     >
-      {/* <View style={[Styles.paddingHorizontal16]}> */}
       {/* status bar */}
       <Statusbar type={1} />
 

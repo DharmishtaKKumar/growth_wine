@@ -163,6 +163,8 @@ const GoalDetail: React.FC<GoalDetailRouteProps> = (props: GoalDetailRouteProps)
 
   return (
     <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorDark]} edges={['top']}>
+      {/* status bar */}
+      <Statusbar type={3} />
       <ScrollView
         keyboardShouldPersistTaps={'always'}
         bounces={false}
@@ -177,9 +179,6 @@ const GoalDetail: React.FC<GoalDetailRouteProps> = (props: GoalDetailRouteProps)
           style={[Styles.flexOne]}
         >
           <ImageBackground source={Images.screen_background} style={[Styles.flexOne]}>
-            {/* status bar */}
-            <Statusbar type={3} />
-
             {/* navigation bar */}
             <View style={[Styles.paddingTop12, Styles.paddingBottom4, Styles.paddingHorizontal16]}>
               <CustomNavBar navigationEnabled={true} type={2} />

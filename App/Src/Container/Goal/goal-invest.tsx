@@ -736,6 +736,8 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
       style={[Styles.flexOne, Styles.backgroundColorWhite]}
       forceInset={CONSTANTS.forceInset}
     >
+      {/* status bar */}
+      <Statusbar type={1} />
       <KeyboardAvoidingView
         style={[Styles.flexOne]}
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
@@ -748,9 +750,6 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
           style={[Styles.backgroundColorWhite, Styles.paddingHorizontal16]}
           showsVerticalScrollIndicator={false}
         >
-          {/* status bar */}
-          <Statusbar type={1} />
-
           {/* navigation bar */}
           <View style={[Styles.marginTop12, Styles.paddingBottom4]}>
             <CustomNavBar navigationEnabled={true} type={1} />

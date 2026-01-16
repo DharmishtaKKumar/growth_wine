@@ -128,6 +128,8 @@ const GoalListing: React.FC = () => {
   }
   return (
     <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorDark]} edges={['top']}>
+      {/* status bar */}
+      <Statusbar type={1} />
       <View
         style={[
           Styles.flexGrowOne,
@@ -136,9 +138,6 @@ const GoalListing: React.FC = () => {
           Styles.paddingHorizontal16,
         ]}
       >
-        {/* status bar */}
-        <Statusbar type={1} />
-
         {screenLoader == true ? (
           <ScreenLoader type={2} />
         ) : (

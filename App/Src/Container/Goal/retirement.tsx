@@ -117,7 +117,14 @@ const Retirement: React.FC<RetirementProps> = (props: RetirementProps) => {
         _calculateCorpus();
       } else {
         // console.log('retirementAge ::=>', metaData.expected_corpus?.max);
-        if (retirementAge < metaData.tenure?.min) {
+        if (monthlyExpense < metaData.expected_corpus?.min) {
+          Toast.show({
+            type: 'failure',
+            text1: `Minimum monthly expenses should be ₹${_formatToRupees(
+              metaData.expected_corpus?.min,
+            )}`,
+          });
+        } else if (retirementAge < metaData.tenure?.min) {
           Toast.show({
             type: 'failure',
             text1: 'Retirement age should not be less than the minimum retirement age.',
@@ -334,8 +341,8 @@ const Retirement: React.FC<RetirementProps> = (props: RetirementProps) => {
       style={[Styles.flexGrowOne, Styles.backgroundColorDark]}
       forceInset={CONSTANTS.forceInset}
     >
+      <Statusbar type={3} />
       <View style={[Styles.flexOne]}>
-        <Statusbar type={3} />
         {screenLoader == true ? (
           <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.center]}>
             <ScreenLoader type={2} />
@@ -561,7 +568,7 @@ const Retirement: React.FC<RetirementProps> = (props: RetirementProps) => {
                             Styles.colorBlack,
                           ]}
                         >
-                          {`With an inflation rate of ${inflation}%, your bike's value will be`}
+                          {`With an inflation rate of ${inflation}%, your retirement corpus will be`}
                           {`\n`}
                           <Text
                             style={[

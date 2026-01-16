@@ -71,6 +71,7 @@ const DropDownModal: React.FC<DropDownProps> = (props: DropDownProps) => {
   }, [props.data]);
 
   const _handleClose = () => {
+    Keyboard.dismiss();
     props.onClose();
   };
 
@@ -104,18 +105,12 @@ const DropDownModal: React.FC<DropDownProps> = (props: DropDownProps) => {
       onRequestClose={_handleClose}
     >
       <KeyboardAvoidingView
-        behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
-        enabled={Platform.OS === 'ios' || keyBoardOffsetHeight !== 0}
-        style={Styles.flexOne}
+        behavior={'padding'}
+        enabled={Platform.OS === 'ios' ? true : keyBoardOffsetHeight != 0}
+        keyboardShouldPersistTaps={'always'}
+        style={[Styles.flexOne]}
       >
-        <View
-          style={[
-            Styles.flexOne,
-            Styles.justifyFlexEnd,
-            Styles.backgroundColorModal,
-            { paddingBottom: insets.bottom },
-          ]}
-        >
+        <View style={[Styles.flexOne, Styles.justifyFlexEnd, Styles.backgroundColorModal]}>
           <View
             style={[
               Styles.borderTopLeftRadius12,
@@ -123,8 +118,11 @@ const DropDownModal: React.FC<DropDownProps> = (props: DropDownProps) => {
               Styles.backgroundColorWhite,
               Styles.padding16,
               Styles.paddingTop16,
-              // Styles.minHeight30,
               Styles.maxHeight70,
+              {
+                paddingBottom:
+                  keyBoardOffsetHeight > 0 ? scaleWidth(16) : insets.bottom + scaleWidth(16),
+              },
             ]}
           >
             <View style={[Styles.rowSpaceCenter, Styles.marginBottom8]}>
