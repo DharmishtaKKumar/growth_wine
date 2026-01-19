@@ -83,6 +83,7 @@ const BasketsBreakdown: React.FC<BasketBreakdownRouteProp> = (props: BasketBreak
   const [id] = useState<number>(props.route.params?.id);
   const [sipAmount] = useState<number>(props.route.params?.sip_amount);
   const [lumpsumAmount] = useState<number>(props.route.params?.lumpsum_amount);
+  const [investmentId, setInvestmentId] = useState<number | null>(null);
   const [paymentMethodModalStatus, setPaymentMethodModalStatus] = useState<boolean>(false);
   const [paymentMethods, setPaymentMethods] = useState<any>([]);
   const [apiLoading, setApiLoading] = useState(false);
@@ -192,8 +193,8 @@ const BasketsBreakdown: React.FC<BasketBreakdownRouteProp> = (props: BasketBreak
       amount: lumpsumAmount,
     };
     const params = {
-      investment_id: id,
-      investment_type_id: 3,
+      investment_id: investmentId,
+      investment_type_id: id,
       payment_type: payment,
       type: null,
       lumpsum: investment == 1 ? null : lumpsum_amount,
@@ -218,6 +219,7 @@ const BasketsBreakdown: React.FC<BasketBreakdownRouteProp> = (props: BasketBreak
       console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
       if (response.status_code == 200) {
         setPaymentMethodModalStatus(false);
+        setInvestmentId(response?.data?.investment_id);
         if (
           sipAmount != null &&
           response?.data?.mandate_status == false &&
