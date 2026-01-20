@@ -29,6 +29,7 @@ import { Service } from '../../../Service';
 import { ScreenLoader } from '../../Component/Others';
 import Toast from 'react-native-toast-message';
 import { _formatToRupees } from '../../../Helper';
+import { useSelector } from 'react-redux';
 
 // define types
 type RootStackParamList = {
@@ -49,6 +50,8 @@ type BankRouteProps = {
 const BankDetail: React.FC<BankRouteProps> = (props: BankRouteProps) => {
   // useNavigation variable
   const navigation = useNavigation<NavigationType>();
+
+  const PROFILE_DATA = useSelector((state: any) => state.Reducer.USER_DATA);
 
   // useState variables
   const [bankId, setBankId] = useState<number>(props.route.params?.id);
@@ -386,7 +389,7 @@ const BankDetail: React.FC<BankRouteProps> = (props: BankRouteProps) => {
             {props.data.start_date}
           </Text>
         </View>
-        <View style={[Styles.rowSpaceCenter, Styles.marginBottom16]}>
+        <View style={[Styles.rowSpaceCenter]}>
           <Text
             style={[
               Styles.poppinsRegular,
@@ -408,8 +411,8 @@ const BankDetail: React.FC<BankRouteProps> = (props: BankRouteProps) => {
             {props.data.end_date}
           </Text>
         </View>
-        <View style={[Styles.rowSpaceCenter]}>
-          {/* <View style={[Styles.rowCenter]}>
+        {/* <View style={[Styles.rowSpaceCenter, Styles.marginTop16]}>
+          <View style={[Styles.rowCenter]}>
             <TouchableOpacity
               activeOpacity={0.8}
               hitSlop={{ right: 10, left: 10, top: 10, bottom: 10 }}
@@ -439,7 +442,7 @@ const BankDetail: React.FC<BankRouteProps> = (props: BankRouteProps) => {
             >
               <Icon name="delete" size={scaleWidth(12)} color={COLORS.ERROR_RED} />
             </TouchableOpacity>
-          </View> */}
+          </View>
           <TouchableOpacity
             activeOpacity={0.8}
             style={[
@@ -462,7 +465,7 @@ const BankDetail: React.FC<BankRouteProps> = (props: BankRouteProps) => {
               Increase limit
             </Text>
           </TouchableOpacity>
-        </View>
+        </View> */}
       </View>
     );
   };
@@ -829,7 +832,7 @@ const BankDetail: React.FC<BankRouteProps> = (props: BankRouteProps) => {
           type={2}
           show={showOtpModal}
           title="OTP verification"
-          description="A 4-digit OTP has been sent to +91 92883 38882, Please enter it below to start importing your funds."
+          description={`A 4-digit OTP has been sent to ${PROFILE_DATA?.phone?.phone_number}, Please enter it below to create a mandate`}
           invalidOtp={invalidOtp}
           loader={false}
           onPress={_handleOtp}

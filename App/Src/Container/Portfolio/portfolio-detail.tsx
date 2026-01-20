@@ -887,6 +887,7 @@ const PortfolioDetail: React.FC<PortfolioDetailRouteProps> = (props: PortfolioDe
         <DeleteModal
           show={redeemModal}
           type={1}
+          title="Redeeming now could impact your goals & baskets"
           image={Images.caution_2}
           message="This fund is linked to your goals and baskets. Redeeming it could affect your progress and allocations. Proceed only if you’re sure."
           cancelLabel="Cancel"

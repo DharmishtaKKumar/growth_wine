@@ -65,6 +65,7 @@ const SignUpVerifyOtp: React.FC<SignUpRouteProps> = (props: SignUpRouteProps) =>
   const [focusId, setFocusId] = useState<string>('');
   const [second, setSecond] = useState<number>(60);
   const [apiLoading, setApiLoading] = useState<boolean>(false);
+  const [isNri] = useState<boolean>(props?.route?.params?.is_nri);
 
   // Set email otp timer
   useEffect(() => {
@@ -220,7 +221,7 @@ const SignUpVerifyOtp: React.FC<SignUpRouteProps> = (props: SignUpRouteProps) =>
           <AuthBanner
             title={otpType == 'SIGNUP' ? 'OTP verification' : 'Phone verification'}
             subTitle={`Enter 4-digit OTP sent to ${
-              email?.length > 0 ? email : countryCode + ' ' + phoneNumber
+              isNri == true || countryCode != '+91' ? email : countryCode + ' ' + phoneNumber
             }`}
             backButton={true}
             onBack={_handleBack}

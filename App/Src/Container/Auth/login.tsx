@@ -57,6 +57,7 @@ const Login: React.FC<LoginRouteProps> = (props: LoginRouteProps) => {
   const [countryCode, setCountryCode] = useState<string>('+91');
   const [focusId, setFocusId] = useState<string>('');
   const [apiLoading, setApiLoading] = useState<boolean>(false);
+  const [isNri, setIsNri] = useState<boolean>(false);
 
   useEffect(() => {
     if (props.route.params?.phone) {
@@ -93,7 +94,8 @@ const Login: React.FC<LoginRouteProps> = (props: LoginRouteProps) => {
   const _handleCountryCode = (code: any) => {
     console.log(code);
     setCountryCode(code.country_code);
-    if (code.country_code == '+91') {
+    if (code.country_code != '+91') {
+      setIsNri(true);
       setEmail('');
     }
   };
@@ -173,6 +175,7 @@ const Login: React.FC<LoginRouteProps> = (props: LoginRouteProps) => {
           country_code: countryCode,
           otp_type: 'LOGIN',
           email: email,
+          is_nri: isNri,
         });
       } else if (response?.status_code == 400 && response?.data?.flow == 'SIGNUP') {
         Toast.show({ type: 'failure', text1: response?.message });

@@ -977,7 +977,7 @@ const BasketInvest: React.FC<BasketRouteProps> = (props: BasketRouteProps) => {
           type={2}
           show={showOtpModal}
           title="OTP verification"
-          description="A 4-digit OTP has been sent to your phone, Please enter it below to start importing your funds."
+          description="A 4-digit OTP has been sent to your phone, Please enter it below to invest"
           invalidOtp={false}
           loader={apiLoading}
           onPress={_handleOtp}

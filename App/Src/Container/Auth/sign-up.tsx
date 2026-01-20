@@ -102,7 +102,6 @@ const SignUp: React.FC<SignUpRouteProps> = (props: SignUpRouteProps) => {
     } else {
       if (countryCode !== '+91') {
         setCountryCode('+91');
-        setEmail('');
       }
     }
   }, [isNri]);
@@ -117,7 +116,7 @@ const SignUp: React.FC<SignUpRouteProps> = (props: SignUpRouteProps) => {
 
   useEffect(() => {
     setPhoneError('');
-  }, [phoneNumber]);
+  }, [phoneNumber, countryCode]);
 
   useEffect(() => {
     setEmailError('');

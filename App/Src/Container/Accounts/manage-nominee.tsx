@@ -47,6 +47,7 @@ const ManageNominee: React.FC = () => {
 
   // useSelector variable
   const GENERAL_DATA = useSelector((state: any) => state.Reducer.GENERAL_DATA);
+  const PROFILE_DATA = useSelector((state: any) => state.Reducer.USER_DATA);
 
   // useState variables
   const [nomineeList, setNomineeList] = useState<any>([]);
@@ -606,7 +607,7 @@ const ManageNominee: React.FC = () => {
           type={2}
           show={showOtpModal}
           title="OTP verification"
-          description="A 4-digit OTP has been sent to +91 92883 38882, Please enter it below to start importing your funds."
+          description={`Please enter a 4-digit OTP sent to ${PROFILE_DATA?.phone?.phone_number}`}
           invalidOtp={invalidOtp}
           loader={false}
           onPress={_handleOtp}

@@ -106,7 +106,9 @@ const VerifyOtpModal: React.FC<VerifyOTPModalProps> = (props: VerifyOTPModalProp
     const valid = _validateFields();
     if (valid == true && props?.onPress) {
       props?.onPress(otp);
-      setOtp('');
+      setTimeout(() => {
+        setOtp('');
+      }, 700);
     }
   }
 

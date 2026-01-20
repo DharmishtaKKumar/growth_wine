@@ -21,6 +21,7 @@ type DeleteProps = {
   message: string;
   cancelLabel: string;
   label: string;
+  title: string;
   onProceed: () => void;
   onCancel: () => void;
 };
@@ -98,7 +99,7 @@ const DeleteModal: React.FC<DeleteProps> = (props: DeleteProps) => {
                   Styles.marginBottom4,
                 ]}
               >
-                Redeeming now could impact your goals & baskets
+                {props?.title}
               </Text>
             )}
             <Text

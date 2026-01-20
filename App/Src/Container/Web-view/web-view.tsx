@@ -14,9 +14,10 @@ import { WebView } from 'react-native-webview';
 import Toast from 'react-native-toast-message';
 
 import { Styles } from '../../../Theme';
-import { StatusModal, SuccessModal } from '../../Component/Modal';
+import { DeleteModal, StatusModal, SuccessModal } from '../../Component/Modal';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { Service } from '../../../Service';
+import Images from '../../../Assets/Images';
 
 type RootStackParamList = {
   'kyc-summary': undefined;
@@ -44,19 +45,14 @@ const Webviews: React.FC<WebViewProps> = (props: WebViewProps) => {
   const [esignStatusModal, setEsignStatusModal] = useState<boolean>(false);
   const failureMessageRef = useRef<string>('');
   const [successModalStatus, setSuccessModalStatus] = useState<boolean>(false);
+  const [failureModal, setFailureModal] = useState<boolean>(false);
   const [orderId] = useState<number>(props?.route?.params?.order_id);
   const [mandateId] = useState<number>(props?.route?.params?.mandate_id);
 
   useEffect(() => {
     if (props?.route?.params?.type === 'PAYMENT') {
-      // setTimeout(() => {
-      //   setSuccessModalStatus(true);
-      // }, 4000);
-      _getPaymentStatus(props?.route?.params?.order_id);
+      _getPaymentStatus(props?.route?.params?.order_id, 'SUCCESS');
     } else if (props?.route?.params?.type === 'MANDATE') {
-      // setTimeout(() => {
-      //   navigation.goBack();
-      // }, 3000);
       _getMandateStatus(props?.route?.params?.mandate_id);
     }
   }, []);
@@ -74,14 +70,34 @@ const Webviews: React.FC<WebViewProps> = (props: WebViewProps) => {
   }, [type]);
 
   //Function to handle the success modal
-  const _handleSuccessModalClose = () => {
+  const _handleClose = () => {
     setSuccessModalStatus(false);
+    if (type == 'PAYMENT') {
+      _getPaymentStatus(orderId, 'FAILED');
+    } else {
+      navigation.popToTop();
+    }
+  };
+
+  // Function - handle close delete modal
+  const _handleCloseDelete = () => {
+    setFailureModal(false);
+    navigation.popToTop();
+  };
+
+  // Function - handle retry
+  const _handleRetry = () => {
+    setFailureModal(false);
+    navigation.goBack();
   };
 
   //Function to handle the primary button of success modal
   const _handleSuccessPrimary = () => {
     setSuccessModalStatus(false);
-    navigation.popToTop();
+    navigation.dispatch(StackActions.popToTop());
+    if (type == 'PAYMENT') {
+      navigation.navigate('order-list');
+    }
   };
 
   function handleBackButtonClick() {
@@ -166,20 +182,25 @@ const Webviews: React.FC<WebViewProps> = (props: WebViewProps) => {
   };
 
   // API Function - get payment status
-  async function _getPaymentStatus(order_id: number) {
+  async function _getPaymentStatus(order_id: number, status: string) {
     const get = false;
     const api = 'payment/status';
     const token = null;
     const params = {
       order_id: order_id ? order_id : orderId,
+      status: status,
     };
     try {
       const response = await Service(get, api, params, token);
       console.log(api, '==>', JSON.stringify(response), JSON.stringify(params));
       if (response.status_code == 200) {
-        setTimeout(() => {
-          setSuccessModalStatus(true);
-        }, 3000);
+        if (response?.data?.status == true) {
+          setTimeout(() => {
+            setSuccessModalStatus(true);
+          }, 3000);
+        } else {
+          setFailureModal(true);
+        }
       }
     } catch (err) {
       console.log('Something went wrong', err);
@@ -236,8 +257,21 @@ const Webviews: React.FC<WebViewProps> = (props: WebViewProps) => {
           content={type == 'MANDATE' ? 'Mandate created successfully' : 'Payment successful'}
           message={type == 'MANDATE' ? 'Mandate created' : 'Payment is successfully done'}
           label={type == 'MANDATE' ? 'View order details' : 'Go back'}
-          onClose={_handleSuccessModalClose}
+          onClose={_handleClose}
           onPress={_handleSuccessPrimary}
+        />
+      )}
+      {failureModal && (
+        <DeleteModal
+          type={1}
+          title="Payment failed"
+          show={failureModal}
+          image={Images.caution_2}
+          message="Payment failed!"
+          cancelLabel="Cancel"
+          label="Retry"
+          onCancel={_handleCloseDelete}
+          onProceed={_handleRetry}
         />
       )}
     </SafeAreaView>

@@ -217,7 +217,7 @@ const FundCalculator: React.FC<CalculatorProps> = (props: CalculatorProps) => {
           <View style={[Styles.marginVertical16]}>
             <Slider
               min={props.type == 1 ? 1 : props.minYear}
-              max={props.type == 1 ? 25 : props.maxYear}
+              max={props.maxYear}
               values={[tenure]}
               title={'Time period'}
               step={1}

@@ -107,6 +107,7 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
   const SIGNUP_PROGRESS_DATA = useSelector((state: any) =>
     state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null,
   );
+  const PROFILE_DATA = useSelector((state: any) => state.Reducer.USER_DATA);
 
   // useState variables
   const [nomineeData, setNomineeData] = useState<any>([]);
@@ -797,7 +798,7 @@ const AddNewNominee: React.FC<AddNomineeRouteProps> = (props: AddNomineeRoutePro
           type={2}
           show={showOtpModal}
           title="OTP verification"
-          description="A 4-digit OTP has been sent to +91 92883 38882, Please enter it below to start importing your funds."
+          description={`Please enter a 4-digit OTP sent to ${PROFILE_DATA?.phone?.phone_number}`}
           invalidOtp={invalidOtp}
           loader={false}
           onPress={_handleOtp}
