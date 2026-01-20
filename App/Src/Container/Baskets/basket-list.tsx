@@ -112,7 +112,7 @@ const BasketList: React.FC = () => {
     <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorDark]} edges={['top']}>
       <Statusbar type={1} />
       <View style={[Styles.backgroundColorWhite, Styles.flexOne]}>
-        <View style={[Styles.flexGrowOne, Styles.padding16, Styles.paddingBottom50]}>
+        <View style={[Styles.flexGrowOne, Styles.padding16]}>
           <CustomNavBar type={1} navigationEnabled={false} title="Invest in Vines" />
 
           {screenLoader == true ? (
@@ -128,7 +128,7 @@ const BasketList: React.FC = () => {
                   keyboardShouldPersistTaps="always"
                   showsVerticalScrollIndicator={false}
                   keyExtractor={(item, index) => `key-${index}`}
-                  contentContainerStyle={[Styles.marginBottom16]}
+                  contentContainerStyle={[Styles.marginBottom16, Styles.paddingBottom32]}
                   renderItem={({ item, index }) => {
                     return (
                       <View style={[]}>
