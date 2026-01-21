@@ -206,9 +206,9 @@ const AddPersonalDetails: React.FC = () => {
       if (SIGNUP_PROGRESS_DATA?.kyc_data?.is_indian_tax_payer == true) {
         setIsIndianTaxPayer(2);
       } else if (SIGNUP_PROGRESS_DATA?.kyc_data?.is_indian_tax_payer == false) {
-        setIsIndianTaxPayer(2);
-        setTaxPayingCountry(SIGNUP_PROGRESS_DATA?.kyc_data?.tax_country);
-        setTaxPayingCountryId(SIGNUP_PROGRESS_DATA?.kyc_data?.tax_country_id);
+        setIsIndianTaxPayer(1);
+        setTaxPayingCountry(SIGNUP_PROGRESS_DATA?.kyc_data?.tax_paying_country);
+        setTaxPayingCountryId(SIGNUP_PROGRESS_DATA?.kyc_data?.tax_paying_country_id);
         setReferenceProof(SIGNUP_PROGRESS_DATA?.kyc_data?.reference_proof);
         setReferenceProofId(SIGNUP_PROGRESS_DATA?.kyc_data?.reference_proof_id);
         setReferenceNumber(SIGNUP_PROGRESS_DATA?.kyc_data?.tax_reference_number);

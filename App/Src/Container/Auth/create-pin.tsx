@@ -37,7 +37,7 @@ import { _getProfile } from '../../../Helper';
 
 // Define the parameter types for each screen in the stack
 type RootStackParamList = {
-  'start-your-risk': { access_token: string };
+  'start-your-risk': undefined;
 };
 
 // Define the navigation prop type
@@ -53,11 +53,12 @@ type CreatePinRouteProps = {
 
 interface AuthContextProps {
   logIn: () => void;
+  signIn: () => void;
 }
 
 const CreatePin: React.FC<CreatePinRouteProps> = (props: CreatePinRouteProps) => {
   // navigation declaration
-  const { logIn } = useContext<AuthContextProps>(AuthContext);
+  const { logIn, signIn } = useContext<AuthContextProps>(AuthContext);
 
   // navigation declaration
   const navigation = useNavigation<NavigationType>();
@@ -74,7 +75,6 @@ const CreatePin: React.FC<CreatePinRouteProps> = (props: CreatePinRouteProps) =>
   const [invalidPin, setInvalidPin] = useState<boolean>(false);
   const [focusId, setFocusId] = useState<string>('');
   const [refreshToken, setRefreshToken] = useState<string>('');
-  const [accessToken, setAccessToken] = useState<string>('');
   const [createPin, setCreatePin] = useState<boolean>(false);
   const [showEnableBiometric, setShowEnableBiometric] = useState<boolean>(false);
   const [showSetBiometric, setShowSetBiometric] = useState<boolean>(false);
@@ -236,7 +236,8 @@ const CreatePin: React.FC<CreatePinRouteProps> = (props: CreatePinRouteProps) =>
   const _handleNotNow = () => {
     setShowEnableBiometric(false);
     // setBiometricEnrolled(false);
-    navigation.navigate('start-your-risk', { access_token: accessToken });
+    // navigation.navigate('start-your-risk', { access_token: accessToken });
+    signIn();
   };
 
   // Function handle verify biometric
@@ -250,7 +251,8 @@ const CreatePin: React.FC<CreatePinRouteProps> = (props: CreatePinRouteProps) =>
   // Function - handle touch sensor
   const _handleVerify = () => {
     setShowSetBiometric(false);
-    navigation.navigate('start-your-risk', { access_token: accessToken });
+    // navigation.navigate('start-your-risk', { access_token: accessToken });
+    signIn();
   };
 
   const _validatePin = () => {
@@ -332,19 +334,24 @@ const CreatePin: React.FC<CreatePinRouteProps> = (props: CreatePinRouteProps) =>
       const response = await Service(get, api, params, token);
       console.log(api, '==>', JSON.stringify(response), 'params ==>', params);
       if (response.status_code == 200) {
-        setAccessToken(response?.data?.access_token);
         await EncryptedStorage.setItem('@REFRESH_TOKEN', response?.data?.refresh_token);
         const profile_data = await _getProfile(response?.data?.access_token);
         console.log('profile data::', profile_data);
         Store.dispatch({ type: 'SIGN_IN', payload: response?.data?.access_token });
         Keyboard.dismiss();
         const biometricAvailable = await _checkBiometric();
+        Store.dispatch({
+          type: 'SET_BASKET_NAV_INTENT',
+          payload: { navigate: true },
+        });
         if (biometricAvailable) {
           setTimeout(() => {
             setShowEnableBiometric(true);
           }, 100);
         } else {
-          navigation.navigate('start-your-risk', { access_token: response?.data?.access_token });
+          // navigation.navigate('start-your-risk', { access_token: response?.data?.access_token });
+
+          signIn();
         }
       } else {
         Toast.show({ type: 'failure', text1: response?.message });
@@ -373,7 +380,6 @@ const CreatePin: React.FC<CreatePinRouteProps> = (props: CreatePinRouteProps) =>
         token,
       );
       if (response?.status_code == 200) {
-        setAccessToken(response?.data?.access_token);
         await EncryptedStorage.setItem('@BIOMETRIC', response?.data?.secure_string);
         if (response?.data?.is_risk_completed == false) {
           // navigation.navigate('start-your-risk');

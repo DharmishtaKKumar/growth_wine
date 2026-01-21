@@ -189,17 +189,14 @@ const SignUp: React.FC<SignUpRouteProps> = (props: SignUpRouteProps) => {
       setPhoneError('Phone number must be 10 digits');
       phoneRef.current?.focus();
       return false;
-    }
-    if (isNri == 1) {
-      if (email == null || email.length == 0) {
-        setEmailError('Please enter your email id.');
-        emailRef.current?.focus();
-        return false;
-      } else if (!email_regex.test(email)) {
-        setEmailError('Please enter valid email id.');
-        emailRef.current?.focus();
-        return false;
-      }
+    } else if (email == null || email.length == 0) {
+      setEmailError('Please enter your email id.');
+      emailRef.current?.focus();
+      return false;
+    } else if (!email_regex.test(email)) {
+      setEmailError('Please enter valid email id.');
+      emailRef.current?.focus();
+      return false;
     }
     //  else if (!phone_regex.test(phoneNumber)) {
     //   setPhoneError('Please enter a valid mobile number');

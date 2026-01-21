@@ -214,6 +214,9 @@ const AddNomineeDetails: React.FC = () => {
       const mob_regex = /^[6-9]{1}[0-9]{9}$/;
       const email_regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
       const pan_regex = /^[A-Z]{5}[0-9]{4}[A-Z]$/;
+      const adhar_regex = /^[0-9]{4}$/;
+      const passport_regex = /^[A-Za-z0-9]/;
+      const driving_license_regex = /^[A-Za-z0-9]/;
       nominee_errors = {};
       let nominee_age = null;
       if (local_nominees[i]['nominee_dob'] != null) {
@@ -311,12 +314,36 @@ const AddNomineeDetails: React.FC = () => {
               guardianIdentityNumber: 'ID number should not contain spaces or special characters.',
             };
           } else if (
-            local_nominees[i]['guardian_id_proof_type'] === 346 &&
+            local_nominees[i]['guardian_id_proof_type_text'] === 'PAN' &&
             !pan_regex.test(local_nominees[i]['guardian_id_proof_number'])
           ) {
             nominee_errors = {
               index: i,
               guardianIdentityNumber: 'Enter a valid PAN number (e.g., ABCDE1234F)',
+            };
+          } else if (
+            local_nominees[i]['guardian_id_proof_type_text'] === 'AADHAR' &&
+            !adhar_regex.test(local_nominees[i]['guardian_id_proof_number'])
+          ) {
+            nominee_errors = {
+              index: i,
+              guardianIdentityNumber: 'Enter a valid aadhar number.',
+            };
+          } else if (
+            local_nominees[i]['guardian_id_proof_type_text'] === 'PASSPORT' &&
+            !passport_regex.test(local_nominees[i]['guardian_id_proof_number'])
+          ) {
+            nominee_errors = {
+              index: i,
+              guardianIdentityNumber: 'Enter a valid passport number.',
+            };
+          } else if (
+            local_nominees[i]['guardian_id_proof_type_text'] === 'DRIVING_LICENSE' &&
+            !driving_license_regex.test(local_nominees[i]['guardian_id_proof_number'])
+          ) {
+            nominee_errors = {
+              index: i,
+              guardianIdentityNumber: 'Enter a valid driving license number.',
             };
           } else if (
             local_nominees[i].guardian_contact_detail.phone_number == null ||

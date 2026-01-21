@@ -346,7 +346,7 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
                     Styles.marginTop8,
                   ]}
                 >
-                  ₹{_formatAmount(data?.fund_size)}
+                  {_formatAmount(data?.fund_size)}
                 </Text>
               </View>
             </View>

@@ -1,8 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import { View, Text, Modal, ImageBackground, TouchableOpacity } from 'react-native';
+import { View, Text, Modal, TouchableOpacity } from 'react-native';
 import { PrimaryButton } from '../Button';
 import { COLORS, Styles } from '../../../Theme';
-import Images from '../../../Assets/Images';
 import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
 
@@ -10,7 +9,8 @@ import { scaleWidth } from '../../../Helper/responsive';
 type StatusModalProps = {
   visible: boolean;
   onClose: () => void;
-  onProceed: () => void;
+  onSuccess: () => void;
+  onFailed: () => void;
 };
 
 const StatusModal: React.FC<StatusModalProps> = (props: StatusModalProps) => {
@@ -46,18 +46,13 @@ const StatusModal: React.FC<StatusModalProps> = (props: StatusModalProps) => {
             Styles.backgroundColorWhite,
           ]}
         >
-          <ImageBackground
-            source={Images.kyc_required}
-            style={[Styles.Height172, Styles.Width340, Styles.paddingTop16, Styles.alignSelfCenter]}
+          <TouchableOpacity
+            activeOpacity={0.8}
+            onPress={() => props.onClose()}
+            style={[Styles.alignSelfFlexEnd, Styles.marginRight10, Styles.center, Styles.padding4]}
           >
-            <TouchableOpacity
-              activeOpacity={0.8}
-              onPress={() => props.onClose()}
-              style={[Styles.alignSelfFlexEnd, Styles.marginRight10, Styles.center]}
-            >
-              <Icon name="close" size={scaleWidth(14)} color={COLORS.BLACK} />
-            </TouchableOpacity>
-          </ImageBackground>
+            <Icon name="close" size={scaleWidth(14)} color={COLORS.BLACK} />
+          </TouchableOpacity>
           <View style={[Styles.marginVertical16]}>
             <Text
               style={[
@@ -68,30 +63,31 @@ const StatusModal: React.FC<StatusModalProps> = (props: StatusModalProps) => {
                 Styles.textAlignCenter,
               ]}
             >
-              KYC successfully submited
-            </Text>
-            <Text
-              style={[
-                Styles.poppinsRegular,
-                Styles.fontSize14,
-                Styles.colorGraniteGray,
-                Styles.textAlignCenter,
-              ]}
-            >
-              Your KYC request has been submitted to KRA for verification, which will generally take
-              3-4 days. You will receive email notifications from KRA and the Growthvine app for any
-              updates on the verification.
+              Payment status
             </Text>
           </View>
-          <View>
-            <PrimaryButton
-              type={1}
-              loading={false}
-              isDisabled={false}
-              card={false}
-              label={'Start Investing'}
-              onPress={props.onProceed}
-            />
+          <View style={[Styles.rowSpaceCenter, Styles.marginBottom16]}>
+            <View style={[Styles.flexOne, Styles.marginRight8]}>
+              <PrimaryButton
+                type={1}
+                loading={false}
+                isDisabled={false}
+                card={false}
+                label={'Success'}
+                onPress={props.onSuccess}
+              />
+            </View>
+
+            <View style={[Styles.flexOne, Styles.marginLeft8]}>
+              <PrimaryButton
+                type={1}
+                loading={false}
+                isDisabled={false}
+                card={false}
+                label={'Failed'}
+                onPress={props.onFailed}
+              />
+            </View>
           </View>
         </View>
       </View>

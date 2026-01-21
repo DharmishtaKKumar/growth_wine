@@ -4,7 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { COLORS, CONSTANTS, Styles } from '../../../Theme';
 import { CustomNavBar } from '../../Component/Header';
 import { PrimaryButton } from '../../Component/Button';
-import { RouteProp, useNavigation } from '@react-navigation/native';
+import { RouteProp, StackActions, useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { Statusbar } from '../../Component/Statusbar';
 import { Service } from '../../../Service';
@@ -120,7 +120,12 @@ const RiskQuestion: React.FC<RiskQuestionProps> = (props: RiskQuestionProps) => 
       console.log(api, '==>', JSON.stringify(response), JSON.stringify(params));
       if (response.status_code == 200) {
         // navigation.navigate('risk-build-portfolio', { data: response.data, type: type });
-        navigation.replace('risk-growth', { data: response?.data, type: type });
+        if (type == 1) {
+          navigation.dispatch(StackActions.popToTop());
+          navigation.navigate('risk-growth', { data: response?.data, type: type });
+        } else {
+          navigation.replace('risk-growth', { data: response?.data, type: type });
+        }
       } else {
         Toast.show({ type: 'failure', text1: response?.message });
       }

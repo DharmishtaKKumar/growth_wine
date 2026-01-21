@@ -28,7 +28,6 @@ const initialState = {
   FUND_FILTER_DATA: null,
   BASKET_NAV_INTENT: {
     navigate: false,
-    basketId: null,
   },
 };
 
@@ -58,7 +57,6 @@ const Reducer = (state = initialState, action: AnyAction): typeof initialState =
         ...state,
         BASKET_NAV_INTENT: {
           navigate: true,
-          basketId: action.payload.basketId,
         },
       };
     }
@@ -68,7 +66,6 @@ const Reducer = (state = initialState, action: AnyAction): typeof initialState =
         ...state,
         BASKET_NAV_INTENT: {
           navigate: false,
-          basketId: null,
         },
       };
     }

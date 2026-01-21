@@ -53,6 +53,7 @@ module.exports = {
           'xpos',
           'onesignal',
           'kid’s',
+          'adhar',
           'iindex',
           'Returnrate',
           'growthvine',

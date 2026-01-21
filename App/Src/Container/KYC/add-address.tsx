@@ -8,7 +8,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { View, Text, ScrollView, TouchableOpacity, TextInput, Platform } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StackNavigationProp } from '@react-navigation/stack';
-import { useIsFocused, useNavigation } from '@react-navigation/native';
+import { StackActions, useIsFocused, useNavigation } from '@react-navigation/native';
 
 // manual import
 import { COLORS, Styles } from '../../../Theme';
@@ -282,10 +282,7 @@ const AddAddress: React.FC = () => {
   // Function - handle start investing
   const _handleStartInvesting = () => {
     setSuccessModal(false);
-    navigation.replace('DrawerScreen', {
-      screen: 'Tabs',
-      params: { screen: 'home' },
-    });
+    navigation.dispatch(StackActions.popToTop());
   };
 
   // Function - validation

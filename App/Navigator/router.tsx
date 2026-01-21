@@ -252,21 +252,16 @@ export const toastConfig: Record<string, (props: ToastProps) => JSX.Element> = {
 };
 function DrawerIntentHandler() {
   const navigation = useNavigation();
-
-  // Replace 'Reducer' and 'BASKET_NAV_INTENT' with your actual reducer/state key
   const basketIntent = useSelector((state: any) => state.Reducer.BASKET_NAV_INTENT);
 
   useEffect(() => {
-    if (basketIntent?.basketId) {
-      // Navigate to basket-detail with basketId
-      navigation.navigate('basket-detail', { basketId: basketIntent.basketId });
-
-      // Clear intent after navigation
+    if (basketIntent?.navigate == true) {
+      navigation.navigate('start-your-risk');
       Store.dispatch({ type: 'CLEAR_BASKET_NAV_INTENT' });
     }
   }, [basketIntent]);
 
-  return null; // just a listener
+  return null;
 }
 
 //INLINE COMPONENT - drawer component
@@ -375,14 +370,6 @@ function Introductions() {
           ...TransitionPresets.SlideFromRightIOS,
         }}
       />
-      {/* <Stack.Screen
-        name="test"
-        component={Test}
-        options={{
-          headerShown: false,
-          ...TransitionPresets.SlideFromRightIOS,
-        }}
-      /> */}
     </Stack.Navigator>
   );
 }
@@ -418,38 +405,6 @@ function SignUpStack() {
       <Stack.Screen
         name="create-pin"
         component={CreatePin}
-        options={{
-          headerShown: false,
-          ...TransitionPresets.SlideFromRightIOS,
-        }}
-      />
-      <Stack.Screen
-        name="start-your-risk"
-        component={StartYourRisk}
-        options={{
-          headerShown: false,
-          ...TransitionPresets.SlideFromRightIOS,
-        }}
-      />
-      <Stack.Screen
-        name="risk-question"
-        component={RiskQuestion}
-        options={{
-          headerShown: false,
-          ...TransitionPresets.SlideFromRightIOS,
-        }}
-      />
-      <Stack.Screen
-        name="risk-build-portfolio"
-        component={RiskBuildPortfolio}
-        options={{
-          headerShown: false,
-          ...TransitionPresets.SlideFromRightIOS,
-        }}
-      />
-      <Stack.Screen
-        name="risk-growth"
-        component={RiskGrowth}
         options={{
           headerShown: false,
           ...TransitionPresets.SlideFromRightIOS,

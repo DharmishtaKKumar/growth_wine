@@ -1,6 +1,8 @@
-import React, { useContext, useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { View, Text, ScrollView, Animated } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { RouteProp, useIsFocused, useNavigation } from '@react-navigation/native';
+import { StackNavigationProp } from '@react-navigation/stack';
 
 //manual imports
 import { COLORS, CONSTANTS, Styles } from '../../../Theme';
@@ -10,12 +12,8 @@ import { AnimatedPyramidBarGraph } from '../../Component/ProgressBar';
 import { Statusbar } from '../../Component/Statusbar';
 import { RecommendedBasket } from '../../Component/Modal';
 import Images from '../../../Assets/Images';
-import { AuthContext } from '../../../Navigator/router';
-import { CommonActions, RouteProp, useNavigation } from '@react-navigation/native';
-import { StackNavigationProp } from '@react-navigation/stack';
 import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
-import { Store } from '../../../Store';
 
 // Define the parameter types for each screen in the stack
 type RootStackParamList = {
@@ -26,13 +24,8 @@ type RootStackParamList = {
 // Define the navigation prop type
 type NavigationType = StackNavigationProp<RootStackParamList>;
 
-interface AuthContextProps {
-  logIn: () => void;
-  signIn: () => void;
-}
-
 // Define the type for navigation props
-type RiskGrowthProp = RouteProp<any, any>; // Adjust according to your navigation setup
+type RiskGrowthProp = RouteProp<any, any>;
 
 // Define the type for component props
 type RiskGrowthProps = {
@@ -41,31 +34,15 @@ type RiskGrowthProps = {
 
 const RiskGrowth: React.FC<RiskGrowthProps> = (props: RiskGrowthProps) => {
   // navigation declaration
-  // navigation declaration
   const navigation = useNavigation<NavigationType>();
-
-  const { signIn } = useContext<AuthContextProps>(AuthContext);
-
-  // const getColor = (value: number): string => {
-  //   if (value >= 1 && value <= 3) return COLOUR.VIVID_MALACHITE;
-  //   if (value >= 4 && value <= 7) return '#F56200';
-  //   return COLOUR.PERSIAN_RED;
-  // };
+  const isFocused = useIsFocused();
 
   const [selectedValue, setSelectedValue] = useState<number | null>(null);
   const [showContent, setShowContent] = useState(false);
   const [content, setContent] = useState<any>({});
   const translateY = useRef(new Animated.Value(50)).current;
   const opacity = useRef(new Animated.Value(0)).current;
-  const [type, setType] = useState<number>(0);
   const [basketData, setBasketData] = useState<any>([]);
-
-  useEffect(() => {
-    if (props.route.params?.type) {
-      setType(props.route.params?.type);
-      console.log('type :::', props.route.params?.type);
-    }
-  }, [props.route.params?.type]);
 
   useEffect(() => {
     if (props.route.params?.data) {
@@ -80,62 +57,46 @@ const RiskGrowth: React.FC<RiskGrowthProps> = (props: RiskGrowthProps) => {
   }, [selectedValue]);
 
   useEffect(() => {
-    setTimeout(() => {
-      setShowContent(true);
-      Animated.parallel([
-        Animated.timing(translateY, {
-          toValue: 0,
-          duration: 600,
-          useNativeDriver: true,
-        }),
-        Animated.timing(opacity, {
-          toValue: 1,
-          duration: 300,
-          useNativeDriver: true,
-        }),
-      ]).start();
-    }, 1500);
-  }, []);
+    if (isFocused) {
+      setShowContent(false);
+
+      translateY.setValue(50);
+      opacity.setValue(0);
+
+      const timer = setTimeout(() => {
+        setShowContent(true);
+        Animated.parallel([
+          Animated.timing(translateY, {
+            toValue: 0,
+            duration: 600,
+            useNativeDriver: true,
+          }),
+          Animated.timing(opacity, {
+            toValue: 1,
+            duration: 300,
+            useNativeDriver: true,
+          }),
+        ]).start();
+      }, 300);
+
+      return () => clearTimeout(timer);
+    }
+  }, [isFocused]);
 
   const _handleSkip = () => {
     setShowContent(false);
-    if (type == 1) {
-      console.log('clicked here');
-      signIn();
-    } else {
-      navigation.navigate('DrawerScreen', {
-        screen: 'Tabs',
-        params: { screen: 'home' },
-      });
-    }
+    navigation.navigate('DrawerScreen', {
+      screen: 'Tabs',
+      params: { screen: 'home' },
+    });
   };
 
   //Function handle view basket
   const _handleViewBasket = (basketId: number) => {
     setShowContent(false);
-
-    if (type === 1) {
-      Store.dispatch({
-        type: 'SET_BASKET_NAV_INTENT',
-        payload: { basketId, navigate: true },
-      });
-      signIn();
-    } else {
-      navigation.dispatch(
-        CommonActions.reset({
-          index: 1,
-          routes: [
-            {
-              name: 'DrawerScreen',
-            },
-            {
-              name: 'basket-detail',
-              params: { basketId },
-            },
-          ],
-        }),
-      );
-    }
+    navigation.navigate('basket-detail', {
+      basketId,
+    });
   };
   // Function - go back
   const _handleBack = () => {
