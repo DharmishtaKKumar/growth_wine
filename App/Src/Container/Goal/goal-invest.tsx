@@ -542,6 +542,7 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
         navigation.navigate('web-view', {
           url: response?.data?.mandate_url ?? '',
           type: 'MANDATE',
+          mandate_id: response?.data?.mandate_id,
         });
       } else {
         Toast.show({ type: 'failure', text1: response?.message ?? '' });

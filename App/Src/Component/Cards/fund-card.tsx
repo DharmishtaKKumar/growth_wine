@@ -234,7 +234,7 @@ const FundCard: React.FC<FundCardProps> = (props: FundCardProps) => {
                   Styles.colorBlack,
                 ]}
               >
-                ₹{_formatToRupees(data.min_sip)}
+                ₹{data.min_sip ? _formatToRupees(data.min_sip) : 0}
               </Text>
               <Text
                 style={[

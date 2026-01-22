@@ -284,6 +284,7 @@ const BasketsBreakdown: React.FC<BasketBreakdownRouteProp> = (props: BasketBreak
         navigation.navigate('web-view', {
           url: response?.data?.mandate_url ?? '',
           type: 'MANDATE',
+          mandate_id: response?.data?.mandate_id,
         });
       } else {
         Toast.show({ type: 'failure', text1: response?.message ?? '' });

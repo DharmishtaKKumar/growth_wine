@@ -76,6 +76,7 @@ const BankDetail: React.FC<BankRouteProps> = (props: BankRouteProps) => {
   const [deleteBank] = useState<boolean>(props?.route?.params?.delete);
   const [mandateList, setMandateList] = useState<any>([]);
   const [selectedMandateId, setSelectedMandateId] = useState<number | null>(null);
+  const [apiLoading, setApiLoading] = useState<boolean>(false);
 
   useEffect(() => {
     if (props.route.params?.id) {
@@ -121,8 +122,10 @@ const BankDetail: React.FC<BankRouteProps> = (props: BankRouteProps) => {
 
   // handle add new mandate
   const _handleAddNewMandate = () => {
-    setIncreaseLimit(false);
-    setCreateMandateModal(true);
+    // setIncreaseLimit(false);
+    // setCreateMandateModal(true);
+    setApiLoading(true);
+    _createMandate();
   };
 
   // Function - handle mandate continue
@@ -233,6 +236,31 @@ const BankDetail: React.FC<BankRouteProps> = (props: BankRouteProps) => {
       }
     } catch (err) {
       console.log('Something went wrong', err);
+    }
+  }
+
+  async function _createMandate() {
+    const get = true;
+    const api = 'mandate/create';
+    const token = null;
+    const params = null;
+    try {
+      const response = await Service(get, api, params, token);
+      console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
+      if (response.status_code == 200) {
+        navigation.navigate('web-view', {
+          url: response?.data?.mandate_url ?? '',
+          type: 'MANDATE',
+          flow: 'add-mandate',
+          mandate_id: response?.data?.mandate_id,
+        });
+      } else {
+        Toast.show({ type: 'failure', text1: response?.message ?? '' });
+      }
+      setApiLoading(false);
+    } catch (err) {
+      console.log('Something went wrong', err);
+      setApiLoading(false);
     }
   }
 
@@ -710,8 +738,8 @@ const BankDetail: React.FC<BankRouteProps> = (props: BankRouteProps) => {
                 <View style={[Styles.marginHorizontal16, Styles.marginVertical8]}>
                   <PrimaryButton
                     type={1}
-                    loading={false}
-                    isDisabled={false}
+                    loading={apiLoading}
+                    isDisabled={apiLoading}
                     card={false}
                     label="Add new mandate"
                     onPress={_handleAddNewMandate}

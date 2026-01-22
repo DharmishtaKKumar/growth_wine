@@ -41,6 +41,7 @@ const Webviews: React.FC<WebViewProps> = (props: WebViewProps) => {
 
   const [webUrl, setWebUrl] = useState<string>(props.route.params?.url);
   const [type, setType] = useState<string>(props.route.params?.type);
+  const [flow] = useState<string>(props.route.params?.flow);
   // const [failureMessage, setFailureMessage] = useState<string>('');
   const [esignStatusModal, setEsignStatusModal] = useState<boolean>(false);
   const failureMessageRef = useRef<string>('');
@@ -102,9 +103,13 @@ const Webviews: React.FC<WebViewProps> = (props: WebViewProps) => {
   //Function to handle the primary button of success modal
   const _handleSuccessPrimary = () => {
     setSuccessModalStatus(false);
-    navigation.dispatch(StackActions.popToTop());
-    if (type == 'PAYMENT') {
-      navigation.navigate('order-list');
+    if (type == 'MANDATE' && flow == 'add-mandate') {
+      navigation.goBack();
+    } else {
+      navigation.dispatch(StackActions.popToTop());
+      if (type == 'PAYMENT') {
+        navigation.navigate('order-list');
+      }
     }
   };
 
@@ -262,7 +267,7 @@ const Webviews: React.FC<WebViewProps> = (props: WebViewProps) => {
           show={successModalStatus}
           content={type == 'MANDATE' ? 'Mandate created successfully' : 'Payment successful'}
           message={type == 'MANDATE' ? 'Mandate created' : 'Payment is successfully done'}
-          label={type == 'MANDATE' ? 'View order details' : 'Go back'}
+          label={type == 'MANDATE' && flow != 'add-mandate' ? 'View order details' : 'Go back'}
           onClose={() => _handleClose(1)}
           onPress={_handleSuccessPrimary}
         />

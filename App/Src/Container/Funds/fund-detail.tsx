@@ -346,7 +346,7 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
                     Styles.marginTop8,
                   ]}
                 >
-                  {_formatAmount(data?.fund_size)}
+                  ₹{data?.fund_size}
                 </Text>
               </View>
             </View>
@@ -371,7 +371,10 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
                     Styles.marginTop8,
                   ]}
                 >
-                  ₹{_formatToRupees(data?.min_investment?.min_invest_sip)}
+                  ₹
+                  {data?.min_investment?.min_invest_sip
+                    ? _formatToRupees(data?.min_investment?.min_invest_sip)
+                    : 0}
                 </Text>
               </View>
               <View style={[Styles.alignItemsFlexEnd]}>
@@ -597,7 +600,7 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
                     Styles.marginTop8,
                   ]}
                 >
-                  ₹{_formatToRupees(data?.total_aum)}
+                  ₹{data?.total_aum}
                 </Text>
               </View>
               <View style={[Styles.alignItemsFlexEnd]}>
@@ -861,7 +864,9 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
                         ]}
                       >
                         <Text style={[Styles.interSemiBold]}>₹</Text>
-                        {_formatToRupees(data?.min_investment?.min_invest_sip)}
+                        {data?.min_investment?.min_invest_sip
+                          ? _formatToRupees(data?.min_investment?.min_invest_sip)
+                          : 0}
                       </Text>
                     </View>
                   </View>

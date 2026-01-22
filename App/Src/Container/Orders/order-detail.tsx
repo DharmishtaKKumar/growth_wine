@@ -355,26 +355,24 @@ const OrderDetail: React.FC<OrderDetailRouteProps> = (props: OrderDetailRoutePro
             >
               {orderDetail?.name}
             </Text>
-            {orderDetail?.type != 'Withdraw' && (
-              <View
+            <View
+              style={[
+                Styles.backgroundColorLavender,
+                Styles.paddingHorizontal4,
+                Styles.borderRadius4,
+              ]}
+            >
+              <Text
                 style={[
-                  Styles.backgroundColorLavender,
-                  Styles.paddingHorizontal4,
-                  Styles.borderRadius4,
+                  Styles.poppinsSemiBold,
+                  Styles.fontSize10,
+                  Styles.lineHeight16,
+                  Styles.colorWhite,
                 ]}
               >
-                <Text
-                  style={[
-                    Styles.poppinsSemiBold,
-                    Styles.fontSize10,
-                    Styles.lineHeight16,
-                    Styles.colorWhite,
-                  ]}
-                >
-                  {orderDetail?.type}
-                </Text>
-              </View>
-            )}
+                {orderDetail?.type}
+              </Text>
+            </View>
           </View>
           <View style={[Styles.row, Styles.spaceBetween]}>
             <OrderDetails
@@ -389,14 +387,18 @@ const OrderDetail: React.FC<OrderDetailRouteProps> = (props: OrderDetailRoutePro
               flex_end={true}
             />
           </View>
-          <View style={[Styles.row, Styles.spaceBetween]}>
-            <OrderDetails title={'Payment status'} data={orderDetail?.payment_status ?? '-'} />
-            <OrderDetails
-              title={'Order status'}
-              data={orderDetail?.order_status ?? '-'}
-              flex_end={true}
-            />
-          </View>
+
+          {orderDetail?.type != 'Withdraw' && (
+            <View style={[Styles.row, Styles.spaceBetween]}>
+              <OrderDetails title={'Payment status'} data={orderDetail?.payment_status ?? '-'} />
+              <OrderDetails
+                title={'Order status'}
+                data={orderDetail?.order_status ?? '-'}
+                flex_end={true}
+              />
+            </View>
+          )}
+
           {fundList.length > 0 && (
             <View style={[Styles.rowSpaceCenter, Styles.marginBottom16]}>
               <Text

@@ -227,27 +227,25 @@ const OrderInfoCard: React.FC<OrderInfoProps> = (props: OrderInfoProps) => {
               >
                 {data?.name}
               </Text>
-              {data?.type != 'Withdraw' && (
-                <View
+              <View
+                style={[
+                  Styles.backgroundColorLavender,
+                  Styles.paddingHorizontal4,
+                  Styles.borderRadius4,
+                  Styles.marginLeft8,
+                ]}
+              >
+                <Text
                   style={[
-                    Styles.backgroundColorLavender,
-                    Styles.paddingHorizontal4,
-                    Styles.borderRadius4,
-                    Styles.marginLeft8,
+                    Styles.poppinsSemiBold,
+                    Styles.fontSize10,
+                    Styles.lineHeight16,
+                    Styles.colorWhite,
                   ]}
                 >
-                  <Text
-                    style={[
-                      Styles.poppinsSemiBold,
-                      Styles.fontSize10,
-                      Styles.lineHeight16,
-                      Styles.colorWhite,
-                    ]}
-                  >
-                    {data?.type}
-                  </Text>
-                </View>
-              )}
+                  {data?.type}
+                </Text>
+              </View>
             </View>
           </View>
           {props.sip != true && (
@@ -308,14 +306,16 @@ const OrderInfoCard: React.FC<OrderInfoProps> = (props: OrderInfoProps) => {
               </View>
             </View>
 
-            <View style={[Styles.row, Styles.spaceBetween]}>
-              <View>
-                <OrderDetails title={'Payment status'} data={data?.payment_status} />
+            {data?.type != 'Withdraw' && (
+              <View style={[Styles.row, Styles.spaceBetween]}>
+                <View>
+                  <OrderDetails title={'Payment status'} data={data?.payment_status} />
+                </View>
+                <View>
+                  <OrderDetails title={'Order status'} data={data?.order_status} flex_end={true} />
+                </View>
               </View>
-              <View>
-                <OrderDetails title={'Order status'} data={data?.order_status} flex_end={true} />
-              </View>
-            </View>
+            )}
           </>
         )}
 
