@@ -136,9 +136,9 @@ const Redeem: React.FC<RedeemRouteProps> = (props: RedeemRouteProps) => {
   };
 
   // Function - handle go back
-  const _handleGoBack = () => {
+  const _handleViewOrder = () => {
     setSuccessModal(false);
-    navigation.goBack();
+    navigation.navigate('order-list');
   };
 
   // API Function - redeem overview
@@ -479,9 +479,9 @@ const Redeem: React.FC<RedeemRouteProps> = (props: RedeemRouteProps) => {
           message={
             'Your request has been placed. The amount will be credited to your account soon.'
           }
-          label="Go back"
+          label="View orders"
           onClose={() => setSuccessModal(false)}
-          onPress={_handleGoBack}
+          onPress={_handleViewOrder}
         />
       )}
     </SafeAreaView>

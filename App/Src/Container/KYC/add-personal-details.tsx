@@ -178,7 +178,6 @@ const AddPersonalDetails: React.FC = () => {
     //   setKycRejected(true);
     // }
     if (SIGNUP_PROGRESS_DATA.current_step > 1) {
-      // console.log("kyc personal data added", SIGNUP_PROGRESS_DATA);
       setGenderId(SIGNUP_PROGRESS_DATA?.kyc_data?.gender_id);
       setMaritalStatus(SIGNUP_PROGRESS_DATA?.kyc_data?.marital_status_id);
       setBirthCountryId(SIGNUP_PROGRESS_DATA?.kyc_data?.birth_country_id);

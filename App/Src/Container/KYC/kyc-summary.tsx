@@ -115,7 +115,6 @@ const KycSummary: React.FC = () => {
   const [step, setStep] = useState<number>(0);
   const [isKycUser, setIsKycUser] = useState<boolean>(false);
   const [isNri, setIsNri] = useState<boolean>(false);
-  // const [update, setUpdate] = useState(null);Z
 
   useEffect(() => {
     if (isFocused == true) {
@@ -169,8 +168,7 @@ const KycSummary: React.FC = () => {
   // updating data
   async function _getKycData() {
     const response = await _getKYCStatus();
-    console.log('____', response);
-    // setUpdate(new Date());
+    console.log('Signup progress data', response);
   }
 
   return (
