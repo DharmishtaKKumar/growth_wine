@@ -4,7 +4,6 @@
  * Integrations : NA
  * Version : v1.1
  */
-
 import Statusbar from './status-bar';
 
 export { Statusbar };

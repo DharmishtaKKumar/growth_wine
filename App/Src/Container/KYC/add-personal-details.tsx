@@ -167,9 +167,9 @@ const AddPersonalDetails: React.FC = () => {
     console.log('data:::', JSON.stringify(SIGNUP_PROGRESS_DATA));
     // setSignUpProgressData(SIGNUP_PROGRESS_DATA);
     setIsKycCompliant(SIGNUP_PROGRESS_DATA?.kyc_data?.is_kyc_compliant);
-    setIsNri(SIGNUP_PROGRESS_DATA.kyc_data.is_nri);
+    setIsNri(SIGNUP_PROGRESS_DATA?.kyc_data?.is_nri);
 
-    if (SIGNUP_PROGRESS_DATA.kyc_data?.is_nri == true) {
+    if (SIGNUP_PROGRESS_DATA?.kyc_data?.is_nri == true) {
       setIsIndianCitizen(2);
       setIsIndianTaxPayer(2);
     }

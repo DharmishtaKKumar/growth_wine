@@ -9,7 +9,7 @@ import React, { useEffect, useState } from 'react';
 import { View, Text, ScrollView, FlatList, TouchableOpacity, Image, Keyboard } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StackNavigationProp } from '@react-navigation/stack';
-import { RouteProp, useNavigation } from '@react-navigation/native';
+import { RouteProp, useIsFocused, useNavigation } from '@react-navigation/native';
 
 // manual import
 import { COLORS, CONSTANTS, Styles } from '../../../Theme';
@@ -53,6 +53,8 @@ const BankDetail: React.FC<BankRouteProps> = (props: BankRouteProps) => {
 
   const PROFILE_DATA = useSelector((state: any) => state.Reducer.USER_DATA);
 
+  const isFocused = useIsFocused();
+
   // useState variables
   const [bankId, setBankId] = useState<number>(props.route.params?.id);
   const [bankDetail, setBankDetail] = useState<any>({});
@@ -87,7 +89,7 @@ const BankDetail: React.FC<BankRouteProps> = (props: BankRouteProps) => {
 
   useEffect(() => {
     _getBankDetails();
-  }, []);
+  }, [isFocused]);
 
   // Function - handle back
   const _handleBack = () => {
