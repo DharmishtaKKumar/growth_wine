@@ -52,12 +52,12 @@ const Webviews: React.FC<WebViewProps> = (props: WebViewProps) => {
   const [statusModal, setStatusModal] = useState<boolean>(false);
 
   useEffect(() => {
-    if (props?.route?.params?.type === 'PAYMENT') {
-      // _getPaymentStatus(props?.route?.params?.order_id, 'SUCCESS');
-      setStatusModal(true);
-    } else if (props?.route?.params?.type === 'MANDATE') {
-      _getMandateStatus(props?.route?.params?.mandate_id);
-    }
+    // if (props?.route?.params?.type === 'PAYMENT') {
+    //   // _getPaymentStatus(props?.route?.params?.order_id, 'SUCCESS');
+    // } else if (props?.route?.params?.type === 'MANDATE') {
+    //   // _getMandateStatus(props?.route?.params?.mandate_id);
+    // }
+    setStatusModal(true);
   }, []);
 
   useEffect(() => {
@@ -87,9 +87,17 @@ const Webviews: React.FC<WebViewProps> = (props: WebViewProps) => {
   const _handlePaymentStatus = (id: number) => {
     setStatusModal(false);
     if (id == 1) {
-      _getPaymentStatus(orderId, 'SUCCESS');
+      if (type == 'PAYMENT') {
+        _getPaymentStatus(orderId, 'SUCCESS');
+      } else {
+        _getMandateStatus(mandateId, 'SUCCESS');
+      }
     } else {
-      _getPaymentStatus(orderId, 'FAILED');
+      if (type == 'PAYMENT') {
+        _getPaymentStatus(orderId, 'FAILED');
+      } else {
+        _getMandateStatus(mandateId, 'FAILED');
+      }
     }
   };
 
@@ -218,21 +226,23 @@ const Webviews: React.FC<WebViewProps> = (props: WebViewProps) => {
   }
 
   // API Function - get mandate status
-  async function _getMandateStatus(mandate_id: number) {
+  async function _getMandateStatus(mandate_id: number, status: string) {
     const get = false;
     const api = 'mandate/status';
     const token = null;
     const params = {
       mandate_id: mandate_id ? mandate_id : mandateId,
-      status: 'SUCCESS',
+      status: status,
     };
     try {
       const response = await Service(get, api, params, token);
       console.log(api, '==>', JSON.stringify(response), JSON.stringify(params));
       if (response.status_code == 200) {
-        setTimeout(() => {
+        if (response?.data?.status == true) {
           setSuccessModalStatus(true);
-        }, 2000);
+        } else {
+          setFailureModal(true);
+        }
       }
     } catch (err) {
       console.log('Something went wrong', err);
@@ -275,10 +285,14 @@ const Webviews: React.FC<WebViewProps> = (props: WebViewProps) => {
       {failureModal && (
         <DeleteModal
           type={1}
-          title="Payment failed"
+          title={type == 'MANDATE' ? 'Mandate creation failed' : 'Payment failed'}
           show={failureModal}
           image={Images.caution_2}
-          message="Payment failed!"
+          message={
+            type == 'MANDATE'
+              ? 'Failed to create mandate. Please try again!'
+              : 'Payment failed. Please try again!'
+          }
           cancelLabel="Cancel"
           label="Retry"
           onCancel={() => _handleClose(2)}

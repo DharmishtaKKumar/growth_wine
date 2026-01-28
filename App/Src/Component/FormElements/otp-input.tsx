@@ -160,7 +160,7 @@ const OtpInput: React.FC<OtpInputProp> = (props: OtpInputProp) => {
               style={[
                 props.type == 1 ? Styles.poppinsBold : Styles.poppinsMedium,
                 props.type == 1 ? Styles.fontSize16 : Styles.fontSize14,
-                Styles.lineHeight16,
+                props.type == 1 ? Styles.lineHeight18 : Styles.lineHeight16,
                 Styles.colorBlack,
               ]}
             >

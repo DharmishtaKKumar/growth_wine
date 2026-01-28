@@ -293,7 +293,7 @@ const SignUp: React.FC<SignUpRouteProps> = (props: SignUpRouteProps) => {
 
   return (
     <SafeAreaView
-      style={[Styles.flexGrowOne, Styles.padding16, Styles.backgroundColorWhite]}
+      style={[Styles.flexGrowOne, Styles.paddingHorizontal16, Styles.backgroundColorWhite]}
       edges={['top']}
     >
       <Statusbar type={1} />

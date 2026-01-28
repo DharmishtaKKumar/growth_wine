@@ -164,6 +164,7 @@ const Login: React.FC<LoginRouteProps> = (props: LoginRouteProps) => {
     const params = {
       country_code: countryCode,
       phone_number: phoneNumber,
+      email: countryCode == '+91' ? null : email,
       otp_type: 'LOGIN',
     };
     try {
