@@ -155,7 +155,7 @@ const BasketsBreakdown: React.FC<BasketBreakdownRouteProp> = (props: BasketBreak
     console.log('account status ::', accountStatus);
     if (accountStatus == 1) {
       navigation.navigate('add-pan');
-    } else if (accountStatus == 3) {
+    } else if (accountStatus == 4) {
       navigation.navigate('kyc-summary');
     }
   }

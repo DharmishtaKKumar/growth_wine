@@ -177,14 +177,16 @@ const Composition: React.FC<CompositionProps> = (props: CompositionProps) => {
           );
         })}
       </View>
-      <Accordion
-        activeSections={props.activeSections}
-        sections={props.data}
-        initialNumToRender={10}
-        touchableProps={{ activeOpacity: 0.8 }}
-        renderHeader={_renderHeader}
-        renderContent={_renderContent}
-      />
+      {props?.data && (
+        <Accordion
+          activeSections={props.activeSections}
+          sections={props.data}
+          initialNumToRender={10}
+          touchableProps={{ activeOpacity: 0.8 }}
+          renderHeader={_renderHeader}
+          renderContent={_renderContent}
+        />
+      )}
     </View>
   );
 };

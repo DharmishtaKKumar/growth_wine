@@ -13,6 +13,7 @@ import {
   TouchableOpacity,
   Image,
   Dimensions,
+  FlatList,
   // ActivityIndicator,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -27,7 +28,7 @@ import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
 import { Tabs } from '../../Component/Tabs';
 import { PrimaryButton } from '../../Component/Button';
-import { Composition, ScreenLoader } from '../../Component/Others';
+import { ScreenLoader } from '../../Component/Others';
 import { Statusbar } from '../../Component/Statusbar';
 import { FundCalculator } from '../../Component/Calculators';
 // import { AreaChart } from '../../Component/Chart';
@@ -105,7 +106,6 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
   const [data, setData] = useState<any>({});
   const [mfId, setMfId] = useState<number>(props.route.params?.id);
   const [selectedTab, setSelectedTab] = useState<number>(1);
-  const [activeSections, setActiveSections] = useState<any>([]);
   const [active, setActive] = useState<any>([]);
   const [screenLoader, setScreenLoader] = useState<boolean>(true);
   const [chartData, setChartData] = useState<any>({});
@@ -127,20 +127,6 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
   // Function - handle tab
   const _handleTab = (id: number) => {
     setSelectedTab(id);
-  };
-
-  // Function - handle accordion scroll
-  const _handleAccordion = (index: number, is_active: boolean) => {
-    if (is_active == false) {
-      setActiveSections([index]);
-
-      const height = Dimensions.get('window').height;
-      const scroll_height = height * 2;
-      // programmatically scrolling the scroll view to avoid flickering
-      scrollRef.current.scrollTo({ y: scroll_height, animated: true });
-    } else {
-      setActiveSections([]);
-    }
   };
 
   // Function - handle section accordion
@@ -723,7 +709,7 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
                     </Text>
                     {data?.properties?.length > 0 && (
                       <View style={[Styles.rowCenter, Styles.marginTop6]}>
-                        {data?.properties.map((item: any, index: number) => (
+                        {data?.properties?.map((item: any, index: number) => (
                           <View key={index} style={[Styles.rowCenter, Styles.marginRight12]}>
                             <View
                               style={[
@@ -817,32 +803,7 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
                         {data?.returns_percentage}%
                       </Text>
                     </View>
-                    {/* <View style={[Styles.alignItemsCenter]}>
-                    <Text
-                      style={[
-                        Styles.poppinsMedium,
-                        Styles.fontSize10,
-                        Styles.lineHeight12,
-                        Styles.colorBlack,
-                      ]}
-                    >
-                      Rating
-                    </Text>
-                    <View style={[Styles.rowCenter, Styles.marginTop2]}>
-                      <Text
-                        style={[
-                          Styles.poppinsSemiBold,
-                          Styles.fontSize16,
-                          Styles.lineHeight20,
-                          Styles.colorBlack,
-                          Styles.marginRight4,
-                        ]}
-                      >
-                        5
-                      </Text>
-                      <Icon name="rating" size={scaleWidth(10)} color={COLORS.GOLD} />
-                    </View>
-                  </View> */}
+
                     <View style={[Styles.alignItemsFlexEnd]}>
                       <Text
                         style={[
@@ -939,10 +900,54 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
                         >
                           Holdings Breakdown
                         </Text>
-                        <Composition
-                          data={data?.holdings_breakdown?.sections}
-                          activeSections={activeSections}
-                          onPress={_handleAccordion}
+                        <FlatList
+                          data={data?.portfolio?.holdings}
+                          keyExtractor={(_, index) => index.toString()}
+                          horizontal={false}
+                          bounces={false}
+                          scrollEnabled={false}
+                          overScrollMode={'never'}
+                          showsVerticalScrollIndicator={false}
+                          showsHorizontalScrollIndicator={false}
+                          keyboardShouldPersistTaps={'always'}
+                          renderItem={({ item }) => {
+                            return (
+                              <View
+                                style={[
+                                  Styles.rowSpaceCenter,
+                                  Styles.paddingHorizontal8,
+                                  Styles.paddingVertical12,
+                                  Styles.backgroundColorPowderPink,
+                                  Styles.marginBottom12,
+                                  Styles.borderRadius8,
+                                ]}
+                              >
+                                <View style={[Styles.rowCenter]}>
+                                  <Text
+                                    style={[
+                                      Styles.poppinsRegular,
+                                      Styles.fontSize12,
+                                      Styles.lineHeight16,
+                                      Styles.colorBlack,
+                                      Styles.Width188,
+                                    ]}
+                                  >
+                                    {item?.name}
+                                  </Text>
+                                </View>
+                                <Text
+                                  style={[
+                                    Styles.poppinsMedium,
+                                    Styles.fontSize12,
+                                    Styles.lineHeight16,
+                                    Styles.colorBlack,
+                                  ]}
+                                >
+                                  {item?.allocation}
+                                </Text>
+                              </View>
+                            );
+                          }}
                         />
                         {/* <View style={[Styles.marginTop10]}>
                           {(data?.portfolio?.holdings || []).map((item: any, index: number) => {
@@ -980,7 +985,7 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
                                     Styles.colorBlack,
                                   ]}
                                 >
-                                  {`${item?.allocation}`}
+                                  {item?.allocation}
                                 </Text>
                               </View>
                             );
@@ -996,6 +1001,7 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
                         maxYear={data?.time_period?.max_years}
                         defaultYear={data?.time_period?.default_years}
                         minSip={data?.min_investment?.min_invest_sip}
+                        calculationData={data?.returns_for_calculation}
                       />
                     </View>
                   ) : (

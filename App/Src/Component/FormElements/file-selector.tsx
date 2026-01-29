@@ -8,6 +8,7 @@
 import React, { useEffect, useState } from 'react';
 import { View, Text, TouchableOpacity, Keyboard, Image } from 'react-native';
 import { launchImageLibrary, launchCamera } from 'react-native-image-picker';
+import { pick, types } from '@react-native-documents/picker';
 
 // manual import
 import { AwsService, Service } from '../../../Service';
@@ -31,6 +32,9 @@ type FileSelectorProps = {
 };
 
 const FileSelector: React.FC<FileSelectorProps> = (props) => {
+  // constant variable
+  const DOC_TYPE = [types.pdf, types.images];
+
   const [type, setType] = useState(props.type);
   const [label, setLabel] = useState(props.label);
   const [fileName, setFileName] = useState<string>('');
@@ -112,40 +116,80 @@ const FileSelector: React.FC<FileSelectorProps> = (props) => {
     try {
       setSelectorModalVisible(false);
 
-      const options = {
-        mediaType: 'photo',
-        includeBase64: false,
-        selectionLimit: 1,
-        quality: 1,
-      };
+      if (props.docType === 'image') {
+        const options = {
+          mediaType: 'photo',
+          includeBase64: false,
+          selectionLimit: 1,
+          quality: 1,
+        };
 
-      const result = await launchImageLibrary(options);
+        const result = await launchImageLibrary(options);
 
-      if (result.didCancel) {
-        console.log('User cancelled image picker');
-        return;
+        if (result.didCancel) {
+          console.log('User cancelled image picker');
+          return;
+        }
+
+        if (!result.assets?.length) {
+          props.onToastError('No image selected');
+          return;
+        }
+
+        const asset = result.assets[0];
+        const file = {
+          name: asset.fileName,
+          uri: asset.uri,
+          type: asset.type,
+        };
+
+        console.log('file name ==>', file);
+
+        if (asset.fileSize && asset.fileSize > 5 * 1024 * 1024) {
+          props.onToastError('Image should not be greater than 5MB');
+          return;
+        }
+
+        setFileSize(_formatFileSize(asset.fileSize || 0));
+        setFileLoading(true);
+        await _uploadFile(file);
+      } else if (props.docType === 'pdf') {
+        try {
+          const documents = await pick({
+            type: DOC_TYPE,
+            allowMultiSelection: false,
+          });
+          if (!documents?.length) return;
+          const doc = documents[0];
+          const file = {
+            name: doc.name,
+            uri: doc.uri,
+            type: doc.nativeType || 'application/pdf',
+          };
+          console.log('file name ==>', file);
+          if (doc.size && doc.size > 5 * 1024 * 1024) {
+            props.onToastError('Document should not be greater than 5MB');
+            return;
+          }
+          if (doc.nativeType === 'image/gif') {
+            props.onToastError('GIF uploads are not allowed');
+            return;
+          }
+          setFileSize(_formatFileSize(doc.size || 0));
+          setFileLoading(true);
+          await _uploadFile(file);
+        } catch (err: any) {
+          if (err instanceof Error && err.message?.toLowerCase().includes('canceled')) {
+            console.log('User cancelled document picker');
+            return;
+          }
+          console.log('Document picker error:', err);
+          props.onToastError('Something went wrong');
+        }
       }
-
-      if (!result.assets?.length) {
-        props.onToastError('No image selected');
-        return;
-      }
-
-      const asset = result.assets[0];
-      const file = { name: asset.fileName, uri: asset.uri, type: asset.type };
-      console.log('file name ==>', file);
-
-      if (asset.fileSize && asset.fileSize > 5 * 1024 * 1024) {
-        props.onToastError('Image should not be greater than 5MB');
-        return;
-      }
-
-      setFileSize(_formatFileSize(asset.fileSize || 0));
-      setFileLoading(true);
-      await _uploadFile(file);
     } catch (error) {
-      console.log('Image picker error:', error);
-      props.onToastError('Failed to open gallery');
+      console.log('File selection error:', error);
+      props.onToastError('Failed to select file');
     }
   };
 
@@ -367,6 +411,7 @@ const FileSelector: React.FC<FileSelectorProps> = (props) => {
       {selectorModalVisible && (
         <ImageSelector
           show={selectorModalVisible}
+          type={props.docType == 'image' ? 1 : 2}
           onSelect={_handleImageSelect}
           onClose={() => setSelectorModalVisible(false)}
         />

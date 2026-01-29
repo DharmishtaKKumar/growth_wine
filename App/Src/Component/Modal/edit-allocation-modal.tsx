@@ -41,6 +41,22 @@ const EditAllocationModal: React.FC<EditAllocationModalProps> = (
   // useState variables
   const [visible, setVisible] = useState(props?.show);
   const [edit, setEdit] = useState(false);
+  const [keyBoardOffsetHeight, setKeyboardOffsetHeight] = useState<number>(0);
+
+  useEffect(() => {
+    const keyboardWillShowListener = Keyboard.addListener('keyboardDidShow', (e) => {
+      setKeyboardOffsetHeight(e.endCoordinates.height);
+    });
+
+    const keyboardWillHideListener = Keyboard.addListener('keyboardDidHide', () => {
+      setKeyboardOffsetHeight(0);
+    });
+
+    return () => {
+      keyboardWillHideListener.remove();
+      keyboardWillShowListener.remove();
+    };
+  }, []);
 
   // nominee list state
   // const [nomineeList, setNomineeList] = useState(
@@ -219,24 +235,26 @@ const EditAllocationModal: React.FC<EditAllocationModalProps> = (
       visible={visible}
       onRequestClose={_handleClose}
     >
-      <View
-        style={[
-          Styles.flexOne,
-          Styles.justifyFlexEnd,
-          Styles.backgroundColorModal,
-          { paddingBottom: insets.bottom },
-        ]}
+      <KeyboardAvoidingView
+        behavior={'padding'}
+        enabled={Platform.OS === 'ios' ? true : keyBoardOffsetHeight != 0}
+        keyboardShouldPersistTaps={'always'}
+        style={[Styles.flexOne]}
       >
-        <View
-          style={[
-            Styles.borderTopLeftRadius12,
-            Styles.borderTopRightRadius12,
-            Styles.backgroundColorWhite,
-            Styles.padding16,
-            // Styles.maxHeight70,
-          ]}
-        >
-          <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+        <View style={[Styles.flexOne, Styles.justifyFlexEnd, Styles.backgroundColorModal]}>
+          <View
+            style={[
+              Styles.borderTopLeftRadius12,
+              Styles.borderTopRightRadius12,
+              Styles.backgroundColorWhite,
+              Styles.padding16,
+              // Styles.maxHeight70,
+              {
+                paddingBottom:
+                  keyBoardOffsetHeight > 0 ? scaleWidth(16) : insets.bottom + scaleWidth(16),
+              },
+            ]}
+          >
             {edit == false ? (
               <View>
                 <View style={[Styles.row, Styles.spaceBetween]}>
@@ -368,9 +386,9 @@ const EditAllocationModal: React.FC<EditAllocationModalProps> = (
                 </View>
               </ScrollView>
             )}
-          </KeyboardAvoidingView>
+          </View>
         </View>
-      </View>
+      </KeyboardAvoidingView>
     </Modal>
   );
 };

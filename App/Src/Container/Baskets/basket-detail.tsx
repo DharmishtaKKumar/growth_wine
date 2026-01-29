@@ -98,6 +98,7 @@ const BasketDetail: React.FC<BasketDetailRouteProps> = (props: BasketDetailRoute
 
   useEffect(() => {
     if (tenure && corpusAmount) {
+      console.log('corpus amount::', corpusAmount);
       _calculateSipLumpsum();
     }
   }, [tenure, corpusAmount]);
@@ -141,10 +142,14 @@ const BasketDetail: React.FC<BasketDetailRouteProps> = (props: BasketDetailRoute
   const _calculateSipLumpsum = () => {
     const return_rate = data?.return_percentage;
     if (selectedInvestment == 1) {
-      const target_sip = _calculateGoalSip(corpusAmount, tenure, return_rate);
-      setTargetAmount(target_sip);
+      const n = tenure * 12;
+      const i = return_rate / 12 / 100;
+      const sip = corpusAmount / 12;
+
+      const target_amount = sip * ((Math.pow(1 + i, n) - 1) / i) * (1 + i);
+      setTargetAmount(target_amount.toFixed(0));
     } else {
-      const target_sip = _calculateLumpsumReturn(corpusAmount, tenure, return_rate);
+      const target_sip = _calculateLumpsumReturn(sip, tenure, return_rate);
       setTargetAmount(target_sip);
     }
   };

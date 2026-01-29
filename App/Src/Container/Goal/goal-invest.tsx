@@ -414,7 +414,7 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
     console.log('account status ::', accountStatus);
     if (accountStatus == 1) {
       navigation.navigate('add-pan');
-    } else if (accountStatus == 3) {
+    } else if (accountStatus == 4) {
       navigation.navigate('kyc-summary');
     }
   }

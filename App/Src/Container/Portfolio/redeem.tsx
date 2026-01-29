@@ -206,10 +206,10 @@ const Redeem: React.FC<RedeemRouteProps> = (props: RedeemRouteProps) => {
     try {
       const response = await Service(get, api, params, token);
       console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
+      Keyboard.dismiss();
+      setAmount(null);
+      setShowOtpModal(false);
       if (response.status_code == 200) {
-        Keyboard.dismiss();
-        setAmount(null);
-        setShowOtpModal(false);
         setSuccessModal(true);
       } else {
         Toast.show({ type: 'failure', text1: response.message });

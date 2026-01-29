@@ -18,6 +18,7 @@ import { Styles } from '../../../Theme';
 import { _formatToRupees } from '../../../Helper/converter';
 import { AmountInput, Slider } from '../FormElements';
 import { scaleWidth } from '../../../Helper/responsive';
+import { ScreenLoader } from '../Others';
 
 type CalculatorProps = {
   type: number;
@@ -25,6 +26,7 @@ type CalculatorProps = {
   maxYear: number;
   defaultYear: number;
   minSip: number;
+  calculationData: any;
   onChangeCalculatedAmount?: (amount: number | null) => void;
   onChangeTenure?: (year: number) => void;
   onTabChange?: (id: number) => void;
@@ -41,26 +43,26 @@ const TAB = [
   },
 ];
 
-const CHART_DATA = [
-  {
-    id: 1,
-    invest_amount: 20000,
-    return_amount: 20000,
-    name: 'Savings A/c',
-  },
-  {
-    id: 2,
-    invest_amount: 20000,
-    return_amount: 30000,
-    name: 'Fixed Deposit',
-  },
-  {
-    id: 3,
-    invest_amount: 20000,
-    return_amount: 40000,
-    name: 'This Fund',
-  },
-];
+// const CHART_DATA = [
+//   {
+//     id: 1,
+//     invest_amount: 20000,
+//     return_amount: 20000,
+//     name: 'Savings A/c',
+//   },
+//   {
+//     id: 2,
+//     invest_amount: 20000,
+//     return_amount: 30000,
+//     name: 'Fixed Deposit',
+//   },
+//   {
+//     id: 3,
+//     invest_amount: 20000,
+//     return_amount: 40000,
+//     name: 'This Fund',
+//   },
+// ];
 
 const FundCalculator: React.FC<CalculatorProps> = (props: CalculatorProps) => {
   // useRef variable
@@ -76,14 +78,27 @@ const FundCalculator: React.FC<CalculatorProps> = (props: CalculatorProps) => {
   const [tenure, setTenure] = useState<number>(props.type == 1 ? 1 : props.defaultYear);
   const [focusId, setFocusId] = useState<string>('');
   const [investedAmount, setInvestedAmount] = useState<number | null>(null);
+  const [chartData, setChartData] = useState<any[]>([]);
+  const [returns, setReturns] = useState<any>();
+  const [isChartLoading, setIsChartLoading] = useState(true);
 
   useEffect(() => {
-    // send initial tenure
+    if (props?.calculationData) {
+      const formattedReturns = props?.calculationData
+        ?.map((item: any) => ({
+          year: Number(item.period.replace('Y', '')),
+          fund: item.fund,
+          fd: item.fd,
+          savings: item.savings,
+        }))
+        .sort((a: any, b: any) => b.year - a.year);
+      setReturns(formattedReturns);
+    }
+  }, [props?.calculationData]);
+
+  useEffect(() => {
     props.onChangeTenure?.(tenure);
-
-    // send initial amount
     const initialAmount = selectedTab == 1 ? sipAmount * tenure * 12 : lumpsumAmount;
-
     setInvestedAmount(initialAmount);
     props.onChangeCalculatedAmount?.(initialAmount);
   }, []);
@@ -103,6 +118,12 @@ const FundCalculator: React.FC<CalculatorProps> = (props: CalculatorProps) => {
     Toast.hide();
     _validation();
   }, [tenure]);
+
+  useEffect(() => {
+    if (investedAmount && returns?.length && tenure) {
+      _calculateChartData();
+    }
+  }, [tenure, investedAmount, returns]);
 
   useEffect(() => {
     setSipAmountError('');
@@ -126,6 +147,61 @@ const FundCalculator: React.FC<CalculatorProps> = (props: CalculatorProps) => {
   const _handleTabs = (id: number) => {
     setSelectedTab(id);
     props.onTabChange?.(id);
+  };
+
+  const _getReturns = (selected_year: number) => {
+    if (!returns?.length) return null;
+
+    const index = returns.findIndex((item: any) => item.year <= selected_year);
+
+    return index !== -1 ? returns[index] : null;
+  };
+
+  const _calculateChartData = () => {
+    if (!investedAmount || !returns?.length) return;
+    setIsChartLoading(true);
+    const selectedReturn = _getReturns(tenure);
+    if (!selectedReturn) return;
+
+    const years = selectedReturn.year;
+    const baseAmount = investedAmount;
+
+    console.log('selected year:::', years);
+
+    const round2 = (value: number) => Number(value.toFixed(2));
+
+    const savingsReturn = round2(
+      baseAmount * (Math.pow(1 + selectedReturn.savings / 100, years) - 1),
+    );
+
+    const fdReturn = round2(baseAmount * (Math.pow(1 + selectedReturn.fd / 100, years) - 1));
+
+    const fundReturn = round2(baseAmount * selectedReturn.fund);
+
+    const calculatedChartData = [
+      {
+        id: 1,
+        invest_amount: baseAmount,
+        return_amount: Math.max(0, savingsReturn),
+        name: 'Savings A/c',
+      },
+      {
+        id: 2,
+        invest_amount: baseAmount,
+        return_amount: Math.max(0, fdReturn),
+        name: 'Fixed Deposit',
+      },
+      {
+        id: 3,
+        invest_amount: baseAmount,
+        return_amount: Math.max(0, fundReturn),
+        name: 'This Fund',
+      },
+    ];
+    console.log('Chart Data Calculated =>', JSON.stringify(calculatedChartData));
+
+    setChartData(calculatedChartData);
+    setIsChartLoading(false);
   };
 
   // handling tenure slider
@@ -296,109 +372,119 @@ const FundCalculator: React.FC<CalculatorProps> = (props: CalculatorProps) => {
                   </Text>
                 </View>
               </View>
-              <View style={[Styles.flexOne, Styles.marginBottom16]}>
-                <View style={[Styles.rowSpaceCenter, Styles.Height180, Styles.paddingHorizontal16]}>
-                  {CHART_DATA.map((item, index) => {
-                    return (
-                      <View key={index}>
-                        <View style={[Styles.Width47, Styles.flexOne, Styles.backgroundColorWhite]}>
-                          <View style={[Styles.flexOne, Styles.justifyFlexEnd]}>
-                            <Text
+              {isChartLoading == true ? (
+                <View>
+                  <ScreenLoader type={1} />
+                </View>
+              ) : (
+                <View style={[Styles.flexOne, Styles.marginBottom16]}>
+                  <View
+                    style={[Styles.rowSpaceCenter, Styles.Height180, Styles.paddingHorizontal16]}
+                  >
+                    {chartData?.map((item, index) => {
+                      return (
+                        <View key={index}>
+                          <View
+                            style={[Styles.Width47, Styles.flexOne, Styles.backgroundColorWhite]}
+                          >
+                            <View style={[Styles.flexOne, Styles.justifyFlexEnd]}>
+                              <Text
+                                style={[
+                                  Styles.fontSize10,
+                                  Styles.lineHeight20,
+                                  Styles.poppinsMedium,
+                                  Styles.marginBottom8,
+                                  Styles.textAlignCenter,
+                                  Styles.colorBlack,
+                                ]}
+                              >
+                                ₹{item?.invest_amount}L
+                              </Text>
+                            </View>
+                            <View
                               style={[
-                                Styles.fontSize10,
-                                Styles.lineHeight20,
-                                Styles.poppinsMedium,
-                                Styles.marginBottom8,
-                                Styles.textAlignCenter,
-                                Styles.colorBlack,
+                                { height: `${(item?.return_amount / 100000) * 100}%` },
+                                Styles.borderTopRightRadius8,
+                                Styles.borderTopLeftRadius8,
+                                Styles.backgroundPrimaryColor,
+                                Styles.flexWrap,
+                                Styles.overFlow,
                               ]}
                             >
-                              ₹{item.invest_amount}L
-                            </Text>
-                          </View>
-                          <View
-                            style={[
-                              { height: `${(item.return_amount / 100000) * 100}%` },
-                              Styles.borderTopRightRadius8,
-                              Styles.borderTopLeftRadius8,
-                              Styles.backgroundPrimaryColor,
-                              Styles.flexWrap,
-                              Styles.overFlow,
-                            ]}
-                          >
-                            <View style={[Styles.FullHeight, Styles.marginTopMinus60]}>
-                              {[1, 2, 3, 4, 5, 6].map((index) => {
-                                return (
-                                  <View
-                                    key={index}
-                                    style={[
-                                      Styles.backgroundColorPaleLilac,
-                                      Styles.Width1,
-                                      Styles.marginLeft20,
-                                      Styles.transForm45,
-                                      Styles.Height80,
-                                      Styles.marginBottomMinus60,
-                                    ]}
-                                  />
-                                );
-                              })}
+                              <View style={[Styles.FullHeight, Styles.marginTopMinus60]}>
+                                {[1, 2, 3, 4, 5, 6].map((index) => {
+                                  return (
+                                    <View
+                                      key={index}
+                                      style={[
+                                        Styles.backgroundColorPaleLilac,
+                                        Styles.Width1,
+                                        Styles.marginLeft20,
+                                        Styles.transForm45,
+                                        Styles.Height80,
+                                        Styles.marginBottomMinus60,
+                                      ]}
+                                    />
+                                  );
+                                })}
+                              </View>
+                            </View>
+                            <View
+                              style={[
+                                Styles.backgroundColorSmokeLavender,
+                                {
+                                  height: `${(item?.invest_amount / 100000) * 100}%`,
+                                },
+                              ]}
+                            />
+                            <View
+                              style={[
+                                Styles.position,
+                                Styles.Width65,
+                                Styles.marginTop30,
+                                Styles.justifyCenter,
+                                Styles.bottom0,
+                                Styles.marginBottomMinus40,
+                                Styles.alignItemsCenter,
+                                { marginLeft: scaleWidth(-8) },
+                              ]}
+                            >
+                              <Text
+                                style={[Styles.colorBlack, Styles.poppinsMedium, Styles.fontSize8]}
+                              >
+                                {item?.name}
+                              </Text>
+                              <Text
+                                style={[
+                                  Styles.poppinsSemiBold,
+                                  Styles.fontSize10,
+                                  Styles.colorSuccessGreen,
+                                ]}
+                              >
+                                +{item?.return_amount}L
+                              </Text>
                             </View>
                           </View>
-                          <View
-                            style={[
-                              Styles.backgroundColorSmokeLavender,
-                              {
-                                height: `${(item.invest_amount / 100000) * 100}%`,
-                              },
-                            ]}
-                          />
-                          <View
-                            style={[
-                              Styles.position,
-                              Styles.Width65,
-                              Styles.marginTop30,
-                              Styles.justifyCenter,
-                              Styles.bottom0,
-                              Styles.marginBottomMinus40,
-                              Styles.alignItemsCenter,
-                              { marginLeft: scaleWidth(-8) },
-                            ]}
-                          >
-                            <Text
-                              style={[Styles.colorBlack, Styles.poppinsMedium, Styles.fontSize8]}
-                            >
-                              {item.name}
-                            </Text>
-                            <Text
-                              style={[
-                                Styles.poppinsSemiBold,
-                                Styles.fontSize10,
-                                Styles.colorSuccessGreen,
-                              ]}
-                            >
-                              +{item.return_amount}L
-                            </Text>
-                          </View>
                         </View>
-                      </View>
-                    );
-                  })}
+                      );
+                    })}
+                  </View>
+                  <View style={[Styles.backgroundColorOsloGrey, Styles.Height2]} />
+                  <View
+                    style={[
+                      Styles.borderBottomColorPaleLilac,
+                      Styles.position,
+                      Styles.borderBottomWidth2,
+                      Styles.left16,
+                      Styles.right16,
+                      {
+                        bottom: (chartData[0]?.invest_amount / 100000) * 180,
+                        borderStyle: 'dashed',
+                      },
+                    ]}
+                  />
                 </View>
-                <View style={[Styles.backgroundColorOsloGrey, Styles.Height2]} />
-                <View
-                  style={[
-                    Styles.borderBottomColorPaleLilac,
-                    Styles.position,
-                    Styles.borderBottomWidth2,
-                    Styles.left16,
-                    Styles.right16,
-                    {
-                      bottom: (CHART_DATA[0].invest_amount / 100000) * 180,
-                      borderStyle: 'dashed',
-                    },
-                  ]}
-                />
-              </View>
+              )}
             </>
           )}
         </View>

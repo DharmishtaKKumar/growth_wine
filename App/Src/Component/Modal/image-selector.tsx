@@ -5,16 +5,19 @@ import { Styles } from '../../../Theme';
 // Define the type of data object
 type ImageSelectorProps = {
   show: boolean;
+  type: number;
   onSelect: (id: number) => void;
   onClose: () => void;
 };
 
 const ImageSelector: React.FC<ImageSelectorProps> = (props: ImageSelectorProps) => {
   // useState variables
-  const [modalVisible, setModalVisible] = useState<boolean>(props.show);
+  const [modalVisible, setModalVisible] = useState<boolean>(props?.show);
+  const [type, setType] = useState<number>(props?.type);
 
   useEffect(() => {
-    setModalVisible(props.show);
+    setModalVisible(props?.show);
+    setType(props?.type);
   }, []);
 
   // Function - handle on close
@@ -125,7 +128,7 @@ const ImageSelector: React.FC<ImageSelectorProps> = (props: ImageSelectorProps) 
                 Styles.marginBottom8,
               ]}
             >
-              Photo gallery
+              {type == 1 ? 'Photo gallery' : 'File manager'}
             </Text>
           </TouchableOpacity>
         </View>

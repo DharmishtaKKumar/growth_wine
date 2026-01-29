@@ -353,7 +353,7 @@ const AddNewBank: React.FC = () => {
             <View style={[Styles.marginBottom16]}>
               <FileSelector
                 type={2}
-                docType={'image'}
+                docType={'pdf'}
                 label={'photo'}
                 fileName={bankProofUrl}
                 error={bankProofUrlError}
@@ -444,7 +444,7 @@ const AddNewBank: React.FC = () => {
           show={bankProofModal}
           id={1}
           label="Please select bank proof"
-          data={GENERAL_DATA?.general_data?.fatca_verification}
+          data={GENERAL_DATA?.general_data?.bank_proof_type}
           type={1}
           selectedId={bankProofId}
           searchInput={false}

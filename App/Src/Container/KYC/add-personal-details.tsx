@@ -947,7 +947,7 @@ const AddPersonalDetails: React.FC = () => {
               <View style={[Styles.marginBottom16]}>
                 <FileSelector
                   type={1}
-                  docType={'image'}
+                  docType={'pdf'}
                   label={'PAN'}
                   fileName={panImage}
                   error={panImageError}
@@ -975,7 +975,7 @@ const AddPersonalDetails: React.FC = () => {
               <View style={[Styles.marginBottom16]}>
                 <FileSelector
                   type={3}
-                  docType={'image'}
+                  docType={'pdf'}
                   label={'signature'}
                   fileName={signatureImage}
                   error={signatureImageError}
@@ -989,7 +989,7 @@ const AddPersonalDetails: React.FC = () => {
               {isNri == true && (
                 <FileSelector
                   type={5}
-                  docType={'image'}
+                  docType={'pdf'}
                   label={'Attach your Passport'}
                   fileName={passportImage}
                   error={passportImageError}
