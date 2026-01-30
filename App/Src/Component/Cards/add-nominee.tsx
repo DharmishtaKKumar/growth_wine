@@ -97,8 +97,8 @@ const AddNomineeCard: React.FC<NomineeCardProps> = (props: NomineeCardProps) => 
   // const [sameNomineeAddress, setSameNomineeAddress] = useState<boolean>(false);
 
   const [showNomineeCountryModal, setShowNomineeCountryModal] = useState<boolean>(false);
-  const [nomineeCountryId, setNomineeCountryId] = useState<number | null>(null);
-  const [nomineeCountry, setNomineeCountry] = useState<string | null>(null);
+  const [nomineeCountryId, setNomineeCountryId] = useState<number | null>(103);
+  const [nomineeCountry, setNomineeCountry] = useState<string | null>('India');
   const [nomineeCountryError, setNomineeCountryError] = useState<string>('');
 
   const [showNomineeStateModal, setShowNomineeStateModal] = useState<boolean>(false);
@@ -145,8 +145,8 @@ const AddNomineeCard: React.FC<NomineeCardProps> = (props: NomineeCardProps) => 
   const [guardianAddressLineOneError, setGuardianAddressLineOneError] = useState<string>('');
 
   const [showGuardianCountryModal, setGuardianCountryModal] = useState<boolean>(false);
-  const [guardianCountryId, setGuardianCountryId] = useState<number | null>(null);
-  const [guardianCountry, setGuardianCountry] = useState<string | null>(null);
+  const [guardianCountryId, setGuardianCountryId] = useState<number | null>(103);
+  const [guardianCountry, setGuardianCountry] = useState<string | null>('India');
   const [guardianCountryError, setGuardianCountryError] = useState<string>('');
 
   const [showGuardianStateModal, setShowGuardianStateModal] = useState<boolean>(false);

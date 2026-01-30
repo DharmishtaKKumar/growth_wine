@@ -18,6 +18,7 @@ import { Styles } from '../../../Theme';
 type OrderDetailProps = {
   data: any;
   showDetails: boolean;
+  orderType: string;
   onPress: () => void;
 };
 
@@ -335,22 +336,25 @@ const OrderDetailCard: React.FC<OrderDetailProps> = (props: OrderDetailProps) =>
           </View>
           <View style={[Styles.rowSpaceCenter, Styles.marginBottom16]}>
             <OrderDetails title={'Transaction ID'} data={data?.transaction_id} />
-            <TouchableOpacity activeOpacity={0.8} onPress={_handleViewDetails}>
-              <Text
-                style={[
-                  Styles.poppinsRegular,
-                  Styles.fontSize12,
-                  Styles.lineHeight20,
-                  Styles.colorPrimary,
-                  Styles.underLine,
-                ]}
-              >
-                {showDetails == false ? 'View Details' : 'Less Details'}
-              </Text>
-            </TouchableOpacity>
+            {props?.orderType !== 'Withdraw' && (
+              <TouchableOpacity activeOpacity={0.8} onPress={_handleViewDetails}>
+                <Text
+                  style={[
+                    Styles.poppinsRegular,
+                    Styles.fontSize12,
+                    Styles.lineHeight20,
+                    Styles.colorPrimary,
+                    Styles.underLine,
+                  ]}
+                >
+                  {showDetails == false ? 'View Details' : 'Less Details'}
+                </Text>
+              </TouchableOpacity>
+            )}
           </View>
         </View>
-        {showDetails == true && (
+
+        {props?.orderType !== 'Withdraw' && showDetails === true && (
           <>
             <View style={[Styles.Height1, Styles.backgroundAmercianSilver]} />
             <View style={[Styles.padding16]}>

@@ -63,10 +63,13 @@ const mapValue = (input: number): number => {
 };
 
 const generateHeights = (): number[] => {
-  const sideCount = Math.floor((TOTAL_BARS - 8) / 2); // 35 each side
+  const CENTER_BARS = 5;
+  const sideCount = Math.floor((TOTAL_BARS - CENTER_BARS) / 2);
+
   const left = Array(sideCount).fill(scaleWidth(40));
   const center = [scaleWidth(60), scaleWidth(70), scaleWidth(80), scaleWidth(70), scaleWidth(60)];
   const right = Array(sideCount).fill(scaleWidth(40));
+
   return [...left, ...center, ...right];
 };
 

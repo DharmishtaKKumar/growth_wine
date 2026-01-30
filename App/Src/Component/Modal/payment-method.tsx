@@ -27,7 +27,7 @@ type SetPaymentProp = {
 const PaymentMethodModal: React.FC<SetPaymentProp> = (props: SetPaymentProp) => {
   const insets = useSafeAreaInsets();
   const [data, setData] = useState<any>(props.payment_data);
-  const [selectedPaymentId, setSelectedPaymentId] = useState<number>(data[0].id);
+  const [selectedPaymentId, setSelectedPaymentId] = useState<number>(data[0]?.id);
 
   useEffect(() => {
     setData(props.payment_data);

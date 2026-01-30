@@ -61,13 +61,17 @@ const AddPersonalDetails: React.FC = () => {
   );
 
   // useState variables
-  const [genderId, setGenderId] = useState<number | null>(null);
+  const [genderId, setGenderId] = useState<number | null>(
+    GENERAL_DATA?.general_data?.genders[0]?.id,
+  );
   const [genderError, setGenderError] = useState<string>('');
 
-  const [maritalStatus, setMaritalStatus] = useState<number | null>(null);
+  const [maritalStatus, setMaritalStatus] = useState<number | null>(
+    GENERAL_DATA?.general_data?.marital_status[0]?.id,
+  );
   const [maritalStatusError, setMaritalStatusError] = useState<string>('');
 
-  const [isIndianCitizen, setIsIndianCitizen] = useState<number | null>(null);
+  const [isIndianCitizen, setIsIndianCitizen] = useState<number | null>(1);
   const [citizenError, setCitizenError] = useState<string>('');
 
   const [citizenshipModal, setCitizenshipModal] = useState<boolean>(false);
@@ -76,11 +80,11 @@ const AddPersonalDetails: React.FC = () => {
   const [citizenshipError, setCitizenshipError] = useState<string>('');
 
   const [nationalityModal, setNationalityModal] = useState<boolean>(false);
-  const [nationality, setNationality] = useState<string | null>(null);
-  const [nationalityId, setNationalityId] = useState<number | null>(null);
+  const [nationality, setNationality] = useState<string | null>('India');
+  const [nationalityId, setNationalityId] = useState<number | null>(103);
   const [nationalityError, setNationalityError] = useState<string | null>(null);
 
-  const [isIndianTaxPayer, setIsIndianTaxPayer] = useState<number | null>(null);
+  const [isIndianTaxPayer, setIsIndianTaxPayer] = useState<number | null>(2);
   const [taxPayingResidentError, setTaxPayingResidentError] = useState<string>('');
 
   const [showTaxPayingCountryModal, setTaxPayingCountryModal] = useState<boolean>(false);
@@ -96,13 +100,15 @@ const AddPersonalDetails: React.FC = () => {
   const [referenceNumberError, setReferenceNumberError] = useState<string>('');
 
   const [birthCountryModal, setBirthCountryModal] = useState<boolean>(false);
-  const [birthCountryId, setBirthCountryId] = useState<number | null>(null);
-  const [birthCountry, setBirthCountry] = useState<string | null>(null);
+  const [birthCountryId, setBirthCountryId] = useState<number | null>(103);
+  const [birthCountry, setBirthCountry] = useState<string | null>('India');
   const [birthCountryError, setBirthCountryError] = useState<string>('');
   const [birthPlace, setBirthPlace] = useState<string | null>(null);
   const [birthPlaceError, setBirthPlaceError] = useState<string>('');
 
-  const [politicallyExposed, setPoliticallyExposed] = useState<number | null>(null);
+  const [politicallyExposed, setPoliticallyExposed] = useState<number | null>(
+    GENERAL_DATA?.general_data?.politically_exposed_type[0]?.id,
+  );
   const [politicallyExposedError, setPoliticallyExposedError] = useState<string>('');
 
   const [incomeSourceModal, setIncomeSourceModal] = useState<boolean>(false);
@@ -110,7 +116,9 @@ const AddPersonalDetails: React.FC = () => {
   const [selectedIncomeSource, setSelectedIncomeSource] = useState<string | null>(null);
   const [selectedIncomeSourceError, setSelectedIncomeSourceError] = useState<string>('');
 
-  const [annualIncome, setAnnualIncome] = useState<number | null>(null);
+  const [annualIncomeModal, setAnnualIncomeModal] = useState<boolean>(false);
+  const [annualIncomeId, setAnnualIncomeId] = useState<number | null>(null);
+  const [annualIncome, setAnnualIncome] = useState<string | null>(null);
   const [annualIncomeError, setAnnualIncomeError] = useState<string>('');
 
   const [occupation, setOccupation] = useState<string | null>(null);
@@ -218,7 +226,7 @@ const AddPersonalDetails: React.FC = () => {
       setOccupation(SIGNUP_PROGRESS_DATA?.kyc_data?.occupation);
       setSelectedIncomeSourceId(SIGNUP_PROGRESS_DATA?.kyc_data?.income_source_id);
       setSelectedIncomeSource(SIGNUP_PROGRESS_DATA?.kyc_data?.income_source);
-      setAnnualIncome(SIGNUP_PROGRESS_DATA?.kyc_data?.annual_income_id);
+      setAnnualIncomeId(SIGNUP_PROGRESS_DATA?.kyc_data?.annual_income_id);
       // setSelectedAnnualIncome(SIGNUP_PROGRESS_DATA.kyc_data.annual_income);
       // if (SIGNUP_PROGRESS_DATA.kyc_data.is_nri == true) {
       //   setAddressProofId(SIGNUP_PROGRESS_DATA.kyc_data.nri_address_proof_id);
@@ -289,7 +297,7 @@ const AddPersonalDetails: React.FC = () => {
 
   useEffect(() => {
     setAnnualIncomeError('');
-  }, [annualIncome]);
+  }, [annualIncomeId]);
 
   useEffect(() => {
     setPanImageError('');
@@ -333,7 +341,7 @@ const AddPersonalDetails: React.FC = () => {
     } else if (type == 4) {
       setPoliticallyExposed(id);
     } else if (type == 5) {
-      setAnnualIncome(id);
+      setAnnualIncomeId(id);
     } else if (type == 6) {
       setIsIndianCitizen(id);
     }
@@ -410,7 +418,7 @@ const AddPersonalDetails: React.FC = () => {
     } else if (selectedIncomeSourceId == null) {
       setSelectedIncomeSourceError('Please select your income source');
       return false;
-    } else if (annualIncome == null) {
+    } else if (annualIncomeId == null) {
       setAnnualIncomeError('Please enter your annual income');
       return false;
     }
@@ -467,6 +475,8 @@ const AddPersonalDetails: React.FC = () => {
       setIncomeSourceModal(true);
     } else if (id == 7) {
       setNationalityModal(true);
+    } else if (id == 8) {
+      setAnnualIncomeModal(true);
     }
   };
 
@@ -486,6 +496,8 @@ const AddPersonalDetails: React.FC = () => {
       setIncomeSourceModal(false);
     } else if (id == 7) {
       setNationalityModal(false);
+    } else if (id == 8) {
+      setAnnualIncomeModal(false);
     }
   };
 
@@ -519,6 +531,10 @@ const AddPersonalDetails: React.FC = () => {
       setNationalityId(item?.id);
       setNationality(item?.name);
       setNationalityModal(false);
+    } else if (id == 8) {
+      setAnnualIncomeId(item?.id);
+      setAnnualIncome(item?.display_name);
+      setAnnualIncomeModal(false);
     }
     // else if (id == 7) {
     //   setAddressProofId(item?.id);
@@ -581,7 +597,7 @@ const AddPersonalDetails: React.FC = () => {
       occupation: occupation,
       wealth_source_id: selectedIncomeSourceId,
       wealth_source: selectedIncomeSource,
-      annual_income_id: annualIncome,
+      annual_income_id: annualIncomeId,
       pan_document: panImage,
       photo_document: userImage,
       signature_document: signatureImage,
@@ -909,14 +925,16 @@ const AddPersonalDetails: React.FC = () => {
           </View>
 
           <View style={[Styles.marginBottom16]}>
-            <Chips
+            <CustomDropDown
               type={1}
-              data={GENERAL_DATA?.general_data?.annual_income}
+              label={'What is your annual income?'}
+              placeHolder={'Annual income'}
               isMandatory={true}
+              loader={false}
+              isDisabled={false}
+              data={annualIncome}
               error={annualIncomeError}
-              title="What is your annual income?"
-              selectedId={annualIncome}
-              onPress={(id) => _handleSelect(id, 5)}
+              onPress={() => _handleDropDown(8)}
             />
           </View>
 
@@ -1148,6 +1166,22 @@ const AddPersonalDetails: React.FC = () => {
           loader={false}
           onSelection={(item) => _handleSelectItem(item, 7)}
           onClose={() => _handleClose(7)}
+        />
+      )}
+
+      {/* drop down modal */}
+      {annualIncomeModal == true && (
+        <DropDownModal
+          show={annualIncomeModal}
+          id={1}
+          label="Please select annual income"
+          data={GENERAL_DATA?.general_data?.annual_income}
+          type={1}
+          selectedId={annualIncomeId}
+          searchInput={false}
+          loader={false}
+          onSelection={(item) => _handleSelectItem(item, 8)}
+          onClose={() => _handleClose(8)}
         />
       )}
     </SafeAreaView>

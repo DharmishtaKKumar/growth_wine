@@ -10,7 +10,6 @@ import {
   Text,
   ScrollView,
   ImageBackground,
-  TouchableOpacity,
   Image,
   TextInput,
   TouchableWithoutFeedback,
@@ -25,7 +24,6 @@ import { StackNavigationProp } from '@react-navigation/stack';
 // manual import
 import { CONSTANTS, Styles } from '../../../Theme';
 import Images from '../../../Assets/Images';
-import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
 import { PrimaryButton } from '../../Component/Button';
 import { Statusbar } from '../../Component/Statusbar';
@@ -485,7 +483,7 @@ const House: React.FC<HouseGoalProps> = (props: HouseGoalProps) => {
                       </View>
                     </View>
 
-                    <View
+                    {/* <View
                       style={[
                         Styles.Height1,
                         Styles.backgroundColorWhite,
@@ -516,7 +514,7 @@ const House: React.FC<HouseGoalProps> = (props: HouseGoalProps) => {
                       >
                         Adjust my goal with inflation
                       </Text>
-                    </View>
+                    </View> */}
                   </View>
                 </View>
               </ScrollView>

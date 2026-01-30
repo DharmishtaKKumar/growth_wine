@@ -136,7 +136,7 @@ const AreaChart: React.FC<AreaChartProps> = (props: AreaChartProps) => {
               yAxisLabelPrefix="₹"
               formatYLabel={(label: string) => {
                 const num = Number(label);
-                return isNaN(num) ? label : num.toFixed(2);
+                return isNaN(num) ? label : num.toFixed(0);
               }}
               yAxisTextStyle={[
                 Styles.poppinsRegular,

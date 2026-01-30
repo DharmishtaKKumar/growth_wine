@@ -479,7 +479,7 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
                     Styles.marginTop8,
                   ]}
                 >
-                  {data?.stamp_duty} <Text style={[Styles.poppinsRegular]}>(from 1 Apr 2025)</Text>
+                  {data?.stamp_duty}
                 </Text>
               </View>
             </View>
@@ -680,7 +680,7 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
                 <Icon name="back-arrow" size={scaleWidth(20)} color={COLORS.WHITE} />
               </TouchableOpacity>
               <View style={[Styles.paddingHorizontal16, Styles.paddingBottom20]}>
-                <View style={[Styles.marginVertical12, Styles.rowCenter, Styles.flexOne]}>
+                <View style={[Styles.marginTop12, Styles.rowCenter, Styles.flexOne]}>
                   <View
                     style={[
                       Styles.HeightWidth40,
@@ -707,33 +707,36 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
                     >
                       {data?.scheme_name}
                     </Text>
-                    {data?.properties?.length > 0 && (
-                      <View style={[Styles.rowCenter, Styles.marginTop6]}>
-                        {data?.properties?.map((item: any, index: number) => (
-                          <View key={index} style={[Styles.rowCenter, Styles.marginRight12]}>
-                            <View
-                              style={[
-                                Styles.HeightWidth4,
-                                Styles.backgroundColorWhite,
-                                Styles.borderRadius20,
-                                Styles.marginRight4,
-                              ]}
-                            />
-                            <Text
-                              style={[
-                                Styles.poppinsRegular,
-                                Styles.fontSize12,
-                                Styles.lineHeight16,
-                                Styles.colorWhite,
-                              ]}
-                            >
-                              {item.value}
-                            </Text>
-                          </View>
-                        ))}
-                      </View>
-                    )}
                   </View>
+                </View>
+                <View style={[Styles.rowCenter, Styles.marginBottom12]}>
+                  <View style={[Styles.Width40, Styles.marginRight6]} />
+                  {data?.properties?.length > 0 && (
+                    <View style={[Styles.rowCenter, Styles.marginTop6]}>
+                      {data?.properties?.map((item: any, index: number) => (
+                        <View key={index} style={[Styles.rowCenter, Styles.marginRight12]}>
+                          <View
+                            style={[
+                              Styles.HeightWidth4,
+                              Styles.backgroundColorWhite,
+                              Styles.borderRadius20,
+                              Styles.marginRight4,
+                            ]}
+                          />
+                          <Text
+                            style={[
+                              Styles.poppinsRegular,
+                              Styles.fontSize12,
+                              Styles.lineHeight16,
+                              Styles.colorWhite,
+                            ]}
+                          >
+                            {item.value}
+                          </Text>
+                        </View>
+                      ))}
+                    </View>
+                  )}
                 </View>
                 <View style={[Styles.marginVertical8]}>
                   <View

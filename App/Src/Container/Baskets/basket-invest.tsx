@@ -45,6 +45,7 @@ import { Platform } from 'react-native';
 import { Service } from '../../../Service';
 import Toast from 'react-native-toast-message';
 import { useSelector } from 'react-redux';
+import { ScreenLoader } from '../../Component/Others';
 
 // define types
 type RootStackParamList = {
@@ -140,6 +141,7 @@ const BasketInvest: React.FC<BasketRouteProps> = (props: BasketRouteProps) => {
   const stepUpAmountRef = useRef<TextInput>(null);
 
   // useState variables
+  const [screenLoader, setScreenLoader] = useState<boolean>(true);
   const [selectedTabId, setSelectedTabId] = useState<number>(1);
   const [sipAmount, setSIPAmount] = useState<number | null>(null);
   const [sipAmountError, setSipAmountError] = useState<string>('');
@@ -165,6 +167,7 @@ const BasketInvest: React.FC<BasketRouteProps> = (props: BasketRouteProps) => {
   const [apiLoading, setApiLoading] = useState(false);
   const [showOtpModal, setShowOtpModal] = useState(false);
   const [paymentMethodModalStatus, setPaymentMethodModalStatus] = useState(false);
+  const [allPaymentMethods, setAllPaymentMethods] = useState<any>([]);
   const [paymentMethods, setPaymentMethods] = useState<any>([]);
   // const [investData] = useState(props?.route?.params?.invest_data);
   const [paymentType, setPaymentType] = useState<string>('');
@@ -229,6 +232,12 @@ const BasketInvest: React.FC<BasketRouteProps> = (props: BasketRouteProps) => {
 
   // Function - handle tab
   function _handleTabs(id: number) {
+    if (id == 2) {
+      const lumpsum_payment = allPaymentMethods.filter((item) => item.slug !== 'BANK_MANDATE');
+      setPaymentMethods(lumpsum_payment);
+    } else {
+      setPaymentMethods(allPaymentMethods);
+    }
     setSelectedTabId(id);
   }
 
@@ -400,11 +409,15 @@ const BasketInvest: React.FC<BasketRouteProps> = (props: BasketRouteProps) => {
     const params = null;
     try {
       const response = await Service(get, api, params, token);
+      console.log('payment methods !!!!!!', JSON.stringify(response?.data));
       if (response.status_code == 200) {
+        setAllPaymentMethods(response?.data);
         setPaymentMethods(response?.data);
       }
+      setScreenLoader(false);
     } catch (err) {
       console.log('Something went wrong', err);
+      setScreenLoader(false);
     }
   }
 
@@ -693,276 +706,286 @@ const BasketInvest: React.FC<BasketRouteProps> = (props: BasketRouteProps) => {
       forceInset={CONSTANTS.forceInset}
     >
       <Statusbar type={1} />
-      <View style={[Styles.flexOne]}>
-        <KeyboardAvoidingView
-          style={[Styles.flexOne]}
-          behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-        >
-          <ScrollView
-            ref={scrollRef}
-            keyboardShouldPersistTaps={'always'}
-            bounces={false}
-            style={[Styles.backgroundColorWhite, Styles.paddingHorizontal16]}
-            showsVerticalScrollIndicator={false}
-            overScrollMode="never"
+
+      {screenLoader == true ? (
+        <View style={[Styles.flexOne, Styles.center]}>
+          <ScreenLoader type={2} />
+        </View>
+      ) : (
+        <View style={[Styles.flexOne]}>
+          <KeyboardAvoidingView
+            style={[Styles.flexOne]}
+            behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
           >
-            <TouchableOpacity
-              activeOpacity={0.8}
-              style={[Styles.alignSelfFlexStart, Styles.marginTop16, Styles.marginBottom12]}
-              onPress={_handleBack}
+            <ScrollView
+              ref={scrollRef}
+              keyboardShouldPersistTaps={'always'}
+              bounces={false}
+              style={[Styles.backgroundColorWhite, Styles.paddingHorizontal16]}
+              showsVerticalScrollIndicator={false}
+              overScrollMode="never"
             >
-              <Icon name="back-arrow" size={scaleWidth(20)} color={COLORS.PURE_BLACK} />
-            </TouchableOpacity>
-            <Text
-              style={[
-                Styles.poppinsSemiBold,
-                Styles.fontSize16,
-                Styles.lineHeight20,
-                Styles.colorBlack,
-              ]}
-            >
-              Invest
-            </Text>
-            {moduleType != 'mf' ? (
-              <LinearGradient
-                start={{ x: 0, y: 0 }}
-                end={{ x: 0, y: 0.85 }}
-                locations={[0, 1]}
-                colors={['#0F0F0F', '#29164F']}
+              <TouchableOpacity
+                activeOpacity={0.8}
+                style={[Styles.alignSelfFlexStart, Styles.marginTop16, Styles.marginBottom12]}
+                onPress={_handleBack}
+              >
+                <Icon name="back-arrow" size={scaleWidth(20)} color={COLORS.PURE_BLACK} />
+              </TouchableOpacity>
+              <Text
                 style={[
-                  Styles.Width328,
-                  Styles.borderRadius16,
-                  Styles.alignSelfCenter,
-                  Styles.marginTop16,
-                  Styles.marginBottom8,
+                  Styles.poppinsSemiBold,
+                  Styles.fontSize16,
+                  Styles.lineHeight20,
+                  Styles.colorBlack,
                 ]}
               >
-                <ImageBackground
-                  source={Images.finger_print_1}
-                  style={[Styles.Width328, Styles.padding12]}
-                >
-                  <View style={[Styles.rowCenter]}>
-                    <View
-                      style={[
-                        Styles.HeightWidth44,
-                        Styles.center,
-                        Styles.marginRight8,
-                        Styles.backgroundColorWhite,
-                        Styles.borderRadius40,
-                        Styles.padding2,
-                      ]}
-                    >
-                      <Image
-                        source={{ uri: data?.image }}
-                        style={[Styles.HeightWidth40, Styles.resizeModeContain]}
-                      />
-                    </View>
-                    <Text
-                      style={[
-                        Styles.poppinsSemiBold,
-                        Styles.fontSize16,
-                        Styles.lineHeight18,
-                        Styles.colorWhite,
-                      ]}
-                    >
-                      {data?.name}
-                    </Text>
-                  </View>
-                </ImageBackground>
-              </LinearGradient>
-            ) : (
-              <View style={Styles.marginBottom8} />
-            )}
-
-            <View style={[Styles.backgroundLavenderLite, Styles.borderRadius16, Styles.padding16]}>
-              <View style={[Styles.marginBottom20]}>
-                <Tabs type={4} data={TABS} selectedId={selectedTabId} onSelect={_handleTabs} />
-
-                <View
+                Invest
+              </Text>
+              {moduleType != 'mf' ? (
+                <LinearGradient
+                  start={{ x: 0, y: 0 }}
+                  end={{ x: 0, y: 0.85 }}
+                  locations={[0, 1]}
+                  colors={['#0F0F0F', '#29164F']}
                   style={[
-                    Styles.Height1,
-                    Styles.marginHorizontalMinus16,
-                    Styles.backgroundColorWhite,
-                    Styles.borderTopLeftRadius2,
-                    Styles.borderTopRightRadius2,
-                    Styles.marginTopMinus3,
+                    Styles.Width328,
+                    Styles.borderRadius16,
+                    Styles.alignSelfCenter,
+                    Styles.marginTop16,
+                    Styles.marginBottom8,
                   ]}
-                />
-              </View>
-
-              <View style={[Styles.marginBottom8]}>
-                {selectedTabId == 1 ? (
-                  <AmountInput
-                    // type={1}
-                    id="sipAmount"
-                    label={'Investment amount'}
-                    value={_formatToRupees(sipAmount)}
-                    placeHolder="Enter amount here"
-                    autoCapitalize="none"
-                    focusId={focusId}
-                    isMandatory={true}
-                    editable={true}
-                    inputRef={sipAmountRef}
-                    returnKeyType="done"
-                    secureTextEntry={false}
-                    maxLength={15}
-                    error={sipAmountError}
-                    onFocus={() => _onFocusAnimation('sipAmount')}
-                    onBlur={() => _onBlurAnimation()}
-                    minSip={`Min SIP ₹${minSip}`}
-                    onSubmitEditing={() => sipAmountRef.current?.focus()}
-                    onChangeText={(val: string) => {
-                      setSIPAmount(Number(val));
-                    }}
-                    autoCompleteType="off"
-                  />
-                ) : (
-                  <AmountInput
-                    // type={1}
-                    id="lumpsumAmount"
-                    label={'Investment amount'}
-                    value={_formatToRupees(lumpsumAmount)}
-                    placeHolder="Enter amount here"
-                    autoCapitalize="none"
-                    focusId={focusId}
-                    isMandatory={true}
-                    editable={true}
-                    inputRef={lumpsumAmountRef}
-                    returnKeyType="done"
-                    secureTextEntry={false}
-                    maxLength={15}
-                    error={lumpsumError}
-                    minSip={`Min lumpsum ₹${minLumpsum}`}
-                    onFocus={() => _onFocusAnimation('phone')}
-                    onBlur={() => _onBlurAnimation()}
-                    onSubmitEditing={() => lumpsumAmountRef.current?.focus()}
-                    onChangeText={(val: string) => {
-                      setLumpsumAmount(Number(val));
-                    }}
-                    autoCompleteType="off"
-                  />
-                )}
-              </View>
-              <FlatList
-                data={selectedTabId == 1 ? CHIP_DATA : LUMPSUM_CHIP_DATA}
-                bounces={false}
-                horizontal={true}
-                showsHorizontalScrollIndicator={false}
-                overScrollMode={'never'}
-                keyboardShouldPersistTaps="always"
-                // showsVerticalScrollIndicator={false}
-                style={[Styles.flexGrowOne]}
-                keyExtractor={(item, i) => `key-${i}`}
-                renderItem={({ item }) => {
-                  return (
-                    <View style={[Styles.marginRight4, Styles.marginTop8]}>
-                      <AmountChip data={item} onPress={() => _handleChipData(item.name)} />
+                >
+                  <ImageBackground
+                    source={Images.finger_print_1}
+                    style={[Styles.Width328, Styles.padding12]}
+                  >
+                    <View style={[Styles.rowCenter]}>
+                      <View
+                        style={[
+                          Styles.HeightWidth44,
+                          Styles.center,
+                          Styles.marginRight8,
+                          Styles.backgroundColorWhite,
+                          Styles.borderRadius40,
+                          Styles.padding2,
+                        ]}
+                      >
+                        <Image
+                          source={{ uri: data?.image }}
+                          style={[Styles.HeightWidth40, Styles.resizeModeContain]}
+                        />
+                      </View>
+                      <Text
+                        style={[
+                          Styles.poppinsSemiBold,
+                          Styles.fontSize16,
+                          Styles.lineHeight18,
+                          Styles.colorWhite,
+                        ]}
+                      >
+                        {data?.name}
+                      </Text>
                     </View>
-                  );
-                }}
-              />
+                  </ImageBackground>
+                </LinearGradient>
+              ) : (
+                <View style={Styles.marginBottom8} />
+              )}
 
-              {selectedTabId == 1 && (
-                <View>
-                  {moduleType != 'mf' && (
-                    <View style={[Styles.marginTop16]}>
-                      <AmountInput
-                        // type={1}
-                        id="oneTimeAmount"
-                        label={'Have funds ready for a one-time investment?'}
-                        value={_formatToRupees(oneTimeAmount)}
-                        placeHolder="10,00,000"
-                        autoCapitalize="none"
-                        focusId={focusId}
-                        isMandatory={false}
-                        editable={true}
-                        inputRef={oneTimeAmountRef}
-                        returnKeyType="done"
-                        secureTextEntry={false}
-                        maxLength={15}
-                        error={''}
-                        onFocus={() => _onFocusAnimation('oneTimeAmount')}
-                        onBlur={() => _onBlurAnimation()}
-                        onSubmitEditing={() => oneTimeAmountRef.current?.focus()}
-                        onChangeText={(val: string) => {
-                          setOneTimeAmount(Number(val));
-                        }}
-                        autoCompleteType="off"
-                      />
-                    </View>
-                  )}
+              <View
+                style={[Styles.backgroundLavenderLite, Styles.borderRadius16, Styles.padding16]}
+              >
+                <View style={[Styles.marginBottom20]}>
+                  <Tabs type={4} data={TABS} selectedId={selectedTabId} onSelect={_handleTabs} />
 
                   <View
                     style={[
                       Styles.Height1,
-                      Styles.paddingHorizontal16,
+                      Styles.marginHorizontalMinus16,
                       Styles.backgroundColorWhite,
                       Styles.borderTopLeftRadius2,
                       Styles.borderTopRightRadius2,
-                      Styles.marginTop16,
+                      Styles.marginTopMinus3,
                     ]}
                   />
-
-                  <Accordion
-                    activeSections={activeSections}
-                    sections={ACCORDION}
-                    initialNumToRender={10}
-                    touchableProps={{ activeOpacity: 0.8 }}
-                    renderHeader={_renderHeader}
-                    renderContent={_renderContent}
-                  />
                 </View>
-              )}
-            </View>
-          </ScrollView>
-        </KeyboardAvoidingView>
 
-        <View
-          style={[
-            Styles.backgroundColorWhitishBlue,
-            Styles.marginHorizontal16,
-            Styles.borderRadius16,
-            Styles.marginTop24,
-            Styles.marginBottom16,
-          ]}
-        >
-          {selectedTabId == 1 && (
-            <View style={[Styles.paddingTop12, Styles.marginBottom8, Styles.paddingHorizontal16]}>
-              <View style={[Styles.row]}>
-                <View style={[Styles.flexOne]}>
-                  <SipDetail title="First instalment" value="Today" />
+                <View style={[Styles.marginBottom8]}>
+                  {selectedTabId == 1 ? (
+                    <AmountInput
+                      // type={1}
+                      id="sipAmount"
+                      label={'Investment amount'}
+                      value={_formatToRupees(sipAmount)}
+                      placeHolder="Enter amount here"
+                      autoCapitalize="none"
+                      focusId={focusId}
+                      isMandatory={true}
+                      editable={true}
+                      inputRef={sipAmountRef}
+                      returnKeyType="done"
+                      secureTextEntry={false}
+                      maxLength={15}
+                      error={sipAmountError}
+                      onFocus={() => _onFocusAnimation('sipAmount')}
+                      onBlur={() => _onBlurAnimation()}
+                      minSip={`Min SIP ₹${minSip}`}
+                      onSubmitEditing={() => sipAmountRef.current?.focus()}
+                      onChangeText={(val: string) => {
+                        setSIPAmount(Number(val));
+                      }}
+                      autoCompleteType="off"
+                    />
+                  ) : (
+                    <AmountInput
+                      // type={1}
+                      id="lumpsumAmount"
+                      label={'Investment amount'}
+                      value={_formatToRupees(lumpsumAmount)}
+                      placeHolder="Enter amount here"
+                      autoCapitalize="none"
+                      focusId={focusId}
+                      isMandatory={true}
+                      editable={true}
+                      inputRef={lumpsumAmountRef}
+                      returnKeyType="done"
+                      secureTextEntry={false}
+                      maxLength={15}
+                      error={lumpsumError}
+                      minSip={`Min lumpsum ₹${minLumpsum}`}
+                      onFocus={() => _onFocusAnimation('phone')}
+                      onBlur={() => _onBlurAnimation()}
+                      onSubmitEditing={() => lumpsumAmountRef.current?.focus()}
+                      onChangeText={(val: string) => {
+                        setLumpsumAmount(Number(val));
+                      }}
+                      autoCompleteType="off"
+                    />
+                  )}
                 </View>
-                <View style={[Styles.flexOne, Styles.row]}>
-                  <SipDetail title="SIP date" value={`${sipDay}${suffixes} of every month`} />
-                  <TouchableOpacity activeOpacity={0.7} onPress={() => _handleEdit()}>
-                    <Text
+                <FlatList
+                  data={selectedTabId == 1 ? CHIP_DATA : LUMPSUM_CHIP_DATA}
+                  bounces={false}
+                  horizontal={true}
+                  showsHorizontalScrollIndicator={false}
+                  overScrollMode={'never'}
+                  keyboardShouldPersistTaps="always"
+                  // showsVerticalScrollIndicator={false}
+                  style={[Styles.flexGrowOne]}
+                  keyExtractor={(item, i) => `key-${i}`}
+                  renderItem={({ item }) => {
+                    return (
+                      <View style={[Styles.marginRight4, Styles.marginTop8]}>
+                        <AmountChip data={item} onPress={() => _handleChipData(item.name)} />
+                      </View>
+                    );
+                  }}
+                />
+
+                {selectedTabId == 1 && (
+                  <View>
+                    {moduleType != 'mf' && (
+                      <View style={[Styles.marginTop16]}>
+                        <AmountInput
+                          // type={1}
+                          id="oneTimeAmount"
+                          label={'Have funds ready for a one-time investment?'}
+                          value={_formatToRupees(oneTimeAmount)}
+                          placeHolder="10,00,000"
+                          autoCapitalize="none"
+                          focusId={focusId}
+                          isMandatory={false}
+                          editable={true}
+                          inputRef={oneTimeAmountRef}
+                          returnKeyType="done"
+                          secureTextEntry={false}
+                          maxLength={15}
+                          error={''}
+                          onFocus={() => _onFocusAnimation('oneTimeAmount')}
+                          onBlur={() => _onBlurAnimation()}
+                          onSubmitEditing={() => oneTimeAmountRef.current?.focus()}
+                          onChangeText={(val: string) => {
+                            setOneTimeAmount(Number(val));
+                          }}
+                          autoCompleteType="off"
+                        />
+                      </View>
+                    )}
+
+                    <View
                       style={[
-                        Styles.fontSize12,
-                        Styles.lineHeight16,
-                        Styles.colorPrimary,
-                        Styles.poppinsMedium,
+                        Styles.Height1,
+                        Styles.paddingHorizontal16,
+                        Styles.backgroundColorWhite,
+                        Styles.borderTopLeftRadius2,
+                        Styles.borderTopRightRadius2,
+                        Styles.marginTop16,
                       ]}
-                    >
-                      Edit
-                    </Text>
-                  </TouchableOpacity>
+                    />
+
+                    <Accordion
+                      activeSections={activeSections}
+                      sections={ACCORDION}
+                      initialNumToRender={10}
+                      touchableProps={{ activeOpacity: 0.8 }}
+                      renderHeader={_renderHeader}
+                      renderContent={_renderContent}
+                    />
+                  </View>
+                )}
+              </View>
+            </ScrollView>
+          </KeyboardAvoidingView>
+
+          <View
+            style={[
+              Styles.backgroundColorWhitishBlue,
+              Styles.marginHorizontal16,
+              Styles.borderRadius16,
+              Styles.marginTop24,
+              Styles.marginBottom16,
+            ]}
+          >
+            {selectedTabId == 1 && (
+              <View style={[Styles.paddingTop12, Styles.marginBottom8, Styles.paddingHorizontal16]}>
+                <View style={[Styles.row]}>
+                  <View style={[Styles.flexOne]}>
+                    <SipDetail title="First instalment" value="Today" />
+                  </View>
+                  <View style={[Styles.flexOne, Styles.row]}>
+                    <SipDetail title="SIP date" value={`${sipDay}${suffixes} of every month`} />
+                    <TouchableOpacity activeOpacity={0.7} onPress={() => _handleEdit()}>
+                      <Text
+                        style={[
+                          Styles.fontSize12,
+                          Styles.lineHeight16,
+                          Styles.colorPrimary,
+                          Styles.poppinsMedium,
+                        ]}
+                      >
+                        Edit
+                      </Text>
+                    </TouchableOpacity>
+                  </View>
                 </View>
               </View>
-            </View>
-          )}
+            )}
 
-          <View style={[Styles.paddingHorizontal16, Styles.marginVertical12]}>
-            <PrimaryButton
-              label={'Continue'}
-              type={1}
-              isDisabled={apiLoading}
-              loading={apiLoading}
-              card={false}
-              onPress={_handleContinue}
-            />
+            <View style={[Styles.paddingHorizontal16, Styles.marginVertical12]}>
+              <PrimaryButton
+                label={'Continue'}
+                type={1}
+                isDisabled={apiLoading}
+                loading={apiLoading}
+                card={false}
+                onPress={_handleContinue}
+              />
+            </View>
           </View>
         </View>
-      </View>
+      )}
+
       {sipDateModal && (
         <SIPDateModal
           show={sipDateModal}

@@ -199,7 +199,9 @@ const RetakeRisk: React.FC = () => {
               </View>
             )}
 
-            <View style={{ position: 'absolute', top: CONSTANTS.Height / 3 }}>
+            <View
+              style={[{ position: 'absolute', top: CONSTANTS.Height / 3 }, Styles.marginRight24]}
+            >
               <AnimatedPyramidBarGraph targetValue={content?.score} />
             </View>
           </ScrollView>

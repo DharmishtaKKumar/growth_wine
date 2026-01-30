@@ -433,6 +433,7 @@ const OrderDetail: React.FC<OrderDetailRouteProps> = (props: OrderDetailRoutePro
                   <View key={`${item.fund_name}-${index}`} style={[Styles.marginBottom16]}>
                     <OrderDetailCard
                       data={item}
+                      orderType={orderDetail?.type}
                       showDetails={showDetails && fundId === index}
                       onPress={() => _handleViewDetails(index)}
                     />

@@ -609,7 +609,7 @@ const PortfolioDetail: React.FC<PortfolioDetailRouteProps> = (props: PortfolioDe
                     Styles.fontSize14,
                     Styles.lineHeight20,
                     Styles.colorBlack,
-                    Styles.marginBottom12,
+                    Styles.marginVertical12,
                   ]}
                 >
                   Fund holdings in

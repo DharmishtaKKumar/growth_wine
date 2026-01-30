@@ -10,7 +10,6 @@ import {
   Text,
   ScrollView,
   ImageBackground,
-  TouchableOpacity,
   Image,
   TextInput,
   TouchableWithoutFeedback,
@@ -22,7 +21,6 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 // manual import
 import { CONSTANTS, Styles } from '../../../Theme';
 import Images from '../../../Assets/Images';
-import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
 import { RouteProp, useNavigation } from '@react-navigation/native';
 import { PrimaryButton } from '../../Component/Button';
@@ -484,7 +482,7 @@ const Wedding: React.FC<WeddingRouteProps> = (props: WeddingRouteProps) => {
                       </View>
                     </View>
 
-                    <View
+                    {/* <View
                       style={[
                         Styles.Height1,
                         Styles.backgroundColorWhite,
@@ -515,7 +513,7 @@ const Wedding: React.FC<WeddingRouteProps> = (props: WeddingRouteProps) => {
                       >
                         Adjust my goal with inflation
                       </Text>
-                    </View>
+                    </View> */}
                   </View>
                 </View>
               </ScrollView>

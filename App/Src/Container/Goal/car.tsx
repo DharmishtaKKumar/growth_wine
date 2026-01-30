@@ -10,7 +10,6 @@ import {
   Text,
   ScrollView,
   ImageBackground,
-  TouchableOpacity,
   Image,
   TextInput,
   TouchableWithoutFeedback,
@@ -24,7 +23,6 @@ import { RouteProp, useNavigation } from '@react-navigation/native';
 // manual import
 import { CONSTANTS, Styles } from '../../../Theme';
 import Images from '../../../Assets/Images';
-import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
 import { PrimaryButton } from '../../Component/Button';
 import { Statusbar } from '../../Component/Statusbar';
@@ -478,7 +476,7 @@ const Car: React.FC<CarRouteProps> = (props: CarRouteProps) => {
                     </View>
                   </View>
 
-                  <View
+                  {/* <View
                     style={[
                       Styles.Height1,
                       Styles.backgroundColorWhite,
@@ -509,7 +507,7 @@ const Car: React.FC<CarRouteProps> = (props: CarRouteProps) => {
                     >
                       Adjust my goal with inflation
                     </Text>
-                  </View>
+                  </View> */}
                 </View>
               </View>
             </ScrollView>

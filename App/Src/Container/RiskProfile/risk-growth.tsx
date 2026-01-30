@@ -211,7 +211,9 @@ const RiskGrowth: React.FC<RiskGrowthProps> = (props: RiskGrowthProps) => {
               </View>
             )}
 
-            <View style={[{ position: 'absolute', top: CONSTANTS.Height / 3 }]}>
+            <View
+              style={[{ position: 'absolute', top: CONSTANTS.Height / 3 }, Styles.marginRight24]}
+            >
               <AnimatedPyramidBarGraph targetValue={content?.risk_score?.score} />
             </View>
           </ScrollView>

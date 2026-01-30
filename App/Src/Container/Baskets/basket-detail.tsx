@@ -149,7 +149,7 @@ const BasketDetail: React.FC<BasketDetailRouteProps> = (props: BasketDetailRoute
       const target_amount = sip * ((Math.pow(1 + i, n) - 1) / i) * (1 + i);
       setTargetAmount(target_amount.toFixed(0));
     } else {
-      const target_sip = _calculateLumpsumReturn(sip, tenure, return_rate);
+      const target_sip = _calculateLumpsumReturn(corpusAmount, tenure, return_rate);
       setTargetAmount(target_sip);
     }
   };

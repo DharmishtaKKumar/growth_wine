@@ -150,6 +150,9 @@ const AddPan: React.FC = () => {
       console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
       if (response.status_code == 200) {
         setShowOtpModal(true);
+      } else {
+        setShowOtpModal(false);
+        Toast.show({ type: 'failure', text1: response?.message });
       }
     } catch (err) {
       console.log('Something went wrong', err);

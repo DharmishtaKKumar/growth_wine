@@ -10,7 +10,6 @@ import {
   Text,
   ScrollView,
   ImageBackground,
-  TouchableOpacity,
   Image,
   TextInput,
   TouchableWithoutFeedback,
@@ -25,7 +24,6 @@ import Toast from 'react-native-toast-message';
 // manual import
 import { CONSTANTS, Styles } from '../../../Theme';
 import Images from '../../../Assets/Images';
-import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
 import { PrimaryButton } from '../../Component/Button';
 import { Statusbar } from '../../Component/Statusbar';
@@ -474,7 +472,7 @@ const CustomGoal: React.FC<CustomGoalRouteProps> = (props: CustomGoalRouteProps)
                       </View>
                     </View>
 
-                    <View
+                    {/* <View
                       style={[
                         Styles.Height1,
                         Styles.backgroundColorWhite,
@@ -505,7 +503,7 @@ const CustomGoal: React.FC<CustomGoalRouteProps> = (props: CustomGoalRouteProps)
                       >
                         Adjust my goal with inflation
                       </Text>
-                    </View>
+                    </View> */}
                   </View>
                 </View>
               </ScrollView>

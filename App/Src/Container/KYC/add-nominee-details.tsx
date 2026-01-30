@@ -113,22 +113,6 @@ const AddNomineeDetails: React.FC = () => {
   const [nomineeVisibility, setNomineeVisibility] = useState<number>(
     GENERAL_DATA?.general_data?.nominations_info_visibility[0]?.id,
   );
-  const [keyBoardOffsetHeight, setKeyboardOffsetHeight] = useState<number>(0);
-
-  useEffect(() => {
-    const keyboardWillShowListener = Keyboard.addListener('keyboardDidShow', (e) => {
-      setKeyboardOffsetHeight(e.endCoordinates.height);
-    });
-
-    const keyboardWillHideListener = Keyboard.addListener('keyboardDidHide', () => {
-      setKeyboardOffsetHeight(0);
-    });
-
-    return () => {
-      keyboardWillHideListener.remove();
-      keyboardWillShowListener.remove();
-    };
-  }, []);
 
   // back handler
   useEffect(() => {
@@ -604,8 +588,8 @@ const AddNomineeDetails: React.FC = () => {
       forceInsetss={CONSTANTS.forceInset}
     >
       <KeyboardAvoidingView
-        behavior={'padding'}
-        enabled={Platform.OS === 'ios' ? true : keyBoardOffsetHeight != 0}
+        behavior="padding"
+        keyboardVerticalOffset={Platform.OS === 'android' ? 0 : 64}
         style={[Styles.flexOne]}
       >
         <View style={[Styles.flexOne, Styles.justifyFlexEnd]}>

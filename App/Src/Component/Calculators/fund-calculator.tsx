@@ -82,6 +82,21 @@ const FundCalculator: React.FC<CalculatorProps> = (props: CalculatorProps) => {
   const [returns, setReturns] = useState<any>();
   const [isChartLoading, setIsChartLoading] = useState(true);
 
+  const CHART_HEIGHT = 180;
+
+  const maxChartValue = React.useMemo(() => {
+    if (!chartData?.length) return 1;
+    return Math.max(...chartData.map((item) => item.invest_amount + item.return_amount));
+  }, [chartData]);
+
+  const getInvestedHeight = (item: any) => {
+    return (item.invest_amount / maxChartValue) * CHART_HEIGHT;
+  };
+
+  const getReturnHeight = (item: any) => {
+    return (item.return_amount / maxChartValue) * CHART_HEIGHT;
+  };
+
   useEffect(() => {
     if (props?.calculationData) {
       const formattedReturns = props?.calculationData
@@ -379,7 +394,7 @@ const FundCalculator: React.FC<CalculatorProps> = (props: CalculatorProps) => {
               ) : (
                 <View style={[Styles.flexOne, Styles.marginBottom16]}>
                   <View
-                    style={[Styles.rowSpaceCenter, Styles.Height180, Styles.paddingHorizontal16]}
+                    style={[Styles.rowSpaceCenter, Styles.Height204, Styles.paddingHorizontal16]}
                   >
                     {chartData?.map((item, index) => {
                       return (
@@ -403,7 +418,7 @@ const FundCalculator: React.FC<CalculatorProps> = (props: CalculatorProps) => {
                             </View>
                             <View
                               style={[
-                                { height: `${(item?.return_amount / 100000) * 100}%` },
+                                { height: getReturnHeight(item) },
                                 Styles.borderTopRightRadius8,
                                 Styles.borderTopLeftRadius8,
                                 Styles.backgroundPrimaryColor,
@@ -433,7 +448,7 @@ const FundCalculator: React.FC<CalculatorProps> = (props: CalculatorProps) => {
                               style={[
                                 Styles.backgroundColorSmokeLavender,
                                 {
-                                  height: `${(item?.invest_amount / 100000) * 100}%`,
+                                  height: getInvestedHeight(item),
                                 },
                               ]}
                             />
@@ -478,7 +493,7 @@ const FundCalculator: React.FC<CalculatorProps> = (props: CalculatorProps) => {
                       Styles.left16,
                       Styles.right16,
                       {
-                        bottom: (chartData[0]?.invest_amount / 100000) * 180,
+                        bottom: getInvestedHeight(chartData[0]),
                         borderStyle: 'dashed',
                       },
                     ]}

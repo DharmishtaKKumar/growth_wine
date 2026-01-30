@@ -8,6 +8,7 @@ import { scaleWidth } from '../../../Helper/responsive';
 // define types
 type StatusModalProps = {
   visible: boolean;
+  type: string;
   onClose: () => void;
   onSuccess: () => void;
   onFailed: () => void;
@@ -63,7 +64,7 @@ const StatusModal: React.FC<StatusModalProps> = (props: StatusModalProps) => {
                 Styles.textAlignCenter,
               ]}
             >
-              Payment status
+              {props?.type == 'PAYMENT' ? 'Payment status' : 'Mandate status'}
             </Text>
           </View>
           <View style={[Styles.rowSpaceCenter, Styles.marginBottom16]}>
