@@ -57,12 +57,12 @@ const EMPTY_NOMINEE = [
       city_id: null,
       city: null,
       pincode: null,
-      country_id: null,
-      country: null,
+      country_id: 103,
+      country: 'India',
     },
     contact_detail: {
       email: null,
-      country_code: null,
+      country_code: '+91',
       phone_number: null,
     },
     guardian_name: null,
@@ -74,7 +74,7 @@ const EMPTY_NOMINEE = [
     guardian_id_proof_number: null,
     guardian_contact_detail: {
       email: null,
-      country_code: null,
+      country_code: '+91',
       phone_number: null,
     },
     guardian_address: {
@@ -84,8 +84,8 @@ const EMPTY_NOMINEE = [
       city_id: null,
       city: null,
       pincode: null,
-      country_id: null,
-      country: null,
+      country_id: 103,
+      country: 'India',
     },
     opt_in: true,
   },
@@ -113,6 +113,22 @@ const AddNomineeDetails: React.FC = () => {
   const [nomineeVisibility, setNomineeVisibility] = useState<number>(
     GENERAL_DATA?.general_data?.nominations_info_visibility[0]?.id,
   );
+  const [keyBoardOffsetHeight, setKeyboardOffsetHeight] = useState<number>(0);
+
+  useEffect(() => {
+    const keyboardWillShowListener = Keyboard.addListener('keyboardDidShow', (e) => {
+      setKeyboardOffsetHeight(e.endCoordinates.height);
+    });
+
+    const keyboardWillHideListener = Keyboard.addListener('keyboardDidHide', () => {
+      setKeyboardOffsetHeight(0);
+    });
+
+    return () => {
+      keyboardWillHideListener.remove();
+      keyboardWillShowListener.remove();
+    };
+  }, []);
 
   // back handler
   useEffect(() => {
@@ -589,7 +605,7 @@ const AddNomineeDetails: React.FC = () => {
     >
       <KeyboardAvoidingView
         behavior="padding"
-        keyboardVerticalOffset={Platform.OS === 'android' ? 0 : 64}
+        enabled={Platform.OS === 'ios' ? true : keyBoardOffsetHeight != 0}
         style={[Styles.flexOne]}
       >
         <View style={[Styles.flexOne, Styles.justifyFlexEnd]}>

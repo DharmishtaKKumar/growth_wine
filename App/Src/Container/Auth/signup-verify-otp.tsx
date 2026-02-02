@@ -152,6 +152,7 @@ const SignUpVerifyOtp: React.FC<SignUpRouteProps> = (props: SignUpRouteProps) =>
       country_code: countryCode,
       phone_number: phoneNumber,
       otp_type: otpType,
+      email: email,
       is_nri: props?.route?.params?.is_nri,
     };
     try {
@@ -179,6 +180,7 @@ const SignUpVerifyOtp: React.FC<SignUpRouteProps> = (props: SignUpRouteProps) =>
       phone_number: phoneNumber,
       otp: otp,
       otp_type: otpType,
+      email: email,
       is_nri: props?.route?.params?.is_nri,
     };
     try {

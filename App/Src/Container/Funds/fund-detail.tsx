@@ -459,7 +459,7 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
                   {data?.risk}
                 </Text>
               </View>
-              <View style={[Styles.alignItemsFlexEnd]}>
+              {/* <View style={[Styles.alignItemsFlexEnd]}>
                 <Text
                   style={[
                     Styles.poppinsRegular,
@@ -481,7 +481,7 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
                 >
                   {data?.stamp_duty}
                 </Text>
-              </View>
+              </View> */}
             </View>
             <View style={[Styles.rowSpaceCenter, Styles.marginBottom16]}>
               <View style={[Styles.alignItemsFlexStart]}>

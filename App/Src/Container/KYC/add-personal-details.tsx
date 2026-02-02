@@ -227,7 +227,7 @@ const AddPersonalDetails: React.FC = () => {
       setSelectedIncomeSourceId(SIGNUP_PROGRESS_DATA?.kyc_data?.income_source_id);
       setSelectedIncomeSource(SIGNUP_PROGRESS_DATA?.kyc_data?.income_source);
       setAnnualIncomeId(SIGNUP_PROGRESS_DATA?.kyc_data?.annual_income_id);
-      // setSelectedAnnualIncome(SIGNUP_PROGRESS_DATA.kyc_data.annual_income);
+      setAnnualIncome(SIGNUP_PROGRESS_DATA.kyc_data.annual_income);
       // if (SIGNUP_PROGRESS_DATA.kyc_data.is_nri == true) {
       //   setAddressProofId(SIGNUP_PROGRESS_DATA.kyc_data.nri_address_proof_id);
       //   setAddressProofImage(SIGNUP_PROGRESS_DATA.kyc_data.nri_address_proof_url);

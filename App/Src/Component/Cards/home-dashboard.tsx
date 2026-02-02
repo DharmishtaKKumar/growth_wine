@@ -176,7 +176,7 @@ const HomeDashboardCard: React.FC<HomeDashboardProp> = (props: HomeDashboardProp
             {_formatAmount(props.returnAmount ?? 0)}
           </Text>
         </View>
-        <View style={[Styles.alignItemsCenter]}>
+        <View style={[Styles.alignItemsFlexEnd, Styles.Width65]}>
           <TouchableOpacity activeOpacity={0.8} style={[Styles.row]} onPress={_handleXirr}>
             <Text
               style={[
@@ -189,12 +189,7 @@ const HomeDashboardCard: React.FC<HomeDashboardProp> = (props: HomeDashboardProp
             >
               {props.xirrStatus == true ? 'XIRR ' : 'Absolute '}(%)
             </Text>
-            <Icon
-              name={'up-down-arrow'}
-              size={scaleWidth(12)}
-              color={COLORS.PRIMARY}
-              style={[Styles.marginRight4]}
-            />
+            <Icon name={'up-down-arrow'} size={scaleWidth(12)} color={COLORS.PRIMARY} />
           </TouchableOpacity>
           <View style={[Styles.rowCenter]}>
             <Icon
