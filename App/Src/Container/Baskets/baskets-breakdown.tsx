@@ -175,7 +175,12 @@ const BasketsBreakdown: React.FC<BasketBreakdownRouteProp> = (props: BasketBreak
     try {
       const response = await Service(get, api, params, token);
       if (response.status_code == 200) {
-        setPaymentMethods(response?.data);
+        if (sipAmount == null) {
+          const payment_methods = response?.data.filter((item) => item.slug !== 'BANK_MANDATE');
+          setPaymentMethods(payment_methods);
+        } else {
+          setPaymentMethods(response?.data);
+        }
       }
     } catch (err) {
       console.log('Something went wrong', err);

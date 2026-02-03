@@ -201,6 +201,7 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
   const [selectedBasket, setSelectedBasket] = useState<any>(props.route.params?.selected_basket);
   const [showOtpModal, setShowOtpModal] = useState<boolean>(false);
   const [paymentMethods, setPaymentMethods] = useState<any>([]);
+  const [allPaymentMethods, setAllPaymentMethods] = useState<any>([]);
   const [invalidOtp, setInvalidOtp] = useState<boolean>(false);
   const [accountStatusModal, setAccountStatusModal] = useState<boolean>(false);
   const [accountStatus, setAccountStatus] = useState<number>(1);
@@ -331,6 +332,12 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
 
   // Function - handle tab
   function _handleTabs(id: number) {
+    if (id == 2) {
+      const lumpsum_payment = allPaymentMethods.filter((item) => item.slug !== 'BANK_MANDATE');
+      setPaymentMethods(lumpsum_payment);
+    } else {
+      setPaymentMethods(allPaymentMethods);
+    }
     setSelectedTabId(id);
   }
 
@@ -459,6 +466,7 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
       const response = await Service(get, api, params, token);
       console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
       if (response.status_code == 200) {
+        setAllPaymentMethods(response?.data);
         setPaymentMethods(response?.data);
       } else {
         setPaymentMethods([]);
