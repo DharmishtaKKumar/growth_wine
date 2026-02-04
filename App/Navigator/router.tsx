@@ -308,7 +308,10 @@ function Tabs() {
         tabBarHideOnKeyboard: true,
         tabBarStyle: {
           backgroundColor: '#0F0F0F',
-          height: scaleWidth(70) + insets.bottom,
+          height:
+            Platform.OS == 'android'
+              ? scaleWidth(70) + insets.bottom
+              : scaleWidth(80) + insets.bottom,
           paddingBottom: insets.bottom,
         },
       }}

@@ -420,7 +420,7 @@ const PortfolioDetail: React.FC<PortfolioDetailRouteProps> = (props: PortfolioDe
               locations={[0, 1]}
               colors={['#0F0F0F', '#29164F']}
               style={[
-                Styles.Width328,
+                Styles.Width329,
                 Styles.borderRadius16,
                 Styles.alignSelfCenter,
                 Styles.marginTop16,
@@ -428,7 +428,7 @@ const PortfolioDetail: React.FC<PortfolioDetailRouteProps> = (props: PortfolioDe
             >
               <ImageBackground
                 source={Images.finger_print_banner}
-                style={[Styles.Width328, Styles.padding16]}
+                style={[Styles.Width329, Styles.padding16]}
               >
                 <View style={[Styles.rowCenter, Styles.marginBottom20]}>
                   <View style={[Styles.marginRight8]}>

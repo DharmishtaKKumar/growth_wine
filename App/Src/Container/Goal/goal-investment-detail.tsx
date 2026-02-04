@@ -104,6 +104,7 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
       corpus_amount - lumpsum_amount > 0
         ? _calculateGoalSip(corpus_amount - lumpsum_amount, target_year, return_rate)
         : 0;
+    console.log('corpus1:::', corpus, 'year 1::::', target_year, 'returns1:::', return_rate);
     console.log('SIP :::: ', sip_);
 
     // setting values
@@ -170,9 +171,10 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
     setReturnrate(returns);
 
     // calculate SIP values based on basket
-    const target_year = props.route.params?.goal_data?.target_year;
-    const return_rate = props.route.params?.goal_data?.baskets[index]?.basket_returns;
+    const target_year = tenure;
+    const return_rate = returns;
     const sip_ = corpus > 0 ? _calculateGoalSip(corpus, target_year, return_rate) : 0;
+    console.log('corpus2:::', corpus, 'year 2::::', target_year, 'returns2:::', return_rate);
     const calculate_lumpsum = _calculateLumpsumReturn(lumpsum, target_year, return_rate);
     console.log('SIP :::: ', sip_);
     setReturnrate(return_rate);
