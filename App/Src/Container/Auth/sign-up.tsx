@@ -270,7 +270,9 @@ const SignUp: React.FC<SignUpRouteProps> = (props: SignUpRouteProps) => {
       console.log(api, '==>', JSON.stringify(response), 'params ::', JSON.stringify(data));
       if (response?.status_code === 200) {
         const refresh_token = response?.data?.refresh_token;
-        if (response?.data?.is_auth_configured == false) {
+        if (response?.data?.is_mobile_verified == false) {
+          navigation.navigate('verify-phone', { refresh_token: refresh_token });
+        } else if (response?.data?.is_auth_configured == false) {
           navigation.replace('create-pin', { refresh_token: refresh_token });
         } else if (response?.data?.is_auth_configured) {
           await EncryptedStorage.setItem('@REFRESH_TOKEN', refresh_token);
@@ -412,7 +414,6 @@ const SignUp: React.FC<SignUpRouteProps> = (props: SignUpRouteProps) => {
               onPress={_handleGoogleLogin}
             />
           </View>
-
           <View style={[Styles.rowCenter, Styles.justifyCenter, Styles.paddingVertical12]}>
             <Text
               style={[

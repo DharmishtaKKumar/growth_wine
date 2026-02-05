@@ -66,6 +66,7 @@ const SignUpVerifyOtp: React.FC<SignUpRouteProps> = (props: SignUpRouteProps) =>
   const [second, setSecond] = useState<number>(60);
   const [apiLoading, setApiLoading] = useState<boolean>(false);
   const [isNri] = useState<boolean>(props?.route?.params?.is_nri);
+  const [refreshToken] = useState<string>(props?.route?.params?.refresh_token);
 
   // Set email otp timer
   useEffect(() => {
@@ -122,8 +123,13 @@ const SignUpVerifyOtp: React.FC<SignUpRouteProps> = (props: SignUpRouteProps) =>
     Keyboard.dismiss();
     const valid = _validate();
     if (valid == true) {
-      setApiLoading(true);
-      _verifyOtp();
+      if (refreshToken) {
+        setApiLoading(true);
+        _verifyPhoneOtp();
+      } else {
+        setApiLoading(true);
+        _verifyOtp();
+      }
       // navigation.replace('create-pin');
     }
   };
@@ -194,6 +200,32 @@ const SignUpVerifyOtp: React.FC<SignUpRouteProps> = (props: SignUpRouteProps) =>
           await EncryptedStorage.setItem('@REFRESH_TOKEN', refresh_token);
           logIn();
         }
+      } else {
+        Toast.show({ type: 'failure', text1: response.message });
+        setOtp('');
+      }
+      setApiLoading(false);
+    } catch (err) {
+      console.log('Something went wrong while fetching data. ', err);
+      setApiLoading(false);
+    }
+  }
+
+  // API Function - verify phone otp
+  async function _verifyPhoneOtp() {
+    const get = false;
+    const api = 'auth/verify-add-mobile';
+    const token = null;
+    const params = {
+      country_code: countryCode,
+      phone_number: phoneNumber,
+      otp: otp,
+    };
+    try {
+      const response = await Service(get, api, params, token);
+      console.log(api, '===>', JSON.stringify(response), params);
+      if (response.status_code == 200) {
+        navigation.replace('create-pin', { refresh_token: refreshToken });
       } else {
         Toast.show({ type: 'failure', text1: response.message });
         setOtp('');

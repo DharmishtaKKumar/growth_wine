@@ -207,7 +207,7 @@ const LinkBankManual: React.FC = () => {
     };
     try {
       const response = await Service(get, api, params, token);
-      console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
+      console.log(api, ':::::==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
       if (response?.status_code == 200) {
         navigation.replace('kyc-summary');
       } else {

@@ -45,6 +45,7 @@ import {
   Unlock,
   ForgotPin,
   ResetPin,
+  VerifyPhone,
 } from '../Src/Container/Auth';
 import {
   RetakeRisk,
@@ -400,6 +401,14 @@ function SignUpStack() {
       <Stack.Screen
         name="signup-verify-otp"
         component={SignUpVerifyOtp}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="verify-phone"
+        component={VerifyPhone}
         options={{
           headerShown: false,
           ...TransitionPresets.SlideFromRightIOS,

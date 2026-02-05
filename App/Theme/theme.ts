@@ -1812,6 +1812,9 @@ export default StyleSheet.create({
   backgroundDarkPurple: {
     backgroundColor: COLOUR.DARK_PURPLE,
   },
+  backgroundLightPurple: {
+    backgroundColor: COLOUR.LIGHT_PURPLE1,
+  },
   backgroundColorSmokeLavender: {
     backgroundColor: COLOUR.SMOKE_LAVENDER,
   },
