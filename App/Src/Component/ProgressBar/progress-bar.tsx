@@ -9,7 +9,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { View, Animated, Text, Easing } from 'react-native';
 
 //manual imports
-import { Styles } from '../../../Theme';
+import { CONSTANTS, Styles } from '../../../Theme';
 import { scaleWidth } from '../../../Helper/responsive';
 const TOTAL_BARS = 80;
 const BAR_WIDTH = scaleWidth(4);
@@ -105,8 +105,9 @@ const AnimatedPyramidBarGraph: React.FC<AnimatedPyramidBarGraphProps> = ({ targe
   }, []);
 
   return (
-    <View style={[Styles.alignItemsCenter]}>
-      <View style={[Styles.alignItemsCenter]}>
+    <View style={[Styles.alignItemsCenter, { width: CONSTANTS.Width }]}>
+      {/* Centered target value - full width container so text stays centered on all devices */}
+      <View style={[Styles.center, { width: CONSTANTS.Width }]}>
         {isDone && (
           <Text
             style={[
@@ -114,8 +115,7 @@ const AnimatedPyramidBarGraph: React.FC<AnimatedPyramidBarGraphProps> = ({ targe
               Styles.poppinsBold,
               Styles.lineHeight56,
               Styles.colorWhite,
-              Styles.marginRight18,
-              { marginLeft: -20 },
+              Styles.textAlignCenter,
             ]}
           >
             {targetValue}
@@ -123,8 +123,15 @@ const AnimatedPyramidBarGraph: React.FC<AnimatedPyramidBarGraphProps> = ({ targe
         )}
       </View>
 
-      {/* Graph container */}
-      <View style={[Styles.row, Styles.justifyCenter, Styles.alignItemsFlexEnd]}>
+      {/* Graph container - centered bar row */}
+      <View
+        style={[
+          Styles.row,
+          Styles.justifyCenter,
+          { width: CONSTANTS.Width },
+          Styles.alignItemsFlexEnd,
+        ]}
+      >
         {barHeights.map((height, index) => (
           <View
             key={index}
