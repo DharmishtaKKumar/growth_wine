@@ -45,6 +45,7 @@ const AddNomineeCard: React.FC<NomineeCardProps> = (props: NomineeCardProps) => 
   const nomineeStateRef = useRef<TextInput>(null);
   const nomineeCityRef = useRef<TextInput>(null);
   const nomineePincodeRef = useRef<TextInput>(null);
+  const hasInitialized = useRef(false);
 
   const guardianNameRef = useRef<TextInput>(null);
   const guardianIdentityNumberRef = useRef<TextInput>(null);
@@ -173,92 +174,89 @@ const AddNomineeCard: React.FC<NomineeCardProps> = (props: NomineeCardProps) => 
   useEffect(() => {
     // console.log('updated data nominee ::=> ', props?.data);
     setStep(props?.step);
-    if (props?.data != undefined) {
-      const data = props?.data;
-      setNomineeName(data?.nominee_name ? data?.nominee_name : null);
-      setRelation(data?.relation ? data?.relation : null);
-      setRelationId(data?.relation_id ? data?.relation_id : null);
-      setDob(data?.nominee_dob ? data?.nominee_dob : null);
-      if (data.nominee_dob) {
-        const formattedDate = _formatDate(data.nominee_dob);
-        const nominee_age = _getAge(formattedDate);
-        setIsMinor(nominee_age < 18);
-      } else {
-        setIsMinor(false);
-      }
-      setAllocation(data?.allocation ? data?.allocation.toString() : null);
-      setNomineeIdentityNumber(data?.identity_proof_number ? data?.identity_proof_number : null);
-      setNomineeIdProof(data?.identity_proof_type_text ? data?.identity_proof_type_text : null);
-      setNomineeIdProofId(data?.identity_proof_type ? data?.identity_proof_type : null);
-      setCountryCode(
-        data?.contact_detail?.country_code ? data?.contact_detail?.country_code : '+91',
-      );
-      setNomineePhone(
-        data?.contact_detail?.phone_number ? data?.contact_detail?.phone_number : null,
-      );
-      setNomineeEmail(data?.contact_detail?.email ? data?.contact_detail?.email : null);
-      setNomineeAddressLineOne(
-        data?.nominee_address?.address_line_1 ? data?.nominee_address?.address_line_1 : null,
-      );
-      setNomineeCountry(data?.nominee_address?.country ? data?.nominee_address?.country : null);
-      setNomineeCountryId(
-        data?.nominee_address?.country_id ? data?.nominee_address?.country_id : null,
-      );
-      setNomineeState(data?.nominee_address?.state_name ? data?.nominee_address?.state_name : null);
-      setNomineeStateId(data?.nominee_address?.state_id ? data?.nominee_address?.state_id : null);
-      if (data?.nominee_address?.state_id != null) {
-        // _getCityList(data?.nominee_address.state_id);
-      }
-      setNomineeCity(data?.nominee_address?.city ? data?.nominee_address?.city : null);
-      setNomineeCityId(data?.nominee_address?.city_id ? data?.nominee_address?.city_id : null);
-      setNomineePincode(data?.nominee_address?.pincode ? data?.nominee_address?.pincode : null);
+    if (hasInitialized.current) return;
+    if (!props?.data) return;
 
-      setGuardianName(data?.guardian_name ? data?.guardian_name : null);
-      setGuardianRelationship(data?.guardian_relationship ? data?.guardian_relationship : null);
-      setGuardianRelationshipId(
-        data?.guardian_relationship_id ? data?.guardian_relationship_id : null,
-      );
-      setGuardianDob(data?.guardian_dob ? data?.guardian_dob : null);
-      setGuardianIdentityNumber(
-        data?.guardian_id_proof_number ? data?.guardian_id_proof_number : null,
-      );
-      setGuardianIdProof(
-        data?.guardian_id_proof_type_text ? data?.guardian_id_proof_type_text : null,
-      );
-      setGuardianIdProofId(data?.guardian_id_proof_type ? data?.guardian_id_proof_type : null);
-      setGuardianCountryCode(
-        data?.guardian_contact_detail?.country_code
-          ? data?.guardian_contact_detail?.country_code
-          : '+91',
-      );
-      setGuardianPhone(
-        data?.guardian_contact_detail?.phone_number
-          ? data?.guardian_contact_detail?.phone_number
-          : null,
-      );
-      setGuardianEmail(
-        data?.guardian_contact_detail?.email ? data?.guardian_contact_detail?.email : null,
-      );
-      setGuardianAddressLineOne(
-        data?.guardian_address?.address_line_1 ? data?.guardian_address?.address_line_1 : null,
-      );
-      setGuardianCountry(data?.guardian_address?.country ? data?.guardian_address?.country : null);
-      setGuardianCountryId(
-        data?.guardian_address?.country_id ? data?.guardian_address?.country_id : null,
-      );
-      setGuardianState(
-        data?.guardian_address?.state_name ? data?.guardian_address?.state_name : null,
-      );
-      setGuardianStateId(
-        data?.guardian_address?.state_id ? data?.guardian_address?.state_id : null,
-      );
-      if (data?.guardian_address?.state_id != null) {
-        _getCities(data?.guardian_address?.state_id);
-      }
-      setGuardianCity(data?.guardian_address?.city ? data?.guardian_address?.city : null);
-      setGuardianCityId(data?.guardian_address?.city_id ? data?.guardian_address?.city_id : null);
-      setGuardianPincode(data?.guardian_address?.pincode ? data?.guardian_address?.pincode : null);
+    hasInitialized.current = true;
+
+    const data = props.data;
+    setNomineeName(data?.nominee_name ? data?.nominee_name : null);
+    setRelation(data?.relation ? data?.relation : null);
+    setRelationId(data?.relation_id ? data?.relation_id : null);
+    setDob(data?.nominee_dob ? data?.nominee_dob : null);
+    if (data.nominee_dob) {
+      const formattedDate = _formatDate(data.nominee_dob);
+      const nominee_age = _getAge(formattedDate);
+      setIsMinor(nominee_age < 18);
+    } else {
+      setIsMinor(false);
     }
+    setAllocation(data?.allocation ? data?.allocation.toString() : null);
+    setNomineeIdentityNumber(data?.identity_proof_number ? data?.identity_proof_number : null);
+    setNomineeIdProof(data?.identity_proof_type_text ? data?.identity_proof_type_text : null);
+    setNomineeIdProofId(data?.identity_proof_type ? data?.identity_proof_type : null);
+    setCountryCode(data?.contact_detail?.country_code ? data?.contact_detail?.country_code : '+91');
+    setNomineePhone(data?.contact_detail?.phone_number ? data?.contact_detail?.phone_number : null);
+    setNomineeEmail(data?.contact_detail?.email ? data?.contact_detail?.email : null);
+    setNomineeAddressLineOne(
+      data?.nominee_address?.address_line_1 ? data?.nominee_address?.address_line_1 : null,
+    );
+    setNomineeCountry(data?.nominee_address?.country ? data?.nominee_address?.country : null);
+    setNomineeCountryId(
+      data?.nominee_address?.country_id ? data?.nominee_address?.country_id : null,
+    );
+    setNomineeState(data?.nominee_address?.state_name ? data?.nominee_address?.state_name : null);
+    setNomineeStateId(data?.nominee_address?.state_id ? data?.nominee_address?.state_id : null);
+    if (data?.nominee_address?.state_id != null) {
+      // _getCityList(data?.nominee_address.state_id);
+    }
+    setNomineeCity(data?.nominee_address?.city ? data?.nominee_address?.city : null);
+    setNomineeCityId(data?.nominee_address?.city_id ? data?.nominee_address?.city_id : null);
+    setNomineePincode(data?.nominee_address?.pincode ? data?.nominee_address?.pincode : null);
+
+    setGuardianName(data?.guardian_name ? data?.guardian_name : null);
+    setGuardianRelationship(data?.guardian_relationship ? data?.guardian_relationship : null);
+    setGuardianRelationshipId(
+      data?.guardian_relationship_id ? data?.guardian_relationship_id : null,
+    );
+    setGuardianDob(data?.guardian_dob ? data?.guardian_dob : null);
+    setGuardianIdentityNumber(
+      data?.guardian_id_proof_number ? data?.guardian_id_proof_number : null,
+    );
+    setGuardianIdProof(
+      data?.guardian_id_proof_type_text ? data?.guardian_id_proof_type_text : null,
+    );
+    setGuardianIdProofId(data?.guardian_id_proof_type ? data?.guardian_id_proof_type : null);
+    setGuardianCountryCode(
+      data?.guardian_contact_detail?.country_code
+        ? data?.guardian_contact_detail?.country_code
+        : '+91',
+    );
+    setGuardianPhone(
+      data?.guardian_contact_detail?.phone_number
+        ? data?.guardian_contact_detail?.phone_number
+        : null,
+    );
+    setGuardianEmail(
+      data?.guardian_contact_detail?.email ? data?.guardian_contact_detail?.email : null,
+    );
+    setGuardianAddressLineOne(
+      data?.guardian_address?.address_line_1 ? data?.guardian_address?.address_line_1 : null,
+    );
+    setGuardianCountry(data?.guardian_address?.country ? data?.guardian_address?.country : null);
+    setGuardianCountryId(
+      data?.guardian_address?.country_id ? data?.guardian_address?.country_id : null,
+    );
+    setGuardianState(
+      data?.guardian_address?.state_name ? data?.guardian_address?.state_name : null,
+    );
+    setGuardianStateId(data?.guardian_address?.state_id ? data?.guardian_address?.state_id : null);
+    if (data?.guardian_address?.state_id != null) {
+      _getCities(data?.guardian_address?.state_id);
+    }
+    setGuardianCity(data?.guardian_address?.city ? data?.guardian_address?.city : null);
+    setGuardianCityId(data?.guardian_address?.city_id ? data?.guardian_address?.city_id : null);
+    setGuardianPincode(data?.guardian_address?.pincode ? data?.guardian_address?.pincode : null);
   }, [props?.data, props?.step]);
 
   useEffect(() => {

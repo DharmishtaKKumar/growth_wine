@@ -161,6 +161,9 @@ const BasketInvest: React.FC<BasketRouteProps> = (props: BasketRouteProps) => {
   const [suffixes, setSuffixes] = useState<string>('');
   const [minSip] = useState<number>(props?.route?.params?.min_sip);
   const [minLumpsum] = useState<number>(props?.route?.params?.min_lumpsum);
+  const [sip] = useState<boolean>(props?.route?.params?.sip);
+  const [lumpsum] = useState<boolean>(props?.route?.params?.lumpsum);
+  const [disabled, setDisabled] = useState<boolean>(false);
 
   // investment state variables
   const [moduleType] = useState(props?.route?.params?.invest_type);
@@ -184,6 +187,9 @@ const BasketInvest: React.FC<BasketRouteProps> = (props: BasketRouteProps) => {
     setSipDay(day_only);
     _setSuffixesDate(day_only);
     _getPaymentMethods();
+    if (props?.route?.params?.sip == false && selectedTabId == 1) {
+      setDisabled(true);
+    }
   }, []);
 
   // set kyc account status
@@ -239,6 +245,7 @@ const BasketInvest: React.FC<BasketRouteProps> = (props: BasketRouteProps) => {
       setPaymentMethods(allPaymentMethods);
     }
     setSelectedTabId(id);
+    _handleDisable(id);
   }
 
   //Function to handle the chip data
@@ -399,6 +406,15 @@ const BasketInvest: React.FC<BasketRouteProps> = (props: BasketRouteProps) => {
   // Function - handle back
   const _handleBack = () => {
     navigation.goBack();
+  };
+
+  // Function - handle disable
+  const _handleDisable = (id: number) => {
+    if ((sip == false && id == 1) || (lumpsum == false && id == 2)) {
+      setDisabled(true);
+    } else {
+      setDisabled(false);
+    }
   };
 
   // API  Function - get payment methods
@@ -976,7 +992,7 @@ const BasketInvest: React.FC<BasketRouteProps> = (props: BasketRouteProps) => {
               <PrimaryButton
                 label={'Continue'}
                 type={1}
-                isDisabled={apiLoading}
+                isDisabled={apiLoading == true ? apiLoading : disabled}
                 loading={apiLoading}
                 card={false}
                 onPress={_handleContinue}

@@ -15,6 +15,7 @@ import {
   TouchableWithoutFeedback,
   Animated,
   Platform,
+  TouchableOpacity,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StackNavigationProp } from '@react-navigation/stack';
@@ -35,6 +36,7 @@ import { _calculateInflation, _getGoalDetail } from '../../../Helper';
 import { ScreenLoader } from '../../Component/Others';
 import { Service } from '../../../Service';
 import { KeyboardAvoidingView } from 'react-native';
+import Icon from '../../../Assets/icon';
 
 // define types
 type RootStackParamList = Record<string, undefined>;
@@ -472,7 +474,7 @@ const CustomGoal: React.FC<CustomGoalRouteProps> = (props: CustomGoalRouteProps)
                       </View>
                     </View>
 
-                    {/* <View
+                    <View
                       style={[
                         Styles.Height1,
                         Styles.backgroundColorWhite,
@@ -503,7 +505,7 @@ const CustomGoal: React.FC<CustomGoalRouteProps> = (props: CustomGoalRouteProps)
                       >
                         Adjust my goal with inflation
                       </Text>
-                    </View> */}
+                    </View>
                   </View>
                 </View>
               </ScrollView>

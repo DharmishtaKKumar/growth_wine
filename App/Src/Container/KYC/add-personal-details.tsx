@@ -754,7 +754,7 @@ const AddPersonalDetails: React.FC = () => {
               secureTextEntry={false}
               returnKeyType="done"
               keyboardType="default"
-              autoCapitalize="none"
+              autoCapitalize="words"
               autoFocus={false}
               onChangeText={(val) => setBirthPlace(val)}
               onBlur={() => _onBlurAnimation()}

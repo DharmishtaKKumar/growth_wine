@@ -147,6 +147,8 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
     console.log('DATA :: ', data);
     navigation.navigate('basket-invest', {
       min_sip: data?.min_investment?.min_invest_sip,
+      sip: data?.sip_available,
+      lumpsum: data?.lumpsum_available,
       min_lumpsum: data?.min_lumpsum,
       invest_type: 'mf',
       type: 1, // 1 => null; 2 => REINVEST
@@ -456,7 +458,7 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
                     Styles.marginTop8,
                   ]}
                 >
-                  {data?.risk}
+                  {data?.risk ? data?.risk : '-'}
                 </Text>
               </View>
               {/* <View style={[Styles.alignItemsFlexEnd]}>
@@ -1064,7 +1066,7 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
               <PrimaryButton
                 type={1}
                 loading={false}
-                isDisabled={false}
+                isDisabled={data?.sip_available == false || data?.lumpsum_available == false}
                 card={false}
                 label="Invest now"
                 onPress={_handleInvestMore}

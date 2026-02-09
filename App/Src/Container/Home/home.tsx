@@ -109,9 +109,11 @@ const Home: React.FC = () => {
   const [showKycModal, setShowKycModal] = useState<boolean>(false);
   const [showOtpModal, setShowOtpModal] = useState<boolean>(false);
   const [showSyncModal, setSyncModal] = useState<boolean>(false);
+  const [apiLoading, setApiLoading] = useState<boolean>(true);
 
   useEffect(() => {
     if (isFocused == true) {
+      setApiLoading(true);
       _getKYCStatus();
       _getGeneralData();
       _getOrderFilter();
@@ -291,8 +293,10 @@ const Home: React.FC = () => {
         const profile_data = await _getProfile(auth_token);
         console.log('profile data::', profile_data);
       }
+      setApiLoading(false);
     } catch (err) {
       console.log('Something went wrong while fetching data. ', err);
+      setApiLoading(false);
     }
   }
 
@@ -340,7 +344,8 @@ const Home: React.FC = () => {
           />
 
           {SIGNUP_PROGRESS_DATA?.kyc_data?.status != 'ACCOUNT_CREATED' &&
-            SIGNUP_PROGRESS_DATA?.kyc_data?.status != 'INVESTED' && (
+            SIGNUP_PROGRESS_DATA?.kyc_data?.status != 'INVESTED' &&
+            apiLoading != true && (
               <View style={[Styles.marginTop4]}>
                 <CarouselComponent height={scaleWidth(130)} data={nudgeCardData}>
                   <TouchableOpacity

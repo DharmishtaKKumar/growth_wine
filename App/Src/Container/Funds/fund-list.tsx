@@ -101,7 +101,7 @@ const FundList: React.FC = () => {
       if (selectedTabObj.name === 'All') {
         _getFundList(pageNum, {}); // pass pageNum first
       } else {
-        _getFundList(pageNum, { sub_category: selectedTabObj.name });
+        _getFundList(pageNum, { scheme_category: selectedTabObj.name });
       }
     }
   };
@@ -127,7 +127,7 @@ const FundList: React.FC = () => {
       1,
       {
         ...selectedFilters,
-        sub_category: selectedTab !== 1 ? TABS.find((t) => t.id === selectedTab)?.name : null,
+        scheme_category: selectedTab !== 1 ? TABS.find((t) => t.id === selectedTab)?.name : null,
       },
       schemeName,
       item.label, // selected returns
@@ -148,7 +148,8 @@ const FundList: React.FC = () => {
     _getFundList(
       1,
       {
-        sub_category: selectedTab !== 1 ? TABS.find((item) => item.id === selectedTab)?.name : null,
+        scheme_category:
+          selectedTab !== 1 ? TABS.find((item) => item.id === selectedTab)?.name : null,
       },
       value,
     );
@@ -164,7 +165,7 @@ const FundList: React.FC = () => {
       1,
       {
         ...filters,
-        sub_category: selectedTab !== 1 ? TABS.find((t) => t.id === selectedTab)?.name : null,
+        scheme_category: selectedTab !== 1 ? TABS.find((t) => t.id === selectedTab)?.name : null,
       },
       schemeName,
     );
@@ -212,9 +213,9 @@ const FundList: React.FC = () => {
 
     const defaultFilters = {
       sort_by: null,
-      amc: null,
+      amc_id: null,
       risk: null,
-      sub_category: null,
+      scheme_category: null,
       mf_collection: null,
       fund_option: null,
       rating: null,

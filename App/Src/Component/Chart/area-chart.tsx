@@ -29,9 +29,24 @@ const AreaChart: React.FC<AreaChartProps> = (props: AreaChartProps) => {
   const [selectedId, setSelectedId] = useState<number>(props?.selectedId);
   const [chartData, setChartData] = useState<any[]>([]);
   const [xLabel, setXLabel] = useState<any[]>([]);
-  // const [yLabel, setYLabel] = useState<string[]>([]);
-  // const [minY, setMinY] = useState<number>();
+  const [minY, setMinY] = useState<number>(0);
   const [maxY, setMaxY] = useState<number>();
+
+  // 10% buffer below min, 5% buffer above max
+  const range = Math.max(0, (maxY ?? 0) - minY);
+  const paddingBelow = minY !== 0 ? 0.1 * Math.abs(minY) : range > 0 ? 0.1 * range : 1;
+  const paddingAbove = (maxY ?? 0) !== 0 ? 0.05 * Math.abs(maxY) : range > 0 ? 0.05 * range : 1;
+  const chartMin = minY - paddingBelow;
+  const chartMax = (maxY ?? 0) + paddingAbove;
+  // const displayRange = Math.max(chartMax - chartMin, paddingBelow + paddingAbove);
+  const sections = 4;
+  const rawRange = chartMax - chartMin;
+  const step = Math.ceil(rawRange / sections);
+  const adjustedMax = chartMin + step * sections;
+
+  const displayRange = adjustedMax - chartMin;
+  const displayChartData =
+    chartData.length > 0 ? chartData.map((d) => ({ ...d, value: Number(d.value) - chartMin })) : [];
 
   const screenWidth = scaleWidth(318);
   const chartPadding = scaleWidth(32);
@@ -83,7 +98,7 @@ const AreaChart: React.FC<AreaChartProps> = (props: AreaChartProps) => {
     if (yValues.length > 0) {
       const min_value = Math.min(...yValues);
       const max_value = Math.max(...yValues);
-      // setMinY(min_value);
+      setMinY(min_value);
       setMaxY(max_value);
       console.log('max value::: => ', max_value, 'min value::: => ', min_value);
     }
@@ -114,7 +129,7 @@ const AreaChart: React.FC<AreaChartProps> = (props: AreaChartProps) => {
         <View style={[Styles.Height230]}>
           <>
             <LineChart
-              data={chartData}
+              data={displayChartData}
               areaChart
               color={COLORS.PRIMARY}
               startFillColor="#7940E733"
@@ -131,12 +146,12 @@ const AreaChart: React.FC<AreaChartProps> = (props: AreaChartProps) => {
               noOfSections={4}
               noOfVerticalLines={0}
               yAxisTextNumberOfLines={3}
-              maxValue={maxY}
+              maxValue={displayRange}
               yAxisLabelWidth={scaleWidth(38)}
               yAxisLabelPrefix="₹"
               formatYLabel={(label: string) => {
                 const num = Number(label);
-                return isNaN(num) ? label : num.toFixed(0);
+                return isNaN(num) ? label : (num + chartMin).toFixed(0);
               }}
               yAxisTextStyle={[
                 Styles.poppinsRegular,
@@ -159,6 +174,9 @@ const AreaChart: React.FC<AreaChartProps> = (props: AreaChartProps) => {
                 pointerColor: '#7C3AED',
                 showPointerStrip: true,
                 persistPointer: true,
+                autoAdjustPointerLabelPosition: true,
+                pointerLabelWidth: scaleWidth(150),
+                pointerLabelHeight: scaleWidth(120),
                 initialPointerIndex: chartData.length > 2 ? 2 : chartData.length - 1,
                 pointerComponent: () => {
                   const innerColor = COLORS.WHITE;
@@ -199,64 +217,44 @@ const AreaChart: React.FC<AreaChartProps> = (props: AreaChartProps) => {
                 },
                 pointerLabelComponent: (items: any) => {
                   const [item1] = items;
-                  const chart_height = scaleWidth(180);
-                  const min_value = 0;
-                  const max_value = maxY ?? 0;
-                  const range = max_value - min_value || 1;
-
-                  const value = item1.value ?? 0;
-
-                  const normalized = (value - min_value) / range;
-                  const topOffset = chart_height - normalized * chart_height;
-
-                  const index = item1.index ?? 0;
-                  const x_position = initialSpacing + spacing * index;
-                  const isRightHalf = x_position > chartWidth / 1.5;
-                  const isBottom = normalized < 0.15;
                   return (
-                    <View style={[Styles.positionAbsolute]}>
-                      <View
-                        style={[
-                          Styles.positionAbsolute,
-                          Styles.backgroundColorWhite,
-                          Styles.borderRadius6,
-                          Styles.paddingHorizontal4,
-                          Styles.marginLeft20,
-                          {
-                            top: isBottom ? topOffset - scaleWidth(28) : topOffset - scaleWidth(1),
-                            shadowColor: '#000',
-                            shadowOffset: { width: 0, height: 1 },
-                            shadowOpacity: 0.2,
-                            shadowRadius: 2,
-                            elevation: 3,
-                            marginLeft: isRightHalf ? scaleWidth(-38) : scaleWidth(20),
-                            left: isRightHalf ? scaleWidth(-30) : scaleWidth(1),
-                          },
-                        ]}
-                      >
-                        <View style={[Styles.alignItemsCenter]}>
-                          <Text
-                            style={[
-                              Styles.poppinsSemiBold,
-                              Styles.fontSize10,
-                              Styles.lineHeight14,
-                              Styles.colorBlack,
-                            ]}
-                          >
-                            NAV: <Text style={[Styles.interSemiBold]}>₹</Text>
-                            {item1?.value ?? '--'}
-                          </Text>
-                          <Text
-                            style={[
-                              Styles.poppinsRegular,
-                              Styles.fontSize10,
-                              Styles.lineHeight14,
-                              Styles.colorBlack,
-                            ]}
-                          >
-                            {props?.labels?.[item1?.index] ?? '--'}
-                          </Text>
-                        </View>
+                    <View
+                      style={[
+                        Styles.backgroundColorWhite,
+                        Styles.borderRadius6,
+                        Styles.paddingHorizontal4,
+                        {
+                          shadowColor: '#000',
+                          shadowOffset: { width: 0, height: 1 },
+                          shadowOpacity: 0.2,
+                          shadowRadius: 2,
+                          elevation: 3,
+                          width: scaleWidth(100),
+                        },
+                      ]}
+                    >
+                      <View style={[Styles.alignItemsCenter]}>
+                        <Text
+                          style={[
+                            Styles.poppinsSemiBold,
+                            Styles.fontSize10,
+                            Styles.lineHeight14,
+                            Styles.colorBlack,
+                          ]}
+                        >
+                          NAV: <Text style={[Styles.interSemiBold]}>₹</Text>
+                          {chartData[item1?.index]?.value ?? item1?.value ?? '--'}
+                        </Text>
+                        <Text
+                          style={[
+                            Styles.poppinsRegular,
+                            Styles.fontSize10,
+                            Styles.lineHeight14,
+                            Styles.colorBlack,
+                          ]}
+                        >
+                          {props?.labels?.[item1?.index] ?? '--'}
+                        </Text>
                       </View>
                     </View>
                   );

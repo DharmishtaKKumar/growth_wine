@@ -124,7 +124,7 @@ const VerifyPhone: React.FC<VerifyPhoneRouteProps> = (props: VerifyPhoneRoutePro
     };
     try {
       const response = await Service(get, api, params, token);
-      console.log(api, '==>', JSON.stringify(response), 'params ==>', params);
+      console.log(api, '==>', JSON.stringify(response), 'params ==>', params, token);
       if (response?.data == 200) {
         navigation.replace('signup-verify-otp', { refresh_token: refreshToken });
       } else {

@@ -14,6 +14,7 @@ import {
   TextInput,
   TouchableWithoutFeedback,
   Animated,
+  TouchableOpacity,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StackNavigationProp } from '@react-navigation/stack';
@@ -33,6 +34,7 @@ import { CalculateInvestmentModal } from '../../Component/Modal';
 import { _calculateInflation, _getGoalDetail } from '../../../Helper';
 import { ScreenLoader } from '../../Component/Others';
 import { Service } from '../../../Service';
+import Icon from '../../../Assets/icon';
 
 // define types
 type RootStackParamList = Record<string, undefined>;
@@ -476,7 +478,7 @@ const Car: React.FC<CarRouteProps> = (props: CarRouteProps) => {
                     </View>
                   </View>
 
-                  {/* <View
+                  <View
                     style={[
                       Styles.Height1,
                       Styles.backgroundColorWhite,
@@ -507,7 +509,7 @@ const Car: React.FC<CarRouteProps> = (props: CarRouteProps) => {
                     >
                       Adjust my goal with inflation
                     </Text>
-                  </View> */}
+                  </View>
                 </View>
               </View>
             </ScrollView>

@@ -16,6 +16,7 @@ import {
   Animated,
   KeyboardAvoidingView,
   Platform,
+  TouchableOpacity,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { RouteProp, useNavigation } from '@react-navigation/native';
@@ -35,6 +36,7 @@ import { CalculateInvestmentModal } from '../../Component/Modal';
 import { _calculateInflation, _getGoalDetail } from '../../../Helper';
 import { ScreenLoader } from '../../Component/Others';
 import { Service } from '../../../Service';
+import Icon from '../../../Assets/icon';
 
 // define types
 type RootStackParamList = Record<string, undefined>;
@@ -478,7 +480,7 @@ const Education: React.FC<ChildProps> = (props: ChildProps) => {
                       </View>
                     </View>
 
-                    {/* <View
+                    <View
                       style={[
                         Styles.Height1,
                         Styles.backgroundColorWhite,
@@ -509,7 +511,7 @@ const Education: React.FC<ChildProps> = (props: ChildProps) => {
                       >
                         Adjust my goal with inflation
                       </Text>
-                    </View> */}
+                    </View>
                   </View>
                 </View>
               </ScrollView>

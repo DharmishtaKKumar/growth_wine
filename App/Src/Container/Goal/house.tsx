@@ -15,6 +15,7 @@ import {
   TouchableWithoutFeedback,
   Animated,
   KeyboardAvoidingView,
+  TouchableOpacity,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Toast from 'react-native-toast-message';
@@ -35,6 +36,7 @@ import { _calculateInflation, _getGoalDetail } from '../../../Helper';
 import { ScreenLoader } from '../../Component/Others';
 import { Service } from '../../../Service';
 import { Platform } from 'react-native';
+import Icon from '../../../Assets/icon';
 
 // define types
 type RootStackParamList = Record<string, undefined>;
@@ -483,7 +485,7 @@ const House: React.FC<HouseGoalProps> = (props: HouseGoalProps) => {
                       </View>
                     </View>
 
-                    {/* <View
+                    <View
                       style={[
                         Styles.Height1,
                         Styles.backgroundColorWhite,
@@ -514,7 +516,7 @@ const House: React.FC<HouseGoalProps> = (props: HouseGoalProps) => {
                       >
                         Adjust my goal with inflation
                       </Text>
-                    </View> */}
+                    </View>
                   </View>
                 </View>
               </ScrollView>

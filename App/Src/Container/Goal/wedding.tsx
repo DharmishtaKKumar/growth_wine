@@ -15,6 +15,7 @@ import {
   TouchableWithoutFeedback,
   KeyboardAvoidingView,
   Platform,
+  TouchableOpacity,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -35,6 +36,7 @@ import { _calculateInflation, _getGoalDetail } from '../../../Helper';
 import { ScreenLoader } from '../../Component/Others';
 import Toast from 'react-native-toast-message';
 import { Service } from '../../../Service';
+import Icon from '../../../Assets/icon';
 
 // define types
 type RootStackParamList = Record<string, undefined>;
@@ -482,7 +484,7 @@ const Wedding: React.FC<WeddingRouteProps> = (props: WeddingRouteProps) => {
                       </View>
                     </View>
 
-                    {/* <View
+                    <View
                       style={[
                         Styles.Height1,
                         Styles.backgroundColorWhite,
@@ -513,7 +515,7 @@ const Wedding: React.FC<WeddingRouteProps> = (props: WeddingRouteProps) => {
                       >
                         Adjust my goal with inflation
                       </Text>
-                    </View> */}
+                    </View>
                   </View>
                 </View>
               </ScrollView>
