@@ -67,6 +67,7 @@ const SignUpVerifyOtp: React.FC<SignUpRouteProps> = (props: SignUpRouteProps) =>
   const [apiLoading, setApiLoading] = useState<boolean>(false);
   const [isNri] = useState<boolean>(props?.route?.params?.is_nri);
   const [refreshToken] = useState<string>(props?.route?.params?.refresh_token);
+  const [accessToken] = useState<string>(props?.route?.params?.access_token);
 
   // Set email otp timer
   useEffect(() => {
@@ -215,7 +216,7 @@ const SignUpVerifyOtp: React.FC<SignUpRouteProps> = (props: SignUpRouteProps) =>
   async function _verifyPhoneOtp() {
     const get = false;
     const api = 'auth/verify-add-mobile';
-    const token = null;
+    const token = accessToken;
     const params = {
       country_code: countryCode,
       phone_number: phoneNumber,

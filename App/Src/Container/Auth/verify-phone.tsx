@@ -21,7 +21,12 @@ import { CustomNavBar } from '../../Component/Header';
 import { PhoneInput } from '../../Component/FormElements';
 
 type RootStackParamList = {
-  'signup-verify-otp': { refresh_token: string; country_code: string; phone: string };
+  'signup-verify-otp': {
+    refresh_token: string;
+    access_token: string;
+    country_code: string;
+    phone: string;
+  };
 };
 
 type NavigationType = StackNavigationProp<RootStackParamList>;
@@ -43,6 +48,7 @@ const VerifyPhone: React.FC<VerifyPhoneRouteProps> = (props: VerifyPhoneRoutePro
   const [apiLoading, setApiLoading] = useState<boolean>(false);
   const [focusId, setFocusId] = useState<string>('');
   const [refreshToken] = useState<string>(props?.route?.params?.refresh_token);
+  const [accessToken] = useState<string>(props?.route?.params?.access_token);
 
   useEffect(() => {
     const unsubscribe = navigation.addListener('focus', () => {
@@ -117,7 +123,7 @@ const VerifyPhone: React.FC<VerifyPhoneRouteProps> = (props: VerifyPhoneRoutePro
   async function _verifyPhone() {
     const get = false;
     const api = 'auth/send-add-mobile-otp';
-    const token = refreshToken;
+    const token = accessToken;
     const params = {
       country_code: countryCode,
       phone_number: phoneNumber,
@@ -125,8 +131,13 @@ const VerifyPhone: React.FC<VerifyPhoneRouteProps> = (props: VerifyPhoneRoutePro
     try {
       const response = await Service(get, api, params, token);
       console.log(api, '==>', JSON.stringify(response), 'params ==>', params, token);
-      if (response?.data == 200) {
-        navigation.replace('signup-verify-otp', { refresh_token: refreshToken });
+      if (response?.status_code == 200) {
+        navigation.replace('signup-verify-otp', {
+          refresh_token: refreshToken,
+          access_token: accessToken,
+          phone: phoneNumber,
+          country_code: countryCode,
+        });
       } else {
         Toast.show({ type: 'failure', text1: response?.message });
       }

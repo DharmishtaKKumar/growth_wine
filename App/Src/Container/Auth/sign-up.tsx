@@ -270,8 +270,12 @@ const SignUp: React.FC<SignUpRouteProps> = (props: SignUpRouteProps) => {
       console.log(api, '==>', JSON.stringify(response), 'params ::', JSON.stringify(data));
       if (response?.status_code === 200) {
         const refresh_token = response?.data?.refresh_token;
+        const access_token = response?.data?.access_token;
         if (response?.data?.is_mobile_verified == false) {
-          navigation.navigate('verify-phone', { refresh_token: refresh_token });
+          navigation.navigate('verify-phone', {
+            refresh_token: refresh_token,
+            access_token: access_token,
+          });
         } else if (response?.data?.is_auth_configured == false) {
           navigation.replace('create-pin', { refresh_token: refresh_token });
         } else if (response?.data?.is_auth_configured) {

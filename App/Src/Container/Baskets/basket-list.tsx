@@ -109,7 +109,7 @@ const BasketList: React.FC = () => {
   }
 
   return (
-    <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorDark]} edges={['top']}>
+    <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]} edges={['top']}>
       <Statusbar type={1} />
       <View style={[Styles.backgroundColorWhite, Styles.flexOne]}>
         <View style={[Styles.flexGrowOne, Styles.padding16]}>
