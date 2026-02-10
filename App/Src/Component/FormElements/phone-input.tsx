@@ -145,7 +145,10 @@ const PhoneInput: React.FC<PhoneInputProps> = (props: PhoneInputProps) => {
               maxLength={props.maxLength}
               autoCapitalize={props.autoCapitalize}
               autoFocus={props.autoFocus}
-              onChangeText={props.onChangeText}
+              onChangeText={(text: string) => {
+                const formatted_text = text.replace(/\s/g, '');
+                props.onChangeText?.(formatted_text);
+              }}
               onSubmitEditing={props.onSubmitEditing}
               placeholderTextColor={COLORS.LIGHT_GREY}
               selectionColor={COLORS.LIGHT_GREY}
