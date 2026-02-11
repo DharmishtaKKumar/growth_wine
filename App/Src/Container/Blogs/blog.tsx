@@ -292,7 +292,7 @@ const Blogs: React.FC = () => {
         style={[
           Styles.flexGrowOne,
           Styles.backgroundColorWhite,
-          Styles.paddingTop24,
+          // Styles.paddingTop24,
           Styles.paddingHorizontal16,
         ]}
       >
@@ -315,6 +315,7 @@ const Blogs: React.FC = () => {
                     Styles.lineHeight20,
                     Styles.poppinsSemiBold,
                     Styles.colorBlack,
+                    Styles.paddingTop24,
                   ]}
                 >
                   Growthvine Stories

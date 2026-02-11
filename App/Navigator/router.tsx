@@ -7,7 +7,7 @@
 
 import React, { JSX, useEffect } from 'react';
 import { LogBox, NativeModules, Platform, Text } from 'react-native';
-import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import Orientation from 'react-native-orientation-locker';
 import Toast, { BaseToast, ToastProps } from 'react-native-toast-message';
 import { GoogleSignin } from '@react-native-google-signin/google-signin';
@@ -309,10 +309,7 @@ function Tabs() {
         tabBarHideOnKeyboard: true,
         tabBarStyle: {
           backgroundColor: '#0F0F0F',
-          height:
-            Platform.OS == 'android'
-              ? scaleWidth(70) + insets.bottom
-              : scaleWidth(80) + insets.bottom,
+          height: Platform.OS == 'android' ? scaleWidth(70) + insets.bottom : scaleWidth(70),
           paddingBottom: insets.bottom,
         },
       }}
@@ -1162,18 +1159,24 @@ const App: React.FC = () => {
     <ReduxProvider store={Store}>
       <SafeAreaProvider>
         <AuthContext.Provider value={authContext}>
-          <NavigationContainer key={state.userToken + '-' + state.unlock}>
-            {state.isLoading == false &&
-              (state.appInstallationStatus == null ? (
-                <Introductions />
-              ) : state.userToken == null ? (
-                <SignUpStack />
-              ) : state.unlock == false ? (
-                <LoginStack />
-              ) : (
-                <SignIn />
-              ))}
-          </NavigationContainer>
+          <SafeAreaView
+            style={{ backgroundColor: 'white', flexGrow: 1 }}
+            edges={Platform.OS === 'android' ? ['bottom'] : []}
+          >
+            <NavigationContainer key={state.userToken + '-' + state.unlock}>
+              {state.isLoading == false &&
+                (state.appInstallationStatus == null ? (
+                  <Introductions />
+                ) : state.userToken == null ? (
+                  <SignUpStack />
+                ) : state.unlock == false ? (
+                  <LoginStack />
+                ) : (
+                  <SignIn />
+                ))}
+            </NavigationContainer>
+          </SafeAreaView>
+
           <Toast
             position="bottom"
             bottomOffset={20}

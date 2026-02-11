@@ -211,7 +211,7 @@ const AddNewBank: React.FC = () => {
       ifsc: ifscCode,
       bank_proof_type: bankProofId,
       bank_proof_url: bankProofUrl,
-      primary: setAsPrimary,
+      set_as_primary: setAsPrimary,
     };
     try {
       const response = await Service(get, api, params, token);
@@ -293,7 +293,7 @@ const AddNewBank: React.FC = () => {
                 keyboardType="default"
                 secureTextEntry={false}
                 returnKeyType="done"
-                autoCapitalize="none"
+                autoCapitalize="words"
                 autoFocus={false}
                 onChangeText={(val) => setName(val)}
                 onBlur={() => _onBlurAnimation()}

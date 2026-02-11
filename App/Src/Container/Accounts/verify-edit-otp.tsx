@@ -129,7 +129,7 @@ const VerifyEditOtp: React.FC<VerifyEditOtpRouteProps> = (props: VerifyEditOtpRo
   // Function - handle go back
   const _handleGoBack = () => {
     setShowSuccessModal(false);
-    navigation.navigate('tabs');
+    navigation.popToTop();
   };
 
   return (
