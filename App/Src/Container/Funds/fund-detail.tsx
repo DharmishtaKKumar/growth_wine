@@ -805,7 +805,7 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
                           Styles.marginTop2,
                         ]}
                       >
-                        {data?.returns_percentage}%
+                        {data?.returns_percentage.toFixed(2)}%
                       </Text>
                     </View>
 

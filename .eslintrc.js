@@ -67,6 +67,7 @@ module.exports = {
           'bg1',
           'Biometry',
           'passcode',
+          'bakset',
           'bg2',
           'bg3',
           'bg4',
