@@ -174,9 +174,9 @@ const AreaChart: React.FC<AreaChartProps> = (props: AreaChartProps) => {
                 pointerColor: '#7C3AED',
                 showPointerStrip: true,
                 persistPointer: true,
-                autoAdjustPointerLabelPosition: true,
-                pointerLabelWidth: scaleWidth(150),
-                pointerLabelHeight: scaleWidth(120),
+                // autoAdjustPointerLabelPosition: true,
+                // pointerLabelWidth: scaleWidth(150),
+                // pointerLabelHeight: scaleWidth(120),
                 initialPointerIndex: chartData.length > 2 ? 2 : chartData.length - 1,
                 pointerComponent: () => {
                   const innerColor = COLORS.WHITE;
@@ -217,44 +217,61 @@ const AreaChart: React.FC<AreaChartProps> = (props: AreaChartProps) => {
                 },
                 pointerLabelComponent: (items: any) => {
                   const [item1] = items;
+                  const chart_height = scaleWidth(180);
+                  const value = item1.value ?? 0;
+                  const range = displayRange || 1;
+                  const normalized = value / range;
+                  const topOffset = chart_height - normalized * chart_height;
+
+                  const index = item1.index ?? 0;
+                  const x_position = initialSpacing + spacing * index;
+                  const isRightHalf = x_position > chartWidth / 1.5;
+                  const isBottom = normalized < 0.15;
+                  console.log('bottom:::', isBottom);
                   return (
-                    <View
-                      style={[
-                        Styles.backgroundColorWhite,
-                        Styles.borderRadius6,
-                        Styles.paddingHorizontal4,
-                        {
-                          shadowColor: '#000',
-                          shadowOffset: { width: 0, height: 1 },
-                          shadowOpacity: 0.2,
-                          shadowRadius: 2,
-                          elevation: 3,
-                          width: scaleWidth(100),
-                        },
-                      ]}
-                    >
-                      <View style={[Styles.alignItemsCenter]}>
-                        <Text
-                          style={[
-                            Styles.poppinsSemiBold,
-                            Styles.fontSize10,
-                            Styles.lineHeight14,
-                            Styles.colorBlack,
-                          ]}
-                        >
-                          NAV: <Text style={[Styles.interSemiBold]}>₹</Text>
-                          {chartData[item1?.index]?.value ?? item1?.value ?? '--'}
-                        </Text>
-                        <Text
-                          style={[
-                            Styles.poppinsRegular,
-                            Styles.fontSize10,
-                            Styles.lineHeight14,
-                            Styles.colorBlack,
-                          ]}
-                        >
-                          {props?.labels?.[item1?.index] ?? '--'}
-                        </Text>
+                    <View style={[Styles.positionAbsolute]}>
+                      <View
+                        style={[
+                          Styles.positionAbsolute,
+                          Styles.backgroundColorWhite,
+                          Styles.borderRadius6,
+                          Styles.paddingHorizontal4,
+                          Styles.marginLeft20,
+                          {
+                            top: isBottom ? topOffset - scaleWidth(27) : topOffset - scaleWidth(1),
+                            shadowColor: '#000',
+                            shadowOffset: { width: 0, height: 1 },
+                            shadowOpacity: 0.2,
+                            shadowRadius: 2,
+                            elevation: 3,
+                            marginLeft: isRightHalf ? scaleWidth(-38) : scaleWidth(20),
+                            left: isRightHalf ? scaleWidth(-30) : scaleWidth(1),
+                          },
+                        ]}
+                      >
+                        <View style={[Styles.alignItemsCenter]}>
+                          <Text
+                            style={[
+                              Styles.poppinsSemiBold,
+                              Styles.fontSize10,
+                              Styles.lineHeight14,
+                              Styles.colorBlack,
+                            ]}
+                          >
+                            NAV: <Text style={[Styles.interSemiBold]}>₹</Text>
+                            {chartData[item1?.index]?.value ?? item1?.value ?? '--'}
+                          </Text>
+                          <Text
+                            style={[
+                              Styles.poppinsRegular,
+                              Styles.fontSize10,
+                              Styles.lineHeight14,
+                              Styles.colorBlack,
+                            ]}
+                          >
+                            {props?.labels?.[item1?.index] ?? '--'}
+                          </Text>
+                        </View>
                       </View>
                     </View>
                   );
