@@ -508,7 +508,7 @@ const AddAddress: React.FC = () => {
               keyboardType="default"
               secureTextEntry={false}
               returnKeyType="next"
-              autoCapitalize="none"
+              autoCapitalize="sentences"
               autoFocus={false}
               onChangeText={(val) => setAddressLineOne(val)}
               onBlur={() => _onBlurAnimation()}
@@ -532,7 +532,7 @@ const AddAddress: React.FC = () => {
               secureTextEntry={false}
               returnKeyType="done"
               keyboardType="default"
-              autoCapitalize="none"
+              autoCapitalize="sentences"
               autoFocus={false}
               onChangeText={(val) => setAddressLineTwo(val)}
               onBlur={() => _onBlurAnimation()}
@@ -713,7 +713,7 @@ const AddAddress: React.FC = () => {
                   keyboardType="default"
                   secureTextEntry={false}
                   returnKeyType="next"
-                  autoCapitalize="none"
+                  autoCapitalize="sentences"
                   autoFocus={false}
                   onChangeText={(val) => setCorressAddressLineOne(val)}
                   onBlur={() => _onBlurAnimation()}
@@ -737,7 +737,7 @@ const AddAddress: React.FC = () => {
                   secureTextEntry={false}
                   returnKeyType="done"
                   keyboardType="default"
-                  autoCapitalize="none"
+                  autoCapitalize="sentences"
                   autoFocus={false}
                   onChangeText={(val) => setCorressAddressLineTwo(val)}
                   onBlur={() => _onBlurAnimation()}

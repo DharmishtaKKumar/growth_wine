@@ -664,24 +664,26 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
                 );
               })}
             </View>
-            <TouchableOpacity
-              style={[Styles.center, Styles.marginBottom16]}
-              activeOpacity={0.7}
-              onPress={_handleShowMore}
-            >
-              <Text
-                style={[
-                  Styles.fontSize14,
-                  Styles.lineHeight16,
-                  Styles.poppinsRegular,
-                  Styles.colorPrimary,
-                  Styles.textAlignCenter,
-                ]}
+            {recommendedBaskets.length >= 1 && (
+              <TouchableOpacity
+                style={[Styles.center, Styles.marginBottom16]}
+                activeOpacity={0.7}
+                onPress={_handleShowMore}
               >
-                {showBaskets == true ? 'Show less' : 'Show more'}
-              </Text>
-            </TouchableOpacity>
-            {showBaskets == true && (
+                <Text
+                  style={[
+                    Styles.fontSize14,
+                    Styles.lineHeight16,
+                    Styles.poppinsRegular,
+                    Styles.colorPrimary,
+                    Styles.textAlignCenter,
+                  ]}
+                >
+                  {showBaskets == true ? 'Show less' : 'Show more'}
+                </Text>
+              </TouchableOpacity>
+            )}
+            {(showBaskets || recommendedBaskets.length < 1) && (
               <View style={[]}>
                 {baskets?.map((item: any, index: number) => {
                   // const { color, border } = BASKET_COLOURS[index % BASKET_COLOURS.length];
