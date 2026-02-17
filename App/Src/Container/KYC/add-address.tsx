@@ -625,7 +625,7 @@ const AddAddress: React.FC = () => {
                   keyboardType="default"
                   secureTextEntry={false}
                   returnKeyType="next"
-                  autoCapitalize="none"
+                  autoCapitalize="words"
                   autoFocus={false}
                   onChangeText={(val) => setCity(val)}
                   onBlur={() => _onBlurAnimation()}
@@ -830,7 +830,7 @@ const AddAddress: React.FC = () => {
                       keyboardType="default"
                       secureTextEntry={false}
                       returnKeyType="next"
-                      autoCapitalize="none"
+                      autoCapitalize="words"
                       autoFocus={false}
                       onChangeText={(val) => setCorressCity(val)}
                       onBlur={() => _onBlurAnimation()}

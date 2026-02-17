@@ -58,7 +58,6 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
 
   const [goalData, setGoalData] = useState<any>(props.route.params?.goal_data);
   const [selectedBasketId, setSelectedBasketId] = useState<number | null>(null);
-  const [selectedBasketIndex, setSelectedBasketIndex] = useState<number | null>(0);
   const [editSipModalStatus, setEditSipModalStatus] = useState<boolean>(false);
   const [basketInfoModalStatus, setBasketInfoModalStatus] = useState<boolean>(false);
   const [baskets, setBaskets] = useState<any>([]);
@@ -118,8 +117,9 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
   const _handleContinue = () => {
     console.log('button:::', props.route.params?.goal_data);
     const valid = _validation();
+    const allBaskets = [...(recommendedBaskets || []), ...(baskets || [])];
     if (valid == true) {
-      const selectedBasket = baskets.find((b: any) => b.basket_style_id === selectedBasketId);
+      const selectedBasket = allBaskets.find((b: any) => b.basket_style_id === selectedBasketId);
       navigation.navigate('goal-invest', {
         goal_detail: goalData,
         selected_basket: {
@@ -167,9 +167,9 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
   };
 
   //Function to handle the select cards
-  const _handleSelectCard = (id: number, index: number, returns: number) => {
+  const _handleSelectCard = (id: number, returns: number) => {
     setSelectedBasketId(id);
-    setSelectedBasketIndex(index);
+    // setSelectedBasketIndex(index);
     setReturnrate(returns);
 
     // calculate SIP values based on basket
@@ -221,7 +221,11 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
       if (response.status_code == 200) {
         setBaskets(response?.data?.baskets);
         setRecommendedBaskets(response?.data?.recommended_bakset);
-        setSelectedBasketId(response?.data?.recommended_bakset[0]?.basket_style_id);
+        if (response?.data?.recommended_bakset.length >= 1) {
+          setSelectedBasketId(response?.data?.recommended_bakset[0]?.basket_style_id);
+        } else {
+          setSelectedBasketId(response?.data?.baskets[0]?.basket_style_id);
+        }
       } else {
         setBaskets([]);
       }
@@ -265,7 +269,7 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
   };
 
   // INLINE- Component
-  const BasketCard: React.FC<{ item: any; index: number }> = ({ item, index }) => {
+  const BasketCard: React.FC<{ item: any }> = ({ item }) => {
     return (
       <View>
         {item.is_recommended && (
@@ -325,7 +329,7 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
           <TouchableOpacity
             activeOpacity={0.8}
             style={[Styles.paddingHorizontal12]}
-            onPress={() => _handleSelectCard(item?.basket_style_id, index, item?.return_percentage)}
+            onPress={() => _handleSelectCard(item?.basket_style_id, item?.return_percentage)}
           >
             <View style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter]}>
               <Image
@@ -334,10 +338,16 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
               />
               <View>
                 <Icon
-                  name={selectedBasketIndex === index ? 'selected-circle' : 'unselected-radio'}
+                  name={
+                    selectedBasketId === item?.basket_style_id
+                      ? 'selected-circle'
+                      : 'unselected-radio'
+                  }
                   size={scaleWidth(16)}
                   color={
-                    selectedBasketIndex === index ? COLORS.PRIMARY_COLOR : COLORS.LIGHT_GREYISH
+                    selectedBasketId === item?.basket_style_id
+                      ? COLORS.PRIMARY_COLOR
+                      : COLORS.LIGHT_GREYISH
                   }
                 />
               </View>
