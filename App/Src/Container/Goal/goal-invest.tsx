@@ -231,7 +231,6 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
   }, [SIGNUP_PROGRESS_DATA]);
 
   useEffect(() => {
-    console.log('goal :::::', props.route.params?.goal_detail);
     setGoalData(props.route.params?.goal_detail);
     setSelectedBasket(props.route.params?.selected_basket);
   }, [props.route.params?.goal_detail, props.route.params?.selected_basket]);
