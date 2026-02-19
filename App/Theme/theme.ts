@@ -285,6 +285,9 @@ export default StyleSheet.create({
   lineHeight12: {
     lineHeight: scaleWidth(12),
   },
+  lineHeight13: {
+    lineHeight: scaleWidth(13),
+  },
   lineHeight14: {
     lineHeight: scaleWidth(14),
   },
@@ -320,6 +323,9 @@ export default StyleSheet.create({
   },
 
   //complete margin
+  margin1: {
+    margin: scaleWidth(1),
+  },
   margin6: {
     margin: scaleWidth(6),
   },

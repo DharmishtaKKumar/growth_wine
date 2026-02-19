@@ -44,14 +44,14 @@ const PortfolioCard: React.FC<PortfolioCardProps> = (props: PortfolioCardProps) 
         locations={[0, 1]}
         colors={['#0F0F0F', '#29164F']}
         style={[
-          Styles.paddingHorizontal8,
-          Styles.paddingVertical12,
+          // Styles.paddingHorizontal8,
+          // Styles.paddingVertical12,
           Styles.borderTopLeftRadius16,
           Styles.borderTopRightRadius16,
         ]}
       >
         <TouchableOpacity
-          style={[Styles.rowSpaceCenter]}
+          style={[Styles.rowSpaceCenter, Styles.paddingHorizontal8, Styles.paddingVertical12]}
           activeOpacity={0.9}
           hitSlop={{ right: 10, left: 10, top: 10, bottom: 10 }}
           onPress={() => _handlePortfolioDetail(props?.data)}
@@ -87,7 +87,7 @@ const PortfolioCard: React.FC<PortfolioCardProps> = (props: PortfolioCardProps) 
                   style={[
                     Styles.poppinsRegular,
                     Styles.fontSize10,
-                    Styles.lineHeight10,
+                    Styles.lineHeight13,
                     Styles.colorWhite,
                   ]}
                 >

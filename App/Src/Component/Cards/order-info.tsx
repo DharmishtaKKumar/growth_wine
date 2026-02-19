@@ -195,10 +195,10 @@ const OrderInfoCard: React.FC<OrderInfoProps> = (props: OrderInfoProps) => {
         end={{ x: 0, y: 0.85 }}
         locations={[0, 1]}
         colors={['#0F0F0F', '#29164F']}
-        style={[Styles.padding16, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16]}
+        style={[Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16]}
       >
         <TouchableOpacity
-          style={[Styles.rowSpaceCenter]}
+          style={[Styles.rowSpaceCenter, Styles.padding16]}
           activeOpacity={0.9}
           hitSlop={{ right: 10, left: 10, top: 10, bottom: 10 }}
           onPress={_handleOrderDetail}

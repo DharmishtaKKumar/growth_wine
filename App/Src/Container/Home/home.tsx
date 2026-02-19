@@ -521,131 +521,136 @@ const Home: React.FC = () => {
             end={{ x: 0, y: 0.85 }}
             locations={[0.7, 1]}
             colors={['#0F0F0F', '#29164F']}
-            style={[Styles.padding16]}
           >
-            <Text
-              style={[
-                Styles.poppinsMedium,
-                Styles.fontSize14,
-                Styles.lineHeight20,
-                Styles.colorWhite,
-                Styles.marginVertical4,
-              ]}
-            >
-              Explore Funds
-            </Text>
-            <View style={[Styles.marginTop16, Styles.marginBottom8]}>
-              <Tabs data={TAB_DATA} selectedId={selectedTab} onSelect={_handleTab} />
-            </View>
-            <FlatList
-              data={filteredFundData}
-              bounces={false}
-              overScrollMode="never"
-              keyboardShouldPersistTaps="always"
-              showsVerticalScrollIndicator={false}
-              keyExtractor={(item, index) => `key-${index}`}
-              contentContainerStyle={[Styles.marginVertical16]}
-              renderItem={({ item, index }) => {
-                const isLastItem = index === filteredFundData.length - 1;
-                return (
-                  <TouchableOpacity
-                    activeOpacity={0.8}
-                    onPress={() => _handleFundDetail(item?.mutual_fund_id)}
-                  >
-                    <View style={[Styles.rowSpace, Styles.alignItemsFlexStart]}>
-                      <View style={[Styles.row]}>
-                        <View
-                          style={[
-                            Styles.backgroundColorWhite,
-                            Styles.center,
-                            Styles.HeightWidth40,
-                            Styles.marginRight8,
-                            Styles.borderRadius8,
-                            Styles.padding4,
-                          ]}
-                        >
-                          <Image
-                            source={{ uri: item?.amc_image }}
-                            style={[Styles.FullHeight, Styles.FullWidth, Styles.resizeModeContain]}
-                          />
-                        </View>
-
-                        <View style={[Styles.Width176]}>
-                          <Text
-                            style={[
-                              Styles.poppinsSemiBold,
-                              Styles.fontSize12,
-                              Styles.lineHeight18,
-                              Styles.colorWhite,
-                              Styles.marginBottom4,
-                            ]}
-                            numberOfLines={1}
-                          >
-                            {item.mutual_fund_name}
-                          </Text>
-                          <Text
-                            style={[
-                              Styles.poppinsMedium,
-                              Styles.fontSize14,
-                              Styles.lineHeight16,
-                              Styles.colorGreen,
-                            ]}
-                          >
-                            {item.returns_percentage}{' '}
-                            <Text
-                              style={[
-                                Styles.poppinsRegular,
-                                Styles.fontSize10,
-                                Styles.lineHeight14,
-                                Styles.colorDarkGrey,
-                              ]}
-                            >
-                              {item.returns_year} CAGR
-                            </Text>
-                          </Text>
-                        </View>
-                      </View>
-                      <Text
-                        style={[
-                          Styles.poppinsRegular,
-                          Styles.fontSize10,
-                          Styles.lineHeight14,
-                          Styles.colorLightPurple,
-                        ]}
-                      >
-                        {item.asset_class_name}
-                      </Text>
-                    </View>
-                    <View
-                      style={[
-                        Styles.Height1,
-                        Styles.Width320,
-                        Styles.backgroundColorViolet,
-                        Styles.marginTop16,
-                        !isLastItem && Styles.marginBottom16,
-                      ]}
-                    />
-                  </TouchableOpacity>
-                );
-              }}
-            />
-            <TouchableOpacity
-              activeOpacity={0.8}
-              style={[Styles.center, Styles.Width47, Styles.alignSelfCenter]}
-              onPress={_handleFundsViewAll}
-            >
+            <View style={[Styles.padding16]}>
               <Text
                 style={[
                   Styles.poppinsMedium,
-                  Styles.fontSize12,
-                  Styles.lineHeight24,
+                  Styles.fontSize14,
+                  Styles.lineHeight20,
                   Styles.colorWhite,
-                  Styles.underLine,
+                  Styles.marginVertical4,
                 ]}
               >
-                View all
+                Explore Funds
               </Text>
-            </TouchableOpacity>
+              <View style={[Styles.marginTop16, Styles.marginBottom8]}>
+                <Tabs data={TAB_DATA} selectedId={selectedTab} onSelect={_handleTab} />
+              </View>
+              <FlatList
+                data={filteredFundData}
+                bounces={false}
+                overScrollMode="never"
+                keyboardShouldPersistTaps="always"
+                showsVerticalScrollIndicator={false}
+                keyExtractor={(item, index) => `key-${index}`}
+                contentContainerStyle={[Styles.marginVertical16]}
+                renderItem={({ item, index }) => {
+                  const isLastItem = index === filteredFundData.length - 1;
+                  return (
+                    <TouchableOpacity
+                      activeOpacity={0.8}
+                      onPress={() => _handleFundDetail(item?.mutual_fund_id)}
+                    >
+                      <View style={[Styles.rowSpace, Styles.alignItemsFlexStart]}>
+                        <View style={[Styles.row]}>
+                          <View
+                            style={[
+                              Styles.backgroundColorWhite,
+                              Styles.center,
+                              Styles.HeightWidth40,
+                              Styles.marginRight8,
+                              Styles.borderRadius8,
+                              Styles.padding4,
+                            ]}
+                          >
+                            <Image
+                              source={{ uri: item?.amc_image }}
+                              style={[
+                                Styles.FullHeight,
+                                Styles.FullWidth,
+                                Styles.resizeModeContain,
+                              ]}
+                            />
+                          </View>
+
+                          <View style={[Styles.Width176]}>
+                            <Text
+                              style={[
+                                Styles.poppinsSemiBold,
+                                Styles.fontSize12,
+                                Styles.lineHeight18,
+                                Styles.colorWhite,
+                                Styles.marginBottom4,
+                              ]}
+                              numberOfLines={1}
+                            >
+                              {item.mutual_fund_name}
+                            </Text>
+                            <Text
+                              style={[
+                                Styles.poppinsMedium,
+                                Styles.fontSize14,
+                                Styles.lineHeight16,
+                                Styles.colorGreen,
+                              ]}
+                            >
+                              {item.returns_percentage}{' '}
+                              <Text
+                                style={[
+                                  Styles.poppinsRegular,
+                                  Styles.fontSize10,
+                                  Styles.lineHeight14,
+                                  Styles.colorDarkGrey,
+                                ]}
+                              >
+                                {item.returns_year} CAGR
+                              </Text>
+                            </Text>
+                          </View>
+                        </View>
+                        <Text
+                          style={[
+                            Styles.poppinsRegular,
+                            Styles.fontSize10,
+                            Styles.lineHeight14,
+                            Styles.colorLightPurple,
+                          ]}
+                        >
+                          {item.asset_class_name}
+                        </Text>
+                      </View>
+                      <View
+                        style={[
+                          Styles.Height1,
+                          Styles.Width320,
+                          Styles.backgroundColorViolet,
+                          Styles.marginTop16,
+                          !isLastItem && Styles.marginBottom16,
+                        ]}
+                      />
+                    </TouchableOpacity>
+                  );
+                }}
+              />
+              <TouchableOpacity
+                activeOpacity={0.8}
+                style={[Styles.center, Styles.Width47, Styles.alignSelfCenter]}
+                onPress={_handleFundsViewAll}
+              >
+                <Text
+                  style={[
+                    Styles.poppinsMedium,
+                    Styles.fontSize12,
+                    Styles.lineHeight24,
+                    Styles.colorWhite,
+                    Styles.underLine,
+                  ]}
+                >
+                  View all
+                </Text>
+              </TouchableOpacity>
+            </View>
           </LinearGradient>
           <ImportCard
             isKycUser={investedUser}

@@ -286,9 +286,9 @@ const OrderDetailCard: React.FC<OrderDetailProps> = (props: OrderDetailProps) =>
         end={{ x: 0, y: 0.85 }}
         locations={[0, 1]}
         colors={['#0F0F0F', '#29164F']}
-        style={[Styles.padding16, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16]}
+        style={[Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16]}
       >
-        <View style={[Styles.rowSpaceCenter]}>
+        <View style={[Styles.rowSpaceCenter, Styles.padding16]}>
           <View style={[Styles.rowCenter]}>
             <View
               style={[
