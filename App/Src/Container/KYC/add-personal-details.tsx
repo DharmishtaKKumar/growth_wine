@@ -84,7 +84,7 @@ const AddPersonalDetails: React.FC = () => {
   const [nationalityId, setNationalityId] = useState<number | null>(103);
   const [nationalityError, setNationalityError] = useState<string | null>(null);
 
-  const [isIndianTaxPayer, setIsIndianTaxPayer] = useState<number | null>(2);
+  const [isNonIndianTaxPayer, setIsNonIndianTaxPayer] = useState<number | null>(2);
   const [taxPayingResidentError, setTaxPayingResidentError] = useState<string>('');
 
   const [showTaxPayingCountryModal, setTaxPayingCountryModal] = useState<boolean>(false);
@@ -179,7 +179,7 @@ const AddPersonalDetails: React.FC = () => {
 
     if (SIGNUP_PROGRESS_DATA?.kyc_data?.is_nri == true) {
       setIsIndianCitizen(2);
-      setIsIndianTaxPayer(2);
+      setIsNonIndianTaxPayer(1);
     }
 
     // if (SIGNUP_PROGRESS_DATA.kyc_data.status == 'KYC_REJECTED') {
@@ -210,17 +210,17 @@ const AddPersonalDetails: React.FC = () => {
         setCitizenship(SIGNUP_PROGRESS_DATA?.kyc_data?.citizenship_country);
         setCitizenshipId(SIGNUP_PROGRESS_DATA?.kyc_data?.citizenship_country_id);
       }
-      if (SIGNUP_PROGRESS_DATA?.kyc_data?.is_indian_tax_payer == true) {
-        setIsIndianTaxPayer(2);
-      } else if (SIGNUP_PROGRESS_DATA?.kyc_data?.is_indian_tax_payer == false) {
-        setIsIndianTaxPayer(1);
+      if (SIGNUP_PROGRESS_DATA?.kyc_data?.is_tax_payer_other_country == false) {
+        setIsNonIndianTaxPayer(2);
+      } else if (SIGNUP_PROGRESS_DATA?.kyc_data?.is_tax_payer_other_country == true) {
+        setIsNonIndianTaxPayer(1);
         setTaxPayingCountry(SIGNUP_PROGRESS_DATA?.kyc_data?.tax_paying_country);
         setTaxPayingCountryId(SIGNUP_PROGRESS_DATA?.kyc_data?.tax_paying_country_id);
         setReferenceProof(SIGNUP_PROGRESS_DATA?.kyc_data?.reference_proof);
         setReferenceProofId(SIGNUP_PROGRESS_DATA?.kyc_data?.reference_proof_id);
         setReferenceNumber(SIGNUP_PROGRESS_DATA?.kyc_data?.tax_reference_number);
       } else if (SIGNUP_PROGRESS_DATA?.kyc_data?.is_nri == true) {
-        setIsIndianTaxPayer(2);
+        setIsNonIndianTaxPayer(1);
       }
       setOccupationId(SIGNUP_PROGRESS_DATA?.kyc_data?.occupation_id);
       setOccupation(SIGNUP_PROGRESS_DATA?.kyc_data?.occupation);
@@ -269,7 +269,7 @@ const AddPersonalDetails: React.FC = () => {
 
   useEffect(() => {
     setTaxPayingResidentError('');
-  }, [isIndianTaxPayer]);
+  }, [isNonIndianTaxPayer]);
 
   useEffect(() => {
     setTaxPayingCountryIdError('');
@@ -337,7 +337,7 @@ const AddPersonalDetails: React.FC = () => {
     } else if (type == 2) {
       setMaritalStatus(id);
     } else if (type == 3) {
-      setIsIndianTaxPayer(id);
+      setIsNonIndianTaxPayer(id);
     } else if (type == 4) {
       setPoliticallyExposed(id);
     } else if (type == 5) {
@@ -384,18 +384,18 @@ const AddPersonalDetails: React.FC = () => {
     } else if (nationalityId == null) {
       setNationalityError('Please select your nationality.');
       return false;
-    } else if (isIndianTaxPayer === null) {
+    } else if (isNonIndianTaxPayer === null) {
       setTaxPayingResidentError('Please confirm whether you are an Indian tax payer.');
       return false;
-    } else if (isIndianCitizen == 1 && isIndianTaxPayer == 1 && taxPayingCountryId == null) {
+    } else if (isIndianCitizen == 1 && isNonIndianTaxPayer == 1 && taxPayingCountryId == null) {
       setTaxPayingCountryIdError('Please select your country of residence');
       return false;
-    } else if (isIndianCitizen == 1 && isIndianTaxPayer == 1 && referenceProofId == null) {
+    } else if (isIndianCitizen == 1 && isNonIndianTaxPayer == 1 && referenceProofId == null) {
       setReferenceProofError('Please select a proof id');
       return false;
     } else if (
       isIndianCitizen == 1 &&
-      isIndianTaxPayer == 1 &&
+      isNonIndianTaxPayer == 1 &&
       (referenceNumber == '' || referenceNumber == null)
     ) {
       setReferenceNumberError('Please enter the tax reference number');
@@ -586,7 +586,7 @@ const AddPersonalDetails: React.FC = () => {
       is_indian_citizen: isIndianCitizen == 1 ? true : false,
       citizenship_country_id: citizenshipId,
       citizenship_country: citizenship,
-      is_indian_tax_payer: isIndianTaxPayer == 2 ? true : false,
+      is_tax_payer_other_country: isNonIndianTaxPayer == 1 ? true : false,
       tax_country_id: taxPayingCountryId,
       tax_paying_country: taxPayingCountry,
       reference_proof_id: referenceProofId,
@@ -813,12 +813,12 @@ const AddPersonalDetails: React.FC = () => {
               isMandatory={true}
               error={taxPayingResidentError}
               title="Are you a tax-paying resident in any other country?"
-              selectedId={isIndianTaxPayer}
+              selectedId={isNonIndianTaxPayer}
               onPress={(id) => _handleSelect(id, 3)}
             />
           </View>
 
-          {isIndianTaxPayer == 1 && (
+          {isNonIndianTaxPayer == 1 && (
             <>
               <View style={[Styles.marginBottom16]}>
                 <CustomDropDown

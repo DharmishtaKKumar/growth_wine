@@ -259,7 +259,9 @@ const AreaChart: React.FC<AreaChartProps> = (props: AreaChartProps) => {
                             ]}
                           >
                             NAV: <Text style={[Styles.interSemiBold]}>₹</Text>
-                            {chartData[item1?.index]?.value ?? item1?.value ?? '--'}
+                            {Number(chartData[item1.index].value).toFixed(2) ??
+                              Number(item1.value).toFixed(2) ??
+                              '--'}
                           </Text>
                           <Text
                             style={[
