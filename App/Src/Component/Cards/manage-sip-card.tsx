@@ -185,7 +185,7 @@ const ManageSipCard: React.FC<ManageSipCardProps> = (props: ManageSipCardProps) 
         >
           <View style={[Styles.row]}>
             <Image
-              source={{ uri: data?.investment_type_icon }}
+              source={{ uri: data?.icon }}
               style={[
                 Styles.HeightWidth40,
                 Styles.marginRight8,
