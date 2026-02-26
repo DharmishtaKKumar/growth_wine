@@ -193,7 +193,7 @@ const RetakeRisk: React.FC = () => {
                       Styles.textAlignCenter,
                     ]}
                   >
-                    {content?.score_text}
+                    {content?.prefix_text} <Text>{content?.risk_text}</Text> {content?.suffix_text}
                   </Text>
                 </View>
               </View>

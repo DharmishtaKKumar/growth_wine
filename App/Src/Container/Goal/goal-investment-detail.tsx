@@ -87,15 +87,18 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
   }, [props.route.params?.goal_data]);
 
   useEffect(() => {
-    if (baskets && baskets.length > 0) {
+    if ((recommendedBaskets && recommendedBaskets.length > 0) || (baskets && baskets.length > 0)) {
       _calculateSipLumpsum();
     }
-  }, [baskets]);
+  }, [baskets, recommendedBaskets]);
 
   const _calculateSipLumpsum = () => {
     const corpus_amount = props.route.params?.goal_data?.target_amount;
     const target_year = props.route.params?.goal_data?.target_year;
-    const return_rate = baskets[0]?.return_percentage;
+    const return_rate =
+      recommendedBaskets.length > 0
+        ? recommendedBaskets[0]?.return_percentage
+        : baskets[0]?.return_percentage;
     setReturnrate(return_rate);
     const lumpsum_amount = props.route.params?.goal_data?.one_time_investment;
     const calculate_lumpsum = _calculateLumpsumReturn(lumpsum_amount, target_year, return_rate);
@@ -156,9 +159,16 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
     setEditSipModalStatus(true);
   };
 
-  const _handleGoalUpdate = (goalAmount: number, targetYear: number) => {
+  const _handleGoalUpdate = (
+    goalAmount: number,
+    targetYear: number,
+    sip_amount: number,
+    lumpsum_amount: number,
+  ) => {
     setTargetGoalAmount(goalAmount);
     setTenure(targetYear);
+    setSip(sip_amount);
+    setLumpsum(lumpsum_amount);
   };
 
   //Function to handle the high growth detail
@@ -171,6 +181,7 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
     setSelectedBasketId(id);
     // setSelectedBasketIndex(index);
     setReturnrate(returns);
+    setTargetGoalAmount(props.route.params?.goal_data?.target_amount);
 
     // calculate SIP values based on basket
     const target_year = tenure;

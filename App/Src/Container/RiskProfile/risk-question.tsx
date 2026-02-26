@@ -12,6 +12,7 @@ import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
 import Toast from 'react-native-toast-message';
 import { ScreenLoader } from '../../Component/Others';
+import { BackHandler } from 'react-native';
 
 // Define the parameter types for each screen in the stack
 type RootStackParamList = {
@@ -44,6 +45,15 @@ const RiskQuestion: React.FC<RiskQuestionProps> = (props: RiskQuestionProps) => 
   const [type, setType] = useState<number>(0);
   const [screenLoader, setScreenLoader] = useState<boolean>(true);
   const [apiLoading, setApiLoading] = useState<boolean>(false);
+
+  useEffect(() => {
+    if (type !== 1) return;
+    const backAction = () => {
+      return true;
+    };
+    const backHandler = BackHandler.addEventListener('hardwareBackPress', backAction);
+    return () => backHandler.remove();
+  }, [type]);
 
   useEffect(() => {
     if (props.route.params?.access_token) {
@@ -154,9 +164,11 @@ const RiskQuestion: React.FC<RiskQuestionProps> = (props: RiskQuestionProps) => 
               showsVerticalScrollIndicator={false}
             >
               {/* navigation bar */}
-              <View style={[Styles.paddingTop16, Styles.paddingBottom12]}>
-                <CustomNavBar navigationEnabled={true} type={1} />
-              </View>
+              {type != 1 && (
+                <View style={[Styles.paddingTop16, Styles.paddingBottom12]}>
+                  <CustomNavBar navigationEnabled={true} type={1} />
+                </View>
+              )}
 
               <Text
                 style={[

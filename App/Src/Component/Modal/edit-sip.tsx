@@ -37,7 +37,7 @@ type SetEditSipProp = {
   image: string;
   returnRate: any; // e.g., 12
   onClose?: () => void;
-  onUpdateGoal?: (goalAmount: any, targetYear: any) => void;
+  onUpdateGoal?: (goalAmount: any, targetYear: any, sipAmount: any, lumpsumAmount: any) => void;
 };
 
 const EditSipModal: React.FC<SetEditSipProp> = (props: SetEditSipProp) => {
@@ -122,7 +122,7 @@ const EditSipModal: React.FC<SetEditSipProp> = (props: SetEditSipProp) => {
       Number(props?.returnRate),
     );
 
-    props.onUpdateGoal?.(goalAmount, targetYear);
+    props.onUpdateGoal?.(goalAmount, targetYear, sipAmount, lumpsumAmount);
     props.onClose?.();
   };
 
@@ -157,7 +157,7 @@ const EditSipModal: React.FC<SetEditSipProp> = (props: SetEditSipProp) => {
                   Styles.colorBlack,
                 ]}
               >
-                Edit SIP
+                Edit SIP/Lumpsum
               </Text>
               <TouchableOpacity activeOpacity={0.7} onPress={_onClose}>
                 <Icon name={'close'} size={scaleWidth(16)} color={COLORS.DAVY_GREY} />

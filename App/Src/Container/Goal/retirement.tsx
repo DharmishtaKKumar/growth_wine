@@ -154,6 +154,16 @@ const Retirement: React.FC<RetirementProps> = (props: RetirementProps) => {
     if (Object.keys(metaData).length != 0 && tenure > 0 && inflation) {
       const corpus_amount = corpusAmount;
       const inflation_amount = _calculateInflation(corpus_amount, inflation, tenure);
+      console.log(
+        'corpus_amount==>',
+        corpus_amount,
+        'inflation ==>',
+        inflation,
+        'tenure ==>',
+        tenure,
+        'inflation_amount ==>',
+        inflation_amount,
+      );
       setTargetAmount(inflation_amount);
     }
   }, [corpusAmount]);
@@ -575,9 +585,9 @@ const Retirement: React.FC<RetirementProps> = (props: RetirementProps) => {
                               ]}
                             >
                               {/* ₹{_formatAmount(isCheckBox ? targetAmount : corpusAmount)} */}₹
-                              {_formatAmount(targetAmount)}
+                              {_formatAmount(corpusAmount)}
                             </Text>{' '}
-                            after {retirementAge} {retirementAge > 1 ? 'years' : 'year'}
+                            after {tenure > 0 ? tenure : 0} {tenure > 1 ? 'years' : 'year'}
                           </Text>
                         </View>
                       </View>

@@ -643,6 +643,7 @@ const BlogDetail: React.FC<BlogDetailRouteProps> = (props: BlogDetailRouteProps)
                     Styles.borderBottomLeftRadius5,
                     Styles.paddingLeft8,
                     Styles.paddingVertical10,
+                    Styles.colorBlack,
                   ]}
                   value={email}
                   ref={emailRef}
@@ -653,9 +654,10 @@ const BlogDetail: React.FC<BlogDetailRouteProps> = (props: BlogDetailRouteProps)
                   focusId={focusId}
                   autoCorrect={false}
                   spellCheck={false}
-                  keyboardType={'default'}
+                  keyboardType={'email-address'}
                   returnKeyType={'done'}
                   allowFontScaling={false}
+                  autoCapitalize="none"
                   autoFocus={false}
                   onFocus={() => _onFocusAnimation(email)}
                   onBlur={() => _onBlur()}
