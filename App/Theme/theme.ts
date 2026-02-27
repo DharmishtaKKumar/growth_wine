@@ -1773,6 +1773,9 @@ export default StyleSheet.create({
   backgroundColorIvoryBlue: {
     backgroundColor: '#F4F4F4',
   },
+  backgroundColorWhite15: {
+    backgroundColor: COLOUR.WHITE_OPACITY_15,
+  },
   backgroundColoLightishLavendar: {
     backgroundColor: COLOUR.LIGHTISH_LAVENDAR,
   },

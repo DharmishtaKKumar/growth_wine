@@ -5,6 +5,7 @@ import Images from '../../../Assets/Images';
 import { scaleWidth } from '../../../Helper/responsive';
 import Icon from '../../../Assets/icon';
 import { PrimaryButton } from '../Button';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 // props
 type EnableBiometricModalProps = {
@@ -17,6 +18,8 @@ type EnableBiometricModalProps = {
 const EnableBiometricModal: React.FC<EnableBiometricModalProps> = (
   props: EnableBiometricModalProps,
 ) => {
+  const insets = useSafeAreaInsets();
+
   // handle onClose
   const _onClose = () => {
     props.onClose?.();
@@ -57,6 +60,7 @@ const EnableBiometricModal: React.FC<EnableBiometricModalProps> = (
             Styles.borderTopLeftRadius24,
             Styles.borderTopRightRadius24,
             Styles.backgroundColorWhite,
+            { paddingBottom: insets.bottom },
           ]}
         >
           <View style={[Styles.rowSpace]}>

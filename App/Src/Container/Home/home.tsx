@@ -119,7 +119,7 @@ const Home: React.FC = () => {
       _getOrderFilter();
       _getHomeDetails();
       _getBanners();
-      console.log('API_call triggered onFocus !!!', JSON.stringify(homeData));
+      console.log('API_call triggered onFocus !!!', JSON.stringify(SIGNUP_PROGRESS_DATA));
     }
   }, [isFocused]);
 

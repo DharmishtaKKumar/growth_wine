@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { View, Text, SafeAreaView, Image, ImageBackground } from 'react-native';
 import { RouteProp, useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 //manual imports
 import { CONSTANTS, Styles } from '../../../Theme';
@@ -27,6 +28,8 @@ type StartRiskProps = {
 };
 
 const StartYourRisk: React.FC<StartRiskProps> = (props: StartRiskProps) => {
+  const insets = useSafeAreaInsets();
+
   // navigation declaration
   const navigation = useNavigation<NavigationType>();
 
@@ -81,7 +84,14 @@ const StartYourRisk: React.FC<StartRiskProps> = (props: StartRiskProps) => {
           </View>
         </ImageBackground>
       </LinearGradient>
-      <View style={[Styles.justifyFlexEnd, Styles.positionAbsoluteBottom, Styles.FullWidth]}>
+      <View
+        style={[
+          Styles.justifyFlexEnd,
+          Styles.positionAbsoluteBottom,
+          Styles.FullWidth,
+          { paddingBottom: insets.bottom },
+        ]}
+      >
         <RiskProfileCard onSubmit={_handleContinue} />
       </View>
     </SafeAreaView>

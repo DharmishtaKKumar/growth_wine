@@ -101,6 +101,28 @@ const RiskGrowth: React.FC<RiskGrowthProps> = (props: RiskGrowthProps) => {
     navigation.goBack();
   };
 
+  const _getRiskColor = (investmentStyleText?: string) => {
+    switch (investmentStyleText) {
+      case 'Very Low Risk':
+        return '#01CE34';
+
+      case 'Low Risk':
+        return '#9FEF00';
+
+      case 'Moderate Risk':
+        return '#FEDA2A';
+
+      case 'High Risk':
+        return '#FF6A00';
+
+      case 'Very High Risk':
+        return '#FF3A1A';
+
+      default:
+        return COLORS.WHITE;
+    }
+  };
+
   return (
     <SafeAreaView
       style={[Styles.flexGrowOne, Styles.backgroundColorDark]}
@@ -163,27 +185,7 @@ const RiskGrowth: React.FC<RiskGrowthProps> = (props: RiskGrowthProps) => {
                   </View>
                 </View>
                 <View style={[Styles.paddingHorizontal40, Styles.paddingTop20]}>
-                  {/* <Text
-                    style={[
-                      Styles.poppinsRegular,
-                      Styles.fontSize14,
-                      Styles.lineHeight22,
-                      Styles.colorWhite,
-                      Styles.textAlignCenter,
-                    ]}
-                  >
-                    Your{' '}
-                    <Text
-                      style={[
-                        Styles.poppinsMedium,
-                        Styles.fontSize14,
-                        Styles.lineHeight22,
-                        Styles.textAlignCenter,
-                        { color: getColor(selectedValue) },
-                      ]}
-                    >
-                      Very Aggressive
-                    </Text>
+                  <View style={[Styles.row, Styles.flexOne, Styles.flexWrap]}>
                     <Text
                       style={[
                         Styles.poppinsRegular,
@@ -193,20 +195,45 @@ const RiskGrowth: React.FC<RiskGrowthProps> = (props: RiskGrowthProps) => {
                         Styles.textAlignCenter,
                       ]}
                     >
-                      {` risk profile indicates you're aiming for high growth.`}
+                      {content?.risk_score?.prefix_text}{' '}
                     </Text>
-                  </Text> */}
-                  <Text
-                    style={[
-                      Styles.poppinsRegular,
-                      Styles.fontSize14,
-                      Styles.lineHeight22,
-                      Styles.colorWhite,
-                      Styles.textAlignCenter,
-                    ]}
-                  >
-                    {content?.risk_score?.score_text}
-                  </Text>
+                    <View
+                      style={[
+                        Styles.Height24,
+                        Styles.center,
+                        Styles.backgroundColorWhite15,
+                        Styles.borderRadius16,
+                        Styles.paddingHorizontal6,
+                        Styles.paddingVertical2,
+                      ]}
+                    >
+                      <Text
+                        style={[
+                          Styles.poppinsMedium,
+                          Styles.fontSize14,
+                          Styles.lineHeight16,
+                          Styles.textAlignCenter,
+                          { color: _getRiskColor(content?.risk_score?.investment_style_text) },
+                        ]}
+                      >
+                        {content?.risk_score?.risk_text}
+                      </Text>
+                    </View>
+                    <Text
+                      style={[
+                        Styles.poppinsRegular,
+                        Styles.fontSize14,
+                        Styles.lineHeight22,
+                        Styles.colorWhite,
+                        // Styles.textAlignCenter,
+                        Styles.flexOne,
+                        // Styles.flexWrap
+                      ]}
+                    >
+                      {' '}
+                      {content?.risk_score?.suffix_text}
+                    </Text>
+                  </View>
                 </View>
               </View>
             )}

@@ -8,6 +8,7 @@
 
 const COLOUR = {
   PURE_BLACK: '#000000',
+  WHITE_OPACITY_15: 'rgba(255, 255, 255, 0.15)',
   PRIMARY: '#7940E7',
   BLACK: '#1D1D1B',
   TEXT_BLACK: '#262626',

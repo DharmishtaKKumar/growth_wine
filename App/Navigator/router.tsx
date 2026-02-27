@@ -1159,10 +1159,7 @@ const App: React.FC = () => {
     <ReduxProvider store={Store}>
       <SafeAreaProvider>
         <AuthContext.Provider value={authContext}>
-          <SafeAreaView
-            style={{ backgroundColor: 'white', flexGrow: 1 }}
-            edges={Platform.OS === 'android' ? ['bottom'] : []}
-          >
+          <SafeAreaView style={{ backgroundColor: 'white', flexGrow: 1 }} edges={[]}>
             <NavigationContainer key={state.userToken + '-' + state.unlock}>
               {state.isLoading == false &&
                 (state.appInstallationStatus == null ? (
