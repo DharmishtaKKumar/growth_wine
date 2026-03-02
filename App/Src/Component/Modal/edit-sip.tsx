@@ -356,7 +356,8 @@ const EditSipModal: React.FC<SetEditSipProp> = (props: SetEditSipProp) => {
                   Styles.colorBrown,
                 ]}
               >
-                Lowering your SIP means you may fall short of your dream home goal.
+                Lowering your SIP means you may fall short of your{' '}
+                {props?.goalName.toLocaleLowerCase()}.
               </Text>
             </View>
 

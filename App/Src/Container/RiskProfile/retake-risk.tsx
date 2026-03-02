@@ -173,55 +173,31 @@ const RetakeRisk: React.FC = () => {
                   </View>
                 </View>
                 <View style={[Styles.paddingHorizontal40, Styles.paddingTop20]}>
-                  <View style={[Styles.row, Styles.flexOne, Styles.flexWrap]}>
+                  <Text
+                    style={[
+                      Styles.poppinsRegular,
+                      Styles.fontSize14,
+                      Styles.lineHeight22,
+                      Styles.colorWhite,
+                      Styles.textAlignCenter,
+                    ]}
+                  >
+                    {content?.prefix_text}{' '}
                     <Text
                       style={[
-                        Styles.poppinsRegular,
+                        Styles.poppinsMedium,
                         Styles.fontSize14,
-                        Styles.lineHeight22,
-                        Styles.colorWhite,
-                        Styles.textAlignCenter,
-                      ]}
-                    >
-                      {content?.prefix_text}{' '}
-                    </Text>
-                    <View
-                      style={[
-                        Styles.Height24,
-                        Styles.center,
+                        Styles.lineHeight16,
                         Styles.backgroundColorWhite15,
                         Styles.borderRadius16,
-                        Styles.paddingHorizontal6,
-                        Styles.paddingVertical2,
+                        Styles.overFlow,
+                        { color: _getRiskColor(content?.investment_style_text) },
                       ]}
                     >
-                      <Text
-                        style={[
-                          Styles.poppinsMedium,
-                          Styles.fontSize14,
-                          Styles.lineHeight16,
-                          Styles.textAlignCenter,
-                          { color: _getRiskColor(content?.investment_style_text) },
-                        ]}
-                      >
-                        {content?.risk_text}
-                      </Text>
-                    </View>
-                    <Text
-                      style={[
-                        Styles.poppinsRegular,
-                        Styles.fontSize14,
-                        Styles.lineHeight22,
-                        Styles.colorWhite,
-                        // Styles.textAlignCenter,
-                        Styles.flexOne,
-                        // Styles.flexWrap
-                      ]}
-                    >
-                      {' '}
-                      {content?.suffix_text}
-                    </Text>
-                  </View>
+                      {` ${content?.risk_text} `}
+                    </Text>{' '}
+                    {content?.suffix_text}
+                  </Text>
                 </View>
               </View>
             )}

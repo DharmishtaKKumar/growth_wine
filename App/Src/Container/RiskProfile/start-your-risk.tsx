@@ -3,6 +3,7 @@ import { View, Text, SafeAreaView, Image, ImageBackground } from 'react-native';
 import { RouteProp, useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { BackHandler } from 'react-native';
 
 //manual imports
 import { CONSTANTS, Styles } from '../../../Theme';
@@ -36,6 +37,15 @@ const StartYourRisk: React.FC<StartRiskProps> = (props: StartRiskProps) => {
   // useState variables
   const [accessToken, setAccessToken] = useState<string>('');
   const [type, setType] = useState<number>(1);
+
+  useEffect(() => {
+    if (type !== 1) return;
+    const backAction = () => {
+      return true;
+    };
+    const backHandler = BackHandler.addEventListener('hardwareBackPress', backAction);
+    return () => backHandler.remove();
+  }, [type]);
 
   useEffect(() => {
     if (props.route.params?.access_token) {

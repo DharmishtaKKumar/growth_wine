@@ -137,12 +137,14 @@ const BlogDetail: React.FC<BlogDetailRouteProps> = (props: BlogDetailRouteProps)
   //useState variables
   const [isBookMark, setIsBookMark] = useState<boolean>(false);
   const [email, setEmail] = useState<string>('');
+  const [emailError, setEmailError] = useState<string>('');
   const [focusId, setFocusId] = useState<string>('');
   const [blogId, setBlogId] = useState<number>(props?.route?.params?.id);
   const [blogData, setBlogData] = useState<any>({});
   const [similarBlogs, setSimilarBlogs] = useState<any>([]);
   const [screenLoader, setScreenLoader] = useState<boolean>(true);
   const [keyBoardOffsetHeight, setKeyboardOffsetHeight] = useState<number>(0);
+  const [apiLoading, setApiLoading] = useState<boolean>(false);
 
   useEffect(() => {
     const keyboardWillShowListener = Keyboard.addListener('keyboardDidShow', (e) => {
@@ -169,6 +171,10 @@ const BlogDetail: React.FC<BlogDetailRouteProps> = (props: BlogDetailRouteProps)
   useEffect(() => {
     _getBlogDetail(blogId);
   }, [blogId]);
+
+  useEffect(() => {
+    setEmailError('');
+  }, [email]);
 
   // handing go back
   const _goBack = () => {
@@ -203,7 +209,28 @@ const BlogDetail: React.FC<BlogDetailRouteProps> = (props: BlogDetailRouteProps)
   };
 
   //Function to handle the subscribe
-  const _handleSubscribe = () => {};
+  const _handleSubscribe = () => {
+    const valid = _validation();
+    if (valid == true) {
+      setApiLoading(true);
+      _subscribe();
+    }
+  };
+
+  // Function - validation
+  const _validation = () => {
+    const email_regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (email == null || email.length == 0 || !email) {
+      setEmailError('Please enter your email');
+      emailRef.current?.focus();
+      return false;
+    } else if (!email_regex.test(email)) {
+      setEmailError('Please enter a valid email id');
+      emailRef.current?.focus();
+      return false;
+    }
+    return true;
+  };
 
   // API Function - get blog detail
   async function _getBlogDetail(id: number) {
@@ -249,12 +276,35 @@ const BlogDetail: React.FC<BlogDetailRouteProps> = (props: BlogDetailRouteProps)
     }
   }
 
+  // API Function - subscribe
+  async function _subscribe() {
+    const get = false;
+    const api = 'blog/subscribe';
+    const token = null;
+    const params = {
+      email: email,
+    };
+    try {
+      const response = await Service(get, api, params, token);
+      console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
+      if (response.status_code == 200) {
+        Toast.show({ type: 'success', text1: 'Successfully subscribed!' });
+      } else {
+        Toast.show({ type: 'failure', text1: response?.message });
+      }
+      setApiLoading(false);
+    } catch (err) {
+      console.log('Something went wrong while fetching data', err);
+      setApiLoading(false);
+    }
+  }
+
   return (
     <SafeAreaView
       style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}
       forceInset={CONSTANTS.forceInset}
     >
-      <Statusbar type={2} />
+      <Statusbar type={1} />
       {screenLoader == true ? (
         <View style={[Styles.flexOne, Styles.center]}>
           <ScreenLoader type={2} />
@@ -387,6 +437,7 @@ const BlogDetail: React.FC<BlogDetailRouteProps> = (props: BlogDetailRouteProps)
                 Styles.borderTopRightRadius16,
                 Styles.padding16,
                 Styles.marginTopMinus16,
+                Styles.paddingBottom32,
               ]}
             >
               <Text
@@ -652,7 +703,7 @@ const BlogDetail: React.FC<BlogDetailRouteProps> = (props: BlogDetailRouteProps)
                   </Text>
                 </View>
 
-                <View style={[Styles.row, Styles.paddingTop12, Styles.paddingBottom32]}>
+                <View style={[Styles.row, Styles.paddingTop12]}>
                   <TextInput
                     style={[
                       Styles.backgroundColorWhite,
@@ -694,27 +745,49 @@ const BlogDetail: React.FC<BlogDetailRouteProps> = (props: BlogDetailRouteProps)
 
                   <TouchableOpacity
                     activeOpacity={0.7}
+                    disabled={apiLoading}
                     style={[
                       Styles.backgroundPrimaryColor,
                       Styles.borderTopRightRadius5,
                       Styles.paddingHorizontal16,
                       Styles.paddingVertical12,
                       Styles.borderBottomRightRadius5,
+                      Styles.Width102,
+                      Styles.center,
                     ]}
                     onPress={() => _handleSubscribe()}
                   >
-                    <Text
-                      style={[
-                        Styles.fontSize14,
-                        Styles.lineHeight20,
-                        Styles.colorWhite,
-                        Styles.poppinsRegular,
-                      ]}
-                    >
-                      Subscribe
-                    </Text>
+                    {apiLoading == true ? (
+                      <ScreenLoader type={1} />
+                    ) : (
+                      <Text
+                        style={[
+                          Styles.fontSize14,
+                          Styles.lineHeight20,
+                          Styles.colorWhite,
+                          Styles.poppinsRegular,
+                        ]}
+                      >
+                        Subscribe
+                      </Text>
+                    )}
                   </TouchableOpacity>
                 </View>
+                {emailError && (
+                  <View style={[]}>
+                    <Text
+                      style={[
+                        Styles.poppinsRegular,
+                        Styles.fontSize12,
+                        Styles.lineHeight16,
+                        Styles.colorErrorRed,
+                      ]}
+                    >
+                      {'* '}
+                      {emailError}
+                    </Text>
+                  </View>
+                )}
               </View>
             </View>
           </ScrollView>

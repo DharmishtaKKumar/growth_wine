@@ -185,55 +185,31 @@ const RiskGrowth: React.FC<RiskGrowthProps> = (props: RiskGrowthProps) => {
                   </View>
                 </View>
                 <View style={[Styles.paddingHorizontal40, Styles.paddingTop20]}>
-                  <View style={[Styles.row, Styles.flexOne, Styles.flexWrap]}>
+                  <Text
+                    style={[
+                      Styles.poppinsRegular,
+                      Styles.fontSize14,
+                      Styles.lineHeight22,
+                      Styles.colorWhite,
+                      Styles.textAlignCenter,
+                    ]}
+                  >
+                    {content?.risk_score?.prefix_text}{' '}
                     <Text
                       style={[
-                        Styles.poppinsRegular,
+                        Styles.poppinsMedium,
                         Styles.fontSize14,
-                        Styles.lineHeight22,
-                        Styles.colorWhite,
-                        Styles.textAlignCenter,
-                      ]}
-                    >
-                      {content?.risk_score?.prefix_text}{' '}
-                    </Text>
-                    <View
-                      style={[
-                        Styles.Height24,
-                        Styles.center,
+                        Styles.lineHeight16,
                         Styles.backgroundColorWhite15,
                         Styles.borderRadius16,
-                        Styles.paddingHorizontal6,
-                        Styles.paddingVertical2,
+                        Styles.overFlow,
+                        { color: _getRiskColor(content?.risk_score?.investment_style_text) },
                       ]}
                     >
-                      <Text
-                        style={[
-                          Styles.poppinsMedium,
-                          Styles.fontSize14,
-                          Styles.lineHeight16,
-                          Styles.textAlignCenter,
-                          { color: _getRiskColor(content?.risk_score?.investment_style_text) },
-                        ]}
-                      >
-                        {content?.risk_score?.risk_text}
-                      </Text>
-                    </View>
-                    <Text
-                      style={[
-                        Styles.poppinsRegular,
-                        Styles.fontSize14,
-                        Styles.lineHeight22,
-                        Styles.colorWhite,
-                        // Styles.textAlignCenter,
-                        Styles.flexOne,
-                        // Styles.flexWrap
-                      ]}
-                    >
-                      {' '}
-                      {content?.risk_score?.suffix_text}
-                    </Text>
-                  </View>
+                      {` ${content?.risk_score?.risk_text} `}
+                    </Text>{' '}
+                    {content?.risk_score?.suffix_text}
+                  </Text>
                 </View>
               </View>
             )}
