@@ -99,9 +99,9 @@ const FundList: React.FC = () => {
     const selectedTabObj = TABS.find((tab) => tab.id === id);
     if (selectedTabObj) {
       if (selectedTabObj.name === 'All') {
-        _getFundList(pageNum, {}); // pass pageNum first
+        _getFundList(1, {}); // pass pageNum first
       } else {
-        _getFundList(pageNum, { scheme_category: selectedTabObj.name });
+        _getFundList(1, { scheme_category: selectedTabObj.name });
       }
     }
   };
@@ -175,7 +175,17 @@ const FundList: React.FC = () => {
   const _handlePagination = (page_num: number) => {
     if (footerLoader == false && endReached == false) {
       setFooterLoader(true);
-      _getFundList(page_num);
+      const currentCategory =
+        selectedTab !== 1 ? TABS.find((t) => t.id === selectedTab)?.name : null;
+      _getFundList(
+        page_num,
+        {
+          ...selectedFilters,
+          scheme_category: currentCategory,
+        },
+        schemeName,
+        returns,
+      );
       setPageNum(page_num);
     }
   };

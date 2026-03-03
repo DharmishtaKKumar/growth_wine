@@ -204,8 +204,8 @@ const Wedding: React.FC<WeddingRouteProps> = (props: WeddingRouteProps) => {
           setYear(meta_data?.tenure?.default);
           setLumpsum(0);
         }
-        setScreenLoader(false);
       }
+      setScreenLoader(false);
     } catch (err) {
       console.log('Something went wrong while fetching data. ', err);
       setScreenLoader(false);

@@ -210,8 +210,8 @@ const CustomGoal: React.FC<CustomGoalRouteProps> = (props: CustomGoalRouteProps)
           setLumpsum(0);
           setMetaData(response?.data?.admin_configured?.meta_data);
         }
-        setScreenLoader(false);
       }
+      setScreenLoader(false);
     } catch (err) {
       console.log('Something went wrong while fetching data. ', err);
       setScreenLoader(false);

@@ -176,7 +176,7 @@ const House: React.FC<HouseGoalProps> = (props: HouseGoalProps) => {
     try {
       const params = { investment_type_id: investment_type_id, is_invested: false };
       const response = await _getGoalDetail(params);
-      console.log('response ::=>', JSON.stringify(response), params);
+      console.log('response ::=>', JSON.stringify(response), JSON.stringify(params));
       if (response?.status_code == 200) {
         setGoalDetail(response?.data);
         const meta_data = response?.data?.admin_configured?.meta_data;
@@ -204,8 +204,8 @@ const House: React.FC<HouseGoalProps> = (props: HouseGoalProps) => {
           setYear(meta_data?.tenure.default);
           setLumpsum(0);
         }
-        setScreenLoader(false);
       }
+      setScreenLoader(false);
     } catch (err) {
       console.log('Something went wrong while fetching data. ', err);
       setScreenLoader(false);

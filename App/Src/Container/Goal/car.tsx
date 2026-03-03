@@ -202,8 +202,8 @@ const Car: React.FC<CarRouteProps> = (props: CarRouteProps) => {
           setYear(meta_data?.tenure.default);
           setLumpsum(0);
         }
-        setScreenLoader(false);
       }
+      setScreenLoader(false);
     } catch (err) {
       console.log('Something went wrong while fetching data. ', err);
       setScreenLoader(false);
