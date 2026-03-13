@@ -499,14 +499,14 @@ const Profile: React.FC = () => {
               <ProfileDetails
                 title={'Permanent address'}
                 data={profileData?.permanent_address ? profileData?.permanent_address : '-'}
-                edit={profileData?.permanent_address != null}
-                onEdit={() => _handleEditButton(1)}
+                edit={false}
+                // onEdit={() => _handleEditButton(1)}
               />
               <ProfileDetails
                 title={'Communication address'}
                 data={profileData?.communication_address ? profileData?.communication_address : '-'}
-                edit={profileData?.communication_address != null}
-                onEdit={() => _handleEditButton(2)}
+                edit={false}
+                // onEdit={() => _handleEditButton(2)}
               />
               <ProfileDetails
                 title={'Marital status'}

@@ -780,7 +780,7 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
                             Styles.paddingTop4,
                           ]}
                         >
-                          {data?.risk_profile}
+                          {data?.risk}
                         </Text>
                       </View>
                     </View>
