@@ -312,7 +312,7 @@ const AddPan: React.FC = () => {
         <PrimaryButton
           type={1}
           loading={apiLoading}
-          isDisabled={apiLoading || (pan.length === 10 && dob.length > 0)}
+          isDisabled={apiLoading || pan.length != 10 || dob.length <= 0}
           card={false}
           label="Proceed to verify KYC"
           onPress={_handleOnPress}

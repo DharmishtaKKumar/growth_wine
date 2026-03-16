@@ -286,7 +286,7 @@ const Login: React.FC<LoginRouteProps> = (props: LoginRouteProps) => {
             <PrimaryButton
               type={1}
               label={'Get OTP'}
-              isDisabled={false}
+              isDisabled={apiLoading || !phoneNumber}
               loading={apiLoading}
               card={false}
               onPress={_handleContinue}

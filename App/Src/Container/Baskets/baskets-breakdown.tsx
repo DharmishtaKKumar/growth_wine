@@ -409,7 +409,7 @@ const BasketsBreakdown: React.FC<BasketBreakdownRouteProp> = (props: BasketBreak
             Styles.paddingVertical2,
           ]}
         >
-          Basket breadown
+          Basket breakdown
         </Text>
 
         <View style={[Styles.alignSelfCenter, Styles.marginTop8]}>

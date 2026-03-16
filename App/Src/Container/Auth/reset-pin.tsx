@@ -233,7 +233,7 @@ const ResetPin: React.FC<ResetPinProps> = (props: ResetPinProps) => {
             <PrimaryButton
               type={1}
               label={'Confirm'}
-              isDisabled={apiLoading}
+              isDisabled={apiLoading || pin.length != 4 || confirmPin.length != 4}
               loading={apiLoading}
               card={false}
               onPress={_handleConfirm}
