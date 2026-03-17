@@ -42,7 +42,7 @@ const ForgotPin: React.FC<ForgotPinRouteProps> = (props: ForgotPinRouteProps) =>
 
   const [phoneNumber, setPhoneNumber] = useState<string>(props.route.params?.phone_number);
   const [phoneError, setPhoneError] = useState<string>('');
-  const [countryCode, setCountryCode] = useState<string>(props.route.params?.phone_number);
+  const [countryCode, setCountryCode] = useState<string>(props.route.params?.country_code);
   const [focusId, setFocusId] = useState<string>('');
   const [apiLoading, setApiLoading] = useState<boolean>(false);
 

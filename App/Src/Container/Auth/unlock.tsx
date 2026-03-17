@@ -161,7 +161,7 @@ const Unlock: React.FC = () => {
 
       const api = 'auth/validate-refresh-token';
       const response = await Service(true, api, null, refresh_token);
-      // console.log(api, 'response ::=>', JSON.stringify(response), null, refresh_token);
+      console.log(api, 'response ::=>', JSON.stringify(response), null, refresh_token);
 
       const secure_string = await EncryptedStorage.getItem('@BIOMETRIC');
       console.log('secure string:::', secure_string);
@@ -310,7 +310,7 @@ const Unlock: React.FC = () => {
             <PrimaryButton
               type={1}
               label={'Confirm'}
-              isDisabled={apiLoading}
+              isDisabled={apiLoading || pin.length != 4}
               loading={apiLoading}
               card={false}
               onPress={_handleConfirm}
