@@ -70,9 +70,7 @@ const PortfolioDetail: React.FC<PortfolioDetailRouteProps> = (props: PortfolioDe
   const [date, setDate] = useState<string>('');
   const [suffix, setSuffix] = useState<string>('');
   const [redeemModal, setRedeemModal] = useState<boolean>(false);
-  const [investmentType, setInvestmentType] = useState<number>(
-    props?.route?.params?.investment_type_id,
-  );
+  const [type, setType] = useState<number>(props?.route?.params?.type);
   const [investmentId, setInvestmentId] = useState<number>(props?.route?.params?.investment_id);
   const [fundWise] = useState<boolean>(props?.route?.params?.fund_wise);
 
@@ -80,15 +78,12 @@ const PortfolioDetail: React.FC<PortfolioDetailRouteProps> = (props: PortfolioDe
     if (props?.route?.params?.fund_wise == true) {
       _getPortfolioData(props?.route?.params?.investment_id);
     } else {
-      _getPortfolioDetail(
-        props?.route?.params?.investment_type_id,
-        props?.route?.params?.investment_id,
-      );
+      _getPortfolioDetail(props?.route?.params?.type, props?.route?.params?.investment_id);
     }
 
-    setInvestmentType(props?.route?.params?.investment_type_id);
+    setType(props?.route?.params?.type);
     setInvestmentId(props?.route?.params?.investment_id);
-  }, [props?.route?.params?.investment_type_id, props?.route?.params?.investment_id, isFocused]);
+  }, [props?.route?.params?.type, props?.route?.params?.investment_id, isFocused]);
 
   // Function - handle accordion scroll
   const _handleAccordion = (index: number, is_active: boolean) => {
@@ -115,8 +110,8 @@ const PortfolioDetail: React.FC<PortfolioDetailRouteProps> = (props: PortfolioDe
 
   // Function - handle Invest
   const _handleInvest = () => {
-    if (investmentType == 2 || investmentType == 3) {
-      const invest_type = investmentType === 2 ? 'mf' : 'basket';
+    if (type == 2 || type == 3) {
+      const invest_type = type === 2 ? 'mf' : 'basket';
       const params: any = {
         id: investmentId,
         type: 2,
@@ -125,7 +120,7 @@ const PortfolioDetail: React.FC<PortfolioDetailRouteProps> = (props: PortfolioDe
         invest_type,
       };
 
-      if (investmentType == 3) {
+      if (type == 3) {
         params.data = {
           name: dashboardData?.investment_type_name,
           image: dashboardData?.image,
@@ -184,19 +179,19 @@ const PortfolioDetail: React.FC<PortfolioDetailRouteProps> = (props: PortfolioDe
   };
 
   // API Function - get portfolio detail
-  async function _getPortfolioDetail(investment_type_id: number, investment_id: number) {
+  async function _getPortfolioDetail(type: number, investment_id: number) {
     const get = false;
     const api = 'portfolio/detail';
     const token = null;
     const params = {
-      investment_type_id: investment_type_id,
+      type: type,
       investment_id: investment_id,
     };
     try {
       const response = await Service(get, api, params, token);
       console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
       if (response.status_code == 200) {
-        if (investment_type_id == 1 || investment_type_id == 3) {
+        if (type == 1 || type == 3) {
           const sip_date = response?.data?.dashboard?.sip_date;
           const date = sip_date?.split('-')[0];
           setDashBoardData(response?.data?.dashboard);
@@ -467,7 +462,7 @@ const PortfolioDetail: React.FC<PortfolioDetailRouteProps> = (props: PortfolioDe
                           Styles.colorWhite,
                         ]}
                       >
-                        {investmentType == 1 ? 'Goal' : investmentType == 2 ? 'Fund' : 'Basket'}
+                        {type == 1 ? 'Goal' : type == 2 ? 'Fund' : 'Basket'}
                       </Text>
                     </View>
                   </View>
@@ -683,7 +678,7 @@ const PortfolioDetail: React.FC<PortfolioDetailRouteProps> = (props: PortfolioDe
               </View>
             ) : (
               <>
-                {(investmentType == 1 || investmentType == 3) && (
+                {(type == 1 || type == 3) && (
                   <View style={[Styles.marginBottom8]}>
                     <Text
                       style={[

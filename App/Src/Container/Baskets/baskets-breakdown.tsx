@@ -210,7 +210,7 @@ const BasketsBreakdown: React.FC<BasketBreakdownRouteProp> = (props: BasketBreak
     return params;
   };
 
-  // API  Function - mf confirm invest
+  // API  Function - basket confirm invest
   async function _basketConfirmInvest(payment: any) {
     setApiLoading(true);
     const get = false;

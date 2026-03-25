@@ -388,7 +388,7 @@ const SignUp: React.FC<SignUpRouteProps> = (props: SignUpRouteProps) => {
             <PrimaryButton
               type={1}
               label={'Get OTP'}
-              isDisabled={false}
+              isDisabled={apiLoading || !phoneNumber || !email}
               loading={apiLoading}
               card={false}
               onPress={_handleContinue}

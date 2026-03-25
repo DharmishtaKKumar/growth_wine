@@ -34,7 +34,7 @@ import { SuccessModal, SyncInvestmentModal, VerifyOtpModal } from '../../Compone
 
 // define types
 type RootStackParamList = {
-  'portfolio-detail': { investment_type_id: number; investment_id: number };
+  'portfolio-detail': { type: number; investment_id: number };
 };
 
 // define navigation type
@@ -151,7 +151,7 @@ const Portfolio: React.FC<PortfolioRouteProps> = (props: PortfolioRouteProps) =>
   // Function - handle PortfolioDetail
   const _handlePortfolioDetail = (data: any) => {
     navigation.navigate('portfolio-detail', {
-      investment_type_id: data?.investment_type_id,
+      type: data?.type,
       investment_id: data?.investment_id,
       fund_wise: fundWise,
     });

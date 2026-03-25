@@ -447,7 +447,7 @@ const CreatePin: React.FC<CreatePinRouteProps> = (props: CreatePinRouteProps) =>
             <PrimaryButton
               type={1}
               label={'Confirm'}
-              isDisabled={false}
+              isDisabled={apiLoading || (!createPin && !pin) || (createPin && !confirmPin)}
               loading={apiLoading}
               card={false}
               onPress={_handleConfirm}
