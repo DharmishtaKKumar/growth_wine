@@ -18,6 +18,8 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import LinearGradient from 'react-native-linear-gradient';
+import Toast from 'react-native-toast-message';
+import { useSelector } from 'react-redux';
 
 // manual import
 import { COLORS, CONSTANTS, Styles } from '../../../Theme';
@@ -28,32 +30,31 @@ import { PrimaryButton } from '../../Component/Button';
 import { AccountStatus, PaymentMethodModal, VerifyOtpModal } from '../../Component/Modal';
 import { Statusbar } from '../../Component/Statusbar';
 import { Service } from '../../../Service';
-import Toast from 'react-native-toast-message';
-import { useSelector } from 'react-redux';
+import { _formatToRupees } from '../../../Helper';
 
-const BASKETS = [
-  {
-    id: 1,
-    name: 'Parag Parikh Flexi Cap Fund Direct Growth',
-    image: Images.fund_2,
-    amount: '4,500',
-    quantity: '2',
-  },
-  {
-    id: 2,
-    name: 'UTI Nifty200 Momentum 30 Index Fund Direct Growth',
-    image: Images.portfolio_2,
-    amount: '500',
-    quantity: '4',
-  },
-  {
-    id: 3,
-    name: 'Zerodha Nifty 1D Rate Liquid ETF',
-    image: Images.fund_3,
-    amount: '500',
-    quantity: '1',
-  },
-];
+// const BASKETS = [
+//   {
+//     id: 1,
+//     name: 'Parag Parikh Flexi Cap Fund Direct Growth',
+//     image: Images.fund_2,
+//     amount: '4,500',
+//     quantity: '2',
+//   },
+//   {
+//     id: 2,
+//     name: 'UTI Nifty200 Momentum 30 Index Fund Direct Growth',
+//     image: Images.portfolio_2,
+//     amount: '500',
+//     quantity: '4',
+//   },
+//   {
+//     id: 3,
+//     name: 'Zerodha Nifty 1D Rate Liquid ETF',
+//     image: Images.fund_3,
+//     amount: '500',
+//     quantity: '1',
+//   },
+// ];
 
 // define types
 type RootStackParamList = {
@@ -94,10 +95,18 @@ const BasketsBreakdown: React.FC<BasketBreakdownRouteProp> = (props: BasketBreak
   const [investment] = useState<number>(props?.route?.params?.investment);
   const [accountStatusModal, setAccountStatusModal] = useState<boolean>(false);
   const [accountStatus, setAccountStatus] = useState<number>(1);
+  const [breakdownData, setBreakdownData] = useState<any>([]);
+  // const [screenLoader, setScreenLoader] = useState<boolean>(true);
 
   useEffect(() => {
     _getPaymentMethods();
     setData(props.route.params?.data);
+    _getInvestmentBreakdown(
+      props.route.params?.id,
+      props.route.params?.lumpsum_amount,
+      props.route.params?.sip_amount,
+      props?.route?.params?.investment,
+    );
   }, []);
 
   // set kyc account status
@@ -165,6 +174,37 @@ const BasketsBreakdown: React.FC<BasketBreakdownRouteProp> = (props: BasketBreak
     console.log('OTP :: ', otp);
     _basketInvest(otp);
   };
+
+  // API Function - get invest
+  async function _getInvestmentBreakdown(
+    investment_type_id: number,
+    lumpsum: number,
+    sip_amount: number,
+    type: number,
+  ) {
+    const get = false;
+    const api = 'goal/investment-breakdown';
+    const token = null;
+    const params = {
+      investment_id: null,
+      investment_type_id: investment_type_id,
+      lumpsum: type == 1 ? null : lumpsum,
+      sip: {
+        amount: type == 2 ? null : sip_amount,
+      },
+    };
+    try {
+      const response = await Service(get, api, params, token);
+      console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
+      if (response?.status_code == 200) {
+        setBreakdownData(response?.data?.funds);
+      }
+      // setScreenLoader(false);
+    } catch (err) {
+      console.log('Something went wrong', err);
+      // setScreenLoader(false);
+    }
+  }
 
   // API  Function - get payment methods
   async function _getPaymentMethods() {
@@ -392,7 +432,7 @@ const BasketsBreakdown: React.FC<BasketBreakdownRouteProp> = (props: BasketBreak
                       Styles.marginLeft4,
                     ]}
                   >
-                    ₹9,000
+                    ₹{_formatToRupees(sipAmount)}
                   </Text>
                 </Text>
               </View>
@@ -414,7 +454,7 @@ const BasketsBreakdown: React.FC<BasketBreakdownRouteProp> = (props: BasketBreak
 
         <View style={[Styles.alignSelfCenter, Styles.marginTop8]}>
           <FlatList
-            data={BASKETS}
+            data={breakdownData}
             bounces={false}
             overScrollMode={'never'}
             keyboardShouldPersistTaps="always"
@@ -422,7 +462,7 @@ const BasketsBreakdown: React.FC<BasketBreakdownRouteProp> = (props: BasketBreak
             style={[Styles.flexGrowOne]}
             keyExtractor={(item, i) => `key-${i}`}
             renderItem={({ item, index }) => {
-              const isLastItem = index === BASKETS.length - 1;
+              const isLastItem = index === breakdownData.length - 1;
               return (
                 <View
                   style={[
@@ -462,7 +502,7 @@ const BasketsBreakdown: React.FC<BasketBreakdownRouteProp> = (props: BasketBreak
                           Styles.Width226,
                         ]}
                       >
-                        {item.name}
+                        {item.scheme_name}
                       </Text>
 
                       <Text
