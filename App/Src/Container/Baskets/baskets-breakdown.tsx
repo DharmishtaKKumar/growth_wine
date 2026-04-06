@@ -31,6 +31,7 @@ import { AccountStatus, PaymentMethodModal, VerifyOtpModal } from '../../Compone
 import { Statusbar } from '../../Component/Statusbar';
 import { Service } from '../../../Service';
 import { _formatToRupees } from '../../../Helper';
+import { ScreenLoader } from '../../Component/Others';
 
 // const BASKETS = [
 //   {
@@ -96,7 +97,7 @@ const BasketsBreakdown: React.FC<BasketBreakdownRouteProp> = (props: BasketBreak
   const [accountStatusModal, setAccountStatusModal] = useState<boolean>(false);
   const [accountStatus, setAccountStatus] = useState<number>(1);
   const [breakdownData, setBreakdownData] = useState<any>([]);
-  // const [screenLoader, setScreenLoader] = useState<boolean>(true);
+  const [screenLoader, setScreenLoader] = useState<boolean>(true);
 
   useEffect(() => {
     _getPaymentMethods();
@@ -197,12 +198,12 @@ const BasketsBreakdown: React.FC<BasketBreakdownRouteProp> = (props: BasketBreak
       const response = await Service(get, api, params, token);
       console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
       if (response?.status_code == 200) {
-        setBreakdownData(response?.data?.funds);
+        setBreakdownData(response?.data?.fund_summary);
       }
-      // setScreenLoader(false);
+      setScreenLoader(false);
     } catch (err) {
       console.log('Something went wrong', err);
-      // setScreenLoader(false);
+      setScreenLoader(false);
     }
   }
 
@@ -345,13 +346,7 @@ const BasketsBreakdown: React.FC<BasketBreakdownRouteProp> = (props: BasketBreak
       forceInset={CONSTANTS.forceInset}
     >
       <Statusbar type={1} />
-      <ScrollView
-        keyboardShouldPersistTaps={'always'}
-        bounces={false}
-        style={[Styles.backgroundColorWhite, Styles.paddingHorizontal16]}
-        showsVerticalScrollIndicator={false}
-        overScrollMode="never"
-      >
+      <View style={[Styles.paddingHorizontal16]}>
         <TouchableOpacity
           activeOpacity={0.8}
           style={[Styles.alignSelfFlexStart, Styles.marginTop16, Styles.marginBottom12]}
@@ -370,183 +365,200 @@ const BasketsBreakdown: React.FC<BasketBreakdownRouteProp> = (props: BasketBreak
         >
           Invest
         </Text>
-        <LinearGradient
-          start={{ x: 0, y: 0 }}
-          end={{ x: 0, y: 0.85 }}
-          locations={[0, 1]}
-          colors={['#0F0F0F', '#29164F']}
-          style={[
-            Styles.borderRadius16,
-            Styles.alignSelfCenter,
-            Styles.marginTop16,
-            Styles.marginBottom12,
-          ]}
-        >
-          <ImageBackground
-            source={Images.finger_print_1}
-            style={[Styles.padding12, Styles.Width328]}
+      </View>
+      {screenLoader == true ? (
+        <View style={[Styles.flexOne, Styles.center]}>
+          <ScreenLoader type={2} />
+        </View>
+      ) : (
+        <>
+          <ScrollView
+            keyboardShouldPersistTaps={'always'}
+            bounces={false}
+            style={[Styles.backgroundColorWhite, Styles.paddingHorizontal16]}
+            showsVerticalScrollIndicator={false}
+            overScrollMode="never"
           >
-            <View style={[Styles.rowCenter]}>
-              <View
-                style={[
-                  Styles.HeightWidth44,
-                  Styles.center,
-                  Styles.marginRight8,
-                  Styles.backgroundColorWhite,
-                  Styles.borderRadius40,
-                  Styles.padding2,
-                ]}
+            <LinearGradient
+              start={{ x: 0, y: 0 }}
+              end={{ x: 0, y: 0.85 }}
+              locations={[0, 1]}
+              colors={['#0F0F0F', '#29164F']}
+              style={[
+                Styles.borderRadius16,
+                Styles.alignSelfCenter,
+                Styles.marginTop16,
+                Styles.marginBottom12,
+              ]}
+            >
+              <ImageBackground
+                source={Images.finger_print_1}
+                style={[Styles.padding12, Styles.Width328]}
               >
-                <Image
-                  source={{ uri: data.image }}
-                  style={[Styles.HeightWidth40, Styles.resizeModeContain]}
-                />
-              </View>
-
-              <View>
-                <Text
-                  style={[
-                    Styles.poppinsSemiBold,
-                    Styles.fontSize16,
-                    Styles.lineHeight18,
-                    Styles.colorWhite,
-                  ]}
-                >
-                  {data.name}
-                </Text>
-                <Text
-                  style={[
-                    Styles.poppinsRegular,
-                    Styles.fontSize10,
-                    Styles.lineHeight12,
-                    Styles.colorWhite,
-                    Styles.marginTop6,
-                  ]}
-                >
-                  Investment amount{' '}
-                  <Text
+                <View style={[Styles.rowCenter]}>
+                  <View
                     style={[
-                      Styles.interMedium,
-                      Styles.fontSize14,
-                      Styles.lineHeight18,
-                      Styles.marginLeft4,
+                      Styles.HeightWidth44,
+                      Styles.center,
+                      Styles.marginRight8,
+                      Styles.backgroundColorWhite,
+                      Styles.borderRadius40,
+                      Styles.padding2,
                     ]}
                   >
-                    ₹{_formatToRupees(sipAmount)}
-                  </Text>
-                </Text>
-              </View>
-            </View>
-          </ImageBackground>
-        </LinearGradient>
+                    <Image
+                      source={{ uri: data.image }}
+                      style={[Styles.HeightWidth40, Styles.resizeModeContain]}
+                    />
+                  </View>
 
-        <Text
-          style={[
-            Styles.poppinsSemiBold,
-            Styles.fontSize12,
-            Styles.lineHeight20,
-            Styles.colorBlack,
-            Styles.paddingVertical2,
-          ]}
-        >
-          Basket breakdown
-        </Text>
-
-        <View style={[Styles.alignSelfCenter, Styles.marginTop8]}>
-          <FlatList
-            data={breakdownData}
-            bounces={false}
-            overScrollMode={'never'}
-            keyboardShouldPersistTaps="always"
-            showsVerticalScrollIndicator={false}
-            style={[Styles.flexGrowOne]}
-            keyExtractor={(item, i) => `key-${i}`}
-            renderItem={({ item, index }) => {
-              const isLastItem = index === breakdownData.length - 1;
-              return (
-                <View
-                  style={[
-                    Styles.Width328,
-                    Styles.row,
-                    Styles.paddingHorizontal8,
-                    Styles.paddingVertical12,
-                    Styles.backgroundColorPowderPink,
-                    !isLastItem && Styles.marginBottom8,
-                    Styles.borderRadius8,
-                  ]}
-                >
-                  <Image
-                    source={item.image}
-                    style={[
-                      Styles.Height32,
-                      Styles.Width32,
-                      Styles.borderRadius48,
-                      Styles.marginRight8,
-                    ]}
-                  />
-                  <View style={[Styles.flexOne]}>
-                    <View
+                  <View>
+                    <Text
                       style={[
-                        Styles.rowSpace,
-                        Styles.paddingBottom4,
-                        Styles.borderBottomWidth1,
-                        Styles.borderBottomColorWhite,
+                        Styles.poppinsSemiBold,
+                        Styles.fontSize16,
+                        Styles.lineHeight18,
+                        Styles.colorWhite,
                       ]}
                     >
-                      <Text
-                        style={[
-                          Styles.poppinsRegular,
-                          Styles.fontSize12,
-                          Styles.lineHeight16,
-                          Styles.colorBlack,
-                          Styles.Width226,
-                        ]}
-                      >
-                        {item.scheme_name}
-                      </Text>
-
-                      <Text
-                        style={[
-                          Styles.poppinsSemiBold,
-                          Styles.fontSize12,
-                          Styles.lineHeight16,
-                          Styles.colorBlack,
-                          Styles.paddingVertical2,
-                        ]}
-                      >
-                        <Text style={[Styles.interSemiBold]}>₹</Text>
-                        {item.amount}
-                      </Text>
-                    </View>
+                      {data.name}
+                    </Text>
                     <Text
                       style={[
                         Styles.poppinsRegular,
-                        Styles.fontSize12,
-                        Styles.lineHeight16,
-                        Styles.colorBlack,
-                        Styles.Width226,
-                        Styles.marginTop4,
+                        Styles.fontSize10,
+                        Styles.lineHeight12,
+                        Styles.colorWhite,
+                        Styles.marginTop6,
                       ]}
                     >
-                      Qty: <Text style={[Styles.poppinsMedium]}>{item.quantity}</Text>
+                      Investment amount{' '}
+                      <Text
+                        style={[
+                          Styles.interMedium,
+                          Styles.fontSize14,
+                          Styles.lineHeight18,
+                          Styles.marginLeft4,
+                        ]}
+                      >
+                        ₹{_formatToRupees(sipAmount)}
+                      </Text>
                     </Text>
                   </View>
                 </View>
-              );
-            }}
-          />
-        </View>
-      </ScrollView>
-      <View style={[Styles.margin16]}>
-        <PrimaryButton
-          type={1}
-          label="Pay now"
-          loading={false}
-          isDisabled={false}
-          card={false}
-          onPress={_handlePayNow}
-        />
-      </View>
+              </ImageBackground>
+            </LinearGradient>
+
+            <Text
+              style={[
+                Styles.poppinsSemiBold,
+                Styles.fontSize12,
+                Styles.lineHeight20,
+                Styles.colorBlack,
+                Styles.paddingVertical2,
+              ]}
+            >
+              Basket breakdown
+            </Text>
+
+            <View style={[Styles.alignSelfCenter, Styles.marginTop8]}>
+              <FlatList
+                data={breakdownData}
+                bounces={false}
+                overScrollMode={'never'}
+                keyboardShouldPersistTaps="always"
+                showsVerticalScrollIndicator={false}
+                style={[Styles.flexGrowOne]}
+                keyExtractor={(item, i) => `key-${i}`}
+                renderItem={({ item, index }) => {
+                  const isLastItem = index === breakdownData.length - 1;
+                  return (
+                    <View
+                      style={[
+                        Styles.Width328,
+                        Styles.row,
+                        Styles.paddingHorizontal8,
+                        Styles.paddingVertical12,
+                        Styles.backgroundColorPowderPink,
+                        !isLastItem && Styles.marginBottom8,
+                        Styles.borderRadius8,
+                      ]}
+                    >
+                      <Image
+                        source={{ uri: item.fund_image }}
+                        style={[
+                          Styles.Height32,
+                          Styles.Width32,
+                          Styles.borderRadius48,
+                          Styles.marginRight8,
+                        ]}
+                      />
+                      <View style={[Styles.flexOne]}>
+                        <View
+                          style={[
+                            Styles.rowSpace,
+                            Styles.paddingBottom4,
+                            Styles.borderBottomWidth1,
+                            Styles.borderBottomColorWhite,
+                          ]}
+                        >
+                          <Text
+                            style={[
+                              Styles.poppinsRegular,
+                              Styles.fontSize12,
+                              Styles.lineHeight16,
+                              Styles.colorBlack,
+                              Styles.Width226,
+                            ]}
+                          >
+                            {item.scheme_name}
+                          </Text>
+
+                          <Text
+                            style={[
+                              Styles.poppinsSemiBold,
+                              Styles.fontSize12,
+                              Styles.lineHeight16,
+                              Styles.colorBlack,
+                              Styles.paddingVertical2,
+                            ]}
+                          >
+                            <Text style={[Styles.interSemiBold]}>₹</Text>
+                            {_formatToRupees(item.total_amount)}
+                          </Text>
+                        </View>
+                        <Text
+                          style={[
+                            Styles.poppinsRegular,
+                            Styles.fontSize12,
+                            Styles.lineHeight16,
+                            Styles.colorBlack,
+                            Styles.Width226,
+                            Styles.marginTop4,
+                          ]}
+                        >
+                          Allocation:{' '}
+                          <Text style={[Styles.poppinsMedium]}>{item.allocation_percentage}%</Text>
+                        </Text>
+                      </View>
+                    </View>
+                  );
+                }}
+              />
+            </View>
+          </ScrollView>
+          <View style={[Styles.margin16]}>
+            <PrimaryButton
+              type={1}
+              label="Pay now"
+              loading={false}
+              isDisabled={false}
+              card={false}
+              onPress={_handlePayNow}
+            />
+          </View>
+        </>
+      )}
 
       {showOtpModal && (
         <VerifyOtpModal
