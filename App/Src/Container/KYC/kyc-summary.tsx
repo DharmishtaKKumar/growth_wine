@@ -239,7 +239,7 @@ const KycSummary: React.FC = () => {
                       style={[
                         Styles.poppinsMedium,
                         Styles.fontSize16,
-                        Styles.lineHeight16,
+                        Styles.lineHeight18,
                         Styles.colorBlack,
                       ]}
                     >

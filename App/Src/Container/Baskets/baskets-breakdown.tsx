@@ -189,7 +189,9 @@ const BasketsBreakdown: React.FC<BasketBreakdownRouteProp> = (props: BasketBreak
     const params = {
       investment_id: null,
       investment_type_id: investment_type_id,
-      lumpsum: type == 1 ? null : lumpsum,
+      lumpsum: {
+        amount: type == 1 ? null : lumpsum,
+      },
       sip: {
         amount: type == 2 ? null : sip_amount,
       },
@@ -441,7 +443,7 @@ const BasketsBreakdown: React.FC<BasketBreakdownRouteProp> = (props: BasketBreak
                           Styles.marginLeft4,
                         ]}
                       >
-                        ₹{_formatToRupees(sipAmount)}
+                        ₹{_formatToRupees(sipAmount ? sipAmount : lumpsumAmount)}
                       </Text>
                     </Text>
                   </View>
