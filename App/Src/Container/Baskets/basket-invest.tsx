@@ -509,9 +509,10 @@ const BasketInvest: React.FC<BasketRouteProps> = (props: BasketRouteProps) => {
       if (response.status_code == 200) {
         setShowOtpModal(false);
         navigation.navigate('web-view', {
-          url: response?.data?.link ?? '',
+          url: response?.data?.payment_link ?? '',
           type: 'PAYMENT',
           order_id: response?.data?.order_id,
+          callback_url: response?.data?.redirect_url ?? '',
         });
       } else {
         setShowOtpModal(false);

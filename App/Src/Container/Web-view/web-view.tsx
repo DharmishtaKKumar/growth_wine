@@ -135,7 +135,19 @@ const Webviews: React.FC<WebViewProps> = (props: WebViewProps) => {
 
   // Async WebView URL handler
   const handleWebNavigation = async (navState: any) => {
+    console.log('type is:::', type);
     if (props?.route?.params?.type === 'PAYMENT') {
+      const url = navState.url;
+      if (url == callbackUrl) {
+        _getPaymentStatus(orderId);
+      }
+      return;
+    }
+    if (props?.route?.params?.type === 'MANDATE') {
+      const url = navState.url;
+      if (url == callbackUrl) {
+        _getMandateStatus(mandateId);
+      }
       return;
     }
 
@@ -205,13 +217,12 @@ const Webviews: React.FC<WebViewProps> = (props: WebViewProps) => {
   };
 
   // API Function - get payment status
-  async function _getPaymentStatus(order_id: number, status: string) {
+  async function _getPaymentStatus(order_id: number) {
     const get = false;
     const api = 'payment/status';
     const token = null;
     const params = {
       order_id: order_id ? order_id : orderId,
-      status: status,
     };
     try {
       const response = await Service(get, api, params, token);
@@ -229,13 +240,12 @@ const Webviews: React.FC<WebViewProps> = (props: WebViewProps) => {
   }
 
   // API Function - get mandate status
-  async function _getMandateStatus(mandate_id: number, status: string) {
+  async function _getMandateStatus(mandate_id: number) {
     const get = false;
     const api = 'mandate/status';
     const token = null;
     const params = {
       mandate_id: mandate_id ? mandate_id : mandateId,
-      status: status,
     };
     try {
       const response = await Service(get, api, params, token);
