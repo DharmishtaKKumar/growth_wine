@@ -40,6 +40,7 @@ const Webviews: React.FC<WebViewProps> = (props: WebViewProps) => {
   const webViewRef = createRef();
 
   const [webUrl, setWebUrl] = useState<string>(props.route.params?.url);
+  const [callbackUrl, setCallbackUrl] = useState<string>(props.route.params?.callback_url);
   const [type, setType] = useState<string>(props.route.params?.type);
   // const [flow] = useState<string>(props.route.params?.flow);
   // const [failureMessage, setFailureMessage] = useState<string>('');
@@ -51,19 +52,21 @@ const Webviews: React.FC<WebViewProps> = (props: WebViewProps) => {
   const [mandateId] = useState<number>(props?.route?.params?.mandate_id);
   const [statusModal, setStatusModal] = useState<boolean>(false);
 
-  useEffect(() => {
-    // if (props?.route?.params?.type === 'PAYMENT') {
-    //   // _getPaymentStatus(props?.route?.params?.order_id, 'SUCCESS');
-    // } else if (props?.route?.params?.type === 'MANDATE') {
-    //   // _getMandateStatus(props?.route?.params?.mandate_id);
-    // }
-    setStatusModal(true);
-  }, []);
+  // useEffect(() => {
+  //   // if (props?.route?.params?.type === 'PAYMENT') {
+  //   //   // _getPaymentStatus(props?.route?.params?.order_id, 'SUCCESS');
+  //   // } else if (props?.route?.params?.type === 'MANDATE') {
+  //   //   // _getMandateStatus(props?.route?.params?.mandate_id);
+  //   // }
+  //   setStatusModal(true);
+  // }, []);
 
   useEffect(() => {
     setType(props.route.params?.type);
     setWebUrl(props.route.params?.url);
-  }, [props.route.params?.type, props.route.params?.url]);
+    setCallbackUrl(props.route.params?.callback_url);
+    console.log(callbackUrl);
+  }, [props.route.params?.type, props.route.params?.url, props.route.params?.callback_url]);
 
   useEffect(() => {
     const backHandler = BackHandler.addEventListener('hardwareBackPress', handleBackButtonClick);
@@ -137,7 +140,7 @@ const Webviews: React.FC<WebViewProps> = (props: WebViewProps) => {
     }
 
     try {
-      console.log('navState ::', navState);
+      console.log('navState ::', JSON.stringify(navState));
       let url = navState.url;
       const additional_param_status = url.search('&');
       let url_status = '';
