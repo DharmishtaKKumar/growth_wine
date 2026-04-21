@@ -592,10 +592,14 @@ const Home: React.FC = () => {
                                 Styles.poppinsMedium,
                                 Styles.fontSize14,
                                 Styles.lineHeight16,
-                                Styles.colorGreen,
+                                item.returns_percentage > 0
+                                  ? Styles.colorGreen
+                                  : item.returns_percentage < 0
+                                  ? Styles.colorErrorRed
+                                  : Styles.colorWhite,
                               ]}
                             >
-                              {item.returns_percentage}{' '}
+                              {item.returns_percentage}%{' '}
                               <Text
                                 style={[
                                   Styles.poppinsRegular,
