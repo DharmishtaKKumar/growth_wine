@@ -18,6 +18,7 @@ import { AccountStatus, DeleteModal, StatusModal, SuccessModal } from '../../Com
 import { StackNavigationProp } from '@react-navigation/stack';
 import { Service } from '../../../Service';
 import Images from '../../../Assets/Images';
+import { CustomNavBar } from '../../Component/Header';
 
 type RootStackParamList = {
   'kyc-summary': undefined;
@@ -265,6 +266,15 @@ const Webviews: React.FC<WebViewProps> = (props: WebViewProps) => {
   return (
     <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}>
       <View style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}>
+        <View style={[Styles.paddingHorizontal16, Styles.paddingTop16]}>
+          <CustomNavBar
+            type={1}
+            title=""
+            navigationEnabled={true}
+            paddingBottom={true}
+            onPress={handleBackButtonClick}
+          />
+        </View>
         <WebView
           ref={webViewRef}
           source={{ uri: webUrl }}

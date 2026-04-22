@@ -23,9 +23,17 @@ import { ManageSipCard } from '../../Component/Cards';
 
 import { useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
-import { ProceedCancelledModal, SuccessModal } from '../../Component/Modal';
+import { useSelector } from 'react-redux';
+import Toast from 'react-native-toast-message';
+import {
+  DropDownModal,
+  ProceedCancelledModal,
+  SuccessModal,
+  VerifyOtpModal,
+} from '../../Component/Modal';
 import { Statusbar } from '../../Component/Statusbar';
 import { Service } from '../../../Service';
+import { _getOTP } from '../../../Helper/api';
 import { EmptyList, ScreenLoader } from '../../Component/Others';
 
 const TABS = [
@@ -115,10 +123,19 @@ const ManageSIP: React.FC = () => {
   // useNavigation variable
   const navigation = useNavigation<NavigationType>();
 
+  const GENERAL_DATA = useSelector((state: any) => state.Reducer.GENERAL_DATA);
+
   // useState variables
   const [selectedTabId, setSelectedTabId] = useState<number>(1);
   const [cancelOrNotModalStatus, setCancelOrNotModalStatus] = useState<boolean>(false);
   const [successModalStatus, setSuccessModalStatus] = useState<boolean>(false);
+  const [cancelReasonModalStatus, setCancelReasonModalStatus] = useState<boolean>(false);
+  const [selectedSip, setSelectedSip] = useState<any>(null);
+  const [selectedReasonId, setSelectedReasonId] = useState<number | null>(null);
+  const [showOtpModal, setShowOtpModal] = useState<boolean>(false);
+  const [invalidOtp, setInvalidOtp] = useState<boolean>(false);
+  const [apiLoading, setApiLoading] = useState<boolean>(false);
+  const [otpLoader, setOtpLoader] = useState<boolean>(false);
   const [screenLoader, setScreenLoader] = useState<boolean>(true);
   const [activeSips, setActiveSips] = useState<any>([]);
   const [cancelledSips, setCancelledSips] = useState<any>([]);
@@ -150,12 +167,14 @@ const ManageSIP: React.FC = () => {
   }
 
   //Function to handle the sip navigation
-  const _handleSipNavigation = (type: number) => {
+  const _handleSipNavigation = (type: number, item: any) => {
     if (type == 1) {
+      setSelectedSip(item);
       setCancelOrNotModalStatus(true);
     } else if (type == 2) {
       navigation.navigate('manage-edit-sip');
     } else {
+      setSelectedSip(item);
       setCancelOrNotModalStatus(true);
     }
   };
@@ -170,10 +189,24 @@ const ManageSIP: React.FC = () => {
     if (type == 1) {
       setCancelOrNotModalStatus(false);
     } else {
-      setSuccessModalStatus(true);
       setCancelOrNotModalStatus(false);
+      setCancelReasonModalStatus(true);
     }
   };
+
+  //Function to handle cancel reason selection (Confirm)
+  const _handleCancelReasonSelect = (item: any) => {
+    console.log('cancel reason id:', item?.id, 'sip_id:', selectedSip?.sip_id);
+    setSelectedReasonId(item?.id);
+    setApiLoading(true);
+    _getOtp(false);
+  };
+
+  // Function - handle otp verification
+  const _handleOtp = (otp: string) => {
+    _cancelSIP(otp);
+  };
+
   //Function to handle the successModal button
   const _handleSuccessModalButtons = (type: number) => {
     if (type == 1) {
@@ -181,6 +214,8 @@ const ManageSIP: React.FC = () => {
     } else {
       setSuccessModalStatus(false);
     }
+    setSelectedSip(null);
+    setSelectedReasonId(null);
   };
 
   // handling the pagination
@@ -276,6 +311,61 @@ const ManageSIP: React.FC = () => {
     } catch (err) {
       console.log('Something went wrong while fetching data.', err);
       setScreenLoader(false);
+    }
+  }
+
+  // Function - API get otp
+  async function _getOtp(otp_type: boolean) {
+    setInvalidOtp(false);
+    try {
+      const params = {
+        otp_type: otp_type == true ? 2 : 1,
+        type: 'Cancel SIP',
+      };
+      const response = await _getOTP(params);
+      console.log('EMAIL OTP :: ==>', JSON.stringify(response), 'params:', params);
+      if (response.status_code == 200) {
+        setCancelReasonModalStatus(false);
+        setShowOtpModal(true);
+      } else {
+        Toast.show({ type: 'failure', text1: response.message });
+      }
+      setApiLoading(false);
+    } catch (err) {
+      console.log('Something went wrong while fetching data. ', err);
+      setApiLoading(false);
+    }
+  }
+
+  // API Function - cancel sip
+  async function _cancelSIP(otp: string) {
+    const get = false;
+    const api = 'sip/cancel';
+    const token = null;
+    const params = {
+      sip_id: selectedSip?.sip_id,
+      cancellation_reason_id: selectedReasonId,
+      otp: otp,
+    };
+    setOtpLoader(true);
+    try {
+      const response = await Service(get, api, params, token);
+      console.log(api, '==>', JSON.stringify(response), JSON.stringify(params));
+      if (response.status_code == 200) {
+        setInvalidOtp(false);
+        setShowOtpModal(false);
+        setSuccessModalStatus(true);
+        setPageNum(1);
+        setEndReached(false);
+        _getActiveSip(1);
+      } else {
+        setInvalidOtp(true);
+        Toast.show({ type: 'failure', text1: response?.message });
+      }
+      setOtpLoader(false);
+    } catch (err) {
+      console.log('Something went wrong', err);
+      setOtpLoader(false);
     }
   }
 
@@ -384,7 +474,7 @@ const ManageSIP: React.FC = () => {
                     <ManageSipCard
                       data={item}
                       selected_tab={selectedTabId}
-                      onPress={(type) => _handleSipNavigation(type)}
+                      onPress={(type) => _handleSipNavigation(type, item)}
                       onClickDetail={_handleSipDetail}
                     />
                   </View>
@@ -427,6 +517,44 @@ const ManageSIP: React.FC = () => {
           }
           onClose={() => _handleCancelOrNot(1)}
           onPress={() => _handleCancelOrNot(2)}
+        />
+      )}
+
+      {/* Cancel SIP reason drop down modal */}
+      {cancelReasonModalStatus && (
+        <DropDownModal
+          show={cancelReasonModalStatus}
+          id={1}
+          label="Please select cancellation reason"
+          data={GENERAL_DATA?.general_data?.sip_cancel_reason}
+          type={'cancel-sip'}
+          selectedId={null}
+          searchInput={false}
+          loader={false}
+          apiLoading={apiLoading}
+          onSelection={(item: any) => _handleCancelReasonSelect(item)}
+          onClose={() => setCancelReasonModalStatus(false)}
+        />
+      )}
+
+      {/* OTP verification modal */}
+      {showOtpModal && (
+        <VerifyOtpModal
+          type={2}
+          show={showOtpModal}
+          title="OTP verification"
+          label="Verify"
+          description="A 4-digit OTP has been sent to your registered number. Please enter it below to cancel the SIP."
+          invalidOtp={invalidOtp}
+          loader={otpLoader}
+          onPress={_handleOtp}
+          onResend={() => _getOtp(false)}
+          onClose={() => {
+            setShowOtpModal(false);
+            setInvalidOtp(false);
+            setSelectedSip(null);
+            setSelectedReasonId(null);
+          }}
         />
       )}
 

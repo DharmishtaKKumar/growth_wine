@@ -20,18 +20,20 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 // manual import
 import { Styles, COLORS } from '../../../Theme';
 import { SearchInput } from '../FormElements';
+import { PrimaryButton } from '../Button';
 import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
 
 type DropDownProps = {
   show: boolean;
   label: string;
-  type: number;
+  type: string;
   searchInput: boolean;
   data: any;
   selectedId: number | null;
   id: number;
   loader: boolean;
+  apiLoading: boolean;
   onClose: () => void;
   onSelection: (item: any, id: number) => void;
   onSearch?: (item: string) => void; // Optional now
@@ -78,7 +80,16 @@ const DropDownModal: React.FC<DropDownProps> = (props: DropDownProps) => {
   const _handleSelectedItem = (item: any) => {
     Keyboard.dismiss();
     setSelectedItemId(item.id);
-    props.onSelection(item, props.id);
+    if (props.type != 'cancel-sip') {
+      props.onSelection(item, props.id);
+    }
+  };
+
+  const _handleConfirm = () => {
+    const selectedItem = data?.find((item: any) => item.id === selectedItemId);
+    if (selectedItem) {
+      props.onSelection(selectedItem, props.id);
+    }
   };
 
   const _handleSearch = (text: string) => {
@@ -214,6 +225,18 @@ const DropDownModal: React.FC<DropDownProps> = (props: DropDownProps) => {
                   </View>
                 )}
               />
+            )}
+            {props.type == 'cancel-sip' && (
+              <View style={[Styles.marginTop16]}>
+                <PrimaryButton
+                  type={1}
+                  loading={props?.apiLoading}
+                  isDisabled={!selectedItemId}
+                  card={false}
+                  label="Confirm"
+                  onPress={_handleConfirm}
+                />
+              </View>
             )}
           </View>
         </View>

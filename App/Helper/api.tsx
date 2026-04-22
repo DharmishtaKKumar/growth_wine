@@ -47,7 +47,7 @@ export async function _getKYCStatus(): Promise<ApiResponse> {
     const response: ApiResponse = await Service(get, api, params, token);
     if (response.status_code === 200) {
       Store.dispatch({ type: 'SIGNUP_PROGRESS', data: response.data });
-      // console.log('SIGNUP_PROGRESS ::=>', JSON.stringify(response));
+      console.log('SIGNUP_PROGRESS ::=>', JSON.stringify(response));
     }
     return response;
   } catch (err) {

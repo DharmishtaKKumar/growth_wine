@@ -28,6 +28,7 @@ type VerifyOTPModalProps = {
   description: string;
   onPress: (otp: string) => void;
   onClose: () => void;
+  onResend?: () => void;
 };
 
 const VerifyOtpModal: React.FC<VerifyOTPModalProps> = (props: VerifyOTPModalProps) => {
@@ -142,6 +143,8 @@ const VerifyOtpModal: React.FC<VerifyOTPModalProps> = (props: VerifyOTPModalProp
     setSecond(60);
     setOtp('');
     setOtpError('');
+    setInvalidOtp(false);
+    props.onResend?.();
   }
 
   return (
