@@ -286,7 +286,6 @@ const Home: React.FC = () => {
         setGoalData(response?.data?.goal_data);
         setFundData(response?.data?.mutual_funds);
         setFilteredFundData(response?.data?.mutual_funds);
-
         setNudgeCardData(response?.data?.nudge_card);
         setBasketData(response?.data?.basket_data);
         const auth_token = Store.getState().Reducer.USER_TOKEN;
