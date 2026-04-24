@@ -40,7 +40,6 @@ const CalculateInvestmentModal: React.FC<SetBiometricProp> = (props: SetBiometri
           Styles.alignItemsCenter,
           Styles.justifyFlexEnd,
           Styles.backgroundColorModal,
-          { paddingBottom: insets.bottom },
         ]}
       >
         <View
@@ -50,7 +49,7 @@ const CalculateInvestmentModal: React.FC<SetBiometricProp> = (props: SetBiometri
             Styles.borderTopRightRadius24,
             Styles.borderTopLeftRadius24,
             Styles.backgroundColorWhite,
-            Styles.paddingBottom32,
+            { paddingBottom: 32 + insets.bottom },
           ]}
         >
           <TouchableOpacity

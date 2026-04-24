@@ -13,14 +13,15 @@ import {
   TouchableOpacity,
   Image,
   Dimensions,
+  Platform,
   // ActivityIndicator,
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { RouteProp, useNavigation } from '@react-navigation/native';
 
 // manual import
-import { COLORS, CONSTANTS, Styles } from '../../../Theme';
+import { COLORS, Styles } from '../../../Theme';
 import Images from '../../../Assets/Images';
 import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
@@ -71,6 +72,8 @@ const TAB_DATA = [
 const BasketDetail: React.FC<BasketDetailRouteProps> = (props: BasketDetailRouteProps) => {
   // useNavigation
   const navigation = useNavigation<NavigationType>();
+
+  const insets = useSafeAreaInsets();
 
   // useRef variable
   const scrollRef = useRef<ScrollView>(null);
@@ -221,7 +224,7 @@ const BasketDetail: React.FC<BasketDetailRouteProps> = (props: BasketDetailRoute
   return (
     <SafeAreaView
       style={[Styles.flexGrowOne, Styles.backgroundColorDark]}
-      forceInset={CONSTANTS.forceInset}
+      edges={Platform.OS === 'ios' ? [] : undefined}
     >
       <Statusbar type={3} />
       <View style={[Styles.flexOne]}>
@@ -241,7 +244,10 @@ const BasketDetail: React.FC<BasketDetailRouteProps> = (props: BasketDetailRoute
               bounces={false}
               overScrollMode="never"
               showsVerticalScrollIndicator={false}
-              contentContainerStyle={[Styles.flexGrowOne]}
+              contentContainerStyle={[
+                Styles.flexGrowOne,
+                Platform.OS === 'ios' && { paddingTop: insets.top },
+              ]}
             >
               <TouchableOpacity
                 onPress={() => navigation.goBack()}
@@ -514,7 +520,13 @@ const BasketDetail: React.FC<BasketDetailRouteProps> = (props: BasketDetailRoute
               </View> */}
               </View>
             </ScrollView>
-            <View style={[Styles.padding16, Styles.backgroundColorWhite]}>
+            <View
+              style={[
+                Styles.padding16,
+                Styles.backgroundColorWhite,
+                Platform.OS === 'ios' && { paddingBottom: 16 + insets.bottom },
+              ]}
+            >
               <PrimaryButton
                 type={1}
                 loading={false}

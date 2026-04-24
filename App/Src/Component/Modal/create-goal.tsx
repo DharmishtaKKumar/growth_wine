@@ -104,7 +104,6 @@ const CreateGoal: React.FC<CreateGoalProps> = (props: CreateGoalProps) => {
           Styles.alignItemsCenter,
           Styles.justifyFlexEnd,
           Styles.backgroundColorModal,
-          { paddingBottom: insets.bottom },
         ]}
       >
         <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
@@ -115,6 +114,7 @@ const CreateGoal: React.FC<CreateGoalProps> = (props: CreateGoalProps) => {
               Styles.borderTopLeftRadius24,
               Styles.borderTopRightRadius24,
               Styles.backgroundColorWhite,
+              { paddingBottom: 16 + insets.bottom },
             ]}
           >
             <View style={[Styles.rowSpaceCenter]}>

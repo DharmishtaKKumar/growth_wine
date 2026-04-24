@@ -16,6 +16,8 @@ import OtpInput from '../FormElements/otp-input';
 import { PrimaryButton } from '../Button';
 import { useSelector } from 'react-redux';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import Toast from 'react-native-toast-message';
+import { toastConfig } from '../../../Navigator/router';
 
 // Define the type of data object
 type VerifyOTPModalProps = {
@@ -295,6 +297,16 @@ const VerifyOtpModal: React.FC<VerifyOTPModalProps> = (props: VerifyOTPModalProp
           </View>
         </View>
       </KeyboardAvoidingView>
+      <Toast
+        position="top"
+        topOffset={insets.top + 20}
+        config={toastConfig}
+        autoHide={true}
+        swipeable={false}
+        onPress={() => {
+          Toast.hide();
+        }}
+      />
     </Modal>
   );
 };

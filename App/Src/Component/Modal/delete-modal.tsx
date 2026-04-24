@@ -53,7 +53,6 @@ const DeleteModal: React.FC<DeleteProps> = (props: DeleteProps) => {
           Styles.alignItemsCenter,
           Styles.justifyFlexEnd,
           Styles.backgroundColorModal,
-          { paddingBottom: insets.bottom },
         ]}
       >
         <View
@@ -64,6 +63,7 @@ const DeleteModal: React.FC<DeleteProps> = (props: DeleteProps) => {
             Styles.borderTopRightRadius24,
             Styles.backgroundColorWhite,
             props?.type == 1 && Styles.paddingTop4,
+            { paddingBottom: insets.bottom },
           ]}
         >
           <ImageBackground

@@ -12,9 +12,10 @@ import {
   FlatList,
   TouchableOpacity,
   Image,
+  Platform,
 } from 'react-native';
 import React, { useEffect, useState } from 'react';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import LinearGradient from 'react-native-linear-gradient';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { RouteProp, useIsFocused, useNavigation } from '@react-navigation/native';
@@ -87,6 +88,8 @@ const Portfolio: React.FC<PortfolioRouteProps> = (props: PortfolioRouteProps) =>
   const navigation = useNavigation<NavigationType>();
 
   const isFocused = useIsFocused();
+
+  const insets = useSafeAreaInsets();
 
   const PROFILE_DATA = useSelector((state: any) => state.Reducer.USER_DATA);
 
@@ -375,7 +378,10 @@ const Portfolio: React.FC<PortfolioRouteProps> = (props: PortfolioRouteProps) =>
   };
 
   return (
-    <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorDark]} edges={['top']}>
+    <SafeAreaView
+      style={[Styles.flexGrowOne, Styles.backgroundColorDark]}
+      edges={Platform.OS === 'ios' ? [] : ['top']}
+    >
       <Statusbar type={3} />
       <View style={[Styles.backgroundColorWhite, Styles.flexOne]}>
         {screenLoader == true ? (
@@ -404,7 +410,11 @@ const Portfolio: React.FC<PortfolioRouteProps> = (props: PortfolioRouteProps) =>
               >
                 <ImageBackground
                   source={Images.finger_print_banner}
-                  style={[Styles.Width360, Styles.padding16]}
+                  style={[
+                    Styles.Width360,
+                    Styles.padding16,
+                    Platform.OS === 'ios' && { paddingTop: insets.top + 16 },
+                  ]}
                 >
                   <View style={[Styles.marginBottom12, Styles.marginTop24]}>
                     <Text

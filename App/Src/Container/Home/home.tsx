@@ -14,7 +14,6 @@ import {
   CompositeNavigationProp,
   useIsFocused,
 } from '@react-navigation/native';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { DrawerNavigationProp } from '@react-navigation/drawer';
 import Toast from 'react-native-toast-message';
@@ -316,7 +315,7 @@ const Home: React.FC = () => {
     }
   }
   return (
-    <SafeAreaView style={[Styles.flexGrowOne, { backgroundColor: '#0F0F0F' }]} edges={['top']}>
+    <View style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}>
       <Statusbar type={3} />
 
       <View style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}>
@@ -702,7 +701,7 @@ const Home: React.FC = () => {
           onClose={() => _handleDismiss(2)}
         />
       )}
-    </SafeAreaView>
+    </View>
   );
 };
 export default Home;

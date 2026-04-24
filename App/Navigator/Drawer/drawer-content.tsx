@@ -11,7 +11,7 @@ import { View, Text, TouchableOpacity, Image } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 // manual imports
-import { COLORS, CONSTANTS, Styles } from '../../Theme';
+import { COLORS, Styles } from '../../Theme';
 import { scaleWidth } from '../../Helper/responsive';
 import Icon from '../../Assets/icon';
 import LinearGradient from 'react-native-linear-gradient';
@@ -130,10 +130,7 @@ export default function DrawerContent({ navigation }: DrawerContentProps): React
   };
 
   return (
-    <SafeAreaView
-      style={[Styles.flexGrowOne, { backgroundColor: '#0F0F0F' }]}
-      forceInset={CONSTANTS.forceInset}
-    >
+    <View style={[Styles.flexOne, Styles.backgroundColorWhite]}>
       <ScrollView
         keyboardShouldPersistTaps={'always'}
         bounces={false}
@@ -145,120 +142,117 @@ export default function DrawerContent({ navigation }: DrawerContentProps): React
           colors={['#0F0F0F', '#251641', '#572FA4']}
           start={{ x: 0.5, y: 0 }}
           end={{ x: 0.5, y: 1 }}
-          style={[
-            Styles.flexOne,
-            Styles.borderBottomRightRadius16,
-            Styles.borderBottomLeftRadius16,
-          ]}
+          style={[Styles.borderBottomRightRadius16, Styles.borderBottomLeftRadius16]}
         >
           <ImageBackground
             source={Images.screen_background}
             style={[
-              Styles.flexOne,
               Styles.borderBottomRightRadius16,
               Styles.borderBottomLeftRadius16,
               { overflow: 'hidden' },
             ]}
           >
-            {/* status bar */}
+            <SafeAreaView edges={['top']}>
+              {/* status bar */}
 
-            {/* navigation bar */}
-            <View
-              style={[
-                Styles.rowCenter,
-                Styles.paddingBottom16,
-                Styles.paddingTop12,
-                Styles.paddingHorizontal16,
-              ]}
-            >
-              <View style={[Styles.marginRight16]}>
-                <TouchableOpacity
-                  activeOpacity={0.8}
-                  onPress={_goBack}
-                  hitSlop={{ top: 10, left: 10, right: 10, bottom: 10 }}
-                  style={[]}
-                >
-                  <Icon name={'back-arrow'} size={scaleWidth(20)} color={COLORS.WHITE} />
-                </TouchableOpacity>
-              </View>
-
-              <Text
-                style={[
-                  Styles.poppinsMedium,
-                  Styles.fontSize16,
-                  Styles.lineHeight24,
-                  Styles.colorWhite,
-                ]}
-                numberOfLines={1}
-              >
-                Account
-              </Text>
-            </View>
-
-            <View
-              style={[
-                Styles.paddingTop32,
-                Styles.paddingBottom24,
-                Styles.row,
-                Styles.alignItemsCenter,
-                Styles.paddingHorizontal16,
-              ]}
-            >
+              {/* navigation bar */}
               <View
                 style={[
-                  Styles.center,
-                  Styles.HeightWidth56,
-                  Styles.backgroundColorMagicMint,
-                  Styles.borderRadius48,
-                  Styles.marginRight24,
+                  Styles.rowCenter,
+                  Styles.paddingBottom16,
+                  Styles.paddingTop12,
+                  Styles.paddingHorizontal16,
                 ]}
               >
+                <View style={[Styles.marginRight16]}>
+                  <TouchableOpacity
+                    activeOpacity={0.8}
+                    onPress={_goBack}
+                    hitSlop={{ top: 10, left: 10, right: 10, bottom: 10 }}
+                    style={[]}
+                  >
+                    <Icon name={'back-arrow'} size={scaleWidth(20)} color={COLORS.WHITE} />
+                  </TouchableOpacity>
+                </View>
+
                 <Text
                   style={[
-                    Styles.fontSize32,
-                    Styles.lineHeight30,
-                    Styles.poppinsBold,
-                    Styles.colorLightBlack,
-                    Styles.textAlignCenter,
+                    Styles.poppinsMedium,
+                    Styles.fontSize16,
+                    Styles.lineHeight24,
+                    Styles.colorWhite,
                   ]}
+                  numberOfLines={1}
                 >
-                  A
+                  Account
                 </Text>
               </View>
 
-              <View style={[]}>
-                <Text
+              <View
+                style={[
+                  Styles.paddingTop32,
+                  Styles.paddingBottom24,
+                  Styles.row,
+                  Styles.alignItemsCenter,
+                  Styles.paddingHorizontal16,
+                ]}
+              >
+                <View
                   style={[
-                    Styles.fontSize16,
-                    Styles.lineHeight24,
-                    Styles.poppinsSemiBold,
-                    Styles.colorWhite,
+                    Styles.center,
+                    Styles.HeightWidth56,
+                    Styles.backgroundColorMagicMint,
+                    Styles.borderRadius48,
+                    Styles.marginRight24,
                   ]}
                 >
-                  {PROFILE_DATA?.name}
-                </Text>
-                <Text
-                  style={[
-                    Styles.fontSize16,
-                    Styles.lineHeight24,
-                    Styles.poppinsSemiBold,
-                    Styles.colorSilverFoil,
-                  ]}
-                >
-                  Client ID:{' '}
                   <Text
                     style={[
-                      Styles.fontSize12,
-                      Styles.lineHeight16,
-                      Styles.poppinsRegular,
+                      Styles.fontSize32,
+                      Styles.lineHeight30,
+                      Styles.poppinsBold,
+                      Styles.colorLightBlack,
+                      Styles.textAlignCenter,
+                    ]}
+                  >
+                    A
+                  </Text>
+                </View>
+
+                <View style={[]}>
+                  <Text
+                    style={[
+                      Styles.fontSize16,
+                      Styles.lineHeight24,
+                      Styles.poppinsSemiBold,
+                      Styles.colorWhite,
+                    ]}
+                  >
+                    {PROFILE_DATA?.name}
+                  </Text>
+                  <Text
+                    style={[
+                      Styles.fontSize16,
+                      Styles.lineHeight24,
+                      Styles.poppinsSemiBold,
                       Styles.colorSilverFoil,
                     ]}
                   >
-                    {PROFILE_DATA?.gv_customer_id}
+                    Client ID:{' '}
+                    <Text
+                      style={[
+                        Styles.fontSize12,
+                        Styles.lineHeight16,
+                        Styles.poppinsRegular,
+                        Styles.colorSilverFoil,
+                      ]}
+                    >
+                      {PROFILE_DATA?.gv_customer_id}
+                    </Text>
                   </Text>
-                </Text>
+                </View>
               </View>
-            </View>
+            </SafeAreaView>
           </ImageBackground>
         </LinearGradient>
 
@@ -321,6 +315,6 @@ export default function DrawerContent({ navigation }: DrawerContentProps): React
           V 1.4
         </Text>
       </ScrollView>
-    </SafeAreaView>
+    </View>
   );
 }

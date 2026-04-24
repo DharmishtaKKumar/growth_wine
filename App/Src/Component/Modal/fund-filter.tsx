@@ -173,7 +173,6 @@ const FundFilterModal: React.FC<FundFilterProps> = (props: FundFilterProps) => {
             Styles.alignItemsCenter,
             Styles.justifyFlexEnd,
             Styles.backgroundColorModal,
-            { paddingBottom: insets.bottom },
           ]}
         >
           <View
@@ -184,6 +183,7 @@ const FundFilterModal: React.FC<FundFilterProps> = (props: FundFilterProps) => {
               Styles.borderTopRightRadius24,
               Styles.backgroundColorWhite,
               Styles.maxHeight70,
+              { paddingBottom: 16 + insets.bottom },
             ]}
           >
             {/* Header */}

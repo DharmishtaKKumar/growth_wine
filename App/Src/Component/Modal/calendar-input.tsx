@@ -125,7 +125,6 @@ const CalendarModal: React.FC<CalendarProps> = (props: CalendarProps) => {
           Styles.alignItemsCenter,
           Styles.justifyFlexEnd,
           Styles.backgroundColorModal,
-          { paddingBottom: insets.bottom },
         ]}
       >
         <View
@@ -136,6 +135,7 @@ const CalendarModal: React.FC<CalendarProps> = (props: CalendarProps) => {
             Styles.borderTopRightRadius8,
             Styles.backgroundColorWhite,
             Styles.alignItemsCenter,
+            { paddingBottom: 16 + insets.bottom },
           ]}
         >
           {/* <View style={[Styles.row, Styles.spaceBetween]}>

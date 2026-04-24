@@ -92,7 +92,6 @@ const CreateMandateModal: React.FC<StatusProps> = (props: StatusProps) => {
             Styles.alignItemsCenter,
             Styles.justifyFlexEnd,
             Styles.backgroundColorModal,
-            { paddingBottom: insets.bottom },
           ]}
         >
           <View
@@ -102,6 +101,7 @@ const CreateMandateModal: React.FC<StatusProps> = (props: StatusProps) => {
               Styles.borderTopLeftRadius24,
               Styles.borderTopRightRadius24,
               Styles.backgroundColorWhite,
+              { paddingBottom: 16 + insets.bottom },
             ]}
           >
             <View style={[Styles.rowSpaceCenter, Styles.marginBottom20]}>

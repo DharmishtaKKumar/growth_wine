@@ -83,7 +83,6 @@ const BiometricLoginModal: React.FC<LoginBiometricProp> = (props: LoginBiometric
           Styles.alignItemsCenter,
           Styles.justifyFlexEnd,
           Styles.backgroundColorModal,
-          { paddingBottom: insets.bottom },
         ]}
       >
         <View
@@ -93,6 +92,7 @@ const BiometricLoginModal: React.FC<LoginBiometricProp> = (props: LoginBiometric
             Styles.borderTopLeftRadius24,
             Styles.borderTopRightRadius24,
             Styles.backgroundColorWhite,
+            { paddingBottom: 16 + insets.bottom },
           ]}
         >
           {props.loading == true ? (

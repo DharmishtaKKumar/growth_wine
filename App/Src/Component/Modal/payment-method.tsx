@@ -56,7 +56,6 @@ const PaymentMethodModal: React.FC<SetPaymentProp> = (props: SetPaymentProp) => 
           Styles.alignItemsCenter,
           Styles.justifyFlexEnd,
           Styles.backgroundColorModal,
-          { paddingBottom: insets.bottom },
         ]}
       >
         <View
@@ -66,7 +65,7 @@ const PaymentMethodModal: React.FC<SetPaymentProp> = (props: SetPaymentProp) => 
             Styles.borderTopRightRadius24,
             Styles.borderTopLeftRadius24,
             Styles.backgroundColorWhite,
-            Styles.paddingBottom32,
+            { paddingBottom: 32 + insets.bottom },
           ]}
         >
           <View

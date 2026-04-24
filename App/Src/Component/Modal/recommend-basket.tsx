@@ -6,8 +6,9 @@
  *   Version : v1.1
  */
 import React, { useState } from 'react';
-import { TouchableOpacity, View } from 'react-native';
+import { Platform, TouchableOpacity, View } from 'react-native';
 import Modal from 'react-native-modal';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 // Manual imports
 import { COLORS, Styles } from '../../../Theme';
@@ -28,6 +29,7 @@ type RecommendedBasketModal = {
 
 const RecommendedBasket: React.FC<RecommendedBasketModal> = (props: RecommendedBasketModal) => {
   const [showBack, setShowBack] = useState(false);
+  const insets = useSafeAreaInsets();
   return (
     <Modal
       animationInTiming={2000}
@@ -46,6 +48,7 @@ const RecommendedBasket: React.FC<RecommendedBasketModal> = (props: RecommendedB
               Styles.paddingVertical16,
               Styles.paddingHorizontal16,
               Styles.alignSelfFlexStart,
+              Platform.OS === 'ios' && { paddingTop: insets.top + 16 },
             ]}
           >
             <TouchableOpacity

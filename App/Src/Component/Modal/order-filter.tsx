@@ -117,7 +117,6 @@ const OrderFilter: React.FC<OrderFilterProps> = (props: OrderFilterProps) => {
           Styles.alignItemsCenter,
           Styles.justifyFlexEnd,
           Styles.backgroundColorModal,
-          { paddingBottom: insets.bottom },
         ]}
       >
         <View
@@ -127,6 +126,7 @@ const OrderFilter: React.FC<OrderFilterProps> = (props: OrderFilterProps) => {
             Styles.borderTopRightRadius24,
             Styles.borderTopLeftRadius24,
             Styles.backgroundColorWhite,
+            { paddingBottom: 16 + insets.bottom },
           ]}
         >
           <View style={[Styles.rowSpaceCenter, Styles.marginBottom16]}>

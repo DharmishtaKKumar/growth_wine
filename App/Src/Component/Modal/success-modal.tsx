@@ -47,7 +47,6 @@ const SuccessModal: React.FC<SuccessProps> = (props: SuccessProps) => {
           Styles.alignItemsCenter,
           Styles.justifyFlexEnd,
           Styles.backgroundColorModal,
-          { paddingBottom: insets.bottom },
         ]}
       >
         <View
@@ -58,6 +57,7 @@ const SuccessModal: React.FC<SuccessProps> = (props: SuccessProps) => {
             Styles.borderTopLeftRadius24,
             Styles.borderTopRightRadius24,
             Styles.backgroundColorWhite,
+            { paddingBottom: 4 + insets.bottom },
           ]}
         >
           <ImageBackground

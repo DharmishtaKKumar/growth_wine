@@ -38,7 +38,6 @@ const PennyDrop: React.FC<PennyDropProps> = (props: PennyDropProps) => {
           Styles.alignItemsCenter,
           Styles.justifyFlexEnd,
           Styles.backgroundColorModal,
-          { paddingBottom: insets.bottom },
         ]}
       >
         <View
@@ -50,6 +49,7 @@ const PennyDrop: React.FC<PennyDropProps> = (props: PennyDropProps) => {
             Styles.backgroundColorWhite,
             Styles.alignItemsCenter,
             Styles.Height325,
+            { paddingBottom: insets.bottom },
           ]}
         >
           <Image source={Images.penny_drop} style={[Styles.HeightWidth64, Styles.marginTop105]} />

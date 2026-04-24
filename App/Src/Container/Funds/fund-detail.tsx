@@ -14,15 +14,16 @@ import {
   Image,
   Dimensions,
   FlatList,
+  Platform,
   // ActivityIndicator,
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import Accordion from 'react-native-collapsible/Accordion';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { RouteProp, useIsFocused, useNavigation } from '@react-navigation/native';
 
 // manual import
-import { COLORS, CONSTANTS, Styles } from '../../../Theme';
+import { COLORS, Styles } from '../../../Theme';
 import Images from '../../../Assets/Images';
 import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
@@ -96,6 +97,8 @@ type FundDetailRouteProps = {
 
 const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps) => {
   const navigation = useNavigation<NavigationType>();
+
+  const insets = useSafeAreaInsets();
   // useRef variable
   const scrollRef = useRef<ScrollView>(null);
 
@@ -649,7 +652,7 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
   return (
     <SafeAreaView
       style={[Styles.flexGrowOne, Styles.backgroundColorDark]}
-      forceInset={CONSTANTS.forceInset}
+      edges={Platform.OS === 'ios' ? [] : undefined}
     >
       <Statusbar type={3} />
       <View style={[Styles.flexOne]}>
@@ -666,7 +669,10 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
               bounces={false}
               overScrollMode="never"
               showsVerticalScrollIndicator={false}
-              contentContainerStyle={[Styles.flexGrowOne]}
+              contentContainerStyle={[
+                Styles.flexGrowOne,
+                Platform.OS === 'ios' && { paddingTop: insets.top },
+              ]}
             >
               <TouchableOpacity
                 style={[
@@ -1062,7 +1068,13 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
             </ScrollView>
           )}
           {!screenLoader && (
-            <View style={[Styles.padding16, Styles.backgroundColorWhite]}>
+            <View
+              style={[
+                Styles.padding16,
+                Styles.backgroundColorWhite,
+                Platform.OS === 'ios' && { paddingBottom: 16 + insets.bottom },
+              ]}
+            >
               <PrimaryButton
                 type={1}
                 loading={false}
