@@ -5,13 +5,21 @@
  * Version : v1.1
  */
 import React, { useEffect, useRef, useState } from 'react';
-import { View, Text, TextInput, KeyboardAvoidingView, Platform, ScrollView } from 'react-native';
+import {
+  View,
+  Text,
+  TextInput,
+  KeyboardAvoidingView,
+  Platform,
+  ScrollView,
+  TouchableOpacity,
+} from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { useNavigation } from '@react-navigation/native';
 
 // manual import
-import { CONSTANTS, Styles } from '../../../Theme';
+import { COLORS, CONSTANTS, Styles } from '../../../Theme';
 import { PrimaryButton } from '../../Component/Button';
 import { CustomDropDown, CustomTextInput, FileSelector } from '../../Component/FormElements';
 import { Chips } from '../../Component/Chips';
@@ -20,6 +28,8 @@ import Toast from 'react-native-toast-message';
 import { useSelector } from 'react-redux';
 import { DropDownModal } from '../../Component/Modal';
 import { Keyboard } from 'react-native';
+import Icon from '../../../Assets/icon';
+import { scaleWidth } from '../../../Helper/responsive';
 
 // Define the parameter types for each screen in the stack
 type RootStackParamList = {
@@ -223,6 +233,7 @@ const LinkBankManual: React.FC = () => {
     <SafeAreaView
       style={[Styles.flexOne, Styles.backgroundColorModal]}
       forceInsets={CONSTANTS.forceInset}
+      {...(Platform.OS === 'ios' ? { edges: ['top', 'left', 'right'] as const } : {})}
     >
       <KeyboardAvoidingView
         behavior={'padding'}
@@ -249,17 +260,23 @@ const LinkBankManual: React.FC = () => {
               showsVerticalScrollIndicator={false}
               contentContainerStyle={[Styles.paddingBottom16]}
             >
-              <Text
-                style={[
-                  Styles.poppinsMedium,
-                  Styles.fontSize16,
-                  Styles.lineHeight20,
-                  Styles.colorBlack,
-                  Styles.marginRight6,
-                ]}
-              >
-                Manually verify via bank
-              </Text>
+              <View style={[Styles.rowSpaceCenter]}>
+                <Text
+                  style={[
+                    Styles.poppinsMedium,
+                    Styles.fontSize16,
+                    Styles.lineHeight20,
+                    Styles.colorBlack,
+                    Styles.marginRight6,
+                  ]}
+                >
+                  Manually verify via bank
+                </Text>
+                <TouchableOpacity activeOpacity={0.8} onPress={() => navigation.goBack()}>
+                  <Icon name="close" size={scaleWidth(16)} color={COLORS.BLACK} />
+                </TouchableOpacity>
+              </View>
+
               <Text
                 style={[
                   Styles.poppinsRegular,
@@ -297,7 +314,7 @@ const LinkBankManual: React.FC = () => {
                   focusId={focusId}
                   secureTextEntry={false}
                   maxLength={30}
-                  returnKeyType="done"
+                  returnKeyType="next"
                   keyboardType="number-pad"
                   autoCapitalize="none"
                   autoFocus={false}

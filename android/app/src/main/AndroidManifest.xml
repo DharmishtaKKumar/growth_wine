@@ -13,7 +13,7 @@
       android:theme="@style/AppTheme"
       android:supportsRtl="true">
       <meta-data android:name="com.onesignal.NotificationAccentColor.DEFAULT"
-          android:value="6829DA" />
+          android:value="7940E7" />
       <activity
         android:name=".MainActivity"
         android:label="@string/app_name"

@@ -20,6 +20,19 @@
 	<string>$(MARKETING_VERSION)</string>
 	<key>CFBundleSignature</key>
 	<string>????</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>CFBundleURLName</key>
+			<string>Google</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>com.googleusercontent.apps.696303893514-0t09vbnt7otca1v62oajidhcpep8t6vh</string>
+			</array>
+		</dict>
+	</array>
 	<key>CFBundleVersion</key>
 	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>LSApplicationCategoryType</key>
@@ -33,14 +46,14 @@
 		<key>NSAllowsLocalNetworking</key>
 		<true/>
 	</dict>
-	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>Growthvine uses your location to help verify your identity and support secure transactions.</string>
-	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Growthvine needs access to your photo library so you can upload KYC documents and a profile photo.</string>
-	<key>NSPhotoLibraryAddUsageDescription</key>
-	<string>Growthvine needs permission to save receipts and statements to your photo library.</string>
 	<key>NSCameraUsageDescription</key>
 	<string>Growthvine uses your camera to capture KYC documents and a profile photo during onboarding.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Growthvine uses your location to help verify your identity and support secure transactions.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Growthvine needs permission to save receipts and statements to your photo library.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Growthvine needs access to your photo library so you can upload KYC documents and a profile photo.</string>
 	<key>RCTNewArchEnabled</key>
 	<true/>
 	<key>UIAppFonts</key>
@@ -59,6 +72,10 @@
 		<string>Poppins-Regular.ttf</string>
 		<string>Poppins-SemiBold.ttf</string>
 		<string>Poppins-Thin.ttf</string>
+	</array>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>remote-notification</string>
 	</array>
 	<key>UILaunchStoryboardName</key>
 	<string>LaunchScreen</string>

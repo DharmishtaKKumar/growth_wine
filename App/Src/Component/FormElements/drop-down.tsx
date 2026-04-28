@@ -62,7 +62,7 @@ const CustomDropDown: React.FC<DropDownProps> = (props: DropDownProps) => {
             Styles.flexOne,
             Styles.poppinsRegular,
             props.type == 1 ? Styles.fontSize16 : Styles.fontSize14,
-            Styles.lineHeight16,
+            Styles.lineHeight18,
             props.data == '' || props.data == null ? Styles.colorLightGrey : Styles.colorBlack,
           ]}
         >

@@ -350,7 +350,6 @@ const CreatePin: React.FC<CreatePinRouteProps> = (props: CreatePinRouteProps) =>
           }, 100);
         } else {
           // navigation.navigate('start-your-risk', { access_token: response?.data?.access_token });
-
           signIn();
         }
       } else {

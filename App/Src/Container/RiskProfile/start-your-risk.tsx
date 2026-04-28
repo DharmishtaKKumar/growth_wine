@@ -1,12 +1,12 @@
 import React, { useEffect, useState } from 'react';
-import { View, Text, SafeAreaView, Image, ImageBackground } from 'react-native';
+import { View, Text, Image, ImageBackground, Platform } from 'react-native';
 import { RouteProp, useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { BackHandler } from 'react-native';
 
 //manual imports
-import { CONSTANTS, Styles } from '../../../Theme';
+import { Styles } from '../../../Theme';
 import LinearGradient from 'react-native-linear-gradient';
 import Images from '../../../Assets/Images';
 import { RiskProfileCard } from '../../Component/Cards';
@@ -65,7 +65,7 @@ const StartYourRisk: React.FC<StartRiskProps> = (props: StartRiskProps) => {
   };
 
   return (
-    <SafeAreaView style={[Styles.flexOne]} forceInset={CONSTANTS.forceInset}>
+    <View style={[Styles.flexOne]}>
       <Statusbar type={3} />
       <LinearGradient
         colors={['#0F0F0F', '#251641', '#572FA4']}
@@ -74,7 +74,7 @@ const StartYourRisk: React.FC<StartRiskProps> = (props: StartRiskProps) => {
         style={[Styles.flexOne]}
       >
         <ImageBackground source={Images.screen_background} style={[Styles.flexOne]}>
-          <View style={[Styles.margin16]}>
+          <View style={[Styles.margin16, { marginTop: insets.top + 16 }]}>
             <Text
               style={[
                 Styles.colorWhite,
@@ -99,12 +99,12 @@ const StartYourRisk: React.FC<StartRiskProps> = (props: StartRiskProps) => {
           Styles.justifyFlexEnd,
           Styles.positionAbsoluteBottom,
           Styles.FullWidth,
-          { paddingBottom: insets.bottom },
+          { paddingBottom: Platform.OS === 'ios' ? 0 : insets.bottom },
         ]}
       >
         <RiskProfileCard onSubmit={_handleContinue} />
       </View>
-    </SafeAreaView>
+    </View>
   );
 };
 

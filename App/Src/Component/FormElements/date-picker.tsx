@@ -107,7 +107,7 @@ const CustomDatePicker: React.FC<datePickerProps> = (props: datePickerProps) => 
               style={[
                 Styles.poppinsRegular,
                 props.type == 1 ? Styles.fontSize16 : Styles.fontSize14,
-                Styles.lineHeight16,
+                Styles.lineHeight18,
                 [selectedDate ? Styles.colorBlack : Styles.colorLightGrey],
               ]}
             >

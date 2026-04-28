@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Modal, View, Text, TouchableOpacity, FlatList, Keyboard } from 'react-native';
+import { Modal, View, Text, TouchableOpacity, FlatList, Keyboard, Platform } from 'react-native';
 import Icon from '../../../Assets/icon';
 import { COLORS, Styles } from '../../../Theme';
 import { scaleWidth } from '../../../Helper/responsive';
@@ -183,7 +183,7 @@ const FundFilterModal: React.FC<FundFilterProps> = (props: FundFilterProps) => {
               Styles.borderTopRightRadius24,
               Styles.backgroundColorWhite,
               Styles.maxHeight70,
-              { paddingBottom: 16 + insets.bottom },
+              { paddingBottom: Platform.OS === 'ios' ? 0 : insets.bottom },
             ]}
           >
             {/* Header */}

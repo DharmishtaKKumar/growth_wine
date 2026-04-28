@@ -72,7 +72,7 @@ const CustomTextInput: React.FC<TextInputProps> = (props: TextInputProps) => {
             Styles.Height48,
             Styles.poppinsRegular,
             props.type == 1 ? Styles.fontSize16 : Styles.fontSize14,
-            Styles.lineHeight16,
+            Styles.lineHeight18,
             Styles.colorBlack,
             { paddingLeft: 0 },
           ]}

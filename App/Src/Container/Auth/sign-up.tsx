@@ -214,7 +214,7 @@ const SignUp: React.FC<SignUpRouteProps> = (props: SignUpRouteProps) => {
   // Function - handle google log in
   function _handleGoogleLogin(data: any) {
     setGoogleApiLoading(true);
-    // console.log('google login ', data);
+    console.log('google login ', data);
     _googleSignIn(data);
   }
 

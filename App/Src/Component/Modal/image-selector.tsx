@@ -8,6 +8,7 @@ type ImageSelectorProps = {
   type: number;
   onSelect: (id: number) => void;
   onClose: () => void;
+  onDismiss?: () => void;
 };
 
 const ImageSelector: React.FC<ImageSelectorProps> = (props: ImageSelectorProps) => {
@@ -18,7 +19,7 @@ const ImageSelector: React.FC<ImageSelectorProps> = (props: ImageSelectorProps) 
   useEffect(() => {
     setModalVisible(props?.show);
     setType(props?.type);
-  }, []);
+  }, [props?.show, props?.type]);
 
   // Function - handle on close
   function _onClose() {
@@ -37,6 +38,7 @@ const ImageSelector: React.FC<ImageSelectorProps> = (props: ImageSelectorProps) 
       transparent={true}
       visible={modalVisible}
       onRequestClose={() => _onClose()}
+      onDismiss={props.onDismiss}
     >
       <View
         style={[

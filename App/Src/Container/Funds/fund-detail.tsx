@@ -1012,6 +1012,7 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
                         maxYear={data?.time_period?.max_years}
                         defaultYear={data?.time_period?.default_years}
                         minSip={data?.min_investment?.min_invest_sip}
+                        minLumpsum={data?.min_lumpsum}
                         calculationData={data?.returns_for_calculation}
                       />
                     </View>

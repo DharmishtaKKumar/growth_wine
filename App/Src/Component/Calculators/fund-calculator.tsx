@@ -26,6 +26,7 @@ type CalculatorProps = {
   maxYear: number;
   defaultYear: number;
   minSip: number;
+  minLumpsum: number;
   calculationData: any;
   onChangeCalculatedAmount?: (amount: number | null) => void;
   onChangeTenure?: (year: number) => void;
@@ -302,7 +303,9 @@ const FundCalculator: React.FC<CalculatorProps> = (props: CalculatorProps) => {
                 Styles.marginTop8,
               ]}
             >
-              Min. SIP amount: ₹{_formatToRupees(props?.minSip)}
+              {selectedTab == 1
+                ? `Min. SIP amount: ₹${_formatToRupees(props?.minSip)}`
+                : `Min. Lumpsum amount: ₹${_formatToRupees(props?.minLumpsum)}`}
             </Text>
           </View>
           <View style={[Styles.marginVertical16]}>

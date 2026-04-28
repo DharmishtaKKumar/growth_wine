@@ -5,8 +5,8 @@
  * Version : v1.1
  */
 
-import React, { useEffect, useState } from 'react';
-import { View, Text, TouchableOpacity, Keyboard, Image } from 'react-native';
+import React, { useEffect, useRef, useState } from 'react';
+import { View, Text, TouchableOpacity, Keyboard, Image, Platform } from 'react-native';
 import { launchImageLibrary, launchCamera } from 'react-native-image-picker';
 import { pick, types } from '@react-native-documents/picker';
 
@@ -34,6 +34,8 @@ type FileSelectorProps = {
 const FileSelector: React.FC<FileSelectorProps> = (props) => {
   // constant variable
   const DOC_TYPE = [types.pdf, types.images];
+  const isPickingRef = useRef(false);
+  const pendingActionRef = useRef<null | 'camera' | 'file'>(null);
 
   const [type, setType] = useState(props.type);
   const [label, setLabel] = useState(props.label);
@@ -80,10 +82,20 @@ const FileSelector: React.FC<FileSelectorProps> = (props) => {
   };
 
   const _handleImageSelect = (id: number) => {
+    pendingActionRef.current = id === 1 ? 'camera' : 'file';
     setSelectorModalVisible(false);
-    if (id === 1) {
-      setTimeout(_handleCamera, 1000);
-    } else {
+    // Android: Modal.onDismiss is iOS-only, fall back to a timeout.
+    if (Platform.OS === 'android') {
+      setTimeout(_runPendingAction, 300);
+    }
+  };
+
+  const _runPendingAction = () => {
+    const action = pendingActionRef.current;
+    pendingActionRef.current = null;
+    if (action === 'camera') {
+      _handleCamera();
+    } else if (action === 'file') {
       _handleFileSelection();
     }
   };
@@ -154,6 +166,8 @@ const FileSelector: React.FC<FileSelectorProps> = (props) => {
         setFileLoading(true);
         await _uploadFile(file);
       } else if (props.docType === 'pdf') {
+        if (isPickingRef.current) return;
+        isPickingRef.current = true;
         try {
           const documents = await pick({
             type: DOC_TYPE,
@@ -185,6 +199,8 @@ const FileSelector: React.FC<FileSelectorProps> = (props) => {
           }
           console.log('Document picker error:', err);
           props.onToastError('Something went wrong');
+        } finally {
+          isPickingRef.current = false;
         }
       }
     } catch (error) {
@@ -408,14 +424,13 @@ const FileSelector: React.FC<FileSelectorProps> = (props) => {
         </Text>
       ) : null}
 
-      {selectorModalVisible && (
-        <ImageSelector
-          show={selectorModalVisible}
-          type={props.docType == 'image' ? 1 : 2}
-          onSelect={_handleImageSelect}
-          onClose={() => setSelectorModalVisible(false)}
-        />
-      )}
+      <ImageSelector
+        show={selectorModalVisible}
+        type={props.docType == 'image' ? 1 : 2}
+        onSelect={_handleImageSelect}
+        onClose={() => setSelectorModalVisible(false)}
+        onDismiss={_runPendingAction}
+      />
     </View>
   );
 };
