@@ -987,7 +987,7 @@ const App: React.FC = () => {
     OneSignal.initialize(Config.ONESIGNAL_APP_ID);
     OneSignal.Notifications.requestPermission(true);
     const device_id = await OneSignal.User.pushSubscription.getIdAsync();
-    console.log('Device ID:', device_id);
+    console.log('Device ID::::', device_id);
   }
 
   useEffect(() => {
