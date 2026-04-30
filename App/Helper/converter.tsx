@@ -60,6 +60,73 @@ export const _formatAmount = (amount: number): string => {
   }
 };
 
+// Format notification time: "X hour(s) ago" within 24h, else "Mon DD YYYY"
+// Input format from API: "28 Apr 2026 04:45 PM"
+export const _formatNotificationTime = (timeString: string): string => {
+  if (!timeString) return '';
+
+  const months: { [key: string]: number } = {
+    Jan: 0,
+    Feb: 1,
+    Mar: 2,
+    Apr: 3,
+    May: 4,
+    Jun: 5,
+    Jul: 6,
+    Aug: 7,
+    Sep: 8,
+    Oct: 9,
+    Nov: 10,
+    Dec: 11,
+  };
+
+  const match = timeString.match(/(\d{1,2})\s+(\w+)\s+(\d{4})\s+(\d{1,2}):(\d{2})\s+(AM|PM)/i);
+  if (!match) return timeString;
+
+  const [, day, monthStr, year, hourStr, minStr, period] = match;
+  const monthIdx = months[monthStr.slice(0, 1).toUpperCase() + monthStr.slice(1, 3).toLowerCase()];
+  if (monthIdx === undefined) return timeString;
+
+  let hour = parseInt(hourStr, 10);
+  if (period.toUpperCase() === 'PM' && hour !== 12) hour += 12;
+  if (period.toUpperCase() === 'AM' && hour === 12) hour = 0;
+
+  const date = new Date(
+    parseInt(year, 10),
+    monthIdx,
+    parseInt(day, 10),
+    hour,
+    parseInt(minStr, 10),
+  );
+
+  const now = new Date();
+  const diffMs = now.getTime() - date.getTime();
+  const diffMinutes = Math.floor(diffMs / (1000 * 60));
+  const diffHours = Math.floor(diffMs / (1000 * 60 * 60));
+
+  if (diffMs >= 0 && diffHours < 24) {
+    if (diffMinutes < 1) return 'Just now';
+    if (diffHours < 1) return `${diffMinutes} minute${diffMinutes === 1 ? '' : 's'} ago`;
+    return `${diffHours} hour${diffHours === 1 ? '' : 's'} ago`;
+  }
+
+  const monthNames = [
+    'Jan',
+    'Feb',
+    'Mar',
+    'Apr',
+    'May',
+    'Jun',
+    'Jul',
+    'Aug',
+    'Sep',
+    'Oct',
+    'Nov',
+    'Dec',
+  ];
+  return `${monthNames[date.getMonth()]} ${date.getDate()} ${date.getFullYear()}`;
+};
+
 // Get suffix (st, nd, rd, th) for dates
 export function _getSuffixesDate(day: string | number): string {
   const date = day?.toString();

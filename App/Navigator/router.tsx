@@ -117,6 +117,7 @@ import Icon from '../Assets/icon';
 import { Provider as ReduxProvider, useSelector } from 'react-redux';
 import { Store } from '../Store';
 import Config from 'react-native-config';
+import { NotificationList } from '../Src/Container/Notifications';
 
 // screen import
 // navigation variable
@@ -614,6 +615,14 @@ function SignIn() {
       <Stack.Screen
         name="goal-listing"
         component={GoalListing}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
+        name="notification-list"
+        component={NotificationList}
         options={{
           headerShown: false,
           ...TransitionPresets.SlideFromRightIOS,

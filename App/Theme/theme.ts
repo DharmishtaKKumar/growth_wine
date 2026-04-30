@@ -685,6 +685,9 @@ export default StyleSheet.create({
   padding8: {
     padding: scaleWidth(8),
   },
+  padding10: {
+    padding: scaleWidth(10),
+  },
   padding12: {
     padding: scaleWidth(12),
   },
@@ -907,6 +910,11 @@ export default StyleSheet.create({
   },
   borderBottomWidth2: {
     borderBottomWidth: 2,
+  },
+
+  // border left width
+  borderLeftWidth2: {
+    borderLeftWidth: scaleWidth(2),
   },
 
   // border style

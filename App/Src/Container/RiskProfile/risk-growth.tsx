@@ -102,6 +102,7 @@ const RiskGrowth: React.FC<RiskGrowthProps> = (props: RiskGrowthProps) => {
   };
 
   const _getRiskColor = (investmentStyleText?: string) => {
+    console.log('risk text::', investmentStyleText);
     switch (investmentStyleText) {
       case 'Very Low Risk':
         return '#01CE34';
@@ -203,7 +204,7 @@ const RiskGrowth: React.FC<RiskGrowthProps> = (props: RiskGrowthProps) => {
                         Styles.backgroundColorWhite15,
                         Styles.borderRadius16,
                         Styles.overFlow,
-                        { color: _getRiskColor(content?.risk_score?.investment_style_text) },
+                        { color: _getRiskColor(content?.investment_style_text) },
                       ]}
                     >
                       {` ${content?.risk_score?.risk_text} `}

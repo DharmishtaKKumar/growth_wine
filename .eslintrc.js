@@ -105,6 +105,7 @@ module.exports = {
           'flexi',
           'xirr',
           'Neque',
+          'Idx',
           'turpis',
           'pellentesque',
           'pharetra',

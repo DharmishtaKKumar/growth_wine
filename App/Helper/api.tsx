@@ -136,27 +136,26 @@ export async function _getOTP(data: Record<string, unknown>): Promise<ApiRespons
 }
 
 //API Function - to get notification count
-// export async function _getNotificationCount() {
-//   return new Promise(async (resolve, reject) => {
-//     let get = true;
-//     let api = 'notification/count';
-//     let params = null;
+export async function _getNotificationCount(): Promise<ApiResponse> {
+  const get = true;
+  const api = 'notification/count';
+  const params = null;
 
-//     try {
-//       let response = await Service(get, api, params);
-//       console.log(api, 'response ::=>', JSON.stringify(response));
-//       if (response.status_code == 200) {
-//         let count = response.data.notification_count;
-//         resolve({ count: count, status: 'true' });
-//         Store.dispatch({ type: 'NOTIFICATION', payload: count });
-//       } else {
-//         resolve({
-//           status: 'error',
-//         });
-//       }
-//     } catch (err) {
-//       console.log('Something went wrong while fetching data. ', err);
-//       resolve({ status: 'error' });
-//     }
-//   });
-// }
+  try {
+    const response = await Service(get, api, params);
+    console.log(api, 'response ::=>', JSON.stringify(response));
+
+    if (response.status_code === 200) {
+      const count = response.data.notification_count;
+
+      Store.dispatch({ type: 'NOTIFICATION', payload: count });
+
+      return { count, status: 'true' };
+    }
+
+    return { status: 'error' };
+  } catch (err) {
+    console.log('Something went wrong while fetching data.', err);
+    return { status: 'error' };
+  }
+}

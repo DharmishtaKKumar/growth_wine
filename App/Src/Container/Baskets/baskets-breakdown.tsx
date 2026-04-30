@@ -307,6 +307,7 @@ const BasketsBreakdown: React.FC<BasketBreakdownRouteProp> = (props: BasketBreak
           url: response?.data?.link ?? '',
           type: 'PAYMENT',
           order_id: response?.data?.order_id,
+          callback_url: response?.data?.redirect_url ?? '',
         });
       } else {
         setShowOtpModal(false);
@@ -333,6 +334,7 @@ const BasketsBreakdown: React.FC<BasketBreakdownRouteProp> = (props: BasketBreak
           url: response?.data?.mandate_url ?? '',
           type: 'MANDATE',
           mandate_id: response?.data?.mandate_id,
+          callback_url: response?.data?.callback_url ?? '',
         });
       } else {
         Toast.show({ type: 'failure', text1: response?.message ?? '' });

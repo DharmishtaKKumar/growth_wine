@@ -44,6 +44,8 @@ import {
 } from '../../Component/Modal';
 import { Store } from '../../../Store';
 import { Statusbar } from '../../Component/Statusbar';
+import { _getNotificationCount } from '../../../Helper/api';
+import { OneSignal } from 'react-native-onesignal';
 
 const TAB_DATA = [
   {
@@ -91,6 +93,7 @@ const Home: React.FC = () => {
   const isFocused = useIsFocused();
 
   const SIGNUP_PROGRESS_DATA = useSelector((state: any) => state.Reducer.SIGNUP_PROGRESS_DATA);
+  const NOTIFICATION_COUNT = useSelector((state: any) => state.Reducer.NOTIFICATION_COUNT);
 
   const [homeData, setHomeData] = useState<any>({});
   const [goalData, setGoalData] = useState<any>([]);
@@ -118,19 +121,23 @@ const Home: React.FC = () => {
       _getOrderFilter();
       _getHomeDetails();
       _getBanners();
+      _getNotificationId();
       console.log('API_call triggered onFocus !!!', JSON.stringify(SIGNUP_PROGRESS_DATA));
     }
   }, [isFocused]);
 
-  // useEffect(() => {
-  //   console.log('getting back to home screen::::  ');
-  //   const timer = setTimeout(() => {
-  //   console.log('getting back to home screen2 again!!!!!!  ');
-  //     navigation.navigate('home');
-  //   }, 5000); // 5,000 ms = 5 seconds
+  useEffect(() => {
+    _notificationCount();
+    console.log('NOTIFICATION_COUNT::::', NOTIFICATION_COUNT);
+  }, [NOTIFICATION_COUNT]);
 
-  //   return () => clearTimeout(timer);
-  // }, []);
+  // Player Id from One signal
+  const _getNotificationId = async () => {
+    const permission = await OneSignal.Notifications.getPermissionAsync();
+    const device_id = await OneSignal.User.pushSubscription.getIdAsync();
+    console.log('permission::', permission);
+    _saveNotificationId(device_id);
+  };
 
   const _handleXirr = () => {
     setXirrStatus(!xirrStatus);
@@ -152,7 +159,7 @@ const Home: React.FC = () => {
 
   //Function to handle the notification
   const _handleNotification = () => {
-    //notification navigation
+    navigation.navigate('notification-list');
   };
 
   //Function to view all the baskets
@@ -314,6 +321,28 @@ const Home: React.FC = () => {
       console.log('Something went wrong while fetching data. ', err);
     }
   }
+
+  // API Function - get notification count
+  async function _notificationCount() {
+    await _getNotificationCount();
+  }
+
+  //API - to get the notification id
+  async function _saveNotificationId(device_id: any) {
+    const get = false;
+    const api = 'notification/save-id';
+    const params = {
+      player_id: device_id ?? null,
+    };
+    try {
+      const response = await Service(get, api, params);
+      if (response.status_code == 200) {
+        console.log('response::', response);
+      }
+    } catch (error) {
+      Toast.show({ type: 'failure', text1: error });
+    }
+  }
   return (
     <View style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}>
       <Statusbar type={3} />
@@ -339,6 +368,7 @@ const Home: React.FC = () => {
             dashboardData={dashboardData}
             images={homeData?.amc_images}
             onOpenDrawer={_handleDrawer}
+            onOpenNotifications={_handleNotification}
           />
 
           {SIGNUP_PROGRESS_DATA?.kyc_data?.status != 'ACCOUNT_CREATED' &&

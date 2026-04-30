@@ -649,7 +649,7 @@ const AddNomineeDetails: React.FC = () => {
                       <AddNomineeCard
                         step={step}
                         data={item}
-                        relationData={GENERAL_DATA?.general_data?.nominee_relation}
+                        relationData={GENERAL_DATA?.general_data?.kyc_relationship}
                         documentType={GENERAL_DATA?.general_data?.nominee_identity_proof}
                         countries={GENERAL_DATA?.country_data}
                         states={states}

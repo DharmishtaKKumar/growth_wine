@@ -4,6 +4,7 @@ import {
   _formatDate,
   _getAge,
   _getSuffixesDate,
+  _formatNotificationTime,
 } from './converter';
 import {
   _maskPhoneNumber,
@@ -29,6 +30,7 @@ export {
   _formatDate,
   _getAge,
   _getSuffixesDate,
+  _formatNotificationTime,
   _getProfile,
   _getKYCStatus,
   _getGoalDetail,

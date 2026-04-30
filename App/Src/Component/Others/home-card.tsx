@@ -16,6 +16,7 @@ type HomeCardProps = {
   shortName: string;
   images: any;
   onOpenDrawer: () => void;
+  onOpenNotifications: () => void;
 };
 
 const HomeCard: React.FC<HomeCardProps> = (props: HomeCardProps) => {
@@ -29,7 +30,7 @@ const HomeCard: React.FC<HomeCardProps> = (props: HomeCardProps) => {
 
   //Function to handle the notification
   const _handleNotification = () => {
-    //notification navigation
+    props?.onOpenNotifications();
   };
 
   // Function - handle drawer
