@@ -25,6 +25,7 @@ type InvestGoalData = {
   content: string;
   recommended: boolean;
   type: number;
+  tag: string;
   onPress: (id: number) => void;
 };
 
@@ -100,18 +101,7 @@ const InvestGoalCard: React.FC<InvestGoalData> = (props: InvestGoalData) => {
                 numberOfLines={1}
               >
                 {/* {props.invested_number}{' '} */}
-                2M{' '}
-                <Text
-                  style={[
-                    Styles.fontSize9,
-                    Styles.lineHeight10,
-                    Styles.poppinsRegular,
-                    Styles.colorPrimary,
-                  ]}
-                >
-                  {/* {props.content} */}
-                  people invested here
-                </Text>
+                {props?.tag}
               </Text>
             </View>
             <Image

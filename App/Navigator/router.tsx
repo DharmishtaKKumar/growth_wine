@@ -12,6 +12,7 @@ import Orientation from 'react-native-orientation-locker';
 import Toast, { BaseToast, ToastProps } from 'react-native-toast-message';
 import { GoogleSignin } from '@react-native-google-signin/google-signin';
 import { OneSignal } from 'react-native-onesignal';
+import * as Sentry from '@sentry/react-native';
 
 // navigation import
 import { NavigationContainer, useNavigation } from '@react-navigation/native';
@@ -124,6 +125,22 @@ import { NotificationList } from '../Src/Container/Notifications';
 const Stack = createStackNavigator();
 const Tab = createBottomTabNavigator();
 const Drawer = createDrawerNavigator();
+
+const navigationIntegration = Sentry.reactNavigationIntegration({
+  enableTimeToInitialDisplay: true,
+});
+
+if (Config.SENTRY_DSN) {
+  Sentry.init({
+    dsn: Config.SENTRY_DSN,
+    debug: __DEV__,
+    enabled: true,
+    environment: Config.ENV ?? (__DEV__ ? 'dev' : 'production'),
+    tracesSampleRate: __DEV__ ? 1.0 : 0.2,
+    integrations: [navigationIntegration],
+    enableNativeFramesTracking: true,
+  });
+}
 
 // @ts-expect-error: third-party lib has incorrect types
 Text.defaultProps = { allowFontScaling: false };
@@ -1169,7 +1186,10 @@ const App: React.FC = () => {
       <SafeAreaProvider>
         <AuthContext.Provider value={authContext}>
           <SafeAreaView style={{ backgroundColor: 'white', flexGrow: 1 }} edges={[]}>
-            <NavigationContainer key={state.userToken + '-' + state.unlock}>
+            <NavigationContainer
+              key={state.userToken + '-' + state.unlock}
+              ref={navigationIntegration.registerNavigationContainer}
+            >
               {state.isLoading == false &&
                 (state.appInstallationStatus == null ? (
                   <Introductions />
@@ -1199,4 +1219,4 @@ const App: React.FC = () => {
   );
 };
 
-export default App;
+export default Sentry.wrap(App);

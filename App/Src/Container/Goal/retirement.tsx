@@ -115,12 +115,10 @@ const Retirement: React.FC<RetirementProps> = (props: RetirementProps) => {
         _calculateCorpus();
       } else {
         // console.log('retirementAge ::=>', metaData.expected_corpus?.max);
-        if (monthlyExpense < metaData.expected_corpus?.min) {
+        if (monthlyExpense < 1000) {
           Toast.show({
             type: 'failure',
-            text1: `Minimum monthly expenses should be ₹${_formatToRupees(
-              metaData.expected_corpus?.min,
-            )}`,
+            text1: `Minimum monthly expenses should be ₹${_formatToRupees(1000)}`,
           });
         } else if (retirementAge < metaData.tenure?.min) {
           Toast.show({

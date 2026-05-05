@@ -388,7 +388,7 @@ const OrderDetail: React.FC<OrderDetailRouteProps> = (props: OrderDetailRoutePro
             />
           </View>
 
-          {orderDetail?.type != 'Withdraw' && (
+          {(orderDetail?.type != 'Withdraw' || orderDetail?.type != 'Withdrawal') && (
             <View style={[Styles.row, Styles.spaceBetween]}>
               <OrderDetails title={'Payment status'} data={orderDetail?.payment_status ?? '-'} />
               <OrderDetails
