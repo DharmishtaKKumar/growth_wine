@@ -244,7 +244,7 @@ const PortfolioDetail: React.FC<PortfolioDetailRouteProps> = (props: PortfolioDe
 
   // render header
   const _renderHeader = (content: any, index: number, is_active: boolean, section: any) => {
-    const isLastItem = index === section.length - 1;
+    const isLastItem = index === (section?.length ?? 0) - 1;
     return (
       <TouchableOpacity
         activeOpacity={0.8}
@@ -310,7 +310,7 @@ const PortfolioDetail: React.FC<PortfolioDetailRouteProps> = (props: PortfolioDe
 
   // render content
   const _renderContent = (content: any, index: number, is_active: boolean, sections: any) => {
-    const isLastItem = index === sections.length - 1;
+    const isLastItem = index === (sections?.length ?? 0) - 1;
     return (
       <View
         style={[
@@ -319,7 +319,7 @@ const PortfolioDetail: React.FC<PortfolioDetailRouteProps> = (props: PortfolioDe
         ]}
       >
         <FlatList
-          data={content.funds}
+          data={content?.funds ?? []}
           bounces={false}
           overScrollMode={'never'}
           keyboardShouldPersistTaps="always"
@@ -717,7 +717,7 @@ const PortfolioDetail: React.FC<PortfolioDetailRouteProps> = (props: PortfolioDe
                     </View>
                     <Accordion
                       activeSections={activeSections}
-                      sections={data?.asset_category}
+                      sections={data?.asset_category ?? []}
                       initialNumToRender={10}
                       touchableProps={{ activeOpacity: 0.8 }}
                       renderHeader={_renderHeader}

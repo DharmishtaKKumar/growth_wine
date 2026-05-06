@@ -91,7 +91,7 @@ const PortfolioCard: React.FC<PortfolioCardProps> = (props: PortfolioCardProps) 
                     Styles.colorWhite,
                   ]}
                 >
-                  {props?.data?.type}
+                  {props?.data?.type_text}
                 </Text>
               </View>
             </View>

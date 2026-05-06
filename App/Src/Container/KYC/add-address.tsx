@@ -906,7 +906,7 @@ const AddAddress: React.FC = () => {
           data={states}
           type={1}
           selectedId={stateId}
-          searchInput={false}
+          searchInput={true}
           loader={false}
           onSelection={(item: any) => _handleSelectItem(item, 2)}
           onClose={() => _handleClose(2)}
@@ -922,7 +922,7 @@ const AddAddress: React.FC = () => {
           data={cities}
           type={1}
           selectedId={cityId}
-          searchInput={false}
+          searchInput={true}
           loader={false}
           onSelection={(item: any) => _handleSelectItem(item, 3)}
           onClose={() => _handleClose(3)}
@@ -954,7 +954,7 @@ const AddAddress: React.FC = () => {
           data={states}
           type={1}
           selectedId={corressStateId}
-          searchInput={false}
+          searchInput={true}
           loader={false}
           onSelection={(item: any) => _handleSelectItem(item, 5)}
           onClose={() => _handleClose(5)}
@@ -970,7 +970,7 @@ const AddAddress: React.FC = () => {
           data={correspondingCities}
           type={1}
           selectedId={corressCityId}
-          searchInput={false}
+          searchInput={true}
           loader={false}
           onSelection={(item: any) => _handleSelectItem(item, 6)}
           onClose={() => _handleClose(6)}
