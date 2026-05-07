@@ -15,7 +15,6 @@ import { COLORS, Styles } from '../../../Theme';
 import Images from '../../../Assets/Images';
 import { _formatAmount, _formatToRupees } from '../../../Helper/converter';
 import { TextInput } from 'react-native';
-import { scaleWidth } from '../../../Helper/responsive';
 // import { scaleWidth } from '../../../Helper/responsive';
 // import { _amountInWords } from "../../../Helper/converter";
 
@@ -97,7 +96,7 @@ export default function Slider(props: SliderProps): React.JSX.Element {
           props.type == 4 ? Styles.HeightWidth40 : Styles.HeightWidth20,
           Styles.marginLeft16,
           props.max == props.values && Styles.marginRight29,
-          { margin: scaleWidth(2) },
+          { margin: 2 },
         ]}
       >
         <Image
@@ -237,7 +236,7 @@ export default function Slider(props: SliderProps): React.JSX.Element {
           ]}
           unselectedStyle={[Styles.backgroundColorMagnolia]}
           step={props.step}
-          markerOffsetY={scaleWidth(9)}
+          markerOffsetY={9}
           containerStyle={[Styles.Height33]}
           markerContainerStyle={[Styles.Height32]}
           customMarker={CustomMarker}
