@@ -174,9 +174,9 @@ const BasketDetail: React.FC<BasketDetailRouteProps> = (props: BasketDetailRoute
           (filter: any) => filter.period == '1Y',
         );
         if (selected_filter_index == -1) {
-          setChartFilterId(basket_data.graph_filters[0]?.value); // initiate performance
+          setChartFilterId(basket_data?.graph_filters[0]?.value); // initiate performance
         } else {
-          setChartFilterId(basket_data.graph_filters[selected_filter_index]?.value); // initiate performance
+          setChartFilterId(basket_data?.graph_filters[selected_filter_index]?.value); // initiate performance
         }
         setBasketComposition(response?.data?.basket_composition);
         setFilterData(response?.data?.graph_filters);
@@ -210,7 +210,7 @@ const BasketDetail: React.FC<BasketDetailRouteProps> = (props: BasketDetailRoute
       const response = await Service(get, api, params, token);
       console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
       if (response.status_code == 200) {
-        setChartData(response.data);
+        setChartData(response?.data);
       } else {
         setChartData({});
       }

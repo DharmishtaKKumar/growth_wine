@@ -291,9 +291,9 @@ const Retirement: React.FC<RetirementProps> = (props: RetirementProps) => {
       const response = await Service(get, api, params, token);
       console.log(api, '==>', JSON.stringify(response), 'params ==> ', JSON.stringify(params));
       if (response.status_code == 200) {
-        setCorpusAmount(response.data.corpus_amount);
+        setCorpusAmount(response?.data?.corpus_amount);
       } else {
-        Toast.show({ type: 'failure', text1: response.message });
+        Toast.show({ type: 'failure', text1: response?.message });
       }
       setScreenLoader(false);
     } catch (err) {
@@ -333,7 +333,7 @@ const Retirement: React.FC<RetirementProps> = (props: RetirementProps) => {
         }, 2000);
       } else {
         setCalculateModalStatus(false);
-        Toast.show({ type: 'failure', text1: response.message });
+        Toast.show({ type: 'failure', text1: response?.message });
       }
       setApiLoading(false);
     } catch (err) {

@@ -180,11 +180,11 @@ const Car: React.FC<CarRouteProps> = (props: CarRouteProps) => {
         const meta_data = response?.data?.admin_configured?.meta_data;
         const user_configured = response?.data?.user_configured;
 
-        if (response.data.is_configured == true) {
+        if (response?.data?.is_configured == true) {
           setMetaData(response?.data?.user_configured?.meta_data);
           setInflation(user_configured?.meta_data?.inflation_rate);
           setAmount(user_configured?.meta_data?.expected_corpus?.default);
-          setYear(user_configured?.meta_data?.tenure.default);
+          setYear(user_configured?.meta_data?.tenure?.default);
           // if (user_configured.lumpsum > 0) {
           //     setActiveLumpsum(true);
           // }
@@ -197,9 +197,9 @@ const Car: React.FC<CarRouteProps> = (props: CarRouteProps) => {
         } else {
           setMetaData(response?.data?.admin_configured?.meta_data);
           setInflation(meta_data?.inflation_rate);
-          setAmount(meta_data?.expected_corpus.default);
+          setAmount(meta_data?.expected_corpus?.default);
           setAmount(meta_data?.expected_corpus?.min);
-          setYear(meta_data?.tenure.default);
+          setYear(meta_data?.tenure?.default);
           setLumpsum(0);
         }
       }
@@ -238,7 +238,7 @@ const Car: React.FC<CarRouteProps> = (props: CarRouteProps) => {
           });
         }, 2000);
       } else {
-        Toast.show({ type: 'failure', text1: response.message });
+        Toast.show({ type: 'failure', text1: response?.message });
       }
       setApiLoading(false);
     } catch (err) {

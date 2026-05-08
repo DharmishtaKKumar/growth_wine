@@ -86,13 +86,13 @@ const BasketList: React.FC = () => {
         } else {
           if (page_num == 1) {
             setBasketList([...data.baskets]);
-          } else if (page_num > data.total_page) {
+          } else if (page_num > data?.total_page) {
             setEndReached(true);
           } else {
             setBasketList([...basketList, ...data.baskets]);
           }
         }
-      } else if (response.status_code == 400) {
+      } else if (response?.status_code == 400) {
         setEndReached(true);
         if (page_num == 1) {
           setBasketList([]);

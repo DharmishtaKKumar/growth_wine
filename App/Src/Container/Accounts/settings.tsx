@@ -161,7 +161,7 @@ const Settings: React.FC = () => {
       // console.log(api, `response ::=>`, JSON.stringify(response), params);
       if (response.status_code == 200) {
         setEnableBiometric(true);
-        await EncryptedStorage.setItem('@BIOMETRIC', response.data?.secure_string);
+        await EncryptedStorage.setItem('@BIOMETRIC', response?.data?.secure_string);
         setShowFingerPrintAuth(false);
       } else {
         console.log('api error');

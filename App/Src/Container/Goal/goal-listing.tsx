@@ -92,7 +92,7 @@ const GoalListing: React.FC = () => {
         setShowCustomModal(false);
         navigation.navigate('custom-goal', { goal_name: name, goal_type_id: goalId });
       } else {
-        Toast.show({ type: 'failure', text1: response.message });
+        Toast.show({ type: 'failure', text1: response?.message });
       }
     } catch (err) {
       console.log('Something went wrong while fetching data. ', err);
@@ -112,7 +112,7 @@ const GoalListing: React.FC = () => {
         if (response?.data?.is_custom_goal_set == true) {
           setCustomGoalName(response?.data?.custom_goal_name);
         }
-        setGoalList(response?.data.goal);
+        setGoalList(response?.data?.goal);
       }
       // else if (response.status_code == 401) {
       //     // signOut();

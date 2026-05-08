@@ -252,7 +252,7 @@ const ManageSIP: React.FC = () => {
         } else {
           if (page_num == 1) {
             setActiveSips([...list_data.sips]);
-          } else if (page_num > list_data.total_page) {
+          } else if (page_num > list_data?.total_page) {
             setEndReached(true);
           } else {
             setActiveSips((prev: any) => [...prev, ...list_data.sips]);
@@ -284,7 +284,7 @@ const ManageSIP: React.FC = () => {
     try {
       const response = await Service(get, api, params, token);
       console.log(api, '==>', JSON.stringify(response), JSON.stringify(params));
-      if (response.status_code == 200) {
+      if (response?.status_code == 200) {
         const list_data = response?.data?.data;
         setSipData(response?.data);
         if (list_data?.total_sips == 0) {
@@ -293,7 +293,7 @@ const ManageSIP: React.FC = () => {
         } else {
           if (page_num == 1) {
             setCancelledSips([...list_data.sips]);
-          } else if (page_num > list_data.total_page) {
+          } else if (page_num > list_data?.total_page) {
             setEndReached(true);
           } else {
             setCancelledSips((prev: any) => [...prev, ...list_data.sips]);
@@ -324,11 +324,11 @@ const ManageSIP: React.FC = () => {
       };
       const response = await _getOTP(params);
       console.log('EMAIL OTP :: ==>', JSON.stringify(response), 'params:', params);
-      if (response.status_code == 200) {
+      if (response?.status_code == 200) {
         setCancelReasonModalStatus(false);
         setShowOtpModal(true);
       } else {
-        Toast.show({ type: 'failure', text1: response.message });
+        Toast.show({ type: 'failure', text1: response?.message });
       }
       setApiLoading(false);
     } catch (err) {
@@ -351,7 +351,7 @@ const ManageSIP: React.FC = () => {
     try {
       const response = await Service(get, api, params, token);
       console.log(api, '==>', JSON.stringify(response), JSON.stringify(params));
-      if (response.status_code == 200) {
+      if (response?.status_code == 200) {
         setInvalidOtp(false);
         setShowOtpModal(false);
         setSuccessModalStatus(true);

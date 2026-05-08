@@ -486,7 +486,7 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
     try {
       const response = await Service(get, api, params, token);
       console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
-      if (response.status_code == 200) {
+      if (response?.status_code == 200) {
         setPaymentMethodModalStatus(false);
         if (
           sipAmount != null &&
@@ -519,7 +519,7 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
     try {
       const response = await Service(get, api, params, token);
       console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
-      if (response.status_code == 200) {
+      if (response?.status_code == 200) {
         setShowOtpModal(false);
         // setSuccessModalStatus(true);
         navigation.navigate('web-view', {
@@ -545,7 +545,7 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
     try {
       const response = await Service(get, api, params, token);
       console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
-      if (response.status_code == 200) {
+      if (response?.status_code == 200) {
         navigation.navigate('web-view', {
           url: response?.data?.mandate_url ?? '',
           type: 'MANDATE',

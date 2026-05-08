@@ -25,7 +25,7 @@ export async function _getGoalDetail(data: GoalDetailParams): Promise<ApiRespons
     const params = data;
     const response: ApiResponse = await Service(get, api, params, token);
 
-    if (response.status_code === 200) {
+    if (response?.status_code === 200) {
       // console.log(api, '::=>', JSON.stringify(response), JSON.stringify(params));
     }
 
@@ -45,8 +45,8 @@ export async function _getKYCStatus(): Promise<ApiResponse> {
     const params = null;
 
     const response: ApiResponse = await Service(get, api, params, token);
-    if (response.status_code === 200) {
-      Store.dispatch({ type: 'SIGNUP_PROGRESS', data: response.data });
+    if (response?.status_code === 200) {
+      Store.dispatch({ type: 'SIGNUP_PROGRESS', data: response?.data });
       console.log('SIGNUP_PROGRESS ::=>', JSON.stringify(response));
     }
     return response;
@@ -65,10 +65,10 @@ export async function _getProfile(refresh_token: string): Promise<ApiResponse> {
     const params = null;
 
     const response: ApiResponse = await Service(get, api, params, token);
-    console.log(api, 'response ::=>', JSON.stringify(response.data));
+    console.log(api, 'response ::=>', JSON.stringify(response?.data));
 
-    if (response.status_code === 200) {
-      Store.dispatch({ type: 'PROFILE_DATA', data: response.data });
+    if (response?.status_code === 200) {
+      Store.dispatch({ type: 'PROFILE_DATA', data: response?.data });
     }
 
     return response;
@@ -87,7 +87,7 @@ export async function _getGeneralData(): Promise<ApiResponse> {
     const params = null;
 
     const response: ApiResponse = await Service(get, api, params, token);
-    if (response.status_code === 200) {
+    if (response?.status_code === 200) {
       Store.dispatch({ type: 'GENERAL_DATA', data: response?.data });
       // console.log('GENERAL_DATA ::=>', JSON.stringify(response));
     }
@@ -106,7 +106,7 @@ export async function _getOrderFilter(): Promise<ApiResponse> {
     const params = null;
 
     const response: ApiResponse = await Service(get, api, params, token);
-    if (response.status_code === 200) {
+    if (response?.status_code === 200) {
       Store.dispatch({ type: 'ORDER_FILTERS', data: response?.data });
       console.log('ORDER_FILTERS ::=>', JSON.stringify(response?.data));
     }
@@ -145,8 +145,8 @@ export async function _getNotificationCount(): Promise<ApiResponse> {
     const response = await Service(get, api, params);
     console.log(api, 'response ::=>', JSON.stringify(response));
 
-    if (response.status_code === 200) {
-      const count = response.data.notification_count;
+    if (response?.status_code === 200) {
+      const count = response?.data?.notification_count;
 
       Store.dispatch({ type: 'NOTIFICATION', payload: count });
 

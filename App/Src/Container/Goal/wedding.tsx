@@ -183,10 +183,10 @@ const Wedding: React.FC<WeddingRouteProps> = (props: WeddingRouteProps) => {
         const user_configured = response?.data?.user_configured;
 
         if (response?.data?.is_configured == true) {
-          setMetaData(response?.data.user_configured?.meta_data);
+          setMetaData(response?.data?.user_configured?.meta_data);
           setInflation(user_configured?.meta_data?.inflation_rate);
           setAmount(user_configured?.meta_data?.expected_corpus?.default);
-          setYear(user_configured?.meta_data?.tenure.default);
+          setYear(user_configured?.meta_data?.tenure?.default);
           // if (user_configured.lumpsum > 0) {
           //     setActiveLumpsum(true);
           // }
@@ -240,7 +240,7 @@ const Wedding: React.FC<WeddingRouteProps> = (props: WeddingRouteProps) => {
           });
         }, 2000);
       } else {
-        Toast.show({ type: 'failure', text1: response.message });
+        Toast.show({ type: 'failure', text1: response?.message });
       }
       setApiLoading(false);
     } catch (err) {

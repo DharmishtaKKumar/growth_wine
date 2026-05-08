@@ -91,7 +91,7 @@ const BlogBookMark: React.FC<BlogBookMarkRouteProps> = () => {
         } else {
           if (page_num == 1) {
             setBookMarkList([...data.blogs]);
-          } else if (page_num > data.total_page) {
+          } else if (page_num > data?.total_page) {
             setEndReached(true);
           } else {
             setBookMarkList([...bookmarkList, ...data.blogs]);

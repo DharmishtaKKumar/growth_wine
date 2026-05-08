@@ -204,7 +204,7 @@ const CustomGoal: React.FC<CustomGoalRouteProps> = (props: CustomGoalRouteProps)
           // setSelectedBasket(response.data.investment_style);
         } else {
           setInflation(meta_data?.inflation_rate);
-          setAmount(meta_data?.expected_corpus.default);
+          setAmount(meta_data?.expected_corpus?.default);
           setAmount(meta_data?.expected_corpus?.min);
           setYear(meta_data?.tenure?.default);
           setLumpsum(0);
@@ -236,7 +236,7 @@ const CustomGoal: React.FC<CustomGoalRouteProps> = (props: CustomGoalRouteProps)
     try {
       const response = await Service(get, api, params, token);
       console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
-      if (response.status_code == 200) {
+      if (response?.status_code == 200) {
         setCalculateModalStatus(true);
         setTimeout(() => {
           setCalculateModalStatus(false);
@@ -246,7 +246,7 @@ const CustomGoal: React.FC<CustomGoalRouteProps> = (props: CustomGoalRouteProps)
           });
         }, 2000);
       } else {
-        Toast.show({ type: 'failure', text1: response.message });
+        Toast.show({ type: 'failure', text1: response?.message });
       }
       setApiLoading(false);
     } catch (err) {

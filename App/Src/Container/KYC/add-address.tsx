@@ -372,7 +372,7 @@ const AddAddress: React.FC = () => {
       console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
 
       if (response?.status_code === 200 && Array.isArray(response?.data)) {
-        setCities(response.data);
+        setCities(response?.data);
       } else {
         setCities([]);
       }
@@ -397,7 +397,7 @@ const AddAddress: React.FC = () => {
       console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
 
       if (response?.status_code === 200 && Array.isArray(response?.data)) {
-        setCorrespondingCities(response.data);
+        setCorrespondingCities(response?.data);
       } else {
         setCorrespondingCities([]);
       }
@@ -439,7 +439,7 @@ const AddAddress: React.FC = () => {
     try {
       const response = await Service(get, api, params, token);
       console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
-      if (response.status_code == 200) {
+      if (response?.status_code == 200) {
         setSuccessModal(true);
       } else {
         Toast.show({ type: 'failure', text1: response?.message });

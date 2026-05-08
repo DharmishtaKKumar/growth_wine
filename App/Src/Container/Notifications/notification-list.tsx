@@ -50,9 +50,9 @@ const NotificationList: React.FC = () => {
       console.log(api, '==>', JSON.stringify(response), 'params ==>', params);
       if (response.status_code == 200) {
         // setNotificationData(response.data.notifications);
-        setTotalPage(response.data.total_page);
+        setTotalPage(response?.data?.total_page);
         if (page_num == 1) {
-          setNotificationData(response.data.notifications);
+          setNotificationData(response?.data?.notifications);
         } else {
           setNotificationData([...notificationData, ...response.data.notifications]);
         }

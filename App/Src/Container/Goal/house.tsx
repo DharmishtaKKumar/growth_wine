@@ -199,9 +199,9 @@ const House: React.FC<HouseGoalProps> = (props: HouseGoalProps) => {
         } else {
           setMetaData(response?.data?.admin_configured?.meta_data);
           setInflation(meta_data?.inflation_rate);
-          setAmount(meta_data?.expected_corpus.default);
+          setAmount(meta_data?.expected_corpus?.default);
           setAmount(meta_data?.expected_corpus?.min);
-          setYear(meta_data?.tenure.default);
+          setYear(meta_data?.tenure?.default);
           setLumpsum(0);
         }
       }

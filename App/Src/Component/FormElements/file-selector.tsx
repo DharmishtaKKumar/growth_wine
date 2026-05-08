@@ -222,17 +222,17 @@ const FileSelector: React.FC<FileSelectorProps> = (props) => {
       const response = await Service(isGet, api, params);
       console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
       if (response.status_code === 200) {
-        const aws_fields = response.data.upload_info.fields;
-        const aws_url = response.data.upload_info.url;
+        const aws_fields = response?.data?.upload_info?.fields;
+        const aws_url = response?.data?.upload_info?.url;
 
         try {
           const awsResponse = await AwsService(aws_fields, file, aws_url);
-          if (awsResponse.status === 'ok') {
+          if (awsResponse?.status === 'ok') {
             setFileName(file.name);
             setFileLoading(false);
-            props.onSelect(response.data.view_info, type);
+            props.onSelect(response?.data?.view_info, type);
           } else {
-            props.onToastError(awsResponse.message);
+            props.onToastError(awsResponse?.message);
             setFileLoading(false);
           }
         } catch (error) {

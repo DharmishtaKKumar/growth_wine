@@ -259,7 +259,7 @@ const Home: React.FC = () => {
         setShowCustomModal(false);
         navigation.navigate('custom-goal', { goal_name: name, goal_type_id: goalId });
       } else {
-        Toast.show({ type: 'failure', text1: response.message });
+        Toast.show({ type: 'failure', text1: response?.message });
       }
     } catch (err) {
       console.log('Something went wrong while fetching data. ', err);
@@ -281,9 +281,9 @@ const Home: React.FC = () => {
         setHomeData(response?.data);
         setDashboardData(response?.data?.portfolio_data);
         if (
-          response?.data.customer_data?.kyc_status == 'ACCOUNT_CREATED' ||
-          response?.data.customer_data?.kyc_status == 'INVESTED' ||
-          response?.data.customer_data?.kyc_status == 'YET_TO_START'
+          response?.data?.customer_data?.kyc_status == 'ACCOUNT_CREATED' ||
+          response?.data?.customer_data?.kyc_status == 'INVESTED' ||
+          response?.data?.customer_data?.kyc_status == 'YET_TO_START'
         ) {
           setInvestedUser(true);
         } else {
@@ -314,7 +314,7 @@ const Home: React.FC = () => {
     try {
       const response = await Service(get, api, params, token);
       // console.log(api, 'response ::=>', JSON.stringify(response));
-      if (response.status_code == 200) {
+      if (response?.status_code == 200) {
         // console.log(api, '=>', JSON.stringify(response));
       }
     } catch (err) {
@@ -336,7 +336,7 @@ const Home: React.FC = () => {
     };
     try {
       const response = await Service(get, api, params);
-      if (response.status_code == 200) {
+      if (response?.status_code == 200) {
         console.log('response::', response);
       }
     } catch (error) {

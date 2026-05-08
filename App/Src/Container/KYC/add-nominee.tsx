@@ -71,7 +71,7 @@ const AddNominee: React.FC = () => {
       if (response.status_code == 200) {
         navigation.replace('kyc-summary');
       } else {
-        Toast.show({ type: 'failure', text1: response.message });
+        Toast.show({ type: 'failure', text1: response?.message });
       }
       setApiLoading(false);
     } catch (err) {

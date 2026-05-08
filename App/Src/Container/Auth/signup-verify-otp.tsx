@@ -195,14 +195,14 @@ const SignUpVerifyOtp: React.FC<SignUpRouteProps> = (props: SignUpRouteProps) =>
       console.log(api, '===>', JSON.stringify(response), params);
       if (response.status_code == 200) {
         const refresh_token = response?.data?.refresh_token;
-        if (response.data.is_auth_configured == false) {
+        if (response?.data?.is_auth_configured == false) {
           navigation.replace('create-pin', { refresh_token: refresh_token });
-        } else if (response.data.is_auth_configured) {
+        } else if (response?.data?.is_auth_configured) {
           await EncryptedStorage.setItem('@REFRESH_TOKEN', refresh_token);
           logIn();
         }
       } else {
-        Toast.show({ type: 'failure', text1: response.message });
+        Toast.show({ type: 'failure', text1: response?.message });
         setOtp('');
       }
       setApiLoading(false);

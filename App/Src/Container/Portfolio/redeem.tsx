@@ -156,7 +156,7 @@ const Redeem: React.FC<RedeemRouteProps> = (props: RedeemRouteProps) => {
       if (response.status_code == 200) {
         setRedeemData(response?.data);
       } else {
-        Toast.show({ type: 'failure', text1: response.message });
+        Toast.show({ type: 'failure', text1: response?.message });
       }
       setScreenLoader(false);
     } catch (err) {
@@ -179,7 +179,7 @@ const Redeem: React.FC<RedeemRouteProps> = (props: RedeemRouteProps) => {
     try {
       const response = await Service(get, api, params, token);
       console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
-      if (response.status_code == 200) {
+      if (response?.status_code == 200) {
         setShowOtpModal(true);
       } else {
         Toast.show({ type: 'failure', text1: response.message });
@@ -209,7 +209,7 @@ const Redeem: React.FC<RedeemRouteProps> = (props: RedeemRouteProps) => {
       Keyboard.dismiss();
       setAmount(null);
       setShowOtpModal(false);
-      if (response.status_code == 200) {
+      if (response?.status_code == 200) {
         setSuccessModal(true);
       } else {
         Toast.show({ type: 'failure', text1: response.message });

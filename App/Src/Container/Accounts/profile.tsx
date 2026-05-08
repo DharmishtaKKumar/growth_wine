@@ -240,8 +240,8 @@ const Profile: React.FC = () => {
       const response = await _getProfile(auth_token);
 
       if (response.status_code === 200) {
-        setProfileData(response.data);
-        setFileName(response.data?.profile_image);
+        setProfileData(response?.data);
+        setFileName(response?.data?.profile_image);
       }
       setScreenLoader(false);
     } catch (err) {
@@ -288,16 +288,16 @@ const Profile: React.FC = () => {
       const response = await Service(isGet, api, params);
       // console.log('aws response ::', response);
       if (response.status_code == 200) {
-        const aws_fields = response.data.upload_info.fields;
-        const aws_url = response.data.upload_info.url;
+        const aws_fields = response?.data?.upload_info?.fields;
+        const aws_url = response?.data?.upload_info?.url;
         try {
           const awsResponse = await AwsService(aws_fields, file, aws_url);
-          if (awsResponse.status == 'ok') {
+          if (awsResponse?.status == 'ok') {
             setFileName(file.name);
             setFileLoading(false);
-            _uploadProfileImage(response.data.view_info);
+            _uploadProfileImage(response?.data?.view_info);
           } else {
-            Toast.show({ type: 'failure', text1: awsResponse.message });
+            Toast.show({ type: 'failure', text1: awsResponse?.message });
             setFileName('');
             setFileLoading(false);
           }

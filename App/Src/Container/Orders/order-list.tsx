@@ -156,7 +156,7 @@ const OrderList: React.FC = () => {
         } else {
           if (page_num == 1) {
             setOrderList([...data.orders]);
-          } else if (page_num > data.total_pages) {
+          } else if (page_num > data?.total_pages) {
             setEndReached(true);
           } else {
             setOrderList((prev) => [...prev, ...data.orders]);

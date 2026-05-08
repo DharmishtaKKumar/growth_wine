@@ -240,7 +240,7 @@ const Portfolio: React.FC<PortfolioRouteProps> = (props: PortfolioRouteProps) =>
     try {
       const response = await Service(get, api, params, token);
       console.log(api, '==>', JSON.stringify(response), 'params::', JSON.stringify(params));
-      if (response.status_code == 200) {
+      if (response?.status_code == 200) {
         const data = response?.data;
         if (data?.total_count == 0) {
           setEndReached(true);
@@ -248,7 +248,7 @@ const Portfolio: React.FC<PortfolioRouteProps> = (props: PortfolioRouteProps) =>
         } else {
           if (page_num == 1) {
             setData([...data.investment_summary]);
-          } else if (page_num > data.total_page) {
+          } else if (page_num > data?.total_page) {
             setEndReached(true);
           } else {
             setData((prev: any) => [...prev, ...data.investment_summary]);
