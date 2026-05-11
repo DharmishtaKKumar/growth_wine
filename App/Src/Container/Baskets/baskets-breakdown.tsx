@@ -529,7 +529,7 @@ const BasketsBreakdown: React.FC<BasketBreakdownRouteProp> = (props: BasketBreak
                             ]}
                           >
                             <Text style={[Styles.interSemiBold]}>₹</Text>
-                            {_formatToRupees(1530080)}
+                            {_formatToRupees(item.total_amount)}
                           </Text>
                         </View>
                         <Text
