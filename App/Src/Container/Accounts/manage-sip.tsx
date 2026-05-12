@@ -251,11 +251,11 @@ const ManageSIP: React.FC = () => {
           setActiveSips([]);
         } else {
           if (page_num == 1) {
-            setActiveSips([...list_data.sips]);
+            setActiveSips([...(list_data?.sips ?? [])]);
           } else if (page_num > list_data?.total_page) {
             setEndReached(true);
           } else {
-            setActiveSips((prev: any) => [...prev, ...list_data.sips]);
+            setActiveSips((prev: any) => [...prev, ...(list_data?.sips ?? [])]);
           }
         }
       } else if (response.status_code == 400) {
@@ -292,11 +292,11 @@ const ManageSIP: React.FC = () => {
           setCancelledSips([]);
         } else {
           if (page_num == 1) {
-            setCancelledSips([...list_data.sips]);
+            setCancelledSips([...(list_data?.sips ?? [])]);
           } else if (page_num > list_data?.total_page) {
             setEndReached(true);
           } else {
-            setCancelledSips((prev: any) => [...prev, ...list_data.sips]);
+            setCancelledSips((prev: any) => [...prev, ...(list_data?.sips ?? [])]);
           }
         }
       } else if (response.status_code == 400) {

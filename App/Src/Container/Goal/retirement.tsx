@@ -105,7 +105,7 @@ const Retirement: React.FC<RetirementProps> = (props: RetirementProps) => {
     const investment_year = retirementAge - currentAge;
     if (!screenLoader) {
       if (
-        monthlyExpense >= metaData.expected_corpus?.min &&
+        // monthlyExpense >= metaData.expected_corpus?.min &&
         investment_year > 0 &&
         currentAge >= metaData.current_age.min &&
         retirementAge >= metaData.tenure?.min &&
