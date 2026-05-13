@@ -27,7 +27,7 @@ export const _calculateInflation = (
   years: number,
 ): string => {
   const futureValue = presentValue * Math.pow(1 + inflationRate / 100, years);
-  return futureValue.toFixed();
+  return futureValue.toFixed(2);
 };
 
 export const _calculateSip = (

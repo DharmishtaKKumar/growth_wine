@@ -93,7 +93,7 @@ const House: React.FC<HouseGoalProps> = (props: HouseGoalProps) => {
   // calculate reach amount
   useEffect(() => {
     const inflation_amount = _calculateInflation(amount, inflation, year);
-    setTargetAmount(inflation_amount);
+    setTargetAmount(Number(inflation_amount));
   }, [amount, year]);
 
   useEffect(() => {
