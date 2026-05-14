@@ -247,7 +247,7 @@ const GoalBasketDetail: React.FC<GoalBasketDetailProps> = (props: GoalBasketDeta
           {title}
         </Text>
         {is_image == true ? (
-          <View style={[Styles.row, Styles.alignItemsCenter]}>
+          <View style={[Styles.row, Styles.alignItemsCenter, Styles.flexOne]}>
             <Image
               source={{ uri: image }}
               style={[Styles.Height20, Styles.Width37]}
@@ -261,6 +261,7 @@ const GoalBasketDetail: React.FC<GoalBasketDetailProps> = (props: GoalBasketDeta
                 Styles.colorBlack,
                 Styles.poppinsRegular,
                 Styles.paddingTop6,
+                Styles.flexShrink,
               ]}
             >
               {value}
