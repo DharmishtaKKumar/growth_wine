@@ -171,14 +171,14 @@ const ManageSipCard: React.FC<ManageSipCardProps> = (props: ManageSipCardProps) 
         locations={[0, 1]}
         colors={['#0F0F0F', '#29164F']}
         style={[
-          Styles.paddingHorizontal8,
-          Styles.paddingVertical12,
+          // Styles.paddingHorizontal8,
+          // Styles.paddingVertical12,
           Styles.borderTopLeftRadius16,
           Styles.borderTopRightRadius16,
         ]}
       >
         <TouchableOpacity
-          style={[Styles.rowSpaceCenter]}
+          style={[Styles.rowSpaceCenter, Styles.paddingHorizontal8, Styles.paddingVertical12]}
           activeOpacity={props?.selected_tab == 1 ? 0.9 : 1}
           hitSlop={{ right: 10, left: 10, top: 10, bottom: 10 }}
           onPress={_handleSipDetail}

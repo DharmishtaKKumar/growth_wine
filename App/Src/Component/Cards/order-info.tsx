@@ -11,7 +11,6 @@ import LinearGradient from 'react-native-linear-gradient';
 //manual imports
 import { COLORS, Styles } from '../../../Theme';
 import { _formatToRupees, _getSuffixesDate } from '../../../Helper/converter';
-import Images from '../../../Assets/Images';
 import { scaleWidth } from '../../../Helper/responsive';
 import Icon from '../../../Assets/icon';
 
@@ -19,6 +18,7 @@ type OrderInfoProps = {
   data: any;
   sip: boolean;
   onPress: () => void;
+  holdings: any;
 };
 
 // Define drawer item props object type
@@ -33,49 +33,6 @@ type SipDetailProps = {
   is_cancelled: boolean;
   flex_end: boolean;
 };
-
-const HOLDINGS_DATA = [
-  {
-    id: 1,
-    label: 'Equity',
-    value: 63.5,
-    color: '#7940E7',
-    funds: [
-      {
-        id: 1,
-        image: Images.fund_2,
-        name: 'Parag Parikh Flexi Cap Fund Direct Growth',
-        amount: '22500',
-      },
-      {
-        id: 2,
-        image: Images.fund_1,
-        name: 'Zerodha Nifty 1D Rate Liquid ETF',
-        amount: '43300',
-      },
-    ],
-  },
-  {
-    id: 2,
-    label: 'Debt',
-    value: 24.5,
-    color: '#4A3AFF',
-    funds: [
-      {
-        id: 1,
-        image: Images.fund_1,
-        name: 'Zerodha Nifty 1D Rate Liquid ETF',
-        amount: '21200',
-      },
-      {
-        id: 2,
-        image: Images.fund_2,
-        name: 'UTI Nifty200 Momentum 30 Index Fund Direct Growth',
-        amount: '1500',
-      },
-    ],
-  },
-];
 
 const OrderInfoCard: React.FC<OrderInfoProps> = (props: OrderInfoProps) => {
   // useState variable
@@ -345,7 +302,7 @@ const OrderInfoCard: React.FC<OrderInfoProps> = (props: OrderInfoProps) => {
         <View style={[Styles.paddingTop16]}>
           {props.sip == true && (
             <View>
-              {HOLDINGS_DATA.map((section) => (
+              {props?.holdings?.map((section) => (
                 <View key={section.id}>
                   {/* Header Row */}
                   <View style={[Styles.rowCenter, Styles.paddingBottom12]}>
@@ -393,23 +350,30 @@ const OrderInfoCard: React.FC<OrderInfoProps> = (props: OrderInfoProps) => {
                           Styles.borderRadius8,
                         ]}
                       >
-                        <View style={[Styles.rowCenter]}>
-                          <Image
-                            source={fund.image}
+                        <View style={[Styles.rowCenter, Styles.flexOne, Styles.flexShrink]}>
+                          <View
                             style={[
                               Styles.Height32,
                               Styles.Width32,
-                              Styles.borderRadius48,
+                              Styles.backgroundColorWhite,
                               Styles.marginRight8,
+                              Styles.borderRadius48,
                             ]}
-                          />
+                          >
+                            <Image
+                              source={{ uri: fund.image }}
+                              style={[Styles.Height32, Styles.Width32, Styles.borderRadius48]}
+                            />
+                          </View>
+
                           <Text
                             style={[
                               Styles.poppinsRegular,
                               Styles.fontSize12,
                               Styles.lineHeight16,
                               Styles.colorBlack,
-                              Styles.Width188,
+                              Styles.flexOne,
+                              Styles.flexShrink,
                             ]}
                           >
                             {fund.name}
@@ -421,19 +385,13 @@ const OrderInfoCard: React.FC<OrderInfoProps> = (props: OrderInfoProps) => {
                             Styles.fontSize12,
                             Styles.lineHeight16,
                             Styles.colorBlack,
+                            Styles.flexShrink0,
+                            Styles.marginLeft8,
+                            Styles.interMedium,
                           ]}
+                          numberOfLines={1}
                         >
-                          {' '}
-                          <Text
-                            style={[
-                              Styles.fontSize12,
-                              Styles.lineHeight16,
-                              Styles.colorBlack,
-                              Styles.interMedium,
-                            ]}
-                          >
-                            ₹{_formatToRupees(fund.amount)}
-                          </Text>
+                          {fund.amount}
                         </Text>
                       </View>
                     </View>

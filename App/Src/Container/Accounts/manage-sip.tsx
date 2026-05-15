@@ -144,6 +144,7 @@ const ManageSIP: React.FC = () => {
   const [footerLoader, setFooterLoader] = useState<boolean>(false);
   const [endReached, setEndReached] = useState<boolean>(false);
   const [sipData, setSipData] = useState<any>({});
+  const [monthlySip, setMonthlySip] = useState<number | null>(null);
 
   useEffect(() => {
     setScreenLoader(true);
@@ -151,6 +152,7 @@ const ManageSIP: React.FC = () => {
     setEndReached(false);
     _getActiveSip(1);
     _getCancelledSip(1);
+    console.log(sipData);
   }, []);
 
   // Function - handle tab
@@ -180,8 +182,8 @@ const ManageSIP: React.FC = () => {
   };
 
   // Function - handle sip detail
-  const _handleSipDetail = () => {
-    navigation.navigate('manage-sip-detail');
+  const _handleSipDetail = (id: number) => {
+    navigation.navigate('manage-sip-detail', { id: id });
   };
 
   //Function to cancel or not modal handle
@@ -245,6 +247,8 @@ const ManageSIP: React.FC = () => {
       console.log(api, '==>', JSON.stringify(response), JSON.stringify(params));
       if (response.status_code == 200) {
         const list_data = response?.data?.data;
+        const monthly_sip = response?.data?.sip_amount;
+        setMonthlySip(monthly_sip);
         setSipData(response?.data);
         if (list_data?.total_sips == 0) {
           setEndReached(true);
@@ -447,7 +451,7 @@ const ManageSIP: React.FC = () => {
                         Styles.poppinsSemiBold,
                       ]}
                     >
-                      {_formatToRupees(sipData?.sip_amount)}
+                      {_formatToRupees(monthlySip)}
                     </Text>
                   </Text>
                 </View>
@@ -475,7 +479,7 @@ const ManageSIP: React.FC = () => {
                       data={item}
                       selected_tab={selectedTabId}
                       onPress={(type) => _handleSipNavigation(type, item)}
-                      onClickDetail={_handleSipDetail}
+                      onClickDetail={() => _handleSipDetail(item?.sip_id)}
                     />
                   </View>
                 );
