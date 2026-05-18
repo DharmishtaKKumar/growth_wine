@@ -6,7 +6,7 @@
  *   Version : v1.1
  */
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { View, Text, FlatList } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -51,66 +51,6 @@ const TABS = [
   },
 ];
 
-// const ACTIVE_SIP = [
-//   {
-//     id: 1,
-//     name: 'Dream house',
-//     image: Images.house,
-//     image_type: 'semi-rectangle',
-//     amount: 12500,
-//     sip_date: '22',
-//   },
-//   {
-//     id: 2,
-//     name: 'Aditya Birla Sun Life PSU Equity Fund',
-//     image: Images.fund_1,
-//     image_type: 'semi-rectangle',
-//     amount: 4500,
-//     sip_date: '12',
-//   },
-//   {
-//     id: 3,
-//     name: 'Dream car',
-//     image: Images.car,
-//     image_type: 'semi-rectangle',
-//     amount: 1500,
-//     sip_date: '23',
-//   },
-//   {
-//     id: 4,
-//     name: 'Dream house',
-//     image: Images.house,
-//     image_type: 'semi-rectangle',
-//     amount: 32500,
-//     sip_date: '02',
-//   },
-// ];
-
-// const EXECUTED_SIPS = [
-//   {
-//     id: 1,
-//     name: 'Big-fat wedding',
-//     image: Images.wedding,
-//     image_type: 'round',
-//     amount: 1250000,
-//     sip_date: '14',
-//     status: 'Completed',
-//   },
-// ];
-
-// const CANCELLED_SIP = [
-//   {
-//     id: 1,
-//     name: 'Parag Parikh Flexi Cap Fund Direct Growth',
-//     image: Images.fund_1,
-//     image_type: 'round',
-//     amount: 1250000,
-//     created_on: 'Nov 16 2024',
-//     sip_date: '08',
-//     cancelled_on: 'Jun 16 2025',
-//   },
-// ];
-
 // define types
 type RootStackParamList = {
   manageEditSipDetail: { data: any };
@@ -138,20 +78,20 @@ const ManageSIP: React.FC = () => {
   const [otpLoader, setOtpLoader] = useState<boolean>(false);
   const [screenLoader, setScreenLoader] = useState<boolean>(true);
   const [activeSips, setActiveSips] = useState<any>([]);
-  const [cancelledSips, setCancelledSips] = useState<any>([]);
   // const [executedList, setExecutedList] = useState<any>([]);
   const [pageNum, setPageNum] = useState<number>(1);
   const [footerLoader, setFooterLoader] = useState<boolean>(false);
   const [endReached, setEndReached] = useState<boolean>(false);
   const [sipData, setSipData] = useState<any>({});
   const [monthlySip, setMonthlySip] = useState<number | null>(null);
+  const onEndReachRef = useRef<boolean>(true);
 
   useEffect(() => {
     setScreenLoader(true);
     setPageNum(1);
     setEndReached(false);
-    _getActiveSip(1);
-    _getCancelledSip(1);
+    _getSipList(1, 1);
+    // _getCancelledSip(1);
     console.log(sipData);
   }, []);
 
@@ -159,13 +99,7 @@ const ManageSIP: React.FC = () => {
   function _handleTabs(id: number) {
     setSelectedTabId(id);
     setScreenLoader(true);
-    if (id == 1) {
-      _getActiveSip(1);
-    } else if (id == 2) {
-      setScreenLoader(false);
-    } else if (id == 3) {
-      _getCancelledSip(1);
-    }
+    _getSipList(1, id);
   }
 
   //Function to handle the sip navigation
@@ -226,21 +160,22 @@ const ManageSIP: React.FC = () => {
       setFooterLoader(true);
       setPageNum(page_num);
       if (selectedTabId == 1) {
-        _getActiveSip(page_num);
+        _getSipList(page_num, selectedTabId);
       } else {
-        _getCancelledSip(page_num);
+        // _getCancelledSip(page_num);
       }
     }
   };
 
   // API Function - get active sip
-  async function _getActiveSip(page_num: number) {
+  async function _getSipList(page_num: number, status: number) {
     const get = false;
-    const api = 'sip/active-list';
+    const api = 'sip/list';
     const token = null;
     const params = {
       page_num: page_num,
       page_size: 10,
+      status: status,
     };
     try {
       const response = await Service(get, api, params, token);
@@ -277,46 +212,46 @@ const ManageSIP: React.FC = () => {
     }
   }
   // API Function - get cancelled sip
-  async function _getCancelledSip(page_num: number) {
-    const get = false;
-    const api = 'sip/cancelled-list';
-    const token = null;
-    const params = {
-      page_num: page_num,
-      page_size: 10,
-    };
-    try {
-      const response = await Service(get, api, params, token);
-      console.log(api, '==>', JSON.stringify(response), JSON.stringify(params));
-      if (response?.status_code == 200) {
-        const list_data = response?.data?.data;
-        setSipData(response?.data);
-        if (list_data?.total_sips == 0) {
-          setEndReached(true);
-          setCancelledSips([]);
-        } else {
-          if (page_num == 1) {
-            setCancelledSips([...(list_data?.sips ?? [])]);
-          } else if (page_num > list_data?.total_page) {
-            setEndReached(true);
-          } else {
-            setCancelledSips((prev: any) => [...prev, ...(list_data?.sips ?? [])]);
-          }
-        }
-      } else if (response.status_code == 400) {
-        setEndReached(true);
-        if (page_num == 1) {
-          setCancelledSips([]);
-        }
-      } else {
-        setEndReached(true);
-      }
-      setScreenLoader(false);
-    } catch (err) {
-      console.log('Something went wrong while fetching data.', err);
-      setScreenLoader(false);
-    }
-  }
+  // async function _getCancelledSip(page_num: number) {
+  //   const get = false;
+  //   const api = 'sip/cancelled-list';
+  //   const token = null;
+  //   const params = {
+  //     page_num: page_num,
+  //     page_size: 10,
+  //   };
+  //   try {
+  //     const response = await Service(get, api, params, token);
+  //     console.log(api, '==>', JSON.stringify(response), JSON.stringify(params));
+  //     if (response?.status_code == 200) {
+  //       const list_data = response?.data?.data;
+  //       setSipData(response?.data);
+  //       if (list_data?.total_sips == 0) {
+  //         setEndReached(true);
+  //         setCancelledSips([]);
+  //       } else {
+  //         if (page_num == 1) {
+  //           setCancelledSips([...(list_data?.sips ?? [])]);
+  //         } else if (page_num > list_data?.total_page) {
+  //           setEndReached(true);
+  //         } else {
+  //           setCancelledSips((prev: any) => [...prev, ...(list_data?.sips ?? [])]);
+  //         }
+  //       }
+  //     } else if (response.status_code == 400) {
+  //       setEndReached(true);
+  //       if (page_num == 1) {
+  //         setCancelledSips([]);
+  //       }
+  //     } else {
+  //       setEndReached(true);
+  //     }
+  //     setScreenLoader(false);
+  //   } catch (err) {
+  //     console.log('Something went wrong while fetching data.', err);
+  //     setScreenLoader(false);
+  //   }
+  // }
 
   // Function - API get otp
   async function _getOtp(otp_type: boolean) {
@@ -361,7 +296,7 @@ const ManageSIP: React.FC = () => {
         setSuccessModalStatus(true);
         setPageNum(1);
         setEndReached(false);
-        _getActiveSip(1);
+        _getSipList(1);
       } else {
         setInvalidOtp(true);
         Toast.show({ type: 'failure', text1: response?.message });
@@ -403,6 +338,9 @@ const ManageSIP: React.FC = () => {
           style={[Styles.backgroundColorWhite, Styles.flexOne]}
           showsVerticalScrollIndicator={false}
           overScrollMode="never"
+          onMomentumScrollBegin={() => {
+            onEndReachRef.current = false;
+          }}
         >
           <View style={[Styles.paddingHorizontal16]}>
             <LinearGradient
@@ -464,7 +402,7 @@ const ManageSIP: React.FC = () => {
 
           <View>
             <FlatList
-              data={selectedTabId == 1 ? activeSips : cancelledSips}
+              data={activeSips}
               bounces={false}
               overScrollMode="never"
               keyboardShouldPersistTaps="always"
@@ -492,7 +430,10 @@ const ManageSIP: React.FC = () => {
                 );
               }}
               onEndReached={() => {
-                _handlePagination(pageNum + 1);
+                if (!onEndReachRef.current) {
+                  _handlePagination(pageNum + 1);
+                  onEndReachRef.current = true;
+                }
               }}
               ListFooterComponent={() => {
                 return (

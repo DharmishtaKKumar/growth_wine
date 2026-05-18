@@ -288,13 +288,13 @@ const ManageSipCard: React.FC<ManageSipCardProps> = (props: ManageSipCardProps) 
         </View>
       ) : props.selected_tab == 2 ? (
         <View style={[Styles.paddingHorizontal8, Styles.paddingBottom8]}>
-          <SipDetail title={'SIP date'} data={data.sip_date} is_date={true} />
+          <SipDetail title={'SIP date'} data={data.date} is_date={true} />
           <SipDetail title={'Total Amount'} data={_formatToRupees(data.amount)} is_amount={true} />
-          <SipDetail title={'Status'} data={data.status} is_status={true} />
+          <SipDetail title={'Status'} data={'Completed'} is_status={true} />
         </View>
       ) : (
         <View style={[Styles.paddingHorizontal8, Styles.paddingBottom8]}>
-          <SipDetail title={'Created on'} data={data.created_on} />
+          <SipDetail title={'Created on'} data={data.created} />
           <SipDetail title={'SIP date'} data={data.sip_date} is_date={true} />
           <SipDetail title={'Cancelled on'} data={data.cancelled_on} is_cancelled={true} />
           <View
