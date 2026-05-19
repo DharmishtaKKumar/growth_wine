@@ -101,6 +101,7 @@ const Portfolio: React.FC<PortfolioRouteProps> = (props: PortfolioRouteProps) =>
   const [fundWise, setFundWise] = useState<boolean>(false);
   const [dashboardData, setDashBoardData] = useState<any>({});
   const [screenLoader, setScreenLoader] = useState<boolean>(true);
+  const [dashboardLoader, setDashboardLoader] = useState<boolean>(false);
   const [pageNum, setPageNum] = useState<number>(1);
   const [footerLoader, setFooterLoader] = useState<boolean>(false);
   const [endReached, setEndReached] = useState<boolean>(false);
@@ -146,7 +147,7 @@ const Portfolio: React.FC<PortfolioRouteProps> = (props: PortfolioRouteProps) =>
     if (selectedTabId !== id) {
       setSelectedTabId(id);
       const is_external = id === 1 ? null : id === 2 ? false : true;
-      setScreenLoader(true);
+      setDashboardLoader(true);
       _getPortfolio(is_external);
     }
   }
@@ -199,7 +200,7 @@ const Portfolio: React.FC<PortfolioRouteProps> = (props: PortfolioRouteProps) =>
   // Function - handle view portfolio
   const _handleViewPortfolio = () => {
     setSuccessModal(false);
-    setScreenLoader(true);
+    setDashboardLoader(true);
     setSelectedTabId(3);
     _getPortfolio(true);
   };
@@ -220,9 +221,11 @@ const Portfolio: React.FC<PortfolioRouteProps> = (props: PortfolioRouteProps) =>
         // setTabData(response?.data?.filter_data);
       }
       setScreenLoader(false);
+      setDashboardLoader(false);
     } catch (err) {
       console.log('Something went wrong', err);
       setScreenLoader(false);
+      setDashboardLoader(false);
     }
   }
 
@@ -432,7 +435,11 @@ const Portfolio: React.FC<PortfolioRouteProps> = (props: PortfolioRouteProps) =>
                     <Tabs type={2} data={TABS} selectedId={selectedTabId} onSelect={_handleTabs} />
                   </View>
 
-                  {isImported == false && selectedTabId == 3 ? (
+                  {dashboardLoader == true ? (
+                    <View style={[Styles.center, Styles.Height116]}>
+                      <ScreenLoader type={1} />
+                    </View>
+                  ) : isImported == false && selectedTabId == 3 ? (
                     <View>
                       <Dashboard />
                       <View style={[Styles.marginTop16]}>
@@ -468,7 +475,7 @@ const Portfolio: React.FC<PortfolioRouteProps> = (props: PortfolioRouteProps) =>
                 </ImageBackground>
               </LinearGradient>
             </View>
-            {!(isImported == false && selectedTabId == 3) && (
+            {dashboardLoader == false && !(isImported == false && selectedTabId == 3) && (
               <View style={[Styles.paddingHorizontal16]}>
                 <View style={[Styles.paddingVertical16]}>
                   <Tabs type={1} data={TAB_DATA} selectedId={selectedTab} onSelect={_handleTab} />

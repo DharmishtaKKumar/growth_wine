@@ -128,7 +128,8 @@ const EditSipModal: React.FC<SetEditSipProp> = (props: SetEditSipProp) => {
 
   return (
     <Modal statusBarTranslucent animationType="fade" transparent visible={props.show}>
-      <View
+      <KeyboardAvoidingView
+        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
         style={[
           Styles.flexOne,
           Styles.alignItemsCenter,
@@ -146,235 +147,233 @@ const EditSipModal: React.FC<SetEditSipProp> = (props: SetEditSipProp) => {
             Styles.paddingBottom32,
           ]}
         >
-          <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
-            {/* Header */}
-            <View style={[Styles.row, Styles.rowCenter, Styles.spaceBetween]}>
-              <Text
-                style={[
-                  Styles.fontSize14,
-                  Styles.lineHeight28,
-                  Styles.poppinsSemiBold,
-                  Styles.colorBlack,
-                ]}
-              >
-                Edit SIP/Lumpsum
-              </Text>
-              <TouchableOpacity activeOpacity={0.7} onPress={_onClose}>
-                <Icon name={'close'} size={scaleWidth(16)} color={COLORS.DAVY_GREY} />
-              </TouchableOpacity>
-            </View>
-
-            {/* Goal Card */}
-            <View
+          {/* Header */}
+          <View style={[Styles.row, Styles.rowCenter, Styles.spaceBetween]}>
+            <Text
               style={[
-                Styles.marginTop16,
-                Styles.borderWidth1,
-                Styles.borderColorLightLavender,
-                Styles.borderRadius16,
-                Styles.marginBottom16,
-                Styles.backgroundLavenderLite,
+                Styles.fontSize14,
+                Styles.lineHeight28,
+                Styles.poppinsSemiBold,
+                Styles.colorBlack,
               ]}
             >
-              <View style={[Styles.row, Styles.spaceBetween, Styles.center]}>
-                <View style={[Styles.paddingLeft12, Styles.paddingVertical16, Styles.center]}>
-                  <Image
-                    source={{ uri: props?.image }}
-                    style={[
-                      Styles.Height40,
-                      Styles.Width40,
-                      Styles.borderRadius106,
-                      Styles.backgroundColorWhite,
-                      Styles.alignSelfCenter,
-                      Styles.resizeModeContain,
-                    ]}
-                  />
-                </View>
+              Edit SIP/Lumpsum
+            </Text>
+            <TouchableOpacity activeOpacity={0.7} onPress={_onClose}>
+              <Icon name={'close'} size={scaleWidth(16)} color={COLORS.DAVY_GREY} />
+            </TouchableOpacity>
+          </View>
 
-                <View style={[Styles.flexOne, Styles.marginLeft8, Styles.paddingVertical16]}>
+          {/* Goal Card */}
+          <View
+            style={[
+              Styles.marginTop16,
+              Styles.borderWidth1,
+              Styles.borderColorLightLavender,
+              Styles.borderRadius16,
+              Styles.marginBottom16,
+              Styles.backgroundLavenderLite,
+            ]}
+          >
+            <View style={[Styles.row, Styles.spaceBetween, Styles.center]}>
+              <View style={[Styles.paddingLeft12, Styles.paddingVertical16, Styles.center]}>
+                <Image
+                  source={{ uri: props?.image }}
+                  style={[
+                    Styles.Height40,
+                    Styles.Width40,
+                    Styles.borderRadius106,
+                    Styles.backgroundColorWhite,
+                    Styles.alignSelfCenter,
+                    Styles.resizeModeContain,
+                  ]}
+                />
+              </View>
+
+              <View style={[Styles.flexOne, Styles.marginLeft8, Styles.paddingVertical16]}>
+                <Text
+                  style={[
+                    Styles.fontSize14,
+                    Styles.lineHeight16,
+                    Styles.poppinsMedium,
+                    Styles.colorBlack,
+                  ]}
+                >
+                  {props?.goalName}
+                </Text>
+
+                {/* Updated goal and year live */}
+                <Text
+                  style={[
+                    Styles.fontSize12,
+                    Styles.lineHeight20,
+                    Styles.poppinsRegular,
+                    Styles.colorBlack,
+                  ]}
+                >
+                  Your goal{' '}
                   <Text
                     style={[
                       Styles.fontSize14,
-                      Styles.lineHeight16,
-                      Styles.poppinsMedium,
-                      Styles.colorBlack,
-                    ]}
-                  >
-                    {props?.goalName}
-                  </Text>
-
-                  {/* Updated goal and year live */}
-                  <Text
-                    style={[
-                      Styles.fontSize12,
                       Styles.lineHeight20,
-                      Styles.poppinsRegular,
+                      Styles.interSemiBold,
                       Styles.colorBlack,
                     ]}
                   >
-                    Your goal{' '}
+                    ₹{_formatAmount(updatedGoal)}{' '}
                     <Text
                       style={[
-                        Styles.fontSize14,
+                        Styles.fontSize12,
                         Styles.lineHeight20,
-                        Styles.interSemiBold,
+                        Styles.poppinsRegular,
                         Styles.colorBlack,
                       ]}
                     >
-                      ₹{_formatAmount(updatedGoal)}{' '}
+                      in{' '}
                       <Text
                         style={[
-                          Styles.fontSize12,
+                          Styles.fontSize14,
                           Styles.lineHeight20,
-                          Styles.poppinsRegular,
+                          Styles.poppinsSemiBold,
                           Styles.colorBlack,
                         ]}
                       >
-                        in{' '}
-                        <Text
-                          style={[
-                            Styles.fontSize14,
-                            Styles.lineHeight20,
-                            Styles.poppinsSemiBold,
-                            Styles.colorBlack,
-                          ]}
-                        >
-                          {updatedYear} years
-                        </Text>
+                        {updatedYear} years
                       </Text>
                     </Text>
                   </Text>
-                </View>
-              </View>
-
-              {/* Input section */}
-              <View
-                style={[
-                  Styles.backgroundColorWhite,
-                  Styles.paddingHorizontal12,
-                  Styles.borderBottomLeftRadius16,
-                  Styles.borderBottomRightRadius16,
-                ]}
-              >
-                {/* SIP Input */}
-                <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween]}>
-                  <Text
-                    style={[
-                      Styles.fontSize12,
-                      Styles.lineHeight16,
-                      Styles.poppinsMedium,
-                      Styles.colorBlack,
-                      Styles.paddingTop12,
-                    ]}
-                  >
-                    Edit SIP amount
-                  </Text>
-                  <View style={[Styles.Width114]}>
-                    <AmountInput
-                      id="sip"
-                      value={_formatToRupees(sipAmount)}
-                      type={1}
-                      placeHolder="70,00,000"
-                      customWrapperStyle={[Styles.Height32]}
-                      focusId={focusId}
-                      editable
-                      inputRef={sipAmountRef}
-                      maxLength={12}
-                      error={sipAmountError}
-                      onFocus={() => _onFocusAnimation('sip')}
-                      onBlur={_onBlurAnimation}
-                      onSubmitEditing={Keyboard.dismiss}
-                      onChangeText={setSipAmount}
-                    />
-                  </View>
-                </View>
-
-                {/* Lumpsum Input */}
-                <View
-                  style={[
-                    Styles.row,
-                    Styles.marginBottom8,
-                    Styles.alignItemsCenter,
-                    Styles.spaceBetween,
-                  ]}
-                >
-                  <Text
-                    style={[
-                      Styles.fontSize12,
-                      Styles.lineHeight16,
-                      Styles.poppinsMedium,
-                      Styles.colorBlack,
-                    ]}
-                  >
-                    Edit Lumpsum amount
-                  </Text>
-                  <View style={[Styles.Width114]}>
-                    <AmountInput
-                      id="lumpsum"
-                      value={_formatToRupees(lumpsumAmount)}
-                      type={1}
-                      customWrapperStyle={[Styles.Height32]}
-                      placeHolder="70,00,000"
-                      focusId={focusId}
-                      editable
-                      inputRef={lumpsumAmountRef}
-                      maxLength={8}
-                      error={lumpsumAmountError}
-                      onFocus={() => _onFocusAnimation('lumpsum')}
-                      onBlur={_onBlurAnimation}
-                      onSubmitEditing={Keyboard.dismiss}
-                      onChangeText={setLumpsumAmount}
-                    />
-                  </View>
-                </View>
+                </Text>
               </View>
             </View>
 
-            {/* Info Banner */}
+            {/* Input section */}
             <View
               style={[
-                Styles.backgroundColorMistyRose,
-                Styles.borderRadius16,
-                Styles.paddingVertical8,
-                Styles.paddingHorizontal10,
-                Styles.row,
+                Styles.backgroundColorWhite,
+                Styles.paddingHorizontal12,
+                Styles.borderBottomLeftRadius16,
+                Styles.borderBottomRightRadius16,
               ]}
             >
-              <Image
-                source={Images.note_icon}
+              {/* SIP Input */}
+              <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween]}>
+                <Text
+                  style={[
+                    Styles.fontSize12,
+                    Styles.lineHeight16,
+                    Styles.poppinsMedium,
+                    Styles.colorBlack,
+                    Styles.paddingTop12,
+                  ]}
+                >
+                  Edit SIP amount
+                </Text>
+                <View style={[Styles.Width114]}>
+                  <AmountInput
+                    id="sip"
+                    value={_formatToRupees(sipAmount)}
+                    type={1}
+                    placeHolder="70,00,000"
+                    customWrapperStyle={[Styles.Height32]}
+                    focusId={focusId}
+                    editable
+                    inputRef={sipAmountRef}
+                    maxLength={12}
+                    error={sipAmountError}
+                    onFocus={() => _onFocusAnimation('sip')}
+                    onBlur={_onBlurAnimation}
+                    onSubmitEditing={Keyboard.dismiss}
+                    onChangeText={setSipAmount}
+                  />
+                </View>
+              </View>
+
+              {/* Lumpsum Input */}
+              <View
                 style={[
-                  Styles.marginRight8,
-                  Styles.marginTop4,
-                  Styles.HeightWidth16,
-                  Styles.tintColorBrown,
-                ]}
-              />
-              <Text
-                style={[
-                  Styles.fontSize12,
-                  Styles.lineHeight18,
-                  Styles.poppinsRegular,
-                  Styles.colorBrown,
+                  Styles.row,
+                  Styles.marginBottom8,
+                  Styles.alignItemsCenter,
+                  Styles.spaceBetween,
                 ]}
               >
-                Lowering your SIP means you may fall short of your{' '}
-                {props?.goalName.toLocaleLowerCase()}.
-              </Text>
+                <Text
+                  style={[
+                    Styles.fontSize12,
+                    Styles.lineHeight16,
+                    Styles.poppinsMedium,
+                    Styles.colorBlack,
+                  ]}
+                >
+                  Edit Lumpsum amount
+                </Text>
+                <View style={[Styles.Width114]}>
+                  <AmountInput
+                    id="lumpsum"
+                    value={_formatToRupees(lumpsumAmount)}
+                    type={1}
+                    customWrapperStyle={[Styles.Height32]}
+                    placeHolder="70,00,000"
+                    focusId={focusId}
+                    editable
+                    inputRef={lumpsumAmountRef}
+                    maxLength={8}
+                    error={lumpsumAmountError}
+                    onFocus={() => _onFocusAnimation('lumpsum')}
+                    onBlur={_onBlurAnimation}
+                    onSubmitEditing={Keyboard.dismiss}
+                    onChangeText={setLumpsumAmount}
+                  />
+                </View>
+              </View>
             </View>
+          </View>
 
-            {/* Confirm Button */}
-            <View style={[Styles.marginTop16, Styles.backgroundColorWhite]}>
-              <PrimaryButton
-                label="Confirm"
-                type={1}
-                isDisabled={false}
-                loading={false}
-                card={false}
-                onPress={_handleContinue}
-              />
-            </View>
-          </KeyboardAvoidingView>
+          {/* Info Banner */}
+          <View
+            style={[
+              Styles.backgroundColorMistyRose,
+              Styles.borderRadius16,
+              Styles.paddingVertical8,
+              Styles.paddingHorizontal10,
+              Styles.row,
+            ]}
+          >
+            <Image
+              source={Images.note_icon}
+              style={[
+                Styles.marginRight8,
+                Styles.marginTop4,
+                Styles.HeightWidth16,
+                Styles.tintColorBrown,
+              ]}
+            />
+            <Text
+              style={[
+                Styles.fontSize12,
+                Styles.lineHeight18,
+                Styles.poppinsRegular,
+                Styles.colorBrown,
+              ]}
+            >
+              Lowering your SIP means you may fall short of your{' '}
+              {props?.goalName.toLocaleLowerCase()}.
+            </Text>
+          </View>
+
+          {/* Confirm Button */}
+          <View style={[Styles.marginTop16, Styles.backgroundColorWhite]}>
+            <PrimaryButton
+              label="Confirm"
+              type={1}
+              isDisabled={false}
+              loading={false}
+              card={false}
+              onPress={_handleContinue}
+            />
+          </View>
         </View>
-      </View>
+      </KeyboardAvoidingView>
     </Modal>
   );
 };

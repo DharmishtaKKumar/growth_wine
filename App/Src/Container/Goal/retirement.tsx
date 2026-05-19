@@ -310,13 +310,14 @@ const Retirement: React.FC<RetirementProps> = (props: RetirementProps) => {
     const params = {
       monthly_expenses: monthlyExpense,
       investment_type_id: goalId,
-      tenure: retirementAge,
+      tenure: retirementAge - currentAge,
       target_value: isCheckBox ? Number(targetAmount) : Number(corpusAmount),
       initial_target_value: isCheckBox ? Number(targetAmount) : Number(corpusAmount),
       one_time_investment: isToggleYes == true ? lumpsum : 0,
       existing_investment: isToggleYes,
       is_inflation_adjusted: isCheckBox,
       current_age: currentAge,
+      retirement_age: retirementAge,
       investment_for: 'Self',
     };
     try {
