@@ -269,6 +269,25 @@ export const toastConfig: Record<string, (props: ToastProps) => JSX.Element> = {
     />
   ),
 };
+
+// Android 15+ (API 35) enforces edge-to-edge, so the nav bar overlaps content.
+// Add the bottom safe-area inset (0 on older Android) so the toast clears it.
+const AppToast = (): JSX.Element => {
+  const insets = useSafeAreaInsets();
+  const bottomOffset = Platform.OS === 'android' ? 20 + insets.bottom : 20;
+  return (
+    <Toast
+      position="bottom"
+      bottomOffset={bottomOffset}
+      config={toastConfig}
+      autoHide={true}
+      swipeable={false}
+      onPress={() => {
+        Toast.hide();
+      }}
+    />
+  );
+};
 function DrawerIntentHandler() {
   const navigation = useNavigation();
   const basketIntent = useSelector((state: any) => state.Reducer.BASKET_NAV_INTENT);
@@ -1203,16 +1222,7 @@ const App: React.FC = () => {
             </NavigationContainer>
           </SafeAreaView>
 
-          <Toast
-            position="bottom"
-            bottomOffset={20}
-            config={toastConfig}
-            autoHide={true}
-            swipeable={false}
-            onPress={() => {
-              Toast.hide();
-            }}
-          />
+          <AppToast />
         </AuthContext.Provider>
       </SafeAreaProvider>
     </ReduxProvider>

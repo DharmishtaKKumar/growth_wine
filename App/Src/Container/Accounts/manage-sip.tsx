@@ -53,7 +53,8 @@ const TABS = [
 
 // define types
 type RootStackParamList = {
-  manageEditSipDetail: { data: any };
+  'manage-edit-sip': { sip_id: number; sip_date: string; sip_amount: number };
+  'manage-sip-detail': { id: number };
 };
 
 // define navigation type
@@ -108,7 +109,12 @@ const ManageSIP: React.FC = () => {
       setSelectedSip(item);
       setCancelOrNotModalStatus(true);
     } else if (type == 2) {
-      navigation.navigate('manage-edit-sip');
+      console.log('item::', item);
+      navigation.navigate('manage-edit-sip', {
+        sip_id: item?.sip_id,
+        sip_date: item?.date,
+        sip_amount: item?.amount,
+      });
     } else {
       setSelectedSip(item);
       setCancelOrNotModalStatus(true);

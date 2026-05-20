@@ -289,7 +289,7 @@ const VerifyOtpModal: React.FC<VerifyOTPModalProps> = (props: VerifyOTPModalProp
             <PrimaryButton
               type={1}
               loading={apiLoading}
-              isDisabled={false}
+              isDisabled={apiLoading}
               card={false}
               label="Verify OTP"
               onPress={_handleVerifyOtp}
@@ -298,8 +298,8 @@ const VerifyOtpModal: React.FC<VerifyOTPModalProps> = (props: VerifyOTPModalProp
         </View>
       </KeyboardAvoidingView>
       <Toast
-        position="top"
-        topOffset={insets.top + 20}
+        position="bottom"
+        bottomOffset={Platform.OS === 'android' ? 20 + insets.bottom : 20}
         config={toastConfig}
         autoHide={true}
         swipeable={false}

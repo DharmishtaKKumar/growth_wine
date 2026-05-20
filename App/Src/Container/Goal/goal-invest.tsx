@@ -208,6 +208,7 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
   const [type] = useState<number>(props?.route?.params?.type); // 1 => null; 2 => REINVEST
   const [minSip] = useState<number>(props?.route?.params?.min_sip);
   const [minLumpsum] = useState<number>(props?.route?.params?.min_lumpsum);
+  const [otpLoader, setOtpLoader] = useState<boolean>(false);
 
   useEffect(() => {
     _getPaymentMethods();
@@ -428,6 +429,7 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
   // Function - handle otp
   const _handleOtp = (otp: string) => {
     setInvalidOtp(false);
+    setOtpLoader(true);
     _goalInvest(otp);
   };
 
@@ -531,8 +533,10 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
         setShowOtpModal(false);
         Toast.show({ type: 'failure', text1: response?.message });
       }
+      setOtpLoader(false);
     } catch (err) {
       console.log('Something went wrong', err);
+      setOtpLoader(false);
     }
   }
 
@@ -1119,7 +1123,7 @@ const GoalInvest: React.FC<GoalRouteProps> = (props: GoalRouteProps) => {
           title="Verify your PAN via OTP"
           description="Submit the OTP sent to your mobile number linked with Aadhaar to complete PAN verification."
           invalidOtp={invalidOtp}
-          loader={false}
+          loader={otpLoader}
           onPress={_handleOtp}
           onClose={() => setShowOtpModal(false)}
         />

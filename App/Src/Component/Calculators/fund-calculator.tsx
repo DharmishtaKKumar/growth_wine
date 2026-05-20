@@ -272,7 +272,7 @@ const FundCalculator: React.FC<CalculatorProps> = (props: CalculatorProps) => {
           <AmountInput
             type={2}
             id="amount"
-            label={'Enter a amount'}
+            label={'Enter an amount'}
             value={_formatToRupees(selectedTab == 1 ? sipAmount : lumpsumAmount)}
             placeHolder="0"
             autoCapitalize="none"

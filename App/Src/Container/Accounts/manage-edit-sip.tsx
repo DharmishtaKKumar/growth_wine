@@ -25,8 +25,11 @@ import { _formatToRupees, _getSuffixesDate } from '../../../Helper/converter';
 import { SIPDateModal, SuccessModal, VerifyOtpModal } from '../../Component/Modal';
 import { AmountInput } from '../../Component/FormElements';
 import { PrimaryButton } from '../../Component/Button';
-import { useNavigation } from '@react-navigation/native';
+import { RouteProp, useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
+import { _getOTP } from '../../../Helper/api';
+import Toast from 'react-native-toast-message';
+import { Service } from '../../../Service';
 
 // props
 type SetManageEditSipProp = {
@@ -37,21 +40,35 @@ type SetManageEditSipProp = {
 // define navigation type
 type NavigationType = StackNavigationProp<SetManageEditSipProp>;
 
-const ManageEditSip: React.FC = () => {
+// route params
+type ManageEditSipRouteProp = RouteProp<
+  { 'manage-edit-sip': { sip_id: number; sip_date: string; sip_amount: number } },
+  'manage-edit-sip'
+>;
+
+type ManageEditSipProps = {
+  route: ManageEditSipRouteProp;
+};
+
+const ManageEditSip: React.FC<ManageEditSipProps> = (props: ManageEditSipProps) => {
   // useNavigation variable
   const navigation = useNavigation<NavigationType>();
 
   const newSipAmountRef = useRef<TextInput>(null);
 
+  const [sipId] = useState<number | null>(props.route.params?.sip_id ?? null);
+  const [sipAmount] = useState<number>(props.route.params?.sip_amount ?? null);
+  const [editSipDate, setEditSipDate] = useState<string>(props.route.params?.sip_date);
   const [amountInput, setAmountInput] = useState<boolean>(false);
   const [focusId, setFocusId] = useState<string>('');
   const [newSipAmount, setNewSipAmount] = useState<string>('');
   const [setNewSipAmountError, setLumpsumAmountError] = useState<string>('');
   const [sipDateModal, setSipDateModal] = useState<boolean>(false);
-  const [editSipDate, setEditSipDate] = useState<string>('03');
   const [showOtpModal, setShowOtpModal] = useState<boolean>(false);
   const [invalidOtp, setInvalidOtp] = useState<boolean>(false);
   const [successModalStatus, setSuccessModalStatus] = useState<boolean>(false);
+  const [apiLoading, setApiLoading] = useState<boolean>(false);
+  const [otpLoader, setOtpLoader] = useState<boolean>(false);
 
   useEffect(() => {
     setLumpsumAmountError('');
@@ -74,7 +91,7 @@ const ManageEditSip: React.FC = () => {
 
   //Function to handle the primary button
   const _handleContinue = () => {
-    setShowOtpModal(true);
+    _getOtp();
   };
 
   const _handleEdit = (type: number) => {
@@ -92,11 +109,9 @@ const ManageEditSip: React.FC = () => {
   };
 
   // Function - handle otp
-  const _handleOtp = () => {
-    Keyboard.dismiss();
-    setInvalidOtp(false);
-    setShowOtpModal(false);
-    setSuccessModalStatus(true);
+  const _handleOtp = (otp: string) => {
+    setOtpLoader(true);
+    _editSIP(otp);
   };
 
   //Function to handle the successModal button
@@ -104,6 +119,58 @@ const ManageEditSip: React.FC = () => {
     setSuccessModalStatus(false);
     navigation.navigate('manage-sip-detail');
   };
+
+  // Function - API get otp
+  async function _getOtp() {
+    setInvalidOtp(false);
+    try {
+      const params = {
+        otp_type: 1,
+        type: 'Edit SIP',
+      };
+      const response = await _getOTP(params);
+      console.log('EMAIL OTP :: ==>', JSON.stringify(response), 'params:', params);
+      if (response?.status_code == 200) {
+        setShowOtpModal(true);
+      } else {
+        Toast.show({ type: 'failure', text1: response?.message });
+      }
+      setApiLoading(false);
+    } catch (err) {
+      console.log('Something went wrong while fetching data. ', err);
+      setApiLoading(false);
+    }
+  }
+
+  // API Function edit sip
+  async function _editSIP(otp: string) {
+    const get = false;
+    const api = 'sip/edit';
+    const token = null;
+    const params = {
+      sip_id: sipId,
+      sip_date: editSipDate,
+      amount: newSipAmount,
+      type: 'EDIT',
+      otp: otp,
+    };
+    try {
+      const response = await Service(get, api, params, token);
+      console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
+      if (response.status_code == 200) {
+        Keyboard.dismiss();
+        setInvalidOtp(false);
+        setShowOtpModal(false);
+        setSuccessModalStatus(true);
+      } else {
+        Toast.show({ type: 'failure', text1: response?.message });
+      }
+      setOtpLoader(false);
+    } catch (err) {
+      console.log('Something went wrong', err);
+      setOtpLoader(false);
+    }
+  }
 
   return (
     // <Modal statusBarTranslucent animationType="fade" transparent visible={props.show}>
@@ -286,7 +353,7 @@ const ManageEditSip: React.FC = () => {
                             Styles.colorBlack,
                           ]}
                         >
-                          ₹{_formatToRupees(22500)}{' '}
+                          ₹{_formatToRupees(sipAmount)}{' '}
                         </Text>
                       </Text>
                       <TouchableOpacity activeOpacity={0.7} onPress={() => _handleEdit(2)}>
@@ -416,8 +483,8 @@ const ManageEditSip: React.FC = () => {
                 <PrimaryButton
                   label="Save changes"
                   type={1}
-                  isDisabled={false}
-                  loading={false}
+                  isDisabled={apiLoading}
+                  loading={apiLoading}
                   card={false}
                   onPress={_handleContinue}
                 />
@@ -442,7 +509,7 @@ const ManageEditSip: React.FC = () => {
             show={showOtpModal}
             title="OTP Verification"
             invalidOtp={invalidOtp}
-            loader={false}
+            loader={otpLoader}
             onPress={_handleOtp}
             onClose={() => setShowOtpModal(false)}
           />

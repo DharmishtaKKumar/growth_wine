@@ -26,6 +26,7 @@ import { AmountInput } from '../FormElements';
 import { _formatAmount, _formatToRupees } from '../../../Helper/converter';
 import { PrimaryButton } from '../Button';
 import { _calculateGoalFromSipAndLumpsum } from '../../../Helper/functions';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 type SetEditSipProp = {
   show: boolean;
@@ -41,6 +42,7 @@ type SetEditSipProp = {
 };
 
 const EditSipModal: React.FC<SetEditSipProp> = (props: SetEditSipProp) => {
+  const insets = useSafeAreaInsets();
   // Refs
   const sipAmountRef = useRef<TextInput>(null);
   const lumpsumAmountRef = useRef<TextInput>(null);
@@ -53,6 +55,22 @@ const EditSipModal: React.FC<SetEditSipProp> = (props: SetEditSipProp) => {
   const [lumpsumAmountError, setLumpsumAmountError] = useState<string>('');
   const [updatedGoal, setUpdatedGoal] = useState<any>(props?.targetAmount);
   const [updatedYear, setUpdatedYear] = useState<any>(Number(props?.targetYear));
+  const [keyBoardOffsetHeight, setKeyboardOffsetHeight] = useState<number>(0);
+
+  useEffect(() => {
+    const keyboardDidShowListener = Keyboard.addListener('keyboardDidShow', (e) => {
+      setKeyboardOffsetHeight(e.endCoordinates.height);
+    });
+
+    const keyboardDidHideListener = Keyboard.addListener('keyboardDidHide', () => {
+      setKeyboardOffsetHeight(0);
+    });
+
+    return () => {
+      keyboardDidHideListener.remove();
+      keyboardDidShowListener.remove();
+    };
+  }, []);
 
   // Sync incoming props if modal reopens with different data
   useEffect(() => {
@@ -127,9 +145,16 @@ const EditSipModal: React.FC<SetEditSipProp> = (props: SetEditSipProp) => {
   };
 
   return (
-    <Modal statusBarTranslucent animationType="fade" transparent visible={props.show}>
+    <Modal
+      statusBarTranslucent
+      animationType="fade"
+      transparent
+      visible={props.show}
+      onRequestClose={_onClose}
+    >
       <KeyboardAvoidingView
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+        behavior={'padding'}
+        enabled={Platform.OS === 'ios' ? true : keyBoardOffsetHeight != 0}
         style={[
           Styles.flexOne,
           Styles.alignItemsCenter,
@@ -144,7 +169,10 @@ const EditSipModal: React.FC<SetEditSipProp> = (props: SetEditSipProp) => {
             Styles.borderTopRightRadius24,
             Styles.borderTopLeftRadius24,
             Styles.backgroundColorWhite,
-            Styles.paddingBottom32,
+            {
+              paddingBottom:
+                keyBoardOffsetHeight > 0 ? scaleWidth(16) : insets.bottom + scaleWidth(16),
+            },
           ]}
         >
           {/* Header */}
