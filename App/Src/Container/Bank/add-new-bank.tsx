@@ -287,7 +287,7 @@ const AddNewBank: React.FC = () => {
                 value={name}
                 inputRef={nameRef}
                 error={nameError}
-                placeHolder="Enter name here"
+                placeHolder="Enter account holder name here"
                 editable={true}
                 focusId={focusId}
                 keyboardType="default"
@@ -320,7 +320,7 @@ const AddNewBank: React.FC = () => {
                 value={ifscCode}
                 inputRef={ifscRef}
                 error={ifscCodeError}
-                placeHolder="Enter IFSC here"
+                placeHolder="Enter IFSC Code here"
                 editable={true}
                 focusId={focusId}
                 secureTextEntry={false}

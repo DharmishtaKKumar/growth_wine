@@ -107,7 +107,7 @@ const GoalListing: React.FC = () => {
     const params = null;
     try {
       const response = await Service(get, api, params, token);
-      console.log('Get Goal List Response:', JSON.stringify(response));
+      console.log('goal/list:', JSON.stringify(response));
       if (response.status_code == 200) {
         if (response?.data?.is_custom_goal_set == true) {
           setCustomGoalName(response?.data?.custom_goal_name);

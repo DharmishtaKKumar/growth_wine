@@ -225,12 +225,7 @@ const OrderInfoCard: React.FC<OrderInfoProps> = (props: OrderInfoProps) => {
                 <OrderDetails title={'SIP date'} data={data?.sip_date} is_date={true} />
               </View>
               <View>
-                <OrderDetails
-                  title={'SIP amount'}
-                  data={_formatToRupees(data?.sip_amount)}
-                  is_amount={true}
-                  flex_end={true}
-                />
+                <OrderDetails title={'SIP amount'} data={data?.sip_amount} flex_end={true} />
               </View>
             </View>
 
