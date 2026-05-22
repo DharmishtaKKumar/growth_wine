@@ -82,12 +82,12 @@ const FundFilterModal: React.FC<FundFilterProps> = (props: FundFilterProps) => {
   };
   // Map filter group id -> API key
   const filterKeyMap: Record<number, string> = {
-    1: 'scheme_category', // Asset Categories
-    2: 'amc_id', // Amc
-    3: 'sort_by', // Sort By
-    4: 'risk', // Risk
-    5: 'fund_option', // Fund Options
-    6: 'rating', // Rating
+    1: 'amc_id', // AMC
+    2: 'scheme_category', // Sub category
+    3: 'risk', // Risk
+    4: 'sort_by', // Sort by
+    5: 'rating', // Ratings
+    6: 'fund_option', // Fund Options
     7: 'mf_collection', // Collections
   };
 

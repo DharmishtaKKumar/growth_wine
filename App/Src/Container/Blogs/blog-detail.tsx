@@ -24,6 +24,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { RouteProp, useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
 import LinearGradient from 'react-native-linear-gradient';
+import { Linking, Share } from 'react-native';
 
 // manual imports
 import { COLORS, CONSTANTS, Styles } from '../../../Theme';
@@ -95,21 +96,25 @@ const SHARE_PLATFORMS = [
     id: 1,
     name: 'Twitter',
     icon: Images.twitter,
+    type: 'twitter',
   },
   {
     id: 2,
     name: 'Instagram',
     icon: Images.instagram,
+    type: 'instagram',
   },
   {
     id: 3,
     name: 'Facebook',
     icon: Images.facebook,
+    type: 'facebook',
   },
   {
     id: 4,
     name: 'WhatsApp',
     icon: Images.whatsapp,
+    type: 'whatsapp',
   },
 ];
 
@@ -230,6 +235,49 @@ const BlogDetail: React.FC<BlogDetailRouteProps> = (props: BlogDetailRouteProps)
       return false;
     }
     return true;
+  };
+
+  const _handleShare = async (type: string) => {
+    const url = blogData?.share_url;
+    const title = blogData?.title;
+
+    if (!url) return;
+
+    const message = `${title}\n\n${url}`;
+
+    try {
+      switch (type) {
+        case 'whatsapp': {
+          const waUrl = `whatsapp://send?text=${encodeURIComponent(message)}`;
+          const canOpen = await Linking.canOpenURL(waUrl);
+          if (canOpen) {
+            await Linking.openURL(waUrl);
+          } else {
+            Toast.show({ type: 'failure', text1: 'WhatsApp is not installed' });
+          }
+          break;
+        }
+
+        case 'twitter':
+          await Linking.openURL(
+            `https://twitter.com/intent/tweet?text=${encodeURIComponent(message)}`,
+          );
+          break;
+
+        case 'facebook':
+          await Linking.openURL(
+            `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`,
+          );
+          break;
+
+        case 'instagram':
+        default:
+          await Share.share({ message });
+          break;
+      }
+    } catch (error) {
+      console.log('Share Error =>', error);
+    }
   };
 
   // API Function - get blog detail
@@ -579,7 +627,11 @@ const BlogDetail: React.FC<BlogDetailRouteProps> = (props: BlogDetailRouteProps)
                             Styles.borderRadius106,
                           ]}
                         >
-                          <TouchableOpacity activeOpacity={0.7} style={[Styles.alignItemsCenter]}>
+                          <TouchableOpacity
+                            activeOpacity={0.7}
+                            style={[Styles.alignItemsCenter]}
+                            onPress={() => _handleShare(item.type)}
+                          >
                             <Image source={item.icon} style={[Styles.HeightWidth18]} />
                           </TouchableOpacity>
                         </View>

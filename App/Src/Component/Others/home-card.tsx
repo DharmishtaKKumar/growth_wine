@@ -15,6 +15,7 @@ type HomeCardProps = {
   dashboardData: any;
   shortName: string;
   images: any;
+  unreadNotificationCount: number;
   onOpenDrawer: () => void;
   onOpenNotifications: () => void;
 };
@@ -72,12 +73,20 @@ const HomeCard: React.FC<HomeCardProps> = (props: HomeCardProps) => {
 
             <View style={[Styles.row]}>
               <TouchableOpacity activeOpacity={0.7} onPress={() => _handleNotification()}>
-                <Icon
-                  name={'notification'}
-                  size={scaleWidth(24)}
-                  color={COLORS.WHITE}
-                  style={[Styles.marginRight16]}
-                />
+                {props.unreadNotificationCount > 0 ? (
+                  <Image
+                    source={Images.unread_notification}
+                    style={[Styles.Width24, Styles.Height24, Styles.marginRight16]}
+                    resizeMode="contain"
+                  />
+                ) : (
+                  <Icon
+                    name={'notification-r'}
+                    size={scaleWidth(24)}
+                    color={COLORS.WHITE}
+                    style={[Styles.marginRight16]}
+                  />
+                )}
               </TouchableOpacity>
               <TouchableOpacity
                 activeOpacity={0.7}

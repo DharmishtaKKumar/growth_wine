@@ -131,7 +131,11 @@ const FundCard: React.FC<FundCardProps> = (props: FundCardProps) => {
                   Styles.poppinsMedium,
                   Styles.fontSize14,
                   Styles.lineHeight20,
-                  Styles.colorSuccessGreen,
+                  data?.returns?.returns_percentage > 0
+                    ? Styles.colorSuccessGreen
+                    : data?.returns?.returns_percentage < 0
+                    ? Styles.colorErrorRed
+                    : Styles.colorBlack,
                 ]}
               >
                 {data?.returns?.returns_percentage}%

@@ -346,6 +346,7 @@ const EditSipModal: React.FC<SetEditSipProp> = (props: SetEditSipProp) => {
                     editable
                     inputRef={lumpsumAmountRef}
                     maxLength={8}
+                    returnKeyType="done"
                     error={lumpsumAmountError}
                     onFocus={() => _onFocusAnimation('lumpsum')}
                     onBlur={_onBlurAnimation}

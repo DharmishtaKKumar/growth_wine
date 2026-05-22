@@ -955,9 +955,9 @@ const AddNomineeCard: React.FC<NomineeCardProps> = (props: NomineeCardProps) => 
                     id={'guardian-id-number'}
                     type={2}
                     label={`Enter ID number (${
-                      guardianIdProof === 'Aadhar'
-                        ? 'Last 4 digits of Aadhar'
-                        : guardianIdProof || 'Aadhar, PAN etc'
+                      guardianIdProof === 'Aadhaar'
+                        ? 'Last 4 digits of Aadhaar'
+                        : guardianIdProof || 'Aadhaar, PAN etc'
                     })`}
                     value={guardianIdentityNumber}
                     inputRef={guardianIdentityNumberRef}
@@ -966,7 +966,7 @@ const AddNomineeCard: React.FC<NomineeCardProps> = (props: NomineeCardProps) => 
                     isMandatory={true}
                     editable={true}
                     focusId={focusId}
-                    maxLength={guardianIdProof === 'Aadhar' ? 4 : 12}
+                    maxLength={guardianIdProof === 'Aadhaar' ? 4 : 12}
                     secureTextEntry={false}
                     returnKeyType="done"
                     keyboardType="default"
@@ -1052,9 +1052,9 @@ const AddNomineeCard: React.FC<NomineeCardProps> = (props: NomineeCardProps) => 
                     id={'nominee-id-number'}
                     type={2}
                     label={`Enter ID number (${
-                      nomineeIdProof === 'Aadhar'
-                        ? 'Last 4 digits of Aadhar'
-                        : nomineeIdProof || 'Aadhar, PAN etc'
+                      nomineeIdProof === 'Aadhaar'
+                        ? 'Last 4 digits of Aadhaar'
+                        : nomineeIdProof || 'Aadhaar, PAN etc'
                     })`}
                     value={nomineeIdentityNumber}
                     inputRef={nomineeIdentityNumberRef}
@@ -1062,7 +1062,7 @@ const AddNomineeCard: React.FC<NomineeCardProps> = (props: NomineeCardProps) => 
                     placeHolder="Enter ID number here"
                     isMandatory={true}
                     editable={true}
-                    maxLength={nomineeIdProof === 'Aadhar' ? 4 : 12}
+                    maxLength={nomineeIdProof === 'Aadhaar' ? 4 : 12}
                     focusId={focusId}
                     secureTextEntry={false}
                     returnKeyType="done"

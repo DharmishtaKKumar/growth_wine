@@ -924,9 +924,9 @@ const EditNomineeCard: React.FC<NomineeCardProps> = (props: NomineeCardProps) =>
                   id={'guardian-id-number'}
                   type={2}
                   label={`Enter ID number (${
-                    guardianIdProof === 'Aadhar'
-                      ? 'Last 4 digits of Aadhar'
-                      : guardianIdProof || 'Aadhar, PAN etc'
+                    guardianIdProof === 'Aadhaar'
+                      ? 'Last 4 digits of Aadhaar'
+                      : guardianIdProof || 'Aadhaar, PAN etc'
                   })`}
                   value={guardianIdentityNumber}
                   inputRef={guardianIdentityNumberRef}
@@ -934,7 +934,7 @@ const EditNomineeCard: React.FC<NomineeCardProps> = (props: NomineeCardProps) =>
                   placeHolder="Enter ID number here"
                   isMandatory={true}
                   editable={true}
-                  maxLength={guardianIdProof === 'Aadhar' ? 4 : 12}
+                  maxLength={guardianIdProof === 'Aadhaar' ? 4 : 12}
                   focusId={focusId}
                   secureTextEntry={false}
                   returnKeyType="done"
@@ -1021,9 +1021,9 @@ const EditNomineeCard: React.FC<NomineeCardProps> = (props: NomineeCardProps) =>
                   id={'nominee-id-number'}
                   type={2}
                   label={`Enter ID number (${
-                    nomineeDocument === 'Aadhar'
-                      ? 'Last 4 digits of Aadhar'
-                      : nomineeDocument || 'Aadhar, PAN etc'
+                    nomineeDocument === 'Aadhaar'
+                      ? 'Last 4 digits of Aadhaar'
+                      : nomineeDocument || 'Aadhaar, PAN etc'
                   })`}
                   value={nomineeIdentityNumber}
                   inputRef={nomineeIdentityNumberRef}
@@ -1033,7 +1033,7 @@ const EditNomineeCard: React.FC<NomineeCardProps> = (props: NomineeCardProps) =>
                   editable={true}
                   focusId={focusId}
                   secureTextEntry={false}
-                  maxLength={nomineeDocument === 'Aadhar' ? 4 : 12}
+                  maxLength={nomineeDocument === 'Aadhaar' ? 4 : 12}
                   returnKeyType="done"
                   keyboardType="default"
                   autoCapitalize="characters"

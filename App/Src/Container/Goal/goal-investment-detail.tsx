@@ -87,7 +87,10 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
   }, [props.route.params?.goal_data]);
 
   useEffect(() => {
-    if ((recommendedBaskets && recommendedBaskets.length > 0) || (baskets && baskets.length > 0)) {
+    if (
+      (recommendedBaskets && recommendedBaskets?.length > 0) ||
+      (baskets && baskets?.length > 0)
+    ) {
       _calculateSipLumpsum();
     }
   }, [baskets, recommendedBaskets]);
@@ -96,7 +99,7 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
     const corpus_amount = props.route.params?.goal_data?.target_amount;
     const target_year = props.route.params?.goal_data?.target_year;
     const return_rate =
-      recommendedBaskets.length > 0
+      recommendedBaskets?.length > 0
         ? recommendedBaskets[0]?.return_percentage
         : baskets[0]?.return_percentage;
     setReturnrate(return_rate);
@@ -231,9 +234,9 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
       console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
       if (response.status_code == 200) {
         setBaskets(response?.data?.baskets);
-        setRecommendedBaskets(response?.data?.recommended_bakset);
-        if (response?.data?.recommended_bakset?.length >= 1) {
-          setSelectedBasketId(response?.data?.recommended_bakset[0]?.basket_style_id);
+        setRecommendedBaskets(response?.data?.recommended_basket);
+        if (response?.data?.recommended_basket?.length >= 1) {
+          setSelectedBasketId(response?.data?.recommended_basket[0]?.basket_style_id);
         } else {
           setSelectedBasketId(response?.data?.baskets[0]?.basket_style_id);
         }
@@ -685,7 +688,7 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
                 );
               })}
             </View>
-            {recommendedBaskets.length >= 1 && (
+            {recommendedBaskets?.length >= 1 && (
               <TouchableOpacity
                 style={[Styles.center, Styles.marginBottom16]}
                 activeOpacity={0.7}
@@ -704,7 +707,7 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
                 </Text>
               </TouchableOpacity>
             )}
-            {(showBaskets || recommendedBaskets.length < 1) && (
+            {(showBaskets || recommendedBaskets?.length < 1) && (
               <View style={[]}>
                 {baskets?.map((item: any, index: number) => {
                   // const { color, border } = BASKET_COLOURS[index % BASKET_COLOURS.length];

@@ -5,7 +5,7 @@
  * Version : v1.1
  */
 import React, { useEffect, useRef, useState } from 'react';
-import { View, TextInputProps, TouchableOpacity } from 'react-native';
+import { View, TextInputProps, TouchableOpacity, Platform } from 'react-native';
 import Autocomplete from 'react-native-autocomplete-input';
 
 // manual import
@@ -85,7 +85,7 @@ const SearchInput: React.FC<SearchInputProp> = (props: SearchInputProp) => {
             Styles.Height40,
             Styles.poppinsRegular,
             Styles.fontSize14,
-            Styles.lineHeight16,
+            Platform.OS == 'android' && Styles.lineHeight16,
             Styles.colorBlack,
             Styles.paddingVertical10,
           ]}

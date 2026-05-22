@@ -96,6 +96,7 @@ const Images = {
   kyc_required: require('./kyc-status.png'),
   pdf: require('./pdf.png'),
   lens: require('./lens.png'),
+  unread_notification: require('./unread-bell.png'),
   // Add more image imports here
 };
 

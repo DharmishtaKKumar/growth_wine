@@ -327,7 +327,7 @@ const AddNomineeDetails: React.FC = () => {
           ) {
             nominee_errors = {
               index: i,
-              guardianIdentityNumber: 'Enter a valid aadhar number.',
+              guardianIdentityNumber: 'Enter a valid aadhaar number.',
             };
           } else if (
             local_nominees[i]['guardian_id_proof_type_text'] === 'PASSPORT' &&

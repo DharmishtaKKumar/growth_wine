@@ -76,7 +76,7 @@ module.exports = {
           'instagram',
           'Amercian',
           'india',
-          'Aadhar',
+          'Aadhaar',
           'Cr',
           'Ajith',
           'Varghese',

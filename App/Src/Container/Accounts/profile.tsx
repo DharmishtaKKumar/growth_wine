@@ -7,11 +7,11 @@
  */
 
 import React, { useEffect, useState } from 'react';
-import { View, Text, TouchableOpacity, Image } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { View, Text, TouchableOpacity, Image, Platform } from 'react-native';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 
 // manual imports
-import { COLORS, CONSTANTS, Styles } from '../../../Theme';
+import { COLORS, Styles } from '../../../Theme';
 import { scaleWidth } from '../../../Helper/responsive';
 import Icon from '../../../Assets/icon';
 import LinearGradient from 'react-native-linear-gradient';
@@ -39,6 +39,7 @@ type NavigationType = StackNavigationProp<RootStackParamList>;
 
 const Profile: React.FC = () => {
   const navigation = useNavigation<NavigationType>();
+  const insets = useSafeAreaInsets();
 
   // useState variables
   const [profileData, setProfileData] = useState<any>({});
@@ -286,7 +287,12 @@ const Profile: React.FC = () => {
     };
     try {
       const response = await Service(isGet, api, params);
-      // console.log('aws response ::', response);
+      console.log(
+        'general/upload aws response ::',
+        JSON.stringify(response),
+        'params:::',
+        JSON.stringify(params),
+      );
       if (response.status_code == 200) {
         const aws_fields = response?.data?.upload_info?.fields;
         const aws_url = response?.data?.upload_info?.url;
@@ -320,7 +326,7 @@ const Profile: React.FC = () => {
   return (
     <SafeAreaView
       style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}
-      forceInset={CONSTANTS.forceInset}
+      edges={Platform.OS === 'ios' ? [] : ['top']}
     >
       {/* status bar */}
       <Statusbar type={3} />
@@ -364,6 +370,7 @@ const Profile: React.FC = () => {
                     Styles.paddingBottom16,
                     Styles.paddingTop12,
                     Styles.paddingHorizontal16,
+                    Platform.OS === 'ios' && { paddingTop: insets.top + 12 },
                   ]}
                 >
                   <View style={[Styles.marginRight16]}>
@@ -432,7 +439,7 @@ const Profile: React.FC = () => {
                         <Text
                           style={[
                             Styles.fontSize32,
-                            Styles.lineHeight30,
+                            Platform.OS == 'android' && Styles.lineHeight30,
                             Styles.poppinsBold,
                             Styles.colorLightBlack,
                             Styles.textAlignCenter,

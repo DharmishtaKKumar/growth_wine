@@ -13,7 +13,6 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 // manual imports
 import { Styles } from '../../../Theme';
 import LinearGradient from 'react-native-linear-gradient';
-import { ScrollView } from 'react-native';
 import { ImageBackground } from 'react-native';
 import Images from '../../../Assets/Images';
 import { CustomNavBar } from '../../Component/Header';
@@ -78,6 +77,7 @@ const ManageSIP: React.FC = () => {
   const [apiLoading, setApiLoading] = useState<boolean>(false);
   const [otpLoader, setOtpLoader] = useState<boolean>(false);
   const [screenLoader, setScreenLoader] = useState<boolean>(true);
+  const [listLoader, setListLoader] = useState<boolean>(false);
   const [activeSips, setActiveSips] = useState<any>([]);
   // const [executedList, setExecutedList] = useState<any>([]);
   const [pageNum, setPageNum] = useState<number>(1);
@@ -99,7 +99,9 @@ const ManageSIP: React.FC = () => {
   // Function - handle tab
   function _handleTabs(id: number) {
     setSelectedTabId(id);
-    setScreenLoader(true);
+    setListLoader(true);
+    setPageNum(1);
+    setEndReached(false);
     _getSipList(1, id);
   }
 
@@ -197,10 +199,11 @@ const ManageSIP: React.FC = () => {
         } else {
           if (page_num == 1) {
             setActiveSips([...(list_data?.sips ?? [])]);
-          } else if (page_num > list_data?.total_page) {
-            setEndReached(true);
           } else {
             setActiveSips((prev: any) => [...prev, ...(list_data?.sips ?? [])]);
+          }
+          if (page_num >= list_data?.total_page) {
+            setEndReached(true);
           }
         }
       } else if (response.status_code == 400) {
@@ -212,9 +215,13 @@ const ManageSIP: React.FC = () => {
         setEndReached(true);
       }
       setScreenLoader(false);
+      setListLoader(false);
+      setFooterLoader(false);
     } catch (err) {
       console.log('Something went wrong while fetching data.', err);
       setScreenLoader(false);
+      setListLoader(false);
+      setFooterLoader(false);
     }
   }
   // API Function - get cancelled sip
@@ -332,32 +339,22 @@ const ManageSIP: React.FC = () => {
           Manage SIP’s
         </Text>
       </View>
-
       {screenLoader == true ? (
         <View style={[Styles.flexOne, Styles.center]}>
           <ScreenLoader type={2} />
         </View>
       ) : (
-        <ScrollView
-          keyboardShouldPersistTaps={'always'}
-          bounces={false}
-          style={[Styles.backgroundColorWhite, Styles.flexOne]}
-          showsVerticalScrollIndicator={false}
-          overScrollMode="never"
-          onMomentumScrollBegin={() => {
-            onEndReachRef.current = false;
-          }}
-        >
+        <>
           <View style={[Styles.paddingHorizontal16]}>
             <LinearGradient
               colors={['#0F0F0F', '#251641', '#572FA4']}
               start={{ x: 0.5, y: 0 }}
               end={{ x: 0.5, y: 1 }}
-              style={[Styles.flexOne, Styles.borderRadius16, Styles.marginTop16]}
+              style={[Styles.borderRadius16, Styles.marginTop16]}
             >
               <ImageBackground
                 source={Images.screen_background}
-                style={[Styles.flexOne, Styles.borderRadius16, { overflow: 'hidden' }]}
+                style={[Styles.borderRadius16, { overflow: 'hidden' }]}
               >
                 {/* navigation bar */}
                 <View
@@ -387,38 +384,37 @@ const ManageSIP: React.FC = () => {
                     ]}
                   >
                     ₹
-                    <Text
-                      style={[
-                        Styles.fontSize16,
-                        Styles.lineHeight24,
-                        Styles.colorWhite,
-                        Styles.poppinsSemiBold,
-                      ]}
-                    >
-                      {_formatToRupees(monthlySip)}
-                    </Text>
+                    <Text style={[Styles.poppinsSemiBold]}>{_formatToRupees(monthlySip ?? 0)}</Text>
                   </Text>
                 </View>
               </ImageBackground>
             </LinearGradient>
           </View>
-          <View style={[Styles.paddingTop16]}>
+
+          <View style={[Styles.paddingTop16, Styles.paddingBottom16]}>
             <Tabs type={3} data={TABS} selectedId={selectedTabId} onSelect={_handleTabs} />
           </View>
 
-          <View>
+          {listLoader == true ? (
+            <View style={[Styles.flexOne, Styles.center]}>
+              <ScreenLoader type={2} />
+            </View>
+          ) : (
             <FlatList
               data={activeSips}
+              style={[Styles.backgroundColorWhite, Styles.flexOne]}
               bounces={false}
               overScrollMode="never"
               keyboardShouldPersistTaps="always"
               showsVerticalScrollIndicator={false}
-              keyExtractor={(index) => `key-${index}`}
-              contentContainerStyle={[Styles.marginVertical16, Styles.alignItemsCenter]}
+              keyExtractor={(_, index) => `key-${index}`}
+              contentContainerStyle={[Styles.paddingBottom16]}
+              onMomentumScrollBegin={() => {
+                onEndReachRef.current = false;
+              }}
               renderItem={({ item }) => {
-                //   const isLastItem = index === PORTFOLIO_DATA.length - 1;
                 return (
-                  <View style={[Styles.marginBottom16]}>
+                  <View style={[Styles.marginBottom16, Styles.alignItemsCenter]}>
                     <ManageSipCard
                       data={item}
                       selected_tab={selectedTabId}
@@ -435,6 +431,7 @@ const ManageSIP: React.FC = () => {
                   </View>
                 );
               }}
+              onEndReachedThreshold={0.3}
               onEndReached={() => {
                 if (!onEndReachRef.current) {
                   _handlePagination(pageNum + 1);
@@ -453,8 +450,8 @@ const ManageSIP: React.FC = () => {
                 );
               }}
             />
-          </View>
-        </ScrollView>
+          )}
+        </>
       )}
 
       {/* cancel or not sip modal */}

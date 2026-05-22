@@ -271,6 +271,9 @@ export default StyleSheet.create({
   fontSize24: {
     fontSize: scaleWidth(24),
   },
+  fontSize28: {
+    fontSize: scaleWidth(28),
+  },
   fontSize32: {
     fontSize: scaleWidth(32),
   },
@@ -311,6 +314,9 @@ export default StyleSheet.create({
   },
   lineHeight30: {
     lineHeight: scaleWidth(30),
+  },
+  lineHeight34: {
+    lineHeight: scaleWidth(34),
   },
   lineHeight40: {
     lineHeight: scaleWidth(40),

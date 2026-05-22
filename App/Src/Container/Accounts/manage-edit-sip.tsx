@@ -492,42 +492,43 @@ const ManageEditSip: React.FC<ManageEditSipProps> = (props: ManageEditSipProps) 
             </View>
           </View>
         </View>
-        {/* sip date modal */}
-        {sipDateModal && (
-          <SIPDateModal
-            show={sipDateModal}
-            selected_date={editSipDate}
-            onClose={() => setSipDateModal(false)}
-            onSelectDate={_handleCalendarDate}
-          />
-        )}
-
-        {/* verify otp modal */}
-        {showOtpModal == true && (
-          <VerifyOtpModal
-            type={1}
-            show={showOtpModal}
-            title="OTP Verification"
-            invalidOtp={invalidOtp}
-            loader={otpLoader}
-            onPress={_handleOtp}
-            onClose={() => setShowOtpModal(false)}
-          />
-        )}
-
-        {/* Success modal of sip */}
-        {successModalStatus && (
-          <SuccessModal
-            show={successModalStatus}
-            type={2}
-            content={'SIP updated successfully'}
-            message={'Your SIP has been updated successfully'}
-            label="View Details"
-            onClose={() => _handleSuccessModalButtons()}
-            onPress={() => _handleSuccessModalButtons()}
-          />
-        )}
       </KeyboardAvoidingView>
+
+      {/* sip date modal */}
+      {sipDateModal && (
+        <SIPDateModal
+          show={sipDateModal}
+          selected_date={editSipDate}
+          onClose={() => setSipDateModal(false)}
+          onSelectDate={_handleCalendarDate}
+        />
+      )}
+
+      {/* verify otp modal */}
+      {showOtpModal == true && (
+        <VerifyOtpModal
+          type={1}
+          show={showOtpModal}
+          title="OTP Verification"
+          invalidOtp={invalidOtp}
+          loader={otpLoader}
+          onPress={_handleOtp}
+          onClose={() => setShowOtpModal(false)}
+        />
+      )}
+
+      {/* Success modal of sip */}
+      {successModalStatus && (
+        <SuccessModal
+          show={successModalStatus}
+          type={2}
+          content={'SIP updated successfully'}
+          message={'Your SIP has been updated successfully'}
+          label="View Details"
+          onClose={() => _handleSuccessModalButtons()}
+          onPress={() => _handleSuccessModalButtons()}
+        />
+      )}
     </SafeAreaView>
   );
 };

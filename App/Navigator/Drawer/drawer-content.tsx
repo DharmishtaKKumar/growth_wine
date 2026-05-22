@@ -7,7 +7,7 @@
  */
 
 import React, { useContext, useEffect, useState } from 'react';
-import { View, Text, TouchableOpacity, Image } from 'react-native';
+import { View, Text, TouchableOpacity, Image, Platform } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 // manual imports
@@ -49,6 +49,7 @@ export default function DrawerContent({ navigation }: DrawerContentProps): React
     if (PROFILE_DATA.risk_assessment_done == true) {
       setIsRiskCompleted(true);
     }
+    console.log('PROFILE_DATA::', JSON.stringify(PROFILE_DATA));
   }, [PROFILE_DATA, isFocused]);
 
   // Function - handling closing the drawer
@@ -209,13 +210,13 @@ export default function DrawerContent({ navigation }: DrawerContentProps): React
                   <Text
                     style={[
                       Styles.fontSize32,
-                      Styles.lineHeight30,
+                      Platform.OS == 'android' && Styles.lineHeight30,
                       Styles.poppinsBold,
                       Styles.colorLightBlack,
                       Styles.textAlignCenter,
                     ]}
                   >
-                    A
+                    {PROFILE_DATA?.short_name}
                   </Text>
                 </View>
 

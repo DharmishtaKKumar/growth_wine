@@ -367,6 +367,7 @@ const Home: React.FC = () => {
             }
             dashboardData={dashboardData}
             images={homeData?.amc_images}
+            unreadNotificationCount={NOTIFICATION_COUNT}
             onOpenDrawer={_handleDrawer}
             onOpenNotifications={_handleNotification}
           />
