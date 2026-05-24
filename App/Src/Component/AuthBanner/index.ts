@@ -1,5 +1,5 @@
 /* File : index.tsx
- * Description : auth bannger component index file
+ * Description : auth banner component index file
  * Author URI : https://evoqins.com
  * Integrations : NA
  * Version : v1.1

@@ -13,7 +13,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import EncryptedStorage from 'react-native-encrypted-storage';
 
 // manual import
-import { COLORS, Styles } from '../../../Theme';
+import { COLORS, CONSTANTS, Styles } from '../../../Theme';
 import { PrimaryButton } from '../../Component/Button';
 import Images from '../../../Assets/Images';
 import Icon from '../../../Assets/icon';
@@ -135,9 +135,11 @@ const Onboarding: React.FC = () => {
   };
 
   return (
-    <SafeAreaView style={[Styles.flexGrowOne, { backgroundColor: '#0F0F0F' }]} edges={['top']}>
+    <SafeAreaView
+      style={[Styles.flexGrowOne, { backgroundColor: '#0F0F0F' }]}
+      forceInset={CONSTANTS.forceInset}
+    >
       {/* status bar */}
-      {/* <StatusBar barStyle={'dark-content'} backgroundColor="transparent" /> */}
       <ImageBackground
         source={Images.finger_print}
         style={[Styles.flexGrowOne, Styles.FullHeight, Styles.Width360, Styles.justifyCenter]}

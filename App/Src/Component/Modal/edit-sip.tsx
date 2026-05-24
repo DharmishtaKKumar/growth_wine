@@ -5,35 +5,90 @@
  *   Integrations : nil
  *   Version : v1.1
  */
+
 import React, { useRef, useState, useEffect } from 'react';
-import { Image, Modal, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import {
+  Image,
+  Keyboard,
+  KeyboardAvoidingView,
+  Modal,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
+  Platform,
+} from 'react-native';
 import { COLORS, Styles } from '../../../Theme';
 import Images from '../../../Assets/Images';
 import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
 import { AmountInput } from '../FormElements';
-import { _formatToRupees } from '../../../Helper/converter';
-// import COLOUR from '../../../Theme/colors';
+import { _formatAmount, _formatToRupees } from '../../../Helper/converter';
 import { PrimaryButton } from '../Button';
+import { _calculateGoalFromSipAndLumpsum } from '../../../Helper/functions';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-// props
 type SetEditSipProp = {
   show: boolean;
+  sip: any;
+  lumpsum: any;
+  goalName: string;
+  targetAmount: any;
+  targetYear: string; // e.g., "2035"
+  image: string;
+  returnRate: any; // e.g., 12
   onClose?: () => void;
+  onUpdateGoal?: (goalAmount: any, targetYear: any, sipAmount: any, lumpsumAmount: any) => void;
 };
 
 const EditSipModal: React.FC<SetEditSipProp> = (props: SetEditSipProp) => {
-  //useRef variables
+  const insets = useSafeAreaInsets();
+  // Refs
   const sipAmountRef = useRef<TextInput>(null);
   const lumpsumAmountRef = useRef<TextInput>(null);
 
-  //useState variables
-  const [sipAmount, setSipAmount] = useState<string>('');
+  // State
+  const [sipAmount, setSipAmount] = useState<number>(props?.sip);
+  const [lumpsumAmount, setLumpsumAmount] = useState<number>(props?.lumpsum);
   const [focusId, setFocusId] = useState<string>('');
   const [sipAmountError, setSipAmountError] = useState<string>('');
-  const [lumpsumAmount, setLumpsumAmount] = useState<string>('');
   const [lumpsumAmountError, setLumpsumAmountError] = useState<string>('');
+  const [updatedGoal, setUpdatedGoal] = useState<any>(props?.targetAmount);
+  const [updatedYear, setUpdatedYear] = useState<any>(Number(props?.targetYear));
+  const [keyBoardOffsetHeight, setKeyboardOffsetHeight] = useState<number>(0);
 
+  useEffect(() => {
+    const keyboardDidShowListener = Keyboard.addListener('keyboardDidShow', (e) => {
+      setKeyboardOffsetHeight(e.endCoordinates.height);
+    });
+
+    const keyboardDidHideListener = Keyboard.addListener('keyboardDidHide', () => {
+      setKeyboardOffsetHeight(0);
+    });
+
+    return () => {
+      keyboardDidHideListener.remove();
+      keyboardDidShowListener.remove();
+    };
+  }, []);
+
+  // Sync incoming props if modal reopens with different data
+  useEffect(() => {
+    console.log(
+      'numbers passed::::',
+      props?.sip,
+      props?.lumpsum,
+      props?.targetAmount,
+      props?.targetYear,
+      props?.returnRate,
+    );
+    setSipAmount(props?.sip);
+    setLumpsumAmount(props?.lumpsum);
+    setUpdatedGoal(props?.targetAmount);
+    setUpdatedYear(Number(props?.targetYear));
+  }, [props?.sip, props?.lumpsum, props?.targetAmount, props?.targetYear, props?.returnRate]);
+
+  // Reset errors when user types
   useEffect(() => {
     setSipAmountError('');
   }, [sipAmount]);
@@ -42,29 +97,64 @@ const EditSipModal: React.FC<SetEditSipProp> = (props: SetEditSipProp) => {
     setLumpsumAmountError('');
   }, [lumpsumAmount]);
 
-  // handle onClose
+  useEffect(() => {
+    const safeSip = Number(sipAmount) || 0;
+    const safeLumpsum = Number(lumpsumAmount) || 0;
+    const safeTenure = Number(props?.targetYear) || 0;
+    const safeReturn = Number(props?.returnRate) || 0;
+
+    if (safeTenure > 0 && (safeSip > 0 || safeLumpsum > 0)) {
+      const { goalAmount, targetYear } = _calculateGoalFromSipAndLumpsum(
+        safeSip,
+        safeLumpsum,
+        safeTenure,
+        safeReturn,
+      );
+
+      setUpdatedGoal(goalAmount);
+      setUpdatedYear(targetYear);
+
+      console.log('target amount :::::', goalAmount);
+      console.log('target year :::::', targetYear);
+    }
+  }, [sipAmount, lumpsumAmount, props?.targetYear, props?.returnRate]);
+
+  // Close modal
   const _onClose = () => {
     props.onClose?.();
   };
 
-  // Function - focus
-  const _onFocusAnimation = (val: string) => {
-    setFocusId(val);
-  };
+  // Focus handlers
+  const _onFocusAnimation = (val: string) => setFocusId(val);
+  const _onBlurAnimation = () => setFocusId('');
 
-  // Function - handle blur
-  const _onBlurAnimation = () => {
-    setFocusId('');
-  };
-
-  //Function to handle the primary button
   const _handleContinue = () => {
-    props.onClose();
+    Keyboard.dismiss();
+
+    const tenureYears = Number(props?.targetYear); // tenure in years
+
+    const { goalAmount, targetYear } = _calculateGoalFromSipAndLumpsum(
+      Number(sipAmount),
+      Number(lumpsumAmount),
+      tenureYears,
+      Number(props?.returnRate),
+    );
+
+    props.onUpdateGoal?.(goalAmount, targetYear, sipAmount, lumpsumAmount);
+    props.onClose?.();
   };
 
   return (
-    <Modal statusBarTranslucent animationType="fade" transparent visible={props.show}>
-      <View
+    <Modal
+      statusBarTranslucent
+      animationType="fade"
+      transparent
+      visible={props.show}
+      onRequestClose={_onClose}
+    >
+      <KeyboardAvoidingView
+        behavior={'padding'}
+        enabled={Platform.OS === 'ios' ? true : keyBoardOffsetHeight != 0}
         style={[
           Styles.flexOne,
           Styles.alignItemsCenter,
@@ -79,9 +169,13 @@ const EditSipModal: React.FC<SetEditSipProp> = (props: SetEditSipProp) => {
             Styles.borderTopRightRadius24,
             Styles.borderTopLeftRadius24,
             Styles.backgroundColorWhite,
-            Styles.paddingBottom32,
+            {
+              paddingBottom:
+                keyBoardOffsetHeight > 0 ? scaleWidth(16) : insets.bottom + scaleWidth(16),
+            },
           ]}
         >
+          {/* Header */}
           <View style={[Styles.row, Styles.rowCenter, Styles.spaceBetween]}>
             <Text
               style={[
@@ -91,13 +185,14 @@ const EditSipModal: React.FC<SetEditSipProp> = (props: SetEditSipProp) => {
                 Styles.colorBlack,
               ]}
             >
-              Edit SIP
+              Edit SIP/Lumpsum
             </Text>
-            <TouchableOpacity activeOpacity={0.7} onPress={() => _onClose()}>
+            <TouchableOpacity activeOpacity={0.7} onPress={_onClose}>
               <Icon name={'close'} size={scaleWidth(16)} color={COLORS.DAVY_GREY} />
             </TouchableOpacity>
           </View>
 
+          {/* Goal Card */}
           <View
             style={[
               Styles.marginTop16,
@@ -111,16 +206,18 @@ const EditSipModal: React.FC<SetEditSipProp> = (props: SetEditSipProp) => {
             <View style={[Styles.row, Styles.spaceBetween, Styles.center]}>
               <View style={[Styles.paddingLeft12, Styles.paddingVertical16, Styles.center]}>
                 <Image
-                  source={Images.house}
+                  source={{ uri: props?.image }}
                   style={[
                     Styles.Height40,
                     Styles.Width40,
                     Styles.borderRadius106,
                     Styles.backgroundColorWhite,
+                    Styles.alignSelfCenter,
                     Styles.resizeModeContain,
                   ]}
                 />
               </View>
+
               <View style={[Styles.flexOne, Styles.marginLeft8, Styles.paddingVertical16]}>
                 <Text
                   style={[
@@ -130,8 +227,10 @@ const EditSipModal: React.FC<SetEditSipProp> = (props: SetEditSipProp) => {
                     Styles.colorBlack,
                   ]}
                 >
-                  Dream home
+                  {props?.goalName}
                 </Text>
+
+                {/* Updated goal and year live */}
                 <Text
                   style={[
                     Styles.fontSize12,
@@ -149,7 +248,7 @@ const EditSipModal: React.FC<SetEditSipProp> = (props: SetEditSipProp) => {
                       Styles.colorBlack,
                     ]}
                   >
-                    ₹1.75 Cr.{' '}
+                    ₹{_formatAmount(updatedGoal)}{' '}
                     <Text
                       style={[
                         Styles.fontSize12,
@@ -167,7 +266,7 @@ const EditSipModal: React.FC<SetEditSipProp> = (props: SetEditSipProp) => {
                           Styles.colorBlack,
                         ]}
                       >
-                        15 years
+                        {updatedYear} years
                       </Text>
                     </Text>
                   </Text>
@@ -175,6 +274,7 @@ const EditSipModal: React.FC<SetEditSipProp> = (props: SetEditSipProp) => {
               </View>
             </View>
 
+            {/* Input section */}
             <View
               style={[
                 Styles.backgroundColorWhite,
@@ -183,8 +283,8 @@ const EditSipModal: React.FC<SetEditSipProp> = (props: SetEditSipProp) => {
                 Styles.borderBottomRightRadius16,
               ]}
             >
+              {/* SIP Input */}
               <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween]}>
-                {/* <View> */}
                 <Text
                   style={[
                     Styles.fontSize12,
@@ -196,53 +296,45 @@ const EditSipModal: React.FC<SetEditSipProp> = (props: SetEditSipProp) => {
                 >
                   Edit SIP amount
                 </Text>
-                {/* </View> */}
                 <View style={[Styles.Width114]}>
                   <AmountInput
                     id="sip"
                     value={_formatToRupees(sipAmount)}
                     type={1}
                     placeHolder="70,00,000"
-                    autoCapitalize="none"
                     customWrapperStyle={[Styles.Height32]}
                     focusId={focusId}
-                    isMandatory={false}
-                    editable={true}
+                    editable
                     inputRef={sipAmountRef}
-                    returnKeyType="done"
-                    secureTextEntry={false}
-                    maxLength={8}
+                    maxLength={12}
                     error={sipAmountError}
-                    onFocus={() => _onFocusAnimation('phone')}
-                    onBlur={() => _onBlurAnimation()}
-                    onSubmitEditing={() => lumpsumAmountRef.current?.focus()}
-                    onChangeText={(val: string) => setSipAmount(val)}
-                    autoCompleteType="off"
+                    onFocus={() => _onFocusAnimation('sip')}
+                    onBlur={_onBlurAnimation}
+                    onSubmitEditing={Keyboard.dismiss}
+                    onChangeText={setSipAmount}
                   />
                 </View>
               </View>
 
+              {/* Lumpsum Input */}
               <View
                 style={[
                   Styles.row,
-                  // Styles.marginTop8,
                   Styles.marginBottom8,
                   Styles.alignItemsCenter,
                   Styles.spaceBetween,
                 ]}
               >
-                <View>
-                  <Text
-                    style={[
-                      Styles.fontSize12,
-                      Styles.lineHeight16,
-                      Styles.poppinsMedium,
-                      Styles.colorBlack,
-                    ]}
-                  >
-                    Edit Lumpsum amount
-                  </Text>
-                </View>
+                <Text
+                  style={[
+                    Styles.fontSize12,
+                    Styles.lineHeight16,
+                    Styles.poppinsMedium,
+                    Styles.colorBlack,
+                  ]}
+                >
+                  Edit Lumpsum amount
+                </Text>
                 <View style={[Styles.Width114]}>
                   <AmountInput
                     id="lumpsum"
@@ -250,26 +342,23 @@ const EditSipModal: React.FC<SetEditSipProp> = (props: SetEditSipProp) => {
                     type={1}
                     customWrapperStyle={[Styles.Height32]}
                     placeHolder="70,00,000"
-                    autoCapitalize="none"
                     focusId={focusId}
-                    isMandatory={false}
-                    editable={true}
+                    editable
                     inputRef={lumpsumAmountRef}
-                    returnKeyType="done"
-                    secureTextEntry={false}
                     maxLength={8}
+                    returnKeyType="done"
                     error={lumpsumAmountError}
-                    onFocus={() => _onFocusAnimation('phone')}
-                    onBlur={() => _onBlurAnimation()}
-                    onSubmitEditing={() => lumpsumAmountRef.current?.focus()}
-                    onChangeText={(val: string) => setLumpsumAmount(val)}
-                    autoCompleteType="off"
+                    onFocus={() => _onFocusAnimation('lumpsum')}
+                    onBlur={_onBlurAnimation}
+                    onSubmitEditing={Keyboard.dismiss}
+                    onChangeText={setLumpsumAmount}
                   />
                 </View>
               </View>
             </View>
           </View>
 
+          {/* Info Banner */}
           <View
             style={[
               Styles.backgroundColorMistyRose,
@@ -279,15 +368,8 @@ const EditSipModal: React.FC<SetEditSipProp> = (props: SetEditSipProp) => {
               Styles.row,
             ]}
           >
-            {/* <Icon
-              name={'note'}
-              size={scaleWidth(16)}
-              color={COLOUR.BROWN}
-              style={[Styles.marginRight8]}
-            /> */}
             <Image
               source={Images.note_icon}
-              // size={scaleWidth(16)}
               style={[
                 Styles.marginRight8,
                 Styles.marginTop4,
@@ -295,7 +377,6 @@ const EditSipModal: React.FC<SetEditSipProp> = (props: SetEditSipProp) => {
                 Styles.tintColorBrown,
               ]}
             />
-
             <Text
               style={[
                 Styles.fontSize12,
@@ -304,10 +385,12 @@ const EditSipModal: React.FC<SetEditSipProp> = (props: SetEditSipProp) => {
                 Styles.colorBrown,
               ]}
             >
-              Lowering your SIP means you may fall short of your dream home goal.
+              Lowering your SIP means you may fall short of your{' '}
+              {props?.goalName.toLocaleLowerCase()}.
             </Text>
           </View>
 
+          {/* Confirm Button */}
           <View style={[Styles.marginTop16, Styles.backgroundColorWhite]}>
             <PrimaryButton
               label="Confirm"
@@ -319,7 +402,7 @@ const EditSipModal: React.FC<SetEditSipProp> = (props: SetEditSipProp) => {
             />
           </View>
         </View>
-      </View>
+      </KeyboardAvoidingView>
     </Modal>
   );
 };

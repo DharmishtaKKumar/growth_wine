@@ -9,17 +9,17 @@ import React, { useEffect, useState } from 'react';
 import { View, Text, ScrollView, FlatList } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Styles } from '../../../Theme';
-import { Statusbar } from '../../Component/StatusBar';
+import { Statusbar } from '../../Component/Statusbar';
 import Toast from 'react-native-toast-message';
 import { StackNavigationProp } from '@react-navigation/stack';
-import { useNavigation } from '@react-navigation/native';
+import { useIsFocused, useNavigation } from '@react-navigation/native';
 
 //manual imports
 import { InvestGoalCard } from '../../Component/Cards';
 import { CreateGoal } from '../../Component/Modal';
 import { Service } from '../../../Service';
 import { _getGoalDetail, _handleGoalNavigation } from '../../../Helper';
-import { ScreenLoader } from '../../Component/Others';
+import { EmptyList, ScreenLoader } from '../../Component/Others';
 
 const numColumns = 2;
 
@@ -41,6 +41,8 @@ const GoalListing: React.FC = () => {
   // navigation declaration
   const navigation = useNavigation<NavigationType>();
 
+  const isFocused = useIsFocused();
+
   // useState variables
   const [goalList, setGoalList] = useState<any>([]);
   const [goalId, setGoalId] = useState<number>(0);
@@ -50,7 +52,7 @@ const GoalListing: React.FC = () => {
 
   useEffect(() => {
     _getGoalList();
-  }, []);
+  }, [isFocused]);
 
   // Function - handle navigation
   async function _handleNavigation(item: any) {
@@ -90,7 +92,7 @@ const GoalListing: React.FC = () => {
         setShowCustomModal(false);
         navigation.navigate('custom-goal', { goal_name: name, goal_type_id: goalId });
       } else {
-        Toast.show({ type: 'failure', text1: response.message });
+        Toast.show({ type: 'failure', text1: response?.message });
       }
     } catch (err) {
       console.log('Something went wrong while fetching data. ', err);
@@ -105,12 +107,12 @@ const GoalListing: React.FC = () => {
     const params = null;
     try {
       const response = await Service(get, api, params, token);
-      console.log('Get Goal List Response:', JSON.stringify(response));
+      console.log('goal/list:', JSON.stringify(response));
       if (response.status_code == 200) {
         if (response?.data?.is_custom_goal_set == true) {
           setCustomGoalName(response?.data?.custom_goal_name);
         }
-        setGoalList(response?.data.goal);
+        setGoalList(response?.data?.goal);
       }
       // else if (response.status_code == 401) {
       //     // signOut();
@@ -125,27 +127,17 @@ const GoalListing: React.FC = () => {
     }
   }
   return (
-    <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorDark]} edges={['top']}>
+    <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]} edges={['top']}>
+      {/* status bar */}
+      <Statusbar type={1} />
       <View
         style={[
           Styles.flexGrowOne,
           Styles.backgroundColorWhite,
-          Styles.paddingTop24,
+          // Styles.paddingTop24,
           Styles.paddingHorizontal16,
         ]}
       >
-        {/* status bar */}
-        <Statusbar type={1} />
-        <Text
-          style={[
-            Styles.fontSize16,
-            Styles.lineHeight20,
-            Styles.poppinsSemiBold,
-            Styles.colorBlack,
-          ]}
-        >
-          Invest in goals
-        </Text>
         {screenLoader == true ? (
           <ScreenLoader type={2} />
         ) : (
@@ -154,35 +146,54 @@ const GoalListing: React.FC = () => {
             bounces={false}
             overScrollMode="never"
             showsVerticalScrollIndicator={false}
+            style={[]}
           >
+            <Text
+              style={[
+                Styles.paddingTop24,
+                Styles.fontSize16,
+                Styles.lineHeight20,
+                Styles.poppinsSemiBold,
+                Styles.colorBlack,
+              ]}
+            >
+              Invest in goals
+            </Text>
             <View>
-              <FlatList
-                data={goalList}
-                bounces={false}
-                overScrollMode="never"
-                horizontal={false}
-                numColumns={numColumns}
-                keyboardShouldPersistTaps="always"
-                showsVerticalScrollIndicator={false}
-                keyExtractor={(item, index) => `key-${index}`}
-                contentContainerStyle={[Styles.marginVertical16]}
-                renderItem={({ item }) => {
-                  return (
-                    <View>
-                      <InvestGoalCard
-                        id={item.investment_type_id}
-                        name={item.name}
-                        content={item.description}
-                        icon={item.icon}
-                        invested_number={item.invested_users}
-                        recommended={item.recommended}
-                        type={1}
-                        onPress={() => _handleNavigation(item)}
-                      />
-                    </View>
-                  );
-                }}
-              />
+              {goalList?.length > 0 ? (
+                <FlatList
+                  data={goalList}
+                  bounces={false}
+                  overScrollMode="never"
+                  horizontal={false}
+                  numColumns={numColumns}
+                  keyboardShouldPersistTaps="always"
+                  showsVerticalScrollIndicator={false}
+                  keyExtractor={(item, index) => `key-${index}`}
+                  contentContainerStyle={[Styles.marginVertical16]}
+                  renderItem={({ item }) => {
+                    return (
+                      <View>
+                        <InvestGoalCard
+                          id={item.investment_type_id}
+                          name={item.name}
+                          content={item.description}
+                          icon={item.icon}
+                          invested_number={item.invested_users}
+                          tag={item.tag}
+                          recommended={item.is_recommended}
+                          type={1}
+                          onPress={() => _handleNavigation(item)}
+                        />
+                      </View>
+                    );
+                  }}
+                />
+              ) : (
+                <View style={[Styles.FullHeight]}>
+                  <EmptyList title="No data found" />
+                </View>
+              )}
             </View>
           </ScrollView>
         )}

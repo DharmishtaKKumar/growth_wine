@@ -17,23 +17,26 @@ import Toast from 'react-native-toast-message';
 import { COLORS, CONSTANTS, Styles } from '../../../Theme';
 import { CustomNavBar } from '../../Component/Header';
 import Images from '../../../Assets/Images';
-import { _formatToRupees } from '../../../Helper/converter';
+import { _formatAmount, _formatToRupees } from '../../../Helper/converter';
 import Icon from '../../../Assets/icon';
 import { scaleHeight, scaleWidth } from '../../../Helper/responsive';
 import { PrimaryButton } from '../../Component/Button';
 import { BasketInfoModal, EditSipModal } from '../../Component/Modal';
-import { Statusbar } from '../../Component/StatusBar';
+import { Statusbar } from '../../Component/Statusbar';
+import { _calculateGoalSip, _calculateLumpsumReturn } from '../../../Helper/functions';
+import { Service } from '../../../Service';
+import { ScreenLoader } from '../../Component/Others';
 
-const BASKET_COLOURS = [
-  {
-    color: '#EEFFFA',
-    border: '#D1EBE1',
-  },
-  {
-    color: '#F0F6FF',
-    border: '#CFD2ED',
-  },
-];
+// const BASKET_COLOURS = [
+//   {
+//     color: '#EEFFFA',
+//     border: '#D1EBE1',
+//   },
+//   {
+//     color: '#F0F6FF',
+//     border: '#CFD2ED',
+//   },
+// ];
 
 // define types
 type RootStackParamList = Record<string, undefined>;
@@ -57,27 +60,82 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
   const [selectedBasketId, setSelectedBasketId] = useState<number | null>(null);
   const [editSipModalStatus, setEditSipModalStatus] = useState<boolean>(false);
   const [basketInfoModalStatus, setBasketInfoModalStatus] = useState<boolean>(false);
-  const [baskets, setBaskets] = useState<any>(props.route.params?.goal_data?.baskets);
+  const [baskets, setBaskets] = useState<any>([]);
+  const [recommendedBaskets, setRecommendedBaskets] = useState<any>([]);
+  const [showBaskets, setShowBaskets] = useState<boolean>(false);
+  const [targetGoalAmount, setTargetGoalAmount] = useState<number>(
+    props.route.params?.goal_data?.target_amount,
+  );
+  const [tenure, setTenure] = useState<number>(props.route.params?.goal_data?.target_year);
+  const [sip, setSip] = useState<number>(0);
+  const [lumpsum, setLumpsum] = useState<number>(0);
+  const [corpus, setCorpus] = useState<number>(0);
+  const [returnRate, setReturnrate] = useState<any>(0);
+  const [screenLoader, setScreenLoader] = useState<boolean>(true);
+  const [description, setDescription] = useState<string>('');
+  const [features, setFeatures] = useState<any>([]);
 
   useEffect(() => {
+    _getGoalBasketsList(props.route.params?.goal_id, props.route.params?.goal_data?.target_year);
     setGoalData(props.route.params?.goal_data);
-    setBaskets(props.route.params?.goal_data?.baskets);
+    // setBaskets(props.route.params?.goal_data?.baskets);
+    setTenure(props.route.params?.goal_data?.target_year);
+    setTargetGoalAmount(props.route.params?.goal_data?.target_amount);
+
     console.log('goal_data', props.route.params?.goal_data);
+    // _calculateSipLumpsum();
   }, [props.route.params?.goal_data]);
+
+  useEffect(() => {
+    if (
+      (recommendedBaskets && recommendedBaskets?.length > 0) ||
+      (baskets && baskets?.length > 0)
+    ) {
+      _calculateSipLumpsum();
+    }
+  }, [baskets, recommendedBaskets]);
+
+  const _calculateSipLumpsum = () => {
+    const corpus_amount = props.route.params?.goal_data?.target_amount;
+    const target_year = props.route.params?.goal_data?.target_year;
+    const return_rate =
+      recommendedBaskets?.length > 0
+        ? recommendedBaskets[0]?.return_percentage
+        : baskets[0]?.return_percentage;
+    setReturnrate(return_rate);
+    const lumpsum_amount = props.route.params?.goal_data?.one_time_investment;
+    const calculate_lumpsum = _calculateLumpsumReturn(lumpsum_amount, target_year, return_rate);
+    console.log(' calculate_lumpsum', calculate_lumpsum);
+    setLumpsum(Number(calculate_lumpsum));
+    const sip_ =
+      corpus_amount - lumpsum_amount > 0
+        ? _calculateGoalSip(corpus_amount - lumpsum_amount, target_year, return_rate)
+        : 0;
+    console.log('corpus1:::', corpus, 'year 1::::', target_year, 'returns1:::', return_rate);
+    console.log('SIP :::: ', sip_);
+
+    // setting values
+    setSip(Number(sip_));
+    setCorpus(corpus_amount - lumpsum_amount);
+  };
 
   //Function to handle continue
   const _handleContinue = () => {
     console.log('button:::', props.route.params?.goal_data);
     const valid = _validation();
+    const allBaskets = [...(recommendedBaskets || []), ...(baskets || [])];
     if (valid == true) {
-      const selectedBasket = baskets.find((b: any) => b.basket_id === selectedBasketId);
+      const selectedBasket = allBaskets.find((b: any) => b.basket_style_id === selectedBasketId);
       navigation.navigate('goal-invest', {
         goal_detail: goalData,
         selected_basket: {
-          id: selectedBasket?.basket_id,
-          name: selectedBasket?.basket_name,
-          image: selectedBasket?.basket_image,
+          id: selectedBasket?.basket_style_id,
+          name: selectedBasket?.name,
+          image: selectedBasket?.image,
         },
+        type: 1,
+        min_sip: goalData?.min_sip,
+        min_lumpsum: goalData?.min_lumpsum,
       });
     }
     // navigation.navigate('goal-invest', {
@@ -104,14 +162,40 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
     setEditSipModalStatus(true);
   };
 
+  const _handleGoalUpdate = (
+    goalAmount: number,
+    targetYear: number,
+    sip_amount: number,
+    lumpsum_amount: number,
+  ) => {
+    setTargetGoalAmount(goalAmount);
+    setTenure(targetYear);
+    setSip(sip_amount);
+    setLumpsum(lumpsum_amount);
+  };
+
   //Function to handle the high growth detail
-  const _handleHighGrowthDetail = () => {
-    navigation.navigate('goal-basket-detail');
+  const _handleViewBasketDetails = (id: number) => {
+    navigation.navigate('goal-basket-detail', { basket_id: id });
   };
 
   //Function to handle the select cards
-  const _handleSelectCard = (id: number) => {
+  const _handleSelectCard = (id: number, returns: number) => {
     setSelectedBasketId(id);
+    // setSelectedBasketIndex(index);
+    setReturnrate(returns);
+    setTargetGoalAmount(props.route.params?.goal_data?.target_amount);
+
+    // calculate SIP values based on basket
+    const target_year = tenure;
+    const return_rate = returns;
+    const sip_ = corpus > 0 ? _calculateGoalSip(corpus, target_year, return_rate) : 0;
+    console.log('corpus2:::', corpus, 'year 2::::', target_year, 'returns2:::', return_rate);
+    const calculate_lumpsum = _calculateLumpsumReturn(lumpsum, target_year, return_rate);
+    console.log('SIP :::: ', sip_);
+    setReturnrate(return_rate);
+    setSip(Number(sip_));
+    setLumpsum(Number(calculate_lumpsum));
   };
 
   //Function to handle edit sip modal close
@@ -125,9 +209,46 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
   };
 
   //Function to open the basket info modal
-  const _handleBasketInfo = () => {
+  const _handleBasketInfo = (item: any) => {
     setBasketInfoModalStatus(true);
+    setDescription(item?.description);
+    setFeatures(item?.features);
   };
+
+  // Function - handle show more
+  const _handleShowMore = () => {
+    setShowBaskets(!showBaskets);
+  };
+
+  // API Function - get baskets list
+  async function _getGoalBasketsList(id: number, tenure_year: number) {
+    const get = false;
+    const api = 'goal/list-goal-basket';
+    const token = null;
+    const params = {
+      investment_style: id,
+      tenure: tenure_year,
+    };
+    try {
+      const response = await Service(get, api, params, token);
+      console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
+      if (response.status_code == 200) {
+        setBaskets(response?.data?.baskets);
+        setRecommendedBaskets(response?.data?.recommended_basket);
+        if (response?.data?.recommended_basket?.length >= 1) {
+          setSelectedBasketId(response?.data?.recommended_basket[0]?.basket_style_id);
+        } else {
+          setSelectedBasketId(response?.data?.baskets[0]?.basket_style_id);
+        }
+      } else {
+        setBaskets([]);
+      }
+      setScreenLoader(false);
+    } catch (err) {
+      console.log('Something went wrong', err);
+      setScreenLoader(false);
+    }
+  }
 
   //IN-LINE Component
   const InlineComponent: React.FC<{
@@ -135,7 +256,8 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
     value: string;
     icon: boolean;
     type: number;
-  }> = ({ title, value, icon, type }) => {
+    color: any;
+  }> = ({ title, value, icon, type, color }) => {
     return (
       <View>
         <Text
@@ -149,7 +271,7 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
             style={[
               Styles.fontSize14,
               Styles.lineHeight20,
-              type == 1 ? Styles.colorSuccessGreen : Styles.colorBlack,
+              type == 1 ? color : Styles.colorBlack,
               Styles.poppinsSemiBold,
             ]}
           >
@@ -160,26 +282,197 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
     );
   };
 
+  // INLINE- Component
+  const BasketCard: React.FC<{ item: any }> = ({ item }) => {
+    return (
+      <View>
+        {item.is_recommended && (
+          <View
+            style={[
+              Styles.alignSelfFlexEnd,
+              Styles.marginRight180,
+              Styles.Width25,
+              Styles.borderTopLeftRadius14,
+              Styles.Height23,
+              Styles.backgroundColorYellowRed,
+              Styles.marginBottomMinus29,
+            ]}
+          />
+        )}
+
+        <View
+          style={[
+            Styles.paddingVertical12,
+            item.is_recommended ? Styles.marginVertical16 : Styles.marginBottom16,
+            Styles.borderRadius16,
+            Styles.borderWidth1,
+            { backgroundColor: item?.bg_color, borderColor: item?.border },
+          ]}
+        >
+          {item?.is_recommended && (
+            <View
+              style={[Styles.alignItemsFlexEnd, Styles.marginTopMinus23, Styles.marginRightMinus5]}
+            >
+              <View
+                style={[
+                  Styles.row,
+                  Styles.backgroundJasmineShade,
+                  Styles.paddingVertical4,
+                  Styles.borderBottomLeftRadius8,
+                  Styles.borderTopLeftRadius4,
+                ]}
+              >
+                <Image
+                  source={Images.fire}
+                  style={[Styles.Height20, Styles.Width20, Styles.marginLeft8, Styles.marginRight2]}
+                />
+                <Text
+                  style={[
+                    Styles.fontSize10,
+                    Styles.lineHeight20,
+                    Styles.poppinsMedium,
+                    Styles.colorAlloyOrange,
+                    Styles.marginRight8,
+                  ]}
+                >
+                  Recommended
+                </Text>
+              </View>
+            </View>
+          )}
+          <TouchableOpacity
+            activeOpacity={0.8}
+            style={[Styles.paddingHorizontal12]}
+            onPress={() => _handleSelectCard(item?.basket_style_id, item?.return_percentage)}
+          >
+            <View style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter]}>
+              <Image
+                source={{ uri: item?.image }}
+                style={[Styles.Height40, Styles.Width40, Styles.borderRadius106]}
+              />
+              <View>
+                <Icon
+                  name={
+                    selectedBasketId === item?.basket_style_id
+                      ? 'selected-circle'
+                      : 'unselected-radio'
+                  }
+                  size={scaleWidth(16)}
+                  color={
+                    selectedBasketId === item?.basket_style_id
+                      ? COLORS.PRIMARY_COLOR
+                      : COLORS.LIGHT_GREYISH
+                  }
+                />
+              </View>
+            </View>
+            <Text
+              style={[
+                Styles.fontSize14,
+                Styles.lineHeight18,
+                Styles.poppinsSemiBold,
+                Styles.colorBlack,
+              ]}
+            >
+              {item?.name}
+            </Text>
+            <TouchableOpacity
+              activeOpacity={0.7}
+              style={[Styles.row, Styles.alignItemsCenter, Styles.marginTop4]}
+              onPress={() => _handleBasketInfo(item?.why_choose)}
+            >
+              <Image
+                source={Images.note_icon}
+                size={scaleWidth(16)}
+                color={COLORS.PRIMARY}
+                style={[Styles.marginRight4, Styles.Height12, Styles.Width12]}
+              />
+              <Text
+                style={[
+                  Styles.fontSize10,
+                  Styles.lineHeight12,
+                  Styles.poppinsRegular,
+                  Styles.colorPrimary,
+                ]}
+              >
+                Why choose this basket?
+              </Text>
+            </TouchableOpacity>
+
+            <View style={[Styles.paddingTop20, Styles.row, Styles.flexThree]}>
+              <View style={[Styles.flexTwo, Styles.row]}>
+                <View style={[Styles.flexOne]}>
+                  <InlineComponent
+                    title={`${item.return_year} returns`}
+                    value={`${item.return_percentage}%`}
+                    color={
+                      item.return_percentage > 0
+                        ? Styles.colorSuccessGreen
+                        : item.return_percentage < 0
+                        ? Styles.colorErrorRed
+                        : Styles.colorBlack
+                    }
+                    type={1}
+                  />
+                </View>
+                <View style={[Styles.flexOne]}>
+                  <InlineComponent
+                    title="Min. investment"
+                    icon={true}
+                    value={_formatToRupees(item.min_investment)}
+                    type={2}
+                  />
+                </View>
+              </View>
+
+              <TouchableOpacity
+                activeOpacity={0.7}
+                style={[Styles.justifyFlexEnd, Styles.row, Styles.flexOne, Styles.alignItemsCenter]}
+                onPress={() => _handleViewBasketDetails(item?.basket_style_id)}
+              >
+                <Text
+                  style={[
+                    Styles.fontSize12,
+                    Styles.lineHeight24,
+                    Styles.poppinsMedium,
+                    Styles.colorPrimary,
+                  ]}
+                >
+                  View details
+                </Text>
+                <Icon
+                  name={'right-arrow'}
+                  size={scaleHeight(12)}
+                  color={COLORS.PRIMARY}
+                  style={[Styles.paddingLeft4]}
+                />
+              </TouchableOpacity>
+            </View>
+          </TouchableOpacity>
+        </View>
+      </View>
+    );
+  };
+
   return (
     <SafeAreaView
       style={[Styles.flexOne, Styles.backgroundColorWhite]}
       forceInset={CONSTANTS.forceInset}
     >
-      <ScrollView
-        keyboardShouldPersistTaps={'always'}
-        bounces={false}
-        overScrollMode="never"
-        style={[Styles.backgroundColorWhite]}
-        showsVerticalScrollIndicator={false}
-      >
-        {/* status bar */}
-        <Statusbar type={1} />
+      {/* status bar */}
+      <Statusbar type={1} />
 
-        {/* navigation bar */}
-        <View style={[Styles.paddingTop12, Styles.paddingBottom4, Styles.paddingHorizontal16]}>
-          <CustomNavBar navigationEnabled={true} type={1} />
+      {/* navigation bar */}
+      <View style={[Styles.paddingTop12, Styles.paddingHorizontal16]}>
+        <CustomNavBar navigationEnabled={true} type={1} />
+      </View>
+
+      {screenLoader == true ? (
+        <View style={[Styles.flexOne, Styles.center]}>
+          <ScreenLoader type={2} />
         </View>
-        <View style={[Styles.paddingHorizontal16]}>
+      ) : (
+        <View style={[Styles.paddingHorizontal16, Styles.flexOne]}>
           <Text
             style={[
               Styles.fontSize16,
@@ -230,7 +523,7 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
                       Styles.colorBlack,
                     ]}
                   >
-                    {goalData?.target_amount_text}{' '}
+                    ₹{_formatAmount(targetGoalAmount)}{' '}
                     <Text
                       style={[
                         Styles.fontSize12,
@@ -248,7 +541,7 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
                           Styles.colorBlack,
                         ]}
                       >
-                        {goalData?.target_year}
+                        {tenure} years
                       </Text>
                     </Text>
                   </Text>
@@ -257,7 +550,7 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
               <View style={[Styles.paddingBottom16]}>
                 <Image
                   source={{ uri: goalData?.goal_image }}
-                  style={[Styles.Height74, Styles.Width110]}
+                  style={[Styles.Height74, Styles.Width110, Styles.resizeModeContain]}
                 />
               </View>
             </View>
@@ -292,7 +585,7 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
                       Styles.colorBlack,
                     ]}
                   >
-                    ₹{_formatToRupees(goalData?.lumpsum)}
+                    ₹{_formatToRupees(lumpsum)}
                   </Text>
                   <TouchableOpacity
                     activeOpacity={0.7}
@@ -334,7 +627,7 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
                       Styles.colorBlack,
                     ]}
                   >
-                    ₹{_formatToRupees(goalData?.required_sip)}/
+                    ₹{_formatToRupees(sip)}/
                     <Text
                       style={[
                         Styles.fontSize14,
@@ -366,186 +659,69 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
               </View>
             </View>
           </View>
-
-          {baskets.map((item: any, index: number) => {
-            const { color, border } = BASKET_COLOURS[index % BASKET_COLOURS.length];
-            return (
-              <>
-                {item.recommended && (
-                  <View
-                    style={[
-                      Styles.alignSelfFlexEnd,
-                      Styles.marginRight180,
-                      Styles.Width25,
-                      Styles.borderTopLeftRadius14,
-                      Styles.Height23,
-                      Styles.backgroundColorYellowRed,
-                      Styles.marginBottomMinus29,
-                    ]}
-                  />
-                )}
-
-                <View
+          {/* </View> */}
+          <ScrollView
+            keyboardShouldPersistTaps={'always'}
+            bounces={false}
+            overScrollMode="never"
+            style={[Styles.backgroundColorWhite]}
+            showsVerticalScrollIndicator={false}
+          >
+            <Text
+              style={[
+                Styles.fontSize16,
+                Styles.lineHeight20,
+                Styles.poppinsSemiBold,
+                Styles.colorBlack,
+                Styles.marginBottom16,
+              ]}
+            >
+              Recommended Baskets
+            </Text>
+            <View style={[]}>
+              {recommendedBaskets?.map((item: any, index: number) => {
+                // const { color, border } = BASKET_COLOURS[index % BASKET_COLOURS.length];
+                return (
+                  <>
+                    <BasketCard item={item} index={index} />
+                  </>
+                );
+              })}
+            </View>
+            {recommendedBaskets?.length >= 1 && (
+              <TouchableOpacity
+                style={[Styles.center, Styles.marginBottom16]}
+                activeOpacity={0.7}
+                onPress={_handleShowMore}
+              >
+                <Text
                   style={[
-                    Styles.paddingVertical12,
-                    item.recommended ? Styles.marginVertical16 : Styles.marginBottom16,
-                    Styles.borderRadius16,
-                    Styles.borderWidth1,
-                    { backgroundColor: color, borderColor: border },
+                    Styles.fontSize14,
+                    Styles.lineHeight16,
+                    Styles.poppinsRegular,
+                    Styles.colorPrimary,
+                    Styles.textAlignCenter,
                   ]}
                 >
-                  {item?.recommended && (
-                    <View
-                      style={[
-                        Styles.alignItemsFlexEnd,
-                        Styles.marginTopMinus23,
-                        Styles.marginRightMinus5,
-                      ]}
-                    >
-                      <View
-                        style={[
-                          Styles.row,
-                          Styles.backgroundJasmineShade,
-                          Styles.paddingVertical4,
-                          Styles.borderBottomLeftRadius8,
-                          Styles.borderTopLeftRadius4,
-                        ]}
-                      >
-                        <Image
-                          source={Images.fire}
-                          style={[
-                            Styles.Height20,
-                            Styles.Width20,
-                            Styles.marginLeft8,
-                            Styles.marginRight2,
-                          ]}
-                        />
-                        <Text
-                          style={[
-                            Styles.fontSize10,
-                            Styles.lineHeight20,
-                            Styles.poppinsMedium,
-                            Styles.colorAlloyOrange,
-                            Styles.marginRight8,
-                          ]}
-                        >
-                          Recommended
-                        </Text>
-                      </View>
-                    </View>
-                  )}
-                  <View style={[Styles.paddingHorizontal12]}>
-                    <View style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter]}>
-                      <Image
-                        source={{ uri: item?.basket_image }}
-                        style={[Styles.Height40, Styles.Width40]}
-                      />
-                      <TouchableOpacity
-                        activeOpacity={0.7}
-                        onPress={() => _handleSelectCard(item?.basket_id)}
-                      >
-                        <Icon
-                          name={
-                            selectedBasketId === item?.basket_id
-                              ? 'selected-circle'
-                              : 'unselected-radio'
-                          }
-                          size={scaleWidth(16)}
-                          color={
-                            selectedBasketId === item?.basket_id
-                              ? COLORS.PRIMARY_COLOR
-                              : COLORS.LIGHT_GREYISH
-                          }
-                        />
-                      </TouchableOpacity>
-                    </View>
-                    <Text
-                      style={[
-                        Styles.fontSize14,
-                        Styles.lineHeight18,
-                        Styles.poppinsSemiBold,
-                        Styles.colorBlack,
-                      ]}
-                    >
-                      {item?.basket_name}
-                    </Text>
-                    <TouchableOpacity
-                      activeOpacity={0.7}
-                      style={[Styles.row, Styles.alignItemsCenter, Styles.marginTop4]}
-                      onPress={() => _handleBasketInfo()}
-                    >
-                      <Image
-                        source={Images.note_icon}
-                        size={scaleWidth(16)}
-                        color={COLORS.PRIMARY}
-                        style={[Styles.marginRight4, Styles.Height12, Styles.Width12]}
-                      />
-                      <Text
-                        style={[
-                          Styles.fontSize10,
-                          Styles.lineHeight12,
-                          Styles.poppinsRegular,
-                          Styles.colorPrimary,
-                        ]}
-                      >
-                        Why choose this basket?
-                      </Text>
-                    </TouchableOpacity>
-
-                    <View style={[Styles.paddingTop20, Styles.row, Styles.flexThree]}>
-                      <View style={[Styles.flexTwo, Styles.row]}>
-                        <View style={[Styles.flexOne]}>
-                          <InlineComponent
-                            title={`${item.basket_returns_year} returns`}
-                            value={item.basket_returns}
-                            type={1}
-                          />
-                        </View>
-                        <View style={[Styles.flexOne]}>
-                          <InlineComponent
-                            title="Min. investment"
-                            icon={true}
-                            value={_formatToRupees(item.Minimum_Investment)}
-                            type={2}
-                          />
-                        </View>
-                      </View>
-
-                      <TouchableOpacity
-                        activeOpacity={0.7}
-                        style={[
-                          Styles.justifyFlexEnd,
-                          Styles.row,
-                          Styles.flexOne,
-                          Styles.alignItemsCenter,
-                        ]}
-                        onPress={() => _handleHighGrowthDetail()}
-                      >
-                        <Text
-                          style={[
-                            Styles.fontSize12,
-                            Styles.lineHeight24,
-                            Styles.poppinsMedium,
-                            Styles.colorPrimary,
-                          ]}
-                        >
-                          View details
-                        </Text>
-                        <Icon
-                          name={'right-arrow'}
-                          size={scaleHeight(12)}
-                          color={COLORS.PRIMARY}
-                          style={[Styles.paddingLeft4]}
-                        />
-                      </TouchableOpacity>
-                    </View>
-                  </View>
-                </View>
-              </>
-            );
-          })}
+                  {showBaskets == true ? 'Show less' : 'Show more'}
+                </Text>
+              </TouchableOpacity>
+            )}
+            {(showBaskets || recommendedBaskets?.length < 1) && (
+              <View style={[]}>
+                {baskets?.map((item: any, index: number) => {
+                  // const { color, border } = BASKET_COLOURS[index % BASKET_COLOURS.length];
+                  return (
+                    <>
+                      <BasketCard item={item} index={index} />
+                    </>
+                  );
+                })}
+              </View>
+            )}
+          </ScrollView>
         </View>
-      </ScrollView>
+      )}
 
       <View style={[Styles.backgroundColorWhite, Styles.margin16]}>
         <PrimaryButton
@@ -559,11 +735,29 @@ const GoalInvestmentDetail: React.FC<GoalInvestmentProps> = (props: GoalInvestme
       </View>
 
       {/* set edit sip modal */}
-      {editSipModalStatus && <EditSipModal show={editSipModalStatus} onClose={_handleCloseModal} />}
+      {editSipModalStatus && (
+        <EditSipModal
+          goalName={goalData?.goal_name}
+          targetAmount={targetGoalAmount}
+          targetYear={tenure}
+          lumpsum={goalData?.one_time_investment}
+          sip={sip}
+          image={goalData?.goal_image}
+          show={editSipModalStatus}
+          returnRate={returnRate}
+          onClose={_handleCloseModal}
+          onUpdateGoal={_handleGoalUpdate}
+        />
+      )}
 
       {/* set basket info modal */}
       {basketInfoModalStatus && (
-        <BasketInfoModal show={basketInfoModalStatus} onClose={_handleCloseBasketInfoModal} />
+        <BasketInfoModal
+          show={basketInfoModalStatus}
+          onClose={_handleCloseBasketInfoModal}
+          description={description}
+          features={features}
+        />
       )}
     </SafeAreaView>
   );

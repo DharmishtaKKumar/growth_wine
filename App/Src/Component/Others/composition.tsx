@@ -72,7 +72,7 @@ const Composition: React.FC<CompositionProps> = (props: CompositionProps) => {
                 Styles.colorBlack,
               ]}
             >
-              ({content.value}%)
+              ({content?.value}%)
             </Text>
           </View>
           <Icon
@@ -118,7 +118,7 @@ const Composition: React.FC<CompositionProps> = (props: CompositionProps) => {
               >
                 <View style={[Styles.rowCenter]}>
                   <Image
-                    source={item.image}
+                    source={{ uri: item?.image ? item?.image : item?.fund_image }}
                     style={[
                       Styles.Height32,
                       Styles.Width32,
@@ -135,7 +135,7 @@ const Composition: React.FC<CompositionProps> = (props: CompositionProps) => {
                       Styles.Width188,
                     ]}
                   >
-                    {item.name}
+                    {item?.name}
                   </Text>
                 </View>
                 <Text
@@ -146,7 +146,7 @@ const Composition: React.FC<CompositionProps> = (props: CompositionProps) => {
                     Styles.colorBlack,
                   ]}
                 >
-                  {item.amount}
+                  {item?.amount ? item?.amount : `${item?.fund_allocation}%`}
                 </Text>
               </View>
             );
@@ -171,20 +171,22 @@ const Composition: React.FC<CompositionProps> = (props: CompositionProps) => {
         {props.data?.map((item: any, index: number) => {
           return (
             <View
-              style={[Styles.Height32, { width: `${item.value}%`, backgroundColor: item.color }]}
+              style={[Styles.Height32, { width: `${item?.value}%`, backgroundColor: item?.color }]}
               key={index}
             />
           );
         })}
       </View>
-      <Accordion
-        activeSections={props.activeSections}
-        sections={props.data}
-        initialNumToRender={10}
-        touchableProps={{ activeOpacity: 0.8 }}
-        renderHeader={_renderHeader}
-        renderContent={_renderContent}
-      />
+      {props?.data && (
+        <Accordion
+          activeSections={props.activeSections}
+          sections={props.data}
+          initialNumToRender={10}
+          touchableProps={{ activeOpacity: 0.8 }}
+          renderHeader={_renderHeader}
+          renderContent={_renderContent}
+        />
+      )}
     </View>
   );
 };

@@ -1,7 +1,7 @@
-/* File : manage-sip-card.tsx
- * Description :Manage sip card card component
+/* File : order-info.tsx
+ * Description :order info card card component for order details
  * Author URI : https://evoqins.com
- * Integrations : @react-native-clipboard/clipboard
+ * Integrations : NA
  * Version : v1.1
  */
 import React, { useEffect, useState } from 'react';
@@ -11,7 +11,6 @@ import LinearGradient from 'react-native-linear-gradient';
 //manual imports
 import { COLORS, Styles } from '../../../Theme';
 import { _formatToRupees, _getSuffixesDate } from '../../../Helper/converter';
-import Images from '../../../Assets/Images';
 import { scaleWidth } from '../../../Helper/responsive';
 import Icon from '../../../Assets/icon';
 
@@ -19,6 +18,7 @@ type OrderInfoProps = {
   data: any;
   sip: boolean;
   onPress: () => void;
+  holdings: any;
 };
 
 // Define drawer item props object type
@@ -34,56 +34,13 @@ type SipDetailProps = {
   flex_end: boolean;
 };
 
-const HOLDINGS_DATA = [
-  {
-    id: 1,
-    label: 'Equity',
-    value: 63.5,
-    color: '#7940E7',
-    funds: [
-      {
-        id: 1,
-        image: Images.fund_2,
-        name: 'Parag Parikh Flexi Cap Fund Direct Growth',
-        amount: '22500',
-      },
-      {
-        id: 2,
-        image: Images.fund_1,
-        name: 'Zerodha Nifty 1D Rate Liquid ETF',
-        amount: '43300',
-      },
-    ],
-  },
-  {
-    id: 2,
-    label: 'Debt',
-    value: 24.5,
-    color: '#4A3AFF',
-    funds: [
-      {
-        id: 1,
-        image: Images.fund_1,
-        name: 'Zerodha Nifty 1D Rate Liquid ETF',
-        amount: '21200',
-      },
-      {
-        id: 2,
-        image: Images.fund_2,
-        name: 'UTI Nifty200 Momentum 30 Index Fund Direct Growth',
-        amount: '1500',
-      },
-    ],
-  },
-];
-
 const OrderInfoCard: React.FC<OrderInfoProps> = (props: OrderInfoProps) => {
   // useState variable
-  const [data, setData] = useState<any>(props.data);
+  const [data, setData] = useState<any>(props?.data);
 
   useEffect(() => {
-    setData(props.data);
-  }, [props.data]);
+    setData(props?.data);
+  }, [props?.data]);
 
   //Function to handle the order detail
   const _handleOrderDetail = () => {
@@ -124,7 +81,7 @@ const OrderInfoCard: React.FC<OrderInfoProps> = (props: OrderInfoProps) => {
                 Styles.colorBlack,
               ]}
             >
-              {props.data}
+              {props?.data ? props?.data : '-'}
             </Text>
             <Text
               style={[
@@ -134,9 +91,9 @@ const OrderInfoCard: React.FC<OrderInfoProps> = (props: OrderInfoProps) => {
                 Styles.colorBlack,
               ]}
             >
-              {_getSuffixesDate(props.data)}{' '}
+              {_getSuffixesDate(props?.data)}{' '}
             </Text>
-            <Text
+            {/* <Text
               style={[
                 Styles.fontSize12,
                 Styles.lineHeight16,
@@ -145,7 +102,7 @@ const OrderInfoCard: React.FC<OrderInfoProps> = (props: OrderInfoProps) => {
               ]}
             >
               of every month
-            </Text>
+            </Text> */}
           </View>
         ) : (
           <View style={[Styles.row, props.flex_end == true && Styles.justifyFlexEnd]}>
@@ -164,16 +121,16 @@ const OrderInfoCard: React.FC<OrderInfoProps> = (props: OrderInfoProps) => {
                 Styles.fontSize12,
                 Styles.lineHeight16,
                 Styles.poppinsSemiBold,
-                props.data == 'Success'
+                props?.data == 'Successful'
                   ? Styles.colorSuccessGreen
-                  : props.data == 'Failed'
+                  : props?.data == 'Failed'
                   ? Styles.colorErrorRed
-                  : props.data == 'Pending'
+                  : props?.data == 'Pending'
                   ? Styles.colorProgress
                   : Styles.colorBlack,
               ]}
             >
-              {props.data}
+              {props?.data ? props?.data : '-'}
             </Text>
           </View>
         )}
@@ -195,17 +152,17 @@ const OrderInfoCard: React.FC<OrderInfoProps> = (props: OrderInfoProps) => {
         end={{ x: 0, y: 0.85 }}
         locations={[0, 1]}
         colors={['#0F0F0F', '#29164F']}
-        style={[Styles.padding16, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16]}
+        style={[Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16]}
       >
         <TouchableOpacity
-          style={[Styles.rowSpaceCenter]}
+          style={[Styles.rowSpaceCenter, Styles.padding16]}
           activeOpacity={0.9}
           hitSlop={{ right: 10, left: 10, top: 10, bottom: 10 }}
           onPress={_handleOrderDetail}
         >
           <View style={[Styles.rowCenter]}>
             <Image
-              source={Images.fund_1}
+              source={{ uri: data?.icon }}
               style={[
                 Styles.Height32,
                 Styles.Width32,
@@ -225,7 +182,7 @@ const OrderInfoCard: React.FC<OrderInfoProps> = (props: OrderInfoProps) => {
                 ]}
                 numberOfLines={2}
               >
-                {data.name}
+                {data?.name}
               </Text>
               <View
                 style={[
@@ -243,7 +200,7 @@ const OrderInfoCard: React.FC<OrderInfoProps> = (props: OrderInfoProps) => {
                     Styles.colorWhite,
                   ]}
                 >
-                  {data?.investment_name}
+                  {data?.type}
                 </Text>
               </View>
             </View>
@@ -265,24 +222,23 @@ const OrderInfoCard: React.FC<OrderInfoProps> = (props: OrderInfoProps) => {
           <>
             <View style={[Styles.row, Styles.spaceBetween]}>
               <View>
-                <OrderDetails title={'SIP date'} data={data.sip_date} is_date={true} />
+                <OrderDetails title={'SIP date'} data={data?.sip_date} is_date={true} />
               </View>
               <View>
-                <OrderDetails
-                  title={'SIP amount'}
-                  data={_formatToRupees(data.sip_amount)}
-                  is_amount={true}
-                  flex_end={true}
-                />
+                <OrderDetails title={'SIP amount'} data={data?.sip_amount} flex_end={true} />
               </View>
             </View>
 
             <View style={[Styles.row, Styles.spaceBetween]}>
               <View>
-                <OrderDetails title={'SIP status'} data={data.sip_status} />
+                <OrderDetails title={'SIP status'} data={data?.sip_status} />
               </View>
               <View>
-                <OrderDetails title={'Payment status'} data={data.payment_status} flex_end={true} />
+                <OrderDetails
+                  title={'Payment status'}
+                  data={data?.payment_status}
+                  flex_end={true}
+                />
               </View>
             </View>
           </>
@@ -290,26 +246,28 @@ const OrderInfoCard: React.FC<OrderInfoProps> = (props: OrderInfoProps) => {
           <>
             <View style={[Styles.row, Styles.spaceBetween]}>
               <View>
-                <OrderDetails title={'Date'} data={data.order_date} is_date={true} />
+                <OrderDetails title={'Date'} data={data?.order_date} is_date={false} />
               </View>
               <View>
                 <OrderDetails
                   title={'Amount'}
-                  data={_formatToRupees(data.order_amount)}
-                  is_amount={true}
+                  data={_formatToRupees(data?.amount)}
+                  is_amount={data?.amount && true}
                   flex_end={true}
                 />
               </View>
             </View>
 
-            <View style={[Styles.row, Styles.spaceBetween]}>
-              <View>
-                <OrderDetails title={'Payment status'} data={data.payment_status} />
+            {data?.type != 'Withdraw' && (
+              <View style={[Styles.row, Styles.spaceBetween]}>
+                <View>
+                  <OrderDetails title={'Payment status'} data={data?.payment_status} />
+                </View>
+                <View>
+                  <OrderDetails title={'Order status'} data={data?.order_status} flex_end={true} />
+                </View>
               </View>
-              <View>
-                <OrderDetails title={'Order status'} data={data.order_status} flex_end={true} />
-              </View>
-            </View>
+            )}
           </>
         )}
 
@@ -339,7 +297,7 @@ const OrderInfoCard: React.FC<OrderInfoProps> = (props: OrderInfoProps) => {
         <View style={[Styles.paddingTop16]}>
           {props.sip == true && (
             <View>
-              {HOLDINGS_DATA.map((section) => (
+              {props?.holdings?.map((section) => (
                 <View key={section.id}>
                   {/* Header Row */}
                   <View style={[Styles.rowCenter, Styles.paddingBottom12]}>
@@ -387,23 +345,30 @@ const OrderInfoCard: React.FC<OrderInfoProps> = (props: OrderInfoProps) => {
                           Styles.borderRadius8,
                         ]}
                       >
-                        <View style={[Styles.rowCenter]}>
-                          <Image
-                            source={fund.image}
+                        <View style={[Styles.rowCenter, Styles.flexOne, Styles.flexShrink]}>
+                          <View
                             style={[
                               Styles.Height32,
                               Styles.Width32,
-                              Styles.borderRadius48,
+                              Styles.backgroundColorWhite,
                               Styles.marginRight8,
+                              Styles.borderRadius48,
                             ]}
-                          />
+                          >
+                            <Image
+                              source={{ uri: fund.image }}
+                              style={[Styles.Height32, Styles.Width32, Styles.borderRadius48]}
+                            />
+                          </View>
+
                           <Text
                             style={[
                               Styles.poppinsRegular,
                               Styles.fontSize12,
                               Styles.lineHeight16,
                               Styles.colorBlack,
-                              Styles.Width188,
+                              Styles.flexOne,
+                              Styles.flexShrink,
                             ]}
                           >
                             {fund.name}
@@ -415,19 +380,13 @@ const OrderInfoCard: React.FC<OrderInfoProps> = (props: OrderInfoProps) => {
                             Styles.fontSize12,
                             Styles.lineHeight16,
                             Styles.colorBlack,
+                            Styles.flexShrink0,
+                            Styles.marginLeft8,
+                            Styles.interMedium,
                           ]}
+                          numberOfLines={1}
                         >
-                          {' '}
-                          <Text
-                            style={[
-                              Styles.fontSize12,
-                              Styles.lineHeight16,
-                              Styles.colorBlack,
-                              Styles.interMedium,
-                            ]}
-                          >
-                            ₹{_formatToRupees(fund.amount)}
-                          </Text>
+                          {fund.amount}
                         </Text>
                       </View>
                     </View>

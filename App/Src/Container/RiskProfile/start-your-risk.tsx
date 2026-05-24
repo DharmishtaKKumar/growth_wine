@@ -1,13 +1,16 @@
 import React, { useEffect, useState } from 'react';
-import { View, Text, StatusBar, SafeAreaView, Image, ImageBackground } from 'react-native';
+import { View, Text, Image, ImageBackground, Platform } from 'react-native';
 import { RouteProp, useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { BackHandler } from 'react-native';
 
 //manual imports
-import { COLORS, CONSTANTS, Styles } from '../../../Theme';
+import { Styles } from '../../../Theme';
 import LinearGradient from 'react-native-linear-gradient';
 import Images from '../../../Assets/Images';
 import { RiskProfileCard } from '../../Component/Cards';
+import { Statusbar } from '../../Component/Statusbar';
 
 // Define the parameter types for each screen in the stack
 type RootStackParamList = {
@@ -26,12 +29,23 @@ type StartRiskProps = {
 };
 
 const StartYourRisk: React.FC<StartRiskProps> = (props: StartRiskProps) => {
+  const insets = useSafeAreaInsets();
+
   // navigation declaration
   const navigation = useNavigation<NavigationType>();
 
   // useState variables
   const [accessToken, setAccessToken] = useState<string>('');
   const [type, setType] = useState<number>(1);
+
+  useEffect(() => {
+    if (type !== 1) return;
+    const backAction = () => {
+      return true;
+    };
+    const backHandler = BackHandler.addEventListener('hardwareBackPress', backAction);
+    return () => backHandler.remove();
+  }, [type]);
 
   useEffect(() => {
     if (props.route.params?.access_token) {
@@ -51,7 +65,8 @@ const StartYourRisk: React.FC<StartRiskProps> = (props: StartRiskProps) => {
   };
 
   return (
-    <SafeAreaView style={[Styles.flexOne]} forceInset={CONSTANTS.forceInset}>
+    <View style={[Styles.flexOne]}>
+      <Statusbar type={3} />
       <LinearGradient
         colors={['#0F0F0F', '#251641', '#572FA4']}
         start={{ x: 0.5, y: 0 }}
@@ -59,10 +74,7 @@ const StartYourRisk: React.FC<StartRiskProps> = (props: StartRiskProps) => {
         style={[Styles.flexOne]}
       >
         <ImageBackground source={Images.screen_background} style={[Styles.flexOne]}>
-          {/* status bar */}
-          <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.PRIMARY_COLOR} />
-
-          <View style={[Styles.margin16]}>
+          <View style={[Styles.margin16, { marginTop: insets.top + 16 }]}>
             <Text
               style={[
                 Styles.colorWhite,
@@ -82,10 +94,17 @@ const StartYourRisk: React.FC<StartRiskProps> = (props: StartRiskProps) => {
           </View>
         </ImageBackground>
       </LinearGradient>
-      <View style={[Styles.justifyFlexEnd, Styles.positionAbsoluteBottom, Styles.FullWidth]}>
+      <View
+        style={[
+          Styles.justifyFlexEnd,
+          Styles.positionAbsoluteBottom,
+          Styles.FullWidth,
+          { paddingBottom: Platform.OS === 'ios' ? 0 : insets.bottom },
+        ]}
+      >
         <RiskProfileCard onSubmit={_handleContinue} />
       </View>
-    </SafeAreaView>
+    </View>
   );
 };
 

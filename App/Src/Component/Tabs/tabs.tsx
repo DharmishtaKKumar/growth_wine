@@ -49,7 +49,7 @@ const Tabs: React.FC<CustomTabProp> = (props: CustomTabProp) => {
   const getTabStyles = (itemId: number, index: number) => {
     const isSelected = selectedId === itemId;
     const isFirstItem = index === 0;
-    const isLastItem = index === data.length - 1;
+    const isLastItem = index === data?.length - 1;
 
     let mainContainer: ViewStyle[] = [];
 
@@ -198,18 +198,19 @@ const Tabs: React.FC<CustomTabProp> = (props: CustomTabProp) => {
         }}
         contentContainerStyle={[]}
         renderItem={({ item, index }) => {
-          const isSelected = selectedId === item.id;
-          const { container, text } = getTabStyles(item.id, index);
+          const id = item.id ? item.id : item.value;
+          const isSelected = selectedId === id;
+          const { container, text } = getTabStyles(id, index);
           return (
             <TouchableOpacity
-              key={item.id}
+              key={id}
               activeOpacity={0.8}
-              onPress={() => handleTabPress(item.id, index)}
+              onPress={() => handleTabPress(id, index)}
               disabled={props.isDisable}
               style={container}
             >
               <View>
-                <Text style={text}>{item.name}</Text>
+                <Text style={text}>{item.name ? item.name : item.label}</Text>
                 {(props.type == 2 || props.type == 3 || props.type == 4 || props.type == 6) &&
                   isSelected && (
                     <View

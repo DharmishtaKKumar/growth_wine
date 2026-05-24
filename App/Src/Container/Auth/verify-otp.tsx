@@ -25,7 +25,7 @@ import { AuthBanner } from '../../Component/AuthBanner';
 import OtpInput from '../../Component/FormElements/otp-input';
 import { Styles } from '../../../Theme';
 import { PrimaryButton } from '../../Component/Button';
-import { Statusbar } from '../../Component/StatusBar';
+import { Statusbar } from '../../Component/Statusbar';
 import { Service } from '../../../Service';
 
 type RootStackParamList = {
@@ -56,7 +56,7 @@ const VerifyOtp: React.FC<VerifyOtpRouteProps> = (props: VerifyOtpRouteProps) =>
   const [otpError, setOtpError] = useState<string>('');
   const [invalidPin, setInvalidPin] = useState<boolean>(false);
   const [focusId, setFocusId] = useState<string>('');
-  const [second, setSecond] = useState<number>(30);
+  const [second, setSecond] = useState<number>(60);
   const [apiLoading, setApiLoading] = useState<boolean>(false);
 
   useEffect(() => {
@@ -141,7 +141,7 @@ const VerifyOtp: React.FC<VerifyOtpRouteProps> = (props: VerifyOtpRouteProps) =>
       const response = await Service(get, api, params, token);
       console.log(api, '===>', JSON.stringify(response), params);
       if (response?.status_code == 200) {
-        setSecond(30);
+        setSecond(60);
         setOtp('');
         setOtpError('');
       } else {
@@ -167,7 +167,7 @@ const VerifyOtp: React.FC<VerifyOtpRouteProps> = (props: VerifyOtpRouteProps) =>
       const response = await Service(get, api, params, token);
       console.log(api, '===>', JSON.stringify(response), params);
       if (response.status_code == 200) {
-        navigation.replace('reset-pin', { temp_token: response.data.temp_token });
+        navigation.replace('reset-pin', { temp_token: response?.data?.temp_token });
       } else {
         Toast.show({ type: 'failure', text1: response.message });
       }

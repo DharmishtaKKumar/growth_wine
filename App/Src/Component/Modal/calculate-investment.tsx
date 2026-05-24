@@ -2,16 +2,19 @@
  *   File : calculate-investment.jsx
  *   Author URI : https://evoqins.com
  *   Description : calculate investment modal
- *   Integrations : react-native-toast-message
+ *   Integrations : NA
  *   Version : v1.1
  */
 import React from 'react';
 import { Modal, Text, TouchableOpacity, View } from 'react-native';
+import FastImage from 'react-native-fast-image';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
+// manual import
 import { COLORS, Styles } from '../../../Theme';
 import Images from '../../../Assets/Images';
 import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
-import FastImage from 'react-native-fast-image';
 
 // props
 type SetBiometricProp = {
@@ -23,6 +26,7 @@ type SetBiometricProp = {
 };
 
 const CalculateInvestmentModal: React.FC<SetBiometricProp> = (props: SetBiometricProp) => {
+  const insets = useSafeAreaInsets();
   // handle onClose
   const _onClose = () => {
     props.onClose?.();
@@ -45,7 +49,7 @@ const CalculateInvestmentModal: React.FC<SetBiometricProp> = (props: SetBiometri
             Styles.borderTopRightRadius24,
             Styles.borderTopLeftRadius24,
             Styles.backgroundColorWhite,
-            Styles.paddingBottom32,
+            { paddingBottom: 32 + insets.bottom },
           ]}
         >
           <TouchableOpacity

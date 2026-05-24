@@ -2,7 +2,7 @@
  *   File : create-mandate.jsx
  *   Author URI : https://evoqins.com
  *   Description : create pay modal
- *   Integrations : react-native-calendar-picker
+ *   Integrations : NA
  *   Version : v1.1
  */
 import React, { useEffect, useState } from 'react';
@@ -15,6 +15,7 @@ import {
   Platform,
   TouchableOpacity,
 } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { COLORS, Styles } from '../../../Theme';
 import { scaleWidth } from '../../../Helper/responsive';
 import Icon from '../../../Assets/icon';
@@ -31,6 +32,8 @@ type StatusProps = {
 };
 
 const CreateMandateModal: React.FC<StatusProps> = (props: StatusProps) => {
+  const insets = useSafeAreaInsets();
+
   // useState variables
   const [title, setTitle] = useState<string>(props.title);
   const [amount, setAmount] = useState<number>(85000);
@@ -98,6 +101,7 @@ const CreateMandateModal: React.FC<StatusProps> = (props: StatusProps) => {
               Styles.borderTopLeftRadius24,
               Styles.borderTopRightRadius24,
               Styles.backgroundColorWhite,
+              { paddingBottom: 16 + insets.bottom },
             ]}
           >
             <View style={[Styles.rowSpaceCenter, Styles.marginBottom20]}>

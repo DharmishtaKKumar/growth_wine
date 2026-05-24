@@ -1,5 +1,14 @@
+/* File : home-dashboard.tsx
+ * Description : home dashboard card component
+ * Author URI : https://evoqins.com
+ * Integrations : NA
+ * Version : v1.1
+ */
+
 import { View, Text, TouchableOpacity } from 'react-native';
 import React from 'react';
+
+// manual import
 import { COLORS, Styles } from '../../../Theme';
 import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
@@ -7,11 +16,11 @@ import { _formatAmount, _formatToRupees } from '../../../Helper';
 
 type HomeDashboardProp = {
   type: number;
-  currentValue: number;
-  oneDayReturn: number;
+  currentValue: string | number;
+  oneDayReturn: string | number;
   oneDayReturnPercentage: string;
-  investedAmount: number;
-  returnAmount: number;
+  investedAmount: string | number;
+  returnAmount: string | number;
   returnPercentage: string;
   xirrStatus: boolean;
   onClick?: () => void;
@@ -167,7 +176,7 @@ const HomeDashboardCard: React.FC<HomeDashboardProp> = (props: HomeDashboardProp
             {_formatAmount(props.returnAmount ?? 0)}
           </Text>
         </View>
-        <View style={[Styles.alignItemsCenter]}>
+        <View style={[Styles.alignItemsFlexEnd, Styles.Width65]}>
           <TouchableOpacity activeOpacity={0.8} style={[Styles.row]} onPress={_handleXirr}>
             <Text
               style={[
@@ -180,12 +189,7 @@ const HomeDashboardCard: React.FC<HomeDashboardProp> = (props: HomeDashboardProp
             >
               {props.xirrStatus == true ? 'XIRR ' : 'Absolute '}(%)
             </Text>
-            <Icon
-              name={'up-down-arrow'}
-              size={scaleWidth(12)}
-              color={COLORS.PRIMARY}
-              style={[Styles.marginRight4]}
-            />
+            <Icon name={'up-down-arrow'} size={scaleWidth(12)} color={COLORS.PRIMARY} />
           </TouchableOpacity>
           <View style={[Styles.rowCenter]}>
             <Icon

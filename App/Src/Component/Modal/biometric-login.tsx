@@ -1,10 +1,21 @@
+/*
+ *   File : slider.tsx
+ *   Author URI : https://evoqins.com
+ *   Description : slider component
+ *   Integrations : react-native-biometrics
+ *   Version : v1.1
+ */
+
 import { View, Text, Modal, TouchableOpacity, Image, ActivityIndicator } from 'react-native';
 import React, { useEffect } from 'react';
+import ReactNativeBiometrics, { BiometryTypes } from 'react-native-biometrics';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
+// manual import
 import { COLORS, Styles } from '../../../Theme';
 import { scaleWidth } from '../../../Helper/responsive';
 import Icon from '../../../Assets/icon';
 import Images from '../../../Assets/Images';
-import ReactNativeBiometrics, { BiometryTypes } from 'react-native-biometrics';
 // props
 type LoginBiometricProp = {
   show: boolean;
@@ -13,6 +24,8 @@ type LoginBiometricProp = {
   biometricLogin?: () => void;
 };
 const BiometricLoginModal: React.FC<LoginBiometricProp> = (props: LoginBiometricProp) => {
+  const insets = useSafeAreaInsets();
+
   const rnBiometrics = new ReactNativeBiometrics();
 
   useEffect(() => {
@@ -32,11 +45,11 @@ const BiometricLoginModal: React.FC<LoginBiometricProp> = (props: LoginBiometric
       });
 
       if (success) {
-        console.log('Biometric verification successful');
+        // console.log('Biometric verification successful');
         props.biometricLogin?.();
         // props.onClose?.();
       } else {
-        console.log('Biometric verification cancelled or failed');
+        // console.log('Biometric verification cancelled or failed');
         props.onClose?.();
       }
     } catch (error) {
@@ -79,6 +92,7 @@ const BiometricLoginModal: React.FC<LoginBiometricProp> = (props: LoginBiometric
             Styles.borderTopLeftRadius24,
             Styles.borderTopRightRadius24,
             Styles.backgroundColorWhite,
+            { paddingBottom: 16 + insets.bottom },
           ]}
         >
           {props.loading == true ? (

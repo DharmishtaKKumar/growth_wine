@@ -61,7 +61,7 @@ const Images = {
   facebook: require('./facebook.png'),
   black_growth_logo: require('./black_growth_logo.png'),
   verification: require('./verification.png'),
-  pan: require('./PAN.png'),
+  pan: require('./pan.png'),
   assurance: require('./assurance.png'),
   flash: require('./flash.png'),
   amazonpay: require('./amazonpay.png'),
@@ -94,6 +94,9 @@ const Images = {
   faq_5: require('./faq_5.png'),
   faq_6: require('./faq_6.png'),
   kyc_required: require('./kyc-status.png'),
+  pdf: require('./pdf.png'),
+  lens: require('./lens.png'),
+  unread_notification: require('./unread-bell.png'),
   // Add more image imports here
 };
 

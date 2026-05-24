@@ -5,20 +5,24 @@
  * Version : v1.1
  */
 import React, { useEffect, useRef, useState } from 'react';
-import { View, Text, ScrollView, TouchableOpacity, TextInput } from 'react-native';
+import { View, Text, ScrollView, TouchableOpacity, TextInput, Platform } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StackNavigationProp } from '@react-navigation/stack';
-import { useNavigation } from '@react-navigation/native';
+import { StackActions, useIsFocused, useNavigation } from '@react-navigation/native';
 
 // manual import
 import { COLORS, Styles } from '../../../Theme';
 import { PrimaryButton } from '../../Component/Button';
-import { Statusbar } from '../../Component/StatusBar';
+import { Statusbar } from '../../Component/Statusbar';
 import { CustomNavBar } from '../../Component/Header';
 import { scaleWidth } from '../../../Helper/responsive';
 import Icon from '../../../Assets/icon';
 import { CustomDropDown, CustomTextInput } from '../../Component/FormElements';
 import { DropDownModal, SuccessModal } from '../../Component/Modal';
+import { useSelector } from 'react-redux';
+import { Service } from '../../../Service';
+import Toast from 'react-native-toast-message';
+import { KeyboardAvoidingView } from 'react-native';
 
 // Define the parameter types for each screen in the stack
 type RootStackParamList = {
@@ -27,250 +31,14 @@ type RootStackParamList = {
 
 type NavigationType = StackNavigationProp<RootStackParamList>;
 
-const COUNTRIES = [
-  {
-    id: 1,
-    name: 'United States',
-  },
-  {
-    id: 2,
-    name: 'United Kingdom',
-  },
-  {
-    id: 3,
-    name: 'India',
-  },
-  {
-    id: 4,
-    name: 'Germany',
-  },
-  {
-    id: 5,
-    name: 'France',
-  },
-  {
-    id: 6,
-    name: 'Canada',
-  },
-  {
-    id: 7,
-    name: 'Australia',
-  },
-  {
-    id: 8,
-    name: 'China',
-  },
-  {
-    id: 9,
-    name: 'Japan',
-  },
-  {
-    id: 10,
-    name: 'Brazil',
-  },
-];
-
-const STATES = [
-  {
-    id: 1,
-    name: 'Andhra Pradesh',
-  },
-  {
-    id: 2,
-    name: 'Arunachal Pradesh',
-  },
-  {
-    id: 3,
-    name: 'Assam',
-  },
-  {
-    id: 4,
-    name: 'Bihar',
-  },
-  {
-    id: 5,
-    name: 'Chhattisgarh',
-  },
-  {
-    id: 6,
-    name: 'Goa',
-  },
-  {
-    id: 7,
-    name: 'Gujarat',
-  },
-  {
-    id: 8,
-    name: 'Haryana',
-  },
-  {
-    id: 9,
-    name: 'Himachal Pradesh',
-  },
-  {
-    id: 10,
-    name: 'Jharkhand',
-  },
-  {
-    id: 11,
-    name: 'Karnataka',
-  },
-  {
-    id: 12,
-    name: 'Kerala',
-  },
-  {
-    id: 13,
-    name: 'Madhya Pradesh',
-  },
-  {
-    id: 14,
-    name: 'Maharashtra',
-  },
-  {
-    id: 15,
-    name: 'Manipur',
-  },
-  {
-    id: 16,
-    name: 'Meghalaya',
-  },
-  {
-    id: 17,
-    name: 'Mizoram',
-  },
-  {
-    id: 18,
-    name: 'Nagaland',
-  },
-  {
-    id: 19,
-    name: 'Odisha',
-  },
-  {
-    id: 20,
-    name: 'Punjab',
-  },
-  {
-    id: 21,
-    name: 'Rajasthan',
-  },
-  {
-    id: 22,
-    name: 'Sikkim',
-  },
-  {
-    id: 23,
-    name: 'Tamil Nadu',
-  },
-  {
-    id: 24,
-    name: 'Telangana',
-  },
-  {
-    id: 25,
-    name: 'Tripura',
-  },
-  {
-    id: 26,
-    name: 'Uttar Pradesh',
-  },
-  {
-    id: 27,
-    name: 'Uttarakhand',
-  },
-  {
-    id: 28,
-    name: 'West Bengal',
-  },
-];
-
-const CITIES = [
-  {
-    id: 1,
-    name: 'Bengaluru',
-  },
-  {
-    id: 2,
-    name: 'Mysuru',
-  },
-  {
-    id: 3,
-    name: 'Mangaluru',
-  },
-  {
-    id: 4,
-    name: 'Hubballi',
-  },
-  {
-    id: 5,
-    name: 'Dharwad',
-  },
-  {
-    id: 6,
-    name: 'Belagavi',
-  },
-  {
-    id: 7,
-    name: 'Ballari',
-  },
-  {
-    id: 8,
-    name: 'Tumakuru',
-  },
-  {
-    id: 9,
-    name: 'Shivamogga',
-  },
-  {
-    id: 10,
-    name: 'Davangere',
-  },
-  {
-    id: 11,
-    name: 'Hassan',
-  },
-  {
-    id: 12,
-    name: 'Bagalkot',
-  },
-  {
-    id: 13,
-    name: 'Bidar',
-  },
-  {
-    id: 14,
-    name: 'Chikkamagaluru',
-  },
-  {
-    id: 15,
-    name: 'Raichur',
-  },
-  {
-    id: 16,
-    name: 'Gadag',
-  },
-  {
-    id: 17,
-    name: 'Kolar',
-  },
-  {
-    id: 18,
-    name: 'Vijayapura',
-  },
-  {
-    id: 19,
-    name: 'Karwar',
-  },
-  {
-    id: 20,
-    name: 'Chitradurga',
-  },
-];
-
 const AddAddress: React.FC = () => {
   // useNavigation variable
   const navigation = useNavigation<NavigationType>();
+
+  const GENERAL_DATA = useSelector((state: any) => state.Reducer.GENERAL_DATA);
+  const SIGNUP_PROGRESS_DATA = useSelector((state: any) =>
+    state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null,
+  );
 
   // useRef variables
   const addressLineOneRef = useRef<TextInput>(null);
@@ -304,7 +72,7 @@ const AddAddress: React.FC = () => {
   const [city, setCity] = useState<string>('');
   const [cityId, setCityId] = useState<number | null>(null);
   const [cityError, setCityError] = useState<string>('');
-  const [pinCode, setPinCode] = useState<number | null>(null);
+  const [pinCode, setPinCode] = useState<string | null>(null);
   const [pinCodeError, setPinCodeError] = useState<string>('');
 
   // correspondence address
@@ -324,13 +92,54 @@ const AddAddress: React.FC = () => {
   const [corressCity, setCorressCity] = useState<string>('');
   const [corressCityId, setCorressCityId] = useState<number | null>(null);
   const [corressCityError, setCorressCityError] = useState<string>('');
-  const [corressPinCode, setCorressPinCode] = useState<number | null>(null);
+  const [corressPinCode, setCorressPinCode] = useState<string | null>(null);
   const [corressPinCodeError, setCorressPinCodeError] = useState<string>('');
 
   const [sameAsPermanentAddress, setSameAsPermanentAddress] = useState<boolean>(false);
+  const [states, setStates] = useState<any>([]);
+  const [cities, setCities] = useState<any>([]);
+  const [correspondingCities, setCorrespondingCities] = useState<any>([]);
   const [focusId, setFocusId] = useState<string>('');
-
   const [successModal, setSuccessModal] = useState<boolean>(false);
+  const [apiLoading, setApiLoading] = useState<boolean>(false);
+
+  const isFocused = useIsFocused();
+
+  useEffect(() => {
+    if (SIGNUP_PROGRESS_DATA?.current_step > 4) {
+      setAddressLineOne(SIGNUP_PROGRESS_DATA?.kyc_data?.address?.permanent_address?.line1);
+      setAddressLineTwo(SIGNUP_PROGRESS_DATA?.kyc_data?.address?.permanent_address?.line2);
+      setCountry(SIGNUP_PROGRESS_DATA?.kyc_data?.address?.permanent_address?.country_name);
+      setCountryId(SIGNUP_PROGRESS_DATA?.kyc_data?.address?.permanent_address?.country_id);
+      setStateId(SIGNUP_PROGRESS_DATA?.kyc_data?.address?.permanent_address?.state_id);
+      setState(SIGNUP_PROGRESS_DATA?.kyc_data?.address?.permanent_address?.state_name);
+      setCityId(SIGNUP_PROGRESS_DATA?.kyc_data?.address?.permanent_address?.city_id);
+      setCity(SIGNUP_PROGRESS_DATA?.kyc_data?.address?.permanent_address?.city_name);
+      setPinCode(SIGNUP_PROGRESS_DATA?.kyc_data?.address?.permanent_address?.pincode);
+      setSameAsPermanentAddress(SIGNUP_PROGRESS_DATA?.kyc_data?.is_same_corresponding_address);
+      setCorressAddressLineOne(
+        SIGNUP_PROGRESS_DATA?.kyc_data?.address?.correspondence_address?.line1,
+      );
+      setCorressAddressLineTwo(
+        SIGNUP_PROGRESS_DATA?.kyc_data?.address?.correspondence_address?.line2,
+      );
+      setCorressCountry(
+        SIGNUP_PROGRESS_DATA?.kyc_data?.address?.correspondence_address?.country_name,
+      );
+      setCorressCountryId(
+        SIGNUP_PROGRESS_DATA?.kyc_data?.address?.correspondence_address?.country_id,
+      );
+      setCorressStateId(SIGNUP_PROGRESS_DATA?.kyc_data?.address?.correspondence_address?.state_id);
+      setCorressState(SIGNUP_PROGRESS_DATA?.kyc_data?.address?.correspondence_address?.state_name);
+      setCorressCityId(SIGNUP_PROGRESS_DATA?.kyc_data?.address?.correspondence_address?.city_id);
+      setCorressCity(SIGNUP_PROGRESS_DATA?.kyc_data?.address?.correspondence_address?.city_name);
+      setCorressPinCode(SIGNUP_PROGRESS_DATA?.kyc_data?.address?.correspondence_address?.pincode);
+    }
+  }, [SIGNUP_PROGRESS_DATA]);
+
+  useEffect(() => {
+    _getStates();
+  }, [isFocused]);
 
   useEffect(() => {
     setAddressLineOneError('');
@@ -439,6 +248,7 @@ const AddAddress: React.FC = () => {
       setState(item.name);
       setStateId(item.id);
       setShowStateModal(false);
+      _getCities(item?.id);
     } else if (id == 3) {
       setCity(item.name);
       setCityId(item.id);
@@ -451,6 +261,7 @@ const AddAddress: React.FC = () => {
       setCorressState(item.name);
       setCorressStateId(item.id);
       setShowCorressStateModal(false);
+      _getCorrespondingCities(item?.id);
     } else {
       setCorressCity(item.name);
       setCorressCityId(item.id);
@@ -462,14 +273,16 @@ const AddAddress: React.FC = () => {
   const _handleContinue = () => {
     const valid = _validation();
     if (valid == true) {
-      setSuccessModal(true);
+      // setSuccessModal(true);
+      setApiLoading(true);
+      _addAddress();
     }
   };
 
   // Function - handle start investing
   const _handleStartInvesting = () => {
     setSuccessModal(false);
-    navigation.replace('tabs', { invested: true });
+    navigation.dispatch(StackActions.popToTop());
   };
 
   // Function - validation
@@ -492,6 +305,9 @@ const AddAddress: React.FC = () => {
     } else if (!pinCode || pinCode.length === 0) {
       setPinCodeError('Please enter pin code.');
       return false;
+    } else if (!/^[0-9]+$/.test(pinCode)) {
+      setPinCodeError('PIN code should contain only numbers.');
+      return false;
     }
 
     if (!sameAsPermanentAddress) {
@@ -510,8 +326,11 @@ const AddAddress: React.FC = () => {
       } else if (!corressCity || corressCity.length === 0) {
         setCorressCityError('Please enter city.');
         return false;
-      } else if (corressPinCode == null) {
+      } else if (!corressPinCode || corressPinCode.length === 0) {
         setCorressPinCodeError('Please enter pin code.');
+        return false;
+      } else if (!/^[0-9]+$/.test(corressPinCode)) {
+        setCorressPinCodeError('PIN code should contain only numbers.');
         return false;
       }
     }
@@ -519,18 +338,138 @@ const AddAddress: React.FC = () => {
     return true;
   };
 
+  // API - Function
+  async function _getStates() {
+    const get = true;
+    const api = 'general/states';
+    const token = null;
+    const params = null;
+    try {
+      const response = await Service(get, api, params, token);
+      console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
+
+      if (response.status_code == 200) {
+        setStates(response?.data);
+      }
+    } catch (err) {
+      console.log('Something went wrong', err);
+    }
+  }
+
+  // API - Function to get cities for permanent address
+  async function _getCities(id: number) {
+    const get = false;
+    const api = 'general/cities';
+    const token = null;
+    const params = { state_id: id };
+
+    try {
+      setCities([]);
+      setCity('');
+      setCityId(null);
+
+      const response = await Service(get, api, params, token);
+      console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
+
+      if (response?.status_code === 200 && Array.isArray(response?.data)) {
+        setCities(response?.data);
+      } else {
+        setCities([]);
+      }
+    } catch (err) {
+      console.log('Something went wrong', err);
+    }
+  }
+
+  // API - Function to get cities for correspondence address
+  async function _getCorrespondingCities(id: number) {
+    const get = false;
+    const api = 'general/cities';
+    const token = null;
+    const params = { state_id: id };
+
+    try {
+      setCorrespondingCities([]);
+      setCorressCity('');
+      setCorressCityId(null);
+
+      const response = await Service(get, api, params, token);
+      console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
+
+      if (response?.status_code === 200 && Array.isArray(response?.data)) {
+        setCorrespondingCities(response?.data);
+      } else {
+        setCorrespondingCities([]);
+      }
+    } catch (err) {
+      console.log('Something went wrong', err);
+    }
+  }
+
+  // API Function - add address
+  async function _addAddress() {
+    const get = false;
+    const api = 'kyc/save-address';
+    const token = null;
+    const params = {
+      permanent: {
+        line1: addressLineOne,
+        line2: addressLineTwo,
+        state_id: stateId,
+        state_name: state,
+        city_id: cityId,
+        city_name: city,
+        country_id: countryId,
+        country_name: country,
+        pincode: pinCode,
+      },
+      correspondence: {
+        line1: corressAddressLineOne,
+        line2: corressAddressLineTwo,
+        state_id: corressStateId,
+        state_name: corressStateId,
+        city_id: corressCityId,
+        city_name: corressCity,
+        country_id: corressCountryId,
+        country_name: corressCountry,
+        pincode: corressPinCode,
+      },
+      is_same_correspondence: sameAsPermanentAddress,
+    };
+    try {
+      const response = await Service(get, api, params, token);
+      console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
+      if (response?.status_code == 200) {
+        setSuccessModal(true);
+      } else {
+        Toast.show({ type: 'failure', text1: response?.message });
+      }
+      setApiLoading(false);
+    } catch (err) {
+      console.log('Something went wrong', err);
+      setApiLoading(false);
+    }
+  }
+
   return (
     <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]} edges={['top']}>
       <Statusbar type={1} />
-      <View style={[Styles.flexOne]}>
+      <KeyboardAvoidingView
+        style={[Styles.flexOne]}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+      >
+        <View style={[Styles.paddingHorizontal16, Styles.paddingTop8]}>
+          <CustomNavBar navigationEnabled={true} type={1} title="Account Setup" />
+        </View>
+
         <ScrollView
           keyboardShouldPersistTaps={'always'}
           bounces={false}
           overScrollMode="never"
           showsVerticalScrollIndicator={false}
-          contentContainerStyle={[Styles.padding16, Styles.paddingBottom32]}
+          contentContainerStyle={[Styles.paddingHorizontal16, Styles.paddingBottom32]}
         >
-          <CustomNavBar navigationEnabled={true} type={1} title="Account Setup" />
+          {/* <CustomNavBar navigationEnabled={true} type={1} title="Account Setup" /> */}
           <View style={[Styles.marginBottom24]}>
             <Text
               style={[
@@ -569,7 +508,7 @@ const AddAddress: React.FC = () => {
               keyboardType="default"
               secureTextEntry={false}
               returnKeyType="next"
-              autoCapitalize="none"
+              autoCapitalize="sentences"
               autoFocus={false}
               onChangeText={(val) => setAddressLineOne(val)}
               onBlur={() => _onBlurAnimation()}
@@ -593,7 +532,7 @@ const AddAddress: React.FC = () => {
               secureTextEntry={false}
               returnKeyType="done"
               keyboardType="default"
-              autoCapitalize="none"
+              autoCapitalize="sentences"
               autoFocus={false}
               onChangeText={(val) => setAddressLineTwo(val)}
               onBlur={() => _onBlurAnimation()}
@@ -686,7 +625,7 @@ const AddAddress: React.FC = () => {
                   keyboardType="default"
                   secureTextEntry={false}
                   returnKeyType="next"
-                  autoCapitalize="none"
+                  autoCapitalize="words"
                   autoFocus={false}
                   onChangeText={(val) => setCity(val)}
                   onBlur={() => _onBlurAnimation()}
@@ -702,7 +641,7 @@ const AddAddress: React.FC = () => {
             <CustomTextInput
               id="pincode"
               type={2}
-              label="Add Pin code"
+              label="Add PIN code"
               isMandatory={true}
               value={pinCode}
               inputRef={pinCodeRef}
@@ -774,7 +713,7 @@ const AddAddress: React.FC = () => {
                   keyboardType="default"
                   secureTextEntry={false}
                   returnKeyType="next"
-                  autoCapitalize="none"
+                  autoCapitalize="sentences"
                   autoFocus={false}
                   onChangeText={(val) => setCorressAddressLineOne(val)}
                   onBlur={() => _onBlurAnimation()}
@@ -798,7 +737,7 @@ const AddAddress: React.FC = () => {
                   secureTextEntry={false}
                   returnKeyType="done"
                   keyboardType="default"
-                  autoCapitalize="none"
+                  autoCapitalize="sentences"
                   autoFocus={false}
                   onChangeText={(val) => setCorressAddressLineTwo(val)}
                   onBlur={() => _onBlurAnimation()}
@@ -891,7 +830,7 @@ const AddAddress: React.FC = () => {
                       keyboardType="default"
                       secureTextEntry={false}
                       returnKeyType="next"
-                      autoCapitalize="none"
+                      autoCapitalize="words"
                       autoFocus={false}
                       onChangeText={(val) => setCorressCity(val)}
                       onBlur={() => _onBlurAnimation()}
@@ -907,7 +846,7 @@ const AddAddress: React.FC = () => {
                 <CustomTextInput
                   id="corress-pincode"
                   type={2}
-                  label="Add Pin code"
+                  label="Add PIN code"
                   isMandatory={true}
                   value={corressPinCode}
                   inputRef={corressPinCodeRef}
@@ -933,25 +872,25 @@ const AddAddress: React.FC = () => {
         <View style={[Styles.margin16]}>
           <PrimaryButton
             type={1}
-            loading={false}
-            isDisabled={false}
+            loading={apiLoading}
+            isDisabled={apiLoading}
             card={false}
             label="Continue"
             onPress={_handleContinue}
           />
         </View>
-      </View>
+      </KeyboardAvoidingView>
 
       {/* country drop down modal */}
       {showCountryModal == true && (
         <DropDownModal
           show={showCountryModal}
           id={1}
-          label="Please select occupation"
-          data={COUNTRIES}
+          label="Please select country"
+          data={GENERAL_DATA?.country_data}
           type={1}
           selectedId={countryId}
-          searchInput={false}
+          searchInput={true}
           loader={false}
           onSelection={(item: any) => _handleSelectItem(item, 1)}
           onClose={() => _handleClose(1)}
@@ -962,12 +901,12 @@ const AddAddress: React.FC = () => {
       {showStateModal == true && (
         <DropDownModal
           show={showStateModal}
-          id={1}
-          label="Please select occupation"
-          data={STATES}
+          id={2}
+          label="Please select state"
+          data={states}
           type={1}
           selectedId={stateId}
-          searchInput={false}
+          searchInput={true}
           loader={false}
           onSelection={(item: any) => _handleSelectItem(item, 2)}
           onClose={() => _handleClose(2)}
@@ -978,12 +917,12 @@ const AddAddress: React.FC = () => {
       {showCityModal == true && (
         <DropDownModal
           show={showCityModal}
-          id={1}
-          label="Please select occupation"
-          data={CITIES}
+          id={3}
+          label="Please select city"
+          data={cities}
           type={1}
           selectedId={cityId}
-          searchInput={false}
+          searchInput={true}
           loader={false}
           onSelection={(item: any) => _handleSelectItem(item, 3)}
           onClose={() => _handleClose(3)}
@@ -994,12 +933,12 @@ const AddAddress: React.FC = () => {
       {showCorressCountryModal == true && (
         <DropDownModal
           show={showCorressCountryModal}
-          id={1}
-          label="Please select occupation"
-          data={COUNTRIES}
+          id={4}
+          label="Please select corresponding country"
+          data={GENERAL_DATA?.country_data}
           type={1}
           selectedId={corressCountryId}
-          searchInput={false}
+          searchInput={true}
           loader={false}
           onSelection={(item: any) => _handleSelectItem(item, 4)}
           onClose={() => _handleClose(4)}
@@ -1010,12 +949,12 @@ const AddAddress: React.FC = () => {
       {showCorressStateModal == true && (
         <DropDownModal
           show={showCorressStateModal}
-          id={1}
-          label="Please select occupation"
-          data={STATES}
+          id={5}
+          label="Please select corresponding state"
+          data={states}
           type={1}
           selectedId={corressStateId}
-          searchInput={false}
+          searchInput={true}
           loader={false}
           onSelection={(item: any) => _handleSelectItem(item, 5)}
           onClose={() => _handleClose(5)}
@@ -1026,12 +965,12 @@ const AddAddress: React.FC = () => {
       {showCorressCityModal == true && (
         <DropDownModal
           show={showCorressCityModal}
-          id={1}
-          label="Please select occupation"
-          data={CITIES}
+          id={6}
+          label="Please select corresponding city"
+          data={correspondingCities}
           type={1}
           selectedId={corressCityId}
-          searchInput={false}
+          searchInput={true}
           loader={false}
           onSelection={(item: any) => _handleSelectItem(item, 6)}
           onClose={() => _handleClose(6)}
@@ -1045,7 +984,7 @@ const AddAddress: React.FC = () => {
             'Your investment account has been successfully created and verified. you are now ready to start investing'
           }
           label="Start Investing"
-          onClose={_handleStartInvesting}
+          onClose={() => setSuccessModal(false)}
           onPress={_handleStartInvesting}
         />
       )}

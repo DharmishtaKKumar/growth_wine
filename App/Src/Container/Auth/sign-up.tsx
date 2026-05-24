@@ -13,6 +13,8 @@ import {
   TouchableOpacity,
   KeyboardAvoidingView,
   ScrollView,
+  Keyboard,
+  Platform,
 } from 'react-native';
 import Toast from 'react-native-toast-message';
 import { RouteProp, useNavigation } from '@react-navigation/native';
@@ -24,11 +26,17 @@ import EncryptedStorage from 'react-native-encrypted-storage';
 // manual import
 import { Styles } from '../../../Theme';
 import { AuthBanner } from '../../Component/AuthBanner';
-import { PhoneInput } from '../../Component/FormElements';
+import { CustomTextInput, PhoneInput, RadioGroup } from '../../Component/FormElements';
 import { PrimaryButton, SocialLoginButton } from '../../Component/Button';
-import { Statusbar } from '../../Component/StatusBar';
+import { Statusbar } from '../../Component/Statusbar';
 import { Service } from '../../../Service';
 import { AuthContext } from '../../../Navigator/router';
+import COUNTRY from '../../../Helper/countries-list.json';
+
+const NRI_DATA = [
+  { id: 1, label: 'Yes' },
+  { id: 2, label: 'No' },
+];
 
 type RootStackParamList = {
   'signup-verify-otp': { phone: string; country_code: string; otp_type: string };
@@ -54,24 +62,65 @@ const SignUp: React.FC<SignUpRouteProps> = (props: SignUpRouteProps) => {
   const navigation = useNavigation<NavigationType>();
 
   const phoneRef = useRef<TextInput>(null);
+  const emailRef = useRef<TextInput>(null);
 
   const [phoneNumber, setPhoneNumber] = useState<string>('');
   const [phoneError, setPhoneError] = useState<string>('');
+  const [email, setEmail] = useState<string>('');
+  const [emailError, setEmailError] = useState<string>('');
   const [countryCode, setCountryCode] = useState<string>('+91');
   const [focusId, setFocusId] = useState<string>('');
   const [apiLoading, setApiLoading] = useState<boolean>(false);
   const [googleApiLoading, setGoogleApiLoading] = useState<boolean>(false);
+  const [isNri, setIsNri] = useState<number>(2);
+  const [keyBoardOffsetHeight, setKeyboardOffsetHeight] = useState<number>(0);
+
+  const filteredCountries =
+    isNri === 1
+      ? COUNTRY.COUNTRY_DATA.filter((item) => item.country_code !== '+91')
+      : COUNTRY.COUNTRY_DATA;
+
+  useEffect(() => {
+    const keyboardWillShowListener = Keyboard.addListener('keyboardDidShow', (e) => {
+      setKeyboardOffsetHeight(e.endCoordinates.height);
+    });
+
+    const keyboardWillHideListener = Keyboard.addListener('keyboardDidHide', () => {
+      setKeyboardOffsetHeight(0);
+    });
+
+    return () => {
+      keyboardWillHideListener.remove();
+      keyboardWillShowListener.remove();
+    };
+  }, []);
+  useEffect(() => {
+    if (isNri === 1) {
+      if (countryCode === '+91' && filteredCountries.length > 0) {
+        setCountryCode(filteredCountries[0].country_code);
+      }
+    } else {
+      if (countryCode !== '+91') {
+        setCountryCode('+91');
+      }
+    }
+  }, [isNri]);
 
   useEffect(() => {
     if (props.route.params?.phone) {
       setPhoneNumber(props.route.params?.phone);
       setCountryCode(props.route.params?.country_code);
+      setEmail(props.route.params?.email);
     }
   }, [props.route.params?.phone, props.route.params?.country_code]);
 
   useEffect(() => {
     setPhoneError('');
-  }, [phoneNumber]);
+  }, [phoneNumber, countryCode]);
+
+  useEffect(() => {
+    setEmailError('');
+  }, [email]);
 
   // handle back press
   useEffect(() => {
@@ -100,6 +149,11 @@ const SignUp: React.FC<SignUpRouteProps> = (props: SignUpRouteProps) => {
     navigation.goBack();
   };
 
+  // Function - handle NRI status
+  const _handleNriStatus = (id: number) => {
+    setIsNri(id);
+  };
+
   // Function - focus
   const _onFocusAnimation = (val: string) => {
     setFocusId(val);
@@ -112,15 +166,13 @@ const SignUp: React.FC<SignUpRouteProps> = (props: SignUpRouteProps) => {
 
   // Function - updating the country code
   const _handleCountryCode = (code: any) => {
-    console.log(code); // Inspect what structure it actually has
-    setCountryCode(code.country_code); // Adjust this based on actual structure
+    setCountryCode(code.country_code);
   };
 
   // handle continue
   const _handleContinue = () => {
     const valid = _validate();
     if (valid == true) {
-      // navigation.navigate('signup-verify-otp', { phone: phoneNumber });
       setApiLoading(true);
       _getOtp();
     }
@@ -128,12 +180,7 @@ const SignUp: React.FC<SignUpRouteProps> = (props: SignUpRouteProps) => {
 
   // Function - validation function
   const _validate = () => {
-    let phone_regex;
-    if (countryCode === '+91') {
-      phone_regex = /^[6-9]\d{9}$/;
-    } else {
-      phone_regex = /^[2-9]\d{9}$/;
-    }
+    const email_regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!phoneNumber) {
       setPhoneError('Please enter a valid phone number');
       phoneRef.current?.focus();
@@ -142,11 +189,20 @@ const SignUp: React.FC<SignUpRouteProps> = (props: SignUpRouteProps) => {
       setPhoneError('Phone number must be 10 digits');
       phoneRef.current?.focus();
       return false;
-    } else if (!phone_regex.test(phoneNumber)) {
-      setPhoneError('Please enter a valid mobile number');
-      phoneRef.current?.focus();
+    } else if (email == null || email.length == 0) {
+      setEmailError('Please enter your email id.');
+      emailRef.current?.focus();
+      return false;
+    } else if (!email_regex.test(email)) {
+      setEmailError('Please enter valid email id.');
+      emailRef.current?.focus();
       return false;
     }
+    //  else if (!phone_regex.test(phoneNumber)) {
+    //   setPhoneError('Please enter a valid mobile number');
+    //   phoneRef.current?.focus();
+    //   return false;
+    // }
     return true;
   };
 
@@ -158,7 +214,7 @@ const SignUp: React.FC<SignUpRouteProps> = (props: SignUpRouteProps) => {
   // Function - handle google log in
   function _handleGoogleLogin(data: any) {
     setGoogleApiLoading(true);
-    // console.log('google login ', data);
+    console.log('google login ', data);
     _googleSignIn(data);
   }
 
@@ -170,6 +226,8 @@ const SignUp: React.FC<SignUpRouteProps> = (props: SignUpRouteProps) => {
     const params = {
       country_code: countryCode,
       phone_number: phoneNumber,
+      is_nri: isNri === 1,
+      email: email,
       otp_type: 'SIGNUP',
     };
     try {
@@ -180,10 +238,17 @@ const SignUp: React.FC<SignUpRouteProps> = (props: SignUpRouteProps) => {
           phone: phoneNumber,
           country_code: countryCode,
           otp_type: 'SIGNUP',
+          is_nri: isNri === 1,
+          email: email,
         });
       } else if (response?.status_code == 400 && response?.data?.flow == 'LOGIN') {
         Toast.show({ type: 'failure', text1: response?.message });
-        navigation.navigate('login', { phone: phoneNumber, country_code: countryCode });
+        navigation.navigate('login', {
+          phone: phoneNumber,
+          country_code: countryCode,
+          is_nri: isNri === 1,
+          email: email,
+        });
       } else {
         Toast.show({ type: 'failure', text1: response?.message });
       }
@@ -205,11 +270,13 @@ const SignUp: React.FC<SignUpRouteProps> = (props: SignUpRouteProps) => {
       console.log(api, '==>', JSON.stringify(response), 'params ::', JSON.stringify(data));
       if (response?.status_code === 200) {
         const refresh_token = response?.data?.refresh_token;
-        // let permission = await OneSignal.User.pushSubscription.getOptedInAsync();
-        // if (permission == false) {
-        //     OneSignal.User.pushSubscription.optIn();
-        // }
-        if (response?.data?.is_auth_configured == false) {
+        const access_token = response?.data?.access_token;
+        if (response?.data?.is_mobile_verified == false) {
+          navigation.navigate('verify-phone', {
+            refresh_token: refresh_token,
+            access_token: access_token,
+          });
+        } else if (response?.data?.is_auth_configured == false) {
           navigation.replace('create-pin', { refresh_token: refresh_token });
         } else if (response?.data?.is_auth_configured) {
           await EncryptedStorage.setItem('@REFRESH_TOKEN', refresh_token);
@@ -236,7 +303,11 @@ const SignUp: React.FC<SignUpRouteProps> = (props: SignUpRouteProps) => {
       edges={['top']}
     >
       <Statusbar type={1} />
-      <KeyboardAvoidingView enabled={true} style={[Styles.flexOne]} keyboardVerticalOffset={0}>
+      <KeyboardAvoidingView
+        behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
+        enabled={Platform.OS === 'ios' ? true : keyBoardOffsetHeight != 0}
+        style={[Styles.flexOne]}
+      >
         <ScrollView
           style={[Styles.flexOne]}
           keyboardShouldPersistTaps={'always'}
@@ -275,6 +346,41 @@ const SignUp: React.FC<SignUpRouteProps> = (props: SignUpRouteProps) => {
               onChangeText={(val: string) => setPhoneNumber(val)}
               onChangeCountryCode={(code) => _handleCountryCode(code)}
               autoCompleteType="off"
+              countryList={filteredCountries}
+            />
+          </View>
+          <View style={[Styles.marginBottom16]}>
+            <CustomTextInput
+              id={'email'}
+              type={3}
+              label="Email"
+              value={email}
+              inputRef={emailRef}
+              error={emailError}
+              placeHolder="Enter email"
+              isMandatory={true}
+              editable={true}
+              focusId={focusId}
+              secureTextEntry={false}
+              returnKeyType="done"
+              keyboardType="email"
+              autoCapitalize="none"
+              autoFocus={false}
+              onChangeText={(val) => setEmail(val)}
+              onBlur={() => _onBlurAnimation()}
+              onFocus={() => _onFocusAnimation('email')}
+              autoCompleteType="none"
+              onSubmitEditing={() => emailRef.current?.focus()}
+            />
+          </View>
+
+          <View style={[Styles.marginBottom20]}>
+            <RadioGroup
+              data={NRI_DATA}
+              label={'Are you an NRI?'}
+              isMandatory={true}
+              selectedItem={isNri}
+              onSelectItem={_handleNriStatus}
             />
           </View>
 
@@ -282,7 +388,7 @@ const SignUp: React.FC<SignUpRouteProps> = (props: SignUpRouteProps) => {
             <PrimaryButton
               type={1}
               label={'Get OTP'}
-              isDisabled={false}
+              isDisabled={apiLoading || !phoneNumber || !email}
               loading={apiLoading}
               card={false}
               onPress={_handleContinue}
@@ -312,7 +418,6 @@ const SignUp: React.FC<SignUpRouteProps> = (props: SignUpRouteProps) => {
               onPress={_handleGoogleLogin}
             />
           </View>
-
           <View style={[Styles.rowCenter, Styles.justifyCenter, Styles.paddingVertical12]}>
             <Text
               style={[

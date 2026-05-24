@@ -25,13 +25,13 @@ type InvestGoalData = {
   content: string;
   recommended: boolean;
   type: number;
-  onPress: () => void;
+  tag: string;
+  onPress: (id: number) => void;
 };
 
 const InvestGoalCard: React.FC<InvestGoalData> = (props: InvestGoalData) => {
   //Function to move forward
   const _handleGoalDetail = (id: number) => {
-    console.log('goal id :::', id);
     props.onPress(id);
   };
 
@@ -101,18 +101,7 @@ const InvestGoalCard: React.FC<InvestGoalData> = (props: InvestGoalData) => {
                 numberOfLines={1}
               >
                 {/* {props.invested_number}{' '} */}
-                2M{' '}
-                <Text
-                  style={[
-                    Styles.fontSize9,
-                    Styles.lineHeight10,
-                    Styles.poppinsRegular,
-                    Styles.colorPrimary,
-                  ]}
-                >
-                  {/* {props.content} */}
-                  people invested here
-                </Text>
+                {props?.tag}
               </Text>
             </View>
             <Image
@@ -209,7 +198,7 @@ const InvestGoalCard: React.FC<InvestGoalData> = (props: InvestGoalData) => {
                   Styles.marginBottom4,
                 ]}
               >
-                {props.name}
+                {`Invest for your \n${props.name}`}
               </Text>
 
               <Icon name="right-arrow" size={scaleWidth(14)} color={COLORS.PRIMARY} />

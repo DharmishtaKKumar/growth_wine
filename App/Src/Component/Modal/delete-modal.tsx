@@ -2,7 +2,7 @@
  *   File : delete-bank.jsx
  *   Author URI : https://evoqins.com
  *   Description : delete modal
- *   Integrations : react-native-calendar-picker
+ *   Integrations : NA
  *   Version : v1.1
  */
 
@@ -10,20 +10,25 @@ import React from 'react';
 import { View, Text, Modal, ImageBackground, TouchableOpacity } from 'react-native';
 import { PrimaryButton } from '../Button';
 import { Styles } from '../../../Theme';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 // Define the type of data object
 type DeleteProps = {
   show: boolean;
   // errorToast: any;
+  type: number;
   image: any;
   message: string;
   cancelLabel: string;
   label: string;
+  title: string;
   onProceed: () => void;
   onCancel: () => void;
 };
 
 const DeleteModal: React.FC<DeleteProps> = (props: DeleteProps) => {
+  const insets = useSafeAreaInsets();
+
   // Function - handle close
   const _onClose = () => {
     props.onCancel();
@@ -57,6 +62,8 @@ const DeleteModal: React.FC<DeleteProps> = (props: DeleteProps) => {
             Styles.borderTopLeftRadius24,
             Styles.borderTopRightRadius24,
             Styles.backgroundColorWhite,
+            props?.type == 1 && Styles.paddingTop4,
+            { paddingBottom: insets.bottom },
           ]}
         >
           <ImageBackground
@@ -66,6 +73,8 @@ const DeleteModal: React.FC<DeleteProps> = (props: DeleteProps) => {
               Styles.borderTopLeftRadius24,
               Styles.borderTopRightRadius24,
               Styles.overFlow,
+              props?.type == 1 && Styles.Width340,
+              props?.type == 1 && Styles.Height172,
             ]}
           >
             <TouchableOpacity
@@ -77,13 +86,29 @@ const DeleteModal: React.FC<DeleteProps> = (props: DeleteProps) => {
               <View style={[Styles.HeightWidth20]} />
             </TouchableOpacity>
           </ImageBackground>
-          <View style={[Styles.margin16, Styles.Width276, Styles.alignSelfCenter]}>
+          <View style={[Styles.margin16, Styles.alignItemsCenter]}>
+            {props?.type == 1 && (
+              <Text
+                style={[
+                  Styles.poppinsSemiBold,
+                  Styles.fontSize14,
+                  Styles.lineHeight20,
+                  Styles.colorTextBlack,
+                  Styles.textAlignCenter,
+                  Styles.Width286,
+                  Styles.marginBottom4,
+                ]}
+              >
+                {props?.title}
+              </Text>
+            )}
             <Text
               style={[
                 Styles.poppinsRegular,
-                Styles.fontSize14,
-                Styles.lineHeight20,
-                Styles.colorLightBlack,
+                props?.type == 1 ? Styles.fontSize12 : Styles.fontSize14,
+                props?.type == 1 ? Styles.lineHeight18 : Styles.lineHeight20,
+                props?.type == 1 ? Styles.colorTextGrey : Styles.colorLightBlack,
+                props?.type == 1 ? Styles.Width320 : Styles.Width276,
                 Styles.textAlignCenter,
               ]}
             >

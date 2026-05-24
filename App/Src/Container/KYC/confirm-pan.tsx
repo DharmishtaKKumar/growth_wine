@@ -4,15 +4,15 @@
  * Integrations :NIL
  * Version : v1.1
  */
-import React from 'react';
-import { View, Text, ScrollView, Image } from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { View, Text, ScrollView, ImageBackground } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StackNavigationProp } from '@react-navigation/stack';
-import { useNavigation } from '@react-navigation/native';
+import { RouteProp, useNavigation } from '@react-navigation/native';
 
 // manual import
-import { Styles } from '../../../Theme';
-import { Statusbar } from '../../Component/StatusBar';
+import { CONSTANTS, Styles } from '../../../Theme';
+import { Statusbar } from '../../Component/Statusbar';
 import { CustomNavBar } from '../../Component/Header';
 import { PrimaryButton } from '../../Component/Button';
 import Images from '../../../Assets/Images';
@@ -24,25 +24,48 @@ type RootStackParamList = {
 
 type NavigationType = StackNavigationProp<RootStackParamList>;
 
-const ConfirmPan: React.FC = () => {
+// Define the type for navigation props
+type PanDataProp = RouteProp<any, any>; // Adjust according to your navigation setup
+
+// Define the type for component props
+type PanDataRouteProps = {
+  route: PanDataProp;
+};
+
+const ConfirmPan: React.FC<PanDataRouteProps> = (props: PanDataRouteProps) => {
   // useNavigation variable
   const navigation = useNavigation<NavigationType>();
+
+  // useState variables
+  const [data, setData] = useState<any>({});
+
+  useEffect(() => {
+    if (props?.route?.params?.data) {
+      setData(props?.route?.params?.data);
+    }
+  }, [props?.route?.params?.data]);
 
   // Function - handle next
   const _handleNext = () => {
     navigation.replace('kyc-summary');
   };
   return (
-    <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]} edges={['top']}>
+    <SafeAreaView
+      style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}
+      forceInsets={CONSTANTS.forceInset}
+    >
       <Statusbar type={1} />
+      <View style={[Styles.paddingHorizontal16, Styles.paddingTop8]}>
+        <CustomNavBar navigationEnabled={true} type={1} title="Account Setup" />
+      </View>
       <ScrollView
         keyboardShouldPersistTaps={'always'}
         bounces={false}
         overScrollMode="never"
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={[Styles.padding16]}
+        contentContainerStyle={[Styles.paddingHorizontal16, Styles.paddingBottom16]}
       >
-        <CustomNavBar navigationEnabled={true} type={1} />
+        {/* <CustomNavBar navigationEnabled={true} type={1} /> */}
         <Text
           style={[
             Styles.poppinsMedium,
@@ -66,7 +89,45 @@ const ConfirmPan: React.FC = () => {
           Auto fetched from Digilocker
         </Text>
         <View style={[Styles.alignItemsCenter]}>
-          <Image source={Images.pan} style={[Styles.Width312, Styles.Height180]} />
+          <ImageBackground
+            source={Images.pan}
+            style={[Styles.Width312, Styles.Height180, Styles.padding16, Styles.justifyFlexEnd]}
+          >
+            <View style={[]}>
+              <Text
+                style={[
+                  Styles.poppinsRegular,
+                  Styles.fontSize12,
+                  Styles.lineHeight12,
+                  Styles.colorTextBlack,
+                  Styles.marginBottom16,
+                ]}
+              >
+                {data?.name_on_pan}
+              </Text>
+              <Text
+                style={[
+                  Styles.poppinsRegular,
+                  Styles.fontSize12,
+                  Styles.lineHeight12,
+                  Styles.colorTextBlack,
+                  Styles.marginBottom24,
+                ]}
+              >
+                {data?.date_of_birth}
+              </Text>
+              <Text
+                style={[
+                  Styles.poppinsRegular,
+                  Styles.fontSize16,
+                  Styles.lineHeight18,
+                  Styles.colorTextBlack,
+                ]}
+              >
+                {data?.pan_masked}
+              </Text>
+            </View>
+          </ImageBackground>
           <Text
             style={[
               Styles.poppinsRegular,

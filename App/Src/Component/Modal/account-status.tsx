@@ -8,6 +8,8 @@
 
 import React, { useEffect, useState } from 'react';
 import { View, Text, Modal, ImageBackground, TouchableOpacity } from 'react-native';
+
+// manual import
 import { PrimaryButton } from '../Button';
 import { COLORS, Styles } from '../../../Theme';
 import Images from '../../../Assets/Images';
@@ -54,6 +56,12 @@ const AccountStatus: React.FC<AccountStatusProps> = (props: AccountStatusProps) 
         setTitle('KYC verification in progress');
         setDescription(
           'Your KYC details are in progress. Please complete any pending steps to avoid delays in your investment.',
+        );
+        break;
+      case 5:
+        setTitle('KYC successfully submitted');
+        setDescription(
+          'Your KYC request has been submitted to KRA for verification, which will generally take 3-4 days. You will receive email notifications from KRA and the Growthvine app for any updates on the verification.',
         );
         break;
       default:
@@ -142,14 +150,16 @@ const AccountStatus: React.FC<AccountStatusProps> = (props: AccountStatusProps) 
                 onPress={() => props.onClose()}
               />
             </View>
-            {(type == 1 || type == 2 || type == 4) && (
+            {type != 3 && (
               <View style={[Styles.flexTwo, Styles.marginLeft16]}>
                 <PrimaryButton
                   type={1}
                   loading={false}
                   isDisabled={false}
                   card={false}
-                  label={type == 1 ? 'Create Account' : 'Complete KYC'}
+                  label={
+                    type == 1 ? 'Create Account' : type == 5 ? 'Start Investing' : 'Complete KYC'
+                  }
                   onPress={props.onProceed}
                 />
               </View>

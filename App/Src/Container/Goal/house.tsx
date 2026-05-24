@@ -10,11 +10,12 @@ import {
   Text,
   ScrollView,
   ImageBackground,
-  TouchableOpacity,
   Image,
   TextInput,
   TouchableWithoutFeedback,
   Animated,
+  KeyboardAvoidingView,
+  TouchableOpacity,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Toast from 'react-native-toast-message';
@@ -24,10 +25,9 @@ import { StackNavigationProp } from '@react-navigation/stack';
 // manual import
 import { Styles } from '../../../Theme';
 import Images from '../../../Assets/Images';
-import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
 import { PrimaryButton } from '../../Component/Button';
-import { Statusbar } from '../../Component/StatusBar';
+import { Statusbar } from '../../Component/Statusbar';
 import { CustomNavBar } from '../../Component/Header';
 import { AmountInput, Slider } from '../../Component/FormElements';
 import { _formatAmount, _formatToRupees } from '../../../Helper/converter';
@@ -35,6 +35,8 @@ import { CalculateInvestmentModal } from '../../Component/Modal';
 import { _calculateInflation, _getGoalDetail } from '../../../Helper';
 import { ScreenLoader } from '../../Component/Others';
 import { Service } from '../../../Service';
+import { Platform } from 'react-native';
+import Icon from '../../../Assets/icon';
 
 // define types
 type RootStackParamList = Record<string, undefined>;
@@ -73,7 +75,7 @@ const House: React.FC<HouseGoalProps> = (props: HouseGoalProps) => {
   const [lumpsum, setLumpsum] = useState<number>(0);
   const [lumpsumError, setLumpsumError] = useState<string>('');
   const [year, setYear] = useState<number | null>(null);
-  const [isToggleYes, isSetToggleYes] = useState<boolean>(true);
+  const [isToggleYes, isSetToggleYes] = useState<boolean>(false);
   const [isCheckBox, setIsCheckBox] = useState<boolean>(false);
   const [calculateModalStatus, setCalculateModalStatus] = useState<boolean>(false);
   const [screenLoader, setScreenLoader] = useState<boolean>(true);
@@ -91,7 +93,7 @@ const House: React.FC<HouseGoalProps> = (props: HouseGoalProps) => {
   // calculate reach amount
   useEffect(() => {
     const inflation_amount = _calculateInflation(amount, inflation, year);
-    setTargetAmount(inflation_amount);
+    setTargetAmount(Number(inflation_amount));
   }, [amount, year]);
 
   useEffect(() => {
@@ -121,7 +123,7 @@ const House: React.FC<HouseGoalProps> = (props: HouseGoalProps) => {
   const _handleToggle = () => {
     isSetToggleYes((prev) => !prev);
     Animated.timing(translateX, {
-      toValue: isToggleYes ? scaleWidth(16) : scaleWidth(0.4), // Adjust according to width
+      toValue: isToggleYes == false ? scaleWidth(16) : scaleWidth(0.4), // Adjust according to width
       duration: 250,
       useNativeDriver: true,
     }).start();
@@ -145,7 +147,7 @@ const House: React.FC<HouseGoalProps> = (props: HouseGoalProps) => {
       amountRef.current?.focus();
       return false;
     }
-    if (isToggleYes == false) {
+    if (isToggleYes == true) {
       if (lumpsum <= 0) {
         setLumpsumError('Please enter the amount');
         lumpsumRef.current?.focus();
@@ -174,7 +176,7 @@ const House: React.FC<HouseGoalProps> = (props: HouseGoalProps) => {
     try {
       const params = { investment_type_id: investment_type_id, is_invested: false };
       const response = await _getGoalDetail(params);
-      console.log('response ::=>', JSON.stringify(response), params);
+      console.log('response ::=>', JSON.stringify(response), JSON.stringify(params));
       if (response?.status_code == 200) {
         setGoalDetail(response?.data);
         const meta_data = response?.data?.admin_configured?.meta_data;
@@ -197,13 +199,13 @@ const House: React.FC<HouseGoalProps> = (props: HouseGoalProps) => {
         } else {
           setMetaData(response?.data?.admin_configured?.meta_data);
           setInflation(meta_data?.inflation_rate);
-          setAmount(meta_data?.expected_corpus.default);
+          setAmount(meta_data?.expected_corpus?.default);
           setAmount(meta_data?.expected_corpus?.min);
-          setYear(meta_data?.tenure.default);
+          setYear(meta_data?.tenure?.default);
           setLumpsum(0);
         }
-        setScreenLoader(false);
       }
+      setScreenLoader(false);
     } catch (err) {
       console.log('Something went wrong while fetching data. ', err);
       setScreenLoader(false);
@@ -218,9 +220,9 @@ const House: React.FC<HouseGoalProps> = (props: HouseGoalProps) => {
     const params = {
       investment_type_id: goalId,
       tenure: year,
-      target_value: amount,
-      initial_target_value: amount,
-      one_time_investment: lumpsum,
+      target_value: isCheckBox == true ? targetAmount : amount,
+      initial_target_value: isCheckBox == true ? targetAmount : amount,
+      one_time_investment: isToggleYes == true ? lumpsum : 0,
       existing_investment: isToggleYes,
       is_inflation_adjusted: isCheckBox,
       investment_for: 'Self',
@@ -232,7 +234,10 @@ const House: React.FC<HouseGoalProps> = (props: HouseGoalProps) => {
         setCalculateModalStatus(true);
         setTimeout(() => {
           setCalculateModalStatus(false);
-          navigation.navigate('goal-investment-detail', { goal_data: response?.data });
+          navigation.navigate('goal-investment-detail', {
+            goal_data: response?.data,
+            goal_id: goalId,
+          });
         }, 2000);
       } else {
         setCalculateModalStatus(false);
@@ -246,9 +251,9 @@ const House: React.FC<HouseGoalProps> = (props: HouseGoalProps) => {
   }
 
   return (
-    <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorDark]} edges={['top']}>
+    <View style={[Styles.flexGrowOne, Styles.backgroundColorDark]}>
+      <Statusbar type={3} />
       <View style={[Styles.flexOne]}>
-        <Statusbar type={3} />
         {screenLoader == true ? (
           <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.center]}>
             <ScreenLoader type={2} />
@@ -258,273 +263,282 @@ const House: React.FC<HouseGoalProps> = (props: HouseGoalProps) => {
             source={Images.basket_detail_bg}
             style={[Styles.Width360, Styles.flexOne]}
           >
-            <ScrollView
-              style={[Styles.flexOne]}
-              keyboardShouldPersistTaps={'always'}
-              bounces={false}
-              overScrollMode="never"
-              showsVerticalScrollIndicator={false}
-              contentContainerStyle={[Styles.flexGrowOne, Styles.paddingTop12]}
-            >
-              <View style={[Styles.marginLeft16]}>
-                <CustomNavBar type={2} navigationEnabled={true} paddingBottom={true} />
-              </View>
-              <View style={[Styles.rowSpace, Styles.paddingHorizontal16]}>
-                <View style={[Styles.justifyCenter]}>
-                  <Text
-                    style={[
-                      Styles.poppinsMedium,
-                      Styles.fontSize16,
-                      Styles.lineHeight24,
-                      Styles.colorWhite,
-                    ]}
-                  >
-                    Invest for your
-                  </Text>
-                  <Text
-                    style={[
-                      Styles.poppinsSemiBold,
-                      Styles.fontSize18,
-                      Styles.lineHeight24,
-                      Styles.colorWhite,
-                    ]}
-                  >
-                    {goalDetail?.admin_configured?.name
-                      ? goalDetail?.admin_configured?.name
-                      : goalDetail?.user_configured?.name}
-                  </Text>
-                </View>
-                <Image
-                  source={{
-                    uri: goalDetail?.admin_configured?.image
-                      ? goalDetail?.admin_configured?.image
-                      : goalDetail?.user_configured?.image,
-                  }}
-                  style={[
-                    Styles.Height89,
-                    Styles.Width133,
-                    Styles.resizeModeContain,
-                    { marginBottom: -9 },
-                  ]}
-                />
-              </View>
-              <View
-                style={[
-                  Styles.backgroundColorWhite,
-                  Styles.padding16,
-                  Styles.flexOne,
-                  Styles.borderTopLeftRadius16,
-                  Styles.borderTopRightRadius16,
-                ]}
-              >
-                <Text
-                  style={[
-                    Styles.fontSize12,
-                    Styles.lineHeight20,
-                    Styles.poppinsMedium,
-                    Styles.colorBlack,
-                  ]}
+            <SafeAreaView style={[Styles.flexOne]} edges={['top']}>
+              <View style={[Styles.flexOne]}>
+                <KeyboardAvoidingView
+                  style={[Styles.flexOne]}
+                  behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
                 >
-                  Enter details
-                </Text>
-                <View style={[Styles.marginTop12]}>
-                  <AmountInput
-                    id="amount"
-                    type={3}
-                    label={`What’s your dream home budget?`}
-                    value={_formatToRupees(amount)}
-                    placeHolder="70,00,000"
-                    autoCapitalize="none"
-                    focusId={focusId}
-                    isMandatory={true}
-                    editable={true}
-                    inputRef={amountRef}
-                    returnKeyType="done"
-                    secureTextEntry={false}
-                    autoFocus={false}
-                    maxLength={metaData?.expected_corpus?.max?.length ?? 9}
-                    error={amountError}
-                    onFocus={() => _onFocusAnimation('phone')}
-                    onBlur={() => _onBlurAnimation()}
-                    onSubmitEditing={() => amountRef.current?.focus()}
-                    onChangeText={(val: any) => setAmount(val)}
-                    autoCompleteType="off"
-                  />
-                </View>
-                <View style={[Styles.marginTop20]}>
-                  <Slider
-                    min={metaData?.tenure?.min}
-                    max={metaData?.tenure?.max}
-                    step={metaData?.tenure?.step}
-                    values={[year]}
-                    title={'Tenure'}
-                    valueType={'year'}
-                    type={1}
-                    isMandatory={true}
-                    sliderLength={scaleWidth(328)}
-                    onValuesChange={(value: number) => _handleSipSlider(value)}
-                  />
-                </View>
-                <View style={[Styles.marginTop20, Styles.rowSpaceCenter]}>
-                  <Text
-                    style={[
-                      Styles.poppinsRegular,
-                      Styles.fontSize12,
-                      Styles.lineHeight16,
-                      Styles.colorBlack,
-                    ]}
+                  <ScrollView
+                    style={[Styles.flexOne]}
+                    keyboardShouldPersistTaps={'always'}
+                    bounces={false}
+                    overScrollMode="never"
+                    showsVerticalScrollIndicator={false}
+                    contentContainerStyle={[Styles.flexGrowOne, Styles.paddingTop12]}
                   >
-                    Have funds ready for a one-time investment?
-                  </Text>
-                  <TouchableWithoutFeedback onPress={_handleToggle} style={[Styles.flexOne]}>
-                    <View
-                      style={[
-                        Styles.Width32,
-                        Styles.Height16,
-                        Styles.borderRadius20,
-                        Styles.padding1,
-                        isToggleYes == true
-                          ? Styles.backgroundColorGrey
-                          : Styles.backgroundPrimaryColor,
-                      ]}
-                    >
-                      <Animated.View
+                    <View style={[Styles.marginLeft16]}>
+                      <CustomNavBar type={2} navigationEnabled={true} paddingBottom={true} />
+                    </View>
+                    <View style={[Styles.rowSpace, Styles.paddingHorizontal16]}>
+                      <View style={[Styles.justifyCenter]}>
+                        <Text
+                          style={[
+                            Styles.poppinsMedium,
+                            Styles.fontSize16,
+                            Styles.lineHeight24,
+                            Styles.colorWhite,
+                          ]}
+                        >
+                          Invest for your
+                        </Text>
+                        <Text
+                          style={[
+                            Styles.poppinsSemiBold,
+                            Styles.fontSize18,
+                            Styles.lineHeight24,
+                            Styles.colorWhite,
+                          ]}
+                        >
+                          {goalDetail?.admin_configured?.name
+                            ? goalDetail?.admin_configured?.name
+                            : goalDetail?.user_configured?.name}
+                        </Text>
+                      </View>
+                      <Image
+                        source={{
+                          uri: goalDetail?.admin_configured?.image
+                            ? goalDetail?.admin_configured?.image
+                            : goalDetail?.user_configured?.image,
+                        }}
                         style={[
-                          Styles.Width14,
-                          Styles.Height14,
-                          Styles.backgroundColorWhite,
-                          Styles.borderRadius20,
-                          { zIndex: 1, transform: [{ translateX }] },
+                          Styles.Height89,
+                          Styles.Width133,
+                          Styles.resizeModeContain,
+                          { marginBottom: -9 },
                         ]}
                       />
                     </View>
-                  </TouchableWithoutFeedback>
-                </View>
-
-                {isToggleYes != true && (
-                  <View style={[Styles.marginTop6]}>
-                    <AmountInput
-                      id="one-time-investment"
-                      value={_formatToRupees(lumpsum)}
-                      type={3}
-                      placeHolder="70,00,000"
-                      autoCapitalize="none"
-                      focusId={focusId}
-                      // isMandatory={true}
-                      editable={true}
-                      inputRef={lumpsumRef}
-                      returnKeyType="done"
-                      secureTextEntry={false}
-                      maxLength={10}
-                      error={lumpsumError}
-                      onFocus={() => _onFocusAnimation('phone')}
-                      onBlur={() => _onBlurAnimation()}
-                      onSubmitEditing={() => lumpsumRef.current?.focus()}
-                      onChangeText={(val: any) => setLumpsum(val)}
-                      autoCompleteType="off"
-                    />
-                  </View>
-                )}
-
-                <View
-                  style={[
-                    Styles.marginTop20,
-                    Styles.backgroundColorLightCyan,
-                    Styles.borderRadius16,
-                    Styles.paddingHorizontal10,
-                    Styles.paddingVertical10,
-                  ]}
-                >
-                  <View style={[Styles.row]}>
-                    {/* <Icon name={'note'} size={scaleWidth(16)} style={[Styles.paddingRight8]} /> */}
-                    <Image
-                      source={Images.note_icon}
-                      // size={scaleWidth(16)}
+                    <View
                       style={[
-                        Styles.paddingRight8,
-                        Styles.Height14,
-                        Styles.Width14,
-                        { tintColor: '#1D1D1B' },
+                        Styles.backgroundColorWhite,
+                        Styles.padding16,
+                        Styles.flexOne,
+                        Styles.borderTopLeftRadius16,
+                        Styles.borderTopRightRadius16,
                       ]}
-                    />
-                    <View style={Styles.marginLeft4}>
+                    >
                       <Text
                         style={[
-                          Styles.fontSize10,
-                          Styles.lineHeight14,
-                          Styles.poppinsRegular,
+                          Styles.fontSize12,
+                          Styles.lineHeight20,
+                          Styles.poppinsMedium,
                           Styles.colorBlack,
                         ]}
                       >
-                        {`With an inflation rate of ${inflation}%, your bike's value will be`}
-                        {`\n`}
+                        Enter details
+                      </Text>
+                      <View style={[Styles.marginTop12]}>
+                        <AmountInput
+                          id="amount"
+                          type={3}
+                          label={`What’s your dream home budget?`}
+                          value={_formatToRupees(amount)}
+                          placeHolder="70,00,000"
+                          autoCapitalize="none"
+                          focusId={focusId}
+                          isMandatory={true}
+                          editable={true}
+                          inputRef={amountRef}
+                          returnKeyType="done"
+                          secureTextEntry={false}
+                          autoFocus={false}
+                          maxLength={metaData?.expected_corpus?.max?.length ?? 9}
+                          error={amountError}
+                          onFocus={() => _onFocusAnimation('phone')}
+                          onBlur={() => _onBlurAnimation()}
+                          onSubmitEditing={() => amountRef.current?.focus()}
+                          onChangeText={(val: any) => setAmount(val)}
+                          autoCompleteType="off"
+                        />
+                      </View>
+                      <View style={[Styles.marginTop20]}>
+                        <Slider
+                          min={metaData?.tenure?.min}
+                          max={metaData?.tenure?.max}
+                          step={metaData?.tenure?.step}
+                          values={[year]}
+                          title={'Tenure'}
+                          valueType={'year'}
+                          type={1}
+                          isMandatory={true}
+                          sliderLength={scaleWidth(328)}
+                          onValuesChange={(value: number) => _handleSipSlider(value)}
+                        />
+                      </View>
+                      <View style={[Styles.marginTop20, Styles.rowSpaceCenter]}>
                         <Text
                           style={[
-                            Styles.fontSize10,
-                            Styles.lineHeight14,
-                            Styles.interSemiBold,
+                            Styles.poppinsRegular,
+                            Styles.fontSize12,
+                            Styles.lineHeight16,
                             Styles.colorBlack,
                           ]}
                         >
-                          ₹{_formatAmount(targetAmount)}
-                        </Text>{' '}
-                        after {year} {year > 1 ? 'years' : 'year'}
-                      </Text>
-                    </View>
-                  </View>
+                          Have funds ready for a one-time investment?
+                        </Text>
+                        <TouchableWithoutFeedback onPress={_handleToggle} style={[Styles.flexOne]}>
+                          <View
+                            style={[
+                              Styles.Width32,
+                              Styles.Height16,
+                              Styles.borderRadius20,
+                              Styles.padding1,
+                              isToggleYes == false
+                                ? Styles.backgroundColorGrey
+                                : Styles.backgroundPrimaryColor,
+                            ]}
+                          >
+                            <Animated.View
+                              style={[
+                                Styles.Width14,
+                                Styles.Height14,
+                                Styles.backgroundColorWhite,
+                                Styles.borderRadius20,
+                                { zIndex: 1, transform: [{ translateX }] },
+                              ]}
+                            />
+                          </View>
+                        </TouchableWithoutFeedback>
+                      </View>
 
-                  <View
-                    style={[
-                      Styles.Height1,
-                      Styles.backgroundColorWhite,
-                      Styles.borderRadius1,
-                      Styles.marginVertical8,
-                    ]}
-                  />
+                      {isToggleYes != false && (
+                        <View style={[Styles.marginTop6]}>
+                          <AmountInput
+                            id="one-time-investment"
+                            value={_formatToRupees(lumpsum)}
+                            type={3}
+                            placeHolder="70,00,000"
+                            autoCapitalize="none"
+                            focusId={focusId}
+                            // isMandatory={true}
+                            editable={true}
+                            inputRef={lumpsumRef}
+                            returnKeyType="done"
+                            secureTextEntry={false}
+                            maxLength={10}
+                            error={lumpsumError}
+                            onFocus={() => _onFocusAnimation('phone')}
+                            onBlur={() => _onBlurAnimation()}
+                            onSubmitEditing={() => lumpsumRef.current?.focus()}
+                            onChangeText={(val: any) => setLumpsum(val)}
+                            autoCompleteType="off"
+                          />
+                        </View>
+                      )}
 
-                  <View style={[Styles.row, Styles.alignItemsCenter]}>
-                    <TouchableOpacity activeOpacity={0.7} onPress={() => _handleCheckBox()}>
-                      <Icon
-                        name={isCheckBox ? 'selected' : 'unselected'}
-                        size={scaleWidth(16)}
+                      <View
                         style={[
-                          Styles.paddingRight8,
-                          isCheckBox ? Styles.colorPrimary : Styles.colorGray,
+                          Styles.marginTop20,
+                          Styles.backgroundColorLightCyan,
+                          Styles.borderRadius16,
+                          Styles.paddingHorizontal10,
+                          Styles.paddingVertical10,
                         ]}
-                      />
-                    </TouchableOpacity>
-                    <Text
-                      style={[
-                        Styles.fontSize10,
-                        Styles.lineHeight14,
-                        Styles.poppinsRegular,
-                        Styles.colorBlack,
-                        Styles.Width280,
-                      ]}
-                    >
-                      Adjust my goal with inflation
-                    </Text>
-                  </View>
+                      >
+                        <View style={[Styles.row]}>
+                          {/* <Icon name={'note'} size={scaleWidth(16)} style={[Styles.paddingRight8]} /> */}
+                          <Image
+                            source={Images.note_icon}
+                            // size={scaleWidth(16)}
+                            style={[
+                              Styles.paddingRight8,
+                              Styles.Height14,
+                              Styles.Width14,
+                              { tintColor: '#1D1D1B' },
+                            ]}
+                          />
+                          <View style={Styles.marginLeft4}>
+                            <Text
+                              style={[
+                                Styles.fontSize10,
+                                Styles.lineHeight14,
+                                Styles.poppinsRegular,
+                                Styles.colorBlack,
+                              ]}
+                            >
+                              {`With an inflation rate of ${inflation}%, your dream home value will be`}
+                              {`\n`}
+                              <Text
+                                style={[
+                                  Styles.fontSize10,
+                                  Styles.lineHeight14,
+                                  Styles.interSemiBold,
+                                  Styles.colorBlack,
+                                ]}
+                              >
+                                ₹{_formatAmount(targetAmount)}
+                              </Text>{' '}
+                              after {year} {year > 1 ? 'years' : 'year'}
+                            </Text>
+                          </View>
+                        </View>
+
+                        <View
+                          style={[
+                            Styles.Height1,
+                            Styles.backgroundColorWhite,
+                            Styles.borderRadius1,
+                            Styles.marginVertical8,
+                          ]}
+                        />
+
+                        <View style={[Styles.row, Styles.alignItemsCenter]}>
+                          <TouchableOpacity activeOpacity={0.7} onPress={() => _handleCheckBox()}>
+                            <Icon
+                              name={isCheckBox ? 'selected' : 'unselected'}
+                              size={scaleWidth(16)}
+                              style={[
+                                Styles.paddingRight8,
+                                isCheckBox ? Styles.colorPrimary : Styles.colorGray,
+                              ]}
+                            />
+                          </TouchableOpacity>
+                          <Text
+                            style={[
+                              Styles.fontSize10,
+                              Styles.lineHeight14,
+                              Styles.poppinsRegular,
+                              Styles.colorBlack,
+                              Styles.Width280,
+                            ]}
+                          >
+                            Adjust my goal with inflation
+                          </Text>
+                        </View>
+                      </View>
+                    </View>
+                  </ScrollView>
+                </KeyboardAvoidingView>
+                <View style={[Styles.padding16, Styles.backgroundColorWhite]}>
+                  <PrimaryButton
+                    label="See my investment plan"
+                    type={1}
+                    isDisabled={apiLoading}
+                    loading={apiLoading}
+                    card={false}
+                    onPress={_handleContinue}
+                  />
                 </View>
               </View>
-            </ScrollView>
-            <View style={[Styles.padding16, Styles.backgroundColorWhite]}>
-              <PrimaryButton
-                label="See my investment plan"
-                type={1}
-                isDisabled={apiLoading}
-                loading={apiLoading}
-                card={false}
-                onPress={_handleContinue}
-              />
-            </View>
+            </SafeAreaView>
           </ImageBackground>
         )}
       </View>
       {calculateModalStatus && (
         <CalculateInvestmentModal show={calculateModalStatus} onClose={_handleCloseModal} />
       )}
-    </SafeAreaView>
+    </View>
   );
 };
 

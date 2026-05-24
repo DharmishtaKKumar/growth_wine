@@ -7,30 +7,15 @@
  */
 
 import React, { useEffect, useState } from 'react';
-import { View, Text, TouchableOpacity } from 'react-native';
+import { View, Text, TouchableOpacity, FlatList } from 'react-native';
 
 //manual import
 import { Styles } from '../../../Theme';
 import BasketCard from './basket-card';
-import { FlatList } from 'react-native';
-// const CHIP_DATA = [
-//   {
-//     id: 1,
-//     name: 'Tax saver',
-//   },
-//   {
-//     id: 2,
-//     name: 'Steady Returns',
-//   },
-//   {
-//     id: 3,
-//     name: 'Long Term',
-//   },
-// ];
 
 type RecommendedBasketProps = {
   onSkip: () => void;
-  onViewBasket: () => void;
+  onViewBasket: (id: number) => void;
   basketData: any;
 };
 
@@ -45,8 +30,8 @@ const RecommendedBasketCard: React.FC<RecommendedBasketProps> = (props: Recommen
   const _handleSkip = () => {
     props.onSkip();
   };
-  const _handleViewBasket = () => {
-    props.onViewBasket();
+  const _handleViewBasket = (id: number) => {
+    props.onViewBasket(id);
   };
 
   return (
@@ -139,21 +124,21 @@ const RecommendedBasketCard: React.FC<RecommendedBasketProps> = (props: Recommen
             <View style={[Styles.Width328, Styles.marginRight8]}>
               <BasketCard
                 index={index}
-                name={item.title}
-                image={item.basket_image}
-                description={item.basket_description}
+                name={item.name}
+                image={item.image}
+                description={item.description}
                 showTag={item.is_flag}
                 flag={item.flag} // flag type specific required
                 flagImage={item.flag_image} // pending
-                returnPercentage={`${item.returns_percentage}%`}
+                returnPercentage={`${item.return_percentage}%`}
                 returnYear={item.return_year}
-                chipData={item.suitable_for}
+                chipData={item.features}
                 // bgColor={item.background_color}
                 // borderColor={item.border_color}
                 flagColor={item.flag_color} // pending
                 flagShadow={item.flag_shadow_color} // pending
                 flagTextColor={item.flag_text_color} // pending
-                onPress={_handleViewBasket}
+                onPress={() => _handleViewBasket(item.basket_id ?? item.basket_style_id)}
               />
             </View>
           );

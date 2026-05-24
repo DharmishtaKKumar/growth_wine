@@ -1,7 +1,7 @@
 /* File : manage-sip-card.tsx
  * Description :Manage sip card card component
  * Author URI : https://evoqins.com
- * Integrations : @react-native-clipboard/clipboard
+ * Integrations : NA
  * Version : v1.1
  */
 import React, { useEffect, useState } from 'react';
@@ -17,6 +17,8 @@ import { _formatToRupees, _getSuffixesDate } from '../../../Helper/converter';
 type ManageSipCardProps = {
   data: any;
   onPress: () => void;
+  onClickDetail: () => void;
+  selected_tab: number;
 };
 
 // Define drawer item props object type
@@ -36,8 +38,9 @@ const ManageSipCard: React.FC<ManageSipCardProps> = (props: ManageSipCardProps) 
   const [data, setData] = useState<any>(props.data);
 
   useEffect(() => {
-    setData(props.data);
-  }, [props.data]);
+    setData(props?.data);
+    console.log('item is:::', props?.data);
+  }, [props?.data]);
 
   //Function to handle the cancel sip
   const _handleCancelSip = () => {};
@@ -48,6 +51,13 @@ const ManageSipCard: React.FC<ManageSipCardProps> = (props: ManageSipCardProps) 
   //Function to handle the restart sip
   const _handleSipButton = (type: number) => {
     props.onPress(type);
+  };
+
+  // Function - handle sip detail
+  const _handleSipDetail = () => {
+    if (props?.selected_tab == 1) {
+      props?.onClickDetail();
+    }
   };
 
   // INLINE- COMPONENT drawer
@@ -77,7 +87,7 @@ const ManageSipCard: React.FC<ManageSipCardProps> = (props: ManageSipCardProps) 
                 Styles.colorWhite,
               ]}
             >
-              {props.data}
+              {props?.data}
             </Text>
           </View>
         ) : (
@@ -92,7 +102,7 @@ const ManageSipCard: React.FC<ManageSipCardProps> = (props: ManageSipCardProps) 
                     Styles.colorBlack,
                   ]}
                 >
-                  {props.data}
+                  {props?.data}
                 </Text>
                 <Text
                   style={[
@@ -102,7 +112,7 @@ const ManageSipCard: React.FC<ManageSipCardProps> = (props: ManageSipCardProps) 
                     Styles.colorBlack,
                   ]}
                 >
-                  {_getSuffixesDate(props.data)}{' '}
+                  {_getSuffixesDate(props?.data)}{' '}
                 </Text>
                 <Text
                   style={[
@@ -132,10 +142,10 @@ const ManageSipCard: React.FC<ManageSipCardProps> = (props: ManageSipCardProps) 
                     Styles.fontSize12,
                     Styles.lineHeight16,
                     Styles.poppinsMedium,
-                    props.is_cancelled ? Styles.colorCGred : Styles.colorBlack,
+                    props?.is_cancelled ? Styles.colorCGred : Styles.colorBlack,
                   ]}
                 >
-                  {props.data}
+                  {props?.data}
                 </Text>
               </View>
             )}
@@ -161,26 +171,27 @@ const ManageSipCard: React.FC<ManageSipCardProps> = (props: ManageSipCardProps) 
         locations={[0, 1]}
         colors={['#0F0F0F', '#29164F']}
         style={[
-          Styles.paddingHorizontal8,
-          Styles.paddingVertical12,
+          // Styles.paddingHorizontal8,
+          // Styles.paddingVertical12,
           Styles.borderTopLeftRadius16,
           Styles.borderTopRightRadius16,
         ]}
       >
         <TouchableOpacity
-          style={[Styles.rowSpaceCenter]}
-          activeOpacity={0.9}
+          style={[Styles.rowSpaceCenter, Styles.paddingHorizontal8, Styles.paddingVertical12]}
+          activeOpacity={props?.selected_tab == 1 ? 0.9 : 1}
           hitSlop={{ right: 10, left: 10, top: 10, bottom: 10 }}
+          onPress={_handleSipDetail}
         >
           <View style={[Styles.row]}>
             <Image
-              source={data.image}
+              source={{ uri: data?.icon }}
               style={[
                 Styles.HeightWidth40,
                 Styles.marginRight8,
                 Styles.backgroundColorWhite,
                 Styles.alignSelfCenter,
-                data.image_type == 'round' ? Styles.borderRadius56 : Styles.borderRadius8,
+                data?.image_type == 'round' ? Styles.borderRadius56 : Styles.borderRadius8,
                 Styles.resizeModeContain,
               ]}
             />
@@ -195,7 +206,7 @@ const ManageSipCard: React.FC<ManageSipCardProps> = (props: ManageSipCardProps) 
                 ]}
                 numberOfLines={1}
               >
-                {data.name}
+                {data?.name}
               </Text>
               <Text
                 style={[
@@ -214,18 +225,19 @@ const ManageSipCard: React.FC<ManageSipCardProps> = (props: ManageSipCardProps) 
                     Styles.colorWhite,
                   ]}
                 >
-                  {_formatToRupees(data.amount)}
+                  {_formatToRupees(data?.amount)}
                 </Text>
               </Text>
             </View>
           </View>
-
-          <Icon name="right-arrow" size={scaleWidth(20)} color={COLORS.WHITE} />
+          {props?.selected_tab == 1 && (
+            <Icon name="right-arrow" size={scaleWidth(20)} color={COLORS.WHITE} />
+          )}
         </TouchableOpacity>
       </LinearGradient>
       {props.selected_tab == 1 ? (
         <View style={[Styles.paddingHorizontal8, Styles.paddingBottom8]}>
-          <SipDetail title={'SIP date'} data={data.sip_date} is_date={true} />
+          <SipDetail title={'SIP date'} data={data?.date} is_date={true} />
 
           <View
             style={[
@@ -236,7 +248,7 @@ const ManageSipCard: React.FC<ManageSipCardProps> = (props: ManageSipCardProps) 
             ]}
           />
 
-          <View style={[Styles.spaceBetween, Styles.rowCenter]}>
+          <View style={[Styles.rowSpaceCenter]}>
             <TouchableOpacity activeOpacity={0.7} onPress={() => _handleSipButton(1)}>
               <Text
                 style={[
@@ -276,13 +288,13 @@ const ManageSipCard: React.FC<ManageSipCardProps> = (props: ManageSipCardProps) 
         </View>
       ) : props.selected_tab == 2 ? (
         <View style={[Styles.paddingHorizontal8, Styles.paddingBottom8]}>
-          <SipDetail title={'SIP date'} data={data.sip_date} is_date={true} />
+          <SipDetail title={'SIP date'} data={data.date} is_date={true} />
           <SipDetail title={'Total Amount'} data={_formatToRupees(data.amount)} is_amount={true} />
-          <SipDetail title={'Status'} data={data.status} is_status={true} />
+          <SipDetail title={'Status'} data={'Completed'} is_status={true} />
         </View>
       ) : (
         <View style={[Styles.paddingHorizontal8, Styles.paddingBottom8]}>
-          <SipDetail title={'Created on'} data={data.created_on} />
+          <SipDetail title={'Created on'} data={data.created} />
           <SipDetail title={'SIP date'} data={data.sip_date} is_date={true} />
           <SipDetail title={'Cancelled on'} data={data.cancelled_on} is_cancelled={true} />
           <View

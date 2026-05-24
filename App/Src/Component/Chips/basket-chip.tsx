@@ -33,36 +33,36 @@ const BasketChip: React.FC<BasketChipProps> = (props: BasketChipProps) => {
 
   return (
     <View style={[Styles.row]}>
-      {data.map((item) => {
-        console.log('item ::', item);
-
+      {data.map((item, index) => {
         return (
           <View key={item.id ?? index}>
             <LinearGradient
               colors={['#EFC937', '#9C5AFF']}
               start={{ x: 0.5, y: 0.8 }}
               end={{ x: 0.8, y: 0.8 }}
-              style={[Styles.borderRadius48, Styles.padding1, Styles.marginRight4]}
+              style={[Styles.borderRadius48, Styles.marginRight4]}
             >
-              <View
-                style={[
-                  props.type == 1 ? Styles.backgroundDarkPurple : Styles.backgroundColorWhite,
-                  Styles.borderRadius48,
-                  Styles.paddingHorizontal6,
-                  Styles.paddingVertical2,
-                ]}
-              >
-                <Text
+              <View style={[Styles.margin1]}>
+                <View
                   style={[
-                    Styles.fontSize10,
-                    Styles.lineHeight12,
-                    Styles.poppinsRegular,
-
-                    props.type == 1 ? Styles.colorWhite : Styles.colorBlack,
+                    props.type == 1 ? Styles.backgroundDarkPurple : Styles.backgroundColorWhite,
+                    Styles.borderRadius48,
+                    Styles.paddingHorizontal6,
+                    Styles.paddingVertical2,
                   ]}
                 >
-                  {item.name}
-                </Text>
+                  <Text
+                    style={[
+                      Styles.fontSize10,
+                      Styles.lineHeight12,
+                      Styles.poppinsRegular,
+
+                      props.type == 1 ? Styles.colorWhite : Styles.colorBlack,
+                    ]}
+                  >
+                    {item.name ? item.name : item}
+                  </Text>
+                </View>
               </View>
             </LinearGradient>
           </View>

@@ -5,19 +5,30 @@
  * Version : v1.1
  */
 import React, { useEffect, useRef, useState } from 'react';
-import { View, Text, ScrollView, TextInput, Keyboard } from 'react-native';
+import {
+  View,
+  Text,
+  ScrollView,
+  TextInput,
+  Keyboard,
+  KeyboardAvoidingView,
+  Platform,
+} from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { useNavigation } from '@react-navigation/native';
 
 // manual import
-import { Styles } from '../../../Theme';
-import { Statusbar } from '../../Component/StatusBar';
+import { CONSTANTS, Styles } from '../../../Theme';
+import { Statusbar } from '../../Component/Statusbar';
 import { CustomNavBar } from '../../Component/Header';
 import { PrimaryButton } from '../../Component/Button';
 import { CustomDatePicker, CustomTextInput } from '../../Component/FormElements';
 import { _formatDate } from '../../../Helper/converter';
 import { VerifyOtpModal } from '../../Component/Modal';
+import { Service } from '../../../Service';
+import Toast from 'react-native-toast-message';
+import { useSelector } from 'react-redux';
 
 // Define the parameter types for each screen in the stack
 type RootStackParamList = {
@@ -29,6 +40,9 @@ type NavigationType = StackNavigationProp<RootStackParamList>;
 const AddPan: React.FC = () => {
   // useNavigation variable
   const navigation = useNavigation<NavigationType>();
+
+  // useSelector variable
+  const PROFILE_DATA = useSelector((state: any) => state.Reducer.USER_DATA);
 
   // useRef variable
   const panRef = useRef<TextInput>(null);
@@ -42,6 +56,14 @@ const AddPan: React.FC = () => {
   const [showOtpModal, setShowOtpModal] = useState<boolean>(false);
   const [invalidOtp, setInvalidOtp] = useState<boolean>(false);
   const [maxDate, setMaxDate] = useState<Date>();
+  const [panData, setPanData] = useState<any>({});
+  const [apiLoading, setApiLoading] = useState<boolean>(false);
+  const [phoneNumber, setPhoneNumber] = useState<string>('');
+  const [otpLoader, setOtpLoader] = useState<boolean>(false);
+
+  useEffect(() => {
+    setPhoneNumber(PROFILE_DATA?.phone?.number);
+  }, [PROFILE_DATA]);
 
   useEffect(() => {
     setPanError('');
@@ -69,9 +91,13 @@ const AddPan: React.FC = () => {
 
   // Function - handle on press complete
   const _handleOnPress = () => {
+    Keyboard.dismiss();
+
     const valid = _validate();
     if (valid == true) {
-      setShowOtpModal(true);
+      setApiLoading(true);
+      // setShowOtpModal(true);
+      _verifyPan();
     }
   };
 
@@ -102,84 +128,170 @@ const AddPan: React.FC = () => {
   };
 
   // Function - handle otp
-  const _handleOtp = () => {
+  const _handleOtp = (otp: string) => {
     Keyboard.dismiss();
+    setOtpLoader(true);
     setInvalidOtp(false);
-    setShowOtpModal(false);
-    navigation.replace('confirm-pan');
+    _verifyOtp(otp);
+    // setShowOtpModal(false);
+    // navigation.replace('confirm-pan');
   };
 
-  return (
-    <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]} edges={['top']}>
-      <Statusbar type={1} />
-      <ScrollView
-        keyboardShouldPersistTaps={'always'}
-        bounces={false}
-        overScrollMode="never"
-        showsVerticalScrollIndicator={false}
-        contentContainerStyle={[Styles.padding16]}
-      >
-        <CustomNavBar navigationEnabled={true} type={1} title="Account setup" />
-        <View>
-          <Text
-            style={[
-              Styles.poppinsMedium,
-              Styles.fontSize16,
-              Styles.lineHeight20,
-              Styles.colorBlack,
-              Styles.marginBottom4,
-            ]}
-          >
-            Enter your PAN number
-          </Text>
-          <Text
-            style={[
-              Styles.poppinsRegular,
-              Styles.fontSize14,
-              Styles.lineHeight20,
-              Styles.colorGraniteGray,
-            ]}
-          >
-            This helps verify your identity for KYC compliance.
-          </Text>
-          <View style={[Styles.marginTop24]}>
-            <CustomTextInput
-              id="pan"
-              type={1}
-              label="PAN number"
-              isMandatory={true}
-              value={pan}
-              inputRef={panRef}
-              error={panError}
-              placeHolder="Enter PAN number"
-              editable={true}
-              focusId={focusId}
-              secureTextEntry={false}
-              returnKeyType="done"
-              maxLength={10}
-              autoCapitalize="characters"
-              autoFocus={false}
-              onChangeText={(val) => setPan(val)}
-              onBlur={() => _onBlurAnimation()}
-              onFocus={() => _onFocusAnimation('pan')}
-              autoCompleteType="none"
-              onSubmitEditing={() => panRef.current?.focus()}
-            />
-          </View>
+  // API Function - send otp
+  async function _sendOtp() {
+    const get = false;
+    const api = 'kyc/send-mobile-otp';
+    const token = null;
+    const params = {
+      mobile: phoneNumber,
+    };
+    try {
+      const response = await Service(get, api, params, token);
+      console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
+      if (response.status_code == 200) {
+        setShowOtpModal(true);
+      } else {
+        setShowOtpModal(false);
+        Toast.show({ type: 'failure', text1: response?.message });
+      }
+    } catch (err) {
+      console.log('Something went wrong', err);
+    }
+  }
 
-          <View style={[Styles.marginTop16]}>
-            <CustomDatePicker
-              label="Date of birth"
-              isMandatory={true}
-              type={1}
-              error={dobError}
-              value={dob}
-              maxDate={maxDate}
-              onConfirm={(val) => setDob(val)}
-            />
-          </View>
+  // API Function - verify pan
+  async function _verifyPan() {
+    const formattedDob = dob ? dob.replaceAll('-', '/') : '';
+    const get = false;
+    const api = 'kyc/verify-pan';
+    const token = null;
+    const params = {
+      pan: pan,
+      dob: formattedDob,
+    };
+    try {
+      const response = await Service(get, api, params, token);
+      console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
+      if (response.status_code == 200) {
+        setPanData(response?.data);
+        _sendOtp();
+      } else {
+        Toast.show({ type: 'failure', text1: response?.message });
+      }
+      setApiLoading(false);
+    } catch (err) {
+      console.log('Something went wrong', err);
+      setApiLoading(false);
+    }
+  }
+
+  // API - verify otp
+  async function _verifyOtp(otp: string) {
+    const get = false;
+    const api = 'kyc/verify-mobile-otp';
+    const token = null;
+    const params = {
+      mobile: phoneNumber,
+      otp: otp,
+    };
+    try {
+      const response = await Service(get, api, params, token);
+      console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
+      if (response.status_code == 200) {
+        setShowOtpModal(false);
+        navigation.replace('confirm-pan', { data: panData });
+      } else {
+        Toast.show({ type: 'failure', text1: response?.message });
+      }
+      setOtpLoader(false);
+    } catch (err) {
+      console.log('Something went wrong', err);
+      setOtpLoader(false);
+    }
+  }
+
+  return (
+    <SafeAreaView
+      style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}
+      forceInsets={CONSTANTS.forceInset}
+    >
+      <Statusbar type={1} />
+      <KeyboardAvoidingView
+        style={[Styles.flexOne]}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+      >
+        <View style={[Styles.paddingHorizontal16, Styles.paddingTop8]}>
+          <CustomNavBar navigationEnabled={true} type={1} title="Account Setup" />
         </View>
-      </ScrollView>
+        <ScrollView
+          keyboardShouldPersistTaps={'always'}
+          bounces={false}
+          overScrollMode="never"
+          showsVerticalScrollIndicator={false}
+          contentContainerStyle={[Styles.paddingBottom16, Styles.paddingHorizontal16]}
+        >
+          {/* <CustomNavBar navigationEnabled={true} type={1} title="Account setup" /> */}
+          <View>
+            <Text
+              style={[
+                Styles.poppinsMedium,
+                Styles.fontSize16,
+                Styles.lineHeight20,
+                Styles.colorBlack,
+                Styles.marginBottom4,
+              ]}
+            >
+              Enter your PAN number
+            </Text>
+            <Text
+              style={[
+                Styles.poppinsRegular,
+                Styles.fontSize14,
+                Styles.lineHeight20,
+                Styles.colorGraniteGray,
+              ]}
+            >
+              This helps verify your identity for KYC compliance.
+            </Text>
+            <View style={[Styles.marginTop24]}>
+              <CustomTextInput
+                id="pan"
+                type={1}
+                label="PAN number"
+                isMandatory={true}
+                value={pan}
+                inputRef={panRef}
+                error={panError}
+                placeHolder="Enter PAN number"
+                editable={true}
+                focusId={focusId}
+                secureTextEntry={false}
+                returnKeyType="done"
+                maxLength={10}
+                autoCapitalize="characters"
+                autoFocus={false}
+                onChangeText={(val) => setPan(val?.toLocaleUpperCase())}
+                onBlur={() => _onBlurAnimation()}
+                onFocus={() => _onFocusAnimation('pan')}
+                autoCompleteType="none"
+                onSubmitEditing={() => Keyboard.dismiss()}
+              />
+            </View>
+
+            <View style={[Styles.marginTop16]}>
+              <CustomDatePicker
+                label="Date of birth"
+                isMandatory={true}
+                type={1}
+                error={dobError}
+                value={dob}
+                maxDate={maxDate}
+                onConfirm={(val) => setDob(val)}
+              />
+            </View>
+          </View>
+        </ScrollView>
+      </KeyboardAvoidingView>
       <View style={[Styles.padding16, Styles.alignItemsCenter]}>
         <Text
           style={[
@@ -199,8 +311,8 @@ const AddPan: React.FC = () => {
       <View style={[Styles.margin16]}>
         <PrimaryButton
           type={1}
-          loading={false}
-          isDisabled={false}
+          loading={apiLoading}
+          isDisabled={apiLoading || pan.length != 10 || dob.length <= 0}
           card={false}
           label="Proceed to verify KYC"
           onPress={_handleOnPress}
@@ -214,7 +326,7 @@ const AddPan: React.FC = () => {
           title="Verify your PAN via OTP"
           description="Submit the OTP sent to your mobile number linked with Aadhaar to complete PAN verification."
           invalidOtp={invalidOtp}
-          loader={false}
+          loader={otpLoader}
           onPress={_handleOtp}
           onClose={() => setShowOtpModal(false)}
         />

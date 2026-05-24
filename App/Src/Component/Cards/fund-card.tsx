@@ -1,5 +1,14 @@
+/* File : fund-card.tsx
+ * Description : Fund card component
+ * Author URI : https://evoqins.com
+ * Integrations : NA
+ * Version : v1.1
+ */
+
 import React, { useEffect, useState } from 'react';
 import { View, Text, Image, TouchableOpacity } from 'react-native';
+
+// manual import
 import { COLORS, Styles } from '../../../Theme';
 import Images from '../../../Assets/Images';
 import Icon from '../../../Assets/icon';
@@ -8,6 +17,7 @@ import { _formatAmount, _formatToRupees } from '../../../Helper';
 
 type FundCardProps = {
   data: any;
+  returns: string;
   onPress: () => void;
 };
 
@@ -108,7 +118,7 @@ const FundCard: React.FC<FundCardProps> = (props: FundCardProps) => {
                   Styles.fontSize14,
                   Styles.lineHeight20,
                   Styles.colorBlack,
-                  Styles.Width188,
+                  Styles.Width172,
                 ]}
                 numberOfLines={2}
               >
@@ -121,7 +131,11 @@ const FundCard: React.FC<FundCardProps> = (props: FundCardProps) => {
                   Styles.poppinsMedium,
                   Styles.fontSize14,
                   Styles.lineHeight20,
-                  Styles.colorSuccessGreen,
+                  data?.returns?.returns_percentage > 0
+                    ? Styles.colorSuccessGreen
+                    : data?.returns?.returns_percentage < 0
+                    ? Styles.colorErrorRed
+                    : Styles.colorBlack,
                 ]}
               >
                 {data?.returns?.returns_percentage}%
@@ -134,35 +148,74 @@ const FundCard: React.FC<FundCardProps> = (props: FundCardProps) => {
                   Styles.colorBlack,
                 ]}
               >
-                Past returns
+                {props.returns} Past returns
               </Text>
             </View>
           </View>
           {data.properties.length > 0 && (
             <View style={[Styles.rowCenter, Styles.marginTop12]}>
               {data.properties.map((item: any, index: number) => (
-                <View
-                  key={index}
-                  style={[Styles.rowCenter, Styles.marginRight12, Styles.marginBottom8]}
-                >
-                  <View
-                    style={[
-                      Styles.HeightWidth4,
-                      Styles.backgroundColorSmokeGrey,
-                      Styles.borderRadius20,
-                      Styles.marginRight4,
-                    ]}
-                  />
-                  <Text
-                    style={[
-                      Styles.poppinsRegular,
-                      Styles.fontSize12,
-                      Styles.lineHeight16,
-                      Styles.colorSmokeGrey,
-                    ]}
-                  >
-                    {item.asset_sub_category}
-                  </Text>
+                <View style={[Styles.rowCenter]} key={index}>
+                  <View key={index} style={[Styles.rowCenter, Styles.marginRight12]}>
+                    <View
+                      style={[
+                        Styles.HeightWidth4,
+                        Styles.backgroundColorSmokeGrey,
+                        Styles.borderRadius20,
+                        Styles.marginRight4,
+                      ]}
+                    />
+                    <Text
+                      style={[
+                        Styles.poppinsRegular,
+                        Styles.fontSize12,
+                        Styles.lineHeight16,
+                        Styles.colorSmokeGrey,
+                      ]}
+                    >
+                      {item.asset_category}
+                    </Text>
+                  </View>
+                  <View key={index} style={[Styles.rowCenter, Styles.marginRight12]}>
+                    <View
+                      style={[
+                        Styles.HeightWidth4,
+                        Styles.backgroundColorSmokeGrey,
+                        Styles.borderRadius20,
+                        Styles.marginRight4,
+                      ]}
+                    />
+                    <Text
+                      style={[
+                        Styles.poppinsRegular,
+                        Styles.fontSize12,
+                        Styles.lineHeight16,
+                        Styles.colorSmokeGrey,
+                      ]}
+                    >
+                      {item.asset_sub_category}
+                    </Text>
+                  </View>
+                  <View key={index} style={[Styles.rowCenter, Styles.marginRight12]}>
+                    <View
+                      style={[
+                        Styles.HeightWidth4,
+                        Styles.backgroundColorSmokeGrey,
+                        Styles.borderRadius20,
+                        Styles.marginRight4,
+                      ]}
+                    />
+                    <Text
+                      style={[
+                        Styles.poppinsRegular,
+                        Styles.fontSize12,
+                        Styles.lineHeight16,
+                        Styles.colorSmokeGrey,
+                      ]}
+                    >
+                      {item.investment_style}
+                    </Text>
+                  </View>
                 </View>
               ))}
             </View>
@@ -185,7 +238,7 @@ const FundCard: React.FC<FundCardProps> = (props: FundCardProps) => {
                   Styles.colorBlack,
                 ]}
               >
-                ₹{_formatToRupees(data.min_sip)}
+                ₹{data.min_sip ? _formatToRupees(data.min_sip) : 0}
               </Text>
               <Text
                 style={[
@@ -195,10 +248,10 @@ const FundCard: React.FC<FundCardProps> = (props: FundCardProps) => {
                   Styles.colorSmokeGrey,
                 ]}
               >
-                Min. sip
+                Min. SIP
               </Text>
             </View>
-            <View style={[Styles.alignItemsCenter]}>
+            {/* <View style={[Styles.alignItemsCenter]}>
               <View style={[Styles.rowCenter]}>
                 <Text
                   style={[
@@ -223,7 +276,7 @@ const FundCard: React.FC<FundCardProps> = (props: FundCardProps) => {
               >
                 Rating
               </Text>
-            </View>
+            </View> */}
             <View>
               <TouchableOpacity
                 activeOpacity={0.8}

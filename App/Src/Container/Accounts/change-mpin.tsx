@@ -5,14 +5,22 @@
  * Version : v1.1
  */
 import React, { useRef, useState } from 'react';
-import { View, Text, ScrollView, TextInput, Keyboard } from 'react-native';
+import {
+  View,
+  Text,
+  ScrollView,
+  TextInput,
+  Keyboard,
+  KeyboardAvoidingView,
+  Platform,
+} from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { useNavigation } from '@react-navigation/native';
 
 // manual import
 import { Styles } from '../../../Theme';
-import { Statusbar } from '../../Component/StatusBar';
+import { Statusbar } from '../../Component/Statusbar';
 import { CustomNavBar } from '../../Component/Header';
 import { OtpInput } from '../../Component/FormElements';
 import { PrimaryButton } from '../../Component/Button';
@@ -88,55 +96,60 @@ const ChangeMpin: React.FC = () => {
   return (
     <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]} edges={['top']}>
       <Statusbar type={1} />
-      <ScrollView
-        keyboardShouldPersistTaps={'always'}
-        bounces={false}
-        overScrollMode="never"
-        showsVerticalScrollIndicator={false}
-        contentContainerStyle={[Styles.padding16]}
+      <KeyboardAvoidingView
+        style={[Styles.flexOne]}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
       >
-        <CustomNavBar navigationEnabled={true} type={1} title="Change MPIN" />
-        <View style={[Styles.marginVertical8]}>
-          <Text
-            style={[
-              Styles.poppinsRegular,
-              Styles.fontSize14,
-              Styles.lineHeight22,
-              Styles.colorTextBlack,
-            ]}
-          >
-            For your security, please enter your current 4-digit PIN.
-          </Text>
-        </View>
-        <View style={[Styles.marginTop16]}>
-          <OtpInput
-            id={'pin'}
-            label={'Enter old 4 Digit PIN'}
-            type={2}
-            isPin={false}
-            value={pin}
-            error={pinError}
-            autoFocus={true}
-            pinInvalid={invalidPin}
-            inputRef={pinRef}
-            focusId={focusId}
-            onFocus={() => _onFocusAnimation('pin')}
-            onBlur={() => _onBlurAnimation()}
-            onChangeValue={_handlePin}
-            onSubmit={() => Keyboard.dismiss()}
-          />
-        </View>
-        <View style={[Styles.marginTop24]}>
-          <PrimaryButton
-            type={1}
-            label={'Continue'}
-            isDisabled={false}
-            loading={false}
-            card={false}
-            onPress={_handleContinue}
-          />
-        </View>
-      </ScrollView>
+        <ScrollView
+          keyboardShouldPersistTaps={'always'}
+          bounces={false}
+          overScrollMode="never"
+          showsVerticalScrollIndicator={false}
+          contentContainerStyle={[Styles.padding16]}
+        >
+          <CustomNavBar navigationEnabled={true} type={1} title="Change MPIN" />
+          <View style={[Styles.marginVertical8]}>
+            <Text
+              style={[
+                Styles.poppinsRegular,
+                Styles.fontSize14,
+                Styles.lineHeight22,
+                Styles.colorTextBlack,
+              ]}
+            >
+              For your security, please enter your current 4-digit PIN.
+            </Text>
+          </View>
+          <View style={[Styles.marginTop16]}>
+            <OtpInput
+              id={'pin'}
+              label={'Enter old 4 Digit PIN'}
+              type={2}
+              isPin={false}
+              value={pin}
+              error={pinError}
+              autoFocus={true}
+              pinInvalid={invalidPin}
+              inputRef={pinRef}
+              focusId={focusId}
+              onFocus={() => _onFocusAnimation('pin')}
+              onBlur={() => _onBlurAnimation()}
+              onChangeValue={_handlePin}
+              onSubmit={() => Keyboard.dismiss()}
+            />
+          </View>
+          <View style={[Styles.marginTop24]}>
+            <PrimaryButton
+              type={1}
+              label={'Continue'}
+              isDisabled={false}
+              loading={false}
+              card={false}
+              onPress={_handleContinue}
+            />
+          </View>
+        </ScrollView>
+      </KeyboardAvoidingView>
     </SafeAreaView>
   );
 };

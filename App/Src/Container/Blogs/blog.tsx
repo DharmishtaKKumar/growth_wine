@@ -17,10 +17,10 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Styles } from '../../../Theme';
-import { Statusbar } from '../../Component/StatusBar';
+import { Statusbar } from '../../Component/Statusbar';
 import LinearGradient from 'react-native-linear-gradient';
 import { StackNavigationProp } from '@react-navigation/stack';
-import { useNavigation } from '@react-navigation/native';
+import { useIsFocused, useNavigation } from '@react-navigation/native';
 
 //manual imports
 import Images from '../../../Assets/Images';
@@ -28,104 +28,8 @@ import { BlogCard } from '../../Component/Cards';
 import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
 import COLOUR from '../../../Theme/colors';
-
-const BLOG_DATA = [
-  {
-    id: 1,
-    name: 'Brad hugue',
-    date: '21 Apr 2025',
-    content: 'How to Set Realistic Financial Goals (And Actually Achieve Them)',
-    icon: Images.blog1,
-    recommended: true,
-  },
-  {
-    id: 2,
-    name: 'Brad hugue',
-    date: '21 Apr 2025',
-    content: 'How to Set Realistic Financial Goals (And Actually Achieve Them)',
-    icon: Images.blog1,
-    recommended: true,
-  },
-  {
-    id: 3,
-    name: 'Brad hugue',
-    date: '21 Apr 2025',
-    content: 'How to Set Realistic Financial Goals (And Actually Achieve Them)',
-    icon: Images.blog1,
-    recommended: false,
-  },
-  {
-    id: 4,
-    name: 'Brad hugue',
-    date: '21 Apr 2025',
-    content: 'How to Set Realistic Financial Goals (And Actually Achieve Them)',
-    icon: Images.blog1,
-    recommended: false,
-  },
-  {
-    id: 5,
-    name: 'Brad hugue',
-    date: '21 Apr 2025',
-    content: 'How to Set Realistic Financial Goals (And Actually Achieve Them)',
-    icon: Images.blog1,
-    recommended: false,
-  },
-];
-
-const FILTER_LIST = [
-  { id: 1, name: 'All' },
-  {
-    id: 2,
-    name: 'Investing',
-  },
-  {
-    id: 3,
-    name: 'Market & Economy',
-  },
-  {
-    id: 4,
-    name: 'Financial Planning',
-  },
-];
-
-const BLOG_LIST = [
-  {
-    id: 1,
-    category: 'Investing',
-    date: '21 Apr 2025',
-    icon: Images.blog_icon_image,
-    blogImage: Images.blog1,
-    user_name: 'Brad hugue',
-    content: 'What Is Risk Appetite and Why It Matters in Investing',
-  },
-  {
-    id: 2,
-    category: 'Market & Economy',
-    date: '21 Apr 2025',
-    icon: Images.blog_icon_image,
-    blogImage: Images.blog1,
-    user_name: 'Brad hugue',
-    content: 'How to Set Realistic Financial Goals (And Actually Achieve Them)',
-  },
-  {
-    id: 3,
-    category: 'Financial Planning',
-    date: '21 Apr 2025',
-    icon: Images.blog_icon_image,
-    blogImage: Images.blog1,
-    user_name: 'Brad hugue',
-    content: '5 Common Mistakes New Investors Make — And How to Avoid Them',
-  },
-  {
-    id: 4,
-    category: 'Investing',
-    date: '21 Apr 2025',
-    icon: Images.blog_icon_image,
-    blogImage: Images.blog1,
-    user_name: 'Brad hugue',
-    content: 'Decoding Mutual Fund Categories: Which One is Right for You?',
-  },
-];
+import { Service } from '../../../Service';
+import { EmptyList, ScreenLoader } from '../../Component/Others';
 
 // Define the parameter types for each screen in the stack
 type RootStackParamList = {
@@ -139,21 +43,35 @@ const Blogs: React.FC = () => {
   // navigation declaration
   const navigation = useNavigation<NavigationType>();
 
+  const isFocused = useIsFocused();
+
   //useState variables
   // const [isBookMark, setIsBookMark] = useState<boolean>(false);
+  const [filterData, setFilterData] = useState<any>([]);
   const [filterId, setFilterId] = useState<number>(1);
-  const [blogListData, setBlogListData] = useState<any>();
+  const [blogListData, setBlogListData] = useState<any>([]);
+  const [blogList, setBlogList] = useState<any>([]);
+  const [screenLoader, setScreenLoader] = useState<boolean>(true);
+  const [listLoading, setListLoading] = useState<boolean>(false);
 
   useEffect(() => {
-    const filter_name = FILTER_LIST.filter((item) => item.id == filterId);
-    const filter_data = BLOG_LIST.filter((item) => item.category === filter_name[0].name);
-    console.log('filter_data:', filter_data);
-    if (filter_name[0].name != 'All') {
-      setBlogListData(filter_data);
-    } else {
-      setBlogListData(BLOG_LIST);
+    if (isFocused) {
+      _getBlogList();
+      _getFilteredList(filterId);
     }
-  }, [filterId]);
+  }, [isFocused, filterId]);
+
+  // useEffect(() => {
+  //   const filter_name = filterData.find((item: any) => item?.value == filterId);
+
+  //   if (!filter_name || filter_name.label === 'All') {
+  //     // Show all blogs
+  //     setBlogListData(blogList);
+  //   } else {
+  //     const filter_data = blogList.filter((item: any) => item?.blog_category === filter_name.label);
+  //     setBlogListData(filter_data);
+  //   }
+  // }, [filterId, blogList, filterData]);
 
   //Function to handle the bookmark
   // const _handleBookMark = () => {
@@ -165,19 +83,64 @@ const Blogs: React.FC = () => {
   const _handleFilterOption = (id: number) => {
     console.log('id ::', id);
     setFilterId(id);
+    _getFilteredList(id);
   };
 
   // handling blog press
-  const _handleBlogCard = async (id: number) => {
+  const _handleBlogCard = (id: number) => {
     console.log('id', id);
-    navigation.navigate('blog-detail');
-    // const goal_data = GOAL_CARD.filter((item) => item.id == id);
-    // navigation.navigate('goal-detail', { data: goal_data });
+    navigation.navigate('blog-detail', { id: id });
   };
 
   const _handleBookMark = () => {
     navigation.navigate('blog-book-mark');
   };
+
+  // API Function - get blog list
+  async function _getBlogList() {
+    const get = true;
+    const api = 'blog/get-blog';
+    const token = null;
+    const params = null;
+    try {
+      const response = await Service(get, api, params, token);
+      console.log(api, '==>', JSON.stringify(response));
+      if (response.status_code == 200) {
+        setBlogList(response?.data?.trending_list);
+        setFilterData(response?.data?.blog_category);
+      }
+      setScreenLoader(false);
+    } catch (err) {
+      console.log('Something went wrong while fetching data', err);
+      setScreenLoader(false);
+    }
+  }
+
+  // API Function - get filtered list
+  async function _getFilteredList(id: number) {
+    setListLoading(true);
+    const get = false;
+    const api = 'blog/list';
+    const token = null;
+    const params = {
+      blog_category: id ? id : filterId,
+      page_num: 1,
+      page_size: 12,
+    };
+    try {
+      const response = await Service(get, api, params, token);
+      console.log(api, '==>', JSON.stringify(response));
+      if (response.status_code == 200) {
+        setBlogListData(response?.data?.blog[0]);
+      }
+      setScreenLoader(false);
+      setListLoading(false);
+    } catch (err) {
+      console.log('Something went wrong while fetching data', err);
+      setScreenLoader(false);
+      setListLoading(false);
+    }
+  }
 
   //Inline component for blog card
   const BlogCards: React.FC<{
@@ -187,11 +150,12 @@ const Blogs: React.FC = () => {
     date: string;
     image: string;
     recommended: boolean;
-  }> = ({ name, date, content, image, recommended }) => {
+    authorImage: string;
+  }> = ({ name, date, content, image, recommended, authorImage }) => {
     return (
       <View>
         <ImageBackground
-          source={image}
+          source={{ uri: image }}
           style={[
             Styles.Height254,
             Styles.Width254,
@@ -200,6 +164,7 @@ const Blogs: React.FC = () => {
             Styles.marginTopMinus15,
             Styles.overFlow,
           ]}
+          resizeMode="contain"
         >
           <LinearGradient
             colors={['#00000000', '#000000']}
@@ -216,8 +181,13 @@ const Blogs: React.FC = () => {
             >
               <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginBottom8]}>
                 <Image
-                  source={Images.blog_icon_image}
-                  style={[Styles.Height18, Styles.Width18, Styles.marginRight4]}
+                  source={{ uri: authorImage }}
+                  style={[
+                    Styles.Height18,
+                    Styles.Width18,
+                    Styles.marginRight4,
+                    Styles.borderRadius32,
+                  ]}
                 />
                 <Text
                   style={[
@@ -315,150 +285,174 @@ const Blogs: React.FC = () => {
   };
 
   return (
-    <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorDark]} edges={['top']}>
+    <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]} edges={['top']}>
+      {/* status bar */}
+      <Statusbar type={1} />
       <View
         style={[
           Styles.flexGrowOne,
           Styles.backgroundColorWhite,
-          Styles.paddingTop24,
+          // Styles.paddingTop24,
           Styles.paddingHorizontal16,
         ]}
       >
-        {/* status bar */}
-        <Statusbar type={1} />
-        <ScrollView
-          keyboardShouldPersistTaps={'always'}
-          bounces={false}
-          overScrollMode="never"
-          showsVerticalScrollIndicator={false}
-        >
-          <>
-            <View style={[Styles.row, Styles.spaceBetween, Styles.paddingBottom16]}>
+        {screenLoader == true ? (
+          <View style={[Styles.flexOne, Styles.center]}>
+            <ScreenLoader type={2} />
+          </View>
+        ) : (
+          <ScrollView
+            keyboardShouldPersistTaps={'always'}
+            bounces={false}
+            overScrollMode="never"
+            showsVerticalScrollIndicator={false}
+          >
+            <>
+              <View style={[Styles.row, Styles.spaceBetween, Styles.paddingBottom16]}>
+                <Text
+                  style={[
+                    Styles.fontSize16,
+                    Styles.lineHeight20,
+                    Styles.poppinsSemiBold,
+                    Styles.colorBlack,
+                    Styles.paddingTop24,
+                  ]}
+                >
+                  Growthvine Stories
+                </Text>
+                <TouchableOpacity activeOpacity={0.7} onPress={() => _handleBookMark()}>
+                  <Icon name={'bookmark'} size={scaleWidth(16)} color={COLOUR.BLACK} />
+                </TouchableOpacity>
+              </View>
+              <ScrollView
+                horizontal
+                showsVerticalScrollIndicator={false}
+                showsHorizontalScrollIndicator={false}
+                overScrollMode="never"
+              >
+                {blogList.map((item, index) => {
+                  return (
+                    <View
+                      style={[Styles.marginRight16, Styles.marginTop24]}
+                      key={`carousel-item-${index}`}
+                    >
+                      <BlogCards
+                        id={item.blog_id}
+                        name={item.author}
+                        date={item.published_on}
+                        content={item.title}
+                        image={item.image}
+                        authorImage={item?.author_image}
+                        recommended={item.recommended}
+                      />
+                    </View>
+                  );
+                })}
+              </ScrollView>
+            </>
+
+            <View style={[Styles.paddingTop20]}>
               <Text
                 style={[
-                  Styles.fontSize16,
+                  Styles.fontSize14,
                   Styles.lineHeight20,
-                  Styles.poppinsSemiBold,
                   Styles.colorBlack,
+                  Styles.poppinsSemiBold,
                 ]}
               >
-                Growthvine Stories
+                For you
               </Text>
-              <TouchableOpacity activeOpacity={0.7} onPress={() => _handleBookMark()}>
-                <Icon name={'bookmark'} size={scaleWidth(16)} color={COLOUR.BLACK} />
-              </TouchableOpacity>
             </View>
-            <ScrollView
-              horizontal
-              showsVerticalScrollIndicator={false}
-              showsHorizontalScrollIndicator={false}
-              overScrollMode="never"
-            >
-              {BLOG_DATA.map((item, index) => {
-                return (
-                  <View
-                    style={[Styles.marginRight16, Styles.marginTop24]}
-                    key={`carousel-item-${index}`}
-                  >
-                    <BlogCards
-                      id={item.id}
-                      name={item.name}
-                      date={item.date}
-                      content={item.content}
-                      image={item.icon}
-                      recommended={item.recommended}
-                    />
-                  </View>
-                );
-              })}
-            </ScrollView>
-          </>
 
-          <View style={[Styles.paddingTop20]}>
-            <Text
-              style={[
-                Styles.fontSize14,
-                Styles.lineHeight20,
-                Styles.colorBlack,
-                Styles.poppinsSemiBold,
-              ]}
-            >
-              For you
-            </Text>
-          </View>
-
-          <View style={[Styles.paddingTop16]}>
-            <FlatList
-              data={FILTER_LIST}
-              bounces={false}
-              horizontal={true}
-              overScrollMode={'never'}
-              keyboardShouldPersistTaps="always"
-              showsVerticalScrollIndicator={false}
-              showsHorizontalScrollIndicator={false}
-              style={[Styles.flexGrowOne]}
-              keyExtractor={(item, i) => `key-${i}`}
-              renderItem={({ item }) => {
-                return (
-                  <TouchableOpacity
-                    activeOpacity={0.7}
-                    onPress={() => _handleFilterOption(item.id)}
-                    style={[
-                      Styles.paddingHorizontal12,
-                      Styles.paddingVertical6,
-                      item.id == filterId
-                        ? Styles.backgroundColorLavender
-                        : Styles.backgroundColorPinkishGrey,
-                      Styles.borderRadius82,
-                      Styles.marginRight8,
-                    ]}
-                  >
-                    <Text
+            <View style={[Styles.paddingTop16]}>
+              <FlatList
+                data={filterData}
+                bounces={false}
+                horizontal={true}
+                overScrollMode={'never'}
+                keyboardShouldPersistTaps="always"
+                showsVerticalScrollIndicator={false}
+                showsHorizontalScrollIndicator={false}
+                style={[Styles.flexGrowOne]}
+                keyExtractor={(item, i) => `key-${i}`}
+                renderItem={({ item }) => {
+                  return (
+                    <TouchableOpacity
+                      activeOpacity={0.7}
+                      onPress={() => _handleFilterOption(item.value)}
                       style={[
-                        Styles.fontSize12,
-                        Styles.lineHeight14,
-                        Styles.poppinsMedium,
-                        item.id == filterId ? Styles.colorWhite : Styles.colorBlack,
+                        Styles.paddingHorizontal12,
+                        Styles.paddingVertical6,
+                        item?.value == filterId
+                          ? Styles.backgroundColorLavender
+                          : Styles.backgroundColorPinkishGrey,
+                        Styles.borderRadius82,
+                        Styles.marginRight8,
                       ]}
                     >
-                      {item.name}
-                    </Text>
-                  </TouchableOpacity>
-                );
-              }}
-            />
-          </View>
+                      <Text
+                        style={[
+                          Styles.fontSize12,
+                          Styles.lineHeight14,
+                          Styles.poppinsMedium,
+                          item?.value == filterId ? Styles.colorWhite : Styles.colorBlack,
+                        ]}
+                      >
+                        {item.label}
+                      </Text>
+                    </TouchableOpacity>
+                  );
+                }}
+              />
+            </View>
 
-          <View style={[Styles.paddingTop16]}>
-            <FlatList
-              data={blogListData}
-              bounces={false}
-              overScrollMode={'never'}
-              keyboardShouldPersistTaps="always"
-              showsVerticalScrollIndicator={false}
-              style={[Styles.flexGrowOne]}
-              keyExtractor={(item, i) => `key-${i}`}
-              renderItem={({ item }) => {
-                return (
-                  <View>
-                    <BlogCard
-                      border_radius={true}
-                      id={item.id}
-                      book_mark_icon={false}
-                      category={item.category}
-                      date={item.date}
-                      user_name={item.user_name}
-                      user_image={item.icon}
-                      blog_image={item.blogImage}
-                      content={item.content}
-                      onPress={(id) => _handleBlogCard(id)}
+            <View style={[Styles.paddingTop16]}>
+              {listLoading == true ? (
+                <View style={[Styles.center]}>
+                  <ScreenLoader type={2} />
+                </View>
+              ) : (
+                <>
+                  {blogListData?.length > 0 ? (
+                    <FlatList
+                      data={blogListData}
+                      bounces={false}
+                      overScrollMode={'never'}
+                      keyboardShouldPersistTaps="always"
+                      showsVerticalScrollIndicator={false}
+                      style={[Styles.flexGrowOne]}
+                      keyExtractor={(item, i) => `key-${i}`}
+                      renderItem={({ item }) => {
+                        return (
+                          <TouchableOpacity
+                            activeOpacity={0.7}
+                            onPress={() => _handleBlogCard(item?.blog_id)}
+                          >
+                            <BlogCard
+                              border_radius={true}
+                              id={item.blog_id}
+                              book_mark_icon={false}
+                              category={item.blog_category}
+                              date={item.published_on}
+                              user_name={item.author}
+                              user_image={item.author_image}
+                              blog_image={item.image}
+                              content={item.title}
+                            />
+                          </TouchableOpacity>
+                        );
+                      }}
                     />
-                  </View>
-                );
-              }}
-            />
-          </View>
-        </ScrollView>
+                  ) : (
+                    <View>
+                      <EmptyList title="No data found" />
+                    </View>
+                  )}
+                </>
+              )}
+            </View>
+          </ScrollView>
+        )}
       </View>
     </SafeAreaView>
   );

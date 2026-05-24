@@ -6,6 +6,8 @@
  */
 import React, { useEffect, useState } from 'react';
 import { Image, Text, TextInput, TouchableOpacity, View } from 'react-native';
+
+// manual import
 import { COLORS, Styles } from '../../../Theme';
 import { scaleWidth } from '../../../Helper/responsive';
 import COUNTRY from '../../../Helper/countries-list.json';
@@ -31,6 +33,7 @@ type PhoneInputProps = {
   error: string;
   editable?: boolean;
   inputRef?: React.Ref<TextInput>;
+  countryList?: any[];
   onFocus?: () => void;
   onBlur?: () => void;
   onChangeText?: (text: string) => void;
@@ -43,7 +46,9 @@ const PhoneInput: React.FC<PhoneInputProps> = (props: PhoneInputProps) => {
   const [selectedCountry, setSelectedCountry] = useState<any>({});
 
   useEffect(() => {
-    const data = COUNTRY.COUNTRY_DATA.find((item: any) => item.country_code === props.countryCode);
+    const countryData = props.countryList ?? COUNTRY.COUNTRY_DATA;
+    const data = countryData.find((item: any) => item.country_code === props.countryCode);
+    // const data = COUNTRY.COUNTRY_DATA.find((item: any) => item.country_code === props.countryCode);
     if (data) setSelectedCountry(data);
   }, [props.countryCode]);
 
@@ -60,26 +65,6 @@ const PhoneInput: React.FC<PhoneInputProps> = (props: PhoneInputProps) => {
     props.onChangeCountryCode?.(selected_country);
   };
 
-  // let {
-  //   label,
-  //   value,
-  //   placeHolder,
-  //   onChangeText,
-  //   onSubmitEditing,
-  //   editable = true,
-  //   autoFocus,
-  //   returnKeyType,
-  //   secureTextEntry,
-  //   autoCapitalize,
-  //   autoCompleteType,
-  //   maxLength,
-  //   error,
-  //   inputRef,
-  //   onFocus,
-  //   onBlur,
-  //   isMandatory,
-  // } = props;
-
   return (
     <View>
       {/* Label */}
@@ -94,11 +79,11 @@ const PhoneInput: React.FC<PhoneInputProps> = (props: PhoneInputProps) => {
         style={[
           Styles.rowCenter,
           Styles.Height48,
-          Styles.borderWidth1,
+          props.type == 3 ? Styles.borderBottomWidth05 : Styles.borderWidth1,
           Styles.borderRadius8,
           Styles.borderColorGrey,
           Styles.marginTop8,
-          Styles.paddingHorizontal16,
+          props.type != 3 && Styles.paddingHorizontal16,
         ]}
       >
         <View style={[Styles.flexOne, Styles.rowCenter, Styles.Height48]}>
@@ -160,7 +145,10 @@ const PhoneInput: React.FC<PhoneInputProps> = (props: PhoneInputProps) => {
               maxLength={props.maxLength}
               autoCapitalize={props.autoCapitalize}
               autoFocus={props.autoFocus}
-              onChangeText={props.onChangeText}
+              onChangeText={(text: string) => {
+                const formatted_text = text.replace(/\s/g, '');
+                props.onChangeText?.(formatted_text);
+              }}
               onSubmitEditing={props.onSubmitEditing}
               placeholderTextColor={COLORS.LIGHT_GREY}
               selectionColor={COLORS.LIGHT_GREY}
@@ -194,7 +182,7 @@ const PhoneInput: React.FC<PhoneInputProps> = (props: PhoneInputProps) => {
         <CountryModal
           show={showModal}
           type={1}
-          data={COUNTRY.COUNTRY_DATA}
+          data={props.countryList ?? COUNTRY.COUNTRY_DATA}
           selectedId={selectedCountry}
           onClose={_handleCloseModal}
           onSelect={_handleOnSelection}

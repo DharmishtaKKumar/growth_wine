@@ -7,16 +7,20 @@
 
 import React, { JSX, useEffect } from 'react';
 import { LogBox, NativeModules, Platform, Text } from 'react-native';
-import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import Orientation from 'react-native-orientation-locker';
 import Toast, { BaseToast, ToastProps } from 'react-native-toast-message';
 import { GoogleSignin } from '@react-native-google-signin/google-signin';
+import { OneSignal } from 'react-native-onesignal';
+import * as Sentry from '@sentry/react-native';
 
 // navigation import
-import { NavigationContainer } from '@react-navigation/native';
+import { NavigationContainer, useNavigation } from '@react-navigation/native';
 import { createStackNavigator, TransitionPresets } from '@react-navigation/stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createDrawerNavigator } from '@react-navigation/drawer';
+import { attachInterceptor } from '../Service/service';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 // custom navigation
 import TabElement from './Tabs/tab-element';
@@ -42,6 +46,7 @@ import {
   Unlock,
   ForgotPin,
   ResetPin,
+  VerifyPhone,
 } from '../Src/Container/Auth';
 import {
   RetakeRisk,
@@ -52,7 +57,7 @@ import {
 } from '../Src/Container/RiskProfile';
 // import { Onboarding } from '../Src/Container/Introduction';
 import { Home } from '../Src/Container/Home';
-import { Onboarding, Test } from '../Src/Container/Introduction';
+import { Onboarding } from '../Src/Container/Introduction';
 import { scaleWidth } from '../Helper/responsive';
 import { Portfolio, PortfolioDetail, Redeem } from '../Src/Container/Portfolio';
 import { BasketDetail, BasketInvest, BasketList, BasketsBreakdown } from '../Src/Container/Baskets';
@@ -69,7 +74,7 @@ import {
   Retirement,
   Wedding,
 } from '../Src/Container/Goal';
-import { Webview } from '../Src/Container/Web-view';
+import { Webviews } from '../Src/Container/Web-view';
 import { FundDetail, FundList } from '../Src/Container/Funds';
 import { BlogBookMark, BlogDetail, Blogs } from '../Src/Container/Blogs';
 import DrawerContent from './Drawer/drawer-content';
@@ -110,14 +115,32 @@ import { OrderDetail, OrderList } from '../Src/Container/Orders';
 import { View } from 'react-native';
 import Icon from '../Assets/icon';
 
-import { Provider as ReduxProvider } from 'react-redux';
+import { Provider as ReduxProvider, useSelector } from 'react-redux';
 import { Store } from '../Store';
+import Config from 'react-native-config';
+import { NotificationList } from '../Src/Container/Notifications';
 
 // screen import
 // navigation variable
 const Stack = createStackNavigator();
 const Tab = createBottomTabNavigator();
 const Drawer = createDrawerNavigator();
+
+const navigationIntegration = Sentry.reactNavigationIntegration({
+  enableTimeToInitialDisplay: true,
+});
+
+if (Config.SENTRY_DSN) {
+  Sentry.init({
+    dsn: Config.SENTRY_DSN,
+    debug: __DEV__,
+    enabled: true,
+    environment: Config.ENV ?? (__DEV__ ? 'dev' : 'production'),
+    tracesSampleRate: __DEV__ ? 1.0 : 0.2,
+    integrations: [navigationIntegration],
+    enableNativeFramesTracking: true,
+  });
+}
 
 // @ts-expect-error: third-party lib has incorrect types
 Text.defaultProps = { allowFontScaling: false };
@@ -247,37 +270,74 @@ export const toastConfig: Record<string, (props: ToastProps) => JSX.Element> = {
   ),
 };
 
+// Android 15+ (API 35) enforces edge-to-edge, so the nav bar overlaps content.
+// Add the bottom safe-area inset (0 on older Android) so the toast clears it.
+const AppToast = (): JSX.Element => {
+  const insets = useSafeAreaInsets();
+  const bottomOffset = Platform.OS === 'android' ? 20 + insets.bottom : 20;
+  return (
+    <Toast
+      position="bottom"
+      bottomOffset={bottomOffset}
+      config={toastConfig}
+      autoHide={true}
+      swipeable={false}
+      onPress={() => {
+        Toast.hide();
+      }}
+    />
+  );
+};
+function DrawerIntentHandler() {
+  const navigation = useNavigation();
+  const basketIntent = useSelector((state: any) => state.Reducer.BASKET_NAV_INTENT);
+
+  useEffect(() => {
+    if (basketIntent?.navigate == true) {
+      navigation.navigate('start-your-risk');
+      Store.dispatch({ type: 'CLEAR_BASKET_NAV_INTENT' });
+    }
+  }, [basketIntent]);
+
+  return null;
+}
+
 //INLINE COMPONENT - drawer component
 function DrawerScreen() {
   return (
-    <Drawer.Navigator
-      drawerPosition="right"
-      drawerType="front"
-      drawerContent={(props) => <DrawerContent {...props} />}
-      screenOptions={{
-        drawerStyle: {
-          width: scaleWidth(360),
-          overflow: 'hidden',
-        },
-        headerShown: false, // hide drawer header if needed
-      }}
-    >
-      <Drawer.Screen
-        name="Tabs"
-        component={Tabs}
-        options={{
-          headerShown: false,
-          ...TransitionPresets.SlideFromLeftIOS,
+    <>
+      <DrawerIntentHandler />
+      <Drawer.Navigator
+        drawerPosition="right"
+        drawerType="front"
+        drawerContent={(props) => <DrawerContent {...props} />}
+        screenOptions={{
+          drawerStyle: {
+            width: scaleWidth(360),
+            overflow: 'hidden',
+          },
+          headerShown: false, // hide drawer header if needed
         }}
-      />
-    </Drawer.Navigator>
+      >
+        <Drawer.Screen
+          name="Tabs"
+          component={Tabs}
+          options={{
+            headerShown: false,
+            ...TransitionPresets.SlideFromLeftIOS,
+          }}
+        />
+      </Drawer.Navigator>
+    </>
   );
 }
 
 // INLINE COMPONENT - bottom tab component
 function Tabs() {
+  const insets = useSafeAreaInsets();
   return (
     <Tab.Navigator
+      backBehavior="initialRoute"
       initialRouteName="home"
       screenOptions={{
         headerShadowVisible: true,
@@ -286,7 +346,8 @@ function Tabs() {
         tabBarHideOnKeyboard: true,
         tabBarStyle: {
           backgroundColor: '#0F0F0F',
-          height: scaleWidth(70),
+          height: Platform.OS == 'android' ? scaleWidth(70) + insets.bottom : scaleWidth(70),
+          paddingBottom: insets.bottom,
         },
       }}
     >
@@ -347,14 +408,6 @@ function Introductions() {
           ...TransitionPresets.SlideFromRightIOS,
         }}
       />
-      <Stack.Screen
-        name="test"
-        component={Test}
-        options={{
-          headerShown: false,
-          ...TransitionPresets.SlideFromRightIOS,
-        }}
-      />
     </Stack.Navigator>
   );
 }
@@ -388,40 +441,16 @@ function SignUpStack() {
         }}
       />
       <Stack.Screen
+        name="verify-phone"
+        component={VerifyPhone}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
         name="create-pin"
         component={CreatePin}
-        options={{
-          headerShown: false,
-          ...TransitionPresets.SlideFromRightIOS,
-        }}
-      />
-      <Stack.Screen
-        name="start-your-risk"
-        component={StartYourRisk}
-        options={{
-          headerShown: false,
-          ...TransitionPresets.SlideFromRightIOS,
-        }}
-      />
-      <Stack.Screen
-        name="risk-question"
-        component={RiskQuestion}
-        options={{
-          headerShown: false,
-          ...TransitionPresets.SlideFromRightIOS,
-        }}
-      />
-      <Stack.Screen
-        name="risk-build-portfolio"
-        component={RiskBuildPortfolio}
-        options={{
-          headerShown: false,
-          ...TransitionPresets.SlideFromRightIOS,
-        }}
-      />
-      <Stack.Screen
-        name="risk-growth"
-        component={RiskGrowth}
         options={{
           headerShown: false,
           ...TransitionPresets.SlideFromRightIOS,
@@ -628,6 +657,14 @@ function SignIn() {
         }}
       />
       <Stack.Screen
+        name="notification-list"
+        component={NotificationList}
+        options={{
+          headerShown: false,
+          ...TransitionPresets.SlideFromRightIOS,
+        }}
+      />
+      <Stack.Screen
         name="fund-list"
         component={FundList}
         options={{
@@ -661,7 +698,7 @@ function SignIn() {
       />
       <Stack.Screen
         name="web-view"
-        component={Webview}
+        component={Webviews}
         options={{
           headerShown: false,
           ...TransitionPresets.SlideFromRightIOS,
@@ -986,8 +1023,21 @@ function SignIn() {
 }
 
 const App: React.FC = () => {
+  console.log('router entry point');
+  // Function - initialize onesignal
+  async function _initializeOnesignal() {
+    console.log('calling one signal function');
+
+    // OneSignal Initialization
+    OneSignal.initialize(Config.ONESIGNAL_APP_ID);
+    OneSignal.Notifications.requestPermission(true);
+    const device_id = await OneSignal.User.pushSubscription.getIdAsync();
+    console.log('Device ID::::', device_id);
+  }
+
   useEffect(() => {
     LogBox.ignoreAllLogs(true);
+    _initializeOnesignal();
   }, []);
 
   const [state, dispatch] = React.useReducer(
@@ -1146,35 +1196,37 @@ const App: React.FC = () => {
     }
   }
 
+  useEffect(() => {
+    attachInterceptor(authContext.signOut);
+  }, []);
+
   return (
     <ReduxProvider store={Store}>
       <SafeAreaProvider>
         <AuthContext.Provider value={authContext}>
-          <NavigationContainer key={state.userToken + '-' + state.unlock}>
-            {state.isLoading == false && state.appInstallationStatus == null ? (
-              <Introductions />
-            ) : state.userToken == null ? (
-              <SignUpStack />
-            ) : state.unlock == false ? (
-              <LoginStack />
-            ) : (
-              <SignIn />
-            )}
-          </NavigationContainer>
-          <Toast
-            position="bottom"
-            bottomOffset={20}
-            config={toastConfig}
-            autoHide={true}
-            swipeable={false}
-            onPress={() => {
-              Toast.hide();
-            }}
-          />
+          <SafeAreaView style={{ backgroundColor: 'white', flexGrow: 1 }} edges={[]}>
+            <NavigationContainer
+              key={state.userToken + '-' + state.unlock}
+              ref={navigationIntegration.registerNavigationContainer}
+            >
+              {state.isLoading == false &&
+                (state.appInstallationStatus == null ? (
+                  <Introductions />
+                ) : state.userToken == null ? (
+                  <SignUpStack />
+                ) : state.unlock == false ? (
+                  <LoginStack />
+                ) : (
+                  <SignIn />
+                ))}
+            </NavigationContainer>
+          </SafeAreaView>
+
+          <AppToast />
         </AuthContext.Provider>
       </SafeAreaProvider>
     </ReduxProvider>
   );
 };
 
-export default App;
+export default Sentry.wrap(App);

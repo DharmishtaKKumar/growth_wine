@@ -12,7 +12,7 @@ import { useNavigation } from '@react-navigation/native';
 
 // manual import
 import { COLORS, Styles } from '../../../Theme';
-import { Statusbar } from '../../Component/StatusBar';
+import { Statusbar } from '../../Component/Statusbar';
 import { CustomNavBar } from '../../Component/Header';
 import { scaleWidth } from '../../../Helper/responsive';
 import Icon from '../../../Assets/icon';
@@ -20,6 +20,7 @@ import Images from '../../../Assets/Images';
 import { FingerPrintAuthModal } from '../../Component/Modal';
 import ReactNativeBiometrics, { BiometryTypes } from 'react-native-biometrics';
 import EncryptedStorage from 'react-native-encrypted-storage';
+import { OneSignal } from 'react-native-onesignal';
 import { Service } from '../../../Service';
 
 // Define the parameter types for each screen in the stack
@@ -42,6 +43,23 @@ const Settings: React.FC = () => {
   useEffect(() => {
     _biometricStatus();
   }, []);
+
+  useEffect(() => {
+    const unsubscribe = navigation.addListener('focus', () => {
+      _notificationStatus();
+    });
+
+    return unsubscribe;
+  }, [navigation]);
+
+  // Function - get notification opt-in status
+  const _notificationStatus = async () => {
+    const permission = await OneSignal.Notifications.getPermissionAsync();
+    const optedIn = await OneSignal.User.pushSubscription.getOptedInAsync();
+
+    // Only ON if BOTH are true
+    setEnableNotifications(permission && optedIn);
+  };
 
   // Function - get biometric status
   const _biometricStatus = async () => {
@@ -76,9 +94,30 @@ const Settings: React.FC = () => {
     setShowFingerPrintAuth(false);
   };
 
-  // Function - handle enable biometrics
-  const _handleEnableNotification = () => {
-    setEnableNotifications(!enableNotifications);
+  // Function - handle enable/disable notifications
+  const _handleEnableNotification = async () => {
+    const permission = await OneSignal.Notifications.getPermissionAsync();
+
+    if (enableNotifications) {
+      // Turn OFF
+      await OneSignal.User.pushSubscription.optOut();
+      setEnableNotifications(false);
+    } else {
+      if (!permission) {
+        // Ask permission first
+        const granted = await OneSignal.Notifications.requestPermission(true);
+
+        if (!granted) {
+          // User denied → stay OFF
+          setEnableNotifications(false);
+          return;
+        }
+      }
+
+      // Permission granted → opt in
+      await OneSignal.User.pushSubscription.optIn();
+      setEnableNotifications(true);
+    }
   };
 
   // Function - handle change mpin
@@ -122,7 +161,7 @@ const Settings: React.FC = () => {
       // console.log(api, `response ::=>`, JSON.stringify(response), params);
       if (response.status_code == 200) {
         setEnableBiometric(true);
-        await EncryptedStorage.setItem('@BIOMETRIC', response.data?.secure_string);
+        await EncryptedStorage.setItem('@BIOMETRIC', response?.data?.secure_string);
         setShowFingerPrintAuth(false);
       } else {
         console.log('api error');

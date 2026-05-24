@@ -11,16 +11,18 @@ import { StackNavigationProp } from '@react-navigation/stack';
 import { useNavigation } from '@react-navigation/native';
 
 // manual import
-import { COLORS, Styles } from '../../../Theme';
+import { COLORS, CONSTANTS, Styles } from '../../../Theme';
 import { PrimaryButton } from '../../Component/Button';
-import { Statusbar } from '../../Component/StatusBar';
+import { Statusbar } from '../../Component/Statusbar';
 import { CustomNavBar } from '../../Component/Header';
 import { scaleWidth } from '../../../Helper/responsive';
 import Icon from '../../../Assets/icon';
+import { Service } from '../../../Service';
+import Toast from 'react-native-toast-message';
 
 // Define the parameter types for each screen in the stack
 type RootStackParamList = {
-  'kyc-summary': { step: number };
+  'kyc-summary': undefined;
   'add-nominee-details': undefined;
 };
 
@@ -31,6 +33,7 @@ const AddNominee: React.FC = () => {
   const navigation = useNavigation<NavigationType>();
   // useState variables
   const [addNominee, setAddNominee] = useState<boolean | null>(null);
+  const [apiLoading, setApiLoading] = useState<boolean>(false);
 
   // Function - handle on press items
   const _handleOnPressItem = (id: number) => {
@@ -46,20 +49,54 @@ const AddNominee: React.FC = () => {
     if (addNominee == true) {
       navigation.navigate('add-nominee-details');
     } else {
-      navigation.replace('kyc-summary', { step: 4 });
+      // navigation.replace('kyc-summary');
+      setApiLoading(true);
+      _addNominee();
     }
   };
+
+  // API Function - add nominee
+  async function _addNominee() {
+    const get = false;
+    const api = 'kyc/add-nominee';
+    const token = null;
+    const params = {
+      is_nominee_available: false,
+      nominations_info_visibility: null,
+      nominee: [],
+    };
+    try {
+      const response = await Service(get, api, params, token);
+      console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
+      if (response.status_code == 200) {
+        navigation.replace('kyc-summary');
+      } else {
+        Toast.show({ type: 'failure', text1: response?.message });
+      }
+      setApiLoading(false);
+    } catch (err) {
+      console.log('Something went wrong.', err);
+      setApiLoading(false);
+    }
+  }
+
   return (
-    <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]} edges={['top']}>
+    <SafeAreaView
+      style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}
+      forceInsets={CONSTANTS.forceInset}
+    >
       <Statusbar type={1} />
+      <View style={[Styles.paddingHorizontal16, Styles.paddingTop8]}>
+        <CustomNavBar navigationEnabled={true} type={1} title="Account Setup" />
+      </View>
       <ScrollView
         keyboardShouldPersistTaps={'always'}
         bounces={false}
         overScrollMode="never"
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={[Styles.padding16]}
+        contentContainerStyle={[Styles.paddingBottom16, Styles.paddingHorizontal16]}
       >
-        <CustomNavBar navigationEnabled={true} type={1} title="Account setup" />
+        {/* <CustomNavBar navigationEnabled={true} type={1} title="Account setup" /> */}
         <View style={[Styles.marginBottom24]}>
           <Text
             style={[
@@ -151,8 +188,8 @@ const AddNominee: React.FC = () => {
         <View style={[Styles.margin16]}>
           <PrimaryButton
             type={1}
-            loading={false}
-            isDisabled={false}
+            loading={apiLoading}
+            isDisabled={apiLoading}
             card={false}
             label="Next"
             onPress={_handleNext}

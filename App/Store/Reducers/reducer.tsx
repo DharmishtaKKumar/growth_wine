@@ -17,6 +17,7 @@ const initialState = {
   GENERAL_DATA: {
     pep_details: [],
   },
+  ORDER_FILTERS: {},
   FILTER_DATA: {
     data: {
       status: false,
@@ -25,6 +26,9 @@ const initialState = {
   },
   NOTIFICATION_COUNT: null,
   FUND_FILTER_DATA: null,
+  BASKET_NAV_INTENT: {
+    navigate: false,
+  },
 };
 
 // reducers
@@ -48,10 +52,33 @@ const Reducer = (state = initialState, action: AnyAction): typeof initialState =
         SIGNUP_PROGRESS_DATA: action.data,
       };
     }
-    case 'GENERAL_ITEMS': {
+    case 'SET_BASKET_NAV_INTENT': {
+      return {
+        ...state,
+        BASKET_NAV_INTENT: {
+          navigate: true,
+        },
+      };
+    }
+
+    case 'CLEAR_BASKET_NAV_INTENT': {
+      return {
+        ...state,
+        BASKET_NAV_INTENT: {
+          navigate: false,
+        },
+      };
+    }
+    case 'GENERAL_DATA': {
       return {
         ...state,
         GENERAL_DATA: action.data,
+      };
+    }
+    case 'ORDER_FILTERS': {
+      return {
+        ...state,
+        ORDER_FILTERS: action.data,
       };
     }
     case 'NOMINEE_SELECTED': {

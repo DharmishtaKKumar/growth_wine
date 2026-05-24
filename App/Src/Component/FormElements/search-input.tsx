@@ -1,11 +1,18 @@
+/* File : search-input.tsx
+ * Description : search input component
+ * Author URI : https://evoqins.com
+ * Integrations : NA
+ * Version : v1.1
+ */
 import React, { useEffect, useRef, useState } from 'react';
-import { View, TextInputProps } from 'react-native';
+import { View, TextInputProps, TouchableOpacity, Platform } from 'react-native';
 import Autocomplete from 'react-native-autocomplete-input';
+
+// manual import
 import { COLORS, Styles } from '../../../Theme';
 import { TextInput } from 'react-native';
 import { scaleWidth } from '../../../Helper/responsive';
 import Icon from '../../../Assets/icon';
-import { TouchableOpacity } from 'react-native';
 
 // search input props data object
 type SearchInputProp = {
@@ -53,7 +60,7 @@ const SearchInput: React.FC<SearchInputProp> = (props: SearchInputProp) => {
 
   // Function - handle text change
   const _handleText = (value: string) => {
-    console.log('value ::=>', value);
+    // console.log('value ::=>', value);
     // searchRef.current = value;
     setQuery(value);
     props.onPressItem(value);
@@ -78,7 +85,7 @@ const SearchInput: React.FC<SearchInputProp> = (props: SearchInputProp) => {
             Styles.Height40,
             Styles.poppinsRegular,
             Styles.fontSize14,
-            Styles.lineHeight16,
+            Platform.OS == 'android' && Styles.lineHeight16,
             Styles.colorBlack,
             Styles.paddingVertical10,
           ]}
@@ -107,7 +114,7 @@ const SearchInput: React.FC<SearchInputProp> = (props: SearchInputProp) => {
         {type == 3 && (
           <TouchableOpacity
             activeOpacity={0.8}
-            hitSlop={{ right: 20, left: 20, bottom: 20, top: 20 }}
+            hitSlop={{ right: 20, left: 0, bottom: 20, top: 20 }}
             style={[Styles.padding4, Styles.marginLeft8]}
             onPress={() => props.onSort()}
           >

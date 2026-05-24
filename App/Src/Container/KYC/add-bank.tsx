@@ -11,8 +11,8 @@ import { StackNavigationProp } from '@react-navigation/stack';
 import { useNavigation } from '@react-navigation/native';
 
 // manual import
-import { COLORS, Styles } from '../../../Theme';
-import { Statusbar } from '../../Component/StatusBar';
+import { COLORS, CONSTANTS, Styles } from '../../../Theme';
+import { Statusbar } from '../../Component/Statusbar';
 import { CustomNavBar } from '../../Component/Header';
 import { PrimaryButton } from '../../Component/Button';
 import Images from '../../../Assets/Images';
@@ -52,16 +52,22 @@ const AddBank: React.FC = () => {
   };
 
   return (
-    <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]} edges={['top']}>
+    <SafeAreaView
+      style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}
+      forceInsets={CONSTANTS.forceInset}
+    >
       <Statusbar type={1} />
+      <View style={[Styles.paddingHorizontal16, Styles.paddingTop8]}>
+        <CustomNavBar navigationEnabled={true} type={1} title="Account Setup" />
+      </View>
       <ScrollView
         keyboardShouldPersistTaps={'always'}
         bounces={false}
         overScrollMode="never"
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={[Styles.padding16]}
+        contentContainerStyle={[Styles.paddingHorizontal16, Styles.paddingBottom16]}
       >
-        <CustomNavBar navigationEnabled={true} type={1} title="Account setup" />
+        {/* <CustomNavBar navigationEnabled={true} type={1} title="Account setup" /> */}
         <View style={[Styles.marginBottom16]}>
           <Text
             style={[

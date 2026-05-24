@@ -6,6 +6,6 @@
  */
 
 // manual import
-import Webview from './web-view';
+import Webviews from './web-view';
 
-export { Webview };
+export { Webviews };

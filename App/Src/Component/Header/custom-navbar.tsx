@@ -23,6 +23,7 @@ type CustomNavProp = {
   title: string;
   navigationEnabled?: boolean;
   paddingBottom: boolean;
+  onPress: () => void;
 };
 
 // Define the parameter types for each screen in the stack
@@ -43,7 +44,11 @@ const CustomNavBar: React.FC<CustomNavProp> = (props: CustomNavProp) => {
   // handing go back
   const _goBack = () => {
     if (props.navigationEnabled == true) {
-      navigation.goBack();
+      if (props?.onPress) {
+        props.onPress();
+      } else {
+        navigation.goBack();
+      }
     }
   };
   return (

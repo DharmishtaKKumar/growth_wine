@@ -4,14 +4,15 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { COLORS, CONSTANTS, Styles } from '../../../Theme';
 import { CustomNavBar } from '../../Component/Header';
 import { PrimaryButton } from '../../Component/Button';
-import { RouteProp, useNavigation } from '@react-navigation/native';
+import { RouteProp, StackActions, useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
-import { Statusbar } from '../../Component/StatusBar';
+import { Statusbar } from '../../Component/Statusbar';
 import { Service } from '../../../Service';
 import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
 import Toast from 'react-native-toast-message';
 import { ScreenLoader } from '../../Component/Others';
+import { BackHandler } from 'react-native';
 
 // Define the parameter types for each screen in the stack
 type RootStackParamList = {
@@ -44,6 +45,15 @@ const RiskQuestion: React.FC<RiskQuestionProps> = (props: RiskQuestionProps) => 
   const [type, setType] = useState<number>(0);
   const [screenLoader, setScreenLoader] = useState<boolean>(true);
   const [apiLoading, setApiLoading] = useState<boolean>(false);
+
+  useEffect(() => {
+    if (type !== 1) return;
+    const backAction = () => {
+      return true;
+    };
+    const backHandler = BackHandler.addEventListener('hardwareBackPress', backAction);
+    return () => backHandler.remove();
+  }, [type]);
 
   useEffect(() => {
     if (props.route.params?.access_token) {
@@ -120,7 +130,12 @@ const RiskQuestion: React.FC<RiskQuestionProps> = (props: RiskQuestionProps) => 
       console.log(api, '==>', JSON.stringify(response), JSON.stringify(params));
       if (response.status_code == 200) {
         // navigation.navigate('risk-build-portfolio', { data: response.data, type: type });
-        navigation.replace('risk-growth', { data: response?.data, type: type });
+        if (type == 1) {
+          navigation.dispatch(StackActions.popToTop());
+          navigation.navigate('risk-growth', { data: response?.data, type: type });
+        } else {
+          navigation.replace('risk-growth', { data: response?.data, type: type });
+        }
       } else {
         Toast.show({ type: 'failure', text1: response?.message });
       }
@@ -149,9 +164,11 @@ const RiskQuestion: React.FC<RiskQuestionProps> = (props: RiskQuestionProps) => 
               showsVerticalScrollIndicator={false}
             >
               {/* navigation bar */}
-              <View style={[Styles.paddingTop16, Styles.paddingBottom12]}>
-                <CustomNavBar navigationEnabled={true} type={1} />
-              </View>
+              {type != 1 && (
+                <View style={[Styles.paddingTop16, Styles.paddingBottom12]}>
+                  <CustomNavBar navigationEnabled={true} type={1} />
+                </View>
+              )}
 
               <Text
                 style={[
@@ -176,7 +193,7 @@ const RiskQuestion: React.FC<RiskQuestionProps> = (props: RiskQuestionProps) => 
                 </Text>
               </View>
               <View style={[Styles.rowSpaceCenter, Styles.marginTop8]}>
-                {questions.map((item, index) => {
+                {questions?.map((item, index) => {
                   return (
                     <View
                       key={index}
@@ -257,6 +274,7 @@ const RiskQuestion: React.FC<RiskQuestionProps> = (props: RiskQuestionProps) => 
                             Styles.fontSize14,
                             Styles.lineHeight24,
                             Styles.poppinsMedium,
+                            Styles.flexOne,
                             isSelected ? Styles.colorWhite : Styles.colorLightBlack,
                           ]}
                         >

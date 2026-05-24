@@ -15,6 +15,9 @@ import Icon from '../../../Assets/icon';
 import OtpInput from '../FormElements/otp-input';
 import { PrimaryButton } from '../Button';
 import { useSelector } from 'react-redux';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import Toast from 'react-native-toast-message';
+import { toastConfig } from '../../../Navigator/router';
 
 // Define the type of data object
 type VerifyOTPModalProps = {
@@ -27,9 +30,11 @@ type VerifyOTPModalProps = {
   description: string;
   onPress: (otp: string) => void;
   onClose: () => void;
+  onResend?: () => void;
 };
 
 const VerifyOtpModal: React.FC<VerifyOTPModalProps> = (props: VerifyOTPModalProps) => {
+  const insets = useSafeAreaInsets();
   // use reference variable
   const otpRef = useRef<TextInput | null>(null);
 
@@ -44,30 +49,31 @@ const VerifyOtpModal: React.FC<VerifyOTPModalProps> = (props: VerifyOTPModalProp
   const [apiLoading, setApiLoading] = useState<boolean>(false);
   const [focusId, setFocusId] = useState<string>('');
   // const [keyBoardOffsetHeight, setKeyboardOffsetHeight] = useState<number>(0);
-  const [second, setSecond] = useState<number>(30);
+  const [second, setSecond] = useState<number>(60);
+  const [keyBoardOffsetHeight, setKeyboardOffsetHeight] = useState<number>(0);
+
+  useEffect(() => {
+    const keyboardWillShowListener = Keyboard.addListener('keyboardDidShow', (e) => {
+      setKeyboardOffsetHeight(e.endCoordinates.height);
+    });
+
+    const keyboardWillHideListener = Keyboard.addListener('keyboardDidHide', () => {
+      setKeyboardOffsetHeight(0);
+    });
+
+    return () => {
+      keyboardWillHideListener.remove();
+      keyboardWillShowListener.remove();
+    };
+  }, []);
 
   // Set email otp timer
   useEffect(() => {
-    console.log(JSON.stringify(PROFILE_DATA));
+    // console.log(JSON.stringify(PROFILE_DATA));
     if (second > 0) {
       setTimeout(() => setSecond(second - 1), 1000);
     }
   }, [second]);
-
-  // useEffect(() => {
-  //   const keyboardWillShowListener = Keyboard.addListener('keyboardDidShow', (e) => {
-  //     setKeyboardOffsetHeight(e.endCoordinates.height);
-  //   });
-
-  //   const keyboardWillHideListener = Keyboard.addListener('keyboardDidHide', () => {
-  //     setKeyboardOffsetHeight(0);
-  //   });
-
-  //   return () => {
-  //     keyboardWillHideListener.remove();
-  //     keyboardWillShowListener.remove();
-  //   };
-  // }, []);
 
   useEffect(() => {
     setInvalidOtp(props.invalidOtp);
@@ -103,7 +109,9 @@ const VerifyOtpModal: React.FC<VerifyOTPModalProps> = (props: VerifyOTPModalProp
     const valid = _validateFields();
     if (valid == true && props?.onPress) {
       props?.onPress(otp);
-      setOtp('');
+      setTimeout(() => {
+        setOtp('');
+      }, 700);
     }
   }
 
@@ -134,9 +142,11 @@ const VerifyOtpModal: React.FC<VerifyOTPModalProps> = (props: VerifyOTPModalProp
 
   // Function - resend OTP
   function _resendPhoneOtp() {
-    setSecond(30);
+    setSecond(60);
     setOtp('');
     setOtpError('');
+    setInvalidOtp(false);
+    props.onResend?.();
   }
 
   return (
@@ -148,8 +158,10 @@ const VerifyOtpModal: React.FC<VerifyOTPModalProps> = (props: VerifyOTPModalProp
       onRequestClose={() => _onClose()}
     >
       <KeyboardAvoidingView
-        behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
-        style={[Styles.flexOne, Styles.backgroundColorModal]}
+        behavior={'padding'}
+        enabled={Platform.OS === 'ios' ? true : keyBoardOffsetHeight != 0}
+        keyboardShouldPersistTaps={'always'}
+        style={[Styles.flexOne]}
       >
         <View
           style={[
@@ -166,6 +178,10 @@ const VerifyOtpModal: React.FC<VerifyOTPModalProps> = (props: VerifyOTPModalProp
               Styles.borderTopLeftRadius24,
               Styles.borderTopRightRadius24,
               Styles.backgroundColorWhite,
+              {
+                paddingBottom:
+                  keyBoardOffsetHeight > 0 ? scaleWidth(16) : insets.bottom + scaleWidth(16),
+              },
             ]}
           >
             <View style={[Styles.rowSpaceCenter, Styles.marginBottom16]}>
@@ -224,7 +240,7 @@ const VerifyOtpModal: React.FC<VerifyOTPModalProps> = (props: VerifyOTPModalProp
               focusId={focusId}
               onFocus={() => _onFocusAnimation('otp')}
               onBlur={() => _onBlurAnimation()}
-              // onSubmit={_handleOtpInput}
+              onSubmit={() => Keyboard.dismiss()}
               onChangeValue={_handleOtp}
             />
             <View style={[Styles.rowCenter, Styles.marginTop16, Styles.marginBottom20]}>
@@ -273,7 +289,7 @@ const VerifyOtpModal: React.FC<VerifyOTPModalProps> = (props: VerifyOTPModalProp
             <PrimaryButton
               type={1}
               loading={apiLoading}
-              isDisabled={false}
+              isDisabled={apiLoading}
               card={false}
               label="Verify OTP"
               onPress={_handleVerifyOtp}
@@ -281,6 +297,16 @@ const VerifyOtpModal: React.FC<VerifyOTPModalProps> = (props: VerifyOTPModalProp
           </View>
         </View>
       </KeyboardAvoidingView>
+      <Toast
+        position="bottom"
+        bottomOffset={Platform.OS === 'android' ? 20 + insets.bottom : 20}
+        config={toastConfig}
+        autoHide={true}
+        swipeable={false}
+        onPress={() => {
+          Toast.hide();
+        }}
+      />
     </Modal>
   );
 };

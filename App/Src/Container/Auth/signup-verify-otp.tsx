@@ -25,7 +25,7 @@ import { AuthBanner } from '../../Component/AuthBanner';
 import OtpInput from '../../Component/FormElements/otp-input';
 import { Styles } from '../../../Theme';
 import { PrimaryButton } from '../../Component/Button';
-import { Statusbar } from '../../Component/StatusBar';
+import { Statusbar } from '../../Component/Statusbar';
 import { Service } from '../../../Service';
 import { AuthContext } from '../../../Navigator/router';
 
@@ -57,13 +57,17 @@ const SignUpVerifyOtp: React.FC<SignUpRouteProps> = (props: SignUpRouteProps) =>
   // useState variable
   const [phoneNumber, setPhoneNumber] = useState<string>('');
   const [countryCode, setCountryCode] = useState<string>('');
+  const [email, setEmail] = useState<string>('');
   const [otpType, setOtpType] = useState<string>('');
   const [otp, setOtp] = useState<string>('');
   const [otpError, setOtpError] = useState<string>('');
   const [invalidPin, setInvalidPin] = useState<boolean>(false);
   const [focusId, setFocusId] = useState<string>('');
-  const [second, setSecond] = useState<number>(30);
+  const [second, setSecond] = useState<number>(60);
   const [apiLoading, setApiLoading] = useState<boolean>(false);
+  const [isNri] = useState<boolean>(props?.route?.params?.is_nri);
+  const [refreshToken] = useState<string>(props?.route?.params?.refresh_token);
+  const [accessToken] = useState<string>(props?.route?.params?.access_token);
 
   // Set email otp timer
   useEffect(() => {
@@ -76,7 +80,14 @@ const SignUpVerifyOtp: React.FC<SignUpRouteProps> = (props: SignUpRouteProps) =>
     setPhoneNumber(props.route.params?.phone);
     setCountryCode(props.route.params?.country_code);
     setOtpType(props.route.params?.otp_type);
-  }, [props.route.params?.phone, props.route.params?.country_code, props.route.params?.otp_type]);
+    setEmail(props?.route?.params?.email);
+    console.log(props?.route?.params?.email);
+  }, [
+    props.route.params?.phone,
+    props.route.params?.country_code,
+    props.route.params?.otp_type,
+    props?.route?.params?.email,
+  ]);
 
   // Function - handle back
   const _handleBack = () => {
@@ -113,8 +124,13 @@ const SignUpVerifyOtp: React.FC<SignUpRouteProps> = (props: SignUpRouteProps) =>
     Keyboard.dismiss();
     const valid = _validate();
     if (valid == true) {
-      setApiLoading(true);
-      _verifyOtp();
+      if (refreshToken) {
+        setApiLoading(true);
+        _verifyPhoneOtp();
+      } else {
+        setApiLoading(true);
+        _verifyOtp();
+      }
       // navigation.replace('create-pin');
     }
   };
@@ -143,12 +159,14 @@ const SignUpVerifyOtp: React.FC<SignUpRouteProps> = (props: SignUpRouteProps) =>
       country_code: countryCode,
       phone_number: phoneNumber,
       otp_type: otpType,
+      email: email,
+      is_nri: props?.route?.params?.is_nri,
     };
     try {
       const response = await Service(get, api, params, token);
       console.log(api, '===>', JSON.stringify(response), params);
       if (response?.status_code == 200) {
-        setSecond(30);
+        setSecond(60);
         setOtp('');
         setOtpError('');
       } else {
@@ -169,18 +187,46 @@ const SignUpVerifyOtp: React.FC<SignUpRouteProps> = (props: SignUpRouteProps) =>
       phone_number: phoneNumber,
       otp: otp,
       otp_type: otpType,
+      email: email,
+      is_nri: props?.route?.params?.is_nri,
     };
     try {
       const response = await Service(get, api, params, token);
       console.log(api, '===>', JSON.stringify(response), params);
       if (response.status_code == 200) {
         const refresh_token = response?.data?.refresh_token;
-        if (response.data.is_auth_configured == false) {
+        if (response?.data?.is_auth_configured == false) {
           navigation.replace('create-pin', { refresh_token: refresh_token });
-        } else if (response.data.is_auth_configured) {
+        } else if (response?.data?.is_auth_configured) {
           await EncryptedStorage.setItem('@REFRESH_TOKEN', refresh_token);
           logIn();
         }
+      } else {
+        Toast.show({ type: 'failure', text1: response?.message });
+        setOtp('');
+      }
+      setApiLoading(false);
+    } catch (err) {
+      console.log('Something went wrong while fetching data. ', err);
+      setApiLoading(false);
+    }
+  }
+
+  // API Function - verify phone otp
+  async function _verifyPhoneOtp() {
+    const get = false;
+    const api = 'auth/verify-add-mobile';
+    const token = accessToken;
+    const params = {
+      country_code: countryCode,
+      phone_number: phoneNumber,
+      otp: otp,
+    };
+    try {
+      const response = await Service(get, api, params, token);
+      console.log(api, '===>', JSON.stringify(response), params);
+      if (response.status_code == 200) {
+        navigation.replace('create-pin', { refresh_token: refreshToken });
       } else {
         Toast.show({ type: 'failure', text1: response.message });
         setOtp('');
@@ -209,7 +255,9 @@ const SignUpVerifyOtp: React.FC<SignUpRouteProps> = (props: SignUpRouteProps) =>
         >
           <AuthBanner
             title={otpType == 'SIGNUP' ? 'OTP verification' : 'Phone verification'}
-            subTitle={`Enter 4-digit OTP sent to +91 ${phoneNumber}`}
+            subTitle={`Enter 4-digit OTP sent to ${
+              isNri == true || countryCode != '+91' ? email : countryCode + ' ' + phoneNumber
+            }`}
             backButton={true}
             onBack={_handleBack}
           />

@@ -12,7 +12,7 @@ import { useNavigation } from '@react-navigation/native';
 
 // manual import
 import { COLORS, Styles } from '../../../Theme';
-import { Statusbar } from '../../Component/StatusBar';
+import { Statusbar } from '../../Component/Statusbar';
 import { CustomNavBar } from '../../Component/Header';
 import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
@@ -36,14 +36,17 @@ const CompleteKYC: React.FC = () => {
   return (
     <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]} edges={['top']}>
       <Statusbar type={1} />
+      <View style={[Styles.paddingHorizontal16, Styles.paddingTop8]}>
+        <CustomNavBar navigationEnabled={true} type={1} title="Account Setup" />
+      </View>
       <ScrollView
         keyboardShouldPersistTaps={'always'}
         bounces={false}
         overScrollMode="never"
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={[Styles.padding16]}
+        contentContainerStyle={[Styles.paddingHorizontal16, Styles.paddingBottom16]}
       >
-        <CustomNavBar navigationEnabled={true} type={1} />
+        {/* <CustomNavBar navigationEnabled={true} type={1} /> */}
         <View>
           <Text
             style={[
@@ -53,7 +56,7 @@ const CompleteKYC: React.FC = () => {
               Styles.colorBlack,
             ]}
           >
-            Complete your KYC in under few minutes to get started
+            Complete your KYC in under a few minutes to get started
           </Text>
           <View style={[Styles.rowCenter, Styles.marginVertical12]}>
             <View

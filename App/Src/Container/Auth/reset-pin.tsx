@@ -19,7 +19,7 @@ import { Styles } from '../../../Theme';
 import { AuthBanner } from '../../Component/AuthBanner';
 import OtpInput from '../../Component/FormElements/otp-input';
 import { PrimaryButton } from '../../Component/Button';
-import { Statusbar } from '../../Component/StatusBar';
+import { Statusbar } from '../../Component/Statusbar';
 import { Service } from '../../../Service';
 import { _getProfile } from '../../../Helper';
 
@@ -233,7 +233,7 @@ const ResetPin: React.FC<ResetPinProps> = (props: ResetPinProps) => {
             <PrimaryButton
               type={1}
               label={'Confirm'}
-              isDisabled={apiLoading}
+              isDisabled={apiLoading || pin.length != 4 || confirmPin.length != 4}
               loading={apiLoading}
               card={false}
               onPress={_handleConfirm}

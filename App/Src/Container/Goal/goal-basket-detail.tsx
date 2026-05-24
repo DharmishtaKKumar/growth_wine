@@ -6,7 +6,7 @@
  *   Version : v1.1
  */
 
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import {
   View,
   Text,
@@ -29,71 +29,32 @@ import Images from '../../../Assets/Images';
 import { _formatToRupees } from '../../../Helper/converter';
 import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
-import { Statusbar } from '../../Component/StatusBar';
+import { Statusbar } from '../../Component/Statusbar';
+import { RouteProp } from '@react-navigation/native';
+import { Service } from '../../../Service';
+import { ScreenLoader } from '../../Component/Others';
 
-const HOLDINGS_DATA = [
-  {
-    id: 1,
-    label: 'Equity',
-    value: 63.5,
-    color: '#7940E7',
-    funds: [
-      {
-        id: 1,
-        image: Images.fund_2,
-        name: 'Parag Parikh Flexi Cap Fund Direct Growth',
-        amount: '40%',
-      },
-      {
-        id: 2,
-        image: Images.fund_1,
-        name: 'Zerodha Nifty 1D Rate Liquid ETF',
-        amount: '13.5%',
-      },
-    ],
-  },
-  {
-    id: 2,
-    label: 'Debt',
-    value: 24.5,
-    color: '#4A3AFF',
-    funds: [
-      {
-        id: 1,
-        image: Images.fund_1,
-        name: 'Zerodha Nifty 1D Rate Liquid ETF',
-        amount: '13.5%',
-      },
-      {
-        id: 2,
-        image: Images.fund_2,
-        name: 'UTI Nifty200 Momentum 30 Index Fund Direct Growth',
-        amount: '20%',
-      },
-    ],
-  },
-  {
-    id: 3,
-    label: 'Others',
-    value: 12.3,
-    color: '#B89CFA',
-    funds: [
-      {
-        id: 1,
-        image: Images.fund_1,
-        name: 'Zerodha Nifty 1D Rate Liquid ETF',
-        amount: '10%',
-      },
-    ],
-  },
-];
+// Define the parameter types for each screen in the stack
+type GoalBasketDetailParamList = RouteProp<any, any>;
 
-const GoalBasketDetail: React.FC = () => {
+// Define the type for component props
+type GoalBasketDetailProps = {
+  route: GoalBasketDetailParamList;
+};
+
+const GoalBasketDetail: React.FC<GoalBasketDetailProps> = (props: GoalBasketDetailProps) => {
   // useRef variable
   const scrollRef = useRef<ScrollView>(null);
 
   //useState variables
   const [activeSections, setActiveSections] = useState<any>([]);
+  // const [basketId, setBasketId] = useState<number>(props?.route?.params?.basket_id);
+  const [screenLoader, setScreenLoader] = useState<boolean>(true);
+  const [data, setData] = useState<any>({});
+
+  useEffect(() => {
+    _getGoalBasketDetail(props?.route?.params?.basket_id);
+  }, [props?.route?.params?.basket_id]);
 
   // Function - handle accordion scroll
   const _handleAccordion = (index: number, is_active: boolean) => {
@@ -138,7 +99,7 @@ const GoalBasketDetail: React.FC = () => {
                 Styles.Width12,
                 Styles.borderRadius2,
                 Styles.marginRight6,
-                { backgroundColor: content.color },
+                { backgroundColor: content?.color },
               ]}
             />
             <Text
@@ -150,7 +111,7 @@ const GoalBasketDetail: React.FC = () => {
                 Styles.marginRight2,
               ]}
             >
-              {content.label}
+              {content?.label}
             </Text>
             <Text
               style={[
@@ -160,7 +121,7 @@ const GoalBasketDetail: React.FC = () => {
                 Styles.colorBlack,
               ]}
             >
-              ({content.value}%)
+              ({content?.value}%)
             </Text>
           </View>
           <Icon
@@ -185,7 +146,7 @@ const GoalBasketDetail: React.FC = () => {
         ]}
       >
         <FlatList
-          data={content.funds}
+          data={content?.funds}
           bounces={false}
           overScrollMode={'never'}
           keyboardShouldPersistTaps="always"
@@ -204,9 +165,9 @@ const GoalBasketDetail: React.FC = () => {
                   Styles.borderRadius8,
                 ]}
               >
-                <View style={[Styles.rowCenter]}>
+                <View style={[Styles.rowCenter, Styles.flexOne, Styles.marginRight8]}>
                   <Image
-                    source={item.image}
+                    source={{ uri: item?.fund_image }}
                     style={[
                       Styles.Height32,
                       Styles.Width32,
@@ -219,22 +180,23 @@ const GoalBasketDetail: React.FC = () => {
                       Styles.poppinsRegular,
                       Styles.fontSize12,
                       Styles.lineHeight16,
-                      Styles.colorBlack,
-                      Styles.Width188,
+                      Styles.colorTextBlack,
+                      Styles.flexWrap,
+                      Styles.flexOne,
                     ]}
                   >
-                    {item.name}
+                    {item?.name}
                   </Text>
                 </View>
                 <Text
                   style={[
-                    Styles.poppinsMedium,
+                    Styles.poppinsSemiBold,
                     Styles.fontSize12,
                     Styles.lineHeight16,
-                    Styles.colorBlack,
+                    Styles.colorTextBlack,
                   ]}
                 >
-                  {item.amount}
+                  {item?.amount ? item?.amount : `${item?.fund_allocation}%`}
                 </Text>
               </View>
             );
@@ -243,6 +205,29 @@ const GoalBasketDetail: React.FC = () => {
       </View>
     );
   };
+
+  // API Function - get basket details
+  async function _getGoalBasketDetail(id: number) {
+    const get = false;
+    const api = 'goal/goal-basket-detail';
+    const token = null;
+    const params = {
+      basket_id: id,
+    };
+    try {
+      const response = await Service(get, api, params, token);
+      console.log(api, '==>', JSON.stringify(response), 'params ==>', JSON.stringify(params));
+      if (response.status_code == 200) {
+        setData(response?.data);
+      } else {
+        setData({});
+      }
+      setScreenLoader(false);
+    } catch (err) {
+      console.log('Something went wrong', err);
+      setScreenLoader(false);
+    }
+  }
 
   //IN-LINE Component
   const HighGrowthComponent: React.FC<{
@@ -262,8 +247,12 @@ const GoalBasketDetail: React.FC = () => {
           {title}
         </Text>
         {is_image == true ? (
-          <View style={[Styles.row, Styles.alignItemsCenter]}>
-            <Image source={image} style={[Styles.Height20, Styles.Width37]} resizeMode="contain" />
+          <View style={[Styles.row, Styles.alignItemsCenter, Styles.flexOne]}>
+            <Image
+              source={{ uri: image }}
+              style={[Styles.Height20, Styles.Width37]}
+              resizeMode="contain"
+            />
             <Text
               style={[
                 Styles.marginLeft4,
@@ -272,6 +261,7 @@ const GoalBasketDetail: React.FC = () => {
                 Styles.colorBlack,
                 Styles.poppinsRegular,
                 Styles.paddingTop6,
+                Styles.flexShrink,
               ]}
             >
               {value}
@@ -307,27 +297,19 @@ const GoalBasketDetail: React.FC = () => {
     type: number;
   }> = ({ title, value, rupeeIcon, type }) => {
     return (
-      <View style={[Styles.flexOne, Styles.row, Styles.alignItemsCenter]}>
+      <View style={[Styles.flexOne, Styles.rowCenter]}>
         <Text
           style={[Styles.fontSize10, Styles.lineHeight12, Styles.colorBlack, Styles.poppinsMedium]}
         >
           {title}
         </Text>
-        <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginLeft4]}>
-          {/* {rupeeIcon == true && (
-            <Icon
-              name={'rupee'}
-              size={scaleHeight(9)}
-              color={type == 1 ? COLORS.SUCCESS_GREEN : COLORS.BLACK}
-            />
-          )} */}
+        <View style={[Styles.rowCenter, Styles.marginLeft4]}>
           <Text
             style={[
               Styles.fontSize12,
               Styles.lineHeight16,
               type == 1 ? Styles.colorSuccessGreen : Styles.colorBlack,
               Styles.poppinsSemiBold,
-              Styles.paddingTop2,
             ]}
           >
             <Text style={[Styles.interSemiBold]}>{rupeeIcon == true && '₹'}</Text>
@@ -343,169 +325,183 @@ const GoalBasketDetail: React.FC = () => {
       style={[Styles.flexOne, Styles.backgroundColorWhite]}
       forceInset={CONSTANTS.forceInset}
     >
-      <ScrollView
-        ref={scrollRef}
-        style={[Styles.flexOne, Styles.paddingVertical16]}
-        keyboardShouldPersistTaps={'always'}
-        bounces={false}
-        overScrollMode="never"
-        showsVerticalScrollIndicator={false}
-        contentContainerStyle={[
-          Styles.flexGrowOne,
-          Styles.paddingHorizontal16,
-          Styles.paddingBottom50,
-        ]}
-      >
-        {/* status bar */}
-        <Statusbar type={2} />
+      {/* status bar */}
+      <Statusbar type={1} />
+      {screenLoader == true ? (
+        <View>
+          <ScreenLoader type={2} />
+        </View>
+      ) : (
+        <ScrollView
+          ref={scrollRef}
+          style={[Styles.flexOne]}
+          keyboardShouldPersistTaps={'always'}
+          bounces={false}
+          overScrollMode="never"
+          showsVerticalScrollIndicator={false}
+          contentContainerStyle={[
+            Styles.flexGrowOne,
+            Styles.paddingHorizontal16,
+            Styles.paddingBottom50,
+          ]}
+        >
+          {/* navigation bar */}
+          <View style={[Styles.paddingTop12, Styles.paddingBottom4]}>
+            <CustomNavBar navigationEnabled={true} type={1} />
 
-        {/* navigation bar */}
-        <View style={[Styles.paddingTop12, Styles.paddingBottom4]}>
-          <CustomNavBar navigationEnabled={true} type={1} />
+            <LinearGradient
+              colors={['#0F0F0F', '#572FA4']}
+              start={{ x: 0.9, y: 0 }}
+              end={{ x: 0.9, y: 0.9 }}
+              style={[Styles.borderRadius16, Styles.flexOne]}
+            >
+              <View style={[Styles.flexOne, Styles.borderRadius16, Styles.overFlow]}>
+                <ImageBackground
+                  source={Images.finger_print_banner}
+                  style={[Styles.flexOne, Styles.borderRadius16]}
+                  resizeMode="cover"
+                >
+                  <View style={[Styles.paddingVertical16, Styles.paddingHorizontal12]}>
+                    <View style={[Styles.row, Styles.alignItemsCenter]}>
+                      <Image
+                        source={{ uri: data?.admin_configured?.image }}
+                        style={[
+                          Styles.Height40,
+                          Styles.Width40,
+                          Styles.borderRadius106,
+                          Styles.marginRight4,
+                        ]}
+                      />
+                      <Text
+                        style={[
+                          Styles.fontSize14,
+                          Styles.lineHeight18,
+                          Styles.poppinsSemiBold,
+                          Styles.colorWhite,
+                        ]}
+                      >
+                        {data?.admin_configured?.name}
+                      </Text>
+                    </View>
 
-          <LinearGradient
-            colors={['#0F0F0F', '#572FA4']}
-            start={{ x: 0.9, y: 0 }}
-            end={{ x: 0.9, y: 0.9 }}
-            style={[Styles.borderRadius16, Styles.flexOne]}
-          >
-            <View style={[Styles.flexOne, Styles.borderRadius16, Styles.overFlow]}>
-              <ImageBackground
-                source={Images.finger_print_banner}
-                style={[Styles.flexOne, Styles.borderRadius16]}
-                resizeMode="cover"
-              >
-                <View style={[Styles.paddingVertical16, Styles.paddingHorizontal12]}>
-                  <View style={[Styles.row, Styles.alignItemsCenter]}>
-                    <Image
-                      source={Images.upgrade_icon}
-                      style={[Styles.Height40, Styles.Width40, Styles.marginRight4]}
-                    />
-                    <Text
+                    <View
                       style={[
-                        Styles.fontSize14,
-                        Styles.lineHeight18,
-                        Styles.poppinsSemiBold,
-                        Styles.colorWhite,
+                        Styles.backgroundColorWhite,
+                        Styles.marginTop12,
+                        Styles.paddingVertical8,
+                        Styles.paddingHorizontal8,
+                        Styles.borderRadius8,
                       ]}
                     >
-                      High Growth Edge
-                    </Text>
-                  </View>
-
-                  <View
-                    style={[
-                      Styles.backgroundColorWhite,
-                      Styles.marginTop12,
-                      Styles.paddingVertical8,
-                      Styles.paddingHorizontal8,
-                      Styles.borderRadius8,
-                    ]}
-                  >
-                    <View style={[Styles.flexOne, Styles.flexThree, Styles.row]}>
-                      <HighGrowthComponent
-                        title="Risk"
-                        image={Images.low}
-                        is_image={true}
-                        rupeeIcon={false}
-                        value="Low"
-                        wrapperStyle={Styles.alignItemsFlexStart}
-                        type={1}
-                      />
-                      <HighGrowthComponent
-                        title="3Y returns"
-                        is_image={false}
-                        rupeeIcon={false}
-                        value="33.71%"
-                        wrapperStyle={Styles.center}
-                        type={1}
-                      />
-                      <HighGrowthComponent
-                        title="Min. investment"
-                        rupeeIcon={true}
-                        is_image={false}
-                        value="7,800"
-                        wrapperStyle={Styles.alignItemsFlexEnd}
-                        type={2}
-                      />
+                      <View style={[Styles.flexOne, Styles.flexThree, Styles.row]}>
+                        <HighGrowthComponent
+                          title="Risk"
+                          image={data?.admin_configured?.risk_image}
+                          is_image={true}
+                          rupeeIcon={false}
+                          value={data?.admin_configured?.risk}
+                          wrapperStyle={Styles.alignItemsFlexStart}
+                          type={1}
+                        />
+                        <HighGrowthComponent
+                          title={`${data?.admin_configured?.return_year} returns`}
+                          is_image={false}
+                          rupeeIcon={false}
+                          value={`${data?.admin_configured?.return_percentage}%`}
+                          wrapperStyle={Styles.center}
+                          type={1}
+                        />
+                        <HighGrowthComponent
+                          title="Min. investment"
+                          rupeeIcon={true}
+                          is_image={false}
+                          value={_formatToRupees(data?.admin_configured?.min_investment)}
+                          wrapperStyle={Styles.alignItemsFlexEnd}
+                          type={2}
+                        />
+                      </View>
                     </View>
                   </View>
-                </View>
-              </ImageBackground>
-            </View>
-          </LinearGradient>
+                </ImageBackground>
+              </View>
+            </LinearGradient>
 
-          <LinearGradient
-            colors={['#E5EFFF', '#F5F9FF']}
-            start={{ x: 0.9, y: 0 }}
-            end={{ x: 0.9, y: 0.9 }}
-            style={[Styles.borderRadius16, Styles.marginTop12, Styles.flexOne]}
-          >
-            <View style={[Styles.paddingVertical12, Styles.paddingHorizontal12]}>
-              <InvestmentComponent title="Over the past" value="3 years" type={2} />
-
-              <InvestmentComponent
-                title="Total investment of"
-                rupeeIcon={true}
-                value="10,900"
-                type={2}
-              />
-
-              <InvestmentComponent
-                title="Would have become"
-                rupeeIcon={true}
-                value="13,233.50"
-                type={1}
-              />
-            </View>
-          </LinearGradient>
-
-          <View style={[Styles.paddingTop16]}>
-            <Text
-              style={[
-                Styles.poppinsSemiBold,
-                Styles.fontSize14,
-                Styles.lineHeight20,
-                Styles.colorBlack,
-                Styles.marginBottom4,
-              ]}
+            <LinearGradient
+              colors={['#E5EFFF', '#F5F9FF']}
+              start={{ x: 0.9, y: 0 }}
+              end={{ x: 0.9, y: 0.9 }}
+              style={[Styles.borderRadius16, Styles.marginTop12, Styles.flexOne]}
             >
-              Basket composition
-            </Text>
-            <View
-              style={[
-                Styles.Height32,
-                Styles.row,
-                Styles.borderRadius16,
-                Styles.overFlow,
-                Styles.borderWidth2,
-                Styles.borderColorLightPink,
-                Styles.marginVertical8,
-              ]}
-            >
-              {HOLDINGS_DATA?.map((item, index) => {
-                return (
-                  <View
-                    style={[
-                      Styles.Height32,
-                      { width: `${item.value}%`, backgroundColor: item.color },
-                    ]}
-                    key={index}
-                  />
-                );
-              })}
+              <View style={[Styles.paddingVertical12, Styles.paddingHorizontal12]}>
+                <InvestmentComponent
+                  title="Over the past"
+                  value={data?.calculated?.period}
+                  type={2}
+                />
+
+                <InvestmentComponent
+                  title="Total investment of"
+                  rupeeIcon={true}
+                  value={_formatToRupees(data?.calculated?.investment_value)}
+                  type={2}
+                />
+
+                <InvestmentComponent
+                  title="Would have become"
+                  rupeeIcon={true}
+                  value={_formatToRupees(data?.calculated?.current_value)}
+                  type={1}
+                />
+              </View>
+            </LinearGradient>
+
+            <View style={[Styles.paddingTop16]}>
+              <Text
+                style={[
+                  Styles.poppinsSemiBold,
+                  Styles.fontSize14,
+                  Styles.lineHeight20,
+                  Styles.colorBlack,
+                  Styles.marginBottom4,
+                ]}
+              >
+                Basket composition
+              </Text>
+              <View
+                style={[
+                  Styles.Height32,
+                  Styles.row,
+                  Styles.borderRadius16,
+                  Styles.overFlow,
+                  Styles.borderWidth2,
+                  Styles.borderColorLightPink,
+                  Styles.marginVertical8,
+                ]}
+              >
+                {data?.basket_composition?.map((item, index) => {
+                  return (
+                    <View
+                      style={[
+                        Styles.Height32,
+                        { width: `${item.value}%`, backgroundColor: item.color },
+                      ]}
+                      key={index}
+                    />
+                  );
+                })}
+              </View>
+              <Accordion
+                activeSections={activeSections}
+                sections={data?.basket_composition}
+                initialNumToRender={10}
+                touchableProps={{ activeOpacity: 0.8 }}
+                renderHeader={_renderHeader}
+                renderContent={_renderContent}
+              />
             </View>
-            <Accordion
-              activeSections={activeSections}
-              sections={HOLDINGS_DATA}
-              initialNumToRender={10}
-              touchableProps={{ activeOpacity: 0.8 }}
-              renderHeader={_renderHeader}
-              renderContent={_renderContent}
-            />
           </View>
-        </View>
-      </ScrollView>
+        </ScrollView>
+      )}
     </SafeAreaView>
   );
 };

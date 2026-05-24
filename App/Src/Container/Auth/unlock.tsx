@@ -29,7 +29,7 @@ import OtpInput from '../../Component/FormElements/otp-input';
 import { PrimaryButton } from '../../Component/Button';
 import { BiometricLoginModal } from '../../Component/Modal';
 import { AuthContext } from '../../../Navigator/router';
-import { Statusbar } from '../../Component/StatusBar';
+import { Statusbar } from '../../Component/Statusbar';
 import { Service } from '../../../Service';
 import { Store } from '../../../Store';
 import { _getProfile } from '../../../Helper';
@@ -67,6 +67,7 @@ const Unlock: React.FC = () => {
   const [countryCode, setCountryCode] = useState<string>('');
   const [phoneNumber, setPhoneNumber] = useState<string>('');
   const [biometricLoading, setBiometricLoading] = useState<boolean>(false);
+  // const timeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   useEffect(() => {
     _getRefreshToken();
@@ -153,28 +154,29 @@ const Unlock: React.FC = () => {
 
   // API Function - get refresh token
   async function _getRefreshToken() {
-    const refresh_token = await EncryptedStorage.getItem('@REFRESH_TOKEN');
-    console.log('refresh_token', refresh_token);
-    const get = true;
-    const api = 'auth/validate-refresh-token';
-    const token = refresh_token;
-    const params = null;
     try {
-      const response = await Service(get, api, params, token);
-      console.log(api, 'response ::=>', JSON.stringify(response), params, token);
+      const refresh_token = await EncryptedStorage.getItem('@REFRESH_TOKEN');
+      console.log('refresh_token', refresh_token);
+
+      const api = 'auth/validate-refresh-token';
+      const response = await Service(true, api, null, refresh_token);
+      console.log(api, 'response ::=>', JSON.stringify(response), refresh_token);
+
       const secure_string = await EncryptedStorage.getItem('@BIOMETRIC');
       console.log('secure string:::', secure_string);
       setSecureString(secure_string);
-      if (response?.status_code == 200) {
+
+      if (response?.status_code === 200) {
         refreshTokenRef.current = refresh_token;
-        setPhoneNumber(response?.data?.phone_number);
-        setCountryCode(response?.data?.country_code);
+        setPhoneNumber(response?.data?.phone_number ?? '');
+        setCountryCode(response?.data?.country_code ?? '');
+
         if (secure_string != null) {
           Keyboard.dismiss();
           setShowBiometricModal(true);
         }
       } else {
-        console.log('error::', response.message);
+        console.log('error::', response?.message);
       }
     } catch (err) {
       console.log('Something went wrong while fetching data.', err);
@@ -271,7 +273,7 @@ const Unlock: React.FC = () => {
               isPin={true}
               value={pin}
               error={pinError}
-              autoFocus={true}
+              autoFocus={false}
               pinInvalid={invalidPin}
               inputRef={pinRef}
               focusId={focusId}
@@ -307,7 +309,7 @@ const Unlock: React.FC = () => {
             <PrimaryButton
               type={1}
               label={'Confirm'}
-              isDisabled={apiLoading}
+              isDisabled={apiLoading || pin.length != 4}
               loading={apiLoading}
               card={false}
               onPress={_handleConfirm}

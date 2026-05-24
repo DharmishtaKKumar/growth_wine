@@ -6,9 +6,14 @@
  */
 
 import React, { useEffect, useState } from 'react';
+import { useSelector } from 'react-redux';
 import { View, Text, Image, ScrollView, TouchableOpacity, FlatList } from 'react-native';
-import { useNavigation, DrawerActions, CompositeNavigationProp } from '@react-navigation/native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import {
+  useNavigation,
+  DrawerActions,
+  CompositeNavigationProp,
+  useIsFocused,
+} from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { DrawerNavigationProp } from '@react-navigation/drawer';
 import Toast from 'react-native-toast-message';
@@ -16,26 +21,31 @@ import LinearGradient from 'react-native-linear-gradient';
 
 //manual imports
 import { Styles } from '../../../Theme';
-import Images from '../../../Assets/Images';
 import { scaleWidth } from '../../../Helper/responsive';
 import { BasketCard, FinanceCard, ImportCard, InvestGoalCard } from '../../Component/Cards';
 import CarouselComponent from '../../Component/Plugins/Carousel/carousel';
 import { Tabs } from '../../Component/Tabs';
-import { Statusbar } from '../../Component/StatusBar';
 import StackCarousel from '../../Component/Plugins/Carousel/stack-carousel';
 import { HomeCard } from '../../Component/Others';
-import { _getGoalDetail, _getKYCStatus, _handleGoalNavigation } from '../../../Helper';
+import {
+  _getGeneralData,
+  _getGoalDetail,
+  _getKYCStatus,
+  _getOrderFilter,
+  _getProfile,
+  _handleGoalNavigation,
+} from '../../../Helper';
 import { Service } from '../../../Service';
-import { CreateGoal } from '../../Component/Modal';
-
-// const DASHBOARD = {
-//   current_amount: 100000,
-//   invested_amount: 98000000,
-//   returns_amount: 510000,
-//   returns_per: '1.6%',
-//   one_day_returns_amount: 5930.95,
-//   one_day_returns_per: '0.6%',
-// };
+import {
+  CreateGoal,
+  ResumeKycModal,
+  SyncInvestmentModal,
+  VerifyOtpModal,
+} from '../../Component/Modal';
+import { Store } from '../../../Store';
+import { Statusbar } from '../../Component/Statusbar';
+import { _getNotificationCount } from '../../../Helper/api';
+import { OneSignal } from 'react-native-onesignal';
 
 const TAB_DATA = [
   {
@@ -55,140 +65,6 @@ const TAB_DATA = [
     name: 'Hybrid',
   },
 ];
-
-// const GOAL_DATA = [
-//   {
-//     id: 1,
-//     name: 'Invest for your Retirement goal',
-//     invested_number: '5M',
-//     content: 'people invested here',
-//     icon: Images.goal_image,
-//     recommended: true,
-//   },
-//   {
-//     id: 2,
-//     name: 'Invest for your Home goal',
-//     invested_number: '1.5M',
-//     content: 'people invested here',
-//     icon: Images.house,
-//     recommended: false,
-//   },
-//   {
-//     id: 3,
-//     name: 'Invest for your Kids Education',
-//     invested_number: '5M',
-//     content: 'people invested here',
-//     icon: Images.education,
-//     recommended: false,
-//   },
-// ];
-
-const FUNDS = [
-  {
-    id: 1,
-    image: Images.fund_1,
-    fund_name: 'Aditya Birla Sun Life PSU Equity Fund',
-    returns_percentage: '39.32%',
-    returns_year: '3Y',
-    fund_type: 'Equity',
-  },
-  {
-    id: 2,
-    image: Images.fund_2,
-    fund_name: 'Parag Parikh Flexi Cap Fund Direct Growth',
-    returns_percentage: '13.60%',
-    returns_year: '3Y',
-    fund_type: 'Debt',
-  },
-  {
-    id: 1,
-    image: Images.fund_1,
-    fund_name: 'HDFC Flexi Cap Direct Plan Growth',
-    returns_percentage: '23.40%',
-    returns_year: '3Y',
-    fund_type: 'Hybrid',
-  },
-];
-
-// const CHIP_DATA = [
-//   {
-//     id: 1,
-//     name: 'Tax saver',
-//   },
-//   {
-//     id: 2,
-//     name: 'Steady Returns',
-//   },
-//   {
-//     id: 3,
-//     name: 'Long Term',
-//   },
-// ];
-
-// const BasketData = [
-//   {
-//     name: 'Tax Buster',
-//     image: Images.basket_icon,
-//     description: 'Designed for risk-takers aiming for higher returns with a long-term horizon.',
-//     returnPercentage: '33.71%',
-//     returnYear: '3Y',
-//     flag: 'Trending',
-//     flagImage: Images.fire,
-//     bgColor: '#F8F2FF',
-//     borderColor: '#DAC4E9',
-//     flagColor: '#FFD77B',
-//     flagShadow: '#EABF5C',
-//     flagTextColor: '#CC5612',
-//     is_flag: true,
-//   },
-//   {
-//     name: 'Wealth Builder',
-//     image: Images.basket_icon,
-//     description: 'Designed for risk-takers aiming for higher returns with a long-term horizon.',
-//     returnPercentage: '22.13%',
-//     returnYear: '3Y',
-//     flag: 'Popular',
-//     flagImage: Images.fire,
-//     bgColor: '#FFF7F0',
-//     borderColor: '#FFDDC1',
-//     flagColor: '#FFD700',
-//     flagShadow: '#E5C100',
-//     flagTextColor: '#B8860B',
-//     is_flag: true,
-//   },
-//   {
-//     name: 'Growth Maximizer',
-//     image: Images.basket_icon,
-//     description: 'Designed for risk-takers aiming for higher returns with a long-term horizon.',
-//     returnPercentage: '27.85%',
-//     returnYear: '3Y',
-//     flag: 'Top Rated',
-//     flagImage: Images.fire,
-//     bgColor: '#E6F7FF',
-//     borderColor: '#B3E0FF',
-//     flagColor: '#7FDBFF',
-//     flagShadow: '#66CCFF',
-//     flagTextColor: '#005580',
-//     is_flag: true,
-//   },
-//   {
-//     name: 'Growth Maximizer',
-//     image: Images.basket_icon,
-//     description: 'Designed for risk-takers aiming for higher returns with a long-term horizon.',
-//     returnPercentage: '27.85%',
-//     returnYear: '3Y',
-//     flag: 'Top Rated',
-//     flagImage: Images.fire,
-//     bgColor: '#E6F7FF',
-//     borderColor: '#B3E0FF',
-//     flagColor: '#7FDBFF',
-//     flagShadow: '#66CCFF',
-//     flagTextColor: '#005580',
-//     is_flag: true,
-//   },
-// ];
-
-// Define the parameter types for each screen in the stack
 
 type RootStackParamList = {
   'goal-detail': { data: any };
@@ -214,6 +90,11 @@ const Home: React.FC = () => {
   // navigation declaration
   const navigation = useNavigation<NavigationType>();
 
+  const isFocused = useIsFocused();
+
+  const SIGNUP_PROGRESS_DATA = useSelector((state: any) => state.Reducer.SIGNUP_PROGRESS_DATA);
+  const NOTIFICATION_COUNT = useSelector((state: any) => state.Reducer.NOTIFICATION_COUNT);
+
   const [homeData, setHomeData] = useState<any>({});
   const [goalData, setGoalData] = useState<any>([]);
   const [fundData, setFundData] = useState<any>([]);
@@ -227,22 +108,36 @@ const Home: React.FC = () => {
   const [goalId, setGoalId] = useState<number>(0);
   const [showCustomModal, setShowCustomModal] = useState<boolean>(false);
   const [customGoalName, setCustomGoalName] = useState<string>('');
+  const [showKycModal, setShowKycModal] = useState<boolean>(false);
+  const [showOtpModal, setShowOtpModal] = useState<boolean>(false);
+  const [showSyncModal, setSyncModal] = useState<boolean>(false);
+  const [apiLoading, setApiLoading] = useState<boolean>(true);
 
   useEffect(() => {
-    _getKYCStatus();
-    _getHomeDetails();
-    _getBanners();
-    console.log(homeData);
-  }, []);
+    if (isFocused == true) {
+      setApiLoading(true);
+      _getKYCStatus();
+      _getGeneralData();
+      _getOrderFilter();
+      _getHomeDetails();
+      _getBanners();
+      _getNotificationId();
+      console.log('API_call triggered onFocus !!!', JSON.stringify(SIGNUP_PROGRESS_DATA));
+    }
+  }, [isFocused]);
 
   useEffect(() => {
-    console.log('basketData:::: => ', basketData);
-    const timer = setTimeout(() => {
-      navigation.navigate('home');
-    }, 5000); // 5,000 ms = 5 seconds
+    _notificationCount();
+    console.log('NOTIFICATION_COUNT::::', NOTIFICATION_COUNT);
+  }, [NOTIFICATION_COUNT]);
 
-    return () => clearTimeout(timer);
-  }, []);
+  // Player Id from One signal
+  const _getNotificationId = async () => {
+    const permission = await OneSignal.Notifications.getPermissionAsync();
+    const device_id = await OneSignal.User.pushSubscription.getIdAsync();
+    console.log('permission::', permission);
+    _saveNotificationId(device_id);
+  };
 
   const _handleXirr = () => {
     setXirrStatus(!xirrStatus);
@@ -258,13 +153,13 @@ const Home: React.FC = () => {
       selectedTabName === 'All'
         ? fundData
         : fundData.filter((fund: any) => fund.asset_class_name === selectedTabName);
-    console.log('filteredFunds', filteredFunds);
+    // console.log('filteredFunds', JSON.stringify(filteredFunds));
     setFilteredFundData(filteredFunds);
   }
 
   //Function to handle the notification
   const _handleNotification = () => {
-    //notification navigation
+    navigation.navigate('notification-list');
   };
 
   //Function to view all the baskets
@@ -284,6 +179,12 @@ const Home: React.FC = () => {
     navigation.navigate('fund-list');
   };
 
+  // Function - handle fund detail
+  const _handleFundDetail = (id: number) => {
+    // console.log('id is::', id);
+    navigation.navigate('fund-detail', { id: id });
+  };
+
   //Function to handle the drawer
   const _handleDrawer = () => {
     navigation.dispatch(DrawerActions.openDrawer());
@@ -292,7 +193,7 @@ const Home: React.FC = () => {
   // Function - handle navigation
   async function _handleNavigation(item: any) {
     const navigation_goal = await _handleGoalNavigation(item.short_name);
-    console.log('short name is::::', navigation_goal);
+    // console.log('short name is::::', navigation_goal);
     if (item.short_name === 'Custom') {
       setGoalId(item.investment_type_id);
       setShowCustomModal(true);
@@ -313,7 +214,35 @@ const Home: React.FC = () => {
   };
   // Function - handle import/kyc status
   const _handleKycStatus = () => {
-    navigation.navigate('complete-kyc');
+    if (SIGNUP_PROGRESS_DATA?.kyc_data?.status === 'ACCOUNT_CREATED') {
+      return;
+    } else if (SIGNUP_PROGRESS_DATA?.current_step > 0) {
+      // navigation.navigate('kyc-summary');
+      setShowKycModal(true);
+    } else {
+      navigation.navigate('complete-kyc');
+    }
+  };
+
+  // Function - handle import
+  const _handleImport = () => {
+    setShowOtpModal(true);
+  };
+
+  // Function - handle otp
+  const _handleOtp = () => {
+    setShowOtpModal(false);
+    setSyncModal(true);
+  };
+
+  // Function - handle dismiss
+  const _handleDismiss = (type: number) => {
+    if (type == 1) {
+      setSyncModal(false);
+      navigation.navigate('portfolio', { tab: 3 });
+    } else {
+      setSyncModal(false);
+    }
   };
 
   // API - get goal detail for custom goal
@@ -330,7 +259,7 @@ const Home: React.FC = () => {
         setShowCustomModal(false);
         navigation.navigate('custom-goal', { goal_name: name, goal_type_id: goalId });
       } else {
-        Toast.show({ type: 'failure', text1: response.message });
+        Toast.show({ type: 'failure', text1: response?.message });
       }
     } catch (err) {
       console.log('Something went wrong while fetching data. ', err);
@@ -349,12 +278,12 @@ const Home: React.FC = () => {
       const response = await Service(get, api, params, token);
       console.log(api, 'response ::=>', JSON.stringify(response));
       if (response.status_code == 200) {
-        console.log(basketData);
         setHomeData(response?.data);
         setDashboardData(response?.data?.portfolio_data);
         if (
-          response?.data.customer_data?.kyc_status == 'ACCOUNT_CREATED' ||
-          response?.data.customer_data?.kyc_status == 'INVESTED'
+          response?.data?.customer_data?.kyc_status == 'ACCOUNT_CREATED' ||
+          response?.data?.customer_data?.kyc_status == 'INVESTED' ||
+          response?.data?.customer_data?.kyc_status == 'YET_TO_START'
         ) {
           setInvestedUser(true);
         } else {
@@ -363,12 +292,16 @@ const Home: React.FC = () => {
         setGoalData(response?.data?.goal_data);
         setFundData(response?.data?.mutual_funds);
         setFilteredFundData(response?.data?.mutual_funds);
-
         setNudgeCardData(response?.data?.nudge_card);
         setBasketData(response?.data?.basket_data);
+        const auth_token = Store.getState().Reducer.USER_TOKEN;
+        const profile_data = await _getProfile(auth_token);
+        console.log('profile data::', profile_data);
       }
+      setApiLoading(false);
     } catch (err) {
       console.log('Something went wrong while fetching data. ', err);
+      setApiLoading(false);
     }
   }
 
@@ -380,16 +313,38 @@ const Home: React.FC = () => {
     const params = null;
     try {
       const response = await Service(get, api, params, token);
-      console.log(api, 'response ::=>', JSON.stringify(response));
-      if (response.status_code == 200) {
-        console.log(api, '=>', JSON.stringify(response));
+      // console.log(api, 'response ::=>', JSON.stringify(response));
+      if (response?.status_code == 200) {
+        // console.log(api, '=>', JSON.stringify(response));
       }
     } catch (err) {
       console.log('Something went wrong while fetching data. ', err);
     }
   }
+
+  // API Function - get notification count
+  async function _notificationCount() {
+    await _getNotificationCount();
+  }
+
+  //API - to get the notification id
+  async function _saveNotificationId(device_id: any) {
+    const get = false;
+    const api = 'notification/save-id';
+    const params = {
+      player_id: device_id ?? null,
+    };
+    try {
+      const response = await Service(get, api, params);
+      if (response?.status_code == 200) {
+        console.log('response::', response);
+      }
+    } catch (error) {
+      Toast.show({ type: 'failure', text1: error });
+    }
+  }
   return (
-    <SafeAreaView style={[Styles.flexGrowOne, { backgroundColor: '#0F0F0F' }]} edges={['top']}>
+    <View style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}>
       <Statusbar type={3} />
 
       <View style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}>
@@ -412,31 +367,43 @@ const Home: React.FC = () => {
             }
             dashboardData={dashboardData}
             images={homeData?.amc_images}
+            unreadNotificationCount={NOTIFICATION_COUNT}
             onOpenDrawer={_handleDrawer}
+            onOpenNotifications={_handleNotification}
           />
 
-          <View style={[Styles.marginTop4]}>
-            <CarouselComponent height={scaleWidth(130)}>
-              {nudgeCardData.map((item: any, index) => {
-                return (
+          {SIGNUP_PROGRESS_DATA?.kyc_data?.status != 'ACCOUNT_CREATED' &&
+            SIGNUP_PROGRESS_DATA?.kyc_data?.status != 'INVESTED' &&
+            apiLoading != true && (
+              <View style={[Styles.marginTop4]}>
+                <CarouselComponent height={scaleWidth(130)} data={nudgeCardData}>
                   <TouchableOpacity
-                    key={`carousel-item-${index}`}
                     activeOpacity={0.8}
                     onPress={_handleKycStatus}
                     style={[Styles.marginTop8]}
                   >
-                    <Image
-                      source={{ uri: item?.image }}
-                      key={`carousel-item-${index}`}
-                      resizeMode="contain"
-                      style={[{ width: scaleWidth(360), height: scaleWidth(160) }]}
-                    />
+                    {nudgeCardData.map((item: any, index: number) => {
+                      return (
+                        <Image
+                          source={{ uri: item?.image }}
+                          key={`carousel-item-${index}`}
+                          resizeMode="contain"
+                          style={[{ width: scaleWidth(360), height: scaleWidth(160) }]}
+                        />
+                      );
+                    })}
                   </TouchableOpacity>
-                );
-              })}
-            </CarouselComponent>
-          </View>
-          <View style={[Styles.marginTop16]}>
+                </CarouselComponent>
+              </View>
+            )}
+
+          <View
+            style={[
+              SIGNUP_PROGRESS_DATA?.kyc_data?.status == 'ACCOUNT_CREATED'
+                ? Styles.marginTop24
+                : Styles.marginTop16,
+            ]}
+          >
             <LinearGradient
               colors={['#0F0F0F', '#251641', '#572FA4', '#BC9AFF']}
               start={{ x: 0.9, y: 0.2 }}
@@ -444,7 +411,7 @@ const Home: React.FC = () => {
               style={[Styles.flexOne]}
             >
               <View style={[Styles.paddingHorizontal16, Styles.paddingTop20]}>
-                <View style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter]}>
+                <View style={[Styles.rowCenter, Styles.spaceBetween]}>
                   <Text
                     style={[
                       Styles.fontSize14,
@@ -453,7 +420,7 @@ const Home: React.FC = () => {
                       Styles.colorWhite,
                     ]}
                   >
-                    Pre-defined Vines
+                    Expert Curated Baskets
                   </Text>
 
                   <TouchableOpacity activeOpacity={0.6} onPress={() => _handleBasketViewAll()}>
@@ -472,14 +439,12 @@ const Home: React.FC = () => {
                 </View>
               </View>
 
-              <View style={[Styles.marginBottom16, Styles.paddingHorizontal16]}>
+              <View style={[Styles.marginBottom32, Styles.marginTop20, Styles.paddingHorizontal16]}>
                 <StackCarousel
                   data={basketData}
                   renderItem={({ item, index }) => (
                     <View
                       style={[
-                        Styles.marginTop20,
-                        Styles.marginBottom16,
                         { width: scaleWidth(306) },
                         basketData.length === 1 && Styles.alignSelfCenter,
                         Styles.row,
@@ -487,7 +452,7 @@ const Home: React.FC = () => {
                     >
                       <BasketCard
                         onPress={() => {
-                          navigation.navigate('basket-detail', { data: item });
+                          navigation.navigate('basket-detail', { basketId: item?.basket_id });
                         }}
                         isStack={true}
                         index={index}
@@ -496,7 +461,7 @@ const Home: React.FC = () => {
                         chipData={item.suitable_for}
                         showTag={item.is_flag}
                         description={item.basket_description}
-                        returnPercentage={item.basket_returns}
+                        returnPercentage={`${item.basket_returns}%`}
                         returnYear={item.basket_returns_year}
                         flag={item.flag}
                         flagImage={item.flagImage}
@@ -526,7 +491,7 @@ const Home: React.FC = () => {
                   Styles.colorBlack,
                 ]}
               >
-                Invest in goals
+                Goal Planning
               </Text>
 
               <TouchableOpacity activeOpacity={0.6} onPress={() => _handleGoalViewAll()}>
@@ -585,133 +550,145 @@ const Home: React.FC = () => {
             end={{ x: 0, y: 0.85 }}
             locations={[0.7, 1]}
             colors={['#0F0F0F', '#29164F']}
-            style={[Styles.padding16]}
           >
-            <Text
-              style={[
-                Styles.poppinsMedium,
-                Styles.fontSize14,
-                Styles.lineHeight20,
-                Styles.colorWhite,
-                Styles.marginVertical4,
-              ]}
-            >
-              Invest in Funds
-            </Text>
-            <View style={[Styles.marginTop16, Styles.marginBottom8]}>
-              <Tabs data={TAB_DATA} selectedId={selectedTab} onSelect={_handleTab} />
-            </View>
-            <FlatList
-              data={filteredFundData ?? []}
-              bounces={false}
-              overScrollMode="never"
-              keyboardShouldPersistTaps="always"
-              showsVerticalScrollIndicator={false}
-              keyExtractor={(item, index) => `key-${index}`}
-              contentContainerStyle={[Styles.marginVertical16]}
-              renderItem={({ item, index }) => {
-                const isLastItem = index === FUNDS.length - 1;
-                return (
-                  <TouchableOpacity
-                    activeOpacity={0.8}
-                    // onPress={() => navigation.navigate('fund-detail', { data: fundData })}
-                  >
-                    <View style={[Styles.rowSpace, Styles.alignItemsFlexStart]}>
-                      <View style={[Styles.row]}>
-                        <View
-                          style={[
-                            Styles.backgroundColorWhite,
-                            Styles.center,
-                            Styles.HeightWidth40,
-                            Styles.marginRight8,
-                            Styles.borderRadius8,
-                            Styles.padding4,
-                          ]}
-                        >
-                          <Image
-                            source={{ uri: item.meta_data.image }}
-                            style={[Styles.FullHeight, Styles.FullWidth, Styles.resizeModeContain]}
-                          />
-                        </View>
-
-                        <View style={[Styles.Width176]}>
-                          <Text
-                            style={[
-                              Styles.poppinsSemiBold,
-                              Styles.fontSize12,
-                              Styles.lineHeight18,
-                              Styles.colorWhite,
-                              Styles.marginBottom4,
-                            ]}
-                            numberOfLines={1}
-                          >
-                            {item.mutual_fund_name}
-                          </Text>
-                          <Text
-                            style={[
-                              Styles.poppinsMedium,
-                              Styles.fontSize14,
-                              Styles.lineHeight16,
-                              Styles.colorGreen,
-                            ]}
-                          >
-                            {item.returns_percentage}{' '}
-                            <Text
-                              style={[
-                                Styles.poppinsRegular,
-                                Styles.fontSize10,
-                                Styles.lineHeight14,
-                                Styles.colorDarkGrey,
-                              ]}
-                            >
-                              {item.returns_year} CAGR
-                            </Text>
-                          </Text>
-                        </View>
-                      </View>
-                      <Text
-                        style={[
-                          Styles.poppinsRegular,
-                          Styles.fontSize10,
-                          Styles.lineHeight14,
-                          Styles.colorLightPurple,
-                        ]}
-                      >
-                        {item.asset_class_name}
-                      </Text>
-                    </View>
-                    <View
-                      style={[
-                        Styles.Height1,
-                        Styles.Width320,
-                        Styles.backgroundColorViolet,
-                        Styles.marginTop16,
-                        !isLastItem && Styles.marginBottom16,
-                      ]}
-                    />
-                  </TouchableOpacity>
-                );
-              }}
-            />
-            <TouchableOpacity
-              activeOpacity={0.8}
-              style={[Styles.center, Styles.Width47, Styles.alignSelfCenter]}
-              onPress={_handleFundsViewAll}
-            >
+            <View style={[Styles.padding16]}>
               <Text
                 style={[
                   Styles.poppinsMedium,
-                  Styles.fontSize12,
-                  Styles.lineHeight24,
+                  Styles.fontSize14,
+                  Styles.lineHeight20,
                   Styles.colorWhite,
-                  Styles.underLine,
+                  Styles.marginVertical4,
                 ]}
               >
-                View all
+                Explore Funds
               </Text>
-            </TouchableOpacity>
+              <View style={[Styles.marginTop16, Styles.marginBottom8]}>
+                <Tabs data={TAB_DATA} selectedId={selectedTab} onSelect={_handleTab} />
+              </View>
+              <FlatList
+                data={filteredFundData}
+                bounces={false}
+                overScrollMode="never"
+                keyboardShouldPersistTaps="always"
+                showsVerticalScrollIndicator={false}
+                keyExtractor={(item, index) => `key-${index}`}
+                contentContainerStyle={[Styles.marginVertical16]}
+                renderItem={({ item, index }) => {
+                  const isLastItem = index === filteredFundData.length - 1;
+                  return (
+                    <TouchableOpacity
+                      activeOpacity={0.8}
+                      onPress={() => _handleFundDetail(item?.mutual_fund_id)}
+                    >
+                      <View style={[Styles.rowSpace, Styles.alignItemsFlexStart]}>
+                        <View style={[Styles.row]}>
+                          <View
+                            style={[
+                              Styles.backgroundColorWhite,
+                              Styles.center,
+                              Styles.HeightWidth40,
+                              Styles.marginRight8,
+                              Styles.borderRadius8,
+                              Styles.padding4,
+                            ]}
+                          >
+                            <Image
+                              source={{ uri: item?.amc_image }}
+                              style={[
+                                Styles.FullHeight,
+                                Styles.FullWidth,
+                                Styles.resizeModeContain,
+                              ]}
+                            />
+                          </View>
+
+                          <View style={[Styles.Width176]}>
+                            <Text
+                              style={[
+                                Styles.poppinsSemiBold,
+                                Styles.fontSize12,
+                                Styles.lineHeight18,
+                                Styles.colorWhite,
+                                Styles.marginBottom4,
+                              ]}
+                              numberOfLines={1}
+                            >
+                              {item.mutual_fund_name}
+                            </Text>
+                            <Text
+                              style={[
+                                Styles.poppinsMedium,
+                                Styles.fontSize14,
+                                Styles.lineHeight16,
+                                item.returns_percentage > 0
+                                  ? Styles.colorGreen
+                                  : item.returns_percentage < 0
+                                  ? Styles.colorErrorRed
+                                  : Styles.colorWhite,
+                              ]}
+                            >
+                              {item.returns_percentage}%{' '}
+                              <Text
+                                style={[
+                                  Styles.poppinsRegular,
+                                  Styles.fontSize10,
+                                  Styles.lineHeight14,
+                                  Styles.colorDarkGrey,
+                                ]}
+                              >
+                                {item.returns_year} CAGR
+                              </Text>
+                            </Text>
+                          </View>
+                        </View>
+                        <Text
+                          style={[
+                            Styles.poppinsRegular,
+                            Styles.fontSize10,
+                            Styles.lineHeight14,
+                            Styles.colorLightPurple,
+                          ]}
+                        >
+                          {item.asset_class_name}
+                        </Text>
+                      </View>
+                      <View
+                        style={[
+                          Styles.Height1,
+                          Styles.Width320,
+                          Styles.backgroundColorViolet,
+                          Styles.marginTop16,
+                          !isLastItem && Styles.marginBottom16,
+                        ]}
+                      />
+                    </TouchableOpacity>
+                  );
+                }}
+              />
+              <TouchableOpacity
+                activeOpacity={0.8}
+                style={[Styles.center, Styles.Width47, Styles.alignSelfCenter]}
+                onPress={_handleFundsViewAll}
+              >
+                <Text
+                  style={[
+                    Styles.poppinsMedium,
+                    Styles.fontSize12,
+                    Styles.lineHeight24,
+                    Styles.colorWhite,
+                    Styles.underLine,
+                  ]}
+                >
+                  View all
+                </Text>
+              </TouchableOpacity>
+            </View>
           </LinearGradient>
-          <ImportCard isKycUser={investedUser} onPress={_handleKycStatus} />
+          <ImportCard
+            isKycUser={investedUser}
+            onPress={investedUser == true ? _handleImport : _handleKycStatus}
+          />
           <View style={[Styles.marginTop16]}>
             <FinanceCard
               arn={homeData?.customer_data?.arn_num}
@@ -729,7 +706,33 @@ const Home: React.FC = () => {
           onContinue={_handleContinue}
         />
       )}
-    </SafeAreaView>
+      {showOtpModal && (
+        <VerifyOtpModal
+          type={2}
+          show={showOtpModal}
+          title="OTP verification"
+          description="A 4-digit OTP has been sent to your phone, Please enter it below to start importing your funds."
+          invalidOtp={false}
+          loader={false}
+          onPress={_handleOtp}
+          onClose={() => setShowOtpModal(false)}
+        />
+      )}
+      {showKycModal && (
+        <ResumeKycModal
+          show={showKycModal}
+          step={SIGNUP_PROGRESS_DATA?.current_step}
+          onClose={() => setShowKycModal(false)}
+        />
+      )}
+      {showSyncModal && (
+        <SyncInvestmentModal
+          show={showSyncModal}
+          onPress={() => _handleDismiss(1)}
+          onClose={() => _handleDismiss(2)}
+        />
+      )}
+    </View>
   );
 };
 export default Home;

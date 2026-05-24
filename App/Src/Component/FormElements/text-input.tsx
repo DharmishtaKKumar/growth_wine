@@ -1,3 +1,11 @@
+/*
+ *   File : text-input.tsx
+ *   Author URI : https://evoqins.com
+ *   Description : custom text input component
+ *   Integrations : NA
+ *   Version : v1.1
+ */
+
 import React from 'react';
 import { View, Text, TextInput } from 'react-native';
 import { COLORS, Styles } from '../../../Theme';
@@ -46,9 +54,16 @@ const CustomTextInput: React.FC<TextInputProps> = (props: TextInputProps) => {
         style={[
           // Styles.flexOne,
           Styles.Height48,
-          Styles.borderBottomWidth05,
-          Styles.borderBottomColorLightPink,
           Styles.justifyCenter,
+          props.type == 3
+            ? [
+                Styles.borderWidth1,
+                Styles.borderBottomWidth1,
+                Styles.borderColorGrey,
+                Styles.borderRadius8,
+                Styles.paddingHorizontal12,
+              ]
+            : [Styles.borderBottomWidth05, Styles.borderBottomColorLightPink],
         ]}
       >
         <TextInput
@@ -57,7 +72,7 @@ const CustomTextInput: React.FC<TextInputProps> = (props: TextInputProps) => {
             Styles.Height48,
             Styles.poppinsRegular,
             props.type == 1 ? Styles.fontSize16 : Styles.fontSize14,
-            Styles.lineHeight16,
+            Styles.lineHeight18,
             Styles.colorBlack,
             { paddingLeft: 0 },
           ]}

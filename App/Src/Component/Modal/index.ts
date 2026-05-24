@@ -30,6 +30,12 @@ import VerifyOtpModal from './verify-otp-modal';
 import CreateGoal from './create-goal';
 import OrderFilter from './order-filter';
 import AccountStatus from './account-status';
+import ResumeKycModal from './resume-kyc';
+import ImageSelector from './image-selector';
+import ImagePreviewModal from './image-preview';
+import StatusModal from './status-modal';
+import EditAllocationModal from './edit-allocation-modal';
+import SyncInvestmentModal from './sync-investment';
 
 export {
   CountryModal,
@@ -56,4 +62,10 @@ export {
   CreateGoal,
   OrderFilter,
   AccountStatus,
+  ResumeKycModal,
+  ImageSelector,
+  ImagePreviewModal,
+  StatusModal,
+  EditAllocationModal,
+  SyncInvestmentModal,
 };

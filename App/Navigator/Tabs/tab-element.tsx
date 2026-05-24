@@ -18,7 +18,7 @@ type TabElementProps = {
   isFocused: boolean;
 };
 
-const title = ['Baskets', 'Goals', 'Home', 'Blogs', 'Portfolio'];
+const title = ['Vines', 'Goals', 'Home', 'Blogs', 'Portfolio'];
 const icons = ['basket', 'goals', 'home', 'blogs', 'portfolio-graph'];
 
 export default function TabElement(props: TabElementProps): React.JSX.Element {

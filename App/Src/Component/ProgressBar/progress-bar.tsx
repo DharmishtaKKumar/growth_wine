@@ -9,10 +9,11 @@ import React, { useEffect, useRef, useState } from 'react';
 import { View, Animated, Text, Easing } from 'react-native';
 
 //manual imports
-import { Styles } from '../../../Theme';
-const TOTAL_BARS = 75;
-const BAR_WIDTH = 4;
-const BAR_SPACING = 2;
+import { CONSTANTS, Styles } from '../../../Theme';
+import { scaleWidth } from '../../../Helper/responsive';
+const TOTAL_BARS = 80;
+const BAR_WIDTH = scaleWidth(4);
+const BAR_SPACING = scaleWidth(2);
 const ANIMATION_DURATION = 1500;
 // const { width } = Dimensions.get('window');
 const COLOR_GRADIENT = [
@@ -62,10 +63,13 @@ const mapValue = (input: number): number => {
 };
 
 const generateHeights = (): number[] => {
-  const sideCount = Math.floor((TOTAL_BARS - 8) / 2); // 35 each side
-  const left = Array(sideCount).fill(40);
-  const center = [50, 60, 70, 60, 50];
-  const right = Array(sideCount).fill(40);
+  const CENTER_BARS = 5;
+  const sideCount = Math.floor((TOTAL_BARS - CENTER_BARS) / 2);
+
+  const left = Array(sideCount).fill(scaleWidth(40));
+  const center = [scaleWidth(60), scaleWidth(70), scaleWidth(80), scaleWidth(70), scaleWidth(60)];
+  const right = Array(sideCount).fill(scaleWidth(40));
+
   return [...left, ...center, ...right];
 };
 
@@ -101,8 +105,9 @@ const AnimatedPyramidBarGraph: React.FC<AnimatedPyramidBarGraphProps> = ({ targe
   }, []);
 
   return (
-    <View style={[Styles.alignItemsCenter]}>
-      <View style={[Styles.alignItemsCenter]}>
+    <View style={[Styles.alignItemsCenter, { width: CONSTANTS.Width }]}>
+      {/* Centered target value - full width container so text stays centered on all devices */}
+      <View style={[Styles.center, { width: CONSTANTS.Width }]}>
         {isDone && (
           <Text
             style={[
@@ -110,7 +115,7 @@ const AnimatedPyramidBarGraph: React.FC<AnimatedPyramidBarGraphProps> = ({ targe
               Styles.poppinsBold,
               Styles.lineHeight56,
               Styles.colorWhite,
-              Styles.marginRight18,
+              Styles.textAlignCenter,
             ]}
           >
             {targetValue}
@@ -118,8 +123,15 @@ const AnimatedPyramidBarGraph: React.FC<AnimatedPyramidBarGraphProps> = ({ targe
         )}
       </View>
 
-      {/* Graph container */}
-      <View style={[Styles.row, Styles.justifyCenter, Styles.alignItemsFlexEnd]}>
+      {/* Graph container - centered bar row */}
+      <View
+        style={[
+          Styles.row,
+          Styles.justifyCenter,
+          { width: CONSTANTS.Width },
+          Styles.alignItemsFlexEnd,
+        ]}
+      >
         {barHeights.map((height, index) => (
           <View
             key={index}

@@ -12,19 +12,22 @@ import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
 import COLOUR from '../../../Theme/colors';
 import { PrimaryButton } from '../Button';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 // props
 type SetPaymentProp = {
   show: boolean;
   payment_data: any;
-  onPrimaryButtonHandle?: () => void;
+  onPrimaryButtonHandle?: (id: any) => void;
   onPress?: (id: any) => void;
   onClose?: () => void;
+  loading: boolean;
 };
 
 const PaymentMethodModal: React.FC<SetPaymentProp> = (props: SetPaymentProp) => {
+  const insets = useSafeAreaInsets();
   const [data, setData] = useState<any>(props.payment_data);
-  const [selectedPaymentId, setSelectedPaymentId] = useState<number>(data[0].id);
+  const [selectedPaymentId, setSelectedPaymentId] = useState<number>(data[0]?.id);
 
   useEffect(() => {
     setData(props.payment_data);
@@ -42,7 +45,7 @@ const PaymentMethodModal: React.FC<SetPaymentProp> = (props: SetPaymentProp) => 
   };
 
   const _handlePrimary = () => {
-    props.onPrimaryButtonHandle?.();
+    props.onPrimaryButtonHandle?.(selectedPaymentId);
   };
 
   return (
@@ -62,7 +65,7 @@ const PaymentMethodModal: React.FC<SetPaymentProp> = (props: SetPaymentProp) => 
             Styles.borderTopRightRadius24,
             Styles.borderTopLeftRadius24,
             Styles.backgroundColorWhite,
-            Styles.paddingBottom32,
+            { paddingBottom: 32 + insets.bottom },
           ]}
         >
           <View
@@ -168,8 +171,8 @@ const PaymentMethodModal: React.FC<SetPaymentProp> = (props: SetPaymentProp) => 
             <PrimaryButton
               label={'Continue'}
               type={1}
-              isDisabled={false}
-              loading={false}
+              isDisabled={props.loading}
+              loading={props.loading}
               card={false}
               onPress={() => _handlePrimary()}
             />

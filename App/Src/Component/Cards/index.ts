@@ -1,3 +1,10 @@
+/* File : index.tsx
+ * Description : index file for card components
+ * Author URI : https://evoqins.com
+ * Integrations : NA
+ * Version : v1.1
+ */
+
 import RiskProfileCard from './risk-profile-card';
 import RecommendedBasketCard from './recommended-basket';
 import BasketCard from './basket-card';
@@ -8,10 +15,12 @@ import FinanceCard from './finance-card';
 import ImportCard from './import-card';
 import FundCard from './fund-card';
 import BlogCard from './blog-card';
-import AddNomineeCard from './add-nominee';
+import EditNomineeCard from './edit-nominee';
 import ManageSipCard from './manage-sip-card';
 import OrderInfoCard from './order-info';
 import OrderDetailCard from './order-detail-card';
+import AddNomineeCard from './add-nominee';
+import PortfolioCard from './portfolio-card';
 
 export {
   RiskProfileCard,
@@ -24,8 +33,10 @@ export {
   ImportCard,
   FundCard,
   BlogCard,
-  AddNomineeCard,
+  EditNomineeCard,
   ManageSipCard,
   OrderInfoCard,
   OrderDetailCard,
+  AddNomineeCard,
+  PortfolioCard,
 };

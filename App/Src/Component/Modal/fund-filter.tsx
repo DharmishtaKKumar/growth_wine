@@ -1,11 +1,12 @@
 import React, { useEffect, useState } from 'react';
-import { Modal, View, Text, TouchableOpacity, FlatList, Keyboard } from 'react-native';
+import { Modal, View, Text, TouchableOpacity, FlatList, Keyboard, Platform } from 'react-native';
 import Icon from '../../../Assets/icon';
 import { COLORS, Styles } from '../../../Theme';
 import { scaleWidth } from '../../../Helper/responsive';
 import { PrimaryButton } from '../Button';
 import { SearchInput } from '../FormElements';
 import { TouchableWithoutFeedback } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 type FundFilterProps = {
   show: boolean;
@@ -15,6 +16,7 @@ type FundFilterProps = {
 };
 
 const FundFilterModal: React.FC<FundFilterProps> = (props: FundFilterProps) => {
+  const insets = useSafeAreaInsets();
   const [activeTab, setActiveTab] = useState<any>(props.data[0]);
   const [data, setData] = useState<any>(props.data);
   const [selectedFilters, setSelectedFilters] = useState<Record<number, any[]>>({});
@@ -80,12 +82,12 @@ const FundFilterModal: React.FC<FundFilterProps> = (props: FundFilterProps) => {
   };
   // Map filter group id -> API key
   const filterKeyMap: Record<number, string> = {
-    1: 'sub_category', // Asset Categories
-    2: 'amc', // Amc
-    3: 'sort_by', // Sort By
-    4: 'risk', // Risk
-    5: 'fund_option', // Fund Options
-    6: 'rating', // Rating
+    1: 'amc_id', // AMC
+    2: 'scheme_category', // Sub category
+    3: 'risk', // Risk
+    4: 'sort_by', // Sort by
+    5: 'rating', // Ratings
+    6: 'fund_option', // Fund Options
     7: 'mf_collection', // Collections
   };
 
@@ -181,6 +183,7 @@ const FundFilterModal: React.FC<FundFilterProps> = (props: FundFilterProps) => {
               Styles.borderTopRightRadius24,
               Styles.backgroundColorWhite,
               Styles.maxHeight70,
+              { paddingBottom: Platform.OS === 'ios' ? 0 : insets.bottom },
             ]}
           >
             {/* Header */}

@@ -15,28 +15,33 @@ import {
   KeyboardAvoidingView,
   Keyboard,
 } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 // manual import
 import { Styles, COLORS } from '../../../Theme';
 import { SearchInput } from '../FormElements';
+import { PrimaryButton } from '../Button';
 import Icon from '../../../Assets/icon';
 import { scaleWidth } from '../../../Helper/responsive';
 
 type DropDownProps = {
   show: boolean;
   label: string;
-  type: number;
+  type: string;
   searchInput: boolean;
   data: any;
   selectedId: number | null;
   id: number;
   loader: boolean;
+  apiLoading: boolean;
   onClose: () => void;
   onSelection: (item: any, id: number) => void;
   onSearch?: (item: string) => void; // Optional now
 };
 
 const DropDownModal: React.FC<DropDownProps> = (props: DropDownProps) => {
+  const insets = useSafeAreaInsets();
+
   const [visible, setVisible] = useState<boolean>(props.show);
   const [data, setData] = useState<any>(props.data);
   const [filteredData, setFilteredData] = useState<any>(props.data);
@@ -68,13 +73,23 @@ const DropDownModal: React.FC<DropDownProps> = (props: DropDownProps) => {
   }, [props.data]);
 
   const _handleClose = () => {
+    Keyboard.dismiss();
     props.onClose();
   };
 
   const _handleSelectedItem = (item: any) => {
     Keyboard.dismiss();
     setSelectedItemId(item.id);
-    props.onSelection(item, props.id);
+    if (props.type != 'cancel-sip') {
+      props.onSelection(item, props.id);
+    }
+  };
+
+  const _handleConfirm = () => {
+    const selectedItem = data?.find((item: any) => item.id === selectedItemId);
+    if (selectedItem) {
+      props.onSelection(selectedItem, props.id);
+    }
   };
 
   const _handleSearch = (text: string) => {
@@ -101,9 +116,10 @@ const DropDownModal: React.FC<DropDownProps> = (props: DropDownProps) => {
       onRequestClose={_handleClose}
     >
       <KeyboardAvoidingView
-        behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
-        enabled={Platform.OS === 'ios' || keyBoardOffsetHeight !== 0}
-        style={Styles.flexOne}
+        behavior={'padding'}
+        enabled={Platform.OS === 'ios' ? true : keyBoardOffsetHeight != 0}
+        keyboardShouldPersistTaps={'always'}
+        style={[Styles.flexOne]}
       >
         <View style={[Styles.flexOne, Styles.justifyFlexEnd, Styles.backgroundColorModal]}>
           <View
@@ -113,8 +129,11 @@ const DropDownModal: React.FC<DropDownProps> = (props: DropDownProps) => {
               Styles.backgroundColorWhite,
               Styles.padding16,
               Styles.paddingTop16,
-              Styles.minHeight30,
               Styles.maxHeight70,
+              {
+                paddingBottom:
+                  keyBoardOffsetHeight > 0 ? scaleWidth(16) : insets.bottom + scaleWidth(16),
+              },
             ]}
           >
             <View style={[Styles.rowSpaceCenter, Styles.marginBottom8]}>
@@ -135,7 +154,7 @@ const DropDownModal: React.FC<DropDownProps> = (props: DropDownProps) => {
               </TouchableOpacity>
             </View>
             {props.searchInput && (
-              <View style={[Styles.marginTop8, Styles.paddingBottom32]}>
+              <View style={[Styles.marginTop8, Styles.marginBottom20, Styles.paddingBottom32]}>
                 <SearchInput
                   type={1}
                   editable={true}
@@ -206,6 +225,18 @@ const DropDownModal: React.FC<DropDownProps> = (props: DropDownProps) => {
                   </View>
                 )}
               />
+            )}
+            {props.type == 'cancel-sip' && (
+              <View style={[Styles.marginTop16]}>
+                <PrimaryButton
+                  type={1}
+                  loading={props?.apiLoading}
+                  isDisabled={!selectedItemId}
+                  card={false}
+                  label="Confirm"
+                  onPress={_handleConfirm}
+                />
+              </View>
             )}
           </View>
         </View>

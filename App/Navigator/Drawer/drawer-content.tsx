@@ -7,7 +7,7 @@
  */
 
 import React, { useContext, useEffect, useState } from 'react';
-import { View, Text, TouchableOpacity, Image } from 'react-native';
+import { View, Text, TouchableOpacity, Image, Platform } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 // manual imports
@@ -20,6 +20,7 @@ import { ImageBackground } from 'react-native';
 import Images from '../../Assets/Images';
 import { useSelector } from 'react-redux';
 import { AuthContext } from '../router';
+import { useIsFocused } from '@react-navigation/native';
 
 // Define drawer content props object type
 type DrawerContentProps = {
@@ -35,18 +36,21 @@ export default function DrawerContent({ navigation }: DrawerContentProps): React
   // context declaration
   const { signOut } = useContext<AuthContextProps>(AuthContext);
 
+  const isFocused = useIsFocused();
+
   // useSelector variable
   const PROFILE_DATA = useSelector((state: any) => state.Reducer.USER_DATA);
+  const SIGNUP_PROGRESS_DATA = useSelector((state: any) => state.Reducer.SIGNUP_PROGRESS_DATA);
 
   // useState variable
   const [isRiskCompleted, setIsRiskCompleted] = useState<boolean>(false);
 
   useEffect(() => {
-    console.log('PROFILE_DATA:::', JSON.stringify(PROFILE_DATA));
     if (PROFILE_DATA.risk_assessment_done == true) {
       setIsRiskCompleted(true);
     }
-  }, [PROFILE_DATA]);
+    console.log('PROFILE_DATA::', JSON.stringify(PROFILE_DATA));
+  }, [PROFILE_DATA, isFocused]);
 
   // Function - handling closing the drawer
   const _goBack = () => {
@@ -60,16 +64,19 @@ export default function DrawerContent({ navigation }: DrawerContentProps): React
   // Function - handling navigation
   const _navigateToScreen = (screen: string) => {
     navigation.closeDrawer();
+
+    if (screen === 'portfolio') {
+      navigation.navigate('Tabs', { screen: 'portfolio', params: { tab: 3 } });
+      return;
+    }
+
+    if (screen === 'logout') {
+      _handlelogout();
+      return;
+    }
+
     if (screen != null) {
-      if (screen === 'retake-risk') {
-        navigation.navigate(screen, { data: PROFILE_DATA?.risk_score });
-      } else if (screen === 'start-your-risk') {
-        navigation.navigate(screen, { type: 2 });
-      } else if (screen === 'logout') {
-        _handlelogout();
-      } else {
-        navigation.navigate(screen);
-      }
+      navigation.navigate(screen);
     }
   };
 
@@ -124,7 +131,7 @@ export default function DrawerContent({ navigation }: DrawerContentProps): React
   };
 
   return (
-    <SafeAreaView style={[Styles.flexGrowOne, { backgroundColor: '#0F0F0F' }]} edges={['top']}>
+    <View style={[Styles.flexOne, Styles.backgroundColorWhite]}>
       <ScrollView
         keyboardShouldPersistTaps={'always'}
         bounces={false}
@@ -136,135 +143,144 @@ export default function DrawerContent({ navigation }: DrawerContentProps): React
           colors={['#0F0F0F', '#251641', '#572FA4']}
           start={{ x: 0.5, y: 0 }}
           end={{ x: 0.5, y: 1 }}
-          style={[
-            Styles.flexOne,
-            Styles.borderBottomRightRadius16,
-            Styles.borderBottomLeftRadius16,
-          ]}
+          style={[Styles.borderBottomRightRadius16, Styles.borderBottomLeftRadius16]}
         >
           <ImageBackground
             source={Images.screen_background}
             style={[
-              Styles.flexOne,
               Styles.borderBottomRightRadius16,
               Styles.borderBottomLeftRadius16,
               { overflow: 'hidden' },
             ]}
           >
-            {/* status bar */}
+            <SafeAreaView edges={['top']}>
+              {/* status bar */}
 
-            {/* navigation bar */}
-            <View
-              style={[
-                Styles.rowCenter,
-                Styles.paddingBottom16,
-                Styles.paddingTop12,
-                Styles.paddingHorizontal16,
-              ]}
-            >
-              <View style={[Styles.marginRight16]}>
-                <TouchableOpacity
-                  activeOpacity={0.8}
-                  onPress={_goBack}
-                  hitSlop={{ top: 10, left: 10, right: 10, bottom: 10 }}
-                  style={[]}
-                >
-                  <Icon name={'back-arrow'} size={scaleWidth(20)} color={COLORS.WHITE} />
-                </TouchableOpacity>
-              </View>
-
-              <Text
-                style={[
-                  Styles.poppinsMedium,
-                  Styles.fontSize16,
-                  Styles.lineHeight24,
-                  Styles.colorWhite,
-                ]}
-                numberOfLines={1}
-              >
-                Account
-              </Text>
-            </View>
-
-            <View
-              style={[
-                Styles.paddingTop32,
-                Styles.paddingBottom24,
-                Styles.row,
-                Styles.alignItemsCenter,
-                Styles.paddingHorizontal16,
-              ]}
-            >
+              {/* navigation bar */}
               <View
                 style={[
-                  Styles.center,
-                  Styles.HeightWidth56,
-                  Styles.backgroundColorMagicMint,
-                  Styles.borderRadius48,
-                  Styles.marginRight24,
+                  Styles.rowCenter,
+                  Styles.paddingBottom16,
+                  Styles.paddingTop12,
+                  Styles.paddingHorizontal16,
                 ]}
               >
+                <View style={[Styles.marginRight16]}>
+                  <TouchableOpacity
+                    activeOpacity={0.8}
+                    onPress={_goBack}
+                    hitSlop={{ top: 10, left: 10, right: 10, bottom: 10 }}
+                    style={[]}
+                  >
+                    <Icon name={'back-arrow'} size={scaleWidth(20)} color={COLORS.WHITE} />
+                  </TouchableOpacity>
+                </View>
+
                 <Text
                   style={[
-                    Styles.fontSize32,
-                    Styles.lineHeight30,
-                    Styles.poppinsBold,
-                    Styles.colorLightBlack,
-                    Styles.textAlignCenter,
+                    Styles.poppinsMedium,
+                    Styles.fontSize16,
+                    Styles.lineHeight24,
+                    Styles.colorWhite,
                   ]}
+                  numberOfLines={1}
                 >
-                  A
+                  Account
                 </Text>
               </View>
 
-              <View style={[]}>
-                <Text
+              <View
+                style={[
+                  Styles.paddingTop32,
+                  Styles.paddingBottom24,
+                  Styles.row,
+                  Styles.alignItemsCenter,
+                  Styles.paddingHorizontal16,
+                ]}
+              >
+                <View
                   style={[
-                    Styles.fontSize16,
-                    Styles.lineHeight24,
-                    Styles.poppinsSemiBold,
-                    Styles.colorWhite,
+                    Styles.center,
+                    Styles.HeightWidth56,
+                    Styles.backgroundColorMagicMint,
+                    Styles.borderRadius48,
+                    Styles.marginRight24,
                   ]}
                 >
-                  {PROFILE_DATA?.name}
-                </Text>
-                <Text
-                  style={[
-                    Styles.fontSize16,
-                    Styles.lineHeight24,
-                    Styles.poppinsSemiBold,
-                    Styles.colorSilverFoil,
-                  ]}
-                >
-                  Client ID:{' '}
                   <Text
                     style={[
-                      Styles.fontSize12,
-                      Styles.lineHeight16,
-                      Styles.poppinsRegular,
+                      Styles.fontSize32,
+                      Platform.OS == 'android' && Styles.lineHeight30,
+                      Styles.poppinsBold,
+                      Styles.colorLightBlack,
+                      Styles.textAlignCenter,
+                    ]}
+                  >
+                    {PROFILE_DATA?.short_name}
+                  </Text>
+                </View>
+
+                <View style={[]}>
+                  <Text
+                    style={[
+                      Styles.fontSize16,
+                      Styles.lineHeight24,
+                      Styles.poppinsSemiBold,
+                      Styles.colorWhite,
+                    ]}
+                  >
+                    {PROFILE_DATA?.name}
+                  </Text>
+                  <Text
+                    style={[
+                      Styles.fontSize16,
+                      Styles.lineHeight24,
+                      Styles.poppinsSemiBold,
                       Styles.colorSilverFoil,
                     ]}
                   >
-                    {PROFILE_DATA?.gv_customer_id}
+                    Client ID:{' '}
+                    <Text
+                      style={[
+                        Styles.fontSize12,
+                        Styles.lineHeight16,
+                        Styles.poppinsRegular,
+                        Styles.colorSilverFoil,
+                      ]}
+                    >
+                      {PROFILE_DATA?.gv_customer_id}
+                    </Text>
                   </Text>
-                </Text>
+                </View>
               </View>
-            </View>
+            </SafeAreaView>
           </ImageBackground>
         </LinearGradient>
 
         <View>
           <DrawerItem label={'Account Details'} screen={'profile'} icon={'account-icon'} />
-          <DrawerItem label={'Manage Bank'} screen={'manage-bank'} icon={'bank-icon'} />
+          {(SIGNUP_PROGRESS_DATA?.kyc_data?.status == 'ACCOUNT_CREATED' ||
+            SIGNUP_PROGRESS_DATA?.kyc_data?.status == 'INVESTED') && (
+            <DrawerItem label={'Manage Bank'} screen={'manage-bank'} icon={'bank-icon'} />
+          )}
+
           <DrawerItem
             label={'Manage Risk Profile'}
             screen={isRiskCompleted ? 'retake-risk' : 'start-your-risk'}
             icon={'risk-icon'}
           />
-          <DrawerItem label={'Track/Import funds'} screen={'import-fund'} icon={'import-fund'} />
+          <DrawerItem label={'Track/Import funds'} screen={'portfolio'} icon={'import-fund'} />
           <DrawerItem label={'SIPs'} screen={'manage-sip'} icon={'sip-icon'} />
           <DrawerItem label={'Orders'} screen={'order-list'} icon={'orders-icon'} />
-          <DrawerItem label={'Manage Nominee'} screen={'manage-nominee'} icon={'manage-nominee'} />
+          {(SIGNUP_PROGRESS_DATA?.kyc_data?.status == 'ACCOUNT_CREATED' ||
+            SIGNUP_PROGRESS_DATA?.kyc_data?.status == 'INVESTED') && (
+            <DrawerItem
+              label={'Manage Nominee'}
+              screen={'manage-nominee'}
+              icon={'manage-nominee'}
+            />
+          )}
+
           <DrawerItem label={'Settings'} screen={'settings'} icon={'settings'} />
           <DrawerItem label={'FAQ'} screen={'faq'} icon={'faq-icon'} />
           <DrawerItem label={'About Us'} screen={'about-us'} icon={'home'} />
@@ -300,6 +316,6 @@ export default function DrawerContent({ navigation }: DrawerContentProps): React
           V 1.4
         </Text>
       </ScrollView>
-    </SafeAreaView>
+    </View>
   );
 }

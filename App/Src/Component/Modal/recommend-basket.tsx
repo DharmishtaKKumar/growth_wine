@@ -6,8 +6,9 @@
  *   Version : v1.1
  */
 import React, { useState } from 'react';
-import { TouchableOpacity, View } from 'react-native';
+import { Platform, TouchableOpacity, View } from 'react-native';
 import Modal from 'react-native-modal';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 // Manual imports
 import { COLORS, Styles } from '../../../Theme';
@@ -21,23 +22,24 @@ type RecommendedBasketModal = {
   type: number;
   basketData: any;
   onSkip: () => void;
-  onView: () => void;
+  onView: (id: number) => void;
   onRetake: () => void;
   onPressBack: () => void;
 };
 
 const RecommendedBasket: React.FC<RecommendedBasketModal> = (props: RecommendedBasketModal) => {
   const [showBack, setShowBack] = useState(false);
+  const insets = useSafeAreaInsets();
   return (
     <Modal
-      // statusBarTranslucent={true}
       animationInTiming={2000}
       animationIn={'slideInUp'}
       backdropOpacity={0}
       style={[{ margin: 0 }]}
       isVisible={props.show}
-      onModalShow={() => setShowBack(true)} // <- only after animation finishes
-      onModalHide={() => setShowBack(false)} // reset when modal closes
+      onBackButtonPress={props.onPressBack}
+      onModalShow={() => setShowBack(true)}
+      onModalHide={() => setShowBack(false)}
     >
       <View style={[Styles.flexOne, Styles.alignItemsCenter]}>
         {showBack && (
@@ -46,6 +48,7 @@ const RecommendedBasket: React.FC<RecommendedBasketModal> = (props: RecommendedB
               Styles.paddingVertical16,
               Styles.paddingHorizontal16,
               Styles.alignSelfFlexStart,
+              Platform.OS === 'ios' && { paddingTop: insets.top + 16 },
             ]}
           >
             <TouchableOpacity
@@ -61,7 +64,7 @@ const RecommendedBasket: React.FC<RecommendedBasketModal> = (props: RecommendedB
             <RecommendedBasketCard
               basketData={props.basketData}
               onSkip={() => props.onSkip()}
-              onViewBasket={() => props.onView()}
+              onViewBasket={(id: number) => props.onView(id)}
             />
           </View>
         ) : (
