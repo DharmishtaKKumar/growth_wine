@@ -345,51 +345,55 @@ const ManageSIP: React.FC = () => {
         </View>
       ) : (
         <>
-          <View style={[Styles.paddingHorizontal16]}>
-            <LinearGradient
-              colors={['#0F0F0F', '#251641', '#572FA4']}
-              start={{ x: 0.5, y: 0 }}
-              end={{ x: 0.5, y: 1 }}
-              style={[Styles.borderRadius16, Styles.marginTop16]}
-            >
-              <ImageBackground
-                source={Images.screen_background}
-                style={[Styles.borderRadius16, { overflow: 'hidden' }]}
+          {selectedTabId == 1 && (
+            <View style={[Styles.paddingHorizontal16]}>
+              <LinearGradient
+                colors={['#0F0F0F', '#251641', '#572FA4']}
+                start={{ x: 0.5, y: 0 }}
+                end={{ x: 0.5, y: 1 }}
+                style={[Styles.borderRadius16, Styles.marginTop16]}
               >
-                {/* navigation bar */}
-                <View
-                  style={[
-                    Styles.rowCenter,
-                    Styles.paddingVertical20,
-                    Styles.paddingHorizontal16,
-                    Styles.spaceBetween,
-                  ]}
+                <ImageBackground
+                  source={Images.screen_background}
+                  style={[Styles.borderRadius16, { overflow: 'hidden' }]}
                 >
-                  <Text
+                  {/* navigation bar */}
+                  <View
                     style={[
-                      Styles.fontSize14,
-                      Styles.lineHeight24,
-                      Styles.colorWhite,
-                      Styles.poppinsRegular,
+                      Styles.rowCenter,
+                      Styles.paddingVertical20,
+                      Styles.paddingHorizontal16,
+                      Styles.spaceBetween,
                     ]}
                   >
-                    Monthly SIP
-                  </Text>
-                  <Text
-                    style={[
-                      Styles.fontSize16,
-                      Styles.lineHeight24,
-                      Styles.colorWhite,
-                      Styles.interSemiBold,
-                    ]}
-                  >
-                    ₹
-                    <Text style={[Styles.poppinsSemiBold]}>{_formatToRupees(monthlySip ?? 0)}</Text>
-                  </Text>
-                </View>
-              </ImageBackground>
-            </LinearGradient>
-          </View>
+                    <Text
+                      style={[
+                        Styles.fontSize14,
+                        Styles.lineHeight24,
+                        Styles.colorWhite,
+                        Styles.poppinsRegular,
+                      ]}
+                    >
+                      Monthly SIP
+                    </Text>
+                    <Text
+                      style={[
+                        Styles.fontSize16,
+                        Styles.lineHeight24,
+                        Styles.colorWhite,
+                        Styles.interSemiBold,
+                      ]}
+                    >
+                      ₹
+                      <Text style={[Styles.poppinsSemiBold]}>
+                        {_formatToRupees(monthlySip ?? 0)}
+                      </Text>
+                    </Text>
+                  </View>
+                </ImageBackground>
+              </LinearGradient>
+            </View>
+          )}
 
           <View style={[Styles.paddingTop16, Styles.paddingBottom16]}>
             <Tabs type={3} data={TABS} selectedId={selectedTabId} onSelect={_handleTabs} />
