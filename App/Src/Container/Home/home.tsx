@@ -26,7 +26,7 @@ import { BasketCard, FinanceCard, ImportCard, InvestGoalCard } from '../../Compo
 import CarouselComponent from '../../Component/Plugins/Carousel/carousel';
 import { Tabs } from '../../Component/Tabs';
 import StackCarousel from '../../Component/Plugins/Carousel/stack-carousel';
-import { HomeCard } from '../../Component/Others';
+import { HomeCard, ScreenLoader } from '../../Component/Others';
 import {
   _getGeneralData,
   _getGoalDetail,
@@ -348,6 +348,9 @@ const Home: React.FC = () => {
       <Statusbar type={3} />
 
       <View style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}>
+        {apiLoading && !homeData?.customer_data ? (
+          <ScreenLoader type={2} />
+        ) : (
         <ScrollView
           keyboardShouldPersistTaps={'always'}
           bounces={false}
@@ -373,8 +376,7 @@ const Home: React.FC = () => {
           />
 
           {SIGNUP_PROGRESS_DATA?.kyc_data?.status != 'ACCOUNT_CREATED' &&
-            SIGNUP_PROGRESS_DATA?.kyc_data?.status != 'INVESTED' &&
-            apiLoading != true && (
+            SIGNUP_PROGRESS_DATA?.kyc_data?.status != 'INVESTED' && (
               <View style={[Styles.marginTop4]}>
                 <CarouselComponent height={scaleWidth(130)} data={nudgeCardData}>
                   <TouchableOpacity
@@ -696,6 +698,7 @@ const Home: React.FC = () => {
             />
           </View>
         </ScrollView>
+        )}
       </View>
       {showCustomModal && (
         <CreateGoal
