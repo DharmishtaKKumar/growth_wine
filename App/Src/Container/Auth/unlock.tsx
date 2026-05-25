@@ -156,18 +156,24 @@ const Unlock: React.FC = () => {
   async function _getRefreshToken() {
     try {
       const refresh_token = await EncryptedStorage.getItem('@REFRESH_TOKEN');
-      console.log('refresh_token', refresh_token);
+
+      // No refresh token in storage = nothing to validate, no PIN flow available.
+      // Send the user back to login so they can re-authenticate cleanly instead
+      // of leaving them on a dead unlock screen.
+      if (!refresh_token) {
+        Toast.show({ type: 'failure', text1: 'Session expired. Please log in again.' });
+        return;
+      }
+
+      refreshTokenRef.current = refresh_token;
 
       const api = 'auth/validate-refresh-token';
       const response = await Service(true, api, null, refresh_token);
-      console.log(api, 'response ::=>', JSON.stringify(response), refresh_token);
 
       const secure_string = await EncryptedStorage.getItem('@BIOMETRIC');
-      console.log('secure string:::', secure_string);
       setSecureString(secure_string);
 
       if (response?.status_code === 200) {
-        refreshTokenRef.current = refresh_token;
         setPhoneNumber(response?.data?.phone_number ?? '');
         setCountryCode(response?.data?.country_code ?? '');
 
@@ -187,14 +193,21 @@ const Unlock: React.FC = () => {
   async function _verifyPin() {
     const get = false;
     const api = 'auth/verify-pin';
-    const token = refreshTokenRef.current;
+    // Re-read from storage if the ref is empty — _getRefreshToken may not have
+    // populated it (validate-refresh-token failed or hasn't completed yet).
+    // Sending an empty refresh_token causes a guaranteed 401 with no recovery.
+    const token = refreshTokenRef.current || (await EncryptedStorage.getItem('@REFRESH_TOKEN'));
+    if (!token) {
+      Toast.show({ type: 'failure', text1: 'Session expired. Please log in again.' });
+      setApiLoading(false);
+      return;
+    }
     const params = {
       pin: pin,
-      refresh_token: refreshTokenRef.current,
+      refresh_token: token,
     };
     try {
       const response = await Service(get, api, params, token);
-      console.log(api, '==>', JSON.stringify(response), params);
       if (response?.status_code == 200) {
         const { access_token } = response.data;
         Store.dispatch({ type: 'SIGN_IN', payload: access_token });
@@ -216,14 +229,19 @@ const Unlock: React.FC = () => {
   async function _biometricLogin() {
     const get = false;
     const api = 'auth/biometric-login';
-    const token = refreshTokenRef.current;
+    const token = refreshTokenRef.current || (await EncryptedStorage.getItem('@REFRESH_TOKEN'));
+    if (!token) {
+      Toast.show({ type: 'failure', text1: 'Session expired. Please log in again.' });
+      setApiLoading(false);
+      setBiometricLoading(false);
+      return;
+    }
     const params = {
       secure_string: secureString,
-      refresh_token: refreshTokenRef.current,
+      refresh_token: token,
     };
     try {
       const response = await Service(get, api, params, token);
-      console.log(api, '==>', JSON.stringify(response), params);
       if (response?.status_code == 200) {
         const { access_token } = response.data;
         Store.dispatch({ type: 'SIGN_IN', payload: access_token });
