@@ -18,7 +18,11 @@ const axiosInstance = axios.create();
 // Auth endpoints that legitimately return 401 as a domain response (bad PIN,
 // expired refresh token at login). Auto-signOut on these would kick the user
 // out of the unlock screen instead of letting them retry.
-const AUTH_401_DOMAIN_PATHS = ['auth/verify-pin', 'auth/biometric-login', 'auth/validate-refresh-token'];
+const AUTH_401_DOMAIN_PATHS = [
+  'auth/verify-pin',
+  'auth/biometric-login',
+  'auth/validate-refresh-token',
+];
 
 export const attachInterceptor = (signOutFn: () => void): void => {
   axiosInstance.interceptors.response.use(
