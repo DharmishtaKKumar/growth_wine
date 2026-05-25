@@ -281,7 +281,7 @@ const Profile: React.FC = () => {
     const api = 'general/upload';
     const isGet = false;
     const params = {
-      type: 'image/jpeg',
+      type: 'CUSTOMER',
       file: file.name,
       is_public: false,
     };

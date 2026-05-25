@@ -12,12 +12,12 @@ import { View, Text, TouchableOpacity } from 'react-native';
 //manual import
 import { Styles } from '../../../Theme';
 type RiskProfileCardProps = {
-  items: undefined;
+  onSubmit?: () => void;
 };
 
 const RiskProfileCard: React.FC<RiskProfileCardProps> = (props: RiskProfileCardProps) => {
   const _handleContinue = () => {
-    props?.onSubmit();
+    props.onSubmit?.();
   };
 
   return (
@@ -69,8 +69,8 @@ const RiskProfileCard: React.FC<RiskProfileCardProps> = (props: RiskProfileCardP
         ]}
       >
         <TouchableOpacity
-          activeOpacity={[Styles.activeOpacity]}
-          onPress={() => _handleContinue()}
+          activeOpacity={0.8}
+          onPress={_handleContinue}
           style={[Styles.backgroundPrimaryColor, Styles.borderRadius56]}
         >
           <Text
