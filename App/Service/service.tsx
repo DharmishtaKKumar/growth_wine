@@ -20,7 +20,9 @@ export const attachInterceptor = (signOutFn: () => void): void => {
     (response) => response,
     (error) => {
       const status = error?.response?.status;
-      if (status === 401 && typeof signOutFn === 'function') {
+      const url: string = error?.config?.url ?? '';
+      const isAuthEndpoint = /(^|\/)auth\//.test(url);
+      if (status === 401 && !isAuthEndpoint && typeof signOutFn === 'function') {
         signOutFn();
       }
       return Promise.reject(error);
@@ -49,10 +51,12 @@ const Service = async (
   const API_URL = Config.API_URL_AUTH + api;
   console.log('api url:::', API_URL);
 
-  const headers = {
-    Authorization: `Bearer ${auth_token}`,
+  const headers: Record<string, string> = {
     'Content-Type': 'application/json',
   };
+  if (auth_token) {
+    headers.Authorization = `Bearer ${auth_token}`;
+  }
 
   try {
     let response: AxiosResponse;

@@ -187,7 +187,18 @@ const Unlock: React.FC = () => {
   async function _verifyPin() {
     const get = false;
     const api = 'auth/verify-pin';
+    if (!refreshTokenRef.current) {
+      const stored = await EncryptedStorage.getItem('@REFRESH_TOKEN');
+      if (stored) {
+        refreshTokenRef.current = stored;
+      }
+    }
     const token = refreshTokenRef.current;
+    if (!token) {
+      Toast.show({ type: 'failure', text1: 'Session expired. Please sign in again.' });
+      setApiLoading(false);
+      return;
+    }
     const params = {
       pin: pin,
       refresh_token: refreshTokenRef.current,
@@ -216,7 +227,19 @@ const Unlock: React.FC = () => {
   async function _biometricLogin() {
     const get = false;
     const api = 'auth/biometric-login';
+    if (!refreshTokenRef.current) {
+      const stored = await EncryptedStorage.getItem('@REFRESH_TOKEN');
+      if (stored) {
+        refreshTokenRef.current = stored;
+      }
+    }
     const token = refreshTokenRef.current;
+    if (!token) {
+      Toast.show({ type: 'failure', text1: 'Session expired. Please sign in again.' });
+      setApiLoading(false);
+      setBiometricLoading(false);
+      return;
+    }
     const params = {
       secure_string: secureString,
       refresh_token: refreshTokenRef.current,

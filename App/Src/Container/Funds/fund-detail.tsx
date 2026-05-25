@@ -139,7 +139,7 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
       const height = Dimensions.get('window').height;
       const scroll_height = height * 2;
       // programmatically scrolling the scroll view to avoid flickering
-      scrollRef.current.scrollTo({ y: scroll_height, animated: true });
+      scrollRef.current?.scrollTo({ y: scroll_height, animated: true });
     } else {
       setActive([]);
     }
@@ -155,7 +155,7 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
       min_lumpsum: data?.min_lumpsum,
       invest_type: 'mf',
       type: 1, // 1 => null; 2 => REINVEST
-      id: data.mf_id,
+      id: data?.mf_id,
       //data: { name: data.scheme_name, image: data?.image },
     });
   };
@@ -185,9 +185,9 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
           (filter: any) => filter.period == '1Y',
         );
         if (selected_filter_index == -1) {
-          setChartFilterId(fund_data?.fund_perf_filters[0]?.filter_type); // initiate performance
+          setChartFilterId(fund_data?.fund_perf_filters?.[0]?.filter_type); // initiate performance
         } else {
-          setChartFilterId(fund_data?.fund_perf_filters[selected_filter_index]?.filter_type); // initiate performance
+          setChartFilterId(fund_data?.fund_perf_filters?.[selected_filter_index]?.filter_type); // initiate performance
         }
         setData(response?.data);
       }
@@ -212,7 +212,7 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
     try {
       const response = await Service(get, api, params, token);
       console.log(api, '::', JSON.stringify(response), 'params ==>', params);
-      if (response?.status_code == 200) {
+      if (response.status_code == 200) {
         setChartData(response?.data);
       } else {
         // Toast.show({ type: 'failure', text1: response.message });
@@ -811,7 +811,7 @@ const FundDetail: React.FC<FundDetailRouteProps> = (props: FundDetailRouteProps)
                           Styles.marginTop2,
                         ]}
                       >
-                        {data?.returns_percentage.toFixed(2)}%
+                        {data?.returns_percentage?.toFixed(2)}%
                       </Text>
                     </View>
 

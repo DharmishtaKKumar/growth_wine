@@ -510,10 +510,12 @@ const ManageSIP: React.FC = () => {
       {successModalStatus && (
         <SuccessModal
           show={successModalStatus}
-          type={2}
+          type={1}
           content={selectedTabId == 1 ? 'SIP Cancelled' : 'SIP Restarted'}
           message={
-            selectedTabId == 1 ? 'SIP has cancelled successfully' : 'Your SIP has been restarted'
+            selectedTabId == 1
+              ? 'SIP has been cancelled successfully'
+              : 'Your SIP has been restarted'
           }
           label="Go back"
           onClose={() => _handleSuccessModalButtons(1)}
