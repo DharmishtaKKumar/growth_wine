@@ -351,353 +351,355 @@ const Home: React.FC = () => {
         {apiLoading && !homeData?.customer_data ? (
           <ScreenLoader type={2} />
         ) : (
-        <ScrollView
-          keyboardShouldPersistTaps={'always'}
-          bounces={false}
-          overScrollMode="never"
-          showsVerticalScrollIndicator={false}
-        >
-          <HomeCard
-            investorName={
-              homeData?.customer_data?.customer_name.length == 0
-                ? homeData?.home_customer_name
-                : homeData?.customer_data?.customer_name
-            }
-            shortName={
-              homeData?.customer_data?.short_name?.length == 0
-                ? 'I'
-                : homeData?.customer_data?.short_name
-            }
-            dashboardData={dashboardData}
-            images={homeData?.amc_images}
-            unreadNotificationCount={NOTIFICATION_COUNT}
-            onOpenDrawer={_handleDrawer}
-            onOpenNotifications={_handleNotification}
-          />
-
-          {SIGNUP_PROGRESS_DATA?.kyc_data?.status != 'ACCOUNT_CREATED' &&
-            SIGNUP_PROGRESS_DATA?.kyc_data?.status != 'INVESTED' && (
-              <View style={[Styles.marginTop4]}>
-                <CarouselComponent height={scaleWidth(130)} data={nudgeCardData}>
-                  <TouchableOpacity
-                    activeOpacity={0.8}
-                    onPress={_handleKycStatus}
-                    style={[Styles.marginTop8]}
-                  >
-                    {nudgeCardData.map((item: any, index: number) => {
-                      return (
-                        <Image
-                          source={{ uri: item?.image }}
-                          key={`carousel-item-${index}`}
-                          resizeMode="contain"
-                          style={[{ width: scaleWidth(360), height: scaleWidth(160) }]}
-                        />
-                      );
-                    })}
-                  </TouchableOpacity>
-                </CarouselComponent>
-              </View>
-            )}
-
-          <View
-            style={[
-              SIGNUP_PROGRESS_DATA?.kyc_data?.status == 'ACCOUNT_CREATED'
-                ? Styles.marginTop24
-                : Styles.marginTop16,
-            ]}
+          <ScrollView
+            keyboardShouldPersistTaps={'always'}
+            bounces={false}
+            overScrollMode="never"
+            showsVerticalScrollIndicator={false}
           >
-            <LinearGradient
-              colors={['#0F0F0F', '#251641', '#572FA4', '#BC9AFF']}
-              start={{ x: 0.9, y: 0.2 }}
-              end={{ x: 0, y: 1.3 }}
-              style={[Styles.flexOne]}
-            >
-              <View style={[Styles.paddingHorizontal16, Styles.paddingTop20]}>
-                <View style={[Styles.rowCenter, Styles.spaceBetween]}>
-                  <Text
-                    style={[
-                      Styles.fontSize14,
-                      Styles.lineHeight20,
-                      Styles.poppinsSemiBold,
-                      Styles.colorWhite,
-                    ]}
-                  >
-                    Expert Curated Baskets
-                  </Text>
+            <HomeCard
+              investorName={
+                homeData?.customer_data?.customer_name.length == 0
+                  ? homeData?.home_customer_name
+                  : homeData?.customer_data?.customer_name
+              }
+              shortName={
+                homeData?.customer_data?.short_name?.length == 0
+                  ? 'I'
+                  : homeData?.customer_data?.short_name
+              }
+              dashboardData={dashboardData}
+              images={homeData?.amc_images}
+              unreadNotificationCount={NOTIFICATION_COUNT}
+              onOpenDrawer={_handleDrawer}
+              onOpenNotifications={_handleNotification}
+            />
 
-                  <TouchableOpacity activeOpacity={0.6} onPress={() => _handleBasketViewAll()}>
+            {SIGNUP_PROGRESS_DATA?.kyc_data?.status != 'ACCOUNT_CREATED' &&
+              SIGNUP_PROGRESS_DATA?.kyc_data?.status != 'INVESTED' && (
+                <View style={[Styles.marginTop4]}>
+                  <CarouselComponent height={scaleWidth(130)} data={nudgeCardData}>
+                    <TouchableOpacity
+                      activeOpacity={0.8}
+                      onPress={_handleKycStatus}
+                      style={[Styles.marginTop8]}
+                    >
+                      {nudgeCardData.map((item: any, index: number) => {
+                        return (
+                          <Image
+                            source={{ uri: item?.image }}
+                            key={`carousel-item-${index}`}
+                            resizeMode="contain"
+                            style={[{ width: scaleWidth(360), height: scaleWidth(160) }]}
+                          />
+                        );
+                      })}
+                    </TouchableOpacity>
+                  </CarouselComponent>
+                </View>
+              )}
+
+            <View
+              style={[
+                SIGNUP_PROGRESS_DATA?.kyc_data?.status == 'ACCOUNT_CREATED'
+                  ? Styles.marginTop24
+                  : Styles.marginTop16,
+              ]}
+            >
+              <LinearGradient
+                colors={['#0F0F0F', '#251641', '#572FA4', '#BC9AFF']}
+                start={{ x: 0.9, y: 0.2 }}
+                end={{ x: 0, y: 1.3 }}
+                style={[Styles.flexOne]}
+              >
+                <View style={[Styles.paddingHorizontal16, Styles.paddingTop20]}>
+                  <View style={[Styles.rowCenter, Styles.spaceBetween]}>
                     <Text
                       style={[
-                        Styles.fontSize12,
-                        Styles.lineHeight24,
-                        Styles.poppinsMedium,
+                        Styles.fontSize14,
+                        Styles.lineHeight20,
+                        Styles.poppinsSemiBold,
                         Styles.colorWhite,
-                        Styles.underLine,
                       ]}
                     >
-                      View all
+                      Expert Curated Baskets
                     </Text>
-                  </TouchableOpacity>
-                </View>
-              </View>
 
-              <View style={[Styles.marginBottom32, Styles.marginTop20, Styles.paddingHorizontal16]}>
-                <StackCarousel
-                  data={basketData}
-                  renderItem={({ item, index }) => (
-                    <View
-                      style={[
-                        { width: scaleWidth(306) },
-                        basketData.length === 1 && Styles.alignSelfCenter,
-                        Styles.row,
-                      ]}
-                    >
-                      <BasketCard
-                        onPress={() => {
-                          navigation.navigate('basket-detail', { basketId: item?.basket_id });
-                        }}
-                        isStack={true}
-                        index={index}
-                        name={item.basket_name}
-                        image={item.basket_image}
-                        chipData={item.suitable_for}
-                        showTag={item.is_flag}
-                        description={item.basket_description}
-                        returnPercentage={`${item.basket_returns}%`}
-                        returnYear={item.basket_returns_year}
-                        flag={item.flag}
-                        flagImage={item.flagImage}
-                        // bgColor={item.bgColor}
-                        // borderColor={item.borderColor}
-                        flagColor={item.flagColor}
-                        flagShadow={item.flagShadow}
-                        flagTextColor={item.flagTextColor}
-                      />
-                    </View>
-                  )}
-                />
-              </View>
-
-              {/* add the card  */}
-            </LinearGradient>
-          </View>
-
-          {/* invest in goal */}
-          <View style={[Styles.paddingTop22]}>
-            <View style={[Styles.row, Styles.spaceBetween, Styles.paddingHorizontal16]}>
-              <Text
-                style={[
-                  Styles.fontSize14,
-                  Styles.lineHeight20,
-                  Styles.poppinsSemiBold,
-                  Styles.colorBlack,
-                ]}
-              >
-                Goal Planning
-              </Text>
-
-              <TouchableOpacity activeOpacity={0.6} onPress={() => _handleGoalViewAll()}>
-                <Text
-                  style={[
-                    Styles.fontSize12,
-                    Styles.lineHeight24,
-                    Styles.poppinsMedium,
-                    Styles.colorPrimary,
-                    Styles.underLine,
-                  ]}
-                >
-                  View all
-                </Text>
-              </TouchableOpacity>
-            </View>
-            <View style={[Styles.paddingVertical16]}>
-              <ScrollView
-                horizontal
-                showsVerticalScrollIndicator={false}
-                showsHorizontalScrollIndicator={false}
-                overScrollMode="never"
-              >
-                {goalData.map((item: any, index: number) => {
-                  const isFirstItem = index === 0;
-                  const isLastItem = index === goalData.length - 1;
-                  return (
-                    <TouchableOpacity
-                      onPress={() => _handleNavigation(item)}
-                      activeOpacity={0.8}
-                      style={[
-                        isFirstItem && Styles.marginLeft16,
-                        isLastItem && Styles.marginRight4,
-                      ]}
-                      key={`carousel-item-${index}`}
-                    >
-                      <InvestGoalCard
-                        id={item.investment_type_id}
-                        name={item.name}
-                        invested_number={item.invested_users}
-                        content={item.description}
-                        icon={item.icon}
-                        recommended={item.recommended}
-                        type={2}
-                        onPress={(item: any) => _handleNavigation(item)}
-                      />
+                    <TouchableOpacity activeOpacity={0.6} onPress={() => _handleBasketViewAll()}>
+                      <Text
+                        style={[
+                          Styles.fontSize12,
+                          Styles.lineHeight24,
+                          Styles.poppinsMedium,
+                          Styles.colorWhite,
+                          Styles.underLine,
+                        ]}
+                      >
+                        View all
+                      </Text>
                     </TouchableOpacity>
-                  );
-                })}
-              </ScrollView>
-            </View>
-          </View>
+                  </View>
+                </View>
 
-          <LinearGradient
-            start={{ x: 0, y: 0 }}
-            end={{ x: 0, y: 0.85 }}
-            locations={[0.7, 1]}
-            colors={['#0F0F0F', '#29164F']}
-          >
-            <View style={[Styles.padding16]}>
-              <Text
-                style={[
-                  Styles.poppinsMedium,
-                  Styles.fontSize14,
-                  Styles.lineHeight20,
-                  Styles.colorWhite,
-                  Styles.marginVertical4,
-                ]}
-              >
-                Explore Funds
-              </Text>
-              <View style={[Styles.marginTop16, Styles.marginBottom8]}>
-                <Tabs data={TAB_DATA} selectedId={selectedTab} onSelect={_handleTab} />
-              </View>
-              <FlatList
-                data={filteredFundData}
-                bounces={false}
-                overScrollMode="never"
-                keyboardShouldPersistTaps="always"
-                showsVerticalScrollIndicator={false}
-                keyExtractor={(item, index) => `key-${index}`}
-                contentContainerStyle={[Styles.marginVertical16]}
-                renderItem={({ item, index }) => {
-                  const isLastItem = index === filteredFundData.length - 1;
-                  return (
-                    <TouchableOpacity
-                      activeOpacity={0.8}
-                      onPress={() => _handleFundDetail(item?.mutual_fund_id)}
-                    >
-                      <View style={[Styles.rowSpace, Styles.alignItemsFlexStart]}>
-                        <View style={[Styles.row]}>
-                          <View
-                            style={[
-                              Styles.backgroundColorWhite,
-                              Styles.center,
-                              Styles.HeightWidth40,
-                              Styles.marginRight8,
-                              Styles.borderRadius8,
-                              Styles.padding4,
-                            ]}
-                          >
-                            <Image
-                              source={{ uri: item?.amc_image }}
-                              style={[
-                                Styles.FullHeight,
-                                Styles.FullWidth,
-                                Styles.resizeModeContain,
-                              ]}
-                            />
-                          </View>
-
-                          <View style={[Styles.Width176]}>
-                            <Text
-                              style={[
-                                Styles.poppinsSemiBold,
-                                Styles.fontSize12,
-                                Styles.lineHeight18,
-                                Styles.colorWhite,
-                                Styles.marginBottom4,
-                              ]}
-                              numberOfLines={1}
-                            >
-                              {item.mutual_fund_name}
-                            </Text>
-                            <Text
-                              style={[
-                                Styles.poppinsMedium,
-                                Styles.fontSize14,
-                                Styles.lineHeight16,
-                                item.returns_percentage > 0
-                                  ? Styles.colorGreen
-                                  : item.returns_percentage < 0
-                                  ? Styles.colorErrorRed
-                                  : Styles.colorWhite,
-                              ]}
-                            >
-                              {item.returns_percentage}%{' '}
-                              <Text
-                                style={[
-                                  Styles.poppinsRegular,
-                                  Styles.fontSize10,
-                                  Styles.lineHeight14,
-                                  Styles.colorDarkGrey,
-                                ]}
-                              >
-                                {item.returns_year} CAGR
-                              </Text>
-                            </Text>
-                          </View>
-                        </View>
-                        <Text
-                          style={[
-                            Styles.poppinsRegular,
-                            Styles.fontSize10,
-                            Styles.lineHeight14,
-                            Styles.colorLightPurple,
-                          ]}
-                        >
-                          {item.asset_class_name}
-                        </Text>
-                      </View>
+                <View
+                  style={[Styles.marginBottom32, Styles.marginTop20, Styles.paddingHorizontal16]}
+                >
+                  <StackCarousel
+                    data={basketData}
+                    renderItem={({ item, index }) => (
                       <View
                         style={[
-                          Styles.Height1,
-                          Styles.Width320,
-                          Styles.backgroundColorViolet,
-                          Styles.marginTop16,
-                          !isLastItem && Styles.marginBottom16,
+                          { width: scaleWidth(306) },
+                          basketData.length === 1 && Styles.alignSelfCenter,
+                          Styles.row,
                         ]}
-                      />
-                    </TouchableOpacity>
-                  );
-                }}
-              />
-              <TouchableOpacity
-                activeOpacity={0.8}
-                style={[Styles.center, Styles.Width47, Styles.alignSelfCenter]}
-                onPress={_handleFundsViewAll}
-              >
+                      >
+                        <BasketCard
+                          onPress={() => {
+                            navigation.navigate('basket-detail', { basketId: item?.basket_id });
+                          }}
+                          isStack={true}
+                          index={index}
+                          name={item.basket_name}
+                          image={item.basket_image}
+                          chipData={item.suitable_for}
+                          showTag={item.is_flag}
+                          description={item.basket_description}
+                          returnPercentage={`${item.basket_returns}%`}
+                          returnYear={item.basket_returns_year}
+                          flag={item.flag}
+                          flagImage={item.flagImage}
+                          // bgColor={item.bgColor}
+                          // borderColor={item.borderColor}
+                          flagColor={item.flagColor}
+                          flagShadow={item.flagShadow}
+                          flagTextColor={item.flagTextColor}
+                        />
+                      </View>
+                    )}
+                  />
+                </View>
+
+                {/* add the card  */}
+              </LinearGradient>
+            </View>
+
+            {/* invest in goal */}
+            <View style={[Styles.paddingTop22]}>
+              <View style={[Styles.row, Styles.spaceBetween, Styles.paddingHorizontal16]}>
+                <Text
+                  style={[
+                    Styles.fontSize14,
+                    Styles.lineHeight20,
+                    Styles.poppinsSemiBold,
+                    Styles.colorBlack,
+                  ]}
+                >
+                  Goal Planning
+                </Text>
+
+                <TouchableOpacity activeOpacity={0.6} onPress={() => _handleGoalViewAll()}>
+                  <Text
+                    style={[
+                      Styles.fontSize12,
+                      Styles.lineHeight24,
+                      Styles.poppinsMedium,
+                      Styles.colorPrimary,
+                      Styles.underLine,
+                    ]}
+                  >
+                    View all
+                  </Text>
+                </TouchableOpacity>
+              </View>
+              <View style={[Styles.paddingVertical16]}>
+                <ScrollView
+                  horizontal
+                  showsVerticalScrollIndicator={false}
+                  showsHorizontalScrollIndicator={false}
+                  overScrollMode="never"
+                >
+                  {goalData.map((item: any, index: number) => {
+                    const isFirstItem = index === 0;
+                    const isLastItem = index === goalData.length - 1;
+                    return (
+                      <TouchableOpacity
+                        onPress={() => _handleNavigation(item)}
+                        activeOpacity={0.8}
+                        style={[
+                          isFirstItem && Styles.marginLeft16,
+                          isLastItem && Styles.marginRight4,
+                        ]}
+                        key={`carousel-item-${index}`}
+                      >
+                        <InvestGoalCard
+                          id={item.investment_type_id}
+                          name={item.name}
+                          invested_number={item.invested_users}
+                          content={item.description}
+                          icon={item.icon}
+                          recommended={item.recommended}
+                          type={2}
+                          onPress={(item: any) => _handleNavigation(item)}
+                        />
+                      </TouchableOpacity>
+                    );
+                  })}
+                </ScrollView>
+              </View>
+            </View>
+
+            <LinearGradient
+              start={{ x: 0, y: 0 }}
+              end={{ x: 0, y: 0.85 }}
+              locations={[0.7, 1]}
+              colors={['#0F0F0F', '#29164F']}
+            >
+              <View style={[Styles.padding16]}>
                 <Text
                   style={[
                     Styles.poppinsMedium,
-                    Styles.fontSize12,
-                    Styles.lineHeight24,
+                    Styles.fontSize14,
+                    Styles.lineHeight20,
                     Styles.colorWhite,
-                    Styles.underLine,
+                    Styles.marginVertical4,
                   ]}
                 >
-                  View all
+                  Explore Funds
                 </Text>
-              </TouchableOpacity>
-            </View>
-          </LinearGradient>
-          <ImportCard
-            isKycUser={investedUser}
-            onPress={investedUser == true ? _handleImport : _handleKycStatus}
-          />
-          <View style={[Styles.marginTop16]}>
-            <FinanceCard
-              arn={homeData?.customer_data?.arn_num}
-              aum={homeData?.customer_data?.AUM}
+                <View style={[Styles.marginTop16, Styles.marginBottom8]}>
+                  <Tabs data={TAB_DATA} selectedId={selectedTab} onSelect={_handleTab} />
+                </View>
+                <FlatList
+                  data={filteredFundData}
+                  bounces={false}
+                  overScrollMode="never"
+                  keyboardShouldPersistTaps="always"
+                  showsVerticalScrollIndicator={false}
+                  keyExtractor={(item, index) => `key-${index}`}
+                  contentContainerStyle={[Styles.marginVertical16]}
+                  renderItem={({ item, index }) => {
+                    const isLastItem = index === filteredFundData.length - 1;
+                    return (
+                      <TouchableOpacity
+                        activeOpacity={0.8}
+                        onPress={() => _handleFundDetail(item?.mutual_fund_id)}
+                      >
+                        <View style={[Styles.rowSpace, Styles.alignItemsFlexStart]}>
+                          <View style={[Styles.row]}>
+                            <View
+                              style={[
+                                Styles.backgroundColorWhite,
+                                Styles.center,
+                                Styles.HeightWidth40,
+                                Styles.marginRight8,
+                                Styles.borderRadius8,
+                                Styles.padding4,
+                              ]}
+                            >
+                              <Image
+                                source={{ uri: item?.amc_image }}
+                                style={[
+                                  Styles.FullHeight,
+                                  Styles.FullWidth,
+                                  Styles.resizeModeContain,
+                                ]}
+                              />
+                            </View>
+
+                            <View style={[Styles.Width176]}>
+                              <Text
+                                style={[
+                                  Styles.poppinsSemiBold,
+                                  Styles.fontSize12,
+                                  Styles.lineHeight18,
+                                  Styles.colorWhite,
+                                  Styles.marginBottom4,
+                                ]}
+                                numberOfLines={1}
+                              >
+                                {item.mutual_fund_name}
+                              </Text>
+                              <Text
+                                style={[
+                                  Styles.poppinsMedium,
+                                  Styles.fontSize14,
+                                  Styles.lineHeight16,
+                                  item.returns_percentage > 0
+                                    ? Styles.colorGreen
+                                    : item.returns_percentage < 0
+                                    ? Styles.colorErrorRed
+                                    : Styles.colorWhite,
+                                ]}
+                              >
+                                {item.returns_percentage}%{' '}
+                                <Text
+                                  style={[
+                                    Styles.poppinsRegular,
+                                    Styles.fontSize10,
+                                    Styles.lineHeight14,
+                                    Styles.colorDarkGrey,
+                                  ]}
+                                >
+                                  {item.returns_year} CAGR
+                                </Text>
+                              </Text>
+                            </View>
+                          </View>
+                          <Text
+                            style={[
+                              Styles.poppinsRegular,
+                              Styles.fontSize10,
+                              Styles.lineHeight14,
+                              Styles.colorLightPurple,
+                            ]}
+                          >
+                            {item.asset_class_name}
+                          </Text>
+                        </View>
+                        <View
+                          style={[
+                            Styles.Height1,
+                            Styles.Width320,
+                            Styles.backgroundColorViolet,
+                            Styles.marginTop16,
+                            !isLastItem && Styles.marginBottom16,
+                          ]}
+                        />
+                      </TouchableOpacity>
+                    );
+                  }}
+                />
+                <TouchableOpacity
+                  activeOpacity={0.8}
+                  style={[Styles.center, Styles.Width47, Styles.alignSelfCenter]}
+                  onPress={_handleFundsViewAll}
+                >
+                  <Text
+                    style={[
+                      Styles.poppinsMedium,
+                      Styles.fontSize12,
+                      Styles.lineHeight24,
+                      Styles.colorWhite,
+                      Styles.underLine,
+                    ]}
+                  >
+                    View all
+                  </Text>
+                </TouchableOpacity>
+              </View>
+            </LinearGradient>
+            <ImportCard
+              isKycUser={investedUser}
+              onPress={investedUser == true ? _handleImport : _handleKycStatus}
             />
-          </View>
-        </ScrollView>
+            <View style={[Styles.marginTop16]}>
+              <FinanceCard
+                arn={homeData?.customer_data?.arn_num}
+                aum={homeData?.customer_data?.AUM}
+              />
+            </View>
+          </ScrollView>
         )}
       </View>
       {showCustomModal && (
