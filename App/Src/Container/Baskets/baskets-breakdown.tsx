@@ -431,7 +431,7 @@ const BasketsBreakdown: React.FC<BasketBreakdownRouteProp> = (props: BasketBreak
                       style={[
                         Styles.poppinsRegular,
                         Styles.fontSize10,
-                        Styles.lineHeight12,
+                        Styles.lineHeight18,
                         Styles.colorWhite,
                         Styles.marginTop6,
                       ]}
